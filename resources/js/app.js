@@ -64,6 +64,7 @@ Vue.use(require('vue-moment'));
 InertiaProgress.init({
     // The delay after which the progress bar will
     // appear during navigation, in milliseconds.
+    // Just testing my github repo and issue 
     delay: 250,
 
     // The color of the progress bar.
