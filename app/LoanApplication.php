@@ -1,0 +1,118 @@
+<?php
+
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+class LoanApplication extends Model
+{
+    protected $guarded = [];
+    protected $connection = 'mysql';
+}
+
+// private function teachers_grade() {
+//     $array=[
+//              '001','LAFENWA',
+//              '003','AGO IWOYE',
+//              '022','IJEDE',
+//              '029',' LAPAL HOUSE',
+//              '030','MODAKEKE',
+//              '035','ORILE IGANMU',
+//              '037','POLYTECHNIC, IBADAN',
+//              '043','OLUBADAN',
+//              '047','ABULE EGBA',
+//              '048','OGBA',
+//              '055','AIYEDUN, EKITI',
+//              '056','WAREHOUSE RD., APAPA',
+//              '060','ILORIN',
+//              '064','NEW GBAGI',
+//              '077','CBD, ABUJA',
+//              '086','LUGBE BRANCH',
+//              '090','PANSEKE',
+//              '092','MARINA',
+//              '093','JIBOWU',
+//              '095','EGBEDA',
+//              '097','EKET',
+//              '103','ORE',
+//              '105','OJOTA',
+//              '113','BAUCHI BRANCH',
+//              '118','MISSION RD.',
+//              '119','CALABAR',
+//              '125','SAGAMU RD, IKORODU',
+//              '126','OKE ILEWO',
+//              '127','IDOWU TAYLOR',
+//              '130','COMMERCIAL RD., APAPA',
+//              '133','AGEGE',
+//              '135','SECRETARIAT, IBADAN',
+//              '136','STATION RD., OSOGBO',
+//              '138',
+//              '142','RALPH SODEINDE, ABUJA',
+//              '143','KADUNA',
+//              '145','AKPAKPAVA',
+//              '146','OLU OBASANJO RD., PORT HARCOURT',
+//              '149','BABCOCK UNIVERSITY',
+//              '163','BADAGRY',
+//              '168','UNIBEN',
+//              '176','OGBOMOSO',
+//              '180','IKERE EKITI',
+//              '189','LASU',
+//              '194','AJAH BRANCH',
+//              '197','OPEBI BRANCH',
+//              '198','ABA ROAD BRANCH',
+//              '204','AMINU KANO BRANCH',
+//              '205','ADO-BADORE BRANCH',
+//              '206','LOKOJA BRANCH',
+//              '207','ADMIRALTY WAY LEKKI BRANCH',
+//              '208','MARARABA BRANCH',
+//              '209','SANGOTEDO',
+//              '212','LAGOS RD, IKORODU',
+//              '213','OREGUN',
+//              '004','AIYETORO',
+//              '006','OBA ADESIDA RD, AKURE',
+//              '007','DOPEMU',
+//              '012','IDI IROKO',
+//              '014','IFO',
+//              '018','IGBOHO',
+//              '019','IJEBU IGBO',
+//              '027','IKEJA',
+//              '031','MOKOLA',
+//              '034','OOU, AGO IWOYE',
+//              '036','OTTA',
+//              '041','SAGAMU',
+//              '050','FUTA, AKURE',
+//              '054','ABA',
+//              '059','IPONRI',
+//              '062','IJORA',
+//              '067','WAPCO, SAGAMU',
+//              '069','MARYLAND',
+//              '071','IGBONA ROAD BRANCH, OSHOGBO',
+//              '081',"ALABA INT'L",
+//              '084','UNILAG',
+//              '089','OKESHA BRANCH',
+//              '094','WARRI',
+//              '106','IJEBU-ODE',
+//              '108','MINNA BRANCH',
+//              '115','UYO',
+//             'id' => 9,
+//              '131','ALLEN AVENUE',
+//              '132','OBA AKRAN',
+//              '139','OYEMEKUN RD., AKURE',
+//              '141','ORERE OWU',
+//              '152','GARKI, ABUJA',
+//              '161','LAGOS AIRPORT HOTEL',
+//             'id' => 9,
+//              '174','ISE EKITI',
+//              '191','IKATE-LEKKI BRANCH',
+//              '192','COCOA MALL',
+//              '199','IYIN-EKITI',
+//             'id' => 9,
+//              '210','ILUPEJU',
+//             'id' => 9,
+//              '211','OJUELEGBA'
+//     ];
+
+
+//     // foreach ($array as $value) {
+//     //     $user = TeacherGrade::updateOrCreate($value);
+//     // }
+// }

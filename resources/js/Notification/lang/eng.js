@@ -1,0 +1,42 @@
+import { minValue } from "vuelidate/lib/validators"
+
+export default {
+    notifications: {
+        agentActivation: "Your Account Has been %s, %s Activated",
+        agentDeactivation: "Agent Account Deactivated successfully",
+        agentDeactivation: "Agent Account Deactivated successfully",
+        agentSetCommissionInfo: "For every school you or agent(s) under you register, you are allotted %s as commission.Whatever percentage you set as commission for the agent(s) under you ,will be deducted from the total percentage allotted to you.",
+        agentSetDiscountInfo: "Set the percentage discount you want to give to this subschool for the selected subscription",
+        agentSetCommissionSuccess: "Commission set successfully",
+        failedMessage: "Operation Failed",
+        SuccessMessage: "Operation Successful",
+        createSuccess: "%s Created Successfully",
+        createFailed: "%s Creation Failed",
+        editSuccess: "%s Updated Successfully",
+        editFailed: "%s Update Failed",
+        chatAgentFetchError: "Unable to fetch Users. Please, refresh your browser",
+        agentCreatedSuccess: "Agent account created. Awaiting approval from Admin",
+        agentCreatedError: "Error Creating Agent",
+        agentRecordError: "No agent record found ",
+        sendAgentDataError: "No agent record found ",
+        fetchLgaError: "Unable to fetch Local Govt Data",
+        fetchStateError: "Unable to fetch State Data",
+        updateAgentSuccess: "Agent Updated successfully.",
+        updateAgentReferrerSuccess: "Agent Referer Updated Successfully.",
+        fetchSessionError: "Unable to fetch Session Data ",
+        sessionCreateSuccess: "Session created successfully",
+        sessionUpdateSuccess: "Session updated successfully",
+        fetchTermError: "Unable to fetch Term Data ",
+        termUpdateSuccess: "Term updated successfully",
+        termCreateSuccess: "Term created successfully",
+        fetchError: "Unable to fetch %s Data",
+        processParentSuccess: "Parent Details Processed Successfully",
+        processParentFailed: "Parent Details Processing Failed",
+        formSubmitSuccess: "Application Form Submitted Successfully",
+        formSubmitFailed: "Unable to submit application form",
+        attendanceSuccess: "Attendance Marked Successfully",
+        attendanceFailed: "An error occurred ,please try again",
+        marksConfigurationSuccess: "Configuration Set Successfully",
+        marksConfigurationFailed: "An error occurred ,please try again"
+    }
+}

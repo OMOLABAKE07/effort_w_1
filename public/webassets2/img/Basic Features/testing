@@ -1,0 +1,586 @@
+.EduTAMS{
+    background-image: url(./Hero\ Section\ Background.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    width: 100%;
+    height: 90%;
+    background-color: #d6dec7;
+    /* margin-bottom: 100px; */
+}
+  
+  
+  .EduTAMS .shape{
+    width: 40px;
+    height: 18px;
+    background: #7DB117; 
+  }
+  
+  .EduTAMS .shape2{
+    width: 18px;
+    height: 18px;
+    background: #7DB117;
+  }
+  
+  .EduTAMS h1{
+   font-family: 'Rubik', sans-serif;
+    font-size: 37px;
+    font-weight: 900;
+    text-align: left !important;
+    color: #000000;
+    margin-top: 5px;
+  }
+  
+  .EduTAMS h5{
+   font-family: 'Rubik', sans-serif;
+  font-style: normal;
+  font-weight:600 !important;
+  font-size: 18px;
+  line-height: 2rem;
+  }
+  .EduTAMS button{
+    background: #7DB117;
+    box-shadow: 3px 3px 249px rgba(0, 0, 0, 0.25);
+    border-radius: 30px;
+    padding-top: 20px;
+    padding-bottom: 10px;
+    padding-right: 30px !important;
+    margin-top: 20px;
+  }
+  .EduTAMS .schoolManagement{
+    margin-left: 30px;
+    margin-top: 5px;
+  }
+  
+  .EduTAMS .col-lg-7 img{
+    height: 90%;
+    width: 80%;
+    /* margin-top: 50px; */
+  }
+  
+  .EduTAMS button a{
+   font-family: 'Rubik', sans-serif;
+    color: #ffff !important;
+    font-weight: 600 !important;
+  }
+  
+  .EduTAMS h6{
+   font-family: 'Rubik', sans-serif;
+   font-weight: 600 !important;
+   font-size: 13px;
+   margin-top: 10px;
+   margin-left: 10px;
+  }
+  .EduTAMS button a{
+   margin: 40px 40px 40px 40px !important;
+  
+  }
+
+  .hero{
+    background-image: url(./CURVED\ BACKGROUND.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    width: 100%;
+    height: 20%;
+    position: relative;
+    top: -80px;
+    left: -200px;
+    bottom: -550px;
+    z-index: ;
+}
+
+.Trusted{
+    padding-left: 70px;
+    color: #73776c;
+    font-family: 'Rubik', sans-serif;
+   font-weight: 600 !important;
+   font-size: 20px;
+   position: relative;
+   bottom: -14px;
+   top: -100px;
+  }
+  .Company {
+  position: relative;
+  /* bottom: -50px; */
+  /* top: -70px; */
+  /* margin-top: -100px; */
+  }
+  .Company .row{
+    margin-top: -20px;
+    margin-left: 100px;
+    }
+  .Company .image{
+    padding-left: 15%;
+    padding-top: 10px;
+  }
+  
+  
+  
+  .bg-style h2{
+    font-family: 'Rubik', sans-serif;
+    font-style: normal;
+    font-size: 37px;
+    font-weight: 900;
+    line-height: 2.5rem;
+    letter-spacing: -0.015em;
+    position: relative;
+    top: -30px;
+  
+  }
+  
+   .bg-style{
+    margin-top: -90px;
+    margin-left: -200px !important;
+  }
+
+  .bg-style span{
+    font-family: 'Rubik', sans-serif;
+    font-style: normal;
+    font-size: 37px;
+    font-weight: 900;
+    line-height: 2.5rem;
+    letter-spacing: -0.015em;
+    color: #7db117;
+  }
+  .Company .vectorArrow{
+    position: relative;
+    left: 100px;
+    bottom: 20px;
+    
+  }
+
+
+
+
+
+
+  .Partners{
+    /* background-color: #e1e9d3; */
+    /* padding: 50px 200px 60px 10px; */
+    position: relative;
+    top: -50px;
+  }
+  
+  .Partners h2{
+    font-family: 'Rubik', sans-serif;
+    font-size: 45px;
+    color:#000000;
+    font-weight: 900;
+  
+  }
+  
+  .Partners .blog_section {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    border-radius: 25px;
+  
+  }
+  
+  
+  .Partners .owl-theme{
+    padding-top: 30px !important;
+  }
+  .Partners .blog_section .blog_content .blog_item:hover .blog_image img {
+    transform: scale(2.2);
+  }
+  .Partners .blog_section .blog_content .blog_item .blog_image {
+    overflow: hidden;
+    padding: 0p;
+   
+  }
+  .Partners .blog_section .pht {
+    width: 60% !important;
+    padding-top: 30px;
+    transition: transform 0.5s ease-in-out;
+
+  }
+  .Partners .blog_section .fb {
+    width: 60% !important;
+    padding-top: 20px;
+    transition: transform 0.5s ease-in-out;
+
+  }
+  .Partners .blog_section .blog_image .mt {
+    padding-bottom: 20px !important;
+  }
+  .Partners .blog_section .blog_image .lead {
+    padding-top: 30px !important;
+    /* padding-bottom: 30px !important; */
+  }
+  .blog_image .Elip{
+    width: 60% !important;
+    padding-top: 20px !important;
+    padding-left: 10px;
+
+  }
+  .Partners 
+  
+  .blog_section .blog_content .blog_item .blog_image span i {
+    position: absolute;
+    z-index: 2;
+    color: #fff;
+    font-size: 18px;
+    width: 38px;
+    height: 45px;
+    padding-top: 7px;
+    text-align: center;
+    right: 20px;
+    top: 0;
+    -webkit-clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 79%, 0 100%);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 79%, 0 100%);
+    background-color: #ff5e14;
+  }
+  .Partners .blog_section .blog_content .blog_item .blog_details {
+    padding: 25px 20px 30px 20px;
+  }
+  .Partners .blog_section .blog_content .blog_item .blog_details .blog_title h5 a {
+    color: #020d26;
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 25px;
+    line-height: 32px;
+    font-weight: 400;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+  .Partners .blog_section .blog_content .blog_item .blog_details .blog_title h5 a:hover {
+    color: #ff5e14;
+  }
+  .Partners .blog_section .blog_content .blog_item .blog_details ul {
+    padding: 0 3px 10px 0;
+    margin: 0;
+  }
+  .Partners .blog_section .blog_content .blog_item .blog_details ul li {
+    display: inline-block;
+    padding-right: 15px;
+    position: relative;
+    color: #7f7f7f;
+  }
+  .Partners .blog_section .blog_content .blog_item .blog_details ul li i {
+    padding-right: 7px;
+  }
+  .Partners .blog_section .blog_content .blog_item .blog_details p {
+    border-top: 1px solid #e5e5e5;
+    margin-top: 4px;
+    padding: 20px 0 4px;
+  }
+  .Partners .blog_section .blog_content .blog_item .blog_details a {
+    font-size: 16px;
+    display: inline-block;
+    color: #ff5e14;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .Partners .blog_section .blog_content .blog_item .blog_details a:hover {
+    color: #020d26;
+  }
+  .Partners .blog_section .blog_content .blog_item .blog_details a i {
+    vertical-align: middle;
+    font-size: 20px;
+  }
+  .Partners .blog_section .blog_content .owl-nav {
+    display: block;
+  }
+  
+  .Partners .blog_section .blog_content .owl-nav .owl-next {
+    position: absolute;
+    right: -50px;
+    top: 25%;
+    text-align: center;
+    z-index: 5;
+    width: 45px;
+    height: 45px;
+    font-size: 50px;
+    border-radius: 50%;
+    outline: 0;
+    color: black;
+    transition: all 0.3s;
+  }
+  
+
+
+
+
+/* EduTAMS 2 */
+
+  .Edutams2{
+    background-image: url(./Hero\ mobile.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+    width: 100%;
+    height: 70%;
+    background-color: #ced6c0;
+    /* margin-bottom: 100px; */
+}
+.Edutams2 .shape{
+  width: 40px;
+  height: 18px;
+  background: #7DB117; 
+}
+
+.Edutams2 .shape2{
+  width: 18px;
+  height: 18px;
+  background: #7DB117;
+}
+
+.Edutams2 h1{
+ font-family: 'Rubik', sans-serif;
+  font-size: 40px;
+  font-weight: 900;
+  text-align: left !important;
+  color: #000000;
+  margin-top: 10px;
+}
+
+.Edutams2 h5{
+ font-family: 'Rubik', sans-serif;
+font-style: normal;
+font-weight:600 !important;
+font-size: 22px;
+line-height: 2rem;
+}
+.Edutams2 button{
+  background: #7DB117;
+  box-shadow: 3px 3px 249px rgba(0, 0, 0, 0.25);
+  border-radius: 30px;
+  padding-top: 20px;
+  padding-bottom: 10px;
+  padding-right: 30px !important;
+  margin-top: 20px;
+}
+.Edutams2 .schoolManagement{
+  margin-left: 30px;
+  margin-top: 5px;
+}
+
+.Edutams2 .col-lg-7 img{
+  height: 90%;
+  width: 80%;
+  /* margin-top: 50px; */
+}
+
+.Edutams2 button a{
+ font-family: 'Rubik', sans-serif;
+  color: #ffff !important;
+  font-weight: 600 !important;
+}
+
+.Edutams2 h6{
+ font-family: 'Rubik', sans-serif;
+ font-weight: 600 !important;
+ font-size: 13px;
+ margin-top: 10px;
+ margin-left: 10px;
+}
+.Edutams2 button a{
+ margin: 40px 40px 40px 40px !important;
+
+}
+
+.Trusted2{
+  padding-left: 70px;
+  color: #73776c;
+  font-family: 'Rubik', sans-serif;
+ font-weight: 600 !important;
+ font-size: 20px;
+ position: relative;
+ bottom: -14px;
+ top: -100px;
+}
+.Company2 {
+position: relative;
+/* bottom: -50px; */
+/* top: -70px; */
+/* margin-top: -100px; */
+}
+.Company2 .row{
+  margin-top: -20px;
+  margin-left: 100px;
+  }
+.Company2 .image{
+  padding-left: 15%;
+  padding-top: 10px;
+}
+
+
+
+.Company2 .bg-style h2{
+  font-family: 'Rubik', sans-serif;
+  font-style: normal;
+  font-size: 37px;
+  font-weight: 900;
+  line-height: 2.5rem;
+  letter-spacing: -0.015em;
+  position: relative;
+  top: -30px;
+
+}
+
+.Company2 .bg-style{
+  margin-top: -90px;
+  margin-left: -200px !important;
+}
+
+.Company2 .bg-style span{
+  font-family: 'Rubik', sans-serif;
+  font-style: normal;
+  font-size: 37px;
+  font-weight: 900;
+  line-height: 2.5rem;
+  letter-spacing: -0.015em;
+  color: #7db117;
+}
+.Company2 .vectorArrow{
+  position: relative;
+  left: 100px;
+  bottom: 20px;
+  
+}
+
+
+
+.Company2 .Partners{
+  /* background-color: #e1e9d3; */
+  /* padding: 50px 200px 60px 10px; */
+  position: relative;
+  top: -50px;
+}
+
+.Company2 .Partners h2{
+  font-family: 'Rubik', sans-serif;
+  font-size: 45px;
+  color:#000000;
+  font-weight: 900;
+
+}
+
+.Company2 .Partners .blog_section {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  border-radius: 25px;
+
+}
+
+
+.Company2 .Partners .owl-theme{
+  padding-top: 30px !important;
+}
+.Company2 .Partners .blog_section .blog_content .blog_item:hover .blog_image img {
+  transform: scale(2.2);
+}
+.Company2 .Partners .blog_section .blog_content .blog_item .blog_image {
+  overflow: hidden;
+  padding: 0p;
+ 
+}
+.Company2 .Partners .blog_section .pht {
+  width: 60% !important;
+  padding-top: 30px;
+  transition: transform 0.5s ease-in-out;
+
+}
+.Company2 .Partners .blog_section .fb {
+  width: 60% !important;
+  padding-top: 20px;
+  transition: transform 0.5s ease-in-out;
+
+}
+.Company2 .Partners .blog_section .blog_image .mt {
+  padding-bottom: 20px !important;
+}
+.Company2 .Partners .blog_section .blog_image .lead {
+  padding-top: 30px !important;
+  /* padding-bottom: 30px !important; */
+}
+.Company2 .blog_image .Elip{
+  width: 60% !important;
+  padding-top: 20px !important;
+  padding-left: 10px;
+
+}
+
+.Company2 .blog_section .blog_content .blog_item .blog_image span i {
+  position: absolute;
+  z-index: 2;
+  color: #fff;
+  font-size: 18px;
+  width: 38px;
+  height: 45px;
+  padding-top: 7px;
+  text-align: center;
+  right: 20px;
+  top: 0;
+  -webkit-clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 79%, 0 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 79%, 0 100%);
+  background-color: #ff5e14;
+}
+.Company2 .Partners .blog_section .blog_content .blog_item .blog_details {
+  padding: 25px 20px 30px 20px;
+}
+.Company2 .Partners .blog_section .blog_content .blog_item .blog_details .blog_title h5 a {
+  color: #020d26;
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 25px;
+  line-height: 32px;
+  font-weight: 400;
+  transition: all 0.3s;
+  text-decoration: none;
+}
+.Company2 .Partners .blog_section .blog_content .blog_item .blog_details .blog_title h5 a:hover {
+  color: #ff5e14;
+}
+.Company2 .Partners .blog_section .blog_content .blog_item .blog_details ul {
+  padding: 0 3px 10px 0;
+  margin: 0;
+}
+.Company2 .Partners .blog_section .blog_content .blog_item .blog_details ul li {
+  display: inline-block;
+  padding-right: 15px;
+  position: relative;
+  color: #7f7f7f;
+}
+.Company2 .Partners .blog_section .blog_content .blog_item .blog_details ul li i {
+  padding-right: 7px;
+}
+.Company2 .Partners .blog_section .blog_content .blog_item .blog_details p {
+  border-top: 1px solid #e5e5e5;
+  margin-top: 4px;
+  padding: 20px 0 4px;
+}
+.Company2 .Partners .blog_section .blog_content .blog_item .blog_details a {
+  font-size: 16px;
+  display: inline-block;
+  color: #ff5e14;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+.Company2 .Partners .blog_section .blog_content .blog_item .blog_details a:hover {
+  color: #020d26;
+}
+.Company2 .Partners .blog_section .blog_content .blog_item .blog_details a i {
+  vertical-align: middle;
+  font-size: 20px;
+}
+.Company2 .Partners .blog_section .blog_content .owl-nav {
+  display: block;
+}
+
+.Company2 .Partners .blog_section .blog_content .owl-nav .owl-next {
+  position: absolute;
+  right: -50px;
+  top: 25%;
+  text-align: center;
+  z-index: 5;
+  width: 45px;
+  height: 45px;
+  font-size: 50px;
+  border-radius: 50%;
+  outline: 0;
+  color: black;
+  transition: all 0.3s;
+}
+
+  

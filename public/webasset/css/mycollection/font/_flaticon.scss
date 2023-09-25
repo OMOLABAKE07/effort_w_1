@@ -1,0 +1,90 @@
+    /*
+    Flaticon icon font: Flaticon
+    Creation date: 09/07/2020 15:19
+    */
+
+    @font-face {
+  font-family: "Flaticon";
+  src: url("./Flaticon.eot");
+  src: url("./Flaticon.eot?#iefix") format("embedded-opentype"),
+       url("./Flaticon.woff2") format("woff2"),
+       url("./Flaticon.woff") format("woff"),
+       url("./Flaticon.ttf") format("truetype"),
+       url("./Flaticon.svg#Flaticon") format("svg");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@media screen and (-webkit-min-device-pixel-ratio:0) {
+  @font-face {
+    font-family: "Flaticon";
+    src: url("./Flaticon.svg#Flaticon") format("svg");
+  }
+}
+
+    .fi:before{
+        display: inline-block;
+  font-family: "Flaticon";
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  line-height: 1;
+  text-decoration: inherit;
+  text-rendering: optimizeLegibility;
+  text-transform: none;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  font-smoothing: antialiased;
+    }
+
+    .flaticon-credit-card-payment:before { content: "\f100"; }
+.flaticon-wallet:before { content: "\f101"; }
+.flaticon-notebook:before { content: "\f102"; }
+.flaticon-background-check:before { content: "\f103"; }
+.flaticon-satisfaction:before { content: "\f104"; }
+.flaticon-immigration:before { content: "\f105"; }
+.flaticon-computer:before { content: "\f106"; }
+.flaticon-locked:before { content: "\f107"; }
+.flaticon-exam:before { content: "\f108"; }
+.flaticon-shield:before { content: "\f109"; }
+.flaticon-email:before { content: "\f10a"; }
+.flaticon-bus:before { content: "\f10b"; }
+.flaticon-bunk:before { content: "\f10c"; }
+.flaticon-analytics:before { content: "\f10d"; }
+.flaticon-man:before { content: "\f10e"; }
+.flaticon-manager:before { content: "\f10f"; }
+.flaticon-teacher:before { content: "\f110"; }
+.flaticon-parental-control:before { content: "\f111"; }
+.flaticon-graduated:before { content: "\f112"; }
+.flaticon-reading-book:before { content: "\f113"; }
+.flaticon-graduate:before { content: "\f114"; }
+.flaticon-school:before { content: "\f115"; }
+.flaticon-paper-plane:before { content: "\f116"; }
+.flaticon-online-learning:before { content: "\f117"; }
+.flaticon-education:before { content: "\f118"; }
+    
+    $font-Flaticon-credit-card-payment: "\f100";
+    $font-Flaticon-wallet: "\f101";
+    $font-Flaticon-notebook: "\f102";
+    $font-Flaticon-background-check: "\f103";
+    $font-Flaticon-satisfaction: "\f104";
+    $font-Flaticon-immigration: "\f105";
+    $font-Flaticon-computer: "\f106";
+    $font-Flaticon-locked: "\f107";
+    $font-Flaticon-exam: "\f108";
+    $font-Flaticon-shield: "\f109";
+    $font-Flaticon-email: "\f10a";
+    $font-Flaticon-bus: "\f10b";
+    $font-Flaticon-bunk: "\f10c";
+    $font-Flaticon-analytics: "\f10d";
+    $font-Flaticon-man: "\f10e";
+    $font-Flaticon-manager: "\f10f";
+    $font-Flaticon-teacher: "\f110";
+    $font-Flaticon-parental-control: "\f111";
+    $font-Flaticon-graduated: "\f112";
+    $font-Flaticon-reading-book: "\f113";
+    $font-Flaticon-graduate: "\f114";
+    $font-Flaticon-school: "\f115";
+    $font-Flaticon-paper-plane: "\f116";
+    $font-Flaticon-online-learning: "\f117";
+    $font-Flaticon-education: "\f118";

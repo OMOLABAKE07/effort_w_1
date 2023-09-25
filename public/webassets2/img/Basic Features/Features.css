@@ -1,0 +1,38 @@
+
+.basic-feature p{
+    font-size: 10px;
+    font-family: Georgia, 'Times New Roman', Times, serif !important;
+}
+
+.basic-feature .btn{
+    border-radius: 50px !important;
+    border: solid #acbd86 2px !important;
+    background-color: #e3ead8 !important;
+    width: 20%;
+}
+
+.basic-feature .bella{
+    color: #7eb018 !important;
+}
+.basic-feature .helio .bella{
+    font-size: 50px !important;
+}
+
+.basic-feature .musk{
+    padding-left: 50px !important;
+}
+
+.basic-feature .musk h6{
+    font-weight: 800;
+    font-family: 'Rubik', sans-serif;
+    font-style: normal;
+}
+.basic-feature .musk p{
+    font-weight: 700;
+    font-size: 11px;
+}
+
+.basic-feature .makrel{
+    text-align: center;
+}
+

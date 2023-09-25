@@ -1,0 +1,47 @@
+// // Fonts
+@import url('https://fonts.googleapis.com/css?family=Nunito');
+// // Variables
+// @import 'variables';
+// // Bootstrap
+// @import '~bootstrap/scss/bootstrap';
+@import '../assets/base.scss';
+
+.ql-align-center {
+    text-align: center !important;
+}
+
+.ql-align-right {
+    text-align: right !important;
+}
+
+.ql-align-left {
+    text-align: left !important;
+}
+
+.ql-align-justify {
+    text-align: justify !important;
+}
+
+/* width */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+    background: #888;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+.app-sidebar {
+    height: 100% !important;
+}
