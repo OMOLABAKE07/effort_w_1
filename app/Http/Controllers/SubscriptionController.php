@@ -159,7 +159,8 @@ class SubscriptionController extends Controller
         $checkSubscription = Subscription::where([
             'tenant_id' => $request->tenant_id,
             'session_id' => $request->session_id,
-            'term_id' => $request->term_id
+            'term_id' => $request->term_id,
+            'sub_school_id' => $this->subschid
         ])->first();
        
         if ($checkSubscription) {
