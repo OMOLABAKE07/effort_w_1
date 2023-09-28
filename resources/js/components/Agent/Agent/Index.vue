@@ -1,42 +1,25 @@
 <template>
   <div>
-    <page-title
-      :heading="heading"
-      :subheading="subheading"
-      :icon="icon"
-    ></page-title>
+    <page-title :heading="heading" :subheading="subheading" :icon="icon"></page-title>
     <div class="content">
       <div class="row">
         <div class="col-sm-12">
           <div class="card-hover-shadow-2x mb-3 card">
             <div class="card-header-tab card-header">
-              <div
-                class="card-header-title font-size-lg text-capitalize font-weight-normal"
-              >
+              <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
                 <i class="header-icon lnr-list icon-gradient bg-amy-crisp"></i>
                 All Agent
               </div>
 
-              <div
-                class="btn-actions-pane-right text-capitalize actions-icon-btn"
-              >
-                <b-dropdown
-                  toggle-class="btn-icon btn-icon-only"
-                  variant="link"
-                  right
-                  v-if="$page.auth.user.access_level != 3"
-                >
+              <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
+                <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right
+                  v-if="$page.auth.user.access_level != 3">
                   <span slot="button-content">
                     <font-awesome-icon icon="th" />
                   </span>
                   <div>
-                    <button
-                      type="button"
-                      tabindex="0"
-                      class="dropdown-item"
-                      v-if="agentHasPermission('add_agent')"
-                      @click="$bvModal.show('create-agent')"
-                    >
+                    <button type="button" tabindex="0" class="dropdown-item" v-if="agentHasPermission('add_agent')"
+                      @click="$bvModal.show('create-agent')">
                       <i class="dropdown-icon lnr-file-empty"></i>
                       <span>Register Agent</span>
                     </button>
@@ -52,25 +35,15 @@
                     <div class="input-group-prepend">
                       <span class="input-group-text">Agent Level</span>
                     </div>
-                    <select
-                      class="custom-select form-control"
-                      v-model="filter.level"
-                      @change="
-                        requery();
-                        getLga();
-                      "
-                    >
+                    <select class="custom-select form-control" v-model="filter.level" @change="
+                      requery();
+                    getLga();
+                    ">
                       <option value>-- Choose --</option>
-                      <option
-                        value="2"
-                        v-if="this.$page.auth.user.access_level <= 1"
-                      >
+                      <option value="2" v-if="this.$page.auth.user.access_level <= 1">
                         Level 2
                       </option>
-                      <option
-                        value="3"
-                        v-if="this.$page.auth.user.access_level <= 2"
-                      >
+                      <option value="3" v-if="this.$page.auth.user.access_level <= 2">
                         Level 3
                       </option>
                     </select>
@@ -91,20 +64,12 @@
                     <div class="input-group-prepend">
                       <span class="input-group-text">State</span>
                     </div>
-                    <select
-                      class="custom-select form-control"
-                      v-model="filter.state_id"
-                      @change="
-                        requery();
-                        getLga();
-                      "
-                    >
+                    <select class="custom-select form-control" v-model="filter.state_id" @change="
+                      requery();
+                    getLga();
+                    ">
                       <option value>-- Choose --</option>
-                      <option
-                        v-for="state in states"
-                        :key="state.id"
-                        :value="state.id"
-                      >
+                      <option v-for="state in states" :key="state.id" :value="state.id">
                         {{ state.stname }}
                       </option>
                     </select>
@@ -116,11 +81,7 @@
                       <span class="input-group-text">Lga</span>
                     </div>
 
-                    <select
-                      class="custom-select form-control"
-                      v-model="filter.lga_id"
-                      @change="requery()"
-                    >
+                    <select class="custom-select form-control" v-model="filter.lga_id" @change="requery()">
                       <option value>-- Choose --</option>
                       <option v-for="lga in lgas" :key="lga.id" :value="lga.id">
                         {{ lga.lganame }}
@@ -134,10 +95,7 @@
                     <div class="input-group-prepend">
                       <span class="input-group-text">Referer</span>
                     </div>
-                    <select
-                      class="custom-select form-control"
-                      v-model="filter.referer"
-                    >
+                    <select class="custom-select form-control" v-model="filter.referer">
                       <option value>Odeda</option>
                       <option>Yewa</option>
                     </select>
@@ -149,22 +107,13 @@
                     <div class="input-group-prepend">
                       <span class="input-group-text"> Agent Name</span>
                     </div>
-                    <input
-                      type="text"
-                      v-model="search"
-                      class="form-control"
-                      @keypress.enter="searchSchool()"
-                    />
+                    <input type="text" v-model="search" class="form-control" @keypress.enter="searchSchool()" />
                   </div>
                 </div>
               </div>
               <div class="scroll-area-lg">
                 <div class="table-responsive-sm">
-                  <VueElementLoading
-                    :active="loading"
-                    spinner="line-scale"
-                    color="var(--primary)"
-                  />
+                  <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
                   <table class="table table-sm table-bordered table-hover">
                     <thead>
                       <tr>
@@ -179,10 +128,7 @@
                       </tr>
                     </thead>
                     <tbody>
-                      <tr
-                        v-for="(agent, index) in filteredAgents"
-                        :key="agent.id"
-                      >
+                      <tr v-for="(agent, index) in filteredAgents" :key="agent.id">
                         <th scope="row">{{ index + 1 }}</th>
                         <td>
                           <ul class="list-group list-group-flush">
@@ -190,12 +136,7 @@
                               <div class="widget-content p-0">
                                 <div class="widget-content-wrapper">
                                   <div class="widget-content-left mr-3">
-                                    <img
-                                      width="40"
-                                      class="rounded"
-                                      :src="agent.image"
-                                      alt
-                                    />
+                                    <img width="40" class="rounded" :src="agent.image" alt />
                                   </div>
                                   <div class="widget-content-left">
                                     <div class="widget-heading">
@@ -206,17 +147,14 @@
                                     </div>
                                     <div class="widget-heading">
                                       <div class="widget-content-right">
-                                        <div
-                                          class="badge"
-                                          v-bind:class="{
-                                            'badge-success':
-                                              agent.access_level == 1,
-                                            'badge-warning':
-                                              agent.access_level == 2,
-                                            'badge-danger':
-                                              agent.access_level == 3,
-                                          }"
-                                        >
+                                        <div class="badge" v-bind:class="{
+                                          'badge-success':
+                                            agent.access_level == 1,
+                                          'badge-warning':
+                                            agent.access_level == 2,
+                                          'badge-danger':
+                                            agent.access_level == 3,
+                                        }">
                                           Level: {{ agent.access_level }}
                                         </div>
                                       </div>
@@ -247,12 +185,8 @@
                         </td>
                         <td>
                           <div class="pt-3">
-                            <button
-                              class="btn-shadow btn-wide btn btn-focus ml-1"
-                            >
-                              <div
-                                class="badge badge-dot badge-dot-lg badge-warning badge-pulse"
-                              >
+                            <button class="btn-shadow btn-wide btn btn-focus ml-1">
+                              <div class="badge badge-dot badge-dot-lg badge-warning badge-pulse">
                                 Badge
                               </div>
                               Schools: {{ agent.tenants.length }}
@@ -262,210 +196,119 @@
                         <td>
                           {{
                             agent.agent_gateway
-                              ? agent.agent_gateway.gateway.gateway_name
-                              : "NO GATEWAY"
+                            ? agent.agent_gateway.gateway.gateway_name
+                            : "NO GATEWAY"
                           }}
                         </td>
                         <td>
-                          <div
-                            id="agentcolor"
-                            :class="
-                              agent.bodycolor == 'null'
+                          <div id="agentcolor" :class="agent.bodycolor == 'null'
                                 ? 'bg-heavy-rain'
                                 : agent.bodycolor
-                            "
-                          >
-                            <div
-                              id="sidecolor"
-                              :class="
-                                agent.sidecolor == 'null'
-                                  ? 'bg-heavy-rain'
-                                  : agent.sidecolor
-                              "
-                            ></div>
-                            <div
-                              id="headcolor"
-                              :class="
-                                agent.headcolor == 'null'
-                                  ? 'bg-heavy-rain'
-                                  : agent.headcolor
-                              "
-                            ></div>
+                              ">
+                            <div id="sidecolor" :class="agent.sidecolor == 'null'
+                              ? 'bg-heavy-rain'
+                              : agent.sidecolor
+                              "></div>
+                            <div id="headcolor" :class="agent.headcolor == 'null'
+                              ? 'bg-heavy-rain'
+                              : agent.headcolor
+                              "></div>
                           </div>
                         </td>
                         <td v-if="$page.auth.user.access_level != 3">
-                          <div
-                            class="badge ml-2"
-                            v-bind:class="{
-                              'badge-success': agent.status == 'active',
-                              'badge-dark': agent.status == 'pending',
-                              'badge-danger': agent.status == 'inactive',
-                            }"
-                          >
+                          <div class="badge ml-2" v-bind:class="{
+                            'badge-success': agent.status == 'active',
+                            'badge-dark': agent.status == 'pending',
+                            'badge-danger': agent.status == 'inactive',
+                          }">
                             {{ agent.status }}
                           </div>
                         </td>
                         <td>
-                          <div
-                            class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                          >
-                            <b-dropdown
-                              toggle-class="btn-icon btn-icon-only"
-                              variant="link"
-                              right
-                            >
+                          <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
+                            <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
                               <span slot="button-content">
                                 <font-awesome-icon icon="th" />
                               </span>
                               <div>
-                                <button
-                                  type="button"
-                                  tabindex="0"
-                                  class="dropdown-item"
-                                  v-if="
-                                    $page.auth.user.access_level == 1 ||
-                                    $page.auth.user.access_level == 2
-                                  "
-                                  @click="
-                                    setCurrent(agent);
-                                    $bvModal.show('edit-agent');
-                                  "
-                                >
+                                <button type="button" tabindex="0" class="dropdown-item" v-if="$page.auth.user.access_level == 1 ||
+                                  $page.auth.user.access_level == 2
+                                  " @click="
+    setCurrent(agent);
+  $bvModal.show('edit-agent');
+  ">
                                   Update Agent Info
                                 </button>
-                                <button
-                                  type="button"
-                                  tabindex="0"
-                                  class="dropdown-item"
-                                  v-if="
-                                    $page.auth.user.access_level == 1 ||
-                                    $page.auth.user.access_level == 2
-                                  "
-                                  @click="
-                                    setCurrent(agent);
-                                    $bvModal.show('show-schools');
-                                  "
-                                >
+                                <button type="button" tabindex="0" class="dropdown-item" v-if="$page.auth.user.access_level == 1 ||
+                                  $page.auth.user.access_level == 2
+                                  " @click="
+    setCurrent(agent);
+  $bvModal.show('show-schools');
+  ">
                                   View Schools
                                 </button>
-                                <button
-                                  type="button"
-                                  tabindex="0"
-                                  class="dropdown-item"
-                                  v-if="$page.auth.user.access_level == 1"
-                                  @click="
+                                <button type="button" tabindex="0" class="dropdown-item"
+                                  v-if="$page.auth.user.access_level == 1" @click="
                                     setCurrent(agent);
-                                    $bvModal.show('agent-permission');
-                                  "
-                                >
+                                  $bvModal.show('agent-permission');
+                                  ">
                                   Manage Permission
                                 </button>
-                                <button
-                                  type="button"
-                                  tabindex="0"
-                                  class="dropdown-item"
-                                  v-if="
-                                    $page.auth.user.access_level == 1 ||
-                                    $page.auth.user.access_level == 2
-                                  "
-                                  @click="
-                                    setCurrent(agent);
-                                    $bvModal.show('edit-commission');
-                                  "
-                                >
+                                <button type="button" tabindex="0" class="dropdown-item" v-if="$page.auth.user.access_level == 1 ||
+                                  $page.auth.user.access_level == 2
+                                  " @click="
+    setCurrent(agent);
+  $bvModal.show('edit-commission');
+  ">
                                   Update Commission
                                 </button>
-                                <button
-                                  type="button"
-                                  tabindex="0"
-                                  class="dropdown-item"
-                                  v-if="$page.auth.user.access_level == 1"
-                                  @click="
+                                <button type="button" tabindex="0" class="dropdown-item"
+                                  v-if="$page.auth.user.access_level == 1" @click="
                                     setCurrent(agent);
-                                    $bvModal.show('manage-referer');
-                                  "
-                                >
+                                  $bvModal.show('manage-referer');
+                                  ">
                                   Manage Referral
                                 </button>
-                                <button
-                                  type="button"
-                                  tabindex="0"
-                                  class="dropdown-item"
-                                  v-if="
-                                    agent.status == 'inactive' &&
-                                    ($page.auth.user.access_level == 1 ||
-                                      $page.auth.user.access_level == 2) &&
-                                    agent.agent_gateway != null
-                                  "
-                                  @click="changeAgentStatus(agent, 'active')"
-                                >
+                                <button type="button" tabindex="0" class="dropdown-item" v-if="agent.status == 'inactive' &&
+                                  ($page.auth.user.access_level == 1 ||
+                                    $page.auth.user.access_level == 2) &&
+                                  agent.agent_gateway != null
+                                  " @click="changeAgentStatus(agent, 'active')">
                                   Activate
                                 </button>
 
-                                <button
-                                  @click="
-                                    setCurrent(agent);
-                                    $bvModal.show('gateway');
-                                  "
-                                  type="button"
-                                  tabindex="0"
-                                  class="dropdown-item"
-                                >
+                                <button @click="
+                                  setCurrent(agent);
+                                $bvModal.show('gateway');
+                                " type="button" tabindex="0" class="dropdown-item">
                                   Manage Payment Gateway
                                 </button>
 
-                                <button
-                                  type="button"
-                                  tabindex="0"
-                                  class="dropdown-item"
-                                  v-if="
-                                    agent.status == 'active' &&
-                                    ($page.auth.user.access_level == 1 ||
-                                      $page.auth.user.access_level == 2)
-                                  "
-                                  @click="changeAgentStatus(agent, 'inactive')"
-                                >
+                                <button type="button" tabindex="0" class="dropdown-item" v-if="agent.status == 'active' &&
+                                  ($page.auth.user.access_level == 1 ||
+                                    $page.auth.user.access_level == 2)
+                                  " @click="changeAgentStatus(agent, 'inactive')">
                                   Deactivate Agent
                                 </button>
 
-                                <inertia-link
-                                  :href="
-                                    $route('agent.agent.profile', {
-                                      id: agent.id,
-                                    })
-                                  "
-                                  method="get"
-                                  class="dropdown-item"
-                                  >View Agent Profile</inertia-link
-                                >
-                                <button
-                                  type="button"
-                                  tabindex="0"
-                                  class="dropdown-item"
-                                  v-if="
-                                    $page.auth.user.access_level == 1 ||
-                                    $page.auth.user.access_level == 2
-                                  "
-                                  @click="
-                                    setCurrent(agent);
-                                    $bvModal.show('change-color');
-                                  "
-                                >
+                                <inertia-link :href="$route('agent.agent.profile', {
+                                  id: agent.id,
+                                })
+                                  " method="get" class="dropdown-item">View Agent Profile</inertia-link>
+                                <button type="button" tabindex="0" class="dropdown-item" v-if="$page.auth.user.access_level == 1 ||
+                                  $page.auth.user.access_level == 2
+                                  " @click="
+    setCurrent(agent);
+  $bvModal.show('change-color');
+  ">
                                   Change Agent Colour Scheme
                                 </button>
-                                <button
-                                  type="button"
-                                  tabindex="0"
-                                  class="dropdown-item"
-                                  v-if="
-                                    agent.tenants.length == 0 &&
-                                    $page.auth.user.access_level == 1
-                                  "
-                                  @click="
-                                    setCurrent(agent);
-                                    deleteAgent(agent);
-                                  "
-                                >
+                                <button type="button" tabindex="0" class="dropdown-item" v-if="agent.tenants.length == 0 &&
+                                  $page.auth.user.access_level == 1
+                                  " @click="
+    setCurrent(agent);
+  deleteAgent(agent);
+  ">
                                   Delete Agent
                                 </button>
                               </div>
@@ -479,10 +322,7 @@
               </div>
             </div>
             <div class="d-block text-right card-footer">
-              <pagination
-                :links="agents.links"
-                v-on:fetchDataFrom="getNextPage($event)"
-              ></pagination>
+              <pagination :links="agents.links" v-on:fetchDataFrom="getNextPage($event)"></pagination>
             </div>
           </div>
         </div>
@@ -500,21 +340,12 @@
 
     <!-- Edit Agent modal  -->
     <b-modal id="edit-agent" size="lg" hide-footer title="Edit Agent">
-      <edit
-        :my_modal="this.$bvModal"
-        :agent="current_agent"
-        :states="this.states"
-      />
+      <edit :my_modal="this.$bvModal" :agent="current_agent" :states="this.states" />
     </b-modal>
     <!-- End Manage tenat domain modal -->
 
     <!-- Edit Agent modal  -->
-    <b-modal
-      size="md"
-      id="edit-commission"
-      hide-footer
-      :title="'Set Commission for' + ' ' + agent_name"
-    >
+    <b-modal size="md" id="edit-commission" hide-footer :title="'Set Commission for' + ' ' + agent_name">
       <commission :my_modal="this.$bvModal" :agent="current_agent" />
     </b-modal>
     <!-- End Manage tenat domain modal -->
@@ -526,27 +357,14 @@
     <!-- End Manage tenat domain modla -->
 
     <!-- Edit Agent modla  -->
-    <b-modal
-      id="manage-referer"
-      hide-footer
-      :title="'Manage Referer for ' + current_agent.org_name"
-    >
+    <b-modal id="manage-referer" hide-footer :title="'Manage Referer for ' + current_agent.org_name">
       <referer :my_modal="this.$bvModal" :agent="current_agent" />
     </b-modal>
     <!-- End Manage tenat domain modla -->
 
     <!-- Edit Agent colour scheme  -->
-    <b-modal
-      id="change-color"
-      hide-footer
-      size="lg"
-      :title="'Change Colour Scheme'"
-    >
-      <ChangeUserColor
-        :my_modal="this.$bvModal"
-        :user="current_agent"
-        :type="'agent'"
-      />
+    <b-modal id="change-color" hide-footer size="lg" :title="'Change Colour Scheme'">
+      <ChangeUserColor :my_modal="this.$bvModal" :user="current_agent" :type="'agent'" />
     </b-modal>
     <!-- End agent colour scheme -->
 
@@ -558,10 +376,7 @@
 
     <!-- gateway modal  -->
     <b-modal id="gateway" size="md" hide-footer title="Manage Gateway">
-      <TenantGateway
-        :my_modal="this.$bvModal"
-        :tenant_details="current_agent"
-      />
+      <TenantGateway :my_modal="this.$bvModal" :tenant_details="current_agent" />
     </b-modal>
     <!-- End gateway modal -->
   </div>
@@ -720,7 +535,7 @@ export default {
         .get(this.$route("app.states"))
         .then((res) => {
           this.states = res.data;
-          this.states= this.states.filter(el=>el.id !=27)
+          this.states = this.states.filter(el => el.id != 27)
         })
         .catch((err) => {
           swal("Error", this.getMessage("fetchStateError") + err, "error");
@@ -836,5 +651,4 @@ export default {
 };
 </script>
 
-<style scoped>
-</style>
+<style scoped></style>
