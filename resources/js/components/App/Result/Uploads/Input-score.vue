@@ -200,26 +200,16 @@ export default {
       if (!hasFilledCAScores && !hasFilledExamScore) {
 
         toastr.error("Please enter at least one CA score  the Exam score.");
-        // this.$swal({
-        //     icon: "warning",
-        //     title: "Delete Message",
-        //     text: "Are you sure you want to perform this operation?",
-        //     type: "warning",
-        //     // showCancelButton: true,
-        //     // confirmButtonText: "Yes Continue!",
-        //     // cancelButtonText: "Okay",
-        //     // cancelButtonColor: "#d92550",
-        //     showCloseButton: true,
-        //     showLoaderOnConfirm: true,
-        //   })
         return;
       }
 
 
       student.loading = true;
       const resultsData = {
-        students: this.students,
+        student: student,
         examScores: this.examScores,
+        progId: this.filter.progId,
+        sessTerm: this.filter.sessTermId,
       };
 
       this.loading = true;
@@ -227,10 +217,6 @@ export default {
       axios
         .post(
           this.$route("result.admin.manual.upload"),
-          {
-            progId: this.filter.progId,
-            sessTerm: this.filter.sessTermId,
-          },
           resultsData
         )
         .then((res) => {

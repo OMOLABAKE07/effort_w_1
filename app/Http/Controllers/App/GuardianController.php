@@ -101,7 +101,8 @@ class GuardianController extends Controller
                 ])
                 ->log('Created a new Parent at ' . $school_name);
         }
-        event(new ParentAnalyticsEvent($active_term));
+        // event(new ParentAnalyticsEvent($active_term));
+        parentAnalyticsreport($active_term);
 
         return response()->json(['parents' => $created_parent]);
     }
@@ -235,7 +236,8 @@ class GuardianController extends Controller
             ])
             ->log('Updated a Parent\'s details at ' . $school_name);
 
-            event(new ParentAnalyticsEvent($active_term));
+            // event(new ParentAnalyticsEvent($active_term));
+            parentAnalyticsreport($active_term);
 
         return true;
     }
@@ -274,7 +276,8 @@ class GuardianController extends Controller
             ])
             ->log('Deleted a Parent at ' . $school_name);
 
-        event(new ParentAnalyticsEvent($active_term));
+        // event(new ParentAnalyticsEvent($active_term));
+        parentAnalyticsreport($active_term);
         return true;
     }
 }

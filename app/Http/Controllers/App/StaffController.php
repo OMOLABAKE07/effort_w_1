@@ -164,7 +164,8 @@ class StaffController extends Controller
                 ->log('Created a new Staff at ' . $school_name);
         }
 
-        event(new TeacherAnalyticsEvent($activeSesTerm));
+        // event(new TeacherAnalyticsEvent($activeSesTerm));
+        teacherAnalyticsReport($activeSesTerm);
         return response()->json(['staffs' => $created_staff]);
     }
 
@@ -393,7 +394,8 @@ class StaffController extends Controller
             ])
             ->log('Updated a Staff details at ' . $school_name);
 
-            event(new TeacherAnalyticsEvent($activeSesTerm));
+            // event(new TeacherAnalyticsEvent($activeSesTerm));
+            teacherAnalyticsReport($activeSesTerm);
 
         return true;
     }
@@ -424,6 +426,7 @@ class StaffController extends Controller
     //  function to remove as staff a parent
     public function remove_staff_as_parent(Request $request)
     {
+        $activeSesTerm = getActiveTerm(Cookie::get('current_sub_school'));
         $school = School::select('*')->get();
 
         $school_name = $school[0]->sch_name;
@@ -444,7 +447,8 @@ class StaffController extends Controller
             ])
             ->log('Removed a Staff as Parent at ' . $school_name);
 
-            event(new TeacherAnalyticsEvent($activeSesTerm));
+            // event(new TeacherAnalyticsEvent($activeSesTerm));
+            teacherAnalyticsReport($activeSesTerm);
 
         return true;
     }
