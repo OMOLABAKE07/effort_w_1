@@ -63,32 +63,48 @@ class ResultUploadController extends Controller
         // check if filters are being selected
         if ($request->has('filters')) {
 
-        $allocation = DB::table('staff_subject as stf_subj')
-                            ->join('programmes as prog', 'prog.id', '=', 'stf_subj.programme_id')
-                            ->join('class_descriptions as cd', 'cd.id', '=', 'stf_subj.class_description_id')
-                            ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
-                            ->join('classes as c', 'c.id', '=', 'pc.class_id')
-                            ->join('divisions as d', 'c.division_id', '=', 'd.id')
-                            ->join('subjects as subj', 'subj.id', '=', 'stf_subj.subject_id')
-                            ->join('session_terms as st', 'st.id', '=', 'stf_subj.session_term_id')
-                            ->join('sessions as ss', 'ss.id', '=', 'st.session_id')
-                            ->join('terms as tm', 'tm.id', '=', 'st.term_id')
-                            ->leftJoin('results_publishes as rp', function($ljoin) {
-                                return $ljoin->on('rp.programme_class_id', 'pc.id')
-                                            ->on('rp.sub_school_id', 'st.sub_school_id')
-                                            ->on('rp.session_term_id', 'st.id');
-                            })
-                            ->select('stf_subj.id as id','stf_subj.class_description_id','c.class_name', 'c.id as class_id', 'cd.arm_name', 'stf_subj.teacher_submit',
-                                    'stf_subj.subject_id as subject_id', 'stf_subj.session_term_id', 'ss.sesname', 'tm.term_name', 'rp.id as result_publish_id',
-                                    'subj.subject_name', 'stf_subj.programme_id as prog_id', 'prog.prog_name', 'prog.prog_code', 'pc.id as class_prog_id')
-                            ->where(['d.sub_school_id'=> $this->subschid, 'stf_subj.session_term_id' => $request->input('filters.sessTermId'),
-                                    'stf_subj.programme_id' => $request->input('filters.progId')]);
+            $allocation = DB::table('staff_subject as stf_subj')
+                ->join('programmes as prog', 'prog.id', '=', 'stf_subj.programme_id')
+                ->join('class_descriptions as cd', 'cd.id', '=', 'stf_subj.class_description_id')
+                ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
+                ->join('classes as c', 'c.id', '=', 'pc.class_id')
+                ->join('divisions as d', 'c.division_id', '=', 'd.id')
+                ->join('subjects as subj', 'subj.id', '=', 'stf_subj.subject_id')
+                ->join('session_terms as st', 'st.id', '=', 'stf_subj.session_term_id')
+                ->join('sessions as ss', 'ss.id', '=', 'st.session_id')
+                ->join('terms as tm', 'tm.id', '=', 'st.term_id')
+                ->leftJoin('results_publishes as rp', function ($ljoin) {
+                    return $ljoin->on('rp.programme_class_id', 'pc.id')
+                        ->on('rp.sub_school_id', 'st.sub_school_id')
+                        ->on('rp.session_term_id', 'st.id');
+                })
+                ->select(
+                    'stf_subj.id as id',
+                    'stf_subj.class_description_id',
+                    'c.class_name',
+                    'c.id as class_id',
+                    'cd.arm_name',
+                    'stf_subj.teacher_submit',
+                    'stf_subj.subject_id as subject_id',
+                    'stf_subj.session_term_id',
+                    'ss.sesname',
+                    'tm.term_name',
+                    'rp.id as result_publish_id',
+                    'subj.subject_name',
+                    'stf_subj.programme_id as prog_id',
+                    'prog.prog_name',
+                    'prog.prog_code',
+                    'pc.id as class_prog_id'
+                )
+                ->where([
+                    'd.sub_school_id' => $this->subschid, 'stf_subj.session_term_id' => $request->input('filters.sessTermId'),
+                    'stf_subj.programme_id' => $request->input('filters.progId')
+                ]);
 
-        if($user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])){
-
-        }else if (($user->is_admin == null) && $user->hasRole('subject_teacher')){
-            $allocation->where(['stf_subj.user_id' => $user->id]);
-        }
+            if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])) {
+            } else if (($user->is_admin == null) && $user->hasRole('subject_teacher')) {
+                $allocation->where(['stf_subj.user_id' => $user->id]);
+            }
 
             // check if filter is by session term
             // if (!is_null($request->input('filters.sessTermId'))) {
@@ -116,24 +132,24 @@ class ResultUploadController extends Controller
         foreach ($allocation as $key => $al) {
             $class_desc_id = $al->class_description_id;
             $registered_count = DB::table('course_registration as cr')
-                                    ->join('student_registrations as sr', 'sr.id', '=', 'cr.student_reg_id')
-                                    ->where(['cr.subject_id' => $al->subject_id, 'sr.class_description_id' => $class_desc_id, 'cr.session_term_id' => $request->input('filters.sessTermId')])->count();
+                ->join('student_registrations as sr', 'sr.id', '=', 'cr.student_reg_id')
+                ->where(['cr.subject_id' => $al->subject_id, 'sr.class_description_id' => $class_desc_id, 'cr.session_term_id' => $request->input('filters.sessTermId')])->count();
             $registered_students = DB::table('course_registration as cr')
-                                    ->join('student_registrations as sr', 'sr.id', '=', 'cr.student_reg_id')
-                                    ->join('users as u', 'u.id', '=', 'cr.user_id')
-                                    ->select('cr.id as course_reg_id', 'u.id', 'u.fname', 'u.lname', 'u.mname', 'u.user_id', 'u.sex')
-                                    ->where(['cr.subject_id' => $al->subject_id, 'sr.class_description_id' => $class_desc_id, 'sr.session_term_id' => $request->input('filters.sessTermId')])
-                                    ->orderBy('u.lname')->get();
+                ->join('student_registrations as sr', 'sr.id', '=', 'cr.student_reg_id')
+                ->join('users as u', 'u.id', '=', 'cr.user_id')
+                ->select('cr.id as course_reg_id', 'u.id', 'u.fname', 'u.lname', 'u.mname', 'u.user_id', 'u.sex')
+                ->where(['cr.subject_id' => $al->subject_id, 'sr.class_description_id' => $class_desc_id, 'sr.session_term_id' => $request->input('filters.sessTermId')])
+                ->orderBy('u.lname')->get();
 
             $result = Result::join('course_registration as cr', 'results.course_reg_id', '=', 'cr.id')
-                            ->join('student_registrations as sr', 'sr.id', '=', 'cr.student_reg_id')
-                            ->select('results.*', 'sr.id as student_reg_id')
-                            ->where(['cr.subject_id' => $al->subject_id, 'sr.class_description_id' => $class_desc_id, 'results.session_term_id' => $request->input('filters.sessTermId')]);
+                ->join('student_registrations as sr', 'sr.id', '=', 'cr.student_reg_id')
+                ->select('results.*', 'sr.id as student_reg_id')
+                ->where(['cr.subject_id' => $al->subject_id, 'sr.class_description_id' => $class_desc_id, 'results.session_term_id' => $request->input('filters.sessTermId')]);
 
 
             $exam_result = Result::join('course_registration as cr', 'results.course_reg_id', '=', 'cr.id')
-                            ->join('student_registrations as sr', 'sr.id', '=', 'cr.student_reg_id')
-                            ->where(['cr.subject_id' => $al->subject_id, 'sr.class_description_id' => $class_desc_id, 'sr.session_term_id' => $request->input('filters.sessTermId')]);
+                ->join('student_registrations as sr', 'sr.id', '=', 'cr.student_reg_id')
+                ->where(['cr.subject_id' => $al->subject_id, 'sr.class_description_id' => $class_desc_id, 'sr.session_term_id' => $request->input('filters.sessTermId')]);
 
             $exam_upload_count = $exam_result->where('exam_score', '!=', null)->count();
 
@@ -142,7 +158,7 @@ class ResultUploadController extends Controller
             array_push(
                 $final_allocation,
                 [
-                    'id' => $al->id, 'class_description_id' => $class_desc_id, 'class_name' => $al->class_name, 'class_id' =>$al->class_id,
+                    'id' => $al->id, 'class_description_id' => $class_desc_id, 'class_name' => $al->class_name, 'class_id' => $al->class_id,
                     'arm_name' => $al->arm_name, 'subject_id' => $al->subject_id, 'session_term_id' => $al->session_term_id,
                     'sesname' => $al->sesname, 'term_name' => $al->term_name, 'subject_name' => $al->subject_name,
                     'prog_id' => $al->prog_id, 'prog_name' => $al->prog_name, 'prog_code' => $al->prog_code,
@@ -158,7 +174,8 @@ class ResultUploadController extends Controller
     }
 
     //  function to get registered students
-    public function get_registered_students(Request $request){
+    public function get_registered_students(Request $request)
+    {
         $class_desc_id = $request->classId;
         $type = $request->data;
         $prog_id = $request->progId;
@@ -167,50 +184,56 @@ class ResultUploadController extends Controller
         $active_session_term_id = $sess_term->id;
 
         $registered_students = DB::table('course_registration as cr')
-                                    ->join('student_registrations as sr', 'sr.id', '=', 'cr.student_reg_id')
-                                    ->join('session_terms as st', 'st.id', 'cr.session_term_id')
-                                    ->join('users as u', 'u.id', '=', 'cr.user_id')
-                                    ->select('cr.id as course_reg_id', 'u.id', 'u.fname', 'u.lname', 'u.mname', 'u.user_id', 'u.sex')
-                                    ->where(['cr.subject_id' => $subject_id, 'sr.class_description_id' => $class_desc_id,
-                                            'cr.session_term_id' => $active_session_term_id, 'st.sub_school_id' => $this->subschid])
-                                    ->orderBy('u.lname');
+            ->join('student_registrations as sr', 'sr.id', '=', 'cr.student_reg_id')
+            ->join('session_terms as st', 'st.id', 'cr.session_term_id')
+            ->join('users as u', 'u.id', '=', 'cr.user_id')
+            ->select('cr.id as course_reg_id', 'u.id', 'u.fname', 'u.lname', 'u.mname', 'u.user_id', 'u.sex')
+            ->where([
+                'cr.subject_id' => $subject_id, 'sr.class_description_id' => $class_desc_id,
+                'cr.session_term_id' => $active_session_term_id, 'st.sub_school_id' => $this->subschid
+            ])
+            ->orderBy('u.lname');
 
-        if($type == 'exam'){
+        if ($type == 'exam') {
             return $registered_students->whereNotIn('cr.id', DB::table('results as res')->where('res.session_term_id', $active_session_term_id)
-                                        ->pluck('res.course_reg_id')->toArray())
-                                        ->orWhereIn('cr.id', DB::table('results as res')
-                                            ->join('course_registration as cr', 'cr.id', 'res.course_reg_id')
-                                            ->join('student_registrations as sr', 'sr.id', '=', 'cr.student_reg_id')
-                                            ->where(['res.session_term_id' => $active_session_term_id, 'exam_score' => null,
-                                                    'cr.subject_id' => $subject_id, 'sr.class_description_id' => $class_desc_id])
-                                            ->pluck('res.course_reg_id')->toArray())
-                                        ->get();
+                ->pluck('res.course_reg_id')->toArray())
+                ->orWhereIn('cr.id', DB::table('results as res')
+                    ->join('course_registration as cr', 'cr.id', 'res.course_reg_id')
+                    ->join('student_registrations as sr', 'sr.id', '=', 'cr.student_reg_id')
+                    ->where([
+                        'res.session_term_id' => $active_session_term_id, 'exam_score' => null,
+                        'cr.subject_id' => $subject_id, 'sr.class_description_id' => $class_desc_id
+                    ])
+                    ->pluck('res.course_reg_id')->toArray())
+                ->get();
         } else {
             //$query = Result::whereJsonContains('ca->ca1->entities->entity1->score', 12)->get();DB::table('results as res')
             $query =    Result::join('course_registration as cr', 'cr.id', 'results.course_reg_id')
-                        ->join('student_registrations as sr', 'sr.id', '=', 'cr.student_reg_id')
-                        ->where(['results.session_term_id' => $active_session_term_id, 'cr.subject_id' => $subject_id,
-                                'sr.class_description_id' => $class_desc_id])->get();
+                ->join('student_registrations as sr', 'sr.id', '=', 'cr.student_reg_id')
+                ->where([
+                    'results.session_term_id' => $active_session_term_id, 'cr.subject_id' => $subject_id,
+                    'sr.class_description_id' => $class_desc_id
+                ])->get();
 
             $student_without_ca = [];
-            foreach($query as $key => $value){
+            foreach ($query as $key => $value) {
                 $ca = Json_decode($value->ca, true);
                 $status = [];
-                foreach($ca[$type]['entities'] as $key => $ent){
-                    if(isset($ent['score'])){
+                foreach ($ca[$type]['entities'] as $key => $ent) {
+                    if (isset($ent['score'])) {
                         array_push($status, true);
-                    }else {
+                    } else {
                         array_push($status, false);
                     }
                 }
-                if(in_array(false, $status)){
+                if (in_array(false, $status)) {
                     array_push($student_without_ca, $value->course_reg_id);
                 }
             }
             return $registered_students->whereNotIn('cr.id', DB::table('results as res')->where('res.session_term_id', $active_session_term_id)
-                                        ->pluck('res.course_reg_id')->toArray())
-                                        ->orWhereIn('cr.id', $student_without_ca)
-                                        ->get();
+                ->pluck('res.course_reg_id')->toArray())
+                ->orWhereIn('cr.id', $student_without_ca)
+                ->get();
         }
     }
 
@@ -221,19 +244,21 @@ class ResultUploadController extends Controller
         $sess_term = getActiveTerm($this->subschid);
         $active_session_term_id = $sess_term->id;
 
-        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])){
+        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])) {
             $programme = Programme::join('divisions as d', 'programmes.division_id', '=', 'd.id')
-                                    ->select('programmes.*')
-                                    ->where('d.sub_school_id', $this->subschid)->get();
-        }else if (($user->is_admin == null) && $user->hasRole('subject_teacher')){
+                ->select('programmes.*')
+                ->where('d.sub_school_id', $this->subschid)->get();
+        } else if (($user->is_admin == null) && $user->hasRole('subject_teacher')) {
             $teacher_id = $user->id;
             $programme = DB::table('staff_subject as stf_subj')
-                    ->join('programmes as prog', 'prog.id', '=', 'stf_subj.programme_id')
-                    ->join('divisions as d', 'prog.division_id', '=', 'd.id')
-                    ->select('prog.*')
-                    ->where(['stf_subj.user_id' => $teacher_id,
-                            'stf_subj.session_term_id' => $active_session_term_id,
-                            'd.sub_school_id' => $this->subschid])->distinct()->get();
+                ->join('programmes as prog', 'prog.id', '=', 'stf_subj.programme_id')
+                ->join('divisions as d', 'prog.division_id', '=', 'd.id')
+                ->select('prog.*')
+                ->where([
+                    'stf_subj.user_id' => $teacher_id,
+                    'stf_subj.session_term_id' => $active_session_term_id,
+                    'd.sub_school_id' => $this->subschid
+                ])->distinct()->get();
         }
         return $programme;
     }
@@ -247,31 +272,32 @@ class ResultUploadController extends Controller
 
 
         $programme = Programme::join('divisions as d', 'programmes.division_id', '=', 'd.id')
-                                ->select('programmes.*')
-                                ->where('d.sub_school_id', $this->subschid)->get();
+            ->select('programmes.*')
+            ->where('d.sub_school_id', $this->subschid)->get();
 
 
-        if($user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])){
+        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])) {
             $classes = DB::table('class_descriptions as cd')
-                            // ->join('classes as c', 'c.id', '=', 'cd.class_id')
-                            ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
-                            ->join('classes as c', 'c.id', '=', 'pc.class_id')
-                            ->join('divisions as d', 'c.division_id', '=', 'd.id')
-                            ->select('cd.id as class_description_id','c.class_name', 'cd.arm_name')
-                            ->where(['d.sub_school_id' => $this->subschid])->orderBy('c.class_name')->get();
+                // ->join('classes as c', 'c.id', '=', 'cd.class_id')
+                ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
+                ->join('classes as c', 'c.id', '=', 'pc.class_id')
+                ->join('divisions as d', 'c.division_id', '=', 'd.id')
+                ->select('cd.id as class_description_id', 'c.class_name', 'cd.arm_name')
+                ->where(['d.sub_school_id' => $this->subschid])->orderBy('c.class_name')->get();
+        } else if (($user->is_admin == null) && $user->hasRole('subject_teacher')) {
 
-            }else if (($user->is_admin == null) && $user->hasRole('subject_teacher')){
-
-                $teacher_id = $user->id;
-                $classes = DB::table('class_teachers as ct')
-                            ->join('class_descriptions as cd', 'cd.id', '=', 'ct.class_description_id')
-                            // ->join('classes as c', 'c.id', '=', 'cd.class_id')
-                            ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
-                            ->join('classes as c', 'c.id', '=', 'pc.class_id')
-                            ->join('divisions as d', 'c.division_id', '=', 'd.id')
-                            ->where(['ct.user_id' => $teacher_id,
-                                'ct.session_term_id' => $active_session_term_id,
-                                'd.sub_school_id' => $this->subschid])->distinct()->get();
+            $teacher_id = $user->id;
+            $classes = DB::table('class_teachers as ct')
+                ->join('class_descriptions as cd', 'cd.id', '=', 'ct.class_description_id')
+                // ->join('classes as c', 'c.id', '=', 'cd.class_id')
+                ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
+                ->join('classes as c', 'c.id', '=', 'pc.class_id')
+                ->join('divisions as d', 'c.division_id', '=', 'd.id')
+                ->where([
+                    'ct.user_id' => $teacher_id,
+                    'ct.session_term_id' => $active_session_term_id,
+                    'd.sub_school_id' => $this->subschid
+                ])->distinct()->get();
         }
         return $classes;
     }
@@ -281,15 +307,15 @@ class ResultUploadController extends Controller
     {
         // dd(234);
         $classes = DB::table('class_descriptions as cd')
-                            ->join('program_class as pcc', 'pcc.class_id', 'cd.class_id')
-                            ->join('programme_subject as ps', 'ps.programme_id', 'pcc.program_id')
-                            ->join('subjects as s', 's.id', '=', 'ps.subject_id')
-                            ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
-                            ->join('classes as c', 'c.id', '=', 'pc.class_id')
-                            ->join('divisions as d', 'c.division_id', '=', 'd.id')
-                            ->select('s.id as subject_id','s.subject_name', 's.subject_code')
-                            ->where(['d.sub_school_id'=> $this->subschid, 'cd.id'=> $request->id])
-                            ->groupBy(['s.id', 's.subject_name', 's.subject_code'])->get();
+            ->join('program_class as pcc', 'pcc.class_id', 'cd.class_id')
+            ->join('programme_subject as ps', 'ps.programme_id', 'pcc.program_id')
+            ->join('subjects as s', 's.id', '=', 'ps.subject_id')
+            ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
+            ->join('classes as c', 'c.id', '=', 'pc.class_id')
+            ->join('divisions as d', 'c.division_id', '=', 'd.id')
+            ->select('s.id as subject_id', 's.subject_name', 's.subject_code')
+            ->where(['d.sub_school_id' => $this->subschid, 'cd.id' => $request->id])
+            ->groupBy(['s.id', 's.subject_name', 's.subject_code'])->get();
         return $classes;
     }
 
@@ -302,29 +328,30 @@ class ResultUploadController extends Controller
         $prog_id = $request->progId;
 
 
-        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])){
+        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])) {
             $classes = DB::table('program_class as pc')
-                            ->join('class_descriptions as cd', 'cd.program_class_id', '=', 'pc.id')
-                            ->join('classes as c', 'c.id', '=', 'pc.class_id')
-                            ->join('divisions as d', 'c.division_id', '=', 'd.id')
-                            ->select('cd.id as class_description_id','c.class_name', 'cd.arm_name','c.id as cID')
-                            ->where(['pc.program_id' => $prog_id, 'd.sub_school_id' => $this->subschid])->orderBy('c.class_name')->get();
-
-        }else if (($user->is_admin == null) && $user->hasRole('subject_teacher')){
+                ->join('class_descriptions as cd', 'cd.program_class_id', '=', 'pc.id')
+                ->join('classes as c', 'c.id', '=', 'pc.class_id')
+                ->join('divisions as d', 'c.division_id', '=', 'd.id')
+                ->select('cd.id as class_description_id', 'c.class_name', 'cd.arm_name', 'c.id as cID')
+                ->where(['pc.program_id' => $prog_id, 'd.sub_school_id' => $this->subschid])->orderBy('c.class_name')->get();
+        } else if (($user->is_admin == null) && $user->hasRole('subject_teacher')) {
 
             $teacher_id = $user->id;
 
             $classes = DB::table('staff_subject as stf_subj')
-                            ->join('class_descriptions as cd', 'cd.id', '=', 'stf_subj.class_description_id')
-                            ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
-                            ->join('classes as c', 'c.id', '=', 'pc.class_id')
-                            ->join('divisions', 'c.division_id', '=', 'divisions.id')
-                            ->select('stf_subj.class_description_id', 'c.class_name', 'cd.arm_name')
-                            ->where(['stf_subj.user_id' => $teacher_id,
-                                    'divisions.sub_school_id' => $this->subschid,
-                                    'stf_subj.session_term_id' => $active_session_term_id,
-                                    'stf_subj.programme_id' => $prog_id])->distinct()->orderBy('c.class_name')->get();
-                // dd($classes);
+                ->join('class_descriptions as cd', 'cd.id', '=', 'stf_subj.class_description_id')
+                ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
+                ->join('classes as c', 'c.id', '=', 'pc.class_id')
+                ->join('divisions', 'c.division_id', '=', 'divisions.id')
+                ->select('stf_subj.class_description_id', 'c.class_name', 'cd.arm_name')
+                ->where([
+                    'stf_subj.user_id' => $teacher_id,
+                    'divisions.sub_school_id' => $this->subschid,
+                    'stf_subj.session_term_id' => $active_session_term_id,
+                    'stf_subj.programme_id' => $prog_id
+                ])->distinct()->orderBy('c.class_name')->get();
+            // dd($classes);
         }
         return $classes;
     }
@@ -337,39 +364,41 @@ class ResultUploadController extends Controller
         $prog_id = $request->progId;
 
 
-        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])){
+        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])) {
             $classes = DB::table('program_class as pc')
-                            // ->join('class_descriptions as cd', 'cd.class_id', '=', 'pc.class_id')
-                            ->join('classes as c', 'c.id', '=', 'pc.class_id')
-                            ->join('divisions as d', 'c.division_id', '=', 'd.id')
-                            ->select('c.*')
-                            ->where(['pc.program_id' => $prog_id, 'd.sub_school_id' => $this->subschid])->orderBy('c.class_name')->get();
-
-        }else if (($user->is_admin == null) && $user->hasRole('subject_teacher')){
+                // ->join('class_descriptions as cd', 'cd.class_id', '=', 'pc.class_id')
+                ->join('classes as c', 'c.id', '=', 'pc.class_id')
+                ->join('divisions as d', 'c.division_id', '=', 'd.id')
+                ->select('c.*')
+                ->where(['pc.program_id' => $prog_id, 'd.sub_school_id' => $this->subschid])->orderBy('c.class_name')->get();
+        } else if (($user->is_admin == null) && $user->hasRole('subject_teacher')) {
             $teacher_id = $user->id;
             $classes = DB::table('staff_subject as stf_subj')
-                    ->join('class_descriptions', 'class_descriptions.id', '=', 'stf_subj.class_description_id')
-                    ->join('program_class as pc', 'pc.id', 'class_descriptions.program_class_id')
-                    ->join('classes', 'classes.id', '=', 'pc.class_id')
-                    ->join('divisions', 'classes.division_id', '=', 'divisions.id')
-                    ->select('classes.*')
-                    ->where(['stf_subj.user_id' => $teacher_id,
-                            'divisions.sub_school_id' => $this->subschid,
-                            'stf_subj.session_term_id' => $active_session_term_id,
-                            'stf_subj.programme_id' => $prog_id])->distinct()->orderBy('classes.class_name')->get();
-        }
-        else if (($user->is_admin == null) && $user->hasRole('classteacher')){
+                ->join('class_descriptions', 'class_descriptions.id', '=', 'stf_subj.class_description_id')
+                ->join('program_class as pc', 'pc.id', 'class_descriptions.program_class_id')
+                ->join('classes', 'classes.id', '=', 'pc.class_id')
+                ->join('divisions', 'classes.division_id', '=', 'divisions.id')
+                ->select('classes.*')
+                ->where([
+                    'stf_subj.user_id' => $teacher_id,
+                    'divisions.sub_school_id' => $this->subschid,
+                    'stf_subj.session_term_id' => $active_session_term_id,
+                    'stf_subj.programme_id' => $prog_id
+                ])->distinct()->orderBy('classes.class_name')->get();
+        } else if (($user->is_admin == null) && $user->hasRole('classteacher')) {
             $teacher_id = $user->id;
             $classes = DB::table('class_teachers as ct')
-                    ->join('class_descriptions', 'class_descriptions.id', '=', 'ct.class_description_id')
-                    ->join('program_class as pc', 'pc.id', 'class_descriptions.program_class_id')
-                    ->join('classes', 'classes.id', '=', 'pc.class_id')
-                    ->join('divisions', 'classes.division_id', '=', 'divisions.id')
-                    ->select('classes.*')
-                    ->where(['ct.user_id' => $teacher_id,
-                            'divisions.sub_school_id' => $this->subschid,
-                            'ct.session_term_id' => $active_session_term_id,
-                            'pc.program_id' => $prog_id])->distinct()->orderBy('classes.class_name')->get();
+                ->join('class_descriptions', 'class_descriptions.id', '=', 'ct.class_description_id')
+                ->join('program_class as pc', 'pc.id', 'class_descriptions.program_class_id')
+                ->join('classes', 'classes.id', '=', 'pc.class_id')
+                ->join('divisions', 'classes.division_id', '=', 'divisions.id')
+                ->select('classes.*')
+                ->where([
+                    'ct.user_id' => $teacher_id,
+                    'divisions.sub_school_id' => $this->subschid,
+                    'ct.session_term_id' => $active_session_term_id,
+                    'pc.program_id' => $prog_id
+                ])->distinct()->orderBy('classes.class_name')->get();
         }
         // get  all student in the class
         // StudentRegistration::join('class_descriptions as cd', 'cd.id', 'student_registrations.class_description_id')
@@ -387,36 +416,50 @@ class ResultUploadController extends Controller
         $active_session_term_id = $sess_term->id;
 
 
-        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])){
+        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])) {
             $subjects = DB::table('class_descriptions as cd')
-                        // ->join('program_class as pc', 'pc.class_id', '=', 'cd.class_id')
-                        ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
-                        ->join('programme_subject as ps', 'ps.programme_id', '=', 'pc.program_id')
-                        ->join('subjects as subj', 'subj.id', '=', 'ps.subject_id')
-                        // ->join('classes as c', 'c.id', '=', 'cd.class_id')
-                        ->join('classes as c', 'c.id', '=', 'pc.class_id')
-                        ->join('divisions as d', 'c.division_id', '=', 'd.id')
-                        ->select('subj.id as subject_id', 'subj.subject_name', 'cd.id as class_description_id',
-                                'c.class_name', 'cd.arm_name')
-                        ->where(['d.sub_school_id'=> $this->subschid,
-                                'cd.id' => $class_desc_id,
-                                'ps.programme_id' => $prog_id])->orderBy('subj.subject_name')->get();
-        }else if (($user->is_admin == null) && $user->hasRole('subject_teacher')){
-            $teacher_id =$user->id;
+                // ->join('program_class as pc', 'pc.class_id', '=', 'cd.class_id')
+                ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
+                ->join('programme_subject as ps', 'ps.programme_id', '=', 'pc.program_id')
+                ->join('subjects as subj', 'subj.id', '=', 'ps.subject_id')
+                // ->join('classes as c', 'c.id', '=', 'cd.class_id')
+                ->join('classes as c', 'c.id', '=', 'pc.class_id')
+                ->join('divisions as d', 'c.division_id', '=', 'd.id')
+                ->select(
+                    'subj.id as subject_id',
+                    'subj.subject_name',
+                    'cd.id as class_description_id',
+                    'c.class_name',
+                    'cd.arm_name'
+                )
+                ->where([
+                    'd.sub_school_id' => $this->subschid,
+                    'cd.id' => $class_desc_id,
+                    'ps.programme_id' => $prog_id
+                ])->orderBy('subj.subject_name')->get();
+        } else if (($user->is_admin == null) && $user->hasRole('subject_teacher')) {
+            $teacher_id = $user->id;
             $subjects = DB::table('staff_subject as stf_subj')
-                            ->join('subjects as subj', 'subj.id', '=', 'stf_subj.subject_id')
-                            ->join('class_descriptions as cd', 'cd.id', '=', 'stf_subj.class_description_id')
-                            // ->join('classes as c', 'c.id', '=', 'cd.class_id')
-                            ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
-                            ->join('classes as c', 'c.id', '=', 'pc.class_id')
-                            ->join('divisions as d', 'c.division_id', '=', 'd.id')
-                            ->select('subj.id as subject_id', 'subj.subject_name', 'cd.id as class_description_id',
-                                'c.class_name', 'cd.arm_name')
-                    ->where(['stf_subj.user_id' => $teacher_id,
-                            'd.sub_school_id' => $this->subschid,
-                            'stf_subj.session_term_id' => $active_session_term_id,
-                            'stf_subj.programme_id' => $prog_id,
-                            'stf_subj.class_description_id' => $class_desc_id])->get();
+                ->join('subjects as subj', 'subj.id', '=', 'stf_subj.subject_id')
+                ->join('class_descriptions as cd', 'cd.id', '=', 'stf_subj.class_description_id')
+                // ->join('classes as c', 'c.id', '=', 'cd.class_id')
+                ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
+                ->join('classes as c', 'c.id', '=', 'pc.class_id')
+                ->join('divisions as d', 'c.division_id', '=', 'd.id')
+                ->select(
+                    'subj.id as subject_id',
+                    'subj.subject_name',
+                    'cd.id as class_description_id',
+                    'c.class_name',
+                    'cd.arm_name'
+                )
+                ->where([
+                    'stf_subj.user_id' => $teacher_id,
+                    'd.sub_school_id' => $this->subschid,
+                    'stf_subj.session_term_id' => $active_session_term_id,
+                    'stf_subj.programme_id' => $prog_id,
+                    'stf_subj.class_description_id' => $class_desc_id
+                ])->get();
         }
         return $subjects;
     }
@@ -434,25 +477,25 @@ class ResultUploadController extends Controller
         $ca_breakdown = new CaBreakdownController();
 
         $marks = DB::table('result_marks_configurations as rm')
-                            ->join('divisions as d', 'rm.division_id', '=', 'd.id')
-                            ->join('programmes as prog', 'prog.division_id', '=', 'd.id')
-                            ->where(['rm.session_term_id' => $inputsesterm, 'prog.id' => $prog_id])->first();
-        $marksConfig = ["C.A (".$marks->ca_max_score.")", "Exam (".$marks->exam_max_score.")", "Total (".($marks->exam_max_score+$marks->ca_max_score).")", "grade"];
+            ->join('divisions as d', 'rm.division_id', '=', 'd.id')
+            ->join('programmes as prog', 'prog.division_id', '=', 'd.id')
+            ->where(['rm.session_term_id' => $inputsesterm, 'prog.id' => $prog_id])->first();
+        $marksConfig = ["C.A (" . $marks->ca_max_score . ")", "Exam (" . $marks->exam_max_score . ")", "Total (" . ($marks->exam_max_score + $marks->ca_max_score) . ")", "grade"];
 
-        $obtainable_total = $marks->exam_max_score+$marks->ca_max_score;
+        $obtainable_total = $marks->exam_max_score + $marks->ca_max_score;
 
-        $subjects = Subject::whereHas('programmes.classes', function(Builder $query) use ($class_id){
-                        $query->where('classes.id', $class_id);
-                    })->with(['subjectRegistrations' => function ($query) use ($inputsesterm){
-                        $query->where('course_registration.session_term_id', $inputsesterm)->with('result');
-                    }], 'subjectRegistrations.user')->get()->toArray();
+        $subjects = Subject::whereHas('programmes.classes', function (Builder $query) use ($class_id) {
+            $query->where('classes.id', $class_id);
+        })->with(['subjectRegistrations' => function ($query) use ($inputsesterm) {
+            $query->where('course_registration.session_term_id', $inputsesterm)->with('result');
+        }], 'subjectRegistrations.user')->get()->toArray();
 
         foreach ($subjects as $key => $s) {
             $subjects[$key]['marksConfig'] = $marksConfig;
             $subjects[$key]['obtainableScore'] = $obtainable_total;
 
             foreach ($s['subject_registrations'] as $Subkey => $subjReg) {
-                if($subjReg['result'] != null){
+                if ($subjReg['result'] != null) {
 
                     $subjects[$key]['subject_registrations'][$Subkey]['result']['ca_score'] = 0;
                     $ca = json_decode($subjReg['result']['ca'], true);
@@ -460,17 +503,16 @@ class ResultUploadController extends Controller
                         $subjects[$key]['subject_registrations'][$Subkey]['result']['ca_score'] += $ca_breakdown->calculateAllCa($val);
                     }
                     $ca = $subjects[$key]['subject_registrations'][$Subkey]['result']['ca_score'];
-                    $subjects[$key]['subject_registrations'][$Subkey]['result']['gradeRep'] = $this->getGrade(round($subjReg['result']['exam_score']+$ca, 2));
-                    $subjects[$key]['subject_registrations'][$Subkey]['result']['totalScore'] = round($subjReg['result']['exam_score']+$ca, 2);
+                    $subjects[$key]['subject_registrations'][$Subkey]['result']['gradeRep'] = $this->getGrade(round($subjReg['result']['exam_score'] + $ca, 2));
+                    $subjects[$key]['subject_registrations'][$Subkey]['result']['totalScore'] = round($subjReg['result']['exam_score'] + $ca, 2);
                 }
             }
-
         }
 
-        $registration =StudentRegistration::where('session_term_id', $inputsesterm)->whereHas('class_description.myClass.myClass', function(Builder $query) use ($class_id){
+        $registration = StudentRegistration::where('session_term_id', $inputsesterm)->whereHas('class_description.myClass.myClass', function (Builder $query) use ($class_id) {
             $query->where('id', $class_id);
         })->join('users as u', 'u.id', 'student_registrations.user_id')
-        ->select('student_registrations.*', 'u.fname', 'u.lname', 'u.mname', 'u.sex')->orderBy('u.lname')->get();
+            ->select('student_registrations.*', 'u.fname', 'u.lname', 'u.mname', 'u.sex')->orderBy('u.lname')->get();
         return response()->json(['subject' => $subjects, 'marks' => $marksConfig, 'registration' => $registration]);
     }
 
@@ -483,7 +525,7 @@ class ResultUploadController extends Controller
         $registration = $request->registration;
         $subschid = Cookie::get('current_sub_school');                                      //  get current subschool Id
         $ses_term = getActiveTerm($subschid);
-        $ses_term_name = $ses_term->session->sesname.' - '.$ses_term->term->term_name;      //  get the session-term name from session and term
+        $ses_term_name = $ses_term->session->sesname . ' - ' . $ses_term->term->term_name;      //  get the session-term name from session and term
         $ses_term_id = $ses_term->id;                                                       //  get session-term Id
         $subschoolname = SubSchool::where('id', $subschid)->first()->sub_sch_name;          //  get subschool name
         $subschoolTitle = SubSchool::where('id', $subschid)->first()->sub_sch_title;        //  get subschool title
@@ -517,14 +559,14 @@ class ResultUploadController extends Controller
 
         //  set workbook metadata
         $spreadsheet->getProperties()
-                    ->setCreator($subschoolname . ' Broadsheet')
-                    ->setLastModifiedBy($subschoolname ." Admin")
-                    ->setTitle("Broadsheet for ". $ses_term_name )
-                    ->setSubject("broadsheet")
-                    ->setManager("8ukkjkii")
-                    ->setDescription("Generated Broadsheet for ".$subschoolname)
-                    ->setKeywords("office 2007 openxml '.$subschoolname. ' Result Broadsheet ")
-                    ->setCategory("Broadsheet format ");
+            ->setCreator($subschoolname . ' Broadsheet')
+            ->setLastModifiedBy($subschoolname . " Admin")
+            ->setTitle("Broadsheet for " . $ses_term_name)
+            ->setSubject("broadsheet")
+            ->setManager("8ukkjkii")
+            ->setDescription("Generated Broadsheet for " . $subschoolname)
+            ->setKeywords("office 2007 openxml '.$subschoolname. ' Result Broadsheet ")
+            ->setCategory("Broadsheet format ");
 
         //  get active sheet from the spreadsheet class
         $sheet = $spreadsheet->getActiveSheet();
@@ -547,7 +589,7 @@ class ResultUploadController extends Controller
             ],
         ];
         $sheet->getStyle('A1:' . $alphabet[$no_of_count] . '6')->applyFromArray($styleArray);
-        $sheet->getStyle('A1:'. $alphabet[$no_of_count] . '6')->getAlignment()->setWrapText(true);                   //  Add text wrap for cell A1 to F1
+        $sheet->getStyle('A1:' . $alphabet[$no_of_count] . '6')->getAlignment()->setWrapText(true);                   //  Add text wrap for cell A1 to F1
 
         $sheet->getRowDimension('1')->setRowHeight(30);            //  set row height for row
         $sheet->getRowDimension('4')->setRowHeight(40);            //  set row height for row
@@ -556,7 +598,7 @@ class ResultUploadController extends Controller
         $sheet->getRowDimension('7')->setRowHeight(90);            //  set row height for row
 
         for ($cell = 0; $cell <= ($no_of_students - 1); $cell++) {
-            $sheet->getRowDimension($cell+8)->setRowHeight(20);            //  set row height for row
+            $sheet->getRowDimension($cell + 8)->setRowHeight(20);            //  set row height for row
         }
 
         $sheet->mergeCells('A1:' . $alphabet[$no_of_count] . '3');
@@ -690,7 +732,7 @@ class ResultUploadController extends Controller
         //  auto fill applicants Details to appropriate column
         for ($cell = 0; $cell <= ($no_of_students - 1); $cell++) {
             $sheet->getStyle('A' . ($cell + 8))->applyFromArray($outlineArray);
-            $sheet->setCellValue('B' . ($cell + 8), $registration[$cell]['lname'] . " " . $registration[$cell]['fname'] . " ". $registration[$cell]['mname'] );     //  auto fill student name starting from column B
+            $sheet->setCellValue('B' . ($cell + 8), $registration[$cell]['lname'] . " " . $registration[$cell]['fname'] . " " . $registration[$cell]['mname']);     //  auto fill student name starting from column B
             $sheet->getStyle('B' . ($cell + 8))->applyFromArray($outlineArray);
             $sheet->setCellValue('C' . ($cell + 8), $registration[$cell]['sex'] == 'female' ? 'F' : 'M');               //  auto fill applicant fullname starting from column C
             $sheet->getStyle('C' . ($cell + 8))->applyFromArray($outlineArray);
@@ -711,7 +753,7 @@ class ResultUploadController extends Controller
 
                 foreach ($subjects[$cell2]['subject_registrations'] as $regs) {
                     //dd($regs);
-                    if($regs['user_id'] == $registration[$cell]['user_id'] && $regs['subject_id'] == $subjects[$cell2]['id'] && $regs['result'] == null) {
+                    if ($regs['user_id'] == $registration[$cell]['user_id'] && $regs['subject_id'] == $subjects[$cell2]['id'] && $regs['result'] == null) {
                         //  $no_of_subject_taken += 1;
                         $sheet->setCellValue($temp_array[0] . ($cell + 8), '');
                         $sheet->setCellValue($temp_array[1] . ($cell + 8), '');
@@ -737,13 +779,13 @@ class ResultUploadController extends Controller
 
             $no_of_subject_taken = $no_of_subject_taken == 0 ? 1 : $no_of_subject_taken;
 
-            $average_score = round($no_of_subject_taken_score/$no_of_subject_taken, 2);
+            $average_score = round($no_of_subject_taken_score / $no_of_subject_taken, 2);
             $last_column = array_search($temp_array[3], $alphabet);
             $unused_column = array_slice($alphabet, $last_column + 1);
 
             arsort($all_student_score);
 
-            $position = array_search($registration[$cell]['user_id'], array_keys($all_student_score))+1;
+            $position = array_search($registration[$cell]['user_id'], array_keys($all_student_score)) + 1;
 
             $sheet->getStyle($unused_column[0] . ($cell + 8))->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
             $sheet->getStyle($unused_column[1] . ($cell + 8))->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
@@ -782,7 +824,6 @@ class ResultUploadController extends Controller
 
         //  return spreadsheet to the client side for download
         return $writer->save('php://output');
-
     }
 
     //  function to get result marks configuration
@@ -790,22 +831,23 @@ class ResultUploadController extends Controller
     {
         $ses_term_id = $request->sessTerm;
 
-        if($request->has('progId')){
+        if ($request->has('progId')) {
             $result_marks_config = DB::table('result_marks_configurations as rm')
-                                        ->join('divisions as d', 'rm.division_id', '=', 'd.id')
-                                        ->join('programmes as prog', 'prog.division_id', '=', 'd.id')
-                                        ->where(['rm.session_term_id' => $ses_term_id, 'prog.id' => $request->progId])->get();
+                ->join('divisions as d', 'rm.division_id', '=', 'd.id')
+                ->join('programmes as prog', 'prog.division_id', '=', 'd.id')
+                ->where(['rm.session_term_id' => $ses_term_id, 'prog.id' => $request->progId])->get();
         }
 
         return $result_marks_config;
     }
 
-    public function getGrade($score){
+    public function getGrade($score)
+    {
         $round_score  = round($score, 2);
         $ses_term_id = getActiveTerm($this->subschid)->id;
         $resultGrade = ResultGrade::where('session_term_id', $ses_term_id)
-                        ->whereRaw("$round_score between min_score and max_score")->first();
-        if(is_null($resultGrade)){
+            ->whereRaw("$round_score between min_score and max_score")->first();
+        if (is_null($resultGrade)) {
             return '-';
         }
         return $resultGrade->grade;
@@ -815,7 +857,7 @@ class ResultUploadController extends Controller
     public function download_result_sample(Request $request)
     {
         $ses_term = $ses_term = SessionTerm::with('session', 'term')->where('id', $request->sessTerm)->first();                                              //  get active session-term details
-        $ses_term_name = $ses_term->session->sesname.' - '.$ses_term->term->term_name;            //  get the session-term name from session and term
+        $ses_term_name = $ses_term->session->sesname . ' - ' . $ses_term->term->term_name;            //  get the session-term name from session and term
         $ses_term_id = $ses_term->id;                                                             //  get session-term Id
         $subschoolname = SubSchool::where('id', $this->subschid)->first()->sub_sch_name;          //  get subschool name
         $subschoolTitle = SubSchool::where('id', $this->subschid)->first()->sub_sch_title;        //  get subschool title
@@ -835,8 +877,10 @@ class ResultUploadController extends Controller
         $no_of_count = $cabreakdown_count - 1;              //  subtract 1 from the number of break down to allow it start from 0
 
         //  array to convert each CA/Exam breakdown to appropriate excel header columns starting from G
-        $alphabet = array('G','H','I','J','K', 'L','M','N','O','P','Q','R','S','T','U','V','W','X ','Y','Z','AA', 'AB',
-                            'AC', 'AD', 'AE', 'AF', 'AG', 'AH', 'AI', 'AJ', 'AK', 'AL');
+        $alphabet = array(
+            'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X ', 'Y', 'Z', 'AA', 'AB',
+            'AC', 'AD', 'AE', 'AF', 'AG', 'AH', 'AI', 'AJ', 'AK', 'AL'
+        );
 
 
         //  declare a new spreadsheet class
@@ -845,18 +889,18 @@ class ResultUploadController extends Controller
 
         $security->setLockWindows(true);
         $security->setLockStructure(true);
-        $security->setWorkbookPassword("!".$subschoolname."2#");
+        $security->setWorkbookPassword("!" . $subschoolname . "2#");
 
         //  set workbook metadata
         $spreadsheet->getProperties()
-                    ->setCreator($subschoolname . ' Result Upload')
-                    ->setLastModifiedBy($subschoolname ." Subject Teacher")
-                    ->setTitle($category." result Upload for ". $subject_name." - "."$class_desc_name"." - " .$ses_term_name )
-                    ->setSubject("result")
-                    ->setManager("8ukkjkii")
-                    ->setDescription("Generated". $subject_name." ".$category." result for ".$class_desc_name)
-                    ->setKeywords("office 2007 openxml ".$class_desc_name. " ". $category. " Result ")
-                    ->setCategory("Uploadable Result format ");
+            ->setCreator($subschoolname . ' Result Upload')
+            ->setLastModifiedBy($subschoolname . " Subject Teacher")
+            ->setTitle($category . " result Upload for " . $subject_name . " - " . "$class_desc_name" . " - " . $ses_term_name)
+            ->setSubject("result")
+            ->setManager("8ukkjkii")
+            ->setDescription("Generated" . $subject_name . " " . $category . " result for " . $class_desc_name)
+            ->setKeywords("office 2007 openxml " . $class_desc_name . " " . $category . " Result ")
+            ->setCategory("Uploadable Result format ");
 
 
         //  get active sheet from the spreadsheet class
@@ -865,7 +909,7 @@ class ResultUploadController extends Controller
         $sheet->protectCells('A1:G10', 'James');     //  protect cell A1 to G10 with password to avoid editing
         $sheet->getProtection()->setSheet(true);    //  prevent all other cells from being editable
 
-        $sheet->getStyle('G11:'.$alphabet[$no_of_count].$row_number)->getProtection()->setLocked(Protection::PROTECTION_UNPROTECTED);    //  make cell G11 to the max number of breakdown columns editable
+        $sheet->getStyle('G11:' . $alphabet[$no_of_count] . $row_number)->getProtection()->setLocked(Protection::PROTECTION_UNPROTECTED);    //  make cell G11 to the max number of breakdown columns editable
 
         $sheet->getColumnDimension('M')->setVisible(false);    // Hide column M (this holds the values of preogramme id, class Id, subschool title, file type, session term Id, category, type, subject id and user Id)
         $sheet->getColumnDimension('N')->setVisible(false);    // Hide column N (this holds the values of Course registration id)
@@ -877,7 +921,7 @@ class ResultUploadController extends Controller
                 'bold' => true,
             ]
         ];
-        $sheet->getStyle('A2:'.$alphabet[$no_of_count].'10')->applyFromArray($styleArray);     // set cells A2 to G10 to be bold by picking formatting from the style array
+        $sheet->getStyle('A2:' . $alphabet[$no_of_count] . '10')->applyFromArray($styleArray);     // set cells A2 to G10 to be bold by picking formatting from the style array
 
         $sheet->mergeCells('A1:G1');
 
@@ -894,7 +938,7 @@ class ResultUploadController extends Controller
         $sheet->mergeCells('A3:G3');                                                //  mege cells A3 to G3
         $sheet->setCellValue('A3', 'Session Term  :- ' . $ses_term_name);                     //  set non editable data to merged cells starting from cell A3
         $sheet->mergeCells('A4:G4');                                                //  merge cells A4 to G4
-        $sheet->setCellValue('A4', 'Programme:- '. $prog_name);                     //  set non editable data to merged cells starting from cell A4
+        $sheet->setCellValue('A4', 'Programme:- ' . $prog_name);                     //  set non editable data to merged cells starting from cell A4
         $sheet->mergeCells('A5:G5');                                                //  merge cells A5 to G5
         $sheet->setCellValue('A5', 'Class:- ' . $class_desc_name);                  //  set non editable data to merged cells starting from cell A5
         $sheet->mergeCells('A6:G6');                                                //  merge cells A6 to G6
@@ -910,19 +954,19 @@ class ResultUploadController extends Controller
 
         // auto generate serial numbers and fill into column A, starting from cell A11
         $number = 0;
-        for($cell=11; $cell<=$row_number; $cell++){
-            $sheet->setCellValue('A'.$cell, $number+=1);
+        for ($cell = 11; $cell <= $row_number; $cell++) {
+            $sheet->setCellValue('A' . $cell, $number += 1);
         }
 
         //  auto fill student Details to appropriate column
-        for($cell=0; $cell<=($student_count - 1); $cell++){
-            $sheet->setCellValue('B'.($cell + 11), $student[$cell]['user_id']);     //  auto fill student ID starting from column B
-            $sheet->setCellValue('C'.($cell + 11), $student[$cell]['fname']);       //  auto fill student Firstname starting from column C
-            $sheet->setCellValue('D'.($cell + 11), $student[$cell]['lname']);       //  auto fill student lastname starting from column D
-            $sheet->setCellValue('E'.($cell + 11), $student[$cell]['mname']);       //  auto fill student middlename starting from column E
-            $sheet->setCellValue('F'.($cell + 11), $student[$cell]['sex']);         //  auto fill student sex starting from column F
-            $sheet->setCellValue('M'.($cell + 11), $student[$cell]['id']);          //  auto fill student uuid starting from column M
-            $sheet->setCellValue('N'.($cell + 11), $student[$cell]['course_reg_id']);          //  auto fill student uuid starting from column N
+        for ($cell = 0; $cell <= ($student_count - 1); $cell++) {
+            $sheet->setCellValue('B' . ($cell + 11), $student[$cell]['user_id']);     //  auto fill student ID starting from column B
+            $sheet->setCellValue('C' . ($cell + 11), $student[$cell]['fname']);       //  auto fill student Firstname starting from column C
+            $sheet->setCellValue('D' . ($cell + 11), $student[$cell]['lname']);       //  auto fill student lastname starting from column D
+            $sheet->setCellValue('E' . ($cell + 11), $student[$cell]['mname']);       //  auto fill student middlename starting from column E
+            $sheet->setCellValue('F' . ($cell + 11), $student[$cell]['sex']);         //  auto fill student sex starting from column F
+            $sheet->setCellValue('M' . ($cell + 11), $student[$cell]['id']);          //  auto fill student uuid starting from column M
+            $sheet->setCellValue('N' . ($cell + 11), $student[$cell]['course_reg_id']);          //  auto fill student uuid starting from column N
         }
 
         $sheet->setCellValue('B10', 'Student ID');           //  set cell B11 to non editable header (Student ID)
@@ -941,22 +985,22 @@ class ResultUploadController extends Controller
             Also the number of excel column headers will be based on the number of breakdowns specified
         */
         foreach ($ca_breakdown as $key => $value) {
-            $column = array_search($key,array_keys($ca_breakdown));             //  get the numeric index of each CA/Exam breakdown key
-            $sheet->setCellValue($alphabet[$column].'10', $value['display_name'].' Score');     //  set cell to non editable header starting from G (Score)
+            $column = array_search($key, array_keys($ca_breakdown));             //  get the numeric index of each CA/Exam breakdown key
+            $sheet->setCellValue($alphabet[$column] . '10', $value['display_name'] . ' Score');     //  set cell to non editable header starting from G (Score)
             $sheet->getColumnDimension($alphabet[$column])->setWidth(15);       //  set column width for column starting from G
 
             // loop to set validation on Score input starting from cell G to the last column based on the number of breakdowns specified and make sure it only contains number specifications
-            for ($cell=11; $cell<=$row_number; $cell++){
-                $validation = $sheet->getCell($alphabet[$column].$cell)->getDataValidation();
+            for ($cell = 11; $cell <= $row_number; $cell++) {
+                $validation = $sheet->getCell($alphabet[$column] . $cell)->getDataValidation();
                 $validation->setType(DataValidation::TYPE_DECIMAL);
-                $validation->setErrorStyle(DataValidation::STYLE_STOP );
+                $validation->setErrorStyle(DataValidation::STYLE_STOP);
                 $validation->setAllowBlank(false);
                 $validation->setShowInputMessage(true);
                 $validation->setShowErrorMessage(true);
                 $validation->setErrorTitle('Input error');
                 $validation->setError('Number is not allowed!');
                 $validation->setPromptTitle('Allowed input');
-                $validation->setPrompt('Only numbers between 0 and '. $value['max_score'] .' are allowed.');
+                $validation->setPrompt('Only numbers between 0 and ' . $value['max_score'] . ' are allowed.');
                 $validation->setFormula1(0);
                 $validation->setFormula2($value['max_score']);
             }
@@ -988,7 +1032,7 @@ class ResultUploadController extends Controller
     {
         // return $request->all();
         $ses_term = SessionTerm::with('session', 'term')->where('id', $request->sessTerm)->first();                                               //  get active session-term details
-        $ses_term_name = $ses_term->session->sesname.' - '.$ses_term->term->term_name;            //  get the session-term name from session and term
+        $ses_term_name = $ses_term->session->sesname . ' - ' . $ses_term->term->term_name;            //  get the session-term name from session and term
         $ses_term_id = $ses_term->id;                                                             //  get session-term Id
         $subschoolname = SubSchool::where('id', $this->subschid)->first()->sub_sch_name;          //  get subschool name
         $subschoolTitle = SubSchool::where('id', $this->subschid)->first()->sub_sch_title;        //  get subschool title
@@ -998,7 +1042,7 @@ class ResultUploadController extends Controller
         $class_desc_id = $request->classId;                 //  get class description Id from input data sent from the Vue end and hold in variable
         $class_desc_name = $request->classname;             //  get class descritpion name from input data sent from the Vue end and hold in variable
         $student = StudentRegistration::join('users as u', 'u.id', 'student_registrations.user_id')->select('u.*', 'student_registrations.user_id as uuid')
-        ->where(['programme_id' => $prog_id, 'class_description_id' => $class_desc_id, 'session_term_id' => $ses_term_id]);;                      //  get students from input data sent from the Vue end and hold in variable
+            ->where(['programme_id' => $prog_id, 'class_description_id' => $class_desc_id, 'session_term_id' => $ses_term_id]);;                      //  get students from input data sent from the Vue end and hold in variable
         $student_count = $student->count();                   //  get the count/ number of students that registered for the subject and selected class
         $row_number = ($student_count + 10) - 1;            //  calculate the max row number for the selected class to be uploaded
         $category = $request->category;                  //  get display name from input data sent from the vue end and hold in variable
@@ -1007,15 +1051,14 @@ class ResultUploadController extends Controller
         $ca_count = count($ca_data);
         $subjects = [];
 
-        foreach($original_subjects as $key => $subj)
-        {
-            if($category == 'ca') {
-                if(count($subj['result']) == 0){
+        foreach ($original_subjects as $key => $subj) {
+            if ($category == 'ca') {
+                if (count($subj['result']) == 0) {
                     array_push($subjects, $subj);
                 }
             }
-            if($category == 'exam') {
-                if($subj['exam_upload_count'] == 0){
+            if ($category == 'exam') {
+                if ($subj['exam_upload_count'] == 0) {
                     array_push($subjects, $subj);
                 }
             }
@@ -1045,12 +1088,11 @@ class ResultUploadController extends Controller
             'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3',
         );
 
-        $a = array_filter($ca_array, function ($el) use($ca_count) {
-        	if($ca_count == 1) {
-            	return $el == 'ca1';
-            }
-            elseif($ca_count == 2){
-            	return $el == 'ca1' || $el == 'ca2';
+        $a = array_filter($ca_array, function ($el) use ($ca_count) {
+            if ($ca_count == 1) {
+                return $el == 'ca1';
+            } elseif ($ca_count == 2) {
+                return $el == 'ca1' || $el == 'ca2';
             }
             return $el;
         });
@@ -1062,18 +1104,18 @@ class ResultUploadController extends Controller
 
         $security->setLockWindows(true);
         $security->setLockStructure(true);
-        $security->setWorkbookPassword("!".$subschoolname."2#");
+        $security->setWorkbookPassword("!" . $subschoolname . "2#");
 
         //  set workbook metadata
         $spreadsheet->getProperties()
-                    ->setCreator($subschoolname . ' Result Upload')
-                    ->setLastModifiedBy($subschoolname ." Subject Teacher")
-                    ->setTitle($category." result Upload for "."$class_desc_name"." - " .$ses_term_name )
-                    ->setSubject("result")
-                    ->setManager("8ukkjkii")
-                    ->setDescription("Generated ".$category." result for ".$class_desc_name)
-                    ->setKeywords("office 2007 openxml ".$class_desc_name. " ". $category. " Result ")
-                    ->setCategory("Uploadable Result format ");
+            ->setCreator($subschoolname . ' Result Upload')
+            ->setLastModifiedBy($subschoolname . " Subject Teacher")
+            ->setTitle($category . " result Upload for " . "$class_desc_name" . " - " . $ses_term_name)
+            ->setSubject("result")
+            ->setManager("8ukkjkii")
+            ->setDescription("Generated " . $category . " result for " . $class_desc_name)
+            ->setKeywords("office 2007 openxml " . $class_desc_name . " " . $category . " Result ")
+            ->setCategory("Uploadable Result format ");
 
 
         //  get active sheet from the spreadsheet class
@@ -1082,7 +1124,7 @@ class ResultUploadController extends Controller
         $sheet->protectCells('A1:G10', 'James');     //  protect cell A1 to G10 with password to avoid editing
         $sheet->getProtection()->setSheet(true);    //  prevent all other cells from being editable
 
-        $sheet->getStyle('E10:'.$alphabet[$no_of_count].$row_number)->getProtection()->setLocked(Protection::PROTECTION_UNPROTECTED);    //  make cell G11 to the max number of breakdown columns editable
+        $sheet->getStyle('E10:' . $alphabet[$no_of_count] . $row_number)->getProtection()->setLocked(Protection::PROTECTION_UNPROTECTED);    //  make cell G11 to the max number of breakdown columns editable
 
         $sheet->getColumnDimension('XX')->setVisible(false);    // Hide column M (this holds the values of preogramme id, class Id, subschool title, file type, session term Id, category, type, subject id and user Id)
 
@@ -1105,7 +1147,7 @@ class ResultUploadController extends Controller
             ],
         ];
 
-        $sheet->getStyle('A2:'.$alphabet[$no_of_count].'9')->applyFromArray($styleArray);     // set cells A2 to G10 to be bold by picking formatting from the style array
+        $sheet->getStyle('A2:' . $alphabet[$no_of_count] . '9')->applyFromArray($styleArray);     // set cells A2 to G10 to be bold by picking formatting from the style array
 
         $sheet->getStyle('A8:D8')->applyFromArray($outlineArray);
         $sheet->getStyle('A9')->applyFromArray($outlineArray);
@@ -1135,7 +1177,7 @@ class ResultUploadController extends Controller
         $sheet->mergeCells('A8:D8');
         $sheet->setCellValue('A3', 'Session Term  :- ' . $ses_term_name);                     //  set non editable data to merged cells starting from cell A3
         $sheet->mergeCells('A4:G4');                                                //  merge cells A4 to G4
-        $sheet->setCellValue('A4', 'Programme:- '. $prog_name);                     //  set non editable data to merged cells starting from cell A4
+        $sheet->setCellValue('A4', 'Programme:- ' . $prog_name);                     //  set non editable data to merged cells starting from cell A4
         $sheet->mergeCells('A5:G5');                                                //  merge cells A5 to G5
         $sheet->setCellValue('A5', 'Class:- ' . $class_desc_name);                  //  set non editable data to merged cells starting from cell A5
         $sheet->mergeCells('A6:G6');                                                //  merge cells A6 to G6
@@ -1160,7 +1202,7 @@ class ResultUploadController extends Controller
             $cell_count += $ca_count;
         }
 
-        $sheet->getStyle('A9:' .'A'.$row_number)->getAlignment()->setVertical(Alignment::VERTICAL_CENTER)->setWrapText(true);
+        $sheet->getStyle('A9:' . 'A' . $row_number)->getAlignment()->setVertical(Alignment::VERTICAL_CENTER)->setWrapText(true);
 
         // auto generate serial numbers and fill into column A, starting from cell A11
         $number = 0;
@@ -1187,7 +1229,7 @@ class ResultUploadController extends Controller
         for ($cell = 0; $cell <= ($subject_count - 1); $cell++) {
             for ($i = $cell_count; $i < ($cell_count + $ca_count); $i++) {
                 $sheet->getColumnDimension($alphabet[$i])->setWidth(13);
-                if($category == 'ca') {
+                if ($category == 'ca') {
                     if ($ca_count > 1) {
                         if ($i < $ca_count) {
                             $sheet->setCellValue($alphabet[$i] . '9', $ca_data[$CAs[$i]]['display_name']);
@@ -1200,7 +1242,6 @@ class ResultUploadController extends Controller
                 } else {
                     $sheet->setCellValue($alphabet[$i] . '9', $ca_data[$CAs[0]]['display_name']);
                 }
-
             }
             $cell_count += $ca_count;
         }
@@ -1218,7 +1259,7 @@ class ResultUploadController extends Controller
         $cell_count = 0;
         for ($cell = 0; $cell <= $no_of_count; $cell++) {
             for ($i = 0; $i <= ($student_count - 1); $i++) {
-                $validation = $sheet->getCell($alphabet[($cell+$cell_count)] . ($i + 10))->getDataValidation();
+                $validation = $sheet->getCell($alphabet[($cell + $cell_count)] . ($i + 10))->getDataValidation();
                 $validation->setType(DataValidation::TYPE_DECIMAL);
                 $validation->setErrorStyle(DataValidation::STYLE_STOP);
                 $validation->setAllowBlank(false);
@@ -1227,14 +1268,14 @@ class ResultUploadController extends Controller
                 $validation->setErrorTitle('Input error');
                 $validation->setError('Number is not allowed!');
                 $validation->setPromptTitle('Allowed input');
-                $validation->setPrompt('Only numbers between 0 and '. $category == 'ca' ? $ca_data[$CAs[($cell+$cell_count)]]['max_score'] : $ca_data[$CAs[0]]['max_score'] .' are allowed.');
+                $validation->setPrompt('Only numbers between 0 and ' . $category == 'ca' ? $ca_data[$CAs[($cell + $cell_count)]]['max_score'] : $ca_data[$CAs[0]]['max_score'] . ' are allowed.');
                 $validation->setFormula1(0);
-                $validation->setFormula2($category == 'ca' ? $ca_data[$CAs[($cell+$cell_count)]]['max_score'] : $ca_data[$CAs[0]]['max_score']);
+                $validation->setFormula2($category == 'ca' ? $ca_data[$CAs[($cell + $cell_count)]]['max_score'] : $ca_data[$CAs[0]]['max_score']);
             }
-        //     if ($cell_count > 2){
-        //         $cell_count = 0;
-        //     }
-        //     $cell_count ++;
+            //     if ($cell_count > 2){
+            //         $cell_count = 0;
+            //     }
+            //     $cell_count ++;
         }
 
         $sheet->setCellValue('XX1', 'result');               //  set hidden cell M1 to non editable value (result)
@@ -1260,7 +1301,7 @@ class ResultUploadController extends Controller
     {
         $ses_term = $ses_term = SessionTerm::with('session', 'term')->where('id', $request->sessTerm)->first();                                               //  get active session-term details
         //  get active session-term details
-        $ses_term_name = $ses_term->session->sesname.' - '.$ses_term->term->term_name;            //  get the session-term name from session and term
+        $ses_term_name = $ses_term->session->sesname . ' - ' . $ses_term->term->term_name;            //  get the session-term name from session and term
         $ses_term_id = $ses_term->id;                                                             //  get session-term Id
         $subschoolname = SubSchool::where('id', $this->subschid)->first()->sub_sch_name;          //  get subschool name
         $subschoolTitle = SubSchool::where('id', $this->subschid)->first()->sub_sch_title;        //  get subschool title
@@ -1284,9 +1325,11 @@ class ResultUploadController extends Controller
         $ca_break = new CaBreakdownController();
         $allocation = StaffSubject::where('id', $request->subject_teacher_id)->first();
         $res_pub = ResultsPublish::join('program_class as cp', 'cp.id', 'results_publishes.programme_class_id')
-                                ->join('class_descriptions as cd', 'cd.program_class_id', 'results_publishes.programme_class_id')
-                                ->where(['cd.id' => $request->class_description_id, 'results_publishes.sub_school_id' => $this->subschid,
-                                        'results_publishes.session_term_id' => $request->sessTerm])->first();
+            ->join('class_descriptions as cd', 'cd.program_class_id', 'results_publishes.programme_class_id')
+            ->where([
+                'cd.id' => $request->class_description_id, 'results_publishes.sub_school_id' => $this->subschid,
+                'results_publishes.session_term_id' => $request->sessTerm
+            ])->first();
 
         //  array to convert each CA/Exam breakdown to appropriate excel header columns starting from 7
         $columnNumber = array(7, 8, 9, 10, 11, 12);
@@ -1315,8 +1358,8 @@ class ResultUploadController extends Controller
         if (
             $fileSubschoolTitle != '' && $fileSubschoolTitle == $subschoolTitle && $fileType == 'result' &&
             $fileSessTerm == $ses_term_id && $fileProgramme == $prog_id && $fileClass == $class_desc_id &&
-            $fileSubject == $subject_id && $fileCategory == $category)
-        {
+            $fileSubject == $subject_id && $fileCategory == $category
+        ) {
             $response = [];       //   Array to hold duplicate student name
 
             $count = 0;
@@ -1324,42 +1367,42 @@ class ResultUploadController extends Controller
             //$entity = [];
 
             foreach ($ca_breakdown as $key => $value) {
-            //  dd($ca_type);
-                $column = array_search($key,array_keys($ca_breakdown));             //  get the numeric index of each CA/Exam breakdown key
+                //  dd($ca_type);
+                $column = array_search($key, array_keys($ca_breakdown));             //  get the numeric index of each CA/Exam breakdown key
 
                 for ($row = 11; $row <= $highestRow; $row++) {
                     $count++;
                     $id = (string)$sheet->getCellByColumnAndRow(13, $row)->getValue();
                     $course_reg_id = $sheet->getCellByColumnAndRow(14, $row)->getValue();
-                    if($count == 1){
+                    if ($count == 1) {
                         $name = $sheet->getCellByColumnAndRow($columnNumber[$column], ($row - 1))->getValue();
-                        $display_name = explode(' ',$name)[0];
+                        $display_name = explode(' ', $name)[0];
                     }
 
-                    if($display_name == 'Exam'){
+                    if ($display_name == 'Exam') {
                         $score = $sheet->getCellByColumnAndRow($columnNumber[$column], $row)->getValue();
                         $student_id = $sheet->getCellByColumnAndRow(2, $row)->getValue();
                         $student_fname = $sheet->getCellByColumnAndRow(3, $row)->getValue();
                         $student_lname = $sheet->getCellByColumnAndRow(4, $row)->getValue();
                         $student_mname = $sheet->getCellByColumnAndRow(5, $row)->getValue();
-                        $full_details = $student_lname . ' ' . $student_fname. ' '. $student_mname . ' (' . $student_id. ')';
+                        $full_details = $student_lname . ' ' . $student_fname . ' ' . $student_mname . ' (' . $student_id . ')';
                         $result = Result::where(['user_id' => $id, 'course_reg_id' => $course_reg_id])->first();
-                        if($result == null){
+                        if ($result == null) {
                             array_push($response, ['duplicate' => $full_details]);
-                        }else {
+                        } else {
                             $result = Result::firstOrNew([
                                 'user_id' => $id,
                                 'session_term_id' => $ses_term_id,
                                 'course_reg_id' => $course_reg_id
                             ]);
-                            DB::transaction(function() use ($result, $score, $allocation, $res_pub) {
+                            DB::transaction(function () use ($result, $score, $allocation, $res_pub) {
                                 $result->exam_score = $score;
                                 $result->save();
 
                                 $allocation->teacher_submit = 'no';
                                 $allocation->save();
 
-                                if($res_pub) {
+                                if ($res_pub) {
                                     $res_pub->update([
                                         'spa_publish' => 'no',
                                         'head_of_school_publish' => 'no'
@@ -1371,14 +1414,13 @@ class ResultUploadController extends Controller
                         $tt = 0;
                         $status = [];
                         foreach ($ca_breakdown as $ky => $val) {
-                            $column = array_search($key,array_keys($ca_breakdown));
+                            $column = array_search($key, array_keys($ca_breakdown));
                             $score = $sheet->getCellByColumnAndRow($columnNumber[$tt], $row)->getValue();
-                            if($score === ''){
+                            if ($score === '') {
                                 array_push($status, 'empty');
                             }
-                            $ca_type[$format]['entities']["entity".($tt + 1)]['score'] = $score;
+                            $ca_type[$format]['entities']["entity" . ($tt + 1)]['score'] = $score;
                             $tt++;
-
                         }
                         $result = Result::firstOrNew([
                             'user_id' => $id,
@@ -1386,13 +1428,13 @@ class ResultUploadController extends Controller
                             'course_reg_id' => $course_reg_id
                         ]);
 
-                        if($result->ca == null){
-                            if(!in_array('empty', $status, true)){
+                        if ($result->ca == null) {
+                            if (!in_array('empty', $status, true)) {
                                 $allCa = 0;
                                 foreach ($ca_type as $key => $val) {
                                     $allCa += $ca_break->calculateAllCa($val);
                                 }
-                                DB::transaction(function() use ($result, $ca_type, $allCa, $allocation, $res_pub) {
+                                DB::transaction(function () use ($result, $ca_type, $allCa, $allocation, $res_pub) {
                                     $result->ca = json_encode($ca_type);
                                     $result->ca_total = $allCa;
                                     $result->save();
@@ -1400,7 +1442,7 @@ class ResultUploadController extends Controller
                                     $allocation->teacher_submit = 'no';
                                     $allocation->save();
 
-                                    if($res_pub) {
+                                    if ($res_pub) {
                                         $res_pub->update([
                                             'spa_publish' => 'no',
                                             'head_of_school_publish' => 'no'
@@ -1408,19 +1450,19 @@ class ResultUploadController extends Controller
                                     }
                                 });
                             }
-                        }else {
+                        } else {
                             $tt = 0;
                             $array = json_decode($result->ca, true);
                             $status = [];
-                            foreach($array[$format]['entities'] as $key => $val){
+                            foreach ($array[$format]['entities'] as $key => $val) {
                                 $score = $sheet->getCellByColumnAndRow($columnNumber[$tt], $row)->getValue();
-                                if($score === ''){
+                                if ($score === '') {
                                     array_push($status, 'empty');
                                 }
-                                $array[$format]['entities']["entity".($tt + 1)]['score'] = $score;
+                                $array[$format]['entities']["entity" . ($tt + 1)]['score'] = $score;
                                 $tt++;
                             }
-                            if(!in_array('empty', $status, true)){
+                            if (!in_array('empty', $status, true)) {
                                 $allCa = 0;
                                 foreach ($array as $key => $val) {
                                     $allCa += $ca_break->calculateAllCa($val);
@@ -1430,7 +1472,7 @@ class ResultUploadController extends Controller
                                     'session_term_id' => $ses_term_id,
                                     'course_reg_id' => $course_reg_id
                                 ]);
-                                DB::transaction(function() use ($result, $array, $allCa, $allocation, $res_pub) {
+                                DB::transaction(function () use ($result, $array, $allCa, $allocation, $res_pub) {
                                     $result->ca = json_encode($array);
                                     $result->ca_total = $allCa;
                                     $result->save();
@@ -1438,7 +1480,7 @@ class ResultUploadController extends Controller
                                     $allocation->teacher_submit = 'no';
                                     $allocation->save();
 
-                                    if($res_pub) {
+                                    if ($res_pub) {
                                         $res_pub->update([
                                             'spa_publish' => 'no',
                                             'head_of_school_publish' => 'no'
@@ -1457,30 +1499,30 @@ class ResultUploadController extends Controller
                     'Type' => $category,
                     'Programme' => $prog_name
                 ])
-                ->log('Uploaded ' . $category . ' Scores for '. $class_desc_name . ' at ' . $subschoolname . ' for ' . $ses_term_name);
+                ->log('Uploaded ' . $category . ' Scores for ' . $class_desc_name . ' at ' . $subschoolname . ' for ' . $ses_term_name);
             return response()->json($response, 280);
-        }else {
+        } else {
             $file_error = [];
-            if($fileSubschoolTitle != $subschoolTitle){
-                array_push($file_error, ['error' => 'This file does not belong to '.$subschoolname.'. Try downloading the correct file for this school']);
+            if ($fileSubschoolTitle != $subschoolTitle) {
+                array_push($file_error, ['error' => 'This file does not belong to ' . $subschoolname . '. Try downloading the correct file for this school']);
             }
-            if($fileType != 'result'){
+            if ($fileType != 'result') {
                 array_push($file_error, ['error' => 'The file you are trying to upload is not a Scores file. Download the appropriate file to upload Scores']);
             }
-            if($fileSessTerm != $ses_term_id){
-                array_push($file_error, ['error' => 'The Scores you are trying to upload is not for '.$ses_term_name.'. Try uploading the correct file']);
+            if ($fileSessTerm != $ses_term_id) {
+                array_push($file_error, ['error' => 'The Scores you are trying to upload is not for ' . $ses_term_name . '. Try uploading the correct file']);
             }
-            if($fileProgramme != $prog_id){
-                array_push($file_error, ['error' => 'The Scores you are trying to upload is not for '.$prog_name.'. Try downloading the appropriate file for '.$prog_name.' or upload the correct file']);
+            if ($fileProgramme != $prog_id) {
+                array_push($file_error, ['error' => 'The Scores you are trying to upload is not for ' . $prog_name . '. Try downloading the appropriate file for ' . $prog_name . ' or upload the correct file']);
             }
-            if($fileClass != $class_desc_id){
-                array_push($file_error, ['error' => 'The Scores you are trying to upload is not for '.$class_desc_name.'. Try downloading the appropriate file for '.$class_desc_name.' or upload the correct file']);
+            if ($fileClass != $class_desc_id) {
+                array_push($file_error, ['error' => 'The Scores you are trying to upload is not for ' . $class_desc_name . '. Try downloading the appropriate file for ' . $class_desc_name . ' or upload the correct file']);
             }
-            if($fileSubject != $subject_id){
-                array_push($file_error, ['error' => 'The Scores you are trying to upload is not for '.$subject_name.'. Try downloading the appropriate file for '.$subject_name.' or upload the correct file']);
+            if ($fileSubject != $subject_id) {
+                array_push($file_error, ['error' => 'The Scores you are trying to upload is not for ' . $subject_name . '. Try downloading the appropriate file for ' . $subject_name . ' or upload the correct file']);
             }
-            if($fileCategory != $category){
-                array_push($file_error, ['error' => 'The Scores you are trying to upload is not for '.$category.'. Try downloading the appropriate file for '.$category.' or upload the correct file']);
+            if ($fileCategory != $category) {
+                array_push($file_error, ['error' => 'The Scores you are trying to upload is not for ' . $category . '. Try downloading the appropriate file for ' . $category . ' or upload the correct file']);
             }
             return response()->json($file_error, 250);
         }
@@ -1491,7 +1533,7 @@ class ResultUploadController extends Controller
     {
         // return $request->all();
         $ses_term = SessionTerm::with('session', 'term')->where('id', $request->sessTerm)->first();                                               //  get active session-term details
-        $ses_term_name = $ses_term->session->sesname.' - '.$ses_term->term->term_name;            //  get the session-term name from session and term
+        $ses_term_name = $ses_term->session->sesname . ' - ' . $ses_term->term->term_name;            //  get the session-term name from session and term
         $ses_term_id = $ses_term->id;                                                             //  get session-term Id
         $subschoolname = SubSchool::where('id', $this->subschid)->first()->sub_sch_name;          //  get subschool name
         $subschoolTitle = SubSchool::where('id', $this->subschid)->first()->sub_sch_title;        //  get subschool title
@@ -1501,7 +1543,7 @@ class ResultUploadController extends Controller
         $class_desc_id = $request->classId;                 //  get class description Id from input data sent from the Vue end and hold in variable
         $class_desc_name = $request->classname;             //  get class descritpion name from input data sent from the Vue end and hold in variable
         $student = StudentRegistration::join('users as u', 'u.id', 'student_registrations.user_id')->select('u.*')
-        ->where(['programme_id' => $prog_id, 'class_description_id' => $class_desc_id, 'session_term_id' => $ses_term_id]);;                      //  get students from input data sent from the Vue end and hold in variable
+            ->where(['programme_id' => $prog_id, 'class_description_id' => $class_desc_id, 'session_term_id' => $ses_term_id]);;                      //  get students from input data sent from the Vue end and hold in variable
         $student_count = $student->count();                   //  get the count/ number of students that registered for the subject and selected class
         $row_number = ($student_count + 10) - 1;            //  calculate the max row number for the selected class to be uploaded
         $category = $request->category;                  //  get display name from input data sent from the vue end and hold in variable
@@ -1510,15 +1552,14 @@ class ResultUploadController extends Controller
         $ca_count = count($ca_data);
         $subjects = [];
 
-        foreach($original_subjects as $key => $subj)
-        {
-            if($category == 'ca') {
-                if(count($subj['result']) == 0){
+        foreach ($original_subjects as $key => $subj) {
+            if ($category == 'ca') {
+                if (count($subj['result']) == 0) {
                     array_push($subjects, $subj);
                 }
             }
-            if($category == 'exam') {
-                if($subj['exam_upload_count'] == 0){
+            if ($category == 'exam') {
+                if ($subj['exam_upload_count'] == 0) {
                     array_push($subjects, $subj);
                 }
             }
@@ -1543,12 +1584,11 @@ class ResultUploadController extends Controller
             'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3',
         );
 
-        $a = array_filter($ca_array, function ($el) use($ca_count) {
-        	if($ca_count == 1) {
-            	return $el == 'ca1';
-            }
-            elseif($ca_count == 2){
-            	return $el == 'ca1' || $el == 'ca2';
+        $a = array_filter($ca_array, function ($el) use ($ca_count) {
+            if ($ca_count == 1) {
+                return $el == 'ca1';
+            } elseif ($ca_count == 2) {
+                return $el == 'ca1' || $el == 'ca2';
             }
             return $el;
         });
@@ -1576,13 +1616,13 @@ class ResultUploadController extends Controller
 
         if (
             $fileSubschoolTitle != '' && $fileSubschoolTitle == $subschoolTitle && $fileType == 'result' &&
-            $fileSessTerm == $ses_term_id && $fileProgramme == $prog_id && $fileClass == $class_desc_id && $fileCategory == $category)
-        {
+            $fileSessTerm == $ses_term_id && $fileProgramme == $prog_id && $fileClass == $class_desc_id && $fileCategory == $category
+        ) {
             $response = [];       //   Array to hold duplicate student name
 
             $count = 0;
 
-            if($category == 'exam') {
+            if ($category == 'exam') {
                 for ($row = 10; $row <= $highestRow; $row++) {
                     $user_id = $sheet->getCellByColumnAndRow(675, $row)->getValue();   //  get applicant is from hidden column YY;
                     $student_name = $sheet->getCellByColumnAndRow(3, $row)->getValue();
@@ -1591,34 +1631,34 @@ class ResultUploadController extends Controller
                     for ($cell = 0; $cell <= ($subject_count - 1); $cell++) {
                         $course_reg = CourseRegistration::where(['user_id' => $user_id, 'subject_id' => $subjects[$cell]['subject_id'], 'session_term_id' => $ses_term_id])->first();
 
-                        if($course_reg){
+                        if ($course_reg) {
                             $result = Result::where(['user_id' => $user_id, 'course_reg_id' => $course_reg->id])->first();
 
-                            if($result == null){
+                            if ($result == null) {
                                 array_push($response, ['duplicate' => $student_name]);
-                            }else {
+                            } else {
                                 // for ($i = $cell_count; $i < ($cell_count + $ca_count); $i++) {
-                                    $score = $sheet->getCellByColumnAndRow($columnNumber[$cell], $row)->getValue();
+                                $score = $sheet->getCellByColumnAndRow($columnNumber[$cell], $row)->getValue();
 
-                                    $result->exam_score = $score;
-                                    $result->save();
+                                $result->exam_score = $score;
+                                $result->save();
                                 // }
                                 // $cell_count += $ca_count;
                             }
                         }
                     }
                 }
-            }else{
+            } else {
                 for ($row = 10; $row <= $highestRow; $row++) {
                     $user_id = $sheet->getCellByColumnAndRow(675, $row)->getValue();   //  get applicant is from hidden column YY;
                     $cell_count = 0;
                     for ($cell = 0; $cell <= ($subject_count - 1); $cell++) {
                         $course_reg = CourseRegistration::where(['user_id' => $user_id, 'subject_id' => $subjects[$cell]['subject_id'], 'session_term_id' => $ses_term_id])->first();
 
-                        if($course_reg) {
+                        if ($course_reg) {
                             $result = Result::where(['user_id' => $user_id, 'course_reg_id' => $course_reg->id])->first();
 
-                            if(!$result){
+                            if (!$result) {
                                 $status = [];
                                 for ($i = $cell_count; $i < ($cell_count + $ca_count); $i++) {
                                     $score = $sheet->getCellByColumnAndRow($columnNumber[$i], $row)->getValue();
@@ -1628,7 +1668,7 @@ class ResultUploadController extends Controller
                                         $status[] = 'filled';
                                     }
 
-                                    if($score)  {
+                                    if ($score) {
                                         if ($ca_count > 1) {
                                             if ($i < $ca_count) {
                                                 $ca_data[$CAs[$i]]['entities']["entity1"]['score'] = $score;
@@ -1645,7 +1685,7 @@ class ResultUploadController extends Controller
                                     'session_term_id' => $ses_term_id,
                                     'course_reg_id' => $course_reg->id
                                 ]);
-                                if(in_array('filled', $status, true)){
+                                if (in_array('filled', $status, true)) {
                                     $allCa = 0;
                                     foreach ($ca_data as $key => $val) {
                                         $allCa += $ca_break->calculateAllCa($val);
@@ -1654,7 +1694,7 @@ class ResultUploadController extends Controller
                                     $uploaded->ca_total = $allCa;
                                     $uploaded->save();
                                 }
-                            }else {
+                            } else {
                                 $array = json_decode($result->ca, true);
                                 $status = [];
 
@@ -1666,7 +1706,7 @@ class ResultUploadController extends Controller
                                         array_push($status, 'filled');
                                     }
 
-                                    if($score)  {
+                                    if ($score) {
                                         if ($ca_count > 1) {
                                             if ($i < $ca_count) {
                                                 $ca_data[$CAs[$i]]['entities']["entity1"]['score'] = $score;
@@ -1678,7 +1718,7 @@ class ResultUploadController extends Controller
                                         }
                                     }
                                 }
-                                if(in_array('filled', $status, true)){
+                                if (in_array('filled', $status, true)) {
                                     $allCa = 0;
                                     foreach ($array as $key => $val) {
                                         $allCa += $ca_break->calculateAllCa($val);
@@ -1687,7 +1727,6 @@ class ResultUploadController extends Controller
                                     $result->ca_total = $allCa;
                                     $result->save();
                                 }
-
                             }
                         }
                         $cell_count += $ca_count;
@@ -1701,38 +1740,36 @@ class ResultUploadController extends Controller
                     'Type' => $category,
                     'Programme' => $prog_name
                 ])
-                ->log('Uploaded Combined Subjects ' . $category . ' Scores for '. $class_desc_name . ' at ' . $subschoolname . ' for ' . $ses_term_name);
+                ->log('Uploaded Combined Subjects ' . $category . ' Scores for ' . $class_desc_name . ' at ' . $subschoolname . ' for ' . $ses_term_name);
             return response()->json($response, 280);
         } else {
             $file_error = [];
-            if($fileSubschoolTitle != $subschoolTitle){
-                array_push($file_error, ['error' => 'This file does not belong to '.$subschoolname.'. Try downloading the correct file for this school']);
+            if ($fileSubschoolTitle != $subschoolTitle) {
+                array_push($file_error, ['error' => 'This file does not belong to ' . $subschoolname . '. Try downloading the correct file for this school']);
             }
-            if($fileType != 'result'){
+            if ($fileType != 'result') {
                 array_push($file_error, ['error' => 'The file you are trying to upload is not a Scores file. Download the appropriate file to upload Scores']);
             }
-            if($fileSessTerm != $ses_term_id){
-                array_push($file_error, ['error' => 'The Scores you are trying to upload is not for '.$ses_term_name.'. Try uploading the correct file']);
+            if ($fileSessTerm != $ses_term_id) {
+                array_push($file_error, ['error' => 'The Scores you are trying to upload is not for ' . $ses_term_name . '. Try uploading the correct file']);
             }
-            if($fileProgramme != $prog_id){
-                array_push($file_error, ['error' => 'The Scores you are trying to upload is not for '.$prog_name.'. Try downloading the appropriate file for '.$prog_name.' or upload the correct file']);
+            if ($fileProgramme != $prog_id) {
+                array_push($file_error, ['error' => 'The Scores you are trying to upload is not for ' . $prog_name . '. Try downloading the appropriate file for ' . $prog_name . ' or upload the correct file']);
             }
-            if($fileClass != $class_desc_id){
-                array_push($file_error, ['error' => 'The Scores you are trying to upload is not for '.$class_desc_name.'. Try downloading the appropriate file for '.$class_desc_name.' or upload the correct file']);
+            if ($fileClass != $class_desc_id) {
+                array_push($file_error, ['error' => 'The Scores you are trying to upload is not for ' . $class_desc_name . '. Try downloading the appropriate file for ' . $class_desc_name . ' or upload the correct file']);
             }
-            if($fileCategory != $category){
-                array_push($file_error, ['error' => 'The Scores you are trying to upload is not for '.$category.'. Try downloading the appropriate file for '.$category.' or upload the correct file']);
+            if ($fileCategory != $category) {
+                array_push($file_error, ['error' => 'The Scores you are trying to upload is not for ' . $category . '. Try downloading the appropriate file for ' . $category . ' or upload the correct file']);
             }
             return response()->json($file_error, 250);
         }
-
-
     }
 
     //  function to clear uploaded scores
     public function clear_uploaded_scores(Request $request)
     {
-        $ses_term_name = $request->sessName.' - '.$request->term_name;            //  get the session-term name from session and term
+        $ses_term_name = $request->sessName . ' - ' . $request->term_name;            //  get the session-term name from session and term
         $subschoolname = SubSchool::where('id', $this->subschid)->first()->sub_sch_name;          //  get subschool name
         $class_desc_name = $request->input('class');
         $subject_name = $request->input('subject');
@@ -1740,18 +1777,20 @@ class ResultUploadController extends Controller
         $allocation_id = $request->input('id');
 
         DB::transaction(function () use ($request, $allocation_id) {
-            if (count($request->input('result')) > 0){
-                foreach($request->input('result') as $key => $value){
+            if (count($request->input('result')) > 0) {
+                foreach ($request->input('result') as $key => $value) {
                     Result::where(['course_reg_id' => $value['course_reg_id'], 'session_term_id' => $value['session_term_id']])->delete();
                 }
                 StaffSubject::where('id', $allocation_id)->update([
                     'teacher_submit' => 'no'
                 ]);
                 $res_pub = ResultsPublish::join('program_class as pc', 'pc.id', 'results_publishes.programme_class_id')
-                                ->join('class_descriptions as cd', 'cd.program_class_id', 'results_publishes.programme_class_id')
-                                ->where(['cd.id' => $request->class_description_id, 'results_publishes.sub_school_id' => $this->subschid,
-                                        'results_publishes.session_term_id' => $request->session_term_id])->first();
-                if($res_pub) {
+                    ->join('class_descriptions as cd', 'cd.program_class_id', 'results_publishes.programme_class_id')
+                    ->where([
+                        'cd.id' => $request->class_description_id, 'results_publishes.sub_school_id' => $this->subschid,
+                        'results_publishes.session_term_id' => $request->session_term_id
+                    ])->first();
+                if ($res_pub) {
                     $res_pub->update([
                         'spa_publish' => 'no',
                         'head_of_school_publish' => 'no'
@@ -1760,12 +1799,12 @@ class ResultUploadController extends Controller
             }
         });
         activity()
-                ->withProperties([
-                    'Subject' => $subject_name,
-                    'Class' => $class_desc_name,
-                    'Programme' => $prog_name
-                ])
-                ->log('Cleared uploaded Scores for '. $class_desc_name . ' at ' . $subschoolname . ' for ' . $ses_term_name);
+            ->withProperties([
+                'Subject' => $subject_name,
+                'Class' => $class_desc_name,
+                'Programme' => $prog_name
+            ])
+            ->log('Cleared uploaded Scores for ' . $class_desc_name . ' at ' . $subschoolname . ' for ' . $ses_term_name);
     }
 
     //  subject teacher submit scores
@@ -1777,7 +1816,7 @@ class ResultUploadController extends Controller
         $check_term = SessionTerm::where(['id' => $request->subject_teacher_details['ses_term_id']])->first();
         $class = Classes::where('id', $request->subject_teacher_details['class_id'])->first();
         //get the value of the current marks configuration
-        $marks = ResultMarksConfiguration::where(['division_id' => $class->division_id , 'session_term_id' =>$request->subject_teacher_details['ses_term_id']])->first();
+        $marks = ResultMarksConfiguration::where(['division_id' => $class->division_id, 'session_term_id' => $request->subject_teacher_details['ses_term_id']])->first();
 
         foreach ($request->results as $key => $value) {
             $score = Result::where('id', $value['id'])->first();
@@ -1806,10 +1845,10 @@ class ResultUploadController extends Controller
             foreach ($class_desc_registered as $key => $value) {
                 $class_desc_total = $value->ca_total + $value->exam_score;
                 $class_desc_array[$value->user_id] = $class_desc_total;
-                if($check_term->term_id == 3) {
-                   $third_term_average = $this->fetch_third_term_total($value->user_id, $request->subject_teacher_details['subject_id'], $check_term, $marks);
-                   $class_desc_third_array[$value->user_id] = $third_term_average['all_term_average'];
-                   $all_term_score_array[$value->user_id] = $third_term_average;
+                if ($check_term->term_id == 3) {
+                    $third_term_average = $this->fetch_third_term_total($value->user_id, $request->subject_teacher_details['subject_id'], $check_term, $marks);
+                    $class_desc_third_array[$value->user_id] = $third_term_average['all_term_average'];
+                    $all_term_score_array[$value->user_id] = $third_term_average;
                 }
             }
 
@@ -1817,7 +1856,7 @@ class ResultUploadController extends Controller
             foreach ($class_registered as $key => $value) {
                 $class_total = $value->ca_total + $value->exam_score;
                 $class_array[$value->user_id] =  $class_total;
-                if($check_term->term_id == 3) {
+                if ($check_term->term_id == 3) {
                     $third_term_average = $this->fetch_third_term_total($value->user_id, $request->subject_teacher_details['subject_id'], $check_term, $marks);
                     $class_third_array[$value->user_id] = $third_term_average['all_term_average'];
                 }
@@ -1829,7 +1868,7 @@ class ResultUploadController extends Controller
             //  position in class for all students
             $class_pos = position_calculator($class_array);
 
-            if($check_term->term_id == 3) {
+            if ($check_term->term_id == 3) {
                 //  position in arm for all students in third term
                 $third_class_desc_pos = position_calculator($class_desc_third_array);
                 //  position in class for all students in third term
@@ -1837,10 +1876,21 @@ class ResultUploadController extends Controller
             }
 
 
-            DB::transaction(function() use ($allocation_id, $request, $class_desc_registered, $class_registered, $check_term,
-                            $class_desc_pos, $class_pos, $third_class_desc_pos, $third_class_pos, $all_term_score_array, $marks) {
+            DB::transaction(function () use (
+                $allocation_id,
+                $request,
+                $class_desc_registered,
+                $class_registered,
+                $check_term,
+                $class_desc_pos,
+                $class_pos,
+                $third_class_desc_pos,
+                $third_class_pos,
+                $all_term_score_array,
+                $marks
+            ) {
                 $allocations = StaffSubject::join('programmes as prog', 'prog.id', 'staff_subject.programme_id')
-                                ->where('staff_subject.id', $allocation_id)->first();
+                    ->where('staff_subject.id', $allocation_id)->first();
 
                 $allocation = StaffSubject::where('id', $allocation_id)->first();
                 $allocation->teacher_submit = 'yes';
@@ -1861,7 +1911,7 @@ class ResultUploadController extends Controller
                         'class_pos' => $class_pos[$value['u_id']],
                         'ca_breakdown_total' => json_encode($ca_breakdown_total)
                     ]);
-                    if($check_term->term_id == 3) {
+                    if ($check_term->term_id == 3) {
                         $score->update([
                             'first_term_score' => $all_term_score_array[$value['u_id']]['first_term'],
                             'second_term_score' => $all_term_score_array[$value['u_id']]['second_term'],
@@ -1875,11 +1925,11 @@ class ResultUploadController extends Controller
 
                 //  check if allocation subject belongs to a subject group
                 $subject_group = DB::table('subject_groups')->select('*')->where('programme_id', $request->subject_teacher_details['programme_id'])->get();
-                if(count($subject_group) > 0){
-                    foreach($subject_group as $sub) {
+                if (count($subject_group) > 0) {
+                    foreach ($subject_group as $sub) {
                         $subject_ids = json_decode($sub->subject_id, true);
                         $n = count($subject_ids);
-                        if(in_array($request->subject_teacher_details['subject_id'], $subject_ids)) {
+                        if (in_array($request->subject_teacher_details['subject_id'], $subject_ids)) {
                             $group_subj_class_desc_array = [];
                             $group_subj_class_array = [];
                             $group_ca = [];
@@ -1891,25 +1941,24 @@ class ResultUploadController extends Controller
                             $third_class_group_pos = null;
 
                             foreach ($class_desc_registered as $key => $value) {
-                                $result = CourseRegistration::
-                                            leftjoin('results as r', function($join){
-                                                $join->on('r.course_reg_id','=','course_registration.id');
-                                            })
-                                            ->join('student_registrations as sr','sr.id','course_registration.student_reg_id')
-                                            ->join('programme_subject as ps', function($join){
-                                                $join->on('ps.programme_id','sr.programme_id');
-                                                $join->on('ps.subject_id','course_registration.subject_id');
-                                            })
-                                            ->join('subjects as s','s.id','ps.subject_id')
-                                            ->select('r.*','s.subject_name','s.id as subject_id','sr.programme_id','ps.unit','ps.pass_mark')
-                                            ->where(['course_registration.user_id'=>$value->user_id, 'course_registration.session_term_id'=>$request->subject_teacher_details['ses_term_id']])
-                                            ->whereIn('course_registration.subject_id', $subject_ids)
-                                            ->get();
-                                if(count($result) > 0) {
+                                $result = CourseRegistration::leftjoin('results as r', function ($join) {
+                                    $join->on('r.course_reg_id', '=', 'course_registration.id');
+                                })
+                                    ->join('student_registrations as sr', 'sr.id', 'course_registration.student_reg_id')
+                                    ->join('programme_subject as ps', function ($join) {
+                                        $join->on('ps.programme_id', 'sr.programme_id');
+                                        $join->on('ps.subject_id', 'course_registration.subject_id');
+                                    })
+                                    ->join('subjects as s', 's.id', 'ps.subject_id')
+                                    ->select('r.*', 's.subject_name', 's.id as subject_id', 'sr.programme_id', 'ps.unit', 'ps.pass_mark')
+                                    ->where(['course_registration.user_id' => $value->user_id, 'course_registration.session_term_id' => $request->subject_teacher_details['ses_term_id']])
+                                    ->whereIn('course_registration.subject_id', $subject_ids)
+                                    ->get();
+                                if (count($result) > 0) {
                                     $allCa = 0;
                                     $allExam = 0;
                                     $allTotal = 0;
-                                    foreach($result as $repz){
+                                    foreach ($result as $repz) {
                                         // $allCa += round($repz->ca_total);
                                         $allExam += $repz->exam_score;
                                         // $allTotal += round($repz->ca_total) + round($repz->exam_score);
@@ -1917,12 +1966,12 @@ class ResultUploadController extends Controller
                                     $ca_breakdown_total = getGroupNumberOfCa($result, $request->subject_teacher_details['ses_term_id'], $n, $allocations->division_id, 'breakdown');
                                     $ca_tot = getGroupNumberOfCa($result,  $request->subject_teacher_details['ses_term_id'], $n, $allocations->division_id, 'ca_total');
                                     $group_ca[$value->user_id] = $ca_tot;
-                                    $group_exam[$value->user_id] = round($allExam/$n);
+                                    $group_exam[$value->user_id] = round($allExam / $n);
                                     $group_ca_brk_total[$value->user_id] = $ca_breakdown_total;
-                                    $group_class_desc_total = $ca_tot + (round($allExam/$n));
+                                    $group_class_desc_total = $ca_tot + (round($allExam / $n));
                                     $group_subj_class_desc_array[$value->user_id] = $group_class_desc_total;
 
-                                    if($check_term->term_id == 3) {
+                                    if ($check_term->term_id == 3) {
                                         $third_term_group_average = $this->fetch_third_term_group_total($value->user_id, $check_term, $sub->id, $marks);
                                         $class_desc_third_group_array[$value->user_id] = $third_term_group_average['all_term_average'];
                                         $all_term_group_score_array[$value->user_id] = $third_term_group_average;
@@ -1931,33 +1980,32 @@ class ResultUploadController extends Controller
                             }
 
                             foreach ($class_registered as $key => $value) {
-                                $result = CourseRegistration::
-                                            leftjoin('results as r', function($join){
-                                                $join->on('r.course_reg_id','=','course_registration.id');
-                                            })
-                                            ->join('student_registrations as sr','sr.id','course_registration.student_reg_id')
-                                            ->join('programme_subject as ps', function($join){
-                                                $join->on('ps.programme_id','sr.programme_id');
-                                                $join->on('ps.subject_id','course_registration.subject_id');
-                                            })
-                                            ->join('subjects as s','s.id','ps.subject_id')
-                                            ->select('r.*','s.subject_name','s.id as subject_id','sr.programme_id','ps.unit','ps.pass_mark')
-                                            ->where(['course_registration.user_id'=>$value->user_id, 'course_registration.session_term_id'=>$request->subject_teacher_details['ses_term_id']])
-                                            ->whereIn('course_registration.subject_id', $subject_ids)
-                                            ->get();
-                                if(count($result) > 0) {
+                                $result = CourseRegistration::leftjoin('results as r', function ($join) {
+                                    $join->on('r.course_reg_id', '=', 'course_registration.id');
+                                })
+                                    ->join('student_registrations as sr', 'sr.id', 'course_registration.student_reg_id')
+                                    ->join('programme_subject as ps', function ($join) {
+                                        $join->on('ps.programme_id', 'sr.programme_id');
+                                        $join->on('ps.subject_id', 'course_registration.subject_id');
+                                    })
+                                    ->join('subjects as s', 's.id', 'ps.subject_id')
+                                    ->select('r.*', 's.subject_name', 's.id as subject_id', 'sr.programme_id', 'ps.unit', 'ps.pass_mark')
+                                    ->where(['course_registration.user_id' => $value->user_id, 'course_registration.session_term_id' => $request->subject_teacher_details['ses_term_id']])
+                                    ->whereIn('course_registration.subject_id', $subject_ids)
+                                    ->get();
+                                if (count($result) > 0) {
                                     $allCa = 0;
                                     $allExam = 0;
                                     $allTotal = 0;
-                                    foreach($result as $repz){
+                                    foreach ($result as $repz) {
                                         $allCa += $repz->ca_total;
                                         $allExam += $repz->exam_score;
                                         $allTotal += round($repz->ca_total) + round($repz->exam_score);
                                     }
-                                    $group_class_total = round($allTotal/$n);
+                                    $group_class_total = round($allTotal / $n);
                                     $group_subj_class_array[$value->user_id] =  $group_class_total;
 
-                                    if($check_term->term_id == 3) {
+                                    if ($check_term->term_id == 3) {
                                         $third_term_group_average = $this->fetch_third_term_group_total($value->user_id, $check_term, $sub->id, $marks);
                                         $class_third_group_array[$value->user_id] = $third_term_group_average['all_term_average'];
                                     }
@@ -1979,13 +2027,13 @@ class ResultUploadController extends Controller
                                     'subject_group_id' => $sub->id,
                                     'student_reg_id' => $value['student_reg_id']
                                 ]);
-                                $group_result->ca_total	= $group_ca[$value['u_id']];
+                                $group_result->ca_total    = $group_ca[$value['u_id']];
                                 $group_result->exam_score  = $group_exam[$value['u_id']];
                                 $group_result->overall_total = $group_subj_class_desc_array[$value['u_id']];
                                 $group_result->arm_pos = $group_class_desc_pos[$value['u_id']];
                                 $group_result->class_pos = $group_class_pos[$value['u_id']];
                                 $group_result->ca_breakdown_total = json_encode($group_ca_brk_total[$value['u_id']]);
-                                if($check_term->term_id == 3) {
+                                if ($check_term->term_id == 3) {
                                     $group_result->first_term_score = $all_term_group_score_array[$value['u_id']]['first_term'];
                                     $group_result->second_term_score = $all_term_group_score_array[$value['u_id']]['second_term'];
                                     $group_result->third_term_score = $all_term_group_score_array[$value['u_id']]['third_term'];
@@ -2003,9 +2051,9 @@ class ResultUploadController extends Controller
             activity()
                 ->withProperties([
                     'Subject' => $request->subject_teacher_details['subject_name'],
-                    'Class' => $request->subject_teacher_details['class_name']. ' ' . $request->subject_teacher_details['arm_name'],
+                    'Class' => $request->subject_teacher_details['class_name'] . ' ' . $request->subject_teacher_details['arm_name'],
                 ])
-                ->log('Submitted '. $request->subject_teacher_details['subject_name'] .' scores for '. $request->subject_teacher_details['class_name']. ' ' . $request->subject_teacher_details['arm_name'].
+                ->log('Submitted ' . $request->subject_teacher_details['subject_name'] . ' scores for ' . $request->subject_teacher_details['class_name'] . ' ' . $request->subject_teacher_details['arm_name'] .
                     ' for ' . $request->subject_teacher_details['sesname'] . ' ' . $request->subject_teacher_details['term_name']);
         }
     }
@@ -2014,29 +2062,33 @@ class ResultUploadController extends Controller
     {
         //  get result of students that registered for subject in a class arm for subject positioning
         $class_desc_registered =  StudentRegistration::join('course_registration as cr', 'cr.student_reg_id', '=', 'student_registrations.id')
-                                    ->join('class_descriptions as cd', 'student_registrations.class_description_id', 'cd.id')
-                                    ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
-                                    ->join('classes as c', 'c.id', '=', 'pc.class_id')
-                                    ->join('divisions as div', 'div.id', 'c.division_id')
-                                    ->join('results as res','res.course_reg_id','=','cr.id')
-                                    ->select('res.user_id', 'res.ca_total', 'res.exam_score','cr.id as id')
-                                    ->where(['student_registrations.session_term_id' => $session_term_id,
-                                            'cr.subject_id' => $request->subject_teacher_details['subject_id'],
-                                            'cd.id' => $request->subject_teacher_details['class_desc_id'],
-                                            'div.sub_school_id' => $this->subschid])->get();
+            ->join('class_descriptions as cd', 'student_registrations.class_description_id', 'cd.id')
+            ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
+            ->join('classes as c', 'c.id', '=', 'pc.class_id')
+            ->join('divisions as div', 'div.id', 'c.division_id')
+            ->join('results as res', 'res.course_reg_id', '=', 'cr.id')
+            ->select('res.user_id', 'res.ca_total', 'res.exam_score', 'cr.id as id')
+            ->where([
+                'student_registrations.session_term_id' => $session_term_id,
+                'cr.subject_id' => $request->subject_teacher_details['subject_id'],
+                'cd.id' => $request->subject_teacher_details['class_desc_id'],
+                'div.sub_school_id' => $this->subschid
+            ])->get();
 
         //  get result of students that registered for subject in a class for subject positioning
         $class_registered =  StudentRegistration::join('course_registration as cr', 'cr.student_reg_id', '=', 'student_registrations.id')
-                                    ->join('class_descriptions as cd', 'student_registrations.class_description_id', 'cd.id')
-                                    ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
-                                    ->join('classes as c', 'c.id', '=', 'pc.class_id')
-                                    ->join('divisions as div', 'div.id', 'c.division_id')
-                                    ->join('results as res','res.course_reg_id','=','cr.id')
-                                    ->select('res.user_id', 'res.ca_total', 'res.exam_score','cr.id as id')
-                                    ->where(['student_registrations.session_term_id' => $session_term_id,
-                                    'cr.subject_id' => $request->subject_teacher_details['subject_id'],
-                                    'c.id' => $request->subject_teacher_details['class_id'],
-                                    'div.sub_school_id' => $this->subschid])->get();
+            ->join('class_descriptions as cd', 'student_registrations.class_description_id', 'cd.id')
+            ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
+            ->join('classes as c', 'c.id', '=', 'pc.class_id')
+            ->join('divisions as div', 'div.id', 'c.division_id')
+            ->join('results as res', 'res.course_reg_id', '=', 'cr.id')
+            ->select('res.user_id', 'res.ca_total', 'res.exam_score', 'cr.id as id')
+            ->where([
+                'student_registrations.session_term_id' => $session_term_id,
+                'cr.subject_id' => $request->subject_teacher_details['subject_id'],
+                'c.id' => $request->subject_teacher_details['class_id'],
+                'div.sub_school_id' => $this->subschid
+            ])->get();
 
         $data = ['class_desc_reg' => $class_desc_registered, 'class_reg' => $class_registered];
         return $data;
@@ -2054,13 +2106,13 @@ class ResultUploadController extends Controller
         $second_term_result = $this->fetch_student_score_per_term($user_id, $subject_id, $second_term_sess_id);
         $third_term_result = $this->fetch_student_score_per_term($user_id, $subject_id, $third_term_sess_id);
 
-        if(($marks->term_percentage) == null){
+        if (($marks->term_percentage) == null) {
             $totalTermsRegisteredFor = CourseRegistration::join('session_terms as st', 'course_registration.session_term_id', 'st.id')
-                                                        ->where(['subject_id' => $subject_id, 'user_id' => $user_id, 'st.session_id' => $session_id])->count();
+                ->where(['subject_id' => $subject_id, 'user_id' => $user_id, 'st.session_id' => $session_id])->count();
             $totalTermsRegisteredFor = $totalTermsRegisteredFor ?  $totalTermsRegisteredFor : 1;
             $total_score = ($first_term_result ? round($first_term_result->overall_total) : 0) +
-                            ($second_term_result ? round($second_term_result->overall_total) : 0) +
-                            (round($third_term_result->ca_total) + round($third_term_result->exam_score));
+                ($second_term_result ? round($second_term_result->overall_total) : 0) +
+                (round($third_term_result->ca_total) + round($third_term_result->exam_score));
             $allterm_average = round(($total_score / $totalTermsRegisteredFor), 2);
             $data['first_term'] = $first_term_result ? $first_term_result->overall_total : 0;
             $data['second_term'] = $second_term_result ? $second_term_result->overall_total : 0;
@@ -2069,19 +2121,16 @@ class ResultUploadController extends Controller
         } else {
             $config = json_decode($marks->term_percentage, true);    // convert term percentage object to array
 
-            $first_term_percentage = $first_term_result ? (round($config['first_term']/100 * $first_term_result->overall_total)) : 0;
-            $second_term_percentage = $second_term_result ? (round($config['second_term']/100 * $second_term_result->overall_total)) : 0;
+            $first_term_percentage = $first_term_result ? (round($config['first_term'] / 100 * $first_term_result->overall_total)) : 0;
+            $second_term_percentage = $second_term_result ? (round($config['second_term'] / 100 * $second_term_result->overall_total)) : 0;
             $third_term_percentage = 0;
-            if(!$first_term_result && $second_term_result){
+            if (!$first_term_result && $second_term_result) {
                 $third_term_percentage = (($config['first_term'] + $config['third_term']) / 100) * (round($third_term_result->ca_total) + round($third_term_result->exam_score));
-            }
-            else if($first_term_result && !$second_term_result){
+            } else if ($first_term_result && !$second_term_result) {
                 $third_term_percentage = (($config['second_term'] + $config['third_term']) / 100) * (round($third_term_result->ca_total) + $third_term_result->exam_score);
-            }
-            else if(!$first_term_result && !$second_term_result){
+            } else if (!$first_term_result && !$second_term_result) {
                 $third_term_percentage = (($config['first_term'] + $config['second_term'] + $config['third_term']) / 100) * (round($third_term_result->ca_total) + $third_term_result->exam_score);
-            }
-            else if($first_term_result && $second_term_result){
+            } else if ($first_term_result && $second_term_result) {
                 $third_term_percentage = ($config['third_term'] / 100) * (round($third_term_result->ca_total) + $third_term_result->exam_score);
             }
 
@@ -2097,8 +2146,10 @@ class ResultUploadController extends Controller
     public function fetch_student_score_per_term($user_id, $subject_id, $sess_term_id)
     {
         $result = Result::join('course_registration as cr', 'cr.id', 'results.course_reg_id')
-                        ->where(['cr.subject_id' => $subject_id, 'results.user_id' => $user_id,
-                                'results.session_term_id' => $sess_term_id])->first();
+            ->where([
+                'cr.subject_id' => $subject_id, 'results.user_id' => $user_id,
+                'results.session_term_id' => $sess_term_id
+            ])->first();
         return $result;
     }
 
@@ -2107,43 +2158,49 @@ class ResultUploadController extends Controller
         $data = [];
         $session_id = $check_term->session_id;
         $first_term_reg_id = StudentRegistration::join('session_terms as st', 'st.id', 'student_registrations.session_term_id')
-                                ->select('student_registrations.*')
-                                ->where(['st.session_id' => $session_id, 'st.term_id' => 1, 'student_registrations.user_id' => $user_id,
-                                    'st.sub_school_id' => $this->subschid])->first();
+            ->select('student_registrations.*')
+            ->where([
+                'st.session_id' => $session_id, 'st.term_id' => 1, 'student_registrations.user_id' => $user_id,
+                'st.sub_school_id' => $this->subschid
+            ])->first();
         $first_term_reg_id = $first_term_reg_id ? $first_term_reg_id->id : NULL;
 
         $second_term_reg_id = StudentRegistration::join('session_terms as st', 'st.id', 'student_registrations.session_term_id')
-                                ->select('student_registrations.*')
-                                ->where(['st.session_id' => $session_id, 'st.term_id' => 2, 'student_registrations.user_id' => $user_id,
-                                    'st.sub_school_id' => $this->subschid])->first();
+            ->select('student_registrations.*')
+            ->where([
+                'st.session_id' => $session_id, 'st.term_id' => 2, 'student_registrations.user_id' => $user_id,
+                'st.sub_school_id' => $this->subschid
+            ])->first();
         $second_term_reg_id = $second_term_reg_id ? $second_term_reg_id->id : NULL;
 
         $third_term_reg_id = StudentRegistration::join('session_terms as st', 'st.id', 'student_registrations.session_term_id')
-                                ->select('student_registrations.*')
-                                ->where(['st.id' => $check_term->id, 'student_registrations.user_id' => $user_id,
-                                    'st.sub_school_id' => $this->subschid])->first();
+            ->select('student_registrations.*')
+            ->where([
+                'st.id' => $check_term->id, 'student_registrations.user_id' => $user_id,
+                'st.sub_school_id' => $this->subschid
+            ])->first();
         $third_term_reg_id = $third_term_reg_id ? $third_term_reg_id->id : NULL;
 
         $first_term_result = $first_term_reg_id ? $this->fetch_student_grouped_score_per_term($first_term_reg_id, $group_id) : NULL;
         $second_term_result = $second_term_reg_id ? $this->fetch_student_grouped_score_per_term($second_term_reg_id, $group_id) : NULL;
         $third_term_result = $third_term_reg_id ? $this->fetch_student_grouped_score_per_term($third_term_reg_id, $group_id) : NULL;
 
-        if(($marks->term_percentage) == null){
+        if (($marks->term_percentage) == null) {
             $totalTermsRegisteredFor = 0;
-            if($first_term_result){
+            if ($first_term_result) {
                 $totalTermsRegisteredFor += 1;
             }
-            if($second_term_result){
+            if ($second_term_result) {
                 $totalTermsRegisteredFor += 1;
             }
-            if($third_term_result){
+            if ($third_term_result) {
                 $totalTermsRegisteredFor += 1;
             }
 
             $totalTermsRegisteredFor = $totalTermsRegisteredFor > 0 ?  $totalTermsRegisteredFor : 1;
             $total_score = ($first_term_result ? $first_term_result->overall_total : 0) +
-                            ($second_term_result ? $second_term_result->overall_total : 0) +
-                            ($third_term_result ? $third_term_result->ca_total + $third_term_result->exam_score : 0);
+                ($second_term_result ? $second_term_result->overall_total : 0) +
+                ($third_term_result ? $third_term_result->ca_total + $third_term_result->exam_score : 0);
             $allterm_average = round(($total_score / $totalTermsRegisteredFor), 2);
             $data['first_term'] = $first_term_result ? $first_term_result->overall_total : 0;
             $data['second_term'] = $second_term_result ? $second_term_result->overall_total : 0;
@@ -2152,19 +2209,16 @@ class ResultUploadController extends Controller
         } else {
             $config = json_decode($marks->term_percentage, true);    // convert term percentage object to array
 
-            $first_term_percentage = $first_term_result ? ($config['first_term']/100 * $first_term_result->overall_total) : 0;
-            $second_term_percentage = $second_term_result ? ($config['second_term']/100 * $second_term_result->overall_total) : 0;
+            $first_term_percentage = $first_term_result ? ($config['first_term'] / 100 * $first_term_result->overall_total) : 0;
+            $second_term_percentage = $second_term_result ? ($config['second_term'] / 100 * $second_term_result->overall_total) : 0;
             $third_term_percentage = 0;
-            if(!$first_term_result && $second_term_result){
+            if (!$first_term_result && $second_term_result) {
                 $third_term_percentage = (($config['first_term'] + $config['third_term']) / 100) * ($third_term_result ? $third_term_result->ca_total + $third_term_result->exam_score : 0);
-            }
-            else if($first_term_result && !$second_term_result){
+            } else if ($first_term_result && !$second_term_result) {
                 $third_term_percentage = (($config['second_term'] + $config['third_term']) / 100) * ($third_term_result ? $third_term_result->ca_total + $third_term_result->exam_score : 0);
-            }
-            else if(!$first_term_result && !$second_term_result){
+            } else if (!$first_term_result && !$second_term_result) {
                 $third_term_percentage = (($config['first_term'] + $config['second_term'] + $config['third_term']) / 100) * ($third_term_result ? $third_term_result->ca_total + $third_term_result->exam_score : 0);
-            }
-            else if($first_term_result && $second_term_result){
+            } else if ($first_term_result && $second_term_result) {
                 $third_term_percentage = ($config['third_term'] / 100) * ($third_term_result ? $third_term_result->ca_total + $third_term_result->exam_score : 0);
             }
 
@@ -2179,8 +2233,10 @@ class ResultUploadController extends Controller
 
     public function fetch_student_grouped_score_per_term($student_reg_id, $subject_group_id)
     {
-        $subject_group_result = SubjectGroupResult::where(['subject_group_id' => $subject_group_id,
-                                    'student_reg_id' => $student_reg_id])->first();
+        $subject_group_result = SubjectGroupResult::where([
+            'subject_group_id' => $subject_group_id,
+            'student_reg_id' => $student_reg_id
+        ])->first();
         return $subject_group_result;
     }
 
@@ -2189,7 +2245,7 @@ class ResultUploadController extends Controller
     {
         $allocation_id = $request->allocationId;
 
-        DB::transaction(function() use ($allocation_id, $request) {
+        DB::transaction(function () use ($allocation_id, $request) {
             $allocation = StaffSubject::where('id', $allocation_id)->first();
             $allocation->teacher_submit = 'no';
             $allocation->save();
@@ -2206,14 +2262,14 @@ class ResultUploadController extends Controller
     //  subject teacher submit scores
     public function subject_teacher_submit_all_scores(Request $request)
     {
-        foreach($request->all() as $allocation){
-            if($allocation['total_reg'] > 0 && count($allocation['result']) > 0) {
+        foreach ($request->all() as $allocation) {
+            if ($allocation['total_reg'] > 0 && count($allocation['result']) > 0) {
                 $allocation_id = $allocation['id'];
                 $filled = [];
                 $check_term = SessionTerm::where(['id' => $allocation['session_term_id']])->first();
                 $class = Classes::where('id', $allocation['class_id'])->first();
                 //get the value of the current marks configuration
-                $marks = ResultMarksConfiguration::where(['division_id' => $class->division_id , 'session_term_id' =>$allocation['session_term_id']])->first();
+                $marks = ResultMarksConfiguration::where(['division_id' => $class->division_id, 'session_term_id' => $allocation['session_term_id']])->first();
 
                 foreach ($allocation['result'] as $key => $value) {
                     $score = Result::where('id', $value['id'])->first();
@@ -2228,29 +2284,33 @@ class ResultUploadController extends Controller
                 } else {
                     //  get result of students that registered for subject in a class arm for subject positioning
                     $class_desc_registered =  StudentRegistration::join('course_registration as cr', 'cr.student_reg_id', '=', 'student_registrations.id')
-                                                    ->join('class_descriptions as cd', 'student_registrations.class_description_id', 'cd.id')
-                                                    ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
-                                                    ->join('classes as c', 'c.id', '=', 'pc.class_id')
-                                                    ->join('divisions as div', 'div.id', 'c.division_id')
-                                                    ->join('results as res','res.course_reg_id','=','cr.id')
-                                                    ->select('res.*','cr.id as id')
-                                                    ->where(['student_registrations.session_term_id' => $allocation['session_term_id'],
-                                                            'cr.subject_id' => $allocation['subject_id'],
-                                                            'cd.id' => $allocation['class_description_id'],
-                                                            'div.sub_school_id' => $this->subschid])->get();
+                        ->join('class_descriptions as cd', 'student_registrations.class_description_id', 'cd.id')
+                        ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
+                        ->join('classes as c', 'c.id', '=', 'pc.class_id')
+                        ->join('divisions as div', 'div.id', 'c.division_id')
+                        ->join('results as res', 'res.course_reg_id', '=', 'cr.id')
+                        ->select('res.*', 'cr.id as id')
+                        ->where([
+                            'student_registrations.session_term_id' => $allocation['session_term_id'],
+                            'cr.subject_id' => $allocation['subject_id'],
+                            'cd.id' => $allocation['class_description_id'],
+                            'div.sub_school_id' => $this->subschid
+                        ])->get();
 
                     //  get result of students that registered for subject in a class for subject positioning
                     $class_registered =  StudentRegistration::join('course_registration as cr', 'cr.student_reg_id', '=', 'student_registrations.id')
-                                    ->join('class_descriptions as cd', 'student_registrations.class_description_id', 'cd.id')
-                                    ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
-                                    ->join('classes as c', 'c.id', '=', 'pc.class_id')
-                                    ->join('divisions as div', 'div.id', 'c.division_id')
-                                    ->join('results as res','res.course_reg_id','=','cr.id')
-                                    ->select('res.*','cr.id as id')
-                                    ->where(['student_registrations.session_term_id' => $allocation['session_term_id'],
-                                            'cr.subject_id' => $allocation['subject_id'],
-                                            'c.id' => $allocation['class_id'],
-                                            'div.sub_school_id' => $this->subschid])->get();
+                        ->join('class_descriptions as cd', 'student_registrations.class_description_id', 'cd.id')
+                        ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
+                        ->join('classes as c', 'c.id', '=', 'pc.class_id')
+                        ->join('divisions as div', 'div.id', 'c.division_id')
+                        ->join('results as res', 'res.course_reg_id', '=', 'cr.id')
+                        ->select('res.*', 'cr.id as id')
+                        ->where([
+                            'student_registrations.session_term_id' => $allocation['session_term_id'],
+                            'cr.subject_id' => $allocation['subject_id'],
+                            'c.id' => $allocation['class_id'],
+                            'div.sub_school_id' => $this->subschid
+                        ])->get();
 
                     $class_desc_array = [];
                     $class_array = [];
@@ -2263,7 +2323,7 @@ class ResultUploadController extends Controller
                     foreach ($class_desc_registered as $key => $value) {
                         $class_desc_total = $value->ca_total + $value->exam_score;
                         $class_desc_array[$value->user_id] = $class_desc_total;
-                        if($check_term->term_id == 3) {
+                        if ($check_term->term_id == 3) {
                             $third_term_average = $this->fetch_third_term_total($value->user_id, $allocation['subject_id'], $check_term, $marks);
                             $class_desc_third_array[$value->user_id] = $third_term_average['all_term_average'];
                             $all_term_score_array[$value->user_id] = $third_term_average;
@@ -2275,7 +2335,7 @@ class ResultUploadController extends Controller
                     foreach ($class_registered as $key => $value) {
                         $class_total = $value->ca_total + $value->exam_score;
                         $class_array[$value->user_id] =  $class_total;
-                        if($check_term->term_id == 3) {
+                        if ($check_term->term_id == 3) {
                             $third_term_average = $this->fetch_third_term_total($value->user_id, $allocation['subject_id'], $check_term, $marks);
                             $class_third_array[$value->user_id] = $third_term_average['all_term_average'];
                         }
@@ -2285,7 +2345,7 @@ class ResultUploadController extends Controller
                     $class_desc_pos = position_calculator($class_desc_array);
                     //  position in class for all students
                     $class_pos = position_calculator($class_array);
-                    if($check_term->term_id == 3) {
+                    if ($check_term->term_id == 3) {
                         //  position in arm for all students in third term
                         $third_class_desc_pos = position_calculator($class_desc_third_array);
                         //  position in class for all students in third term
@@ -2293,10 +2353,21 @@ class ResultUploadController extends Controller
                     }
 
                     $single_allocation = $allocation;
-                    DB::transaction(function() use ($allocation_id, $single_allocation, $class_desc_registered, $class_registered,  $check_term,
-                                $class_desc_pos, $class_pos, $third_class_desc_pos, $third_class_pos, $all_term_score_array, $marks) {
+                    DB::transaction(function () use (
+                        $allocation_id,
+                        $single_allocation,
+                        $class_desc_registered,
+                        $class_registered,
+                        $check_term,
+                        $class_desc_pos,
+                        $class_pos,
+                        $third_class_desc_pos,
+                        $third_class_pos,
+                        $all_term_score_array,
+                        $marks
+                    ) {
                         $allocations = StaffSubject::join('programmes as prog', 'prog.id', 'staff_subject.programme_id')
-                                        ->where('staff_subject.id', $allocation_id)->first();
+                            ->where('staff_subject.id', $allocation_id)->first();
 
                         $allocation = StaffSubject::where('id', $allocation_id)->first();
                         $allocation->teacher_submit = 'yes';
@@ -2316,7 +2387,7 @@ class ResultUploadController extends Controller
                                 'class_pos' => $class_pos[$value['user_id']],
                                 'ca_breakdown_total' => json_encode($ca_breakdown_total)
                             ]);
-                            if($check_term->term_id == 3) {
+                            if ($check_term->term_id == 3) {
                                 $score->update([
                                     'first_term_score' => $all_term_score_array[$value['user_id']]['first_term'],
                                     'second_term_score' => $all_term_score_array[$value['user_id']]['second_term'],
@@ -2330,11 +2401,11 @@ class ResultUploadController extends Controller
 
                         //  check if allocation subject belongs to a subject group
                         $subject_group = DB::table('subject_groups')->select('*')->where('programme_id', $single_allocation['prog_id'])->get();
-                        if(count($subject_group) > 0){
-                            foreach($subject_group as $sub) {
+                        if (count($subject_group) > 0) {
+                            foreach ($subject_group as $sub) {
                                 $subject_ids = json_decode($sub->subject_id, true);
                                 $n = count($subject_ids);
-                                if(in_array($single_allocation['subject_id'], $subject_ids)) {
+                                if (in_array($single_allocation['subject_id'], $subject_ids)) {
                                     $group_subj_class_desc_array = [];
                                     $group_subj_class_array = [];
                                     $group_ca = [];
@@ -2346,25 +2417,24 @@ class ResultUploadController extends Controller
                                     $third_class_group_pos = null;
 
                                     foreach ($class_desc_registered as $key => $value) {
-                                        $result = CourseRegistration::
-                                                    leftjoin('results as r', function($join){
-                                                        $join->on('r.course_reg_id','=','course_registration.id');
-                                                    })
-                                                    ->join('student_registrations as sr','sr.id','course_registration.student_reg_id')
-                                                    ->join('programme_subject as ps', function($join){
-                                                        $join->on('ps.programme_id','sr.programme_id');
-                                                        $join->on('ps.subject_id','course_registration.subject_id');
-                                                    })
-                                                    ->join('subjects as s','s.id','ps.subject_id')
-                                                    ->select('r.*','s.subject_name','s.id as subject_id','sr.programme_id','ps.unit','ps.pass_mark')
-                                                    ->where(['course_registration.user_id'=>$value->user_id, 'course_registration.session_term_id'=> $single_allocation['session_term_id']])
-                                                    ->whereIn('course_registration.subject_id', $subject_ids)
-                                                    ->get();
-                                        if(count($result) > 0) {
+                                        $result = CourseRegistration::leftjoin('results as r', function ($join) {
+                                            $join->on('r.course_reg_id', '=', 'course_registration.id');
+                                        })
+                                            ->join('student_registrations as sr', 'sr.id', 'course_registration.student_reg_id')
+                                            ->join('programme_subject as ps', function ($join) {
+                                                $join->on('ps.programme_id', 'sr.programme_id');
+                                                $join->on('ps.subject_id', 'course_registration.subject_id');
+                                            })
+                                            ->join('subjects as s', 's.id', 'ps.subject_id')
+                                            ->select('r.*', 's.subject_name', 's.id as subject_id', 'sr.programme_id', 'ps.unit', 'ps.pass_mark')
+                                            ->where(['course_registration.user_id' => $value->user_id, 'course_registration.session_term_id' => $single_allocation['session_term_id']])
+                                            ->whereIn('course_registration.subject_id', $subject_ids)
+                                            ->get();
+                                        if (count($result) > 0) {
                                             $allCa = 0;
                                             $allExam = 0;
                                             $allTotal = 0;
-                                            foreach($result as $repz){
+                                            foreach ($result as $repz) {
                                                 // $allCa += round($repz->ca_total);
                                                 $allExam += $repz->exam_score;
                                                 // $allTotal += round($repz->ca_total) + round($repz->exam_score);
@@ -2372,12 +2442,12 @@ class ResultUploadController extends Controller
                                             $ca_breakdown_total = getGroupNumberOfCa($result,  $single_allocation['session_term_id'], $n, $allocations->division_id, 'breakdown');
                                             $ca_tot = getGroupNumberOfCa($result,  $single_allocation['session_term_id'], $n, $allocations->division_id, 'ca_total');
                                             $group_ca[$value->user_id] = $ca_tot;
-                                            $group_exam[$value->user_id] = round($allExam/$n);
+                                            $group_exam[$value->user_id] = round($allExam / $n);
                                             $group_ca_brk_total[$value->user_id] = $ca_breakdown_total;
-                                            $group_class_desc_total = $ca_tot + (round($allExam/$n));
+                                            $group_class_desc_total = $ca_tot + (round($allExam / $n));
                                             $group_subj_class_desc_array[$value->user_id] = $group_class_desc_total;
 
-                                            if($check_term->term_id == 3) {
+                                            if ($check_term->term_id == 3) {
                                                 $third_term_group_average = $this->fetch_third_term_group_total($value->user_id, $check_term, $sub->id, $marks);
                                                 $class_desc_third_group_array[$value->user_id] = $third_term_group_average['all_term_average'];
                                                 $all_term_group_score_array[$value->user_id] = $third_term_group_average;
@@ -2386,33 +2456,32 @@ class ResultUploadController extends Controller
                                     }
 
                                     foreach ($class_registered as $key => $value) {
-                                        $result = CourseRegistration::
-                                                    leftjoin('results as r', function($join){
-                                                        $join->on('r.course_reg_id','=','course_registration.id');
-                                                    })
-                                                    ->join('student_registrations as sr','sr.id','course_registration.student_reg_id')
-                                                    ->join('programme_subject as ps', function($join){
-                                                        $join->on('ps.programme_id','sr.programme_id');
-                                                        $join->on('ps.subject_id','course_registration.subject_id');
-                                                    })
-                                                    ->join('subjects as s','s.id','ps.subject_id')
-                                                    ->select('r.*','s.subject_name','s.id as subject_id','sr.programme_id','ps.unit','ps.pass_mark')
-                                                    ->where(['course_registration.user_id'=>$value->user_id, 'course_registration.session_term_id'=> $single_allocation['session_term_id']])
-                                                    ->whereIn('course_registration.subject_id', $subject_ids)
-                                                    ->get();
-                                        if(count($result) > 0) {
+                                        $result = CourseRegistration::leftjoin('results as r', function ($join) {
+                                            $join->on('r.course_reg_id', '=', 'course_registration.id');
+                                        })
+                                            ->join('student_registrations as sr', 'sr.id', 'course_registration.student_reg_id')
+                                            ->join('programme_subject as ps', function ($join) {
+                                                $join->on('ps.programme_id', 'sr.programme_id');
+                                                $join->on('ps.subject_id', 'course_registration.subject_id');
+                                            })
+                                            ->join('subjects as s', 's.id', 'ps.subject_id')
+                                            ->select('r.*', 's.subject_name', 's.id as subject_id', 'sr.programme_id', 'ps.unit', 'ps.pass_mark')
+                                            ->where(['course_registration.user_id' => $value->user_id, 'course_registration.session_term_id' => $single_allocation['session_term_id']])
+                                            ->whereIn('course_registration.subject_id', $subject_ids)
+                                            ->get();
+                                        if (count($result) > 0) {
                                             $allCa = 0;
                                             $allExam = 0;
                                             $allTotal = 0;
-                                            foreach($result as $repz){
+                                            foreach ($result as $repz) {
                                                 $allCa += $repz->ca_total;
                                                 $allExam += $repz->exam_score;
                                                 $allTotal += round($repz->ca_total) + round($repz->exam_score);
                                             }
-                                            $group_class_total = round($allTotal/$n);
+                                            $group_class_total = round($allTotal / $n);
                                             $group_subj_class_array[$value->user_id] =  $group_class_total;
 
-                                            if($check_term->term_id == 3) {
+                                            if ($check_term->term_id == 3) {
                                                 $third_term_group_average = $this->fetch_third_term_group_total($value->user_id, $check_term, $sub->id, $marks);
                                                 $class_third_group_array[$value->user_id] = $third_term_group_average['all_term_average'];
                                             }
@@ -2428,18 +2497,18 @@ class ResultUploadController extends Controller
                                     //  position in class for all students for group subjects for all term
                                     $third_class_group_pos = position_calculator($class_third_group_array);
 
-                                    foreach ( $single_allocation['result'] as $key => $value) {
+                                    foreach ($single_allocation['result'] as $key => $value) {
                                         $group_result = SubjectGroupResult::firstOrNew([
                                             'subject_group_id' => $sub->id,
                                             'student_reg_id' => $value['student_reg_id']
                                         ]);
-                                        $group_result->ca_total	= $group_ca[$value['user_id']];
+                                        $group_result->ca_total    = $group_ca[$value['user_id']];
                                         $group_result->exam_score  = $group_exam[$value['user_id']];
                                         $group_result->overall_total = $group_subj_class_desc_array[$value['user_id']];
                                         $group_result->arm_pos = $group_class_desc_pos[$value['user_id']];
                                         $group_result->class_pos = $group_class_pos[$value['user_id']];
                                         $group_result->ca_breakdown_total = json_encode($group_ca_brk_total[$value['user_id']]);
-                                        if($check_term->term_id == 3) {
+                                        if ($check_term->term_id == 3) {
                                             $group_result->first_term_score = $all_term_group_score_array[$value['user_id']]['first_term'];
                                             $group_result->second_term_score = $all_term_group_score_array[$value['user_id']]['second_term'];
                                             $group_result->third_term_score = $all_term_group_score_array[$value['user_id']]['third_term'];
@@ -2457,17 +2526,43 @@ class ResultUploadController extends Controller
                     activity()
                         ->withProperties([
                             'Subject' =>  $single_allocation['subject_name'],
-                            'Class' =>  $single_allocation['class_name']. ' ' .  $single_allocation['arm_name'],
+                            'Class' =>  $single_allocation['class_name'] . ' ' .  $single_allocation['arm_name'],
                         ])
-                        ->log('Submitted '.  $single_allocation['subject_name'] .' scores for '.  $single_allocation['class_name']. ' ' .  $single_allocation['arm_name'].
+                        ->log('Submitted ' .  $single_allocation['subject_name'] . ' scores for ' .  $single_allocation['class_name'] . ' ' .  $single_allocation['arm_name'] .
                             ' for ' .  $single_allocation['sesname'] . ' ' .  $single_allocation['term_name']);
                 }
             }
         }
     }
 
-    public function result_manual_uploads(Request $request){
-        return $request->all();
+    public function result_manual_uploads(Request $request)
+    {
+        $requestData = $request->all();
+        $studentData = $request->input('student');
+
+        $ca_break = new CaBreakdownController();
+        $result = Result::firstOrNew([
+            'user_id' => $studentData['id'],
+            'session_term_id' => $requestData['sessTerm'],
+            'course_reg_id' => $studentData['course_reg_id'],
+        ]);
+        // dd($result);
+
+        if (isset($studentData['examScores'])) {
+            $result->exam_score = $studentData['examScores'];
+        }
+
+        $allCa = 0;
+        foreach ($studentData['ca_details'] as $key => $val) {
+            $allCa += $ca_break->calculateAllCa($val);
+        }
+
+        $result->ca = json_encode($studentData['ca_details']);
+        $result->ca_total = $allCa;
+
+        // dd($result);
+        $result->save();
+        return response()->json(['message' => 'Results saved successfully', 'data' => $result]);
     }
 
     // public function class_average_arm_calc(Request $request){
