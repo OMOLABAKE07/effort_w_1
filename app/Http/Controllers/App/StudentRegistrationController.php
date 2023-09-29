@@ -60,7 +60,8 @@ class StudentRegistrationController extends Controller
             $status = true;
         }
 
-        event(new StudentAnalyticsEvent($activeSesTerm));
+        // event(new StudentAnalyticsEvent($activeSesTerm));
+        studentAnalyticsReport($activeSesTerm);
 
         return Inertia::render('App/StudentsRegistration/Index', [
             'migrate' => $status,
@@ -79,7 +80,8 @@ class StudentRegistrationController extends Controller
         $requestInstance["to"] = getActiveTerm(Cookie::get('current_sub_school'))->id;
         $migrate = $this->enrolStudentForActiveTerm($requestInstance);
         if ($migrate) {
-            event(new StudentAnalyticsEvent($active_term));
+            // event(new StudentAnalyticsEvent($active_term));
+            studentAnalyticsReport($active_term);
 
             return response('Action Successful', 200);
         }
@@ -466,7 +468,8 @@ class StudentRegistrationController extends Controller
                 }
             }
 
-            event(new StudentAnalyticsEvent($ses_term));
+            // event(new StudentAnalyticsEvent($ses_term));
+            studentAnalyticsReport($ses_term);
 
             activity()
 
@@ -514,7 +517,8 @@ class StudentRegistrationController extends Controller
                 }
             }
 
-            event(new ParentAnalyticsEvent($active_term));
+            // event(new ParentAnalyticsEvent($active_term));
+            parentAnalyticsreport($active_term);
             activity()
                 ->withProperties([
                     'student' => $request->input('studentName'),
@@ -552,7 +556,8 @@ class StudentRegistrationController extends Controller
 
         $student->delete();
 
-        event(new StudentAnalyticsEvent($ses_term));
+        // event(new StudentAnalyticsEvent($ses_term));
+        studentAnalyticsReport($ses_term);
 
         activity()
             ->log('Deleted a new Student at ' . $subschoolname . ' for ' . $ses_term_name);
@@ -745,7 +750,8 @@ class StudentRegistrationController extends Controller
         // $guardian =  Guardian::where('user_id' , $request->parentId)->first();
         GuardianWard::where(['guardian_user_id' => $request->parentId, 'ward_user_id' => $request->input('studentId')])->delete();
         // $guardian_ward = $guardian->myWards()->detach(['ward_user_id'=>$request->input('studentId')]);
-        event(new ParentAnalyticsEvent($ses_term));
+        // event(new ParentAnalyticsEvent($ses_term));
+        parentAnalyticsreport($ses_term);
         activity()
 
             ->log('Deleted a new Student at ' . $subschoolname . ' for ' . $ses_term_name);
