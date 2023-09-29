@@ -13,14 +13,14 @@
                 {{ ca.display_name }}
                 <!-- {{ ca.entities.entity1.display_name }} -->
               </th>
-              <th width="15%" rowspan="2">Exam Score</th>
-              <th width="10%" rowspan="2">Total</th>
+              <th width="15%" rowspan="2">Exam Score <span v-if="settings.exam_max_score !== undefined">({{ settings.exam_max_score }})</span></th>
               <th width="10%" rowspan="2">Action</th>
             </tr>
             <tr>
               <template v-for="ca in caType">
                 <th v-for="entity in ca.entities" :key="entity.display_name">
                   {{ entity.display_name }}
+                  <span v-if="entity.max_score !== undefined">({{ entity.max_score }})</span>
                 </th>
               </template>
             </tr>
@@ -51,8 +51,6 @@
                   Invalid score
                 </p>
               </td>
-              <td>Total score</td>
-
               <td>
                 <div>
                   <button class="btn btn-md btn-success" type="button" tabindex="0" @click="saveResults(index)">
@@ -144,54 +142,6 @@ export default {
       return Object.keys(ca.entities).length;
     },
 
-    // saveResults(index) {
-
-    //   const student = this.students[index];
-    //   // console.log("CA Scores:", this.caScores[index]);
-    //   // console.log("Exam Score:", this.examScores[index]);
-
-    //   // Check if at least one CA score or the exam score is filled for the student
-    //   const atLeastOneCAFilled = this.caScores[index].some(score => score !== "");
-    //   const isExamScoreFilled = this.examScores[index] !== "";
-
-    //   if (!atLeastOneCAFilled && !isExamScoreFilled) {
-    //     // Display an error message or handle the case where no score is filled
-    //     console.error("At least one CA score or the exam score must be filled.");
-    //     return;
-    //   }
-
-    //   student.loading = true;
-    //   const resultsData = {
-    //     students: this.students,
-    //     // score: this.score,
-    //     examScores: this.examScores,
-    //   };
-
-    //   this.loading = true;
-    //   console.log(resultsData);
-    //   axios
-    //     .post(
-    //       this.$route("result.admin.manual.upload"),
-    //       {
-    //         progId: this.filter.progId,
-    //         sessTerm: this.filter.sessTermId,
-    //       },
-    //       resultsData
-    //     )
-    //     .then((res) => {
-    //       console.log(
-    //         `Results for student ${student.id}: Results saved successfully:`,
-    //         res
-    //       );
-    //     })
-    //     .catch((err) => {
-    //       // Handle error
-    //     })
-    //     .finally(() => {
-    //       student.loading = false;
-    //     });
-    // },
-
     saveResults(index) {
       const student = this.students[index];
       const hasFilledCAScores = this.caScores[index].some(score => score !== "");
@@ -220,20 +170,17 @@ export default {
           resultsData
         )
         .then((res) => {
-          console.log(
-            `Results for student ${student.id}: Results saved successfully:`,
-            res
-          );
-          // Clear loading and potentially show a success message.
+          // console.log(
+          //   `Results for student ${student.id}: Results saved successfully:`,
+          //   res
+          // );
           student.loading = false;
+          toastr["success"](this.getMessage("SuccessMessage"), "Success");
         })
         .catch((err) => {
-          // Handle error
-          // Clear loading and potentially show an error message.
           student.loading = false;
         })
         .finally(() => {
-          // Clear the loading flag for the student.
           student.loading = false;
         });
     },
