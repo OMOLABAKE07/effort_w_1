@@ -2,6 +2,7 @@
 
 use App\Events\SubscriptionSuccessful;
 use App\PaymentRevenueHead;
+use App\SchoolAnalyticReport;
 use App\Tenant\Curriculum;
 use App\Tenant\SessionTerm;
 use App\Tenant\WeekTerm;
@@ -17,12 +18,14 @@ use App\Tenant;
 use App\Tenant\Classes;
 use App\Tenant\ClassTeacher;
 use App\Tenant\Division;
+use App\Tenant\Guardian;
 use App\Tenant\Quiz\QuizCategory;
 use App\Tenant\Quiz\QuizStyle;
 use App\Tenant\Rating;
 use App\Tenant\Result\ResultGrade;
 use App\Tenant\Result\ResultMarksConfiguration;
 use App\Tenant\School;
+use App\Tenant\Staff;
 use App\Tenant\StaffSubject;
 use App\Tenant\Student;
 use App\Tenant\StudentRegistration;
@@ -859,5 +862,152 @@ function getClassIds($subschool_id)
     }
     return $classIds;
 }
+
+
+function studentAnalyticsReport ($session_term)  {
+
+    $subschid = Cookie::get('current_sub_school');
+    $active_sess_term = $session_term;
+        $subschool_details = SubSchool::where('id', $subschid)->first();
+        $tenant_id = Tenant('id');
+
+
+        $total_reg_students = DB::table('student_registrations as sr')
+            ->join('session_terms as st', 'st.id', 'sr.session_term_id')
+            ->where(['st.sub_school_id' => $subschid, 'sr.session_term_id' => $active_sess_term->id])
+            ->count();
+
+        $total_male_registered_students = DB::table('student_registrations as sr')
+            ->join('session_terms as st', 'st.id', 'sr.session_term_id')
+            ->join('users as u', 'sr.user_id', '=', 'u.id')
+            ->where(['st.sub_school_id' => $subschid, 'sr.session_term_id' => $active_sess_term->id, 'u.sex' => 'male'])
+            ->count();
+
+        $total_female_registered_students = DB::table('student_registrations as sr')
+            ->join('session_terms as st', 'st.id', 'sr.session_term_id')
+            ->join('users as u', 'sr.user_id', '=', 'u.id')
+            ->where(['st.sub_school_id' => $subschid, 'sr.session_term_id' => $active_sess_term->id, 'u.sex' => 'female'])
+            ->count();
+            
+        
+
+        $first_std_reg = StudentRegistration::orderBy('id', 'ASC')->first();
+        $first_session = SessionTerm::where('id', $first_std_reg->session_term_id)->first();
+        // dd($active_sess_term);
+        // $student = $event->student;
+
+        $school_analytic = SchoolAnalyticReport::firstOrNew([
+            'tenant_id' => $tenant_id,
+            'sub_school_name' => $subschool_details->sub_sch_name,
+            'sub_sch_type' => $subschool_details->sub_sch_type,
+            'session_id' => $active_sess_term->session_id,
+            'term_id' => $active_sess_term->term_id
+        ]);
+        $school_analytic->created_session = $first_session->session_id;
+        $school_analytic->student_total = $total_reg_students;
+        $school_analytic->male_students_total = $total_male_registered_students;
+        $school_analytic->female_students_total = $total_female_registered_students;
+
+        $school_analytic->save();
+}
+
+
+function teacherAnalyticsReport($session_term)
+{
+    $subschid = Cookie::get('current_sub_school');
+    $active_sess_term = $session_term;
+    $subschool_details = SubSchool::where('id', $subschid)->first();
+    $tenant_id = Tenant('id');
+
+    $administrators = Staff::join('divisions as d', 'd.id', 'staff.type_id')->where(['staff_type' => 'non-teaching', 'd.sub_school_id' => $subschid])->get();
+
+    $teacherReg = Staff::join('divisions as d', 'd.id', 'staff.type_id')->where('d.sub_school_id', $subschid)->get();
+    
+    $maleTeachersTotal = Staff::join('divisions as d', 'd.id', 'staff.type_id')
+        ->join('users', 'users.id', 'staff.user_id')
+        ->where([
+            ['d.sub_school_id', '=', $subschid],
+            ['users.sex', '=', 'male']
+        ])
+        ->get();
+
+    $femaleTeachersTotal = Staff::join('divisions as d', 'd.id', 'staff.type_id')
+        ->join('users', 'users.id', 'staff.user_id')
+        ->where([
+            ['d.sub_school_id', '=', $subschid],
+            ['users.sex', '=', 'female']
+        ])
+        ->get();
+
+
+    $teacher_total = $teacherReg->count() ;
+    $admin_total = $administrators->count();
+    $male_teachers_total = $maleTeachersTotal->count();
+    $female_teachers_total = $femaleTeachersTotal->count();
+
+    
+    $first_std_reg = StudentRegistration::orderBy('id', 'ASC')->first();
+    $first_session = SessionTerm::where('id', $first_std_reg->session_term_id)->first();
+
+    $school_analytic = SchoolAnalyticReport::firstOrNew([
+        'tenant_id' => $tenant_id,
+        'sub_school_name' => $subschool_details->sub_sch_name,
+        'sub_sch_type' => $subschool_details->sub_sch_type,
+        'session_id' => $active_sess_term->session_id,
+        'term_id' => $active_sess_term->term_id
+    ]);
+    $school_analytic->created_session = $first_session->session_id;
+    $school_analytic->teacher_total = $teacher_total;
+    $school_analytic->admin_total = $admin_total;
+    $school_analytic->male_teachers_total = $male_teachers_total;
+    $school_analytic->female_teachers_total = $female_teachers_total;
+
+    // dd($school_analytic);
+    $school_analytic->save();
+
+
+}
+
+function parentAnalyticsreport($session_term)
+{
+    $subschid = Cookie::get('current_sub_school');
+    $active_sess_term = $session_term;
+        $subschool_details = SubSchool::where('id', $subschid)->first();
+        $tenant_id = Tenant('id');
+
+
+        $parent_student = Guardian::join('guardian_wards as gw',  'gw.guardian_user_id', 'guardians.user_id')
+            ->join('student_registrations as st',  'st.user_id', 'gw.ward_user_id')
+            ->join('programmes as p', 'p.id', 'st.programme_id')
+            ->join('divisions as d', 'd.id', 'p.division_id')
+            ->where(['session_term_id'=> $active_sess_term->id, 'd.sub_school_id' => $subschid])->get();
+
+        $parent_prospective = Guardian::join('guardian_wards as gw',  'gw.guardian_user_id', 'guardians.user_id')
+            ->join('adm_prospectives as ap',  'ap.user_id', 'gw.ward_user_id')
+            ->join('adm_admission_batches as ab',  'ab.id', 'ap.admission_batch_id')
+            ->join('adm_admissions as adm',  'adm.id', 'ab.admission_id')
+            ->join('programmes as p', 'p.id', 'ap.intending_programme_id')
+            ->join('divisions as d', 'd.id', 'p.division_id')
+            ->where(['adm.session_id' => $active_sess_term->id, 'd.sub_school_id' => $subschid])->get();
+
+            $totalCount = $parent_student->count() + $parent_prospective->count();
+
+            $first_std_reg = StudentRegistration::orderBy('id', 'ASC')->first();
+            $first_session = SessionTerm::where('id', $first_std_reg->session_term_id)->first();
+
+            $school_analytic = SchoolAnalyticReport::firstOrNew([
+                'tenant_id' => $tenant_id,
+                'sub_school_name' => $subschool_details->sub_sch_name,
+                'sub_sch_type' => $subschool_details->sub_sch_type,
+                'session_id' => $active_sess_term->session_id,
+                'term_id' => $active_sess_term->term_id
+            ]);
+            $school_analytic->created_session = $first_session->session_id;
+            $school_analytic->parent_total = $totalCount;
+
+            // dd($school_analytic);
+            $school_analytic->save();
+}
+
 
 
