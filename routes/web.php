@@ -45,6 +45,8 @@ Route::get('/perm_clear', 'App\ALC\RoleController@clearPermissionCache');
 Route::get('/login_details/{url}', 'CurruptDatabaseController@get_tenant_login_email');
 Route::get('/school_structure/resolve/{url}/{type?}', 'CurruptDatabaseController@resolve_school_structure');
 Route::get('/reset_admin_password/{url}', 'CurruptDatabaseController@reset_tenant_login_password');
+Route::post( '/populate_analytics_report', 'CurruptDatabaseController@uploadAnalytics')->name('upload-analytics');
+
 
 
 
