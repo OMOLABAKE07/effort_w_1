@@ -864,9 +864,10 @@ function getClassIds($subschool_id)
 }
 
 
-function studentAnalyticsReport ($session_term)  {
+function studentAnalyticsReport ($session_term, $sub_sch_id = null)  {
 
-    $subschid = Cookie::get('current_sub_school');
+    $subschid = $sub_sch_id ? $sub_sch_id : Cookie::get('current_sub_school');
+
     $active_sess_term = $session_term;
         $subschool_details = SubSchool::where('id', $subschid)->first();
         $tenant_id = Tenant('id');
@@ -912,9 +913,9 @@ function studentAnalyticsReport ($session_term)  {
 }
 
 
-function teacherAnalyticsReport($session_term)
+function teacherAnalyticsReport($session_term, $sub_sch_id = null)
 {
-    $subschid = Cookie::get('current_sub_school');
+    $subschid = $sub_sch_id ? $sub_sch_id : Cookie::get('current_sub_school');
     $active_sess_term = $session_term;
     $subschool_details = SubSchool::where('id', $subschid)->first();
     $tenant_id = Tenant('id');
@@ -968,9 +969,9 @@ function teacherAnalyticsReport($session_term)
 
 }
 
-function parentAnalyticsreport($session_term)
+function parentAnalyticsreport($session_term, $sub_sch_id = null)
 {
-    $subschid = Cookie::get('current_sub_school');
+    $subschid = $sub_sch_id ? $sub_sch_id : Cookie::get('current_sub_school');
     $active_sess_term = $session_term;
         $subschool_details = SubSchool::where('id', $subschid)->first();
         $tenant_id = Tenant('id');

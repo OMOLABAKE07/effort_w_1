@@ -357,4 +357,5 @@ class AgentController extends Controller
         $schools = Tenant::where('agent_id', $id)->paginate(10);
         return $schools;
     }
+
 }
