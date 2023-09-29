@@ -194,47 +194,97 @@
                           <span>Download Score Sheet</span>
                         </button>
                       </div>
-                      <!-- <div v-if="userHasPermission('result.admin.score.download') &&
-                                allocation.exam_upload_count < allocation.total_reg">
+                      <div v-if="userHasPermission('result.admin.score.download') &&
+                          allocation.exam_upload_count < allocation.total_reg">
+                        <button
+                          type="button"
+                          tabindex="0"
+                          class="dropdown-item"
+                          @click="setCurrentAllocation(allocation);downloadCAExamExcel()"
+                        >
+                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                          <span>CA/Exam Scoresheet</span>
+                        </button>
+                      </div>
+                      <div
+                        v-if="
+                          userHasPermission('result.admin.upload.score') &&
+                          allocation.exam_upload_count < allocation.total_reg
+                        "
+                      >
+                        <button
+                          type="button"
+                          tabindex="0"
+                          class="dropdown-item"
+                          @click="
+                            $bvModal.show('upload-result');
+                            setCurrentAllocation(allocation);
+                          "
+                        >
+                          <i
+                            class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
+                          ></i>
+                          <span>Upload Scores</span>
+                        </button>
+                      </div>
+                      <div
+                        v-if="
+                          userHasPermission('result.admin.upload.score') &&
+                          allocation.exam_upload_count < allocation.total_reg
+                        "
+                      >
+                        <button
+                          type="button"
+                          tabindex="0"
+                          class="dropdown-item"
+                          @click="
+                            $bvModal.show('upload-ca-exam');
+                            setCurrentAllocation(allocation);
+                          "
+                        >
+                          <i
+                            class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
+                          ></i>
+                          <span>Upload CA & Exam Scores</span>
+                        </button>
+                      </div>
+                      <!-- <div>
                               <button
                                 type="button"
                                 tabindex="0"
                                 class="dropdown-item"
-                                @click="$bvModal.show('download-ca-exam-result'); setCurrentAllocation(allocation)"
+                                @click="$bvModal.show('input-score'); setAllocation(allocation)"
                               >
                                 <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
-                                <span>CA/Exam Scoresheet</span>
+                                <span>Input Scores</span>
                               </button>
                             </div> -->
-                      <div v-if="userHasPermission('result.admin.upload.score') &&
-                        allocation.exam_upload_count < allocation.total_reg
-                        ">
-                        <button type="button" tabindex="0" class="dropdown-item" @click="
-                          $bvModal.show('upload-result');
-                        setCurrentAllocation(allocation);
-                        ">
-                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
-                          <span>Upload Scores</span>
-                        </button>
-                      </div>
-                      <div>
-                        <button type="button" tabindex="0" class="dropdown-item"
-                          @click="$bvModal.show('input-score'); setAllocation(allocation)">
-                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
-                          <span>Input Scores</span>
-                        </button>
-                      </div>
-                      <div v-if="userHasPermission('result.admin.view.score') &&
-                        allocation.result.length
-                        ">
-                        <button type="button" tabindex="0" class="dropdown-item">
-                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
-                          <a target="_blank" style="width: 100% !important" :href="'/result/admin/view/' +
-                            allocation.id +
-                            '/' +
-                            allocation.session_term_id
-                            " class="profile">View Score Sheet</a>
-                        </button>
+                      <div
+                        v-if="
+                          userHasPermission('result.admin.view.score') &&
+                          allocation.result.length
+                        "
+                      >
+                        <button
+                          type="button"
+                          tabindex="0"
+                          class="dropdown-item"
+                        >
+                          <i
+                            class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
+                          ></i>
+                          <a
+                            target="_blank"
+                            style="width: 100% !important"
+                            :href="
+                              '/result/admin/view/' +
+                              allocation.id +
+                              '/' +
+                              allocation.session_term_id
+                            "
+                            class="profile"
+                            >View Score Sheet</a
+                          >
                       </div>
                       <div v-if="userHasPermission('result.admin.upload.score') &&
                         allocation.result.length &&
@@ -282,16 +332,6 @@
       <combined_subject :my_modal="this.$bvModal" :allocation="allocations" />
     </b-modal>
 
-    <!-- Download Result Template Modal  -->
-    <b-modal v-if="userHasPermission('result.admin.score.download')" id="download-ca-exam-result" hide-footer :title="'Download CA & Exam sample for ' +
-      currentAllocation.subject_name +
-      ' (' +
-      currentAllocation.className +
-      ')'
-      ">
-      <combined_ca_exam :my_modal="this.$bvModal" :allocation="allocations" />
-    </b-modal>
-
     <!-- Upload New Result Modal  -->
     <b-modal v-if="userHasPermission('result.admin.upload.score')" id="upload-result" hide-footer :title="'Upload Result for ' +
       currentAllocation.subject_name +
@@ -317,6 +357,23 @@
       ">
       <upload-combined :my_modal="this.$bvModal" :allocation="allocations" @combined-result-uploaded="showUploaded" />
     </b-modal>
+
+    <!-- Upload New Result Modal  -->
+    <b-modal
+      v-if="userHasPermission('result.admin.upload.score')"
+      id="upload-ca-exam"
+      hide-footer
+      :title="
+        'Upload CA and Exam Result for ' + allocations[0].className + ' ' + currentAllocation.subject_name
+      "
+    >
+      <upload-ca-exam
+        :my_modal="this.$bvModal"
+        :allocation="allocations"
+        :caType="caType"
+        @ca-exam-uploaded="showUploaded"
+      />
+    </b-modal>
   </div>
 </template>
 <script>
@@ -333,6 +390,7 @@ import InputScore from "./Input-score";
 import DownloadSample from "./Download-sample";
 import DownloadCombined from "./DownloadCombined";
 import UploadCombined from "./UploadCombined";
+import UploadCaExam from './UploadCaExam'
 import {
   faTrashAlt,
   faCheck,
@@ -343,7 +401,6 @@ import {
   faQrcode,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
-import DownloadCAExam from "./DownloadCAExam";
 
 library.add(
   faTrashAlt,
@@ -370,8 +427,8 @@ export default {
     "input-score": InputScore,
     "download-sample": DownloadSample,
     combined_subject: DownloadCombined,
-    combined_ca_exam: DownloadCAExam,
     "upload-combined": UploadCombined,
+    "upload-ca-exam": UploadCaExam
   },
   metaInfo() {
     return {
@@ -679,6 +736,34 @@ export default {
           this.getSubjectLoading = false;
         }
       });
+    },
+    downloadCAExamExcel(){
+        axios({
+                url: this.$route('result.admin.upload.combined_ca_exam'),
+                method: 'post',
+                data: {
+                    progId: this.allocations[0].prog_id,
+                    classId: this.allocations[0].class_description_id,
+                    classname: this.allocations[0].className,
+                    progName: this.allocations[0].prog_name,
+                    data: this.currentAllocation,
+                    category: 'Combined CA & Exam',
+                    caData: this.caType,
+                    displayName: this.displayName,
+                    sessTerm: this.allocations[0].session_term_id,
+                    exam_max: this.settings.exam_max_score
+                },
+                responseType: 'blob',
+            }).then((response) => {
+                  var fileURL = window.URL.createObjectURL(new Blob([response.data]));
+                  var fileLink = document.createElement('a');
+
+                  fileLink.href = fileURL;
+                  fileLink.setAttribute('download', this.allocations[0].className + '_ca_and_exam_result.xlsx');
+                  document.body.appendChild(fileLink);
+
+                  fileLink.click();
+            });
     },
     reloadData() {
       this.getAllTerm();
