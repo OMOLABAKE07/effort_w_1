@@ -248,43 +248,28 @@
                           <span>Upload CA & Exam Scores</span>
                         </button>
                       </div>
-                      <!-- <div>
-                              <button
-                                type="button"
-                                tabindex="0"
-                                class="dropdown-item"
-                                @click="$bvModal.show('input-score'); setAllocation(allocation)"
-                              >
-                                <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
-                                <span>Input Scores</span>
-                              </button>
-                            </div> -->
-                      <div
-                        v-if="
-                          userHasPermission('result.admin.view.score') &&
-                          allocation.result.length
-                        "
-                      >
+                      <div>
                         <button
                           type="button"
                           tabindex="0"
                           class="dropdown-item"
+                          @click="$bvModal.show('input-score'); setAllocation(allocation)"
                         >
-                          <i
-                            class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                          ></i>
-                          <a
-                            target="_blank"
-                            style="width: 100% !important"
-                            :href="
-                              '/result/admin/view/' +
-                              allocation.id +
-                              '/' +
-                              allocation.session_term_id
-                            "
-                            class="profile"
-                            >View Score Sheet</a
-                          >
+                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                          <span>Input Scores</span>
+                        </button>
+                      </div>
+                      <div v-if="userHasPermission('result.admin.view.score') &&
+                        allocation.result.length
+                        ">
+                        <button type="button" tabindex="0" class="dropdown-item">
+                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                          <a target="_blank" style="width: 100% !important" :href="'/result/admin/view/' +
+                            allocation.id +
+                            '/' +
+                            allocation.session_term_id
+                            " class="profile">View Score Sheet</a>
+                        </button>
                       </div>
                       <div v-if="userHasPermission('result.admin.upload.score') &&
                         allocation.result.length &&
@@ -369,7 +354,7 @@
     >
       <upload-ca-exam
         :my_modal="this.$bvModal"
-        :allocation="allocations"
+        :allocation="currentAllocation"
         :caType="caType"
         @ca-exam-uploaded="showUploaded"
       />
@@ -759,7 +744,7 @@ export default {
                   var fileLink = document.createElement('a');
 
                   fileLink.href = fileURL;
-                  fileLink.setAttribute('download', this.allocations[0].className + '_ca_and_exam_result.xlsx');
+                  fileLink.setAttribute('download', this.allocations[0].className + '_' + this.currentAllocation.subject_name + '_ca_and_exam_result.xlsx');
                   document.body.appendChild(fileLink);
 
                   fileLink.click();

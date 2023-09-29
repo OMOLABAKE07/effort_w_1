@@ -2075,7 +2075,7 @@ class ResultUploadController extends Controller
         $original_subjects = json_decode($request->data, true);
         $ca_data = json_decode($request->caData, true);
         $ca_count = count($ca_data);
-        $subjects = Subject::without('programme_subject')->where('id', $original_subjects[0]['subject_id'])->get()->toArray();
+        $subjects = Subject::without('programme_subject')->where('id', $original_subjects['subject_id'])->get()->toArray();
 
         $subject_count = count($subjects);
         // $no_of_count = $subject_count > 0 ? ($subject_count * $ca_count) - 1 : 0;
