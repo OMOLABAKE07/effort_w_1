@@ -1296,6 +1296,295 @@ class ResultUploadController extends Controller
         return $writer->save('php://output');
     }
 
+    public function download_combined_ca_and_exam_result_sample(Request $request)
+    {
+        $ses_term = SessionTerm::with('session', 'term')->where('id', $request->sessTerm)->first();                                               //  get active session-term details
+        $ses_term_name = $ses_term->session->sesname.' - '.$ses_term->term->term_name;            //  get the session-term name from session and term
+        $ses_term_id = $ses_term->id;                                                             //  get session-term Id
+        $subschoolname = SubSchool::where('id', $this->subschid)->first()->sub_sch_name;          //  get subschool name
+        $subschoolTitle = SubSchool::where('id', $this->subschid)->first()->sub_sch_title;        //  get subschool title
+
+        $prog_id = $request->progId;                        //  get program Id from input data sent from the Vue end and hold in variable
+        $prog_name = $request->progName;                    //  get program name from input data sent from the Vue end and hold in variable
+        $class_desc_id = $request->classId;                 //  get class description Id from input data sent from the Vue end and hold in variable
+        $class_desc_name = $request->classname;             //  get class descritpion name from input data sent from the Vue end and hold in variable
+        $student = StudentRegistration::join('users as u', 'u.id', 'student_registrations.user_id')->select('u.*', 'student_registrations.user_id as uuid')
+        ->where(['programme_id' => $prog_id, 'class_description_id' => $class_desc_id, 'session_term_id' => $ses_term_id]);
+                            //  get students from input data sent from the Vue end and hold in variable
+
+        $registered_students = DB::table('course_registration as cr')
+                                    ->join('student_registrations as sr', 'sr.id', '=', 'cr.student_reg_id')
+                                    ->join('session_terms as st', 'st.id', 'cr.session_term_id')
+                                    ->join('users as u', 'u.id', '=', 'cr.user_id')
+                                    ->select('cr.id as course_reg_id', 'u.id', 'u.fname', 'u.lname', 'u.mname', 'u.user_id', 'u.sex')
+                                    ->where(['cr.subject_id' => $request->data['subject_id'], 'sr.class_description_id' => $class_desc_id,
+                                            'cr.session_term_id' => $ses_term_id, 'st.sub_school_id' => $this->subschid,
+                                            'sr.programme_id' => $prog_id])
+                                    ->orderBy('u.lname');
+
+        $student = $registered_students->whereNotIn('cr.id', DB::table('results as res')->where('res.session_term_id', $ses_term_id)
+                        ->pluck('res.course_reg_id')->toArray())
+                        ->orWhereIn('cr.id', DB::table('results as res')
+                            ->join('course_registration as cr', 'cr.id', 'res.course_reg_id')
+                            ->join('student_registrations as sr', 'sr.id', '=', 'cr.student_reg_id')
+                            ->where(['res.session_term_id' => $ses_term_id, 'exam_score' => null, 'ca' => null,
+                                    'cr.subject_id' => $request->data['subject_id'], 'sr.class_description_id' => $class_desc_id])
+                            ->pluck('res.course_reg_id')->toArray());
+
+        $student_count = $student->count();                   //  get the count/ number of students that registered for the subject and selected class
+        $row_number = ($student_count + 10) - 1;            //  calculate the max row number for the selected class to be uploaded
+        $category = $request->category;                  //  get display name from input data sent from the vue end and hold in variable
+        $original_subjects = $request->data;
+        $ca_data = $request->caData;
+        $ca_count = count($ca_data);
+        $subjects = Subject::without('programme_subject')->where('id', $request->data['subject_id'])->get()->toArray();
+
+        $subject_count = count($subjects);
+        $no_of_count = $subject_count > 0 ? ($subject_count * $ca_count)  : 0;
+
+        //  array to convert each Subject/respective CA to appropriate excel header columns starting from D
+        $alphabet = array(
+            'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z',
+            'AA', 'AB', 'AC', 'AD', 'AE', 'AF', 'AG', 'AH', 'AI', 'AJ', 'AK', 'AL', 'AM', 'AN', 'AO', 'AP',
+            'AQ', 'AR', 'AS', 'AT', 'AU', 'AV', 'AW', 'AX', 'AY', 'AZ', 'BA', 'BB', 'BC', 'BD', 'BE', 'BF', 'BG', 'BH',
+            'BI', 'BJ', 'BK', 'BL', 'BM', 'BN', 'BO', 'BP', 'BQ', 'BR', 'BS', 'BT', 'BU', 'BV', 'BW', 'BX', 'BY', 'BZ',
+            'CA', 'CB', 'CC', 'CD', 'CE', 'CF', 'CG', 'CH', 'CI', 'CJ', 'CK', 'CL', 'CM', 'CN', 'CO', 'CP', 'CQ', 'CR',
+            'CS', 'CT', 'CU', 'CV', 'CW', 'CX', 'CY', 'CZ', 'DA', 'DB', 'DC', 'DD', 'DE', 'DF', 'DG'
+        );
+
+        $ca_array = array(
+            'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3',
+            'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3',
+            'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3',
+            'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3',
+            'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3',
+            'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3',
+            'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3',
+            'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3',
+        );
+
+        $a = array_filter($ca_array, function ($el) use($ca_count) {
+        	if($ca_count == 1) {
+            	return $el == 'ca1';
+            }
+            elseif($ca_count == 2){
+            	return $el == 'ca1' || $el == 'ca2';
+            }
+            return $el;
+        });
+        $CAs = array_values($a);
+
+        //  declare a new spreadsheet class
+        $spreadsheet = new Spreadsheet();
+        $security = $spreadsheet->getSecurity();
+
+        $security->setLockWindows(true);
+        $security->setLockStructure(true);
+        $security->setWorkbookPassword("!".$subschoolname."2#");
+
+        //  set workbook metadata
+        $spreadsheet->getProperties()
+                    ->setCreator($subschoolname . ' Result Upload')
+                    ->setLastModifiedBy($subschoolname ." Subject Teacher")
+                    ->setTitle($category." result Upload for "."$class_desc_name"." - " .$ses_term_name )
+                    ->setSubject("result")
+                    ->setManager("8ukkjkii")
+                    ->setDescription("Generated ".$category." result for ".$class_desc_name)
+                    ->setKeywords("office 2007 openxml ".$class_desc_name. " ". $category. " Result ")
+                    ->setCategory("Uploadable Result format ");
+
+
+        //  get active sheet from the spreadsheet class
+        $sheet = $spreadsheet->getActiveSheet();
+
+        $sheet->protectCells('A1:G10', 'James');     //  protect cell A1 to G10 with password to avoid editing
+        $sheet->getProtection()->setSheet(true);    //  prevent all other cells from being editable
+
+        $sheet->getStyle('E10:'.$alphabet[$no_of_count].$row_number)->getProtection()->setLocked(Protection::PROTECTION_UNPROTECTED);    //  make cell G11 to the max number of breakdown columns editable
+
+        $sheet->getColumnDimension('XX')->setVisible(false);    // Hide column M (this holds the values of preogramme id, class Id, subschool title, file type, session term Id, category, type, subject id and user Id)
+
+        $sheet->getColumnDimension('YY')->setVisible(false);    // Hide column YY (this holds the values of Student  UUID)
+
+        // Array containing Bold fomatting for defined cells
+        $styleArray = [
+            'font' => [
+                'bold' => true,
+            ]
+        ];
+
+        //  Array containing border outline for defined cells
+        $outlineArray = [
+            'borders' => [
+                'outline' => [
+                    'borderStyle' => Border::BORDER_THICK,
+                    //'color' => ['argb' => 'FFFF0000'],
+                ],
+            ],
+        ];
+
+        $sheet->getStyle('A2:'.$alphabet[$no_of_count].'9')->applyFromArray($styleArray);     // set cells A2 to G10 to be bold by picking formatting from the style array
+
+        $sheet->getStyle('A8:D8')->applyFromArray($outlineArray);
+        $sheet->getStyle('A9')->applyFromArray($outlineArray);
+        $sheet->getStyle('B9')->applyFromArray($outlineArray);
+        $sheet->getStyle('C9')->applyFromArray($outlineArray);
+        $sheet->getStyle('D9')->applyFromArray($outlineArray);
+
+        $sheet->mergeCells('A1:Z1');
+
+        $sheet->getStyle('A1:Z1')->getFont()->getColor()->setARGB(Color::COLOR_WHITE);  //  set white font color for cell A1 to G1
+        $sheet->getStyle('A1:Z1')->getFill()->setFillType(Fill::FILL_SOLID);            //  set solid background style for cell A1 to G1
+        $sheet->getStyle('A1:Z1')->getFill()->getStartColor()->setARGB('FF0000');       //  set red background color for cell A1 to G1
+        $sheet->getStyle('A1:Z8')->getAlignment()->setWrapText(true);                   //  Add text wrap for cell A1 to G8
+
+        $sheet->getRowDimension('1')->setRowHeight(20);                                 //  set row height for row 1
+        $sheet->getRowDimension('2')->setRowHeight(20);                                 //  set row height for row 2
+        $sheet->getRowDimension('3')->setRowHeight(20);                                 //  set row height for row 3
+        $sheet->getRowDimension('4')->setRowHeight(20);                                 //  set row height for row 4
+        $sheet->getRowDimension('5')->setRowHeight(20);                                 //  set row height for row 5
+        $sheet->getRowDimension('6')->setRowHeight(20);                                 //  set row height for row 6
+
+        //  set non editable data to merged cells starting from cell A1
+        $sheet->setCellValue('A1', 'Kindly upload the same sample of the excel sheet you download for the same class.');
+        $sheet->mergeCells('A2:G2');                                                //  merge cells A2 to G2
+        $sheet->setCellValue('A2', 'Result Upload for ' . $subschoolname);          //  set non editable data to merged cells starting from cell A2
+        $sheet->mergeCells('A3:G3');                                                //  mege cells A3 to G3
+        $sheet->mergeCells('A8:D8');
+        $sheet->setCellValue('A3', 'Session Term  :- ' . $ses_term_name);                     //  set non editable data to merged cells starting from cell A3
+        $sheet->mergeCells('A4:G4');                                                //  merge cells A4 to G4
+        $sheet->setCellValue('A4', 'Programme:- '. $prog_name);                     //  set non editable data to merged cells starting from cell A4
+        $sheet->mergeCells('A5:G5');                                                //  merge cells A5 to G5
+        $sheet->setCellValue('A5', 'Class:- ' . $class_desc_name);                  //  set non editable data to merged cells starting from cell A5
+        $sheet->mergeCells('A6:G6');                                                //  merge cells A6 to G6
+        $sheet->setCellValue('A6', 'Category:- ' . strtoupper($category));                      //  set non editable data to merged cells starting from cell A6
+        $sheet->mergeCells('A7:G7');                                                //  merge cells A7 to G7
+        $sheet->setCellValue('A7', '');
+        //  set non editable data to  A10 to hold serial number header
+        $sheet->getColumnDimension('A')->setWidth(4);                               //  set column width for column A
+
+        //  fill subject names/codes to appropriate column
+        $cell_count = 0;
+        for ($cell = 0; $cell <= ($subject_count - 1); $cell++) {
+            $sheet->mergeCells($alphabet[$cell_count] . '8:' . $alphabet[($cell_count + ($ca_count))] . '8');           //  merge cells that contains each subject name starting from D
+            $sheet->getStyle($alphabet[$cell_count] . '8:' . $alphabet[($cell_count + ($ca_count))] . '8')->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER)->setWrapText(true);  //  center align texts in cells containing each subject name starting from D                           //  merge cells in 3s to prefil subjects
+            $sheet->setCellValue($alphabet[$cell_count] . '8', strtoupper($subjects[$cell]['subject_name']));             //  Autofill subject names into appropriate columns starting from D
+            $sheet->getStyle($alphabet[$cell_count] . '8:' . $alphabet[($cell_count + ($ca_count))] . '8')->applyFromArray($outlineArray);                  //  apply outline from array to subject name cells from D
+            $sheet->getStyle($alphabet[$cell_count] . '9:' . $alphabet[($cell_count + ($ca_count))] . '9')->applyFromArray($outlineArray);                  //  apply outline from array to CA cells from D
+            for ($i = 0; $i <= ($student_count - 1); $i++) {
+                $sheet->getStyle($alphabet[$cell_count] . ($i + 10) . ':' . $alphabet[($cell_count + ($ca_count))] . ($i + 10))->applyFromArray($outlineArray);
+                $sheet->getStyle($alphabet[$cell_count] . ($i + 10) . ':' . $alphabet[($cell_count + ($ca_count))] . ($i + 10))->getAlignment()->setHorizontal(Alignment::HORIZONTAL_LEFT);
+            }
+            $cell_count += $ca_count;
+        }
+
+        $sheet->getStyle('A9:' .'A'.$row_number)->getAlignment()->setVertical(Alignment::VERTICAL_CENTER)->setWrapText(true);
+
+        // auto generate serial numbers and fill into column A, starting from cell A11
+        $number = 0;
+        for ($cell = 10; $cell <= $row_number; $cell++) {
+            $sheet->setCellValue('A' . $cell, $number += 1);
+        }
+
+        $student = $student->get()->toArray();
+
+        //  auto fill students Details to appropriate column
+        for ($cell = 0; $cell <= ($student_count - 1); $cell++) {
+            $sheet->getStyle('A' . ($cell + 10))->applyFromArray($outlineArray);
+            $sheet->setCellValue('B' . ($cell + 10), $student[$cell]->user_id);     //  auto fill applicant Form Number starting from column B
+            $sheet->getStyle('B' . ($cell + 10))->applyFromArray($outlineArray);
+            $sheet->setCellValue('C' . ($cell + 10), $student[$cell]->lname . " " . $student[$cell]->fname . " " . $student[$cell]->mname);               //  auto fill applicant fullname starting from column C
+            $sheet->getStyle('C' . ($cell + 10))->applyFromArray($outlineArray);
+            $sheet->getStyle('D' . ($cell + 10))->applyFromArray($outlineArray);
+            $sheet->setCellValue('D' . ($cell + 10), $student[$cell]->sex);
+            $sheet->setCellValue('YY' . ($cell + 10), $student[$cell]->id);          //  auto fill student uuid starting from column M
+        }
+
+        //  fill CAs to appropriate column
+        $cell_count = 0;
+        for ($cell = 0; $cell <= ($subject_count - 1); $cell++) {
+            for ($i = $cell_count; $i < ($cell_count + $ca_count); $i++) {
+                $sheet->getColumnDimension($alphabet[$i])->setWidth(13);
+                // if($category == 'ca') {
+                    if ($ca_count > 1) {
+                        if ($i < $ca_count) {
+                            $sheet->setCellValue($alphabet[$i] . '9', $ca_data[$CAs[$i]]['display_name']);
+                        } else {
+                            $sheet->setCellValue($alphabet[$i] . '9', $ca_data[$CAs[($i - $ca_count)]]['display_name']);
+                        }
+                    } else {
+                        $sheet->setCellValue($alphabet[$i] . '9', $ca_data[$CAs[0]]['display_name']);
+                    }
+                // } else {
+                //     $sheet->setCellValue($alphabet[$i] . '9', $ca_data[$CAs[0]]['display_name']);
+                // }
+
+            }
+            $cell_count += $ca_count;
+            $sheet->setCellValue($alphabet[$ca_count] . '9', 'Exam');
+        }
+
+        $sheet->setCellValue('A9', '#');                      //  set cell A9 to non editable header (Serial Number)
+        $sheet->getColumnDimension('A')->setWidth(4);
+        $sheet->setCellValue('B9', 'STUDENT ID');            //  set cell B9 to non editable header (Form Number)
+        $sheet->getColumnDimension('B')->setWidth(20);       //  set column width for column B
+        $sheet->setCellValue('C9', 'FULLNAME');              //  set cell C11 to non editable header (Fullname)
+        $sheet->getColumnDimension('C')->setWidth(37);       //  set column width for column C
+        $sheet->setCellValue('D9', 'SEX');              //  set cell C11 to non editable header (Fullname)
+        $sheet->getColumnDimension('D')->setWidth(15);       
+
+        $cell_count = 0;
+        for ($cell = 0; $cell <= $no_of_count; $cell++) {
+            if($cell < $ca_count) {
+                for ($i = 0; $i <= ($student_count - 1); $i++) {
+                    $validation = $sheet->getCell($alphabet[($cell+$cell_count)] . ($i + 10))->getDataValidation();
+                    $validation->setType(DataValidation::TYPE_DECIMAL);
+                    $validation->setErrorStyle(DataValidation::STYLE_STOP);
+                    $validation->setAllowBlank(false);
+                    $validation->setShowInputMessage(true);
+                    $validation->setShowErrorMessage(true);
+                    $validation->setErrorTitle('Input error');
+                    $validation->setError('Number is not allowed!');
+                    $validation->setPromptTitle('Allowed input');
+                    $validation->setPrompt('Only numbers between 0 and '. $ca_data[$CAs[($cell+$cell_count)]]['max_score'] .' are allowed.');
+                    $validation->setFormula1(0);
+                    $validation->setFormula2($ca_data[$CAs[($cell+$cell_count)]]['max_score']);
+                }
+            } else {
+                $validation = $sheet->getCell($alphabet[($cell+$cell_count)] . ($i + 9))->getDataValidation();
+                $validation->setType(DataValidation::TYPE_DECIMAL);
+                $validation->setErrorStyle(DataValidation::STYLE_STOP);
+                $validation->setAllowBlank(false);
+                $validation->setShowInputMessage(true);
+                $validation->setShowErrorMessage(true);
+                $validation->setErrorTitle('Input error');
+                $validation->setError('Number is not allowed!');
+                $validation->setPromptTitle('Allowed input');
+                $validation->setPrompt('Only numbers between 0 and '. $request->exam_max .' are allowed.');
+                $validation->setFormula1(0);
+                $validation->setFormula2($request->exam_max);
+            }
+
+        }
+
+        $sheet->setCellValue('XX1', 'result');               //  set hidden cell M1 to non editable value (result)
+        $sheet->setCellValue('XX2', $subschoolTitle);        //  set hidden cell M2 to non editable value (Subschool ID)
+        $sheet->setCellValue('XX3', $ses_term_id);           //  set hidden cell M3 to non editable value (session term Id)
+        $sheet->setCellValue('XX4', $prog_id);               //  set hidden cell M4 to non editable value (Programme ID)
+        $sheet->setCellValue('XX5', $class_desc_id);         //  set hidden cell M5 to non editable value (Class Description ID)
+        $sheet->setCellValue('XX7', $category);              //  set hidden cell M7 to non editable value (Category)
+
+        $writer = new Xlsx($spreadsheet);       // instantiate the writer class to identify data as a spreadsheet
+
+        //     set header info
+        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        header('Content-disposition: attachment; filename=hello world.xlsx');
+        header('Cache-Control: max-age=0');
+
+        //  return spreadsheet to the client side for download
+        return $writer->save('php://output');
+    }
+
     //  function to upload result file in excel format
     public function upload_result_file(Request $request)
     {
@@ -1761,6 +2050,203 @@ class ResultUploadController extends Controller
             }
             if ($fileCategory != $category) {
                 array_push($file_error, ['error' => 'The Scores you are trying to upload is not for ' . $category . '. Try downloading the appropriate file for ' . $category . ' or upload the correct file']);
+            }
+            return response()->json($file_error, 250);
+        }
+    }
+
+    public function upload_ca_and_exam_file(Request $request)
+    {
+        $ses_term = SessionTerm::with('session', 'term')->where('id', $request->sessTerm)->first();                                               //  get active session-term details
+        $ses_term_name = $ses_term->session->sesname.' - '.$ses_term->term->term_name;            //  get the session-term name from session and term
+        $ses_term_id = $ses_term->id;                                                             //  get session-term Id
+        $subschoolname = SubSchool::where('id', $this->subschid)->first()->sub_sch_name;          //  get subschool name
+        $subschoolTitle = SubSchool::where('id', $this->subschid)->first()->sub_sch_title;        //  get subschool title
+
+        $prog_id = $request->progId;                        //  get program Id from input data sent from the Vue end and hold in variable
+        $prog_name = $request->progName;                    //  get program name from input data sent from the Vue end and hold in variable
+        $class_desc_id = $request->classId;                 //  get class description Id from input data sent from the Vue end and hold in variable
+        $class_desc_name = $request->classname;             //  get class descritpion name from input data sent from the Vue end and hold in variable
+        // $student = StudentRegistration::join('users as u', 'u.id', 'student_registrations.user_id')->select('u.*')
+        // ->where(['programme_id' => $prog_id, 'class_description_id' => $class_desc_id, 'session_term_id' => $ses_term_id]);;                      //  get students from input data sent from the Vue end and hold in variable
+        // $student_count = $student->count();                   //  get the count/ number of students that registered for the subject and selected class
+        // $row_number = ($student_count + 10) - 1;            //  calculate the max row number for the selected class to be uploaded
+        $category = $request->category;                  //  get display name from input data sent from the vue end and hold in variable
+        $original_subjects = json_decode($request->data, true);
+        $ca_data = json_decode($request->caData, true);
+        $ca_count = count($ca_data);
+        $subjects = Subject::without('programme_subject')->where('id', $original_subjects['subject_id'])->get()->toArray();
+
+        $subject_count = count($subjects);
+        // $no_of_count = $subject_count > 0 ? ($subject_count * $ca_count) - 1 : 0;
+        $ca_break = new CaBreakdownController();
+
+
+        //  array to convert each Subject/respective CA to appropriate excel header columns starting from D
+        //  array to convert each Subject/respective CA to appropriate excel header columns starting from D
+        $columnNumber = array(
+            5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34,
+            35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67
+        );
+
+        $ca_array = array(
+            'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3',
+            'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3',
+            'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3',
+            'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3',
+        );
+
+        $a = array_filter($ca_array, function ($el) use($ca_count) {
+        	if($ca_count == 1) {
+            	return $el == 'ca1';
+            }
+            elseif($ca_count == 2){
+            	return $el == 'ca1' || $el == 'ca2';
+            }
+            return $el;
+        });
+        $CAs = array_values($a);
+
+        $inputFileType = 'Xls';                                 //  specify the filetype of the file to be read
+        $reader = IOFactory::createReader($inputFileType);      //  read file type to make sure it corresponds to uploaded file type
+        $reader->setReadDataOnly(true);                         //  read cell data only and ignore any cell formatting
+
+
+        //  read and decode uploaded file
+        $spreadsheet = IOFactory::load($request->file('file'));
+
+        //  get active sheed from the uploaded and read spreadsheet
+        $sheet = $spreadsheet->getActiveSheet();
+
+        $highestRow = $sheet->getHighestRow();                       // get the highest row earlier defined during upload;
+
+        $fileType = $sheet->getCell('XX1')->getValue();               // read and get the hidden file type from the excel file (i.e result)
+        $fileSubschoolTitle = $sheet->getCell('XX2')->getValue();     // read and get the hidden subschool title from the excel file
+        $fileSessTerm = $sheet->getCell('XX3')->getValue();          // read and get the hidden session-term ID from the excel file
+        $fileProgramme = $sheet->getCell('XX4')->getValue();         // read and get the hidden programme ID from the excel file
+        $fileClass = $sheet->getCell('XX5')->getValue();             // read and get the hidden class description ID from the excel file
+        $fileCategory = $sheet->getCell('XX7')->getValue();          // read and get the hidden category from the excel file (i.e CA or Exam)
+
+        if (
+            $fileSubschoolTitle != '' && $fileSubschoolTitle == $subschoolTitle && $fileType == 'result' &&
+            $fileSessTerm == $ses_term_id && $fileProgramme == $prog_id && $fileClass == $class_desc_id && $fileCategory == $category)
+        {
+            $response = [];       //   Array to hold duplicate student name
+
+            for ($row = 10; $row <= $highestRow; $row++) {
+                $user_id = $sheet->getCellByColumnAndRow(675, $row)->getValue(); //  get applicant ID from hidden column YY;
+                $cell_count = 0;
+                for ($cell = 0; $cell <= ($subject_count - 1); $cell++) {
+                    $course_reg = CourseRegistration::where(['user_id' => $user_id, 'subject_id' => $subjects[$cell]['id'], 'session_term_id' => $ses_term_id])->first();
+                    if($course_reg) {
+                        $result = Result::where(['user_id' => $user_id, 'course_reg_id' => $course_reg->id])->first();
+                        if(!$result){
+                            $status = [];
+                            for ($i = $cell_count; $i < ($cell_count + $ca_count); $i++) {
+                                $score = $sheet->getCellByColumnAndRow($columnNumber[$i], $row)->getValue();
+                                if ($score === null) {
+                                    $status[] = 'empty';
+                                } else {
+                                    $status[] = 'filled';
+                                }
+
+                                if($score)  {
+                                    if ($ca_count > 1) {
+                                        if ($i < $ca_count) {
+                                            $ca_data[$CAs[$i]]['entities']["entity1"]['score'] = $score;
+                                        } else {
+                                            $ca_data[$CAs[($i - $ca_count)]]['entities']["entity1"]['score'] = $score;
+                                        }
+                                    } else {
+                                        $ca_data[$CAs[0]]['entities']["entity1"]['score'] = $score;
+                                    }
+                                }
+                            }
+                            $exam_score = $sheet->getCellByColumnAndRow($columnNumber[$ca_count], $row)->getValue();
+                            $uploaded = Result::firstOrNew([
+                                'user_id' => $user_id,
+                                'session_term_id' => $ses_term_id,
+                                'course_reg_id' => $course_reg->id
+                            ]);
+                            if(in_array('filled', $status, true)){
+                                $allCa = 0;
+                                foreach ($ca_data as $key => $val) {
+                                    $allCa += $ca_break->calculateAllCa($val);
+                                }
+                                $uploaded->ca = json_encode($ca_data);
+                                $uploaded->exam_score = $exam_score;
+                                $uploaded->ca_total = $allCa;
+                                $uploaded->save();
+                            }
+                        }else {
+                            $array = json_decode($result->ca, true);
+                            $status = [];
+
+                            for ($i = $cell_count; $i < ($cell_count + $ca_count); $i++) {
+                                $score = $sheet->getCellByColumnAndRow($columnNumber[$i], $row)->getValue();
+                                if ($score === null) {
+                                    array_push($status, 'empty');
+                                } else {
+                                    array_push($status, 'filled');
+                                }
+
+                                if($score)  {
+                                    if ($ca_count > 1) {
+                                        if ($i < $ca_count) {
+                                            $ca_data[$CAs[$i]]['entities']["entity1"]['score'] = $score;
+                                        } else {
+                                            $ca_data[$CAs[($i - $ca_count)]]['entities']["entity1"]['score'] = $score;
+                                        }
+                                    } else {
+                                        $ca_data[$CAs[0]]['entities']["entity1"]['score'] = $score;
+                                    }
+                                }
+                            }
+                            $exam_score = $sheet->getCellByColumnAndRow($columnNumber[$ca_count], $row)->getValue();
+                            if(in_array('filled', $status, true)){
+                                $allCa = 0;
+                                foreach ($array as $key => $val) {
+                                    $allCa += $ca_break->calculateAllCa($val);
+                                }
+                                $result->ca = json_encode($array);
+                                $result->ca_total = $allCa;
+                                $result->exam_score = $exam_score;
+                                $result->save();
+                            }
+
+                        }
+                    }
+                    $cell_count += $ca_count;
+                }
+            }
+
+            activity()
+                ->withProperties([
+                    'Class' => $class_desc_name,
+                    'Type' => "CA and Exam",
+                    'Programme' => $prog_name
+                ])
+                ->log('Uploaded CA and Exam scores for '. $class_desc_name . ' at ' . $subschoolname . ' for ' . $ses_term_name);
+            return response()->json($response, 280);
+        } else {
+            $file_error = [];
+            if($fileSubschoolTitle != $subschoolTitle){
+                array_push($file_error, ['error' => 'This file does not belong to '.$subschoolname.'. Try downloading the correct file for this school']);
+            }
+            if($fileType != 'result'){
+                array_push($file_error, ['error' => 'The file you are trying to upload is not a Scores file. Download the appropriate file to upload Scores']);
+            }
+            if($fileSessTerm != $ses_term_id){
+                array_push($file_error, ['error' => 'The Scores you are trying to upload is not for '.$ses_term_name.'. Try uploading the correct file']);
+            }
+            if($fileProgramme != $prog_id){
+                array_push($file_error, ['error' => 'The Scores you are trying to upload is not for '.$prog_name.'. Try downloading the appropriate file for '.$prog_name.' or upload the correct file']);
+            }
+            if($fileClass != $class_desc_id){
+                array_push($file_error, ['error' => 'The Scores you are trying to upload is not for '.$class_desc_name.'. Try downloading the appropriate file for '.$class_desc_name.' or upload the correct file']);
+            }
+            if($fileCategory != $category){
+                array_push($file_error, ['error' => 'The Scores you are trying to upload is not for '.$category.'. Try downloading the appropriate file for '.$category.' or upload the correct file']);
             }
             return response()->json($file_error, 250);
         }
