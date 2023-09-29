@@ -628,8 +628,10 @@ Route::middleware([
                 Route::post('/admin/uploads/subjects', 'App\Result\Upload\ResultUploadController@get_class_subjects')->name('result.admin.upload.subjects');
                 Route::post('/admin/uploads/sample', 'App\Result\Upload\ResultUploadController@download_result_sample')->name('result.admin.upload.sample');
                 Route::post('/admin/uploads/combined', 'App\Result\Upload\ResultUploadController@download_combined_subject_result_sample')->name('result.admin.upload.combined');
+                Route::post('/admin/uploads/combined_ca_exam', 'App\Result\Upload\ResultUploadController@download_combined_ca_and_exam_result_sample')->name('result.admin.upload.combined_ca_exam');
                 Route::post('/admin/uploads/upload_result', 'App\Result\Upload\ResultUploadController@upload_result_file')->name('result.admin.upload.upload_result');
                 Route::post('/admin/uploads/upload_combined', 'App\Result\Upload\ResultUploadController@upload_combined_subject_file')->name('result.admin.upload.upload_combined');
+                Route::post('/admin/uploads/upload_ca_exam', 'App\Result\Upload\ResultUploadController@upload_ca_and_exam_file')->name('result.admin.upload.upload_ca_exam');
                 Route::post('/admin/uploads/marks_configuration', 'App\Result\Upload\ResultUploadController@get_result_marks_config')->name('result.admin.upload.marks_configuration');
                 Route::post('/admin/grade/create', 'App\Result\Setup\ResultSettingsController@createGrade')->name('result.admin.grade.create');
                 Route::post('/admin/grade/update', 'App\Result\Setup\ResultSettingsController@updateGrade')->name('result.admin.grade.update');
