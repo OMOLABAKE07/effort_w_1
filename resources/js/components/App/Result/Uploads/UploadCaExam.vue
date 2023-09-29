@@ -108,13 +108,13 @@ export default {
         uploadExcel(){
             this.loading = true;
             let form = new FormData();
-            form.append('progId', this.allocation[0].prog_id)
-            form.append('classId', this.allocation[0].class_description_id)
-            form.append('classname', this.allocation[0].className)
-            form.append('progName', this.allocation[0].prog_name)
+            form.append('progId', this.allocation.prog_id)
+            form.append('classId', this.allocation.class_description_id)
+            form.append('classname', this.allocation.className)
+            form.append('progName', this.allocation.prog_name)
             form.append('category', 'Combined CA & Exam')
             // form.append('displayName', this.displayName)
-            form.append('sessTerm', this.allocation[0].session_term_id)
+            form.append('sessTerm', this.allocation.session_term_id)
             form.append('caData', JSON.stringify(this.caType))
             form.append('file', this.newFile)
             form.append('data',  JSON. stringify(this.allocation))
