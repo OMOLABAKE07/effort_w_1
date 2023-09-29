@@ -348,6 +348,13 @@
                             Change School Colour Scheme
                           </button>
                         </li>
+                        <li class="nav-item">
+                          <button @click="
+                            uploadAnalytcis(tenant);
+                          " class="nav-link">
+                            Publish Analytics
+                          </button>
+                        </li>
                         <li class="nav-item" v-if="$page.auth.user.access_level == 1">
                           <button @click="deleteTenant(tenant)" class="nav-link">
                             Delete School
@@ -429,6 +436,7 @@ import VueElementLoading from "vue-element-loading";
 import { library } from "@fortawesome/fontawesome-svg-core";
 import Domain from "./ManageDomain";
 import ChangeAgent from "./ChangeAgent";
+import toastr from "toastr";
 import Edit from "./edit";
 import Create from "./create";
 import AttachPlan from "./AttachPlan";
@@ -504,6 +512,20 @@ export default {
   },
 
   methods: {
+    uploadAnalytcis(tenantId) {
+      this.loading = true;
+      axios
+        .post('/populate_analytics_report', tenantId)
+        .then((res) => {
+          toastr["success"](this.getMessage("SuccessMessage"), "Success");
+        })
+        .catch((err) => {
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
+
     setCurrent(tenant) {
       this.current_tenant = tenant;
     },
@@ -528,6 +550,8 @@ export default {
         .post(uri, { filters: filters })
         .then((res) => {
           this.tenants = res.data;
+          console.log(this.tenants);
+
           //////get agentcolor
           res.data.data.forEach((tenant) => {
             var color = JSON.parse(tenant.color);

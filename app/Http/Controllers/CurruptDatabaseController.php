@@ -8,6 +8,7 @@ use App\Session;
 use App\Subscription;
 use App\Tenant\Result\ResultGrade;
 use App\Tenant\School;
+use App\Tenant\SessionTerm;
 use App\Tenant\Stage;
 use App\Tenant\SubSchool;
 use Illuminate\Http\Request;
@@ -222,5 +223,26 @@ class CurruptDatabaseController extends Controller
             }
             
         }
+    }
+
+
+    public function uploadAnalytics(Request $request)
+    {
+        $tenantId = $request->input('id');
+
+        tenancy()->initialize($tenantId);
+
+        $all_sub_school = SubSchool::all();
+
+        foreach($all_sub_school as $subsch) {
+            $all_sess_term = SessionTerm::where('sub_school_id', $subsch->id)->get();
+            foreach($all_sess_term as $sess_term) {
+                studentAnalyticsReport($sess_term, $subsch->id);
+                teacherAnalyticsReport($sess_term, $subsch->id);
+                parentAnalyticsreport ($sess_term, $subsch->id);
+            }
+        }
+
+        return response()->json(['message' => 'Analytics published successfully']);
     }
 }
