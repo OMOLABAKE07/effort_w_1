@@ -244,6 +244,7 @@ Route::prefix('/agent')->name('agent.')->namespace('Agent')->group(function () {
         Route::get('/', 'HomeController@index')->name('home');
         Route::get('/dashboard2', 'HomeController@dashboard2')->name('dashboard2');
         Route::post('/school-information', 'HomeController@schools_record')->name('school-information');
+        Route::post('/monthly_analysis', 'HomeController@getMonthlyAnalysis')->name('monthly_analysis');
 
         Route::post('/staff-information', 'HomeController@get_staff_records')->name('staff-information');
         Route::post('/get_staff-information_by_school', 'HomeController@get_staff_records_by_school')->name('get_staff-information_by_school');
