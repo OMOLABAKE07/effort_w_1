@@ -80,7 +80,20 @@
               </b-row>
               <div class="divider mt-0" style="margin-bottom: 30px;"></div>
               <b-col lg="12">
-                  <b-card title="Analytic Distribution by Month" class="main-card  shadow-lg mb-2">
+                <b-card class="main-card shadow-lg mb-2">
+                    <div class="d-flex mb-5 align-items-center">
+                      <h4 class="mb-0 card-title">Analytic Distribution by Month</h4>
+                      <span class="ml-auto">
+                        <div class="row">
+                          <div class="col-md-12 text-right">
+                            <select  class="form-control custom-select w-50" v-model="selected_year">
+                              <option value="">-- Select Year--</option>
+                              <option v-for="(year, i) in yearsArray" :key="i" :value="year">{{year}}</option>
+                            </select>
+                          </div>
+                        </div>
+                      </span>
+                    </div>
                       <SchoolAnalyticsChart :admClassCountAll="admClassCountAll"/>
                   </b-card>
               </b-col>
@@ -199,6 +212,7 @@ import SchoolAnalyticsChart from "./SchoolAnalyticsChart.vue";
       line_chart_data: {},
       schoolLoading : true,
       userLoading : true,
+      monthlyAnaLoading: false,
       sessions:{},
       terms:{},
       filterData:null,
@@ -208,7 +222,9 @@ import SchoolAnalyticsChart from "./SchoolAnalyticsChart.vue";
         sessionId: '',
         termId: ''
       },
-
+      selected_year: '',
+      yearsArray: [],
+      monthly_analytics: {},
       firstSub: {},
       secondSub: {},
       thirdSub:{}
@@ -218,6 +234,15 @@ import SchoolAnalyticsChart from "./SchoolAnalyticsChart.vue";
       handleClick(newTab) {
         this.currentTab = newTab;
       },
+      setYears() {
+        let currentYear = new Date().getFullYear()
+        let startYear = 2020
+        while (startYear <= currentYear) {
+          this.yearsArray.push(startYear++)
+        };
+        this.selected_year = currentYear
+      },
+
       updateLineChart(state_id, division=null, data=null){
           let data_1 = [];
           // this.myLgaData.forEach(e => {
@@ -246,7 +271,7 @@ import SchoolAnalyticsChart from "./SchoolAnalyticsChart.vue";
                  
           
       },
-       updateChart(state_id, lga=null, utype=null, data=null) {
+      updateChart(state_id, lga=null, utype=null, data=null) {
           if(state_id){
             axios.get('/agent/lgas/state/student_per_state/'+state_id+'/'+utype+'?data='+JSON.stringify(data))
             .then(res=>{
@@ -290,9 +315,15 @@ import SchoolAnalyticsChart from "./SchoolAnalyticsChart.vue";
         
         this.filterData = data
       },
-      // getDistributionInfo(data){
-      //   updateChart();
-      // },
+      getMonthlyAnalyticData() {
+        this.monthlyAnaLoading = true
+        axios.post("/agent/monthly_analysis", {year: this.selected_year})
+            .then(res => {
+              this.monthly_analytics = res.data
+            })
+            .catch(err => {})
+            .finally(() => this.monthlyAnaLoading = false)
+      },
       getLgaSchool(state_id, division=null){
         this.schoolLoading = true;
         this.lgaSchool = [];
@@ -381,6 +412,7 @@ import SchoolAnalyticsChart from "./SchoolAnalyticsChart.vue";
       this.getTerm();
       this.schoolLoading = true;
       this.userLoading = true;
+      this.setYears()
     },
    beforeCreate(){
       axios
@@ -414,6 +446,10 @@ import SchoolAnalyticsChart from "./SchoolAnalyticsChart.vue";
 
       'state_id':function(){
         this.getLgaSchool(this.state_id);
+      },
+
+      'selected_year': function() {
+        this.getMonthlyAnalyticData()
       }
   }, 
 }

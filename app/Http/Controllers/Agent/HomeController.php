@@ -26,6 +26,8 @@ use App\Tenant\StudentRegistration;
 use App\Http\Controllers\Controller;
 use App\PaymentTransaction;
 use App\Plan;
+use App\SchoolAnalyticReport;
+use App\SchoolClassAnalysis;
 use Carbon\CarbonPeriod;
 use Illuminate\Support\Facades\Auth;
 use Stancl\Tenancy\Database\Models\Domain;
@@ -337,17 +339,10 @@ class HomeController extends Controller
         $allReferers = $this->getReferer($authenticated);
         $allReferers[] = $authenticated;
 
-
-        // $tenant = Tenant::join('subscriptions as sub', 'sub.tenant_id', '=', 'tenants.id')
-        //     ->whereIn('tenants.agent_id', $allReferers)
-        //     ->where(['sub.status' => 'active', 'sub.session_id' => $sessionId, 'sub.term_id' => $termId])
-        //     ->select('tenants.*', 'sub.sub_school_id', 'sub.id as sub_id')
-        //     ->get();
-
-        $tenant = Tenant::join('subscriptions as sub', 'sub.tenant_id', '=', 'tenants.id')
+        $tenant = Tenant::join('school_analytic_reports as sarp', 'sarp.tenant_id', 'tenants.id')
                         ->whereIn('tenants.agent_id', $allReferers)
-                        ->select('tenants.*', 'sub.sub_school_id', 'sub.id as sub_id')
-                        ->where(['tenants.status' => 'active'])
+                        ->select('tenants.*', 'sarp.sub_sch_type')
+                        ->where(['tenants.status' => 'active', 'tenants.session_id' => $sessionId])
                         ->groupBy('tenants.id')
                         ->get();
         return $tenant;
@@ -371,7 +366,6 @@ class HomeController extends Controller
     */
     public function schools_record(Request $request)
     {
-
         $schoolCount = []; //declare schools count array
 
         $primary = 0;
@@ -402,20 +396,12 @@ class HomeController extends Controller
 
             foreach ($tenant as $key => $t) { ///loop through all the schoools
 
-                $tent = Tenant::find($t->id); // for each of the schoool create a new initialisation
-                tenancy()->initialize($tent);
-
-                // this is to get number of schools
-                $subschool = SubSchool::where('id', $t->sub_school_id)->get();
-
                 //get the number of schools for each school type
-                $primary += count($subschool->where('sub_sch_type', 1));
-                $juniorSecondary += count($subschool->where('sub_sch_type', 2));
-                $seniorSecondary += count($subschool->where('sub_sch_type', 3));
-                $combined += count($subschool->where('sub_sch_type', 4));
+                $primary += $t->sub_sch_type == '1' ? 1 : 0;
+                $juniorSecondary += $t->sub_sch_type == '2' ? 1 : 0;
+                $seniorSecondary += $t->sub_sch_type == '3' ? 1 : 0;
+                $combined += $t->sub_sch_type == '4' ? 1 : 0;
             }
-
-            tenancy()->end(); //unset the database configuration to the initialized schoool
 
             // prepare record for the first tiles on the analytics dashboard
             $schoolCount['school'] = $count;
@@ -428,14 +414,67 @@ class HomeController extends Controller
         }
     }
 
+    public function getMonthlyAnalysis(Request $request)
+    {
+        $authenticated = Auth::user()->id; // authenticatedId
+        $allReferers = $this->getReferer($authenticated);
+        $allReferers[] = $authenticated;
+        $months = range(1, 12);
+
+        $selects = array(
+            "SUM(MONTH(created_at) = 1) as January",
+            "SUM(MONTH(created_at) = 2) AS February",
+            "SUM(MONTH(created_at) = 3) AS March",
+            "SUM(MONTH(created_at) = 4) AS April",
+            "SUM(MONTH(created_at) = 5) AS May",
+            "SUM(MONTH(created_at) = 6) AS June",
+            "SUM(MONTH(created_at) = 7) AS July",
+            "SUM(MONTH(created_at) = 8) AS August",
+            "SUM(MONTH(created_at) = 9) AS September",
+            "SUM(MONTH(created_at) = 10) AS October",
+            "SUM(MONTH(created_at) = 11) AS November",
+            "SUM(MONTH(created_at) = 12) AS December"
+        ); 
+
+        // $tenant = Tenant::
+        // // whereIn('tenants.agent_id', $allReferers)
+        //                 selectRaw(implode(',', $selects))
+        //                 ->where(['tenants.status' => 'active'])
+        //                 ->whereYear('created_at', $request->year)
+        //                 ->groupBy('tenants.id')
+        //                 ->get();
+
+        $tenant = Tenant::selectRaw('MONTH(created_at) as extracted_month')
+        ->selectRaw('COUNT(*) as record_count')
+        ->where(['tenants.status' => 'active'])
+        ->whereIn('tenants.agent_id', $allReferers)
+        ->whereYear('created_at', $request->year)
+        ->groupBy('extracted_month')
+        ->orderBy('extracted_month')
+        ->get();
+
+        return $tenant;
+    }
 
     public function get_staff_records(Request $request)
     {
 
         $userCount = [];
-        $staffCount = [];
-        $teacherDivisionCode = ['CRE' => 0, 'KG' => 0, 'NUR' => 0, 'PRY' => 0, 'JSS' => 0, 'SSS' => 0, 'all' => 0];
-        $adminDivisionCode = ['CRE' => 0, 'KG' => 0, 'NUR' => 0, 'PRY' => 0, 'JSS' => 0, 'SSS' => 0, 'all' => 0];
+        $teacher_sums = [
+            "total_stud" => 0,
+            "PRY" => 0,
+            "JSS" => 0,
+            "SSS" => 0,
+            "PRE_PRY" => 0,
+        ];
+
+        $admin_sums = [
+            "total_stud" => 0,
+            "PRY" => 0,
+            "JSS" => 0,
+            "SSS" => 0,
+            "PRE_PRY" => 0,
+        ];
 
         if ($request->has('filters')) {
 
@@ -454,57 +493,54 @@ class HomeController extends Controller
                 $termId = $terms[0]->id;
             }
 
-            $tenant = $this->get_tenant($sessionId, $termId);
+            $selects = array(
+                "SUM(school_class_analyses.total_students) as total_stud",
+                "SUM(school_class_analyses.pre_pry) as PRE_PRY",
+                "SUM(school_class_analyses.pry) as PRY",
+                "SUM(school_class_analyses.jss) as JSS",
+                "SUM(school_class_analyses.sss) as SSS",
+                "t.id"
+            ); 
+
+            $authenticated = Auth::user()->id; // authenticatedId
+            $allReferers = $this->getReferer($authenticated);
+            $allReferers[] = $authenticated;
+
+            $teacher = SchoolClassAnalysis::join('tenants as t', 'school_class_analyses.tenant_id', '=', 't.id')
+                            ->selectRaw(implode(',', $selects))
+                            ->groupBy('school_class_analyses.tenant_id')
+                            ->whereIn('t.agent_id', $allReferers)
+                            ->where(['t.status' => 'active', 'school_class_analyses.session_id' => $sessionId,
+                                    'school_class_analyses.term_id' => $termId, 'school_class_analyses.user_type' => 'teacher'])
+                            ->get()->toArray();
+
+            $admin = SchoolClassAnalysis::join('tenants as t', 'school_class_analyses.tenant_id', '=', 't.id')
+                            ->selectRaw(implode(',', $selects))
+                            ->groupBy('school_class_analyses.tenant_id')
+                            ->whereIn('t.agent_id', $allReferers)
+                            ->where(['t.status' => 'active', 'school_class_analyses.session_id' => $sessionId,
+                                    'school_class_analyses.term_id' => $termId, 'school_class_analyses.user_type' => 'admin'])
+                            ->get()->toArray();
 
 
-            foreach ($tenant as $key => $t) { ///loop through all the schoools
-
-                $tent = Tenant::find($t->id); // for each of the schoool create a new initialisation
-                tenancy()->initialize($tent);
-
-                // this is to get number of schools
-                $subschool = SubSchool::where('id', $t->sub_school_id)->get();
-                foreach ($subschool as $key => $sub) {
-
-                    $session_term = SessionTerm::where(['session_id' => $sessionId, 'term_id' => $termId, 'sub_school_id' => $sub->id])->first();
-
-                    if (!is_null($session_term)) {
-
-                        $administrators = Staff::join('divisions as d', 'd.id', 'staff.type_id')->where(['staff_type' => 'non-teaching', 'd.sub_school_id' => $sub->id])->get()->toArray();
-
-                        $teacherReg = Staff::join('divisions as d', 'd.id', 'staff.type_id')->where('d.sub_school_id', $sub->id)->get()->toArray();
-
-                        $teacherDivisionCode['all'] += count($teacherReg);
-
-                        $adminDivisionCode['all'] += count($administrators);
-
-                        foreach ($teacherReg as $key => $tch) {
-
-                            if (in_array($tch['div_code'], array_keys($teacherDivisionCode))) {
-
-                                $teacherDivisionCode[$tch['div_code']] += 1;
-                            }
-                        }
-
-                        foreach ($administrators as $key => $admin) {
-
-                            if (in_array($admin['div_code'], array_keys($adminDivisionCode))) {
-
-                                $adminDivisionCode[$admin['div_code']] += 1;
-                            }
-                        }
-                    }
+            // Iterate through each sub-array
+            foreach ($teacher as $subArray) {
+                // Iterate through the keys and accumulate the values
+                foreach ($teacher_sums as $key => $value) {
+                    $teacher_sums[$key] += (int)$subArray[$key];
                 }
-
-                $staff = Staff::all()->count(); ///get all staff in the school
-                array_push($staffCount, $staff); //push the total number of staff in an array
-
             }
 
-            tenancy()->end();
+            // Iterate through each sub-array
+            foreach ($admin as $subArray) {
+                // Iterate through the keys and accumulate the values
+                foreach ($admin_sums as $key => $value) {
+                    $admin_sums[$key] += (int)$subArray[$key];
+                }
+            }
 
-            $userCount['administrators'] = $adminDivisionCode;
-            $userCount['teachers'] = $teacherDivisionCode;
+            $userCount['administrators'] = $admin_sums;
+            $userCount['teachers'] = $teacher_sums;
 
             return $userCount;
         }
@@ -514,8 +550,14 @@ class HomeController extends Controller
     {
 
         $students = [];
-        $studentCount = [];
-        $studentDivisionCode = ['CRE' => 0, 'KG' => 0, 'NUR' => 0, 'PRY' => 0, 'JSS' => 0, 'SSS' => 0, 'all' => 0];
+
+        $sums = [
+            "total_stud" => 0,
+            "PRY" => 0,
+            "JSS" => 0,
+            "SSS" => 0,
+            "PRE_PRY" => 0,
+        ];
 
 
         if ($request->has('filters')) {
@@ -535,47 +577,37 @@ class HomeController extends Controller
                 $termId = $terms[0]->id;
             }
 
-            $tenant = $this->get_tenant($sessionId, $termId);
+            $selects = array(
+                "SUM(school_class_analyses.total_students) as total_stud",
+                "SUM(school_class_analyses.pre_pry) as PRE_PRY",
+                "SUM(school_class_analyses.pry) as PRY",
+                "SUM(school_class_analyses.jss) as JSS",
+                "SUM(school_class_analyses.sss) as SSS",
+                "t.id"
+            ); 
 
-            foreach ($tenant as $key => $t) { ///loop through all the schoools
+            $authenticated = Auth::user()->id; // authenticatedId
+            $allReferers = $this->getReferer($authenticated);
+            $allReferers[] = $authenticated;
 
-                $tent = Tenant::find($t->id); // for each of the schoool create a new initialisation
-                tenancy()->initialize($tent);
+            $tenant = SchoolClassAnalysis::join('tenants as t', 'school_class_analyses.tenant_id', '=', 't.id')
+                            ->selectRaw(implode(',', $selects))
+                            ->groupBy('school_class_analyses.tenant_id')
+                            ->whereIn('t.agent_id', $allReferers)
+                            ->where(['t.status' => 'active', 'school_class_analyses.session_id' => $sessionId,
+                                    'school_class_analyses.term_id' => $termId, 'school_class_analyses.user_type' => 'student'])
+                            ->get()->toArray();
 
-                // this is to get number of schools
-                $subschool = SubSchool::where('id', $t->sub_school_id)->get();
 
-                foreach ($subschool as $key => $sub) {
-
-                    $session_term = SessionTerm::where(['session_id' => $sessionId, 'term_id' => $termId, 'sub_school_id' => $sub->id])->first();
-
-                    if (!is_null($session_term)) {
-
-                        //get students count
-                        $stdReg = StudentRegistration::join('programmes as p', 'p.id', 'student_registrations.programme_id')
-                            ->join('divisions as d', 'd.id', 'p.division_id')
-                            ->where('session_term_id', $session_term->id)->get()->toArray();
-
-                        $studentDivisionCode['all'] += count($stdReg);
-
-                        foreach ($stdReg as $key => $std) {
-
-                            if (in_array($std['div_code'], array_keys($studentDivisionCode))) {
-
-                                $studentDivisionCode[$std['div_code']] += 1;
-                            }
-                        }
-                    }
+            // Iterate through each sub-array
+            foreach ($tenant as $subArray) {
+                // Iterate through the keys and accumulate the values
+                foreach ($sums as $key => $value) {
+                    $sums[$key] += (int)$subArray[$key];
                 }
-
-                $student = Student::all()->count(); ///get all student in the school
-                array_push($studentCount, $student); //push the total number of student in an array
-
             }
 
-            tenancy()->end();
-
-            $students['students'] = $studentDivisionCode;
+            $students['students'] = $sums;
 
             return $students;
         }
@@ -585,7 +617,13 @@ class HomeController extends Controller
     {
 
         $parents = [];
-        $parentDivisionCode = ['CRE' => 0, 'KG' => 0, 'NUR' => 0, 'PRY' => 0, 'JSS' => 0, 'SSS' => 0, 'all' => 0];
+        $sums = [
+            "total_stud" => 0,
+            "PRY" => 0,
+            "JSS" => 0,
+            "SSS" => 0,
+            "PRE_PRY" => 0,
+        ];
 
         if ($request->has('filters')) {
 
@@ -604,62 +642,37 @@ class HomeController extends Controller
                 $termId = $terms[0]->id;
             }
 
-            $tenant = $this->get_tenant($sessionId, $termId);
+            $selects = array(
+                "SUM(school_class_analyses.total_students) as total_stud",
+                "SUM(school_class_analyses.pre_pry) as PRE_PRY",
+                "SUM(school_class_analyses.pry) as PRY",
+                "SUM(school_class_analyses.jss) as JSS",
+                "SUM(school_class_analyses.sss) as SSS",
+                "t.id"
+            ); 
 
-            foreach ($tenant as $key => $t) { ///loop through all the schoools
+            $authenticated = Auth::user()->id; // authenticatedId
+            $allReferers = $this->getReferer($authenticated);
+            $allReferers[] = $authenticated;
 
-                $tent = Tenant::find($t->id); // for each of the schoool create a new initialisation
-                tenancy()->initialize($tent);
-
-
-                // this is to get number of schools
-                $subschool = SubSchool::where('id', $t->sub_school_id)->get();
-
-                foreach ($subschool as $key => $sub) {
-
-                    $session_term = SessionTerm::where(['session_id' => $sessionId, 'term_id' => $termId, 'sub_school_id' => $sub->id])->first();
-
-                    if (!is_null($session_term)) {
-
-                        //get students count
-                        $parent_student = Guardian::join('guardian_wards as gw',  'gw.guardian_user_id', 'guardians.user_id')
-                            ->join('student_registrations as st',  'st.user_id', 'gw.ward_user_id')
-                            ->join('programmes as p', 'p.id', 'st.programme_id')
-                            ->join('divisions as d', 'd.id', 'p.division_id')
-                            ->where('session_term_id', $session_term->id)->get()->toArray();
-
-                        $parent_prospective = Guardian::join('guardian_wards as gw',  'gw.guardian_user_id', 'guardians.user_id')
-                            ->join('adm_prospectives as ap',  'ap.user_id', 'gw.ward_user_id')
-                            ->join('adm_admission_batches as ab',  'ab.id', 'ap.admission_batch_id')
-                            ->join('adm_admissions as adm',  'adm.id', 'ab.admission_id')
-                            ->join('programmes as p', 'p.id', 'ap.intending_programme_id')
-                            ->join('divisions as d', 'd.id', 'p.division_id')
-                            ->where('adm.session_id', $session_term->session_id)->get()->toArray();
-
-                        if (!is_null($parent_prospective)) {
-
-                            foreach ($parent_prospective as $pro) {
-                                array_push($parent_student, $pro);
-                            }
-                        }
+            $tenant = SchoolClassAnalysis::join('tenants as t', 'school_class_analyses.tenant_id', '=', 't.id')
+                            ->selectRaw(implode(',', $selects))
+                            ->groupBy('school_class_analyses.tenant_id')
+                            ->whereIn('t.agent_id', $allReferers)
+                            ->where(['t.status' => 'active', 'school_class_analyses.session_id' => $sessionId,
+                                    'school_class_analyses.term_id' => $termId, 'school_class_analyses.user_type' => 'parent'])
+                            ->get()->toArray();
 
 
-                        $parentDivisionCode['all'] += count($parent_student);
-
-                        foreach ($parent_student as $key => $par) {
-
-                            if (in_array($par['div_code'], array_keys($parentDivisionCode))) {
-
-                                $parentDivisionCode[$par['div_code']] += 1;
-                            }
-                        }
-                    }
+            // Iterate through each sub-array
+            foreach ($tenant as $subArray) {
+                // Iterate through the keys and accumulate the values
+                foreach ($sums as $key => $value) {
+                    $sums[$key] += (int)$subArray[$key];
                 }
             }
 
-            tenancy()->end();
-
-            $parents['parents'] =  $parentDivisionCode;
+            $parents['parents'] =  $sums;
 
             return $parents;
         }
@@ -1570,4 +1583,5 @@ class HomeController extends Controller
         });
         return "Process completed";
     }
+
 }
