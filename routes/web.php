@@ -47,8 +47,8 @@ Route::get('/school_structure/resolve/{url}/{type?}', 'CurruptDatabaseController
 Route::get('/reset_admin_password/{url}', 'CurruptDatabaseController@reset_tenant_login_password');
 Route::post( '/populate_analytics_report', 'CurruptDatabaseController@uploadAnalytics')->name('upload-analytics');
 
-
-
+//  EduTAMS Chatbot implememtation (webhook url)
+Route::post( '/webhook/callback', 'ChatBotController@WebhookHandler')->name('upload-analytics');
 
 // Route::group(['prefix' => ''], function () {
 // Route::get('/', 'Web\WebController@index2')->name('web2');
@@ -244,6 +244,7 @@ Route::prefix('/agent')->name('agent.')->namespace('Agent')->group(function () {
         Route::get('/', 'HomeController@index')->name('home');
         Route::get('/dashboard2', 'HomeController@dashboard2')->name('dashboard2');
         Route::post('/school-information', 'HomeController@schools_record')->name('school-information');
+        Route::post('/monthly_analysis', 'HomeController@getMonthlyAnalysis')->name('monthly_analysis');
 
         Route::post('/staff-information', 'HomeController@get_staff_records')->name('staff-information');
         Route::post('/get_staff-information_by_school', 'HomeController@get_staff_records_by_school')->name('get_staff-information_by_school');

@@ -51,11 +51,11 @@
                             <div class="widget-chart-flex">
                                 <div class="widget-title">
                                   <span class="text-primary">Students</span>
-                                  <span class="widget-numbers text-dark">{{student.all | toNumber}}</span>
+                                  <span class="widget-numbers text-dark">{{student.total_stud | toNumber}}</span>
                                   <!-- <span class="widget-numbers">190,700,000</span> -->
                                 </div>
                                 <div class="widget-subtitle opacity-7 pl-3" style="border-left: 1px solid black;">
-                                  <span>Pre-primary Sch - <span class="ml-1 text-right text-danger" style="font-weight:500;  font-size: 16px"><inertia-link href="">{{student.CRE + student.KG + student.NUR}}</inertia-link></span></span><br>
+                                  <span>Pre-primary Sch - <span class="ml-1 text-right text-danger" style="font-weight:500;  font-size: 16px"><inertia-link href="">{{student.PRE_PRY}}</inertia-link></span></span><br>
                                   <span>Primary Sch     - <span class="ml-1 text-right text-danger" style="font-weight:500;  font-size: 16px"><inertia-link href="">{{student.PRY}}</inertia-link></span></span> <br>  
                                   <span>Junior Sec      - <span class="ml-1 text-right text-danger" style="font-weight:500;  font-size: 16px"><inertia-link href="">{{student.JSS}}</inertia-link></span></span><br>
                                   <span>Senior Sec      - <span class="ml-1 text-right text-danger" style="font-weight:500;  font-size: 16px"><inertia-link href="">{{student.SSS}}</inertia-link></span></span><br>
@@ -70,10 +70,10 @@
                             <div class="widget-chart-flex">
                                 <div class="widget-title">
                                   <span class="text-primary">Teachers</span>
-                                  <span class="widget-numbers text-dark">{{teachers.all | toNumber}}</span>
+                                  <span class="widget-numbers text-dark">{{teachers.total_stud | toNumber}}</span>
                                 </div>
                                 <div class="widget-subtitle opacity-7 pl-3" style="border-left: 1px solid black">
-                                  <span>Pre-primary Sch - <span class="ml-3 text-right text-danger" style=" font-weight:500; font-size: 16px">{{teachers.CRE + teachers.KG + teachers.NUR}}</span></span><br>
+                                  <span>Pre-primary Sch - <span class="ml-3 text-right text-danger" style=" font-weight:500; font-size: 16px">{{teachers.PRE_PRY}}</span></span><br>
                                   <span>Primary Sch - <span class="ml-3 text-right text-danger" style="font-weight:500;  font-size: 16px">{{teachers.PRY}}</span></span><br>
                                   <span>Junior Sec - <span class="ml-3 text-right text-danger" style="font-weight:500;  font-size: 16px">{{teachers.JSS}}</span></span><br>
                                   <span>Senior Sec - <span class="ml-3 text-right text-danger" style="font-weight:500;  font-size: 16px">{{teachers.SSS}}</span></span>  
@@ -88,10 +88,10 @@
                             <div class="widget-chart-flex">  
                               <div class="widget-title">
                                 <span class="text-primary">Admins</span>
-                                <span class="widget-numbers text-dark">{{admin.all | toNumber}}</span>
+                                <span class="widget-numbers text-dark">{{admin.total_stud | toNumber}}</span>
                               </div>
                               <div class="widget-subtitle opacity-7 pl-3" style="border-left: 1px solid black">
-                                <span>Pre-primary Sch - <span class="ml-3 text-right text-danger" style="font-weight:500; font-size: 16px">{{admin.CRE + admin.KG + admin.NUR}}</span></span><br>
+                                <span>Pre-primary Sch - <span class="ml-3 text-right text-danger" style="font-weight:500; font-size: 16px">{{admin.PRE_PRY}}</span></span><br>
                                 <span>Primary Sch - <span class="ml-3 text-right text-danger" style="font-weight:500;  font-size: 16px">{{admin.PRY}}</span></span><br>
                                 <span>Junior Sec - <span class="ml-3 text-right text-danger" style="font-weight:500;  font-size: 16px">{{admin.JSS}}</span></span><br>
                                 <span>Senior Sec - <span class="ml-3 text-right text-danger" style="font-weight:500;  font-size: 16px">{{admin.SSS}}</span></span>  
@@ -106,10 +106,10 @@
                             <div class="widget-chart-flex">
                                 <div class="widget-title">
                                   <span class="text-primary">Parents</span>
-                                  <span class="widget-numbers text-dark">{{parent.all | toNumber}}</span>
+                                  <span class="widget-numbers text-dark">{{parent.total_stud | toNumber}}</span>
                                 </div> 
                                 <div class="widget-subtitle opacity-7 pl-3" style="border-left: 1px solid black">
-                                  <span>Pre-primary Sch - <span class="ml-1 text-right  text-danger" style="font-weight:500;  font-size: 16px">{{parent.CRE + parent.KG + parent.NUR}}</span></span><br>
+                                  <span>Pre-primary Sch - <span class="ml-1 text-right  text-danger" style="font-weight:500;  font-size: 16px">{{parent.PRE_PRY}}</span></span><br>
                                   <span>Primary Sch     - <span class="ml-1 text-right  text-danger" style="font-weight:500;  font-size: 16px">{{parent.PRY}}</span></span> <br>  
                                   <span>Junior Sec      - <span class="ml-1 text-right  text-danger" style="font-weight:500;  font-size: 16px">{{parent.JSS}}</span></span><br>
                                   <span>Senior Sec      - <span class="ml-1 text-right  text-danger" style="font-weight:500;  font-size: 16px">{{parent.SSS}}</span></span><br>
