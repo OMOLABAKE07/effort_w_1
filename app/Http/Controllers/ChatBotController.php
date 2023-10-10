@@ -306,25 +306,41 @@ class ChatBotController extends Controller
         // Decode the JSON data
         $getData = json_decode($data, true);
         $userId = '';
-        $userMessage = strtolower($getData['message']['text']);
+        $userMessage = isset($getData['message']) ? strtolower($getData['message']['text']) : '';
         $categories = [
             'student' => [
-                'response' => 'You selected the Student category. Here are some resources for students:
-                                1. Make complaint
-                                2. Make complaint
-                                3. Make complaint'
+                'response' => 'You selected the Student category. Here are some resources for students',
+                'buttons' => [
+                    ['text' => 'Result', 'callback_data' => 'result'],
+                    ['text' => 'Admission', 'callback_data' => 'admission'],
+                    ['text' => 'Bursary', 'callback_data' => 'bursary']
+                ]
             ],
             'teacher' => [
-                'response' => 'You selected the Teacher category. Here are some resources for teachers:
-                                1. Make complaint
-                                2. Make complaint
-                                3. Make complaint'
+                'response' => 'You selected the Teacher category. Here are some resources for students',
+                'buttons' => [
+                    ['text' => 'Attendance', 'callback_data' => 'attendance'],
+                    ['text' => 'Result', 'callback_data' => 'result'],
+                    ['text' => 'Class Register', 'callback_data' => 'class_register'],
+                ]
             ],
-            'administration' => [
-                'response' => 'You selected the Administration category. Here are some resources for administrators:
-                                1. Make complaint
-                                2. Make complaint
-                                3. Make complaint'
+            'parent' => [
+                'response' => 'You selected the Parent category. Here are some resources for students',
+                'buttons' => [
+                    ['text' => 'Result', 'callback_data' => 'result'],
+                    ['text' => 'Admission', 'callback_data' => 'admission'],
+                    ['text' => 'Bursary', 'callback_data' => 'bursary'],
+                ]
+            ],
+            'administrator' => [
+                'response' => 'You selected the Administrator category. Here are some resources for students',
+                'buttons' => [
+                    ['text' => 'Result', 'callback_data' => 'result'],
+                    ['text' => 'Admission', 'callback_data' => 'admission'],
+                    ['text' => 'Bursary', 'callback_data' => 'bursary'],
+                    ['text' => 'Attendance', 'callback_data' => 'attendance'],
+                    ['text' => 'Registration', 'callback_data' => 'registration'],
+                ]
             ],
         ];
     
@@ -346,26 +362,28 @@ class ChatBotController extends Controller
                 ];
             }
         } 
-        else if ($getData['callback_query']) {
+        else if (isset($getData['callback_query'])) {
             // Handle button click
-            // $userId = $getData['callback_query']['message']['chat']['id'];
-            $userMessage = $getData['callback_query']['data'];
-            $userId = $getData['callback_query']['message']['from']['id'];
-           
-                    $botMessage = "Please select an option:";
-                    foreach ($categories as $categoryKey => $category) {
-                        if ($userMessage === $categoryKey) {
-                            $responses = explode("\n", $category['response']);
-                            foreach ($responses as $response) {
-                                $keyboard['inline_keyboard'][] = [
-                                    ['text' => ucfirst($response), 'callback_data' => $response],
-                                ];
-                            }
+            $buttonMessage = $getData['callback_query']['data'];
+            $userId = $getData['callback_query']['from']['id'];
+            $botToken = '6605753719:AAGXAGHErCZk0i4ylKzQ7RGGX1NTPQJFNn8';
+            $apiUrl = "https://api.telegram.org/bot$botToken/sendMessage";
+            
+            foreach ($categories as $categoryKey => $category) {
+                if ($buttonMessage === $categoryKey) {
+                    $botMessage = $category['response'];
+                    // $keyboard['inline_keyboard'][] = [['text' => ucfirst('test'), 'callback_data' => 'test']];
+                    foreach($category['buttons'] as $key => $button) {
+                        $keyboard['inline_keyboard'][] = [['text' => ucfirst($button['text']), 'callback_data' => $button['callback_data']]];
+                    }
                     break;
                 } else {
                     $botMessage = "Sorry, I don't understand you.";
                 }
             }
+        }
+        else {
+            $botMessage = "Sorry, I don't understand yougggggggg.";
         }
     
         $botToken = '6605753719:AAGXAGHErCZk0i4ylKzQ7RGGX1NTPQJFNn8';
