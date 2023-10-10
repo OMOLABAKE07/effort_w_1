@@ -414,6 +414,48 @@ class HomeController extends Controller
         }
     }
 
+    public function getMonthlyAnalysis(Request $request)
+    {
+        $authenticated = Auth::user()->id; // authenticatedId
+        $allReferers = $this->getReferer($authenticated);
+        $allReferers[] = $authenticated;
+        $months = range(1, 12);
+
+        $selects = array(
+            "SUM(MONTH(created_at) = 1) as January",
+            "SUM(MONTH(created_at) = 2) AS February",
+            "SUM(MONTH(created_at) = 3) AS March",
+            "SUM(MONTH(created_at) = 4) AS April",
+            "SUM(MONTH(created_at) = 5) AS May",
+            "SUM(MONTH(created_at) = 6) AS June",
+            "SUM(MONTH(created_at) = 7) AS July",
+            "SUM(MONTH(created_at) = 8) AS August",
+            "SUM(MONTH(created_at) = 9) AS September",
+            "SUM(MONTH(created_at) = 10) AS October",
+            "SUM(MONTH(created_at) = 11) AS November",
+            "SUM(MONTH(created_at) = 12) AS December"
+        ); 
+
+        // $tenant = Tenant::
+        // // whereIn('tenants.agent_id', $allReferers)
+        //                 selectRaw(implode(',', $selects))
+        //                 ->where(['tenants.status' => 'active'])
+        //                 ->whereYear('created_at', $request->year)
+        //                 ->groupBy('tenants.id')
+        //                 ->get();
+
+        $tenant = Tenant::selectRaw('MONTH(created_at) as extracted_month')
+        ->selectRaw('COUNT(*) as record_count')
+        ->where(['tenants.status' => 'active'])
+        ->whereIn('tenants.agent_id', $allReferers)
+        ->whereYear('created_at', $request->year)
+        ->groupBy('extracted_month')
+        ->orderBy('extracted_month')
+        ->get();
+
+        return $tenant;
+    }
+
     public function get_staff_records(Request $request)
     {
 
