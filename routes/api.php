@@ -28,6 +28,6 @@ Route::post('/edutams/bece/payment/verify', 'BeceController@verify_payment')->na
 Route::post('/agent/wema/register_schools', 'WemaController@store_wema_tenant')->name('register_from_wema');
 
 //  EduTAMS Chatbot implememtation (webhook url)
-Route::post('/webhook/callback', 'ChatBotController@WebhookHandler')->name('webhook.callback');
+Route::post('/webhook/callback', 'ChatBotController@hand7leWebhook')->name('webhook.callback');
 
 
