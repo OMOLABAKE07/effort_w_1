@@ -1644,6 +1644,8 @@ Route::middleware([
             */
             Route::group(['prefix' => '/ogsera'], function () {
                 Route::get('/learners', 'OgmoestController@learners_index')->name('ogsera.learners.index');
+                Route::get('/learners/lin', 'OgmoestController@lin_generation_index')->name('ogsera.lin.index');
+                Route::post('/learners/get_lin_student', 'OgmoestController@get_lin_student')->name('ogsera.lin.get_student');
                 Route::get('/learners/generate_id', 'OgmoestController@generate_learner_id')->name('ogsera.learners.generate_id');
                 Route::get('/registration/sync', 'OgmoestController@registration_index')->name('ogsera.registration.sync');
                 Route::get('/certificate/create_entry/{code}/{sess_term}', 'OgmoestController@create_entry')->name('ogsera.create_entry');
