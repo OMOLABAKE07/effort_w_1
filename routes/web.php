@@ -48,7 +48,6 @@ Route::get('/reset_admin_password/{url}', 'CurruptDatabaseController@reset_tenan
 Route::post( '/populate_analytics_report', 'CurruptDatabaseController@uploadAnalytics')->name('upload-analytics');
 
 //  EduTAMS Chatbot implememtation (webhook url)
-Route::post('/webhook/callback', 'ChatBotController@WebhookHandler')->name('webhook.callback');
 Route::get('/webhook/callback/set', 'ChatBotController@setWebhook')->name('webhook.callback.set');
 
 // Route::group(['prefix' => ''], function () {

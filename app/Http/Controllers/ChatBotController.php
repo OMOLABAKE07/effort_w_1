@@ -157,7 +157,7 @@ class ChatBotController extends Controller
     public function setWebhook()
     {
         $BOT_TOKEN = '6605753719:AAGXAGHErCZk0i4ylKzQ7RGGX1NTPQJFNn8'; // Replace with your actual bot token
-        $webhookUrl = 'https://edutams.net/webhook/callback';
+        $webhookUrl = 'https://edutams.net/api/webhook/callback';
 
         $apiUrl = "https://api.telegram.org/bot$BOT_TOKEN/setWebhook?url=$webhookUrl";
 
