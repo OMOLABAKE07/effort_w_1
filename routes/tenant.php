@@ -620,6 +620,7 @@ Route::middleware([
 
                 //  Result upload routes
                 Route::post('/admin/result/manual_uploads', 'App\Result\Upload\ResultUploadController@result_manual_uploads')->name('result.admin.manual.upload');
+                Route::post('/get-student-scores', 'App\Result\Upload\ResultUploadController@getStudentScores')->name('get.student.scores');
                 Route::get('/admin/uploads', 'App\Result\Upload\ResultUploadController@uploaded_result_view')->name('result.admin.upload');
                 Route::post('/admin/uploads/subject_allocation', 'App\Result\Upload\ResultUploadController@get_subject_teacher_allocation')->name('result.admin.upload.subject_allocation');
                 Route::get('/admin/uploads/programme', 'App\Result\Upload\ResultUploadController@get_programme')->name('result.admin.upload.programme');

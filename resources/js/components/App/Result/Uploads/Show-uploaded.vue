@@ -426,7 +426,7 @@ export default {
   layout: (h, page) => h(Main, [page]),
   data() {
     return {
-      loading: false,
+      loading: true,
       getSubjectLoading: false,
       getClassesLoading: false,
       sesTermAll: "",

@@ -13,7 +13,8 @@
                 {{ ca.display_name }}
                 <!-- {{ ca.entities.entity1.display_name }} -->
               </th>
-              <th width="15%" rowspan="2">Exam Score <span v-if="settings.exam_max_score !== undefined">({{ settings.exam_max_score }})</span></th>
+              <th width="15%" rowspan="2">Exam Score <span v-if="settings.exam_max_score !== undefined">({{
+                settings.exam_max_score }})</span></th>
               <th width="10%" rowspan="2">Action</th>
             </tr>
             <tr>
@@ -37,14 +38,14 @@
                     <input type="text" class="form-control" :key="index" :id="'index' + index" v-model="all['ca_details'][caIndex]['entities'][ind]['score']
                       " @input="validateScore(index, caIndex, ind, $event.target.value)" />
                   </div>
-                  <p v-if="caScoreErrors[index][caIndex]" style="color: red">
+                  <p v-if="caScoreErrors[index] && caScoreErrors[index][caIndex]" style="color: red">
                     Invalid score
                   </p>
                 </td>
               </template>
               <td>
                 <div class="input-group">
-                  <input type="text" class="form-control" :key="index" :id="'index' + index"  v-model="all['examScores']"
+                  <input type="text" class="form-control" :key="index" :id="'index' + index" v-model="all['examScores']"
                     @input="validateExamScore(index, $event.target.value)" />
                 </div>
                 <p v-if="examScoreErrors[index]" style="color: red">
@@ -59,6 +60,7 @@
                     </span>
                     <span v-else>Save</span>
                   </button>
+
                 </div>
               </td>
             </tr>
@@ -123,7 +125,7 @@ export default {
       //   sessTermId: "",
       // },
       caScore: "",
-      students: {},
+      students: [],
 
       caType: [],
       caScores: [],
@@ -131,7 +133,6 @@ export default {
       examScores: [],
       examScoreErrors: [],
       settings: {},
-      // exam_max_score:this.$page.data.settings.exam_max_score,
       loading: false,
     };
   },
@@ -145,11 +146,13 @@ export default {
     saveResults(index) {
       const student = this.students[index];
       const hasFilledCAScores = this.caScores[index].some(score => score !== "");
+      // const hasFilledCAScores = Array.isArray(this.caScores[index]) && this.caScores[index].some(score => score !== "");
+
       const hasFilledExamScore = this.examScores[index] !== "";
 
       if (!hasFilledCAScores && !hasFilledExamScore) {
 
-        toastr.error("Please enter at least one CA score  the Exam score.");
+        toastr.error("Please enter at least one CA score and the Exam score.");
         return;
       }
 
@@ -157,7 +160,6 @@ export default {
       student.loading = true;
       const resultsData = {
         student: student,
-        examScores: this.examScores,
         progId: this.filter.progId,
         sessTerm: this.filter.sessTermId,
       };
@@ -170,22 +172,22 @@ export default {
           resultsData
         )
         .then((res) => {
-          // console.log(
-          //   `Results for student ${student.id}: Results saved successfully:`,
-          //   res
-          // );
           student.loading = false;
           toastr["success"](this.getMessage("SuccessMessage"), "Success");
         })
         .catch((err) => {
           student.loading = false;
+          if (err.response && err.response.status === 400) {
+            toastr.error("You can only save the Exam score if at least one of the CA scores is filled.");
+          } else {
+            toastr.error("An error occurred while saving the results.");
+          }
         })
         .finally(() => {
           student.loading = false;
         });
     },
 
-    // ...
     getCaConfig() {
       axios
         .post(this.$route("result.admin.upload.marks_configuration"), {
@@ -198,7 +200,7 @@ export default {
 
           this.students = this.allocation.students.map((student) => ({
             ...student,
-            ca_details: JSON.parse(JSON.stringify(this.caType)),
+            ca_details: student.ca_details ? student.ca_details : JSON.parse(JSON.stringify(this.caType)),
             loading: false,
           }));
 
@@ -209,10 +211,6 @@ export default {
           this.caScoreErrors = new Array(this.allocation.students.length)
             .fill([])
             .map(() => new Array(this.caType.length).fill(false));
-          this.examScores = new Array(this.allocation.students.length).fill("");
-          this.examScoreErrors = new Array(
-            this.allocation.students.length
-          ).fill(false);
 
           this.$emit("input-scores", response.data);
         })
@@ -220,29 +218,18 @@ export default {
           // Handle error
         });
     },
+
     validateScore(studentIndex, caIndex, ind, value) {
       value = value.replace(/[^0-9.]/g, "");
 
-      this.students[studentIndex]['ca_details'][caIndex]['entities'][ind]['score'] = value;
-
-      const maxScore = parseFloat(this.caType[caIndex].entities[ind].max_score);
-
-      // Update the caScores array with the entered value
-      this.caScores[studentIndex][caIndex] = value;
-
-      if (value === "") {
-        this.caScoreErrors[studentIndex][caIndex] = false;
-        return;
-      }
-
-      const parsedValue = parseFloat(value);
-
-      if (isNaN(parsedValue) || parsedValue < 0 || parsedValue > maxScore) {
+      const maxScore = Number(this.caType[caIndex].entities[ind].max_score);
+      if (value > maxScore) {
         this.caScoreErrors[studentIndex][caIndex] = true;
         this.students[studentIndex]['ca_details'][caIndex]['entities'][ind]['score'] = "";
-      } else {
+      }else {
         this.caScoreErrors[studentIndex][caIndex] = false;
       }
+
     },
 
 
@@ -252,8 +239,6 @@ export default {
       this.students[studentIndex]['examScores'] = value;
 
       const examMaxScore = parseFloat(this.settings.exam_max_score);
-
-      // Update the examScores array with the entered value
       this.examScores[studentIndex] = value;
 
       if (value === "") {
@@ -272,7 +257,6 @@ export default {
     },
 
 
-
     closeMe() {
       this.my_modal.hide("input-score");
     },
@@ -286,7 +270,13 @@ export default {
   mounted: function () {
     this.getCaConfig();
     this.students = this.allocation.students;
-    // console.log(this.exam_max_score)
+
+    this.students.forEach((student, index) => {
+      student.ca_details = JSON.parse(student.ca_details)
+    });
+    // this.students.forEach((student, index) => {
+    //   student.ca_details = student.ca_details
+    // });
   },
   computed: {
 
