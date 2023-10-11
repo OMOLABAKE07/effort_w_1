@@ -1,6 +1,6 @@
 @extends('web.Layout.web3')
 @section('title')
-    Our Team
+Our Team
 @endsection
 @section('content')
 <section class="about-us pt-2 pb-2">
@@ -17,15 +17,14 @@
 <section class="our-team py-5">
     <div class="container">
         <div class="section-head align-left pb-5">
-           <h1 class="align-left">The <br> <span>Management Team </span></h1>
+            <h1 class="align-left">The <br> <span>Management Team </span></h1>
         </div>
         <div class="d-none d-lg-block">
             <div class="row text-center">
 
                 <div class="col-md-4 col-12 text-md-center text-lg-left text-center team-div mt-5">
                     <img src="/webassets2/img/about-us/about image/mrbayo.png" alt="" class="myImg animate-img">
-                    <div class="position-absolute d-none"
-                        style="width:50%; bottom:10%; left:2%; text-align:center;">
+                    <div class="position-absolute d-none" style="width:50%; bottom:10%; left:2%; text-align:center;">
                         <p class="name">ADEBAYO</p>
                         <p class="post">GM</p>
                         <img src="/webassets2/img/about-us/about image/cenet image/mrbe.png" alt="" class="myImg animate-img">
@@ -71,30 +70,28 @@
                 </div>
                 <div class="col-md-4 col-12 text-lg-right text-md-center text-center team-div">
                     <img src="/webassets2/img/about-us/about image/003image.png" alt="" class="myImg animate-img">
-                    <div class="position-absolute d-none"
-                        style="width:50%; bottom:10%; right:2%; text-align:center;">
+                    <div class="position-absolute d-none" style="width:50%; bottom:10%; right:2%; text-align:center;">
                         <p class="name"> ADETAYO </p>
                         <p class="post">Project Manager</p>
                         <img src="/webassets2/img/about-us/about image/cenet image/0003image.png" alt="" class="myImg animate-img">
                     </div>
                 </div>
-                <div class="col-md-4 mt-5 col-12 t6xt-md-center text-center team-div">
+                <div class="col-md-4 mt-2 col-12 t6xt-md-center text-center team-div">
+
+                </div>
+                <div class="col-md-4 col-12 text-l6-left text-md-center text-center team-div">
                     <img src="/webassets2/img/about-us/about image/mris.png" alt="" class="myImg animate-img">
-                    <div class="position-absolute d-none"
-                        style="width:50%; bottom:10%; right:2%; text-align:center;">
+                    <div class="position-absolute d-none" style="width:50%; bottom:10%; right:2%; text-align:center;">
                         <p class="name">AKINDEHIN</p>
                         <p class="post">Project Manager</p>
                         <img src="/webassets2/img/about-us/about image/cenet image/mris2.png" alt="" class="myImg animate-img">
                     </div>
-                </div>
-                <div class="col-md-4 col-12 text-l6-left text-md-center text-center team-div">
-                    <img src="/webassets2/img/about-us/about image/004image.png" alt="" class="myImg animate-img">
-                    <div class="position-absolute d-none"
-                        style="width:50%; bottom:10%; left:2%; text-align:center;">
+                    <!-- <img src="/webassets2/img/about-us/about image/004image.png" alt="" class="myImg animate-img">
+                    <div class="position-absolute d-none" style="width:50%; bottom:10%; left:2%; text-align:center;">
                         <p class="name"> OMOLE </p>
                         <p class="post">Project Manager BASIC</p>
                         <img src="/webassets2/img/about-us/about image/cenet image/0005image.png" alt="" class="myImg animate-img">
-                    </div>
+                    </div> -->
                 </div>
             </div>
         </div>
@@ -139,7 +136,7 @@
 
 
 <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
         $('.partner-logo-slider').slick({
             slidesToShow: 5,
             autoplay: true,
@@ -168,10 +165,10 @@
     });
 </script>
 <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
         var toggler = true;
         var allImg = $('.myImg');
-        allImg.click(function () {
+        allImg.click(function() {
             console.log(this.src)
             console.log($(this).next().children()[0].innerHTML + "Color.png")
             $('#centerImg').hide()
@@ -182,11 +179,10 @@
         });
 
         var teamDiv = document.querySelector('.team-div')
-        teamDiv.click(function () {
+        teamDiv.click(function() {
             console.log(teamDiv)
         })
     });
-
 </script>
 
 @endsection
