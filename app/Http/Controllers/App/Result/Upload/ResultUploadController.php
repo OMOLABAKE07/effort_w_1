@@ -134,11 +134,19 @@ class ResultUploadController extends Controller
             $registered_count = DB::table('course_registration as cr')
                 ->join('student_registrations as sr', 'sr.id', '=', 'cr.student_reg_id')
                 ->where(['cr.subject_id' => $al->subject_id, 'sr.class_description_id' => $class_desc_id, 'cr.session_term_id' => $request->input('filters.sessTermId')])->count();
+            
             $registered_students = DB::table('course_registration as cr')
                 ->join('student_registrations as sr', 'sr.id', '=', 'cr.student_reg_id')
                 ->join('users as u', 'u.id', '=', 'cr.user_id')
-                ->select('cr.id as course_reg_id', 'u.id', 'u.fname', 'u.lname', 'u.mname', 'u.user_id', 'u.sex')
-                ->where(['cr.subject_id' => $al->subject_id, 'sr.class_description_id' => $class_desc_id, 'sr.session_term_id' => $request->input('filters.sessTermId')])
+                ->leftJoin('results as res', function($q) use ($request) {
+                    $q->on('res.course_reg_id', 'cr.id')
+                        ->where('res.session_term_id', $request->input('filters.sessTermId'));  
+                })
+                ->select('cr.id as course_reg_id', 'u.id', 'u.fname', 'u.lname', 'u.mname', 
+                    'u.user_id', 'u.sex', DB::raw('JSON_UNQUOTE(res.ca) as ca_details'), 'res.exam_score as examScores')
+                ->where(['cr.subject_id' => $al->subject_id, 'sr.class_description_id' => $class_desc_id, 
+                    'sr.session_term_id' => $request->input('filters.sessTermId')])
+                ->groupBy('cr.id')
                 ->orderBy('u.lname')->get();
 
             $result = Result::join('course_registration as cr', 'results.course_reg_id', '=', 'cr.id')
@@ -3021,10 +3029,59 @@ class ResultUploadController extends Controller
         }
     }
 
+    // public function result_manual_uploads(Request $request)
+    // {
+    //     $requestData = $request->all();
+    //     $studentData = $request->input('student');
+
+    //     $ca_break = new CaBreakdownController();
+    //     $result = Result::firstOrNew([
+    //         'user_id' => $studentData['id'],
+    //         'session_term_id' => $requestData['sessTerm'],
+    //         'course_reg_id' => $studentData['course_reg_id'],
+    //     ]);
+    //     // dd($result);
+
+    //     if (isset($studentData['examScores'])) {
+    //         $result->exam_score = $studentData['examScores'];
+    //     }
+
+    //     $allCa = 0;
+    //     foreach ($studentData['ca_details'] as $key => $val) {
+    //         $allCa += $ca_break->calculateAllCa($val);
+    //     }
+
+    //     $result->ca = json_encode($studentData['ca_details']);
+    //     $result->ca_total = $allCa;
+
+    //     // dd($result);
+    //     $result->save();
+    //     return response()->json(['message' => 'Results saved successfully', 'data' => $result]);
+    // }
+
     public function result_manual_uploads(Request $request)
     {
         $requestData = $request->all();
         $studentData = $request->input('student');
+
+        $examScoresFilled = !empty($studentData['examScores']);
+        $caScoresEmpty = true;
+
+        foreach ($studentData['ca_details'] as $caType) {
+            foreach ($caType['entities'] as $entity) {
+                if (!empty($entity['score'])) {
+                    $caScoresEmpty = false;
+                    break;
+                }
+            }
+            if (!$caScoresEmpty) {
+                break;
+            }
+        }
+
+        if ($examScoresFilled && $caScoresEmpty) {
+            return response()->json(['message' => 'You can only save the Exam score if at least one of the CA scores is filled.'], 400);
+        }
 
         $ca_break = new CaBreakdownController();
         $result = Result::firstOrNew([
@@ -3032,9 +3089,8 @@ class ResultUploadController extends Controller
             'session_term_id' => $requestData['sessTerm'],
             'course_reg_id' => $studentData['course_reg_id'],
         ]);
-        // dd($result);
 
-        if (isset($studentData['examScores'])) {
+        if ($examScoresFilled) {
             $result->exam_score = $studentData['examScores'];
         }
 
@@ -3046,10 +3102,35 @@ class ResultUploadController extends Controller
         $result->ca = json_encode($studentData['ca_details']);
         $result->ca_total = $allCa;
 
-        // dd($result);
         $result->save();
+        
         return response()->json(['message' => 'Results saved successfully', 'data' => $result]);
     }
+
+
+    // public function getStudentScores(Request $request)
+    // {
+    //     // dd($request->all());
+    //     $studentId = $request->input('student_id'); 
+    //     $resultId = $request->input('course_reg_id'); 
+    //     $sessionTermId = $request->input('sessTermId'); 
+
+    //     $result = Result::where('user_id', $studentId)
+    //                     ->where('session_term_id', $sessionTermId)
+    //                     ->where('course_reg_id', $resultId)
+    //                     ->first();
+
+    //     if (!$result) {
+    //         return response()->json(['message' => 'No results found for the student'], 404);
+    //     }
+
+    //     $result->ca_details = json_decode($result->ca);
+
+    //     return response()->json(['message' => 'Student scores retrieved successfully', 'data' => $result]);
+    // }
+
+
+
 
     // public function class_average_arm_calc(Request $request){
 
