@@ -1,6 +1,7 @@
 <?php
 
 use App\Events\SubscriptionSuccessful;
+use App\Month;
 use App\PaymentRevenueHead;
 use App\SchoolAnalyticReport;
 use App\SchoolClassAnalysis;
@@ -869,6 +870,7 @@ function studentAnalyticsReport ($session_term, $sub_sch_id = null)  {
 
     $subschid = $sub_sch_id ? $sub_sch_id : Cookie::get('current_sub_school');
     $studentDivisionCode = ['CRE' => 0, 'KG' => 0, 'NUR' => 0, 'PRY' => 0, 'JSS' => 0, 'SSS' => 0, 'all' => 0];
+    $currentYear = '2021';//date('Y');
 
     $active_sess_term = $session_term;
     $subschool_details = SubSchool::where('id', $subschid)->first();
@@ -878,6 +880,21 @@ function studentAnalyticsReport ($session_term, $sub_sch_id = null)  {
     $stdReg = StudentRegistration::join('programmes as p', 'p.id', 'student_registrations.programme_id')
         ->join('divisions as d', 'd.id', 'p.division_id')
         ->where('session_term_id', $session_term->id)->get()->toArray();
+
+    $montly_student_reg = StudentRegistration::join('programmes as p', 'p.id', 'student_registrations.programme_id')
+                            ->join('divisions as d', 'd.id', 'p.division_id')
+                            ->where('d.sub_school_id', $subschid)
+                            ->whereYear('student_registrations.created_at', $currentYear)
+                            ->select(DB::raw(
+                                "
+                                    MONTH(student_registrations.created_at) AS 'extracted_months',
+                                    COUNT(*) AS record_count
+                                "
+                            ))
+                            ->groupBy(['student_registrations.user_id', 'extracted_month'])
+                            ->get()->toArray();
+    dd($montly_student_reg);
+        
 
     $studentDivisionCode['all'] += count($stdReg);
 
@@ -952,6 +969,7 @@ function teacherAnalyticsReport($session_term, $sub_sch_id = null)
     $subschid = $sub_sch_id ? $sub_sch_id : Cookie::get('current_sub_school');
     $active_sess_term = $session_term;
     $subschool_details = SubSchool::where('id', $subschid)->first();
+    $currentYear = date('Y');
     $tenant_id = Tenant('id');
 
     $teacherDivisionCode = ['CRE' => 0, 'KG' => 0, 'NUR' => 0, 'PRY' => 0, 'JSS' => 0, 'SSS' => 0, 'all' => 0];
@@ -1062,6 +1080,7 @@ function parentAnalyticsreport($session_term, $sub_sch_id = null)
     $subschid = $sub_sch_id ? $sub_sch_id : Cookie::get('current_sub_school');
     $active_sess_term = $session_term;
     $subschool_details = SubSchool::where('id', $subschid)->first();
+    $currentYear = date('Y');
     $tenant_id = Tenant('id');
 
     $parentDivisionCode = ['CRE' => 0, 'KG' => 0, 'NUR' => 0, 'PRY' => 0, 'JSS' => 0, 'SSS' => 0, 'all' => 0];
