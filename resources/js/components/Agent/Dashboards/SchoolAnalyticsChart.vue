@@ -17,7 +17,7 @@
   
       },
       props:{
-        // admClassCountAll:Object,
+        monthlyAnalytics:Object,
       },
       data: function () {
         return {
@@ -61,13 +61,13 @@
           },
           series: [{
             name: 'Schools',
-            data: [100, 72, 75, 72, 38, 16, 72, 75, 72, 38, 16, 200]
+            data: this.monthlyAnalytics?.school
           }, {
             name: 'Students',
-            data: [200, 300, 350, 92, 128, 116, 52, 130, 78, 340, 200, 100]
+            data: this.monthlyAnalytics?.students
           }, {
             name: 'Staff',
-            data: [150, 30, 35, 23, 120, 110, 83, 17, 31, 34, 290, 130]
+            data: this.monthlyAnalytics?.staff
           }],
         }
       },
