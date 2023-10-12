@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Agent;
 
 use App\Term;
 use App\Agent;
+use App\AnalyticsByMonth;
 use App\Tenant;
 use App\Session;
 use Carbon\Carbon;
@@ -24,6 +25,7 @@ use Illuminate\Support\Facades\DB;
 use Spatie\Permission\Models\Role;
 use App\Tenant\StudentRegistration;
 use App\Http\Controllers\Controller;
+use App\Month;
 use App\PaymentTransaction;
 use App\Plan;
 use App\SchoolAnalyticReport;
@@ -419,41 +421,38 @@ class HomeController extends Controller
         $authenticated = Auth::user()->id; // authenticatedId
         $allReferers = $this->getReferer($authenticated);
         $allReferers[] = $authenticated;
-        $months = range(1, 12);
+        $months = Month::select('*')->orderBy('id', 'ASC')->get();
 
-        $selects = array(
-            "SUM(MONTH(created_at) = 1) as January",
-            "SUM(MONTH(created_at) = 2) AS February",
-            "SUM(MONTH(created_at) = 3) AS March",
-            "SUM(MONTH(created_at) = 4) AS April",
-            "SUM(MONTH(created_at) = 5) AS May",
-            "SUM(MONTH(created_at) = 6) AS June",
-            "SUM(MONTH(created_at) = 7) AS July",
-            "SUM(MONTH(created_at) = 8) AS August",
-            "SUM(MONTH(created_at) = 9) AS September",
-            "SUM(MONTH(created_at) = 10) AS October",
-            "SUM(MONTH(created_at) = 11) AS November",
-            "SUM(MONTH(created_at) = 12) AS December"
-        ); 
+        $year = $request->year ? $request->year : date('Y');
 
-        // $tenant = Tenant::
-        // // whereIn('tenants.agent_id', $allReferers)
-        //                 selectRaw(implode(',', $selects))
-        //                 ->where(['tenants.status' => 'active'])
-        //                 ->whereYear('created_at', $request->year)
-        //                 ->groupBy('tenants.id')
-        //                 ->get();
+        $finalRecord = [];
 
-        $tenant = Tenant::selectRaw('MONTH(created_at) as extracted_month')
-        ->selectRaw('COUNT(*) as record_count')
-        ->where(['tenants.status' => 'active'])
-        ->whereIn('tenants.agent_id', $allReferers)
-        ->whereYear('created_at', $request->year)
-        ->groupBy('extracted_month')
-        ->orderBy('extracted_month')
-        ->get();
 
-        return $tenant;
+        foreach($months as $month) {
+            $tenant = Tenant::where(['tenants.status' => 'active'])
+                        ->whereIn('tenants.agent_id', $allReferers)
+                        ->whereYear('created_at', $year)
+                        ->whereMonth('created_at', $month->id)
+                        ->groupBy('tenants.id')
+                        ->get();
+
+            $students = AnalyticsByMonth::where([
+                            'user_type' => 'student',
+                            'year' => $year,
+                            'month_id' => $month->id
+                        ])->sum('total_count');
+
+            $staff = AnalyticsByMonth::where([
+                'user_type' => 'staff',
+                'year' => $year,
+                'month_id' => $month->id
+            ])->sum('total_count');
+
+            $finalRecord['school'][] = count($tenant);
+            $finalRecord['students'][] = intVal($students);
+            $finalRecord['staff'][] = intVal($staff);
+        }
+        return $finalRecord;
     }
 
     public function get_staff_records(Request $request)
