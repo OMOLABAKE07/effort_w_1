@@ -16,7 +16,6 @@ class CreateAnalyticsByMonthsTable extends Migration
         Schema::create('analytics_by_months', function (Blueprint $table) {
             $table->id();
             $table->string('tenant_id');
-            $table->string('sub_school_name');
             $table->enum('user_type', ['student', 'staff', 'parent'])->nullable();
             $table->foreignId('month_id')->constrained('months');
             $table->bigInteger('total_count')->default(0);

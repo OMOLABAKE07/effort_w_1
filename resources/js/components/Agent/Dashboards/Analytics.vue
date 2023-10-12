@@ -94,7 +94,9 @@
                         </div>
                       </span>
                     </div>
-                      <SchoolAnalyticsChart :admClassCountAll="admClassCountAll"/>
+                    <div >
+                      <SchoolAnalyticsChart :monthlyAnalytics="monthly_analytics" :key="renderKey"/>
+                    </div>
                   </b-card>
               </b-col>
             </div>
@@ -224,10 +226,11 @@ import SchoolAnalyticsChart from "./SchoolAnalyticsChart.vue";
       },
       selected_year: '',
       yearsArray: [],
-      monthly_analytics: {},
+      monthly_analytics: '',
       firstSub: {},
       secondSub: {},
-      thirdSub:{}
+      thirdSub:{},
+      renderKey: 0
     }),
 
     methods: {
@@ -320,6 +323,7 @@ import SchoolAnalyticsChart from "./SchoolAnalyticsChart.vue";
         axios.post("/agent/monthly_analysis", {year: this.selected_year})
             .then(res => {
               this.monthly_analytics = res.data
+              this.renderKey +=  1
             })
             .catch(err => {})
             .finally(() => this.monthlyAnaLoading = false)
