@@ -79,8 +79,9 @@
                 </b-col>
               </b-row>
               <div class="divider mt-0" style="margin-bottom: 30px;"></div>
-              <b-col lg="12">
+              <b-col lg="12" v-if="$page.auth.user.access_level == 1">
                 <b-card class="main-card shadow-lg mb-2">
+                    <VueElementLoading :active="monthlyAnaLoading" spinner="line-scale" color="var(--primary)"/>
                     <div class="d-flex mb-5 align-items-center">
                       <h4 class="mb-0 card-title">Analytic Distribution by Month</h4>
                       <span class="ml-auto">
@@ -94,7 +95,7 @@
                         </div>
                       </span>
                     </div>
-                    <div >
+                    <div v-if="monthly_analytics != ''">
                       <SchoolAnalyticsChart :monthlyAnalytics="monthly_analytics" :key="renderKey"/>
                     </div>
                   </b-card>
