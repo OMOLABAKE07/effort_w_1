@@ -162,7 +162,7 @@ class SubscriptionController extends Controller
             'term_id' => $request->term_id,
             'sub_school_id' => $this->subschid
         ])->first();
-       
+
         if ($checkSubscription) {
             return response()->json(['error' => 'Subscription creation failed as the term exists'], 409);
         } else {
@@ -981,8 +981,8 @@ class SubscriptionController extends Controller
             ->get($auto_credit_url . '/api/customer/' . $merchant_id . '/transactions/' . $tenant_email . '?api_token=$2y$10$Q2d4tKpHORo0fX7z5ZTVCeNs5DhzZefHMTI2e602QEbfpbB8V8uDy', []);
 
         $res = $response->json();
-        
-        if($res) {
+
+        if ($res) {
             return $res;
         } else {
             return response()->json([

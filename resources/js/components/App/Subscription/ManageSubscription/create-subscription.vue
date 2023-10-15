@@ -135,7 +135,8 @@
 
       <div v-show="form.createSubscription == 'per_session'" class="p-3 card mt-2">
         <div class="alert alert-info text-center font-weight-bold">This subscription mode allows for automatic creation
-          of all terms (e.g First Term, Second Term, Third Term) in the selected session with the bulk payment of the subscription fees. </div>
+          of all terms (e.g First Term, Second Term, Third Term) in the selected session with the bulk payment of the
+          subscription fees. </div>
 
 
         <div class="input-group mb-3">
@@ -144,7 +145,8 @@
           </div>
           <select class="form-control custom-select" v-model="form.session_id" @change="getTerm(form.session_id)">
             <option value>-- Select Session --</option>
-            <option v-for="ses in session_for_combined_subscription" :key="ses.id" :value="ses.id">{{ ses.sesname }}</option>
+            <option v-for="ses in session_for_combined_subscription" :key="ses.id" :value="ses.id">{{ ses.sesname }}
+            </option>
           </select>
         </div>
 
@@ -228,7 +230,8 @@
             </div>
           </div>
           <br />
-          <button @click="createMultipleSubscription()" class="btn-shadow align-items-center btn btn-primary">Proceed</button>
+          <button @click="createMultipleSubscription()"
+            class="btn-shadow align-items-center btn btn-primary">Proceed</button>
         </div>
       </div>
     </div>
@@ -276,6 +279,7 @@ export default {
         plan: "",
         createSubscription: 'per_term'
       }),
+      session_for_combined_subscription: ""
     };
   },
   filters: {
@@ -458,23 +462,23 @@ export default {
 
       this.form
         .post("/subscription/createMultipleSubscription")
-          .then(({ data }) => {
-            this.createSubscriptionLoading = false;
-            toastr["success"](
-              this.getMessage("createSuccess", ["Subscription"]),
-              "Success"
-            );
-            this.$emit("subscriptionCreated");
-            this.closeMe();
-          })
-          .catch((err) => {
-            this.createSubscriptionLoading = false;
-            this.$swal(
-              "Error",
-              this.getMessage("createFailed", ["Subscription"]),
-              "error"
-            );
-          });
+        .then(({ data }) => {
+          this.createSubscriptionLoading = false;
+          toastr["success"](
+            this.getMessage("createSuccess", ["Subscription"]),
+            "Success"
+          );
+          this.$emit("subscriptionCreated");
+          this.closeMe();
+        })
+        .catch((err) => {
+          this.createSubscriptionLoading = false;
+          this.$swal(
+            "Error",
+            this.getMessage("createFailed", ["Subscription"]),
+            "error"
+          );
+        });
     },
 
     clearField() {

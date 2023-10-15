@@ -37,6 +37,7 @@ export default {
         attendanceSuccess: "Attendance Marked Successfully",
         attendanceFailed: "An error occurred ,please try again",
         marksConfigurationSuccess: "Configuration Set Successfully",
-        marksConfigurationFailed: "An error occurred ,please try again"
+        marksConfigurationFailed: "An error occurred ,please try again",
+        payCashTransCreationFailed: "%s No transaction reference for this transaction ID "
     }
 }

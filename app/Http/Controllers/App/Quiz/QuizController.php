@@ -800,8 +800,9 @@ class QuizController extends Controller
 
         return true;
     }
-    
-    function castToNumber($genericStringNumber) { 
-        return $genericStringNumber+0; 
+
+    function castToNumber($genericStringNumber)
+    {
+        return $genericStringNumber + 0;
     }
 }
