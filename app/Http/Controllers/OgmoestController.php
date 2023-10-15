@@ -85,7 +85,7 @@ class OgmoestController extends Controller
         $current_landlord_session = Session::where('is_current', 'yes')->first();
 
         if (empty($current_landlord_session)) {
-            return response()->json(['status'=>'error', 'message' => 'Current Session could not be identify kindly set this or contact the super Admin to set this in the session management area'], 400);
+            return response()->json(['status' => 'error', 'message' => 'Current Session could not be identify kindly set this or contact the super Admin to set this in the session management area'], 400);
         }
 
         $super_agent = Agent::without('tenants')->where('org_title', 'OGMOEST')->first();
@@ -221,6 +221,158 @@ class OgmoestController extends Controller
     {
         return Inertia::render('App/Ogsera/Learners/Index.vue');
     }
+    public function request_lin(Request $request)
+    {
+        // dd($request->students);
+        $response = Http::withHeaders([
+            "access-control-allow-credentials" => "false",
+            "access-control-allow-headers" => "status,content-type,server,x-powered-by,access-control-allow-origin,date",
+            "access-control-allow-methods" => "GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE, PATCH",
+            "access-control-allow-origin" => "*",
+            "accept" => 'application/json'
+        ])
+            // https://ogsera.ogunstate.gov.ng/api/webhook/c12001
+            ->post('https://ogsera.ogunstate.gov.ng/api/lin_manager/request_lin', [
+                'sch_code' => $request->sch_code,
+                'students' => $request->students
+            ]);
+
+        $api_response = $response->json();
+
+
+        activity()->log('requested lin for students');
+        // if ($api_response['status'] === true) {
+        try {
+            if ($api_response && count($api_response['data']['successful']) > 0) {
+                foreach ($api_response['data']['successful'] as $created_students) {
+                    Student::where('user_id', $created_students['api_uuid'])->update([
+                        'name_verification_status' => 'verified'
+                    ]);
+                }
+            }
+            return response()->json(['status' => true, 'data' => $api_response], 200);
+        } catch (\Throwable $th) {
+            return response()->json(['status' => false, 'message' => $th->getMessage()], 400);
+        }
+    }
+
+    public function setWebhook(Request $request, $school_code)
+    {
+        // return "https://ogsera.ogunstate.gov.ng/api/webhook/$school_code";
+        $root = $request->root();
+        try {
+            $response = Http::post("https://ogsera.ogunstate.gov.ng/api/webhook/$school_code", [
+                'school_webhook' => $root . '/webhook'
+            ]);
+            $api_response = $response->json();
+            return $api_response;
+        } catch (\Exception $e) {
+            return $e->getMessage();
+        }
+    }
+
+    public function processWebhook(Request $request)
+    {
+        // return "https://ogsera.ogunstate.gov.ng/api/webhook/$school_code";
+        return $request->all();
+
+        // User::where('id', $request->app_uuid)->update([
+        //     'userid' => $request->learner_id,
+        //     'userid' => $request->learner_id,
+        // ]);
+        // Assuming the response is in JSON format, you can decode it.
+        $webhookData = json_decode($request->getContent(), true);
+
+        // Extract the necessary data from the response
+        $learnerId = $webhookData['learner_id'];
+        $appUuid = $webhookData['app_uuid'];
+        $linStatus = $webhookData['lin_status'];
+
+        // Update the student's record in the database based on the learner_id
+        $student = Student::where('learner_id', $learnerId)->first();
+
+        if ($student) {
+            // Update the student's status and other fields
+            $student->update([
+                'lin_status' => $linStatus,
+                'app_uuid' => $appUuid,
+            ]);
+        } else {
+            // Student not found in the database, handle this case accordingly
+            return response()->json(['message' => 'Student not found'], 404);
+        }
+
+        // Return a response to acknowledge the update
+        return response()->json(['message' => 'Student record updated successfully']);
+    }
+
+    public function lin_generation_index(Request $request)
+    {
+
+        $selectedStatus = $request->query('selectedStatus');
+        $search = $request->query('search');
+
+        $students = Student::whereNull('learner_id')
+            ->join('users', 'students.user_id', '=', 'users.id')
+            ->select('students.*', 'users.*');
+
+        if ($request->has('filters')) {
+            //todo: query for filters
+            if (!is_null($request->input('filters.search'))) {
+                $searchData = $request->input('filters.search');
+                $students->where(['users.lname', 'like', "%{$searchData}%"])
+                    ->orWhere(['users.fname', 'like', "%{$searchData}%"])
+                    ->orWhere(['users.mname', 'like', "%{$searchData}%"])
+                    ->orWhere(['users.email', 'like', "%{$searchData}%"])
+                    ->orWhere(['users.phone', 'like', "%{$searchData}%"])
+                    ->orWhere(['users.user_id', 'like', "%{$searchData}%"]);
+            }
+        }
+        // https://ogsera.ogunstate.gov.ng/api/lin_manager/request_lin
+
+
+        $students = $students->get();
+        $totalStudents = $students->count(); // Total students
+        $totalStudentsWithoutLIN = $students->whereNull('students.learner_id')->count(); // Total students without LIN
+        $totalStudentsWithLIN = $totalStudents - $totalStudentsWithoutLIN; // Total students with LIN
+        $totalStudentsWithRejectedLIN = $students->where('students.lin_status', '=', 'rejected')->count(); // Total students with rejected LIN
+
+        return Inertia::render('App/Ogsera/LinGeneration/Index.vue', compact(
+            'students',
+            'selectedStatus',
+            'totalStudents',
+            'totalStudentsWithoutLIN',
+            'totalStudentsWithLIN',
+            'totalStudentsWithRejectedLIN'
+        ));
+    }
+
+    public function get_lin_student(Request $request)
+    {
+        $students = Student::whereNull('learner_id')
+            ->join('users', 'students.user_id', '=', 'users.id')
+            ->select('students.*', 'users.*');
+
+        if ($request->has('filters')) {
+            //todo: query for filters
+            if (!is_null($request->input('filters.search'))) {
+                $searchData = $request->input('filters.search');
+                $students->where(function ($query) use ($searchData) {
+                    $query->orWhere('users.lname', 'like', "%{$searchData}%")
+                        ->orWhere('users.fname', 'like', "%{$searchData}%")
+                        ->orWhere('users.mname', 'like', "%{$searchData}%")
+                        ->orWhere('users.email', 'like', "%{$searchData}%")
+                        ->orWhere('users.phone', 'like', "%{$searchData}%")
+                        ->orWhere('users.user_id', 'like', "%{$searchData}%");
+                });
+            }
+            if (!is_null($request->input('filters.status'))) {
+                $searchData = $request->input('filters.status');
+                $students->where(['lin_status', 'like', "%{$searchData}%"]);
+            }
+        }
+        return $students->get();
+    }
 
     //  Teachers View Index
     public function teachers_index()
@@ -241,33 +393,33 @@ class OgmoestController extends Controller
         $subschool = SubSchool::with(['school', 'lgas'])->where('id', $id)->first();
 
         // Get certificate info on OGSERA
-        $schoolCertInfo= Http::withHeaders([
+        $schoolCertInfo = Http::withHeaders([
             'Content-Type' => 'application/json',
             'Accept' => 'application/json, text/plain, */*'
-        ])->post(config('ogsera.url')."/api/edutams/certificate", [
-        // ])->post("http://edumoest.test/api/edutams/certificate", [
+        ])->post(config('ogsera.url') . "/api/edutams/certificate", [
+            // ])->post("http://edumoest.test/api/edutams/certificate", [
             'schoolCode' =>  $code
         ]);
 
-        $Apidata=json_decode($schoolCertInfo->body(), true);
+        $Apidata = json_decode($schoolCertInfo->body(), true);
         $createdAt = Carbon::parse($Apidata['created_at']);
-        if($Apidata["student_count_per_class"]) {
-            $studentCount = gettype($Apidata["student_count_per_class"]) == 'array' ? $Apidata["student_count_per_class"] : 
-                            json_decode($Apidata["student_count_per_class"]);
+        if ($Apidata["student_count_per_class"]) {
+            $studentCount = gettype($Apidata["student_count_per_class"]) == 'array' ? $Apidata["student_count_per_class"] :
+                json_decode($Apidata["student_count_per_class"]);
             $ct = (array)($studentCount);
         } else {
             $ct = null;
         }
 
-        $schoolcategory="";
-        if(count($Apidata["school"])) {
-            if($Apidata["school"]["school_type_id"] ==1) {
-                $schoolcategory="Primary Education Department";
+        $schoolcategory = "";
+        if (count($Apidata["school"])) {
+            if ($Apidata["school"]["school_type_id"] == 1) {
+                $schoolcategory = "Primary Education Department";
             } else {
-                $schoolcategory="Secondary Education Department";
+                $schoolcategory = "Secondary Education Department";
             }
         }
-        $data=[
+        $data = [
             "school_name" => $subschool->sub_sch_name,
             "school_address" => $subschool->sub_sch_address,
             "school_lga" => $subschool->lgas->lganame,
@@ -279,7 +431,7 @@ class OgmoestController extends Controller
             'teachers_count' => $Apidata["no_of_teachers"]
         ];
 
-        $pdf = PDF::chunkLoadView('<html-separator/>','certificate.pdf', $data);
+        $pdf = PDF::chunkLoadView('<html-separator/>', 'certificate.pdf', $data);
         return $pdf->stream('document.pdf');
     }
 
@@ -305,26 +457,26 @@ class OgmoestController extends Controller
         // $ses_term = getActiveTerm($subschid)->id;
 
         $students = Student::join('student_registrations as sr', 'sr.user_id', '=', 'students.user_id')
-                            ->join('users as u', 'students.user_id', '=', 'u.id')
-                            ->join('session_terms as st', 'st.id', '=', 'sr.session_term_id')
-                            ->select(
-                                'u.id',
-                                'u.fname',
-                                'u.lname',
-                                'u.mname',
-                                'u.email',
-                                'u.phone',
-                                'u.sex',
-                                'u.dob',
-                                'u.image',
-                                'u.address',
-                                'u.lga_id',
-                                'u.religion',
-                                'u.user_id',
-                                'students.learner_id',
-                                'students.status'
-                            )
-                            ->where(['st.sub_school_id' => $subschid]);
+            ->join('users as u', 'students.user_id', '=', 'u.id')
+            ->join('session_terms as st', 'st.id', '=', 'sr.session_term_id')
+            ->select(
+                'u.id',
+                'u.fname',
+                'u.lname',
+                'u.mname',
+                'u.email',
+                'u.phone',
+                'u.sex',
+                'u.dob',
+                'u.image',
+                'u.address',
+                'u.lga_id',
+                'u.religion',
+                'u.user_id',
+                'students.learner_id',
+                'students.status'
+            )
+            ->where(['st.sub_school_id' => $subschid]);
 
         if ($request->has('filters')) {
             //todo: query for filters
@@ -347,10 +499,17 @@ class OgmoestController extends Controller
 
 
         $fetch_Subjects = ProgrammeSubject::leftJoin('subjects', 'subjects.id', 'programme_subject.subject_id')
-                                           ->leftJoin('programmes as pr', 'pr.id', 'programme_subject.programme_id')
-                                           ->leftJoin('divisions as div', 'div.id', 'pr.division_id')
-                                           ->select('programme_subject.*', 'programme_subject.id as prog_subj_id',
-                                            'subjects.*', 'pr.prog_name', 'pr.division_id', 'div.div_name', 'div.div_code');
+            ->leftJoin('programmes as pr', 'pr.id', 'programme_subject.programme_id')
+            ->leftJoin('divisions as div', 'div.id', 'pr.division_id')
+            ->select(
+                'programme_subject.*',
+                'programme_subject.id as prog_subj_id',
+                'subjects.*',
+                'pr.prog_name',
+                'pr.division_id',
+                'div.div_name',
+                'div.div_code'
+            );
 
 
         $fetchSubjectsAndProgrammes = $fetch_Subjects->distinct()->orderBy('subject_name')->get();
@@ -360,8 +519,8 @@ class OgmoestController extends Controller
             $subschid = Cookie::get('current_sub_school');
 
             $SubjectMapping = SubjectMapping::firstOrNew([
-                'moest_prog_subject_id' =>$value['prog_subj_id'],
-                'moest_prog_id' =>$value['programme_id']
+                'moest_prog_subject_id' => $value['prog_subj_id'],
+                'moest_prog_id' => $value['programme_id']
             ]);
             $SubjectMapping->moest_prog_subject_id = $value['prog_subj_id'];
             $SubjectMapping->moest_prog_id = $value['programme_id'];
@@ -373,69 +532,85 @@ class OgmoestController extends Controller
         }
 
         $SubjectMapping = SubjectMapping::leftJoin('programme_subject', 'programme_subject.id', 'subject_mappings.moest_prog_subject_id')
-                                        ->leftJoin('subjects', 'subjects.id', 'programme_subject.subject_id')
-                                        ->leftJoin('programmes as pr', 'pr.id', 'subject_mappings.moest_prog_id')
-                                        ->leftJoin('divisions as div', 'div.id', 'pr.division_id')
-                                        ->select('subject_mappings.*','subject_mappings.id as sm_id', 'subjects.subject_name', 'pr.*',
-                                        'pr.prog_name', 'pr.division_id', 'div.div_name', 'div.div_code');
+            ->leftJoin('subjects', 'subjects.id', 'programme_subject.subject_id')
+            ->leftJoin('programmes as pr', 'pr.id', 'subject_mappings.moest_prog_id')
+            ->leftJoin('divisions as div', 'div.id', 'pr.division_id')
+            ->select(
+                'subject_mappings.*',
+                'subject_mappings.id as sm_id',
+                'subjects.subject_name',
+                'pr.*',
+                'pr.prog_name',
+                'pr.division_id',
+                'div.div_name',
+                'div.div_code'
+            );
 
 
-                if ($request->has('filters')) {
-                    //todo: query for filters
-                    if (!is_null($request->input('filters.search'))) {
-                        $searchData = $request->input('filters.search');
-                        $SubjectMapping->where('subjects.subject_name', 'like', "%{$searchData}%");
-                    }
-                    if (!is_null($request->input('filters.programme'))) {
-                        $searchData = $request->input('filters.programme');
-                        $SubjectMapping->where('pr.id', $searchData);
-                    }
-                }
+        if ($request->has('filters')) {
+            //todo: query for filters
+            if (!is_null($request->input('filters.search'))) {
+                $searchData = $request->input('filters.search');
+                $SubjectMapping->where('subjects.subject_name', 'like', "%{$searchData}%");
+            }
+            if (!is_null($request->input('filters.programme'))) {
+                $searchData = $request->input('filters.programme');
+                $SubjectMapping->where('pr.id', $searchData);
+            }
+        }
 
         return $SubjectMapping->distinct()->orderBy('subject_name')->get();
-
     }
 
-    public function subject_to_map(Request $request){
+    public function subject_to_map(Request $request)
+    {
 
         $SubjectMapping = SubjectMapping::leftJoin('programme_subject', 'programme_subject.id', 'subject_mappings.moest_prog_subject_id')
-                                        ->leftJoin('subjects', 'subjects.id', 'programme_subject.subject_id')
-                                        ->leftJoin('programmes as pr', 'pr.id', 'subject_mappings.moest_prog_id')
-                                        ->leftJoin('divisions as div', 'div.id', 'pr.division_id')
-                                        ->select('subject_mappings.*','subject_mappings.id as sm_id', 'subjects.subject_name', 'pr.*',
-                                        'pr.prog_name', 'pr.division_id', 'div.div_name', 'div.div_code');
+            ->leftJoin('subjects', 'subjects.id', 'programme_subject.subject_id')
+            ->leftJoin('programmes as pr', 'pr.id', 'subject_mappings.moest_prog_id')
+            ->leftJoin('divisions as div', 'div.id', 'pr.division_id')
+            ->select(
+                'subject_mappings.*',
+                'subject_mappings.id as sm_id',
+                'subjects.subject_name',
+                'pr.*',
+                'pr.prog_name',
+                'pr.division_id',
+                'div.div_name',
+                'div.div_code'
+            );
 
 
-                                    if ($request->has('filters')) {
-                                        //todo: query for filters
-                                        if (!is_null($request->input('filters.search'))) {
-                                            $searchData = $request->input('filters.search');
-                                            $SubjectMapping->where('subjects.subject_name', 'like', "%{$searchData}%");
-                                        }
-                                        if (!is_null($request->input('filters.programme'))) {
-                                            $searchData = $request->input('filters.programme');
-                                            $SubjectMapping->where('pr.id', $searchData);
-                                        }
-                                    }
+        if ($request->has('filters')) {
+            //todo: query for filters
+            if (!is_null($request->input('filters.search'))) {
+                $searchData = $request->input('filters.search');
+                $SubjectMapping->where('subjects.subject_name', 'like', "%{$searchData}%");
+            }
+            if (!is_null($request->input('filters.programme'))) {
+                $searchData = $request->input('filters.programme');
+                $SubjectMapping->where('pr.id', $searchData);
+            }
+        }
 
-                            return $SubjectMapping->distinct()->orderBy('subject_name')->get();
-
+        return $SubjectMapping->distinct()->orderBy('subject_name')->get();
     }
 
-    public function save_subj_mapping(Request $request){
+    public function save_subj_mapping(Request $request)
+    {
 
 
         $subschid = Cookie::get('current_sub_school');
         foreach ($request->data as $value) {
             $SubjectMapping = SubjectMapping::firstOrNew([
-                'moest_prog_subject_id' =>$value['moest_prog_subject_id'],
-                'moest_prog_id' =>$value['moest_prog_id']
+                'moest_prog_subject_id' => $value['moest_prog_subject_id'],
+                'moest_prog_id' => $value['moest_prog_id']
             ]);
             $SubjectMapping->moest_prog_subject_id = $value['moest_prog_subject_id'];
             $SubjectMapping->moest_prog_id = $value['moest_prog_id'];
 
 
-            if(array_key_exists("ogsera_school_prog_subject_id", $value)) {
+            if (array_key_exists("ogsera_school_prog_subject_id", $value)) {
 
                 $SubjectMapping->ogsera_school_prog_subject_id = $value['ogsera_school_prog_subject_id'];
             }
@@ -444,8 +619,6 @@ class OgmoestController extends Controller
 
             $SubjectMapping->save();
         }
-
-
     }
 
     // function to generate learner ID
@@ -454,11 +627,11 @@ class OgmoestController extends Controller
         // get current sub-school Id
         $subschid = Cookie::get('current_sub_school');
         $app = Student::join('student_registrations as sr', 'sr.user_id', '=', 'students.user_id')
-                        ->join('session_terms as st', 'st.id', '=', 'sr.session_term_id')
-                        ->select('students.*')
-                        ->groupBy('students.user_id')
-                        ->whereNull('students.learner_id')
-                        ->where(['st.sub_school_id' => $subschid]);
+            ->join('session_terms as st', 'st.id', '=', 'sr.session_term_id')
+            ->select('students.*')
+            ->groupBy('students.user_id')
+            ->whereNull('students.learner_id')
+            ->where(['st.sub_school_id' => $subschid]);
 
         $students = $app->get();
 
@@ -466,7 +639,7 @@ class OgmoestController extends Controller
             generate_number($student);
         }
 
-        if($students){
+        if ($students) {
             activity()->log('Generated Learners ID for All Students');
         }
 
@@ -480,8 +653,8 @@ class OgmoestController extends Controller
         // $fetch_Programme = Programme::all();
 
         $fetch_Programme = DB::table('programmes')
-                             ->select('programmes.*')
-                             ->get();
+            ->select('programmes.*')
+            ->get();
 
         return $fetch_Programme;
     }
@@ -493,49 +666,80 @@ class OgmoestController extends Controller
 
         //Get unsubmited result
         $unsyncedClasses =  DB::table('student_registrations as sr')
-                                ->join('programmes as p', 'sr.programme_id', '=', 'p.id')
-                                ->join('class_descriptions as cd', 'cd.id', '=', 'sr.class_description_id')
-                                ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
-                                ->join('classes as c', 'c.id', '=', 'pc.class_id')
-                                ->join('divisions as d', 'c.division_id', '=', 'd.id')
-                                ->select('c.class_name')
-                                ->where(['d.sub_school_id' => $subschid, 'sr.sync_status' => 'no', 'sr.session_term_id' => $request->input('filters.sessTermId')])
-                                ->groupBy('c.class_name')
-                                ->orderBy('c.class_name')
-                                ->get();
-                                
+            ->join('programmes as p', 'sr.programme_id', '=', 'p.id')
+            ->join('class_descriptions as cd', 'cd.id', '=', 'sr.class_description_id')
+            ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
+            ->join('classes as c', 'c.id', '=', 'pc.class_id')
+            ->join('divisions as d', 'c.division_id', '=', 'd.id')
+            ->select('c.class_name')
+            ->where(['d.sub_school_id' => $subschid, 'sr.sync_status' => 'no', 'sr.session_term_id' => $request->input('filters.sessTermId')])
+            ->groupBy('c.class_name')
+            ->orderBy('c.class_name')
+            ->get();
+
         $unsyncedStaffs =  DB::table('staff as s')
-                                ->join('users as u', 's.user_id', '=', 'u.id')
-                                ->join('model_has_roles as mhr', 's.user_id', '=', 'mhr.model_id')
-                                ->join('roles as r', 'mhr.role_id', '=', 'r.id')
-                                ->select('u.id as id', 'u.lname', 'u.mname', 'u.fname', 'u.user_id', 's.*')
-                                ->where(['r.name' => 'staff', 'r.sub_school_id' => $subschid, 
-                                        'sync_status' => 'no', 'staff_status' => 'active'])
-                                ->get();
+            ->join('users as u', 's.user_id', '=', 'u.id')
+            ->join('model_has_roles as mhr', 's.user_id', '=', 'mhr.model_id')
+            ->join('roles as r', 'mhr.role_id', '=', 'r.id')
+            ->select('u.id as id', 'u.lname', 'u.mname', 'u.fname', 'u.user_id', 's.*')
+            ->where([
+                'r.name' => 'staff', 'r.sub_school_id' => $subschid,
+                'sync_status' => 'no', 'staff_status' => 'active'
+            ])
+            ->get();
 
         $reg_students = DB::table('student_registrations as sr')
-                        ->join('studymodes as sm', 'sr.study_mod_id', '=', 'sm.id')
-                        ->join('programmes as p', 'sr.programme_id', '=', 'p.id')
-                        ->join('class_descriptions as cd', 'cd.id', '=', 'sr.class_description_id')
-                        ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
-                        ->join('classes as c', 'c.id', '=', 'pc.class_id')
-                        ->join('divisions as d', 'c.division_id', '=', 'd.id')
-                        ->join('bursary_payment_categories as bc', 'sr.bursary_payment_category_id', '=', 'bc.id')
-                        ->join('users as u', 'sr.user_id', '=', 'u.id')
-                        ->join('session_terms as st', 'st.id', '=', 'sr.session_term_id')
-                        ->join('sessions as ss', 'ss.id', '=', 'st.session_id')
-                        ->join('terms as tm', 'tm.id', '=', 'st.term_id')
-                        ->join('students as std', 'std.user_id', 'sr.user_id')
-                        ->select(
-                            'u.fname', 'u.lname', 'u.mname', 'u.email', 'u.phone', 'u.sex', 'u.dob', 'u.image', 'std.learner_id',
-                            'std.birth_cert_no', 'std.lga_of_birth_id', 'std.physically_challenged', 'std.challenges_value',
-                            'u.address', 'u.lga_id', 'u.religion', 'u.user_id', 'u.id', 'sm.studymode_name', 'p.prog_name',
-                            'p.prog_code', 'c.class_name', 'cd.arm_name', 'sr.class_description_id', 'bc.name as pay_category',
-                            'sr.id as student_reg_id', 'bc.id as pay_cat_id', 'ss.sesname', 'tm.term_name', 
-                            'sr.session_term_id as sess_term_id', 'sr.programme_id', 'sr.id as reg_id', 'sr.sync_status'
-                        )
-                        ->where(['st.sub_school_id' => $subschid, 'sr.session_term_id' => $request->input('filters.sessTermId'),
-                                'std.status' => 'student']);
+            ->join('studymodes as sm', 'sr.study_mod_id', '=', 'sm.id')
+            ->join('programmes as p', 'sr.programme_id', '=', 'p.id')
+            ->join('class_descriptions as cd', 'cd.id', '=', 'sr.class_description_id')
+            ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
+            ->join('classes as c', 'c.id', '=', 'pc.class_id')
+            ->join('divisions as d', 'c.division_id', '=', 'd.id')
+            ->join('bursary_payment_categories as bc', 'sr.bursary_payment_category_id', '=', 'bc.id')
+            ->join('users as u', 'sr.user_id', '=', 'u.id')
+            ->join('session_terms as st', 'st.id', '=', 'sr.session_term_id')
+            ->join('sessions as ss', 'ss.id', '=', 'st.session_id')
+            ->join('terms as tm', 'tm.id', '=', 'st.term_id')
+            ->join('students as std', 'std.user_id', 'sr.user_id')
+            ->select(
+                'u.fname',
+                'u.lname',
+                'u.mname',
+                'u.email',
+                'u.phone',
+                'u.sex',
+                'u.dob',
+                'u.image',
+                'std.learner_id',
+                'std.birth_cert_no',
+                'std.lga_of_birth_id',
+                'std.physically_challenged',
+                'std.challenges_value',
+                'u.address',
+                'u.lga_id',
+                'u.religion',
+                'u.user_id',
+                'u.id',
+                'sm.studymode_name',
+                'p.prog_name',
+                'p.prog_code',
+                'c.class_name',
+                'cd.arm_name',
+                'sr.class_description_id',
+                'bc.name as pay_category',
+                'sr.id as student_reg_id',
+                'bc.id as pay_cat_id',
+                'ss.sesname',
+                'tm.term_name',
+                'sr.session_term_id as sess_term_id',
+                'sr.programme_id',
+                'sr.id as reg_id',
+                'sr.sync_status'
+            )
+            ->where([
+                'st.sub_school_id' => $subschid, 'sr.session_term_id' => $request->input('filters.sessTermId'),
+                'std.status' => 'student'
+            ]);
 
         // check if filters are being selected
         if ($request->has('filters')) {
@@ -554,14 +758,16 @@ class OgmoestController extends Controller
             if (!is_null($request->input('filters.search'))) {
                 $searchData = $request->input('filters.search');
                 $reg_students->where([['u.lname', 'like', "%$searchData%"], ['d.sub_school_id', $subschid]])
-                            ->orWhere([['u.fname', 'like', "%$searchData%"], ['d.sub_school_id', $subschid]])
-                            ->orWhere([['u.mname', 'like', "%$searchData%"], ['d.sub_school_id', $subschid]])
-                            ->orWhere([['u.user_id', 'like', "%$searchData%"], ['d.sub_school_id', $subschid]]);
+                    ->orWhere([['u.fname', 'like', "%$searchData%"], ['d.sub_school_id', $subschid]])
+                    ->orWhere([['u.mname', 'like', "%$searchData%"], ['d.sub_school_id', $subschid]])
+                    ->orWhere([['u.user_id', 'like', "%$searchData%"], ['d.sub_school_id', $subschid]]);
             }
         }
 
-        return response()->json(['data' => $reg_students->orderBy('u.lname')->get(), 'unsynced' => $unsyncedClasses,
-                                'unsyncedStaff' => $unsyncedStaffs]);
+        return response()->json([
+            'data' => $reg_students->orderBy('u.lname')->get(), 'unsynced' => $unsyncedClasses,
+            'unsyncedStaff' => $unsyncedStaffs
+        ]);
     }
 
     // function to send student registration to ogsera
@@ -570,7 +776,7 @@ class OgmoestController extends Controller
         $subschid = Cookie::get('current_sub_school');
         $subschool = SubSchool::where('id', $subschid)->first();
         $school = School::join('sub_schools as subch', 'schools.id', 'subch.school_id')
-                    ->where('subch.id', $subschid)->first();
+            ->where('subch.id', $subschid)->first();
         $tenant = Tenant::where('id', $school->sch_title)->first();
         $school_code = $subschool->school_state_code ? $subschool->school_state_code : $tenant->school_code;
         $reg_data = $request->input('regStudents');
@@ -581,28 +787,27 @@ class OgmoestController extends Controller
             "access-control-allow-methods" => "GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE, PATCH",
             "access-control-allow-origin" => "*",
         ])
-        ->post('https://ogsera.ogunstate.gov.ng/api/edutams/registration/sync', [
-            'schoolCode' => $school_code,
-            'registrationData' => $reg_data,
-            'ogseraClassId' => $request->ogseraClassId
-        ]);
+            ->post('https://ogsera.ogunstate.gov.ng/api/edutams/registration/sync', [
+                'schoolCode' => $school_code,
+                'registrationData' => $reg_data,
+                'ogseraClassId' => $request->ogseraClassId
+            ]);
         $api_response = $response->json();
         if ($api_response && $api_response['status'] === true) {
             try {
                 foreach ($api_response['student'] as $key => $value) {
                     StudentRegistration::join('students as std', 'std.user_id', 'student_registrations.user_id')
-                            ->where(['std.learner_id' => $value, 'student_registrations.session_term_id' => $reg_data[0]['sess_term_id']])->update(['student_registrations.sync_status' => 'yes']);
+                        ->where(['std.learner_id' => $value, 'student_registrations.session_term_id' => $reg_data[0]['sess_term_id']])->update(['student_registrations.sync_status' => 'yes']);
                 }
 
-                if($api_response && $api_response['status'] === true){
-                    activity()->log('Synced Registration For' . $reg_data[0]['class_name'].  ' Students');
+                if ($api_response && $api_response['status'] === true) {
+                    activity()->log('Synced Registration For' . $reg_data[0]['class_name'] .  ' Students');
                 }
 
                 return $api_response;
             } catch (\Throwable $th) {
                 return response()->json(['status' => false, 'error' => $th->getMessage()], 400);
             }
-
         } else {
             return response()->json(['status' => false, 'error' => $api_response], 400);
         }
@@ -616,34 +821,52 @@ class OgmoestController extends Controller
 
         //Get unsynced staff
         $analytics =  DB::table('staff as s')
-                            ->join('users as u', 's.user_id', '=', 'u.id')
-                            ->join('model_has_roles as mhr', 's.user_id', '=', 'mhr.model_id')
-                            ->join('roles as r', 'mhr.role_id', '=', 'r.id')
-                            ->select(
-                                DB::raw("SUM(CASE WHEN sync_status = 'yes' THEN 1 ELSE 0 END) AS TOTAL_SYNC,
+            ->join('users as u', 's.user_id', '=', 'u.id')
+            ->join('model_has_roles as mhr', 's.user_id', '=', 'mhr.model_id')
+            ->join('roles as r', 'mhr.role_id', '=', 'r.id')
+            ->select(
+                DB::raw("SUM(CASE WHEN sync_status = 'yes' THEN 1 ELSE 0 END) AS TOTAL_SYNC,
                                         SUM(CASE WHEN u.user_id IS NULL THEN 1 ELSE 0 END) AS WITHOUT_ID,
                                         SUM(CASE WHEN u.user_id IS NOT NULL THEN 1 ELSE 0 END) AS WITH_ID")
-                            )
-                            ->where(['r.name' => 'staff', 'r.sub_school_id' => $subSchoolId, 'sync_status' => 'no',
-                                    's.staff_status' => 'active'])
-                            ->first();
+            )
+            ->where([
+                'r.name' => 'staff', 'r.sub_school_id' => $subSchoolId, 'sync_status' => 'no',
+                's.staff_status' => 'active'
+            ])
+            ->first();
 
         //Get unsynced staff
         $unsyncedStaffs =  DB::table('staff as s')
-                            ->join('users as u', 's.user_id', '=', 'u.id')
-                            ->join('model_has_roles as mhr', 's.user_id', '=', 'mhr.model_id')
-                            ->join('roles as r', 'mhr.role_id', '=', 'r.id')
-                            ->leftJoin('teacher_qualifications as tq', function ($q) {
-                                $q->on('tq.user_id', 's.user_id');
-                                $q->where('tq.is_highest', 'yes');
-                            })
-                            ->select('u.id as id', 'u.lname', 'u.mname', 'u.fname', 'u.user_id', 's.*', 'u.lga_id',
-                                'u.sex', 'u.phone', 'u.address', 'u.email', 'u.image', 'u.dob', 'tq.qualification_id',
-                                'tq.year',
-                                DB::raw("CONCAT('$school','_',u.user_id) as staff_id"))
-                            ->where(['r.name' => 'staff', 'r.sub_school_id' => $subSchoolId, 's.sync_status' => 'no',
-                                    's.staff_status' => 'active'])
-                            ->get();
+            ->join('users as u', 's.user_id', '=', 'u.id')
+            ->join('model_has_roles as mhr', 's.user_id', '=', 'mhr.model_id')
+            ->join('roles as r', 'mhr.role_id', '=', 'r.id')
+            ->leftJoin('teacher_qualifications as tq', function ($q) {
+                $q->on('tq.user_id', 's.user_id');
+                $q->where('tq.is_highest', 'yes');
+            })
+            ->select(
+                'u.id as id',
+                'u.lname',
+                'u.mname',
+                'u.fname',
+                'u.user_id',
+                's.*',
+                'u.lga_id',
+                'u.sex',
+                'u.phone',
+                'u.address',
+                'u.email',
+                'u.image',
+                'u.dob',
+                'tq.qualification_id',
+                'tq.year',
+                DB::raw("CONCAT('$school','_',u.user_id) as staff_id")
+            )
+            ->where([
+                'r.name' => 'staff', 'r.sub_school_id' => $subSchoolId, 's.sync_status' => 'no',
+                's.staff_status' => 'active'
+            ])
+            ->get();
 
         //Get staff with staff ID
         // $withId =  DB::table('staff as s')
@@ -673,9 +896,26 @@ class OgmoestController extends Controller
                 $q->on('tq.user_id', 's.user_id');
                 $q->where('tq.is_highest', 'yes');
             })
-            ->select('u.id', 'u.lname', 'u.mname', 'u.fname', 'u.user_id', 'u.email', 'u.dob', 'tq.qualification_id',
-                    'tq.year', 'u.phone', 'u.sex', 'u.image', 's.sync_status', 's.*', 'u.address', 'u.lga_id', 'u.user_id as stf_id',
-                    DB::raw("CONCAT('$school','_',u.user_id) as staff_id"))
+            ->select(
+                'u.id',
+                'u.lname',
+                'u.mname',
+                'u.fname',
+                'u.user_id',
+                'u.email',
+                'u.dob',
+                'tq.qualification_id',
+                'tq.year',
+                'u.phone',
+                'u.sex',
+                'u.image',
+                's.sync_status',
+                's.*',
+                'u.address',
+                'u.lga_id',
+                'u.user_id as stf_id',
+                DB::raw("CONCAT('$school','_',u.user_id) as staff_id")
+            )
             ->where(['r.name' => 'staff', 'r.sub_school_id' => $subSchoolId, 's.staff_status' => 'active']);
 
 
@@ -690,11 +930,12 @@ class OgmoestController extends Controller
             }
         }
 
-        return response()->json(['data' => $staffs->orderBy('u.lname')->get(), 
-                                'unsynced' => $unsyncedStaffs, 'analytics' => $analytics,
-                                // 'withId' => $withId, 
-                                // 'withoutId' => $withoutId, 
-                            ]);
+        return response()->json([
+            'data' => $staffs->orderBy('u.lname')->get(),
+            'unsynced' => $unsyncedStaffs, 'analytics' => $analytics,
+            // 'withId' => $withId, 
+            // 'withoutId' => $withoutId, 
+        ]);
     }
 
     public function sync_staff_to_ogsera(Request $request)
@@ -702,7 +943,7 @@ class OgmoestController extends Controller
         $subschid = Cookie::get('current_sub_school');
         $subschool = SubSchool::where('id', $subschid)->first();
         $school = School::join('sub_schools as subch', 'schools.id', 'subch.school_id')
-                    ->where('subch.id', $subschid)->first();
+            ->where('subch.id', $subschid)->first();
         $tenant = Tenant::where('id', $school->sch_title)->first();
         $school_code = $subschool->school_state_code ? $subschool->school_state_code : $tenant->school_code;
         $teacher_data = $request->all();
@@ -714,10 +955,10 @@ class OgmoestController extends Controller
             "access-control-allow-origin" => "*",
             "accept" => 'application/json'
         ])
-        ->post(config('ogsera.url').'/api/edutams/teacher/sync', [
-            'school_code' => $school_code,
-            'teacherData' => $teacher_data
-        ]);
+            ->post(config('ogsera.url') . '/api/edutams/teacher/sync', [
+                'school_code' => $school_code,
+                'teacherData' => $teacher_data
+            ]);
         $api_response = $response->json();
         if (isset($api_response['status']) && $api_response['status'] === true) {
             try {
@@ -728,7 +969,7 @@ class OgmoestController extends Controller
                     Staff::where('user_id', $value['user_id'])->update(['sync_status' => 'yes']);
                 }
 
-                if($api_response && $api_response['status'] === true){
+                if ($api_response && $api_response['status'] === true) {
                     activity()->log('Synced Teachers record');
                 }
 
@@ -736,7 +977,6 @@ class OgmoestController extends Controller
             } catch (\Throwable $th) {
                 return response()->json(['status' => false, 'error' => $api_response], 400);
             }
-
         } else {
             return response()->json(['status' => false, 'data' => $api_response], 400);
         }
@@ -747,7 +987,7 @@ class OgmoestController extends Controller
         $subschid = Cookie::get('current_sub_school');
         $subschool = SubSchool::where('id', $subschid)->first();
         $school = School::join('sub_schools as subch', 'schools.id', 'subch.school_id')
-                    ->where('subch.id', $subschid)->first();
+            ->where('subch.id', $subschid)->first();
         $tenant = Tenant::where('id', $school->sch_title)->first();
         $school_code = $subschool->school_state_code ? $subschool->school_state_code : $tenant->school_code;
         $school_head = $request->id;
@@ -759,10 +999,10 @@ class OgmoestController extends Controller
             "access-control-allow-origin" => "*",
             "accept" => 'application/json'
         ])
-        ->post(config('ogsera.url').'/api/edutams/make-school-head', [
-            'school_code' => $school_code,
-            'staff_id' => $school_head
-        ]);
+            ->post(config('ogsera.url') . '/api/edutams/make-school-head', [
+                'school_code' => $school_code,
+                'staff_id' => $school_head
+            ]);
         $api_response = $response->json();
 
         if ($api_response && $api_response['message'] == 'Operation Successful') {
@@ -773,7 +1013,6 @@ class OgmoestController extends Controller
             } catch (\Throwable $th) {
                 return response()->json(['status' => false, 'error' => $th->getMessage()], 400);
             }
-
         } else {
             return response()->json(['status' => false], 400);
         }
@@ -783,12 +1022,12 @@ class OgmoestController extends Controller
     {
         try {
             $short_name = $request->tenant_short_name;
-            $database_name = 'edutams_saas_db_'.$short_name;
+            $database_name = 'edutams_saas_db_' . $short_name;
             Domain::where('tenant_id', $short_name)->delete();
             Subscription::where('tenant_id', $short_name)->delete();
             $tenant = Tenant::where('id', $short_name)->delete();
 
-            if($tenant) {
+            if ($tenant) {
                 FacadesSchema::getConnection()->getDoctrineSchemaManager()->dropDatabase("`{$database_name}`");
             }
 
@@ -803,10 +1042,10 @@ class OgmoestController extends Controller
 
 
     // check if school has active subscription
-    public function check_school_subscription($session_term=null)
+    public function check_school_subscription($session_term = null)
     {
         $subschid = Cookie::get('current_sub_school');
-        if($session_term == null) {
+        if ($session_term == null) {
             $sess_term = getActiveTerm($subschid);
         } else {
             $sess_term = SessionTerm::where('id', $session_term)->first();
@@ -816,10 +1055,12 @@ class OgmoestController extends Controller
 
         $school = School::first();
 
-        $check_subscription = Subscription::where(['tenant_id' => $school->sch_title, 'sub_school_id' => $subschid, 
-                                    'session_id' => $sess_term->session->id,
-                                    'term_id' => $term_id])
-                                    ->where('amount', '>', 0)->first();
+        $check_subscription = Subscription::where([
+            'tenant_id' => $school->sch_title, 'sub_school_id' => $subschid,
+            'session_id' => $sess_term->session->id,
+            'term_id' => $term_id
+        ])
+            ->where('amount', '>', 0)->first();
 
         return $check_subscription;
     }
@@ -832,8 +1073,7 @@ class OgmoestController extends Controller
 
         $check_tenant =  Tenant::where('id', $school_abbrv)->first();
 
-        if($check_tenant)
-        {
+        if ($check_tenant) {
             tenancy()->initialize($check_tenant->id);
             $user = User::where('is_admin', 2)->update([
                 'email' => $email
@@ -849,30 +1089,30 @@ class OgmoestController extends Controller
     {
         try {
             $schools = Tenant::join('state_lgas as lg', 'lg.id', 'tenants.lga_id')
-                                ->select(DB::raw('distinct(tenants.school_code)'),'tenants.*', 'lg.lganame')
-                                ->where('lg.state_id', 27)
-                                ->where('tenants.status', 'active')
-                                ->groupBy('tenants.school_code')
-                                ->whereNotNull('tenants.school_code');
+                ->select(DB::raw('distinct(tenants.school_code)'), 'tenants.*', 'lg.lganame')
+                ->where('lg.state_id', 27)
+                ->where('tenants.status', 'active')
+                ->groupBy('tenants.school_code')
+                ->whereNotNull('tenants.school_code');
             if ($request->has('filters')) {
                 if (!is_null($request->input('filters.lga'))) {
                     $schools->where('tenants.lga_id', $request->input('filters.lga'));
                 }
-    
+
                 if (!is_null($request->input('filters.school_type_id'))) {
                     $schools->where('school_type', $request->input('filters.school_type_id'));
                 }
-    
+
                 if (!is_null($request->input('filters.search'))) {
                     $search = $request->input('filters.search');
-    
+
                     $schools->where('tenant_name', 'LIKE', '%{$search}%')
-                            ->orWhere('tenant_short_name', 'LIKE', '%{$search}%');
+                        ->orWhere('tenant_short_name', 'LIKE', '%{$search}%');
                 }
             }
-            $schools->chunk(500, function ($tenants)  {
-                foreach($tenants as $tenant) {
-                    $tenant->run(function() use ($tenant) {
+            $schools->chunk(500, function ($tenants) {
+                foreach ($tenants as $tenant) {
+                    $tenant->run(function () use ($tenant) {
                         $live = Stage::where('status', 'live')->first();
                         $status = $live ? 'Completed' : 'Not Completed';
 
@@ -901,8 +1141,8 @@ class OgmoestController extends Controller
                             SUM(sub.sub_sch_type = 4) AS 'TOTAL_COMB',
                             SUM(sub.sub_sch_type = 4 AND stages.status = 'live') AS 'TOTAL_COMB_LIVE'
                         "))
-                         ->join('sub_schools as sub', 'sub.id', 'stages.sub_school_id')
-                        ->get();
+                            ->join('sub_schools as sub', 'sub.id', 'stages.sub_school_id')
+                            ->get();
 
                         array_push($this->countArray, $onboard_analysis[0]['TOTAL_LIVE']);
                         array_push($this->onboarded, $onboard_analysis[0]['TOTAL_ONBOARDED']);
@@ -918,17 +1158,17 @@ class OgmoestController extends Controller
                 }
             });
             return response()->json([
-                        'Total_schools' => array_sum($this->onboarded),
-                        'Total_Live_schools' => array_sum($this->countArray),
-                        'Total_PRY_schools' => array_sum($this->primarySchool),
-                        'Total_JUN_schools' => array_sum($this->juniorSchool),
-                        'Total_SEC_schools' => array_sum($this->seniorSchool),
-                        'Total_COMB_schools' => array_sum($this->combinedSchool),
-                        'Total_PRY_Live_schools' => array_sum($this->primarySchoolLive),
-                        'Total_JUN_Live_schools' => array_sum($this->juniorSchoolLive),
-                        'Total_SEC_Live_schools' => array_sum($this->seniorSchoolLive),
-                        'Total_COMB_Live_schools' => array_sum($this->combinedSchoolLive),
-                        'Tenant_info' => $this->tenantsInfo
+                'Total_schools' => array_sum($this->onboarded),
+                'Total_Live_schools' => array_sum($this->countArray),
+                'Total_PRY_schools' => array_sum($this->primarySchool),
+                'Total_JUN_schools' => array_sum($this->juniorSchool),
+                'Total_SEC_schools' => array_sum($this->seniorSchool),
+                'Total_COMB_schools' => array_sum($this->combinedSchool),
+                'Total_PRY_Live_schools' => array_sum($this->primarySchoolLive),
+                'Total_JUN_Live_schools' => array_sum($this->juniorSchoolLive),
+                'Total_SEC_Live_schools' => array_sum($this->seniorSchoolLive),
+                'Total_COMB_Live_schools' => array_sum($this->combinedSchoolLive),
+                'Tenant_info' => $this->tenantsInfo
             ]);
         } catch (\Throwable $th) {
             throw $th;
@@ -938,16 +1178,16 @@ class OgmoestController extends Controller
     public function fetch_phet_analytics()
     {
         try {
-            Tenant::chunk(500, function ($tenants)  {
-                foreach($tenants as $tenant) {
-                    $tenant->run(function() {
+            Tenant::chunk(500, function ($tenants) {
+                foreach ($tenants as $tenant) {
+                    $tenant->run(function () {
                         $phet_count = Activity::sum('watch_count');
                         array_push($this->countArray, $phet_count);
                     });
                 }
             });
             return response()->json([
-                        'Total_phet_count' => array_sum($this->countArray),
+                'Total_phet_count' => array_sum($this->countArray),
             ]);
         } catch (\Throwable $th) {
             throw $th;

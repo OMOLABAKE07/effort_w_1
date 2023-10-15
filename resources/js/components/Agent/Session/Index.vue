@@ -1,43 +1,24 @@
 <template>
   <div>
-    <page-title
-      :heading="heading"
-      :subheading="subheading"
-      :icon="icon"
-    ></page-title>
+    <page-title :heading="heading" :subheading="subheading" :icon="icon"></page-title>
     <div class="content">
       <div class="row">
         <div class="col-sm-12">
           <div class="card-hover-shadow-2x mb-3 card">
             <div class="card-header-tab card-header">
-              <div
-                class="card-header-title font-size-lg text-capitalize font-weight-normal"
-              >
+              <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
                 <i class="header-icon lnr-list icon-gradient bg-amy-crisp"></i>
                 All Sessions
               </div>
 
-              <div
-                class="btn-actions-pane-right text-capitalize actions-icon-btn"
-              >
-                <b-dropdown
-                  toggle-class="btn-icon btn-icon-only"
-                  variant="link"
-                  right
-                >
+              <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
+                <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
                   <span slot="button-content">
                     <font-awesome-icon icon="th" />
                   </span>
                   <div>
-                    <button
-                      type="button"
-                      tabindex="0"
-                      class="dropdown-item"
-                      @click="$bvModal.show('create-session')"
-                    >
-                      <i
-                        class="pe-7s-note icon-gradient bg-grow-early mr-2"
-                      ></i>
+                    <button type="button" tabindex="0" class="dropdown-item" @click="$bvModal.show('create-session')">
+                      <i class="pe-7s-note icon-gradient bg-grow-early mr-2"></i>
                       <span>Add New Session</span>
                     </button>
                   </div>
@@ -57,14 +38,8 @@
                 </div>
               </div>
               <div class="scroll-area-lg">
-                <VueElementLoading
-                  :active="loading"
-                  spinner="line-scale"
-                  color="var(--primary)"
-                />
-                <table
-                  class="table table-sm table-striped table-bordered table-hover"
-                >
+                <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
+                <table class="table table-sm table-striped table-bordered table-hover">
                   <thead>
                     <tr>
                       <th width="5%">#</th>
@@ -75,99 +50,56 @@
                     </tr>
                   </thead>
                   <tbody>
-                    <tr
-                      v-for="(sess, index) in filteredSessions"
-                      :key="sess.id"
-                    >
+                    <tr v-for="(sess, index) in filteredSessions" :key="sess.id">
                       <td>{{ index + 1 }}</td>
                       <td>{{ sess.sesname }}</td>
                       <td>
-                        <div
-                          class="mb-2 mr-2 badge badge-pill badge-success"
-                          :class="{
-                            'badge-success': sess.status == 'active',
-                            'badge-danger': sess.status == 'inactive',
-                          }"
-                        >
+                        <div class="mb-2 mr-2 badge badge-pill badge-success" :class="{
+                          'badge-success': sess.status == 'active',
+                          'badge-danger': sess.status == 'inactive',
+                        }">
                           {{ sess.status }}
                         </div>
                       </td>
                       <td>
-                        <div
-                          class="mb-2 mr-2 badge badge-pill badge-success"
-                          :class="{
-                            'badge-success': sess.is_current == 'yes',
-                            'badge-danger': sess.is_current == 'no',
-                          }"
-                        >
+                        <div class="mb-2 mr-2 badge badge-pill badge-success" :class="{
+                          'badge-success': sess.is_current == 'yes',
+                          'badge-danger': sess.is_current == 'no',
+                        }">
                           {{ sess.is_current }}
                         </div>
                       </td>
                       <td>
-                        <div
-                          class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                        >
-                          <b-dropdown
-                            toggle-class="btn-icon btn-icon-only"
-                            variant="link"
-                            right
-                          >
+                        <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
+                          <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
                             <span slot="button-content">
                               <font-awesome-icon icon="th" />
                             </span>
                             <div>
-                              <button
-                                type="button"
-                                tabindex="0"
-                                class="dropdown-item"
-                                @click="
-                                  setCurrentSession(sess);
-                                  $bvModal.show('edit-session');
-                                "
-                              >
-                                <i
-                                  class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                                ></i>
+                              <button type="button" tabindex="0" class="dropdown-item" @click="
+                                setCurrentSession(sess);
+                              $bvModal.show('edit-session');
+                              ">
+                                <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                                 <span>Edit Session</span>
                               </button>
 
-                              <button
-                                type="button"
-                                tabindex="0"
-                                class="dropdown-item"
-                                v-if="sess.is_current == 'no'"
+                              <button type="button" tabindex="0" class="dropdown-item" v-if="sess.is_current == 'no'"
                                 @click="changeSessiontoCurrent(sess)"
-                                title="Set the selected session to the current Session"
-                              >
-                                <i
-                                  class="pe-7s-close-circle icon-gradient bg-strong-bliss mr-2"
-                                ></i>
+                                title="Set the selected session to the current Session">
+                                <i class="pe-7s-close-circle icon-gradient bg-strong-bliss mr-2"></i>
                                 <span>Set to Current</span>
                               </button>
 
-                              <button
-                                type="button"
-                                tabindex="0"
-                                class="dropdown-item"
-                                v-if="sess.status == 'inactive'"
-                                @click="changeSessionStatus(sess, 'active')"
-                              >
-                                <i
-                                  class="pe-7s-switch icon-gradient bg-strong-bliss mr-2"
-                                ></i>
+                              <button type="button" tabindex="0" class="dropdown-item" v-if="sess.status == 'inactive'"
+                                @click="changeSessionStatus(sess, 'active')">
+                                <i class="pe-7s-switch icon-gradient bg-strong-bliss mr-2"></i>
                                 <span>Activate Session</span>
                               </button>
 
-                              <button
-                                type="button"
-                                tabindex="0"
-                                class="dropdown-item"
-                                v-if="sess.status == 'active'"
-                                @click="changeSessionStatus(sess, 'inactive')"
-                              >
-                                <i
-                                  class="pe-7s-close-circle icon-gradient bg-strong-bliss mr-2"
-                                ></i>
+                              <button type="button" tabindex="0" class="dropdown-item" v-if="sess.status == 'active'"
+                                @click="changeSessionStatus(sess, 'inactive')">
+                                <i class="pe-7s-close-circle icon-gradient bg-strong-bliss mr-2"></i>
                                 <span>Deactivate Session</span>
                               </button>
                             </div>
@@ -180,10 +112,7 @@
               </div>
             </div>
             <div class="d-block text-right card-footer">
-              <pagination
-                :links="sessions.links"
-                v-on:fetchDataFrom="getNextPage($event)"
-              ></pagination>
+              <pagination :links="sessions.links" v-on:fetchDataFrom="getNextPage($event)"></pagination>
             </div>
           </div>
         </div>
@@ -310,9 +239,9 @@ export default {
           axios
             .get(
               "/agent/session/manage_status?id=" +
-                session.id +
-                "&status=" +
-                status
+              session.id +
+              "&status=" +
+              status
             )
             .then(() => {
               this.$swal("Success", "Operation Successful", "success");
@@ -389,5 +318,4 @@ export default {
 };
 </script>
 
-<style scoped>
-</style>
+<style scoped></style>
