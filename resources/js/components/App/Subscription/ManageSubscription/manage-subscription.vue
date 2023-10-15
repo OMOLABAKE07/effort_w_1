@@ -1,59 +1,43 @@
 <template>
   <div>
-    <div class="col-12" >
-          <div class="alert alert-info">
-           <span> Use the <font-awesome-icon icon="th" /> icon to create your subscription and view all transactions</span>
-            
-          </div>
+    <div class="col-12">
+      <div class="alert alert-info">
+        <span> Use the <font-awesome-icon icon="th" /> icon to create your subscription and view all transactions</span>
+
+      </div>
     </div>
     <div class="main-card mb-3 mt-3 card">
-      <VueElementLoading
-        :active="subLoading"
-        spinner="line-scale"
-        color="var(--primary)"
-      />
+      <VueElementLoading :active="subLoading" spinner="line-scale" color="var(--primary)" />
       <div class="card-header-tab card-header d-flex justify-content-between">
-        
-          <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
+
+        <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
           <i class="header-icon lnr-list icon-gradient bg-amy-crisp"></i>
           Subscriptions
-          </div>
+        </div>
         <div class="d-flex justify-content-between mx-auto" v-if="!sub_error">
           <div class="mr-5">
-            <span style="color:#4367b6"> Wema Account No:</span> <span style="color:#c97947; font-weight: 900;">{{sub_details.account_number }}</span>
+            <span style="color:#4367b6"> Wema Account No:</span> <span style="color:#c97947; font-weight: 900;">{{
+              sub_details.account_number }}</span>
           </div>
           <div>
-            <span style="font-weight:900">Amount in Wallet:</span> 
-            <span class="btn p-0 pr-2 pl-2 rounded-pill text-white" style="background-color:#3d93ce; ">N {{ sub_details.balance }}</span>
+            <span style="font-weight:900">Amount in Wallet:</span>
+            <span class="btn p-0 pr-2 pl-2 rounded-pill text-white" style="background-color:#3d93ce; ">N {{
+              sub_details.balance }}</span>
           </div>
         </div>
         <div class="btn-actions-pane-right text-right justify-content-right text-capitalize actions-icon-btn">
-          <b-dropdown
-            toggle-class="btn-icon btn-icon-only"
-            variant="link"
-            right
-          >
+          <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
             <span slot="button-content">
               <font-awesome-icon icon="th" />
             </span>
             <div>
-              <button
-                type="button"
-                tabindex="0"
-                class="dropdown-item"
-                @click="$bvModal.show('create-subscription')"
-              >
+              <button type="button" tabindex="0" class="dropdown-item" @click="$bvModal.show('create-subscription')">
                 <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
                 <span>New Subscription</span>
               </button>
             </div>
             <div>
-              <button
-                type="button"
-                tabindex="0"
-                class="dropdown-item"
-                @click="$bvModal.show('view-transaction')"
-              >
+              <button type="button" tabindex="0" class="dropdown-item" @click="$bvModal.show('view-transaction')">
                 <i class="pe-7s-menu icon-gradient bg-grow-early mr-2"></i>
                 <span>View All Transactions</span>
               </button>
@@ -66,9 +50,11 @@
           <div class="alert alert-info" v-if="subschool.subscription_method != 'plan'">
             <p>
               <b>Note:</b>
-              Your School is on Per User plan and your subscription amount will be calculated by the multiplication of the set
-              Per Use plan amount (<b>&#8358;{{subschool.subscription_amount}}</b>) and total number of registered Student
-              (<b>{{regCount}}</b>) for the Subscription term.
+              Your School is on Per User plan and your subscription amount will be calculated by the multiplication of the
+              set
+              Per Use plan amount (<b>&#8358;{{ subschool.subscription_amount }}</b>) and total number of registered
+              Student
+              (<b>{{ regCount }}</b>) for the Subscription term.
             </p>
           </div>
           <div class="alert alert-info" v-if="sub.length == 0">
@@ -77,10 +63,8 @@
               button and select <b>New Subscription</b> to subscribe to a plan.
             </p>
           </div>
-          <table
-            class="table table-sm table-striped table-bordered table-hover table-responsive-sm"
-            v-if="sub.length != 0"
-          >
+          <table class="table table-sm table-striped table-bordered table-hover table-responsive-sm"
+            v-if="sub.length != 0">
             <thead>
               <th>#</th>
               <th>Session/Term</th>
@@ -108,224 +92,139 @@
                 <td>{{ sub.discount }}</td>
                 <td>
                   <span v-if="sub.amount - (sub.amount * sub.discount) / 100 > 0">
-                    {{ ((sub.amount - (sub.amount * sub.discount) / 100) + Number(subscription_charge))| toNumber }}
+                    {{ ((sub.amount - (sub.amount * sub.discount) / 100) + Number(subscription_charge)) | toNumber }}
                   </span>
-                  <span v-else> {{(sub.amount - (sub.amount * sub.discount) / 100) | toNumber }}
+                  <span v-else> {{ (sub.amount - (sub.amount * sub.discount) / 100) | toNumber }}
                   </span>
-                  <button 
-                    v-if="
-                      sub.status == 'pending' &&
-                      userHasPermission(
-                        'setup.app.subscription.make-payment'
-                      ) &&
-                      sub.amount -
-                        (sub.amount * sub.discount) / 100 > 0
-                    "
-                    @click="
-                      setCurrent(sub);
-                      makeSubscriptionPayment();
-                    "
-                    class="btn px-2 py-0 ml-2 text-white" 
-                    style="font-size:11px; font-weight: 700; background-color:#3d93ce; ">
+                  <button v-if="sub.status == 'pending' &&
+                    userHasPermission(
+                      'setup.app.subscription.make-payment'
+                    ) &&
+                    sub.amount -
+                    (sub.amount * sub.discount) / 100 > 0
+                    " @click="
+    setCurrent(sub);
+  makeSubscriptionPayment();
+  " class="btn px-2 py-0 ml-2 text-white" style="font-size:11px; font-weight: 700; background-color:#3d93ce; ">
                     PAY NOW
                   </button>
-                  <button 
-                    v-if="
-                      sub.status == 'pending' &&
-                      userHasPermission(
-                        'setup.app.subscription.make-payment'
-                      ) &&
-                      sub.amount -
-                        (sub.amount * sub.discount) / 100 == 0
-                    "
-                    @click="
-                      setCurrent(sub);
-                      process100Discount();
-                    "
-                    class="btn btn-success px-2 py-0 ml-3 rounded-pill text-white" 
-                    style="font-size:11px; font-weight: 700;">
+                  <button v-if="sub.status == 'pending' &&
+                    userHasPermission(
+                      'setup.app.subscription.make-payment'
+                    ) &&
+                    sub.amount -
+                    (sub.amount * sub.discount) / 100 == 0
+                    " @click="
+    setCurrent(sub);
+  process100Discount();
+  " class="btn btn-success px-2 py-0 ml-3 rounded-pill text-white" style="font-size:11px; font-weight: 700;">
                     Proceed
                   </button>
                 </td>
                 <td>
-                  <div
-                    class="mb-2 mr-2 badge badge-pill"
-                    :class="{
-                      'badge-success': sub.status == 'active',
-                      'badge-warning': sub.status == 'pending',
-                      'badge-danger': sub.status == 'expired',
-                    }"
-                  >
+                  <div class="mb-2 mr-2 badge badge-pill" :class="{
+                    'badge-success': sub.status == 'active',
+                    'badge-warning': sub.status == 'pending',
+                    'badge-danger': sub.status == 'expired',
+                  }">
                     {{ sub.status }}
                   </div>
                 </td>
                 <td>
-                  <div
-                    class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                  >
-                    <b-dropdown
-                      toggle-class="btn-icon btn-icon-only"
-                      variant="link"
-                      right
-                    >
+                  <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
+                    <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
                       <span slot="button-content">
                         <font-awesome-icon icon="th" />
                       </span>
-                      <div
-                        v-if="
-                          sub.status == 'pending' && sub.previous_plan_id != '' &&
-                          subschool.subscription_method == 'plan'
-                        "
-                      >
-                        <button
-                          type="button"
-                          tabindex="0"
-                          class="dropdown-item"
-                          @click="
-                            revertPlan(sub);
-                          "
-                        >
-                          <i
-                            class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                          ></i>
+                      <div v-if="sub.status == 'pending' && sub.previous_plan_id != '' &&
+                        subschool.subscription_method == 'plan'
+                        ">
+                        <button type="button" tabindex="0" class="dropdown-item" @click="
+                          revertPlan(sub);
+                        ">
+                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>Revert Plan</span>
                         </button>
                       </div>
-                      <div
-                        v-if="
-                          (sub.status == 'pending' || sub.my_plans.plan_id == 22 || sub.my_plans.plan_id == 29 || sub.my_plans.plan_id == 30) &&
-                          userHasPermission(
-                            'setup.app.subscription.change-plan'
-                          ) &&
-                          subschool.subscription_method == 'plan'
-                        "
-                      >
-                        <button
-                          type="button"
-                          tabindex="0"
-                          class="dropdown-item"
-                          @click="
-                            setCurrent(sub);
-                            $bvModal.show('change-plan');
-                          "
-                        >
-                          <i
-                            class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                          ></i>
+                      <div v-if="(sub.status == 'pending' || sub.my_plans.plan_id == 22 || sub.my_plans.plan_id == 29 || sub.my_plans.plan_id == 30) &&
+                        userHasPermission(
+                          'setup.app.subscription.change-plan'
+                        ) &&
+                        subschool.subscription_method == 'plan'
+                        ">
+                        <button type="button" tabindex="0" class="dropdown-item" @click="
+                          setCurrent(sub);
+                        $bvModal.show('change-plan');
+                        ">
+                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>Change Plan</span>
                         </button>
                       </div>
-                      <div
-                        v-if="
-                          sub.status == 'pending' &&
-                          userHasPermission(
-                            'setup.app.subscription.make-payment'
-                          ) &&
-                          sub.amount -
-                            (sub.amount * sub.discount) / 100 >
-                            0
-                        "
-                      >
-                        <button
-                          type="submit"
-                          tabindex="0"
-                          class="dropdown-item"
-                          @click="
-                            setCurrent(sub);
-                            makeSubscriptionPayment();
-                          "
-                        >
-                          <i
-                            class="pe-7s-cash icon-gradient bg-happy-itmeo mr-2"
-                          ></i>
+                      <div v-if="sub.status == 'pending' &&
+                        userHasPermission(
+                          'setup.app.subscription.make-payment'
+                        ) &&
+                        sub.amount -
+                        (sub.amount * sub.discount) / 100 >
+                        0
+                        ">
+                        <button type="submit" tabindex="0" class="dropdown-item" @click="
+                          setCurrent(sub);
+                        makeSubscriptionPayment();
+                        ">
+                          <i class="pe-7s-cash icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>Proceed to Payment</span>
                         </button>
                       </div>
-                      <div
-                        v-if="
-                          sub.status == 'pending' &&
-                          userHasPermission(
-                            'setup.app.subscription.make-payment'
-                          ) &&
-                          sub.amount -
-                            (sub.amount * sub.discount) / 100 ==
-                            0
-                        "
-                      >
-                        <button
-                          type="submit"
-                          tabindex="0"
-                          class="dropdown-item"
-                          @click="
-                            setCurrent(sub);
-                            process100Discount();
-                          "
-                        >
-                          <i
-                            class="pe-7s-cash icon-gradient bg-happy-itmeo mr-2"
-                          ></i>
+                      <div v-if="sub.status == 'pending' &&
+                        userHasPermission(
+                          'setup.app.subscription.make-payment'
+                        ) &&
+                        sub.amount -
+                        (sub.amount * sub.discount) / 100 ==
+                        0
+                        ">
+                        <button type="submit" tabindex="0" class="dropdown-item" @click="
+                          setCurrent(sub);
+                        process100Discount();
+                        ">
+                          <i class="pe-7s-cash icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>Proceed </span>
                         </button>
                       </div>
-                      <div
-                        v-if="
-                          sub.status == 'active' &&
-                          userHasPermission(
-                            'setup.app.subscription_transaction.view'
-                          ) &&
-                          subschool.subscription_method == 'plan'
-                        "
-                      >
-                        <button
-                          type="button"
-                          tabindex="0"
-                          class="dropdown-item"
-                          @click="
-                            setCurrent(sub);
-                            $bvModal.show('upgrade-plan');
-                          "
-                        >
-                          <i
-                            class="pe-7s-menu icon-gradient bg-happy-itmeo mr-2"
-                          ></i>
+                      <div v-if="sub.status == 'active' &&
+                        userHasPermission(
+                          'setup.app.subscription_transaction.view'
+                        ) &&
+                        subschool.subscription_method == 'plan'
+                        ">
+                        <button type="button" tabindex="0" class="dropdown-item" @click="
+                          setCurrent(sub);
+                        $bvModal.show('upgrade-plan');
+                        ">
+                          <i class="pe-7s-menu icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>Upgrade Plan</span>
                         </button>
                       </div>
-                      <div
-                        v-if="
-                          sub.status == 'active' &&
-                          userHasPermission(
-                            'setup.app.subscription_transaction.view'
-                          )
-                        "
-                      >
-                        <button
-                          type="button"
-                          tabindex="0"
-                          class="dropdown-item"
-                          @click="
-                            setCurrent(sub);
-                            $bvModal.show('subscription-transaction');
-                          "
-                        >
-                          <i
-                            class="pe-7s-menu icon-gradient bg-happy-itmeo mr-2"
-                          ></i>
+                      <div v-if="userHasPermission(
+                        'setup.app.subscription_transaction.view'
+                      )
+                        ">
+                        <button type="button" tabindex="0" class="dropdown-item" @click="
+                          setCurrent(sub);
+                        $bvModal.show('subscription-transaction');
+                        ">
+                          <i class="pe-7s-menu icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>View Transaction</span>
                         </button>
                       </div>
 
                       <div v-if="userHasPermission('setup.app.subscription_transaction.view')">
-                        <button
-                          type="button"
-                          tabindex="0"
-                          class="dropdown-item"
-                          @click="
-                            setCurrent(sub);
-                            $bvModal.show('view-invoice');
-                          "
-                        >
-                          <i class="pe-7s-menu icon-gradient bg-happy-itmeo mr-2" ></i>
+                        <button type="button" tabindex="0" class="dropdown-item" @click="
+                          setCurrent(sub);
+                        $bvModal.show('view-invoice');
+                        ">
+                          <i class="pe-7s-menu icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>View Invoice</span>
 
                           <!-- <inertia-link style="width: 100% !important"
@@ -340,110 +239,59 @@
             </tbody>
           </table>
           <div class="mt-4 text-center">
-              <button @click="changeSesTermStatus(sessTermId, 'active')" v-if="termActivate == 1" class="btn btn-success mr-3">Activate Subscription Term</button>
-              <!-- <button @click="enrollAll()" v-if="enrolStudents == true" class="btn btn-alternate">Enrol Students for Subscription Term</button> -->
+            <button @click="changeSesTermStatus(sessTermId, 'active')" v-if="termActivate == 1"
+              class="btn btn-success mr-3">Activate Subscription Term</button>
+            <!-- <button @click="enrollAll()" v-if="enrolStudents == true" class="btn btn-alternate">Enrol Students for Subscription Term</button> -->
           </div>
         </div>
         <div class="card-footer">
-          <pagination
-            :links="subscriptions.links"
-            @fetchDataFrom="getNextPage($event)"
-          ></pagination>
+          <pagination :links="subscriptions.links" @fetchDataFrom="getNextPage($event)"></pagination>
         </div>
       </div>
     </div>
 
     <!-- View Transaction -->
-    <b-modal
-      size="lg"
-      id="view-transaction"
-      hide-footer
-      :title="'View All Transactions'"
-      v-if="userHasPermission('setup.app.subscription_transaction.view')"
-    >
+    <b-modal size="lg" id="view-transaction" hide-footer :title="'View All Transactions'"
+      v-if="userHasPermission('setup.app.subscription_transaction.view')">
       <view-transaction :my_modal="this.$bvModal" :subSchoolId="subSchoolId" />
     </b-modal>
     <!-- View Transaction-->
 
     <!-- View Subscription Transaction -->
-    <b-modal
-      size="lg"
-      id="subscription-transaction"
-      hide-footer
-      :title="'View Transaction'"
-      v-if="userHasPermission('setup.app.subscription_transaction.view')"
-    >
-      <subscription-transaction
-        :my_modal="this.$bvModal"
-        :subscription="current_sub"
-      />
+    <b-modal size="lg" id="subscription-transaction" hide-footer :title="'View Transaction'"
+      v-if="userHasPermission('setup.app.subscription_transaction.view')">
+      <subscription-transaction :my_modal="this.$bvModal" :subscription="current_sub" />
     </b-modal>
     <!-- View  SubscriptionTransaction-->
 
     <!-- Create Subscription -->
-    <b-modal
-      id="create-subscription"
-      hide-footer
-      size="md"
-      :title="'Create New Subscription'"
-      v-if="userHasPermission('setup.app.subscription.create')"
-    >
-      <create-subscription
-        :my_modal="this.$bvModal"
-        :subschid="subSchoolId"
-        @subscriptionCreated="getSubscription"
-      />
+    <b-modal id="create-subscription" hide-footer size="md" :title="'Create New Subscription'"
+      v-if="userHasPermission('setup.app.subscription.create')">
+      <create-subscription :my_modal="this.$bvModal" :subschid="subSchoolId" @subscriptionCreated="getSubscription" />
     </b-modal>
     <!-- Create Subscription-->
 
     <!-- Change Plan -->
-    <b-modal
-      id="change-plan"
-      hide-footer
-      size="md"
-      :title="'Change Plan'"
-      v-if="userHasPermission('setup.app.subscription.change-plan')"
-    >
-      <change-plan
-        :my_modal="this.$bvModal"
-        :subschid="subSchoolId"
-        :subscription="current_sub"
-        @planChanged="getSubscription"
-      />
+    <b-modal id="change-plan" hide-footer size="md" :title="'Change Plan'"
+      v-if="userHasPermission('setup.app.subscription.change-plan')">
+      <change-plan :my_modal="this.$bvModal" :subschid="subSchoolId" :subscription="current_sub"
+        @planChanged="getSubscription" />
     </b-modal>
     <!-- Change Plan-->
 
-  <!-- Upgrade Plan -->
-    <b-modal
-      id="upgrade-plan"
-      hide-footer
-      size="md"
-      :title="'Upgrade Plan'"
-      v-if="userHasPermission('setup.app.subscription.change-plan')"
-    >
-      <upgrade-plan
-        :my_modal="this.$bvModal"
-        :subschid="subSchoolId"
-        :subscription="current_sub"
-        @planUpgraded="getSubscription"
-      />
+    <!-- Upgrade Plan -->
+    <b-modal id="upgrade-plan" hide-footer size="md" :title="'Upgrade Plan'"
+      v-if="userHasPermission('setup.app.subscription.change-plan')">
+      <upgrade-plan :my_modal="this.$bvModal" :subschid="subSchoolId" :subscription="current_sub"
+        @planUpgraded="getSubscription" />
     </b-modal>
     <!-- Upgrade Plan-->
 
     <!-- View Invoice -->
-    <b-modal
-      id="view-invoice"
-      hide-footer
-      size="xl"
-      :title="'View Invoice'"
-      v-if="userHasPermission('setup.app.subscription.change-plan')"
-    >
-      <invoice
-        :my_modal="this.$bvModal"
-        :subschid="subSchoolId"
-        :subscription="current_sub"
-        @planUpgraded="getSubscription"
-      />
+    <b-modal id="view-invoice" hide-footer size="xl" :title="'View Invoice'"
+      v-if="userHasPermission('setup.app.subscription.change-plan')">
+      <invoice :my_modal="this.$bvModal" :subschid="subSchoolId" :subscription="current_sub"
+        @planUpgraded="getSubscription" />
     </b-modal>
     <!-- View Invoice-->
 
@@ -499,28 +347,29 @@ export default {
   layout: (h, page) => h(Main, [page]),
   data() {
     return {
-    subLoading: false,
-    subscriptions: {},
-    sub: {},
-    current_sub: "",
-    termActivate: 0,
-    enrolStudents: false,
-    sessTermId: '',
-    my_data: [],
-    limit: {},
-    subschool: {},
-    regCount: {},
-    pay: new Form({
-      sub_id: "",
-      amount: "",
-      sub_school: "",
-      discount: "",
-      base_url: "",
-    }),
-    sub_details:"",
-    sub_error:"",
-    subscription_charge: this.$page.app.subscription_charge,
-  }},
+      subLoading: false,
+      subscriptions: {},
+      sub: {},
+      current_sub: "",
+      termActivate: 0,
+      enrolStudents: false,
+      sessTermId: '',
+      my_data: [],
+      limit: {},
+      subschool: {},
+      regCount: {},
+      pay: new Form({
+        sub_id: "",
+        amount: "",
+        sub_school: "",
+        discount: "",
+        base_url: "",
+      }),
+      sub_details: "",
+      sub_error: "",
+      subscription_charge: this.$page.app.subscription_charge,
+    }
+  },
   filters: {
     getLimit(value) {
       var limit = JSON.parse(value);
@@ -531,19 +380,19 @@ export default {
     },
   },
   methods: {
-    subscriptionDetails(){
+    subscriptionDetails() {
       this.subLoading = true
       axios
-            .get(this.$route('subscriptionAccountDetails'))
-            .then((res) => {
-                this.sub_details = res.data.data;
-                this.sub_error = res.data.error;
-                
-            })
+        .get(this.$route('subscriptionAccountDetails'))
+        .then((res) => {
+          this.sub_details = res.data.data;
+          this.sub_error = res.data.error;
 
-            .finally(() => {
-                this.subLoading = false;
-            });
+        })
+
+        .finally(() => {
+          this.subLoading = false;
+        });
     },
     getSubscription(url = false) {
       this.subLoading = true;
@@ -563,7 +412,7 @@ export default {
     },
     getSubSchoolDetails() {
 
-       this.subLoading = true;
+      this.subLoading = true;
       axios
         .get(this.$route('app.current.sub-school'))
         .then((res) => {
@@ -573,14 +422,14 @@ export default {
           swal("Error", "Unable to fetch subschool details", "error");
         })
         .finally(() => {
-          this.subLoading  = false;
+          this.subLoading = false;
         });
     },
     setCurrent(sub) {
       this.current_sub = sub;
       this.getSessionTerm(sub.session_id, sub.term_id);
     },
-    getRegisteredStudent(){
+    getRegisteredStudent() {
       this.subLoading = true;
       axios
         .get(this.$route("app.subscription.get.registered_students"))
@@ -598,15 +447,15 @@ export default {
     getNextPage(k) {
       this.getSubscription(k);
     },
-    getSessionTerm(session, term){
+    getSessionTerm(session, term) {
       axios.post('/subscription/getSessTerm', {
         sessId: session,
         termId: term
       })
-      .then(res => {
-        this.sessTerm = res.data[0];
-        localStorage.setItem("sessTerm", this.sessTerm.id);
-      })
+        .then(res => {
+          this.sessTerm = res.data[0];
+          localStorage.setItem("sessTerm", this.sessTerm.id);
+        })
     },
     process100Discount() {
       this.subLoading = true;
@@ -642,7 +491,7 @@ export default {
       this.pay.amount = this.current_sub.amount;
       this.pay.subschool = this.current_sub.sub_school_id;
       this.pay.discount = this.current_sub.discount;
-      this.pay.base_url = 'http://'+this.$page.app.url;
+      this.pay.base_url = 'http://' + this.$page.app.url;
       this.pay.mode = this.current_sub.subscription_mode;
       this.pay.session_id = this.current_sub.session_id;
 
@@ -652,17 +501,17 @@ export default {
 
           this.my_data = res.data.data;
           this.subLoading = false;
-          if(this.$page.gateway.gateway.code == 'auto_credit') {
-              this.payWithAutocredit();
+          if (this.$page.gateway.gateway.code == 'auto_credit') {
+            this.payWithAutocredit();
           }
-          else if(this.$page.gateway.gateway.code == 'xpress_pay') {
+          else if (this.$page.gateway.gateway.code == 'xpress_pay') {
 
-              this.payWithXpress(res.data.hash);
-            }
+            this.payWithXpress(res.data.hash);
+          }
 
         })
         .catch((err) => {
-        //  console.log(err)
+          //  console.log(err)
           this.subLoading = false;
           this.$swal(
             "Error",
@@ -681,7 +530,7 @@ export default {
         customer: {
           first_name: this.my_data["fname"],
           last_name: this.my_data["lname"],
-          email:  this.my_data["email"],
+          email: this.my_data["email"],
           // email: "oniludesegun@gmail.com",
           phone: this.my_data["phone_no"],
         },
@@ -715,35 +564,35 @@ export default {
       handler.openIframe();
     },
     payWithXpress(hash) {
-        const publicKey = this.$page.app.xpress_pay_pub_key;
+      const publicKey = this.$page.app.xpress_pay_pub_key;
 
-        const transactionId = this.my_data["transactionId"];
+      const transactionId = this.my_data["transactionId"];
 
-        var email = this.my_data["email"];
-        const body = {
-            "publicKey": publicKey,
-            "logoURL": "https://api.elasticemail.com/userfile/5d028e25-bd86-4559-b7c2-31e5870bbbf9/accessnew.jpg",
-            "transactionId": transactionId,
-            "amount": this.my_data["amount"],
-            "currency": "NGN",
-            "country": "NG",
-            "email": email,
-            "phoneNumber": this.my_data["phoneNumber"],
-            "firstName": this.my_data["firstName"],
-            "lastName": this.my_data["lastName"],
-            "hash": hash,
-            "callbackUrl": this.my_data["callbackUrl"]
-        };
-        xpressPayonlineSetup(body);
+      var email = this.my_data["email"];
+      const body = {
+        "publicKey": publicKey,
+        "logoURL": "https://api.elasticemail.com/userfile/5d028e25-bd86-4559-b7c2-31e5870bbbf9/accessnew.jpg",
+        "transactionId": transactionId,
+        "amount": this.my_data["amount"],
+        "currency": "NGN",
+        "country": "NG",
+        "email": email,
+        "phoneNumber": this.my_data["phoneNumber"],
+        "firstName": this.my_data["firstName"],
+        "lastName": this.my_data["lastName"],
+        "hash": hash,
+        "callbackUrl": this.my_data["callbackUrl"]
+      };
+      xpressPayonlineSetup(body);
     },
     revertPlan(sub) {
       this.subLoading = true;
       axios
-        .post("/subscription/revertplan" , sub)
+        .post("/subscription/revertplan", sub)
         .then((st) => {
           this.getSubscription();
 
-         eventBus.$emit("planRevert");
+          eventBus.$emit("planRevert");
 
           toastr["success"](
             "Plan Reverted Successfully",
@@ -758,7 +607,7 @@ export default {
           this.subLoading = false;
         });
     },
-    enrollAll(){
+    enrollAll() {
       // this.$swal({
       //   icon: "warning",
       //   title: "Enrol All Students for Active Session Term",
@@ -772,21 +621,21 @@ export default {
       //   showLoaderOnConfirm: true,
       // }).then((result) => {
       //   if (result.value) {
-          this.subLoading = true;
-          axios
-            .post("/registration/enrolAllStudents")
-            .then((res) => {
+      this.subLoading = true;
+      axios
+        .post("/registration/enrolAllStudents")
+        .then((res) => {
 
-            })
-            .catch((error) => {
-                if(error.response.data.message) {
-                    swal("Error", error.response.data.message, "error");
-                }
-                else {
-                  this.$swal("Error", error, "error");
-                }
-              this.subLoading = false;
-            });
+        })
+        .catch((error) => {
+          if (error.response.data.message) {
+            swal("Error", error.response.data.message, "error");
+          }
+          else {
+            this.$swal("Error", error, "error");
+          }
+          this.subLoading = false;
+        });
       //   } else {
       //     this.$swal("Cancelled", "Operation Cancelled", "info");
       //     this.subLoading = false;
@@ -811,9 +660,9 @@ export default {
           axios
             .get(
               "/sessionterm/manage_status?id=" +
-                sesterm +
-                "&status=" +
-                status
+              sesterm +
+              "&status=" +
+              status
             )
             .then((response) => {
               this.enrollAll();

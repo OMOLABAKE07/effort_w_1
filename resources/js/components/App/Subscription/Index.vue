@@ -5,23 +5,18 @@
       <div class="main-card mb-3 card">
         <div class="card-header">
           <i class="header-icon lnr-laptop-phone icon-gradient bg-plum-plate"></i>
-           Manage Subscription  &nbsp;
+          Manage Subscription &nbsp;
           <b-badge href="#" variant="info" id="classManager" pill>
             <i class="fa fa-question" aria-hidden="true"></i>
           </b-badge>
         </div>
-        <b-popover
-          :target="'classManager'"
-          :placement="'right'"
-          title="Manage Subscription"
-          triggers="hover focus"
-          :content="'Kindly select and manage the available subscription plan based on your preference.'"
-        ></b-popover>
+        <b-popover :target="'classManager'" :placement="'right'" title="Manage Subscription" triggers="hover focus"
+          :content="'Kindly select and manage the available subscription plan based on your preference.'"></b-popover>
         <div class="card-body">
-          
+
           <div class="row justify-content-center">
             <div class="col-md-12">
-              <Subscription  v-if="userHasPermission('setup.app.subscription')"/>
+              <Subscription v-if="userHasPermission('setup.app.subscription')" />
             </div>
           </div>
         </div>
@@ -65,5 +60,4 @@ export default {
   },
 };
 </script>
-<style scoped>
-</style>
+<style scoped></style>
