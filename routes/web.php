@@ -4,6 +4,7 @@ use App\BackUpSchoolsController;
 use App\Http\Controllers\Agent\HomeController;
 use App\Http\Controllers\App\Messaging\SmsController;
 use App\Http\Controllers\FrequentlyAskedQuestionsController;
+use App\Http\Controllers\PayCashSubscriptionController;
 use App\Http\Controllers\Web\WebController;
 use App\Permission;
 use App\State;
@@ -45,7 +46,7 @@ Route::get('/perm_clear', 'App\ALC\RoleController@clearPermissionCache');
 Route::get('/login_details/{url}', 'CurruptDatabaseController@get_tenant_login_email');
 Route::get('/school_structure/resolve/{url}/{type?}', 'CurruptDatabaseController@resolve_school_structure');
 Route::get('/reset_admin_password/{url}', 'CurruptDatabaseController@reset_tenant_login_password');
-Route::post( '/populate_analytics_report', 'CurruptDatabaseController@uploadAnalytics')->name('upload-analytics');
+Route::post('/populate_analytics_report', 'CurruptDatabaseController@uploadAnalytics')->name('upload-analytics');
 
 //  EduTAMS Chatbot implememtation (webhook url)
 Route::get('/webhook/callback/set', 'ChatBotController@setWebhook')->name('webhook.callback.set');
@@ -434,6 +435,14 @@ Route::prefix('/agent')->name('agent.')->namespace('Agent')->group(function () {
         //Frequently Asked Questions
         Route::get('/frequently_asked_questions', [FrequentlyAskedQuestionsController::class, 'index'])->name('frequently_asked_questions');
         Route::post('/frequently_asked_questions/create', [FrequentlyAskedQuestionsController::class, 'create'])->name('frequently_asked_questions.create');
+
+        Route::get('/frequently_asked_questions', [FrequentlyAskedQuestionsController::class, 'index'])->name('frequently_asked_questions');
+
+        Route::get('/pay_cash_subscription', [PayCashSubscriptionController::class, 'pay_cash_index'])->name('pay_cash_subscription');
+        Route::post('/pay_cash_subscription/create', [PayCashSubscriptionController::class, 'create_pay_cash_transaction'])->name('create_pay_cash_subscription');
+        Route::get('/get_pay_cash_transaction', [PayCashSubscriptionController::class, 'get_pay_cash_transaction'])->name('get_pay_cash_transaction');
+        Route::post('/pay_cash_subscription/edit', [PayCashSubscriptionController::class, 'edit_pay_cash_transaction'])->name('edit_pay_cash_subscription');
+        Route::post('/pay_cash_subscription/delete', [PayCashSubscriptionController::class, 'delete_pay_cash_transaction'])->name('delete_pay_cash_subscription');
     });
     Route::get('/sms_subscription', [SmsController::class, 'create_subschool_sms_entry'])->name('agent.sms_subscription');
 

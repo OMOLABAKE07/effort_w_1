@@ -20,11 +20,11 @@ class MyPlanController extends Controller
      */
     public function index($id = null)
     {
-        if(is_null($id)){
+        if (is_null($id)) {
             $id = Auth::user()->id;
-          }
+        }
 
-        $plan = MyPlan::with('plan')->where('agent_id',$id)->paginate(100);
+        $plan = MyPlan::with('plan')->where('agent_id', $id)->paginate(100);
 
         return Inertia::render('Agent/MyPlans/Index', ['plans' => $plan]);
     }
@@ -44,12 +44,10 @@ class MyPlanController extends Controller
             'price' => 'required',
         ]);
 
-        if($plan->price > $request->input('price')) {
+        if ($plan->price > $request->input('price')) {
 
             return response()->json(['message' => "Your price cannot be less than the system's default price for this plan"], 422);
-
-        }
-        else {
+        } else {
             $myplan->update([
                 'display_name' => $request->display_name,
                 'price' => $request->price,
@@ -65,26 +63,26 @@ class MyPlanController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function seed_agent_plans(){
+    public function seed_agent_plans()
+    {
 
         // $agents = Agent::without('tenants')->where('status','active')->get();
-        $agents = Agent::without('tenants')->where(['org_title'=>'PARTNERSHIP HEAD', 'status' =>'active'])->get();
+        $agents = Agent::without('tenants')->where(['org_title' => 'PARTNERSHIP HEAD', 'status' => 'active'])->get();
         $plans = Plan::all();
 
-        foreach($agents as $agent){
-            foreach($plans as $plan){
+        foreach ($agents as $agent) {
+            foreach ($plans as $plan) {
                 $my_plan = MyPlan::firstOrNew([
                     'agent_id' => $agent->id,
                     'plan_id' => $plan->id,
                     'display_name' => $plan->name,
-                    'price' =>$plan->price
+                    'price' => $plan->price
                 ]);
                 $my_plan->status = 'active';
 
                 $my_plan->save();
             }
         }
-
     }
 
     public function manage_status(Request $request)
