@@ -264,7 +264,7 @@ class OgmoestController extends Controller
         
         try {
             $response = Http::post("$ogsera_url/api/webhook/$school_code", [
-                'school_webhook' => $root . '/webhook'
+                'school_webhook' => $root . '/ogsera/learners/process-webhook'
             ]);
             $api_response = $response->json();
             return $api_response;
@@ -275,15 +275,12 @@ class OgmoestController extends Controller
 
     public function processWebhook(Request $request)
     {
-        // return "https://ogsera.ogunstate.gov.ng/api/webhook/$school_code";
-        return $request->all();
-
-        // User::where('id', $request->app_uuid)->update([
-        //     'userid' => $request->learner_id,
-        //     'userid' => $request->learner_id,
-        // ]);
+        $data = $request->getContent();
+        $logFile = storage_path('logs/webhooksentdata.json');
+        file_put_contents($logFile, $data . PHP_EOL, FILE_APPEND);
+        
         // Assuming the response is in JSON format, you can decode it.
-        $webhookData = json_decode($request->getContent(), true);
+        $webhookData = json_decode($data, true);
 
         // Extract the necessary data from the response
         $learnerId = $webhookData['learner_id'];
