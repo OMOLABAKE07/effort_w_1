@@ -8,7 +8,7 @@
                         <div class="card-header-tab card-header">
                             <div class="card-header-title font-size-lg text-capitalize font-weight-normal col-md-8">
                                 <i class="header-icon lnr-list icon-gradient bg-amy-crisp"></i>
-                                Pay Cash Subscriptions
+                                Manage Subscription cash payments
                             </div>
 
                             <div
@@ -22,8 +22,8 @@
                         </div>
 
                         <div class="card-body">
+                            <VueElementLoading :active="subLoading" spinner="line-scale" color="var(--primary)" />
                             <div class="row mb-4 mt-3" style="border-bottom: 1px solid #dddddd !important">
-
                                 <div class="col-md-3 ">
                                     <div class="card mb-3 widget-content" style="height: 80px">
                                         <div class="widget-content-wrapper">
@@ -46,7 +46,7 @@
                                             </div>
                                             <div class="widget-content-right">
                                                 <div class="widget-numbers text-success">
-                                                    <span>&#8358;{{ total_amount }}</span>
+                                                    <span>&#8358;{{ Number(total_amount).toLocaleString() }}</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -62,81 +62,70 @@
                                         <div class="input-group-prepend">
                                             <span class="input-group-text">Search</span>
                                         </div>
-                                        <input type="text" class="form-control" v-model="search" />
+                                        <input type="text" class="form-control" v-model="filter.search" placeholder="Transaction Ref. Number" />
                                     </div>
                                 </div>
 
                                 <div class="col-md-4 mb-3">
                                     <div class="input-group">
                                         <div class="input-group-prepend">
-                                            <span class="input-group-text">Start Date</span>
+                                            <span class="input-group-text">From</span>
                                         </div>
-                                        <input type="date" class="form-control" v-model="search" />
+                                        <input type="date" class="form-control" v-model="filter.fromDate" />
                                     </div>
                                 </div>
 
                                 <div class="col-md-4 mb-3">
                                     <div class="input-group">
                                         <div class="input-group-prepend">
-                                            <span class="input-group-text">End Date</span>
+                                            <span class="input-group-text">To</span>
                                         </div>
-                                        <input type="date" class="form-control" v-model="search" />
+                                        <input type="date" class="form-control" v-model="filter.toDate" />
                                     </div>
                                 </div>
 
-                                <div class="col-md-5 mb-3">
+                                <div class="col-md-4 mb-3">
                                     <div class="input-group">
                                         <div class="input-group-prepend">
                                             <span class="input-group-text">Session</span>
                                         </div>
-                                        <select class="form-control custom-select">
-                                            <option value>-- Choose Session --</option>
-
-                                            <option value="1 - 50">1 - 50</option>
-                                            <option value="51 - 99">51 - 99</option>
-                                            <option value="0 - 99">0 - 99</option>
-                                            <option value="100 - 199">100 - 199</option>
-                                            <option value="200 and above">200 and above</option>
+                                        <select class="form-control custom-select" v-model="filter.session">
+                                            <option value="">-- Select Session --</option>
+                                            <option v-for="ses in sessions" :key="ses.id" :value="ses.id">{{ses.sesname}}</option>
                                         </select>
                                     </div>
                                 </div>
 
-                                <div class="col-md-5 mb-3">
+                                <div class="col-md-4 mb-3">
                                     <div class="input-group">
                                         <div class="input-group-prepend">
                                             <span class="input-group-text">Term</span>
                                         </div>
-                                        <select class="form-control custom-select">
-                                            <option value>-- Choose Term --</option>
-
-                                            <option value="1 - 50">1 - 50</option>
-                                            <option value="51 - 99">51 - 99</option>
-                                            <option value="0 - 99">0 - 99</option>
-                                            <option value="100 - 199">100 - 199</option>
-                                            <option value="200 and above">200 and above</option>
+                                        <select class="form-control custom-select" v-model="filter.term">
+                                            <option value="">-- Select Term -- </option>
+                                            <option v-for="ter in terms" :key="ter.id" :value="ter.id">{{ter.term_name}}</option>
                                         </select>
                                     </div>
                                 </div>
 
                                 <div class="col-md-2 mb-3 text-center">
-                                    <button class="btn btn-primary btn-lg" type="button" style="width: 100%; height: 100%;">
+                                    <button class="btn btn-primary btn-lg" type="button" 
+                                        style="width: 100%; height: 100%;"
+                                        @click="searchData"
+                                    >
                                         <span>Fetch</span>
                                     </button>
                                 </div>
                             </div>
 
                             <div class="card-border mb-3 border-primary">
-
-                                <VueElementLoading :active="subLoading" spinner="line-scale" color="var(--primary)" />
-
                                 <table class="table table-sm table-striped table-bordered table-hover table-responsive-sm">
 
                                     <thead>
                                         <th>#</th>
-                                        <th>Session</th>
-                                        <th>Term</th>
-                                        <th>Transaction Reference No.</th>
-                                        <th>Bank Reference No.</th>
+                                        <th>Session Term</th>
+                                        <th>Trans. Ref. No.</th>
+                                        <th>Bank Ref. No.</th>
                                         <th>School Name</th>
                                         <th>Amount Paid (&#8358;)</th>
                                         <th>Transaction Date</th>
@@ -145,46 +134,54 @@
                                         <th>Action</th>
                                     </thead>
                                     <tbody>
-
-                                        <tr v-for="(sub, index) in pay_cash_transaction.data" :key="sub.id">
-                                            <td>{{ index + 1 }}</td>
-                                            <td>2021/2022</td>
-                                            <td>Third Term</td>
-                                            <td>{{ sub.trans_id }}</td>
-                                            <td>{{ sub.bank_ref_no }}</td>
-                                            <td>{{ sub.tenant_name }}</td>
-                                            <td>{{ sub.amount }}</td>
-                                            <td>{{ sub.trans_date }}</td>
-                                            <td>{{ sub.bank_pay_date }}</td>
-                                            <td>{{ sub.bank_paid_amount }}</td>
-                                            <td>
-
-                                                <div
-                                                    class="btn-actions-pane-right text-right justify-content-right text-capitalize actions-icon-btn">
-                                                    <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
-                                                        <span slot="button-content">
-                                                            <font-awesome-icon icon="th" />
-                                                        </span>
-                                                        <div>
-                                                            <button type="button" tabindex="0" class="dropdown-item" @click="
-                                                                $bvModal.show('edit-transaction'); setCurrent(sub)">
-                                                                <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
-                                                                <span>Edit Subscription</span>
-                                                            </button>
-                                                        </div>
-
-                                                        <div>
-                                                            <button type="button" tabindex="0" class="dropdown-item"
-                                                                @click="deleteTransaction(sub.trans_id)">
-                                                                <i class="pe-7s-trash icon-gradient bg-grow-early mr-2"></i>
-                                                                <span>Delete Subscription</span>
-                                                            </button>
-                                                        </div>
-                                                    </b-dropdown>
-                                                </div>
-                                            </td>
-                                        </tr>
-
+                                        <template v-if="pay_cash_transaction.data.length > 0">
+                                            <tr v-for="(sub, index) in pay_cash_transaction.data" :key="sub.id">
+                                                <td>{{ index + 1 }}</td>
+                                                <td>{{ sub.sesname }} - {{ sub.term_name }}</td>
+                                                <td>{{ sub.trans_id }}</td>
+                                                <td>{{ sub.bank_ref_no }}</td>
+                                                <td>{{ sub.tenant_name }}</td>
+                                                <td>{{ Number(sub.amount).toLocaleString() }}</td>
+                                                <td>{{ sub.trans_date | moment("DD MMM, YYYY, h:mm a") }}</td>
+                                                <td>{{ sub.bank_pay_date  | moment("DD MMM, YYYY")}}</td>
+                                                <td>{{ Number(sub.bank_paid_amount).toLocaleString() }}</td>
+                                                <td>
+    
+                                                    <div
+                                                        class="btn-actions-pane-right text-right justify-content-right text-capitalize actions-icon-btn">
+                                                        <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
+                                                            <span slot="button-content">
+                                                                <font-awesome-icon icon="th" />
+                                                            </span>
+                                                            <div>
+                                                                <button type="button" tabindex="0" class="dropdown-item" @click="
+                                                                    $bvModal.show('edit-transaction'); setCurrent(sub)">
+                                                                    <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
+                                                                    <span>Edit Subscription</span>
+                                                                </button>
+                                                            </div>
+    
+                                                            <div>
+                                                                <button type="button" tabindex="0" class="dropdown-item"
+                                                                    @click="deleteTransaction(sub.trans_id)">
+                                                                    <i class="pe-7s-trash icon-gradient bg-grow-early mr-2"></i>
+                                                                    <span>Delete Subscription</span>
+                                                                </button>
+                                                            </div>
+                                                        </b-dropdown>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </template>
+                                        <template v-else>
+                                            <tr>
+                                                <td colspan="10">
+                                                    <div class="alert alert-info text-center">
+                                                        <h6>No Record Found</h6>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </template>
                                     </tbody>
                                 </table>
                                 <div class="card-footer">
@@ -207,7 +204,7 @@
         </b-modal>
 
         <b-modal id="edit-transaction" hide-footer title="Edit Pay Cash Transaction">
-            <edit-transaction @getPayCashSubscription="getPayCashSubscription" :my_modal="this.$bvModal"
+            <edit-transaction @getPayCashSubscription="showEdited" :my_modal="this.$bvModal"
                 :transaction="current_transaction" />
         </b-modal>
     </div>
@@ -286,16 +283,23 @@ export default {
             subheading: "Manage all cash paid subscription",
             icon: "pe-7s-plugin icon-gradient bg-tempting-azure",
             current_plan: null,
-            filter: {},
+            filter: {
+                search: '',
+                fromDate: '',
+                toDate: '',
+                session: '',
+                term: ''
+            },
             packages: {},
             plan_name: "",
             single_pack: "",
-            search: "",
             pay_cash_transaction: "",
             current_transaction: "",
             total_amount: "",
             total_count: "",
-
+            sessions:{},
+            terms:{},
+            currentPg: null
         };
     },
 
@@ -305,26 +309,25 @@ export default {
             this.current_transaction = transaction;
         },
         getNextPage(k) {
-            this.getPayCashSubscription(k);
+            this.getPayCashSubscription(this.filter, k);
+            this.currentPg = k;
         },
 
-        getPayCashSubscription(url = false) {
-            // this.subLoading = true;
+        getPayCashSubscription(filters = null, url = false) {
+            this.subLoading = true;
             let uri = url ? url : this.$route("agent.get_pay_cash_transaction");
             axios
-                .get(uri)
+                .post(uri, { filters: filters })
                 .then((res) => {
                     this.pay_cash_transaction = res.data.transactions;
                     this.total_amount = res.data.total_amount;
                     this.total_count = res.data.total_count;
-
-
                 })
                 .catch((err) => {
                     swal("Error", "Unable to fetch Transactions", "error");
                 })
                 .finally(() => {
-                    // this.subLoading = false;
+                    this.subLoading = false;
                 });
         },
 
@@ -358,6 +361,45 @@ export default {
             });
         },
 
+        getSession(){
+            // this.attendanceLoading = true;
+            axios
+            .get("/agent/sessions/")
+            .then((res) => {
+                this.sessions = res.data.data;
+            })
+            .catch((err) => {
+            // swal("Error", this.getMessage("failedMessage"), "error");
+            })
+            .finally(() => {
+            // this.attendanceLoading = false;
+            });
+        },
+        getTerm(){
+            // this.attendanceLoading = true;
+            axios
+            .get("/agent/terms/")
+            .then((res) => {
+                this.terms = res.data;
+            })
+            .catch((err) => {
+            // swal("Error", this.getMessage("failedMessage"), "error");
+            })
+            .finally(() => {
+            // this.attendanceLoading = false;
+            });
+        },
+        searchData() {
+            if((this.filter.fromDate && !this.filter.toDate) || (!this.filter.fromDate && this.filter.toDate)) {
+                toastr['error']("Please, select both From date and To date", "Error")
+                return
+            }
+            this.getPayCashSubscription(this.filter);
+        },
+        showEdited() {
+            this.getPayCashSubscription(this.filter, this.currentPg);
+        },
+
         getMessage(errorMessage) {
             this.$swal("Error", errorMessage, "error");
         },
@@ -368,12 +410,12 @@ export default {
     },
 
     mounted: function () {
-
+        this.getSession()
+        this.getTerm()
     },
 
     created() {
         this.getPayCashSubscription();
-
     },
 };
 </script>
