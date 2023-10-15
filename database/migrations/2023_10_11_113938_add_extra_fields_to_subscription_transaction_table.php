@@ -17,7 +17,7 @@ class AddExtraFieldsToSubscriptionTransactionTable extends Migration
             $table->enum('payment_method', ['card', 'cash'])->default('card');
             $table->double('bank_paid_amount')->nullable();
             $table->string('bank_ref_no')->nullable();
-            $table->timestamp('bank_pay_date')->nullable();
+            $table->date('bank_pay_date')->nullable();
         });
     }
 
