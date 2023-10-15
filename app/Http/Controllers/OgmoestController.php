@@ -260,8 +260,10 @@ class OgmoestController extends Controller
     {
         // return "https://ogsera.ogunstate.gov.ng/api/webhook/$school_code";
         $root = $request->root();
+        $ogsera_url =  config('ogsera.url');
+        
         try {
-            $response = Http::post("https://ogsera.ogunstate.gov.ng/api/webhook/$school_code", [
+            $response = Http::post("$ogsera_url/api/webhook/$school_code", [
                 'school_webhook' => $root . '/webhook'
             ]);
             $api_response = $response->json();
@@ -289,13 +291,13 @@ class OgmoestController extends Controller
         $linStatus = $webhookData['lin_status'];
 
         // Update the student's record in the database based on the learner_id
-        $student = Student::where('learner_id', $learnerId)->first();
+        $student = Student::where('user_id', $appUuid)->first();
 
         if ($student) {
             // Update the student's status and other fields
             $student->update([
-                'lin_status' => $linStatus,
-                'app_uuid' => $appUuid,
+                'learner_id' => $learnerId,
+                'lin_status' => $linStatus
             ]);
         } else {
             // Student not found in the database, handle this case accordingly
@@ -303,7 +305,7 @@ class OgmoestController extends Controller
         }
 
         // Return a response to acknowledge the update
-        return response()->json(['message' => 'Student record updated successfully']);
+        return response()->json(['message' => 'Student record updated successfully'], 200);
     }
 
     public function lin_generation_index(Request $request)
