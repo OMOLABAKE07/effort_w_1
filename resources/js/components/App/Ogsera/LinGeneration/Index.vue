@@ -27,6 +27,23 @@
                 </div>
                 <div class="card-body">
                     <div class="row mb-3">
+                        <div class="col-md-12" v-if="unsyncedStudents.length > 0">
+                            <div class="alert alert-danger">
+                                Error! The listed students could not be submitted for LIN request;
+                                <ul>
+                                    <li v-for="(unsub_res, i) in unsyncedStudents" :key="i">
+                                        <span><b class="text-danger">{{ unsub_res.lname }} {{ unsub_res.fname }} {{
+                                            unsub_res.mname }}</b></span>
+                                        - <p class="mb-0"><b>Reason(s)</b></p>
+                                        <ul>
+                                            <li v-for="(reason, ind) in unsub_res.reason" :key="ind">
+                                                {{ reason[0] }}
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
                         <div class="col-md-4 mb-2">
                             <div class="input-group">
                                 <div class="input-group-prepend">
@@ -53,9 +70,19 @@
 
                         </div>
                         <div class="ml-sm-3 ml-md-auto mr-3">
-                            <button class="btn btn-success btn-block">
+                            <button class="btn btn-success" @click="setwebhook">
+                                Set Webhook
+                            </button>
+                            <button class="btn btn-success" @click="requestLin">
                                 Request LIN
                             </button>
+                        </div>
+                        <div>
+                            <!-- Button to trigger the error modal -->
+                            <!-- <button @click="showErrorModal">Show Errors</button> -->
+
+                            <!-- Error modal component -->
+                            <!-- <ErrorModal :errors="studentErrors" v-if="modalVisible" @close="closeErrorModal" /> -->
                         </div>
                     </div>
                     <div class="scroll-area-xlg">
@@ -148,7 +175,7 @@ import toastr from "toastr";
 import Trend from "vuetrend";
 import Statistics from "@/components/App/UsersManager/Partials/Statistics";
 import SelectClass from '@/components/App/Ogsera/RegisteredStudents/SelectClass'
-
+// import ErrorModal from './ErrorModal'
 import { library } from "@fortawesome/fontawesome-svg-core";
 import {
     faTrashAlt,
@@ -186,6 +213,7 @@ export default {
     layout: (h, page) => h(Main, [page]),
     data() {
         return {
+
             students: [],
             heading: "OGSERA Registered Students",
             subheading: "Sync registered students to OGSERA",
@@ -216,7 +244,7 @@ export default {
             unsyncedClasses: {},
             unsyncedStaff: {},
             session_term: '',
-            unsyncedStudents: {},
+            unsyncedStudents: [],
             school_code: '',
             schoolcode: '',
             showCertificateButton: true,
@@ -224,11 +252,23 @@ export default {
             selectedStatus: '',
             search: '',
             totalStudentsData: 0,
-            filters: {}
+            filters: {},
+            form: { "sch_code": this.$page.tenant.school_code, "students": null }
         }
     },
 
     methods: {
+        setwebhook() {
+            axios.post(this.$route('ogsera.lin.setwebhook', {
+                school_code: this.$page.tenant.school_code
+            }))
+                .then(response => {
+                    this.$swal("Success", "Webhook set successfully", "success");
+                })
+                .catch(error => {
+                    console.error('Error', error);
+                });
+        },
         searchData() {
             this.filter.search = this.search;
             this.$page.students.filter((student) => {
@@ -241,12 +281,64 @@ export default {
             axios.post(this.$route('ogsera.lin.get_student'), { filters: this.filters })
                 .then(response => {
                     this.students = response.data;
+                    this.form.students = this.students;
                 })
                 .catch(error => {
                     console.error('Error fetching student data:', error);
                 });
         },
+        requestLin(st) {
+            // return console.log(this.form.students);
+            const modifiedArray = this.form.students.map(obj => ({
+                "fname": obj.fname,
+                "mname": obj.mname,
+                "lname": obj.lname,
+                "sex": obj.sex,
+                "dob": obj.dob,
+                "lga_id": obj.lga_id,
+                "phone": obj.phone,
+                "address": obj.address,
+                "religion": obj.religion,
+                "api_uuid": obj.id
+            }));
+            this.form.students = modifiedArray;
 
+            this.$swal({
+                icon: "info",
+                title:
+                    st.is_request == "true" && st.learner_id == null
+                        ? "You want to cancel request LIN for all students"
+                        : "You want to request LIN for all students",
+                text: "Are you sure you want to perform this operation?",
+                showCancelButton: true,
+                confirmButtonText: "Yes Continue!",
+                cancelButtonText: "No, Exit!",
+                cancelButtonColor: "#d92550",
+                showCloseButton: true,
+            }).then((result) => {
+                if (result.value) {
+                    this.loading = true;
+                    this.loading = true;
+                    axios
+                        .post(this.$route('ogsera.lin.request_lin'), this.form)
+                        .then((res) => {
+                            this.loading = false;
+                            toastr["success"]("LIN request submitted successfully", "Success");
+                            this.unsyncedStudents = res.data.data.data.unsuccessful
+                            this.getStudentsStatus()
+                        })
+                        .catch((err) => {
+                            this.$swal("Error", err.response.data.message, "error");
+                        })
+                        .finally(() => {
+                            this.loading = false;
+                        });
+                } else {
+                    this.$swal("Cancelled", "Operation Cancelled", "info");
+                    this.loading = false;
+                }
+            });
+        },
 
         showPopUp() {
             this.$swal({

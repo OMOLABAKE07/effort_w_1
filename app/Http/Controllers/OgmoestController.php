@@ -221,6 +221,90 @@ class OgmoestController extends Controller
     {
         return Inertia::render('App/Ogsera/Learners/Index.vue');
     }
+    public function request_lin(Request $request)
+    {
+        // dd($request->students);
+        $response = Http::withHeaders([
+            "access-control-allow-credentials" => "false",
+            "access-control-allow-headers" => "status,content-type,server,x-powered-by,access-control-allow-origin,date",
+            "access-control-allow-methods" => "GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE, PATCH",
+            "access-control-allow-origin" => "*",
+            "accept" => 'application/json'
+        ])
+            // https://ogsera.ogunstate.gov.ng/api/webhook/c12001
+            ->post('https://ogsera.ogunstate.gov.ng/api/lin_manager/request_lin', [
+                'sch_code' => $request->sch_code,
+                'students' => $request->students
+            ]);
+
+        $api_response = $response->json();
+
+
+        activity()->log('requested lin for students');
+        // if ($api_response['status'] === true) {
+        try {
+            if ($api_response && count($api_response['data']['successful']) > 0) {
+                foreach ($api_response['data']['successful'] as $created_students) {
+                    Student::where('user_id', $created_students['api_uuid'])->update([
+                        'name_verification_status' => 'verified'
+                    ]);
+                }
+            }
+            return response()->json(['status' => true, 'data' => $api_response], 200);
+        } catch (\Throwable $th) {
+            return response()->json(['status' => false, 'message' => $th->getMessage()], 400);
+        }
+    }
+
+    public function setWebhook(Request $request, $school_code)
+    {
+        // return "https://ogsera.ogunstate.gov.ng/api/webhook/$school_code";
+        $root = $request->root();
+        try {
+            $response = Http::post("https://ogsera.ogunstate.gov.ng/api/webhook/$school_code", [
+                'school_webhook' => $root . '/webhook'
+            ]);
+            $api_response = $response->json();
+            return $api_response;
+        } catch (\Exception $e) {
+            return $e->getMessage();
+        }
+    }
+
+    public function processWebhook(Request $request)
+    {
+        // return "https://ogsera.ogunstate.gov.ng/api/webhook/$school_code";
+        return $request->all();
+
+        // User::where('id', $request->app_uuid)->update([
+        //     'userid' => $request->learner_id,
+        //     'userid' => $request->learner_id,
+        // ]);
+        // Assuming the response is in JSON format, you can decode it.
+        $webhookData = json_decode($request->getContent(), true);
+
+        // Extract the necessary data from the response
+        $learnerId = $webhookData['learner_id'];
+        $appUuid = $webhookData['app_uuid'];
+        $linStatus = $webhookData['lin_status'];
+
+        // Update the student's record in the database based on the learner_id
+        $student = Student::where('learner_id', $learnerId)->first();
+
+        if ($student) {
+            // Update the student's status and other fields
+            $student->update([
+                'lin_status' => $linStatus,
+                'app_uuid' => $appUuid,
+            ]);
+        } else {
+            // Student not found in the database, handle this case accordingly
+            return response()->json(['message' => 'Student not found'], 404);
+        }
+
+        // Return a response to acknowledge the update
+        return response()->json(['message' => 'Student record updated successfully']);
+    }
 
     public function lin_generation_index(Request $request)
     {
@@ -244,6 +328,7 @@ class OgmoestController extends Controller
                     ->orWhere(['users.user_id', 'like', "%{$searchData}%"]);
             }
         }
+        // https://ogsera.ogunstate.gov.ng/api/lin_manager/request_lin
 
 
         $students = $students->get();
