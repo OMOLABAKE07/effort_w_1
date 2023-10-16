@@ -8,12 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class PayCashSubscription extends Model
 {
 
-    protected $fillable = [
-        'payment_method',
-        'bank_paid_amount',
-        'bank_ref_no',
-        'bank_pay_date',
-    ];
+    protected $guarded = [];
 
     public function subscription(): BelongsTo
     {
