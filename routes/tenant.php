@@ -26,6 +26,8 @@ use App\Result\Setup\ResultBroadsheetController;
 
 Route::get('minipay/admin', 'MiniPayController@minipay_admin_index')->name('minipay.admin');
 
+//  learnerID request webhook process url
+Route::post('/ogsera/learners/process-webhook', 'OgmoestController@processWebhook')->name('ogsera.lin.processwebhook');
 
 //////preview setup controller
 Route::get('/sub-school/preview', 'previewSetupController@getSubSchoolBk')->name('sub-school.preview');
@@ -47,9 +49,6 @@ Route::get('/states', 'StateLgaController@states')->name('app.fetch.states');
 Route::get('/lgas/state/{id}', 'StateLgaController@lgas')->name('app.fetch.lgas');
 
 
-
-
-
 Route::middleware([
     'web',
     InitializeTenancyByDomain::class,
@@ -60,8 +59,6 @@ Route::middleware([
         Route::post('/auto_update', 'App\DataUpdateController@auto_update_from_ogsera')->name('data_update.auto_update');
     });
     
-    //  learnerID request webhook process url
-    Route::post('/ogsera/learners/process-webhook', 'OgmoestController@processWebhook')->name('ogsera.lin.processwebhook');
     
 
     //////  minipay route
