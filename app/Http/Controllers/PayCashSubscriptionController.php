@@ -55,17 +55,17 @@ class PayCashSubscriptionController extends Controller
             ->where('payment_method', 'cash')
             ->select('subscription_transactions.*', 'tenants.tenant_name', 'aps.sesname', 'apt.term_name');
 
-        if($request->has('filters')) {
-            if(!is_null($request->input('filters.session'))) {
+        if ($request->has('filters')) {
+            if (!is_null($request->input('filters.session'))) {
                 $get_pay_cash_transactions->where('sub.session_id', $request->input('filters.session'));
             }
-            if(!is_null($request->input('filters.term'))) {
+            if (!is_null($request->input('filters.term'))) {
                 $get_pay_cash_transactions->where('sub.term_id', $request->input('filters.term'));
             }
-            if(!is_null($request->input('filters.search'))) {
+            if (!is_null($request->input('filters.search'))) {
                 $get_pay_cash_transactions->where('subscription_transactions.trans_id', $request->input('filters.search'));
             }
-            if(!is_null($from_date) && !is_null($to_date)) {
+            if (!is_null($from_date) && !is_null($to_date)) {
                 $get_pay_cash_transactions->whereBetween('subscription_transactions.trans_date', [$from_date, $to_date]);
             }
         }

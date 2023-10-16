@@ -62,7 +62,8 @@
                                         <div class="input-group-prepend">
                                             <span class="input-group-text">Search</span>
                                         </div>
-                                        <input type="text" class="form-control" v-model="filter.search" placeholder="Transaction Ref. Number" />
+                                        <input type="text" class="form-control" v-model="filter.search"
+                                            placeholder="Transaction Ref. Number" />
                                     </div>
                                 </div>
 
@@ -91,7 +92,8 @@
                                         </div>
                                         <select class="form-control custom-select" v-model="filter.session">
                                             <option value="">-- Select Session --</option>
-                                            <option v-for="ses in sessions" :key="ses.id" :value="ses.id">{{ses.sesname}}</option>
+                                            <option v-for="ses in sessions" :key="ses.id" :value="ses.id">{{ ses.sesname }}
+                                            </option>
                                         </select>
                                     </div>
                                 </div>
@@ -103,16 +105,15 @@
                                         </div>
                                         <select class="form-control custom-select" v-model="filter.term">
                                             <option value="">-- Select Term -- </option>
-                                            <option v-for="ter in terms" :key="ter.id" :value="ter.id">{{ter.term_name}}</option>
+                                            <option v-for="ter in terms" :key="ter.id" :value="ter.id">{{ ter.term_name }}
+                                            </option>
                                         </select>
                                     </div>
                                 </div>
 
                                 <div class="col-md-2 mb-3 text-center">
-                                    <button class="btn btn-primary btn-lg" type="button" 
-                                        style="width: 100%; height: 100%;"
-                                        @click="searchData"
-                                    >
+                                    <button class="btn btn-primary btn-lg" type="button" style="width: 100%; height: 100%;"
+                                        @click="searchData">
                                         <span>Fetch</span>
                                     </button>
                                 </div>
@@ -143,28 +144,32 @@
                                                 <td>{{ sub.tenant_name }}</td>
                                                 <td>{{ Number(sub.amount).toLocaleString() }}</td>
                                                 <td>{{ sub.trans_date | moment("DD MMM, YYYY, h:mm a") }}</td>
-                                                <td>{{ sub.bank_pay_date  | moment("DD MMM, YYYY")}}</td>
+                                                <td>{{ sub.bank_pay_date | moment("DD MMM, YYYY") }}</td>
                                                 <td>{{ Number(sub.bank_paid_amount).toLocaleString() }}</td>
                                                 <td>
-    
+
                                                     <div
                                                         class="btn-actions-pane-right text-right justify-content-right text-capitalize actions-icon-btn">
-                                                        <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
+                                                        <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link"
+                                                            right>
                                                             <span slot="button-content">
                                                                 <font-awesome-icon icon="th" />
                                                             </span>
                                                             <div>
-                                                                <button type="button" tabindex="0" class="dropdown-item" @click="
-                                                                    $bvModal.show('edit-transaction'); setCurrent(sub)">
-                                                                    <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
+                                                                <button type="button" tabindex="0" class="dropdown-item"
+                                                                    @click="
+                                                                        $bvModal.show('edit-transaction'); setCurrent(sub)">
+                                                                    <i
+                                                                        class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
                                                                     <span>Edit Subscription</span>
                                                                 </button>
                                                             </div>
-    
+
                                                             <div>
                                                                 <button type="button" tabindex="0" class="dropdown-item"
                                                                     @click="deleteTransaction(sub.trans_id)">
-                                                                    <i class="pe-7s-trash icon-gradient bg-grow-early mr-2"></i>
+                                                                    <i
+                                                                        class="pe-7s-trash icon-gradient bg-grow-early mr-2"></i>
                                                                     <span>Delete Subscription</span>
                                                                 </button>
                                                             </div>
@@ -297,8 +302,8 @@ export default {
             current_transaction: "",
             total_amount: "",
             total_count: "",
-            sessions:{},
-            terms:{},
+            sessions: {},
+            terms: {},
             currentPg: null
         };
     },
@@ -361,36 +366,36 @@ export default {
             });
         },
 
-        getSession(){
+        getSession() {
             // this.attendanceLoading = true;
             axios
-            .get("/agent/sessions/")
-            .then((res) => {
-                this.sessions = res.data.data;
-            })
-            .catch((err) => {
-            // swal("Error", this.getMessage("failedMessage"), "error");
-            })
-            .finally(() => {
-            // this.attendanceLoading = false;
-            });
+                .get("/agent/sessions/")
+                .then((res) => {
+                    this.sessions = res.data.data;
+                })
+                .catch((err) => {
+                    // swal("Error", this.getMessage("failedMessage"), "error");
+                })
+                .finally(() => {
+                    // this.attendanceLoading = false;
+                });
         },
-        getTerm(){
+        getTerm() {
             // this.attendanceLoading = true;
             axios
-            .get("/agent/terms/")
-            .then((res) => {
-                this.terms = res.data;
-            })
-            .catch((err) => {
-            // swal("Error", this.getMessage("failedMessage"), "error");
-            })
-            .finally(() => {
-            // this.attendanceLoading = false;
-            });
+                .get("/agent/terms/")
+                .then((res) => {
+                    this.terms = res.data;
+                })
+                .catch((err) => {
+                    // swal("Error", this.getMessage("failedMessage"), "error");
+                })
+                .finally(() => {
+                    // this.attendanceLoading = false;
+                });
         },
         searchData() {
-            if((this.filter.fromDate && !this.filter.toDate) || (!this.filter.fromDate && this.filter.toDate)) {
+            if ((this.filter.fromDate && !this.filter.toDate) || (!this.filter.fromDate && this.filter.toDate)) {
                 toastr['error']("Please, select both From date and To date", "Error")
                 return
             }
