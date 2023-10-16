@@ -28,13 +28,13 @@ class PayCashSubscriptionController extends Controller
             return response()->json(['error' => 'No Transaction Record found for Transaction ID "' . $trans_id . '"'], 409);
         }
 
-        $checkSubscriptionTransaction->update([
-            'payment_method' => 'cash',
-            'bank_paid_amount' => $request->input('bank_amount'),
-            'bank_ref_no' => $request->input('bank_ref_no'),
-            'bank_pay_date' => $request->input('bank_pay_date'),
-            'trans_status' => 'approved'
-        ]);
+        $checkSubscriptionTransaction->payment_method = 'cash';
+        $checkSubscriptionTransaction->bank_paid_amount = $request->bank_amount;
+        $checkSubscriptionTransaction->bank_ref_no = $request->bank_ref_no;
+        $checkSubscriptionTransaction->bank_pay_date = $request->bank_pay_date;
+        $checkSubscriptionTransaction->trans_status = 'approved';
+
+        $checkSubscriptionTransaction->save();
 
         // Update the Subscription table
         Subscription::where('id', $subscription_id)->update(['status' => 'active']);

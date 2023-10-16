@@ -258,13 +258,12 @@ class OgmoestController extends Controller
 
     public function setWebhook(Request $request, $school_code)
     {
-        // return "https://ogsera.ogunstate.gov.ng/api/webhook/$school_code";
         $root = $request->root();
         $ogsera_url =  config('ogsera.url');
         
         try {
             $response = Http::post("$ogsera_url/api/webhook/$school_code", [
-                'school_webhook' => $root . '/webhook'
+                'school_webhook' => $root . '/ogsera/learners/process-webhook'
             ]);
             $api_response = $response->json();
             return $api_response;
@@ -275,30 +274,33 @@ class OgmoestController extends Controller
 
     public function processWebhook(Request $request)
     {
-        // return "https://ogsera.ogunstate.gov.ng/api/webhook/$school_code";
-        return $request->all();
-
-        // User::where('id', $request->app_uuid)->update([
-        //     'userid' => $request->learner_id,
-        //     'userid' => $request->learner_id,
-        // ]);
+        $school_url = $request->getHost();
+        $school_abbrv = explode('.', $school_url)[0];
+        $tenant = tenant::find($school_abbrv);
+        tenancy()->initialize($tenant);
+        $data = $request->getContent();
+        
+        // $logFile = storage_path('logs/webhooksentdata.json');
+        // file_put_contents($logFile, $data . PHP_EOL, FILE_APPEND);
+        
         // Assuming the response is in JSON format, you can decode it.
-        $webhookData = json_decode($request->getContent(), true);
+        $webhookData = json_decode($data, true);
 
         // Extract the necessary data from the response
         $learnerId = $webhookData['learner_id'];
-        $appUuid = $webhookData['app_uuid'];
-        $linStatus = $webhookData['lin_status'];
+        $appUuid = $webhookData['api_uuid'];
+        $linStatus = $webhookData['status'];
+        
 
         // Update the student's record in the database based on the learner_id
         $student = Student::where('user_id', $appUuid)->first();
 
         if ($student) {
             // Update the student's status and other fields
-            $student->update([
-                'learner_id' => $learnerId,
-                'lin_status' => $linStatus
-            ]);
+            $student->learner_id = $learnerId;
+            $student->lin_status = $linStatus;
+            
+            $student->save();
         } else {
             // Student not found in the database, handle this case accordingly
             return response()->json(['message' => 'Student not found'], 404);
