@@ -15,7 +15,7 @@ class WalletController extends Controller
     public function index()
     {
         $tenant_id = tenant('id');
-        $tenant = TenantGateway::where('tenant_id',$tenant_id)->firstOrFail();
+        $tenant = TenantGateway::where('tenant_id', $tenant_id)->firstOrFail();
         $gateway_merchant_id = $tenant->gateway_merchant_id;
         // $gateway_merchant_id = 'MC644515';
         $result = array();
@@ -36,22 +36,21 @@ class WalletController extends Controller
         curl_close($ch);
         $result = json_decode($request, true);
 
-        return Inertia::render('App/Bursary/Wallet/Index')->with(['result'=>$result]);
+        return Inertia::render('App/Bursary/Wallet/Index')->with(['result' => $result]);
     }
 
     //login as
     public function loginAs(Request $request)
     {
-        $explode = explode('@',$request->email);
+        $explode = explode('@', $request->email);
         $id = $explode[0];
         $admin = Auth::user();
-        $user = User::where('user_id',$id)->orWhere('id',$id)->firstOrFail();
+        $user = User::where('user_id', $id)->orWhere('id', $id)->firstOrFail();
         session(['previous_user' => $admin]);
         Auth::loginUsingId($user->id, true);
 
         activity()
-                ->log('Account was Logged In to by ' .$admin->lname .' '.$admin->fname );
+            ->log('Account was Logged In to by ' . $admin->lname . ' ' . $admin->fname);
         return true;
     }
-
 }

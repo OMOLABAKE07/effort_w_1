@@ -969,7 +969,7 @@ class SubscriptionController extends Controller
     public function subscription_account_details()
     {
         $tenant_email = tenant('admin_email');
-        $auto_credit_url = env('AUTO_CREDIT_URL2', 'https://creditpay.ng');
+        $auto_credit_url = env('AUTO_CREDIT_URL2', 'https://live-backend.creditpay.ng');
         $merchant_id = env('AUTO_CREDIT_MERCHANT_ID', 'MC884696');
 
         $response = Http::withHeaders([
