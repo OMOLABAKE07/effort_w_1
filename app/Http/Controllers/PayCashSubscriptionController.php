@@ -58,7 +58,6 @@ class PayCashSubscriptionController extends Controller
             'total_amount' => $totalCashAmount,
             'transactions' => $get_pay_cash_transactions, // Optionally, you can return the transaction details
         ]);
-        // return $get_pay_cash_transactions;
     }
 
 
@@ -80,7 +79,6 @@ class PayCashSubscriptionController extends Controller
 
     public function delete_pay_cash_transaction(Request $request)
     {
-        // dd($request->all());
 
         $deleteTransaction = SubscriptionTransaction::where('trans_id', $request->get('id'))->delete();
 
