@@ -336,7 +336,7 @@ export default {
             this.$swal({
                 icon: "warning",
                 title: "Delete Transaction",
-                html: `Are you sure you want to delete pay cash transaction with transaction ID "<br/><br/><strong>${trans_id}</strong>"`,
+                html: `Are you sure you want to delete pay cash transaction with transaction ID <br/><br/>"<strong>${trans_id}</strong>"`,
                 showCancelButton: true,
                 confirmButtonText: "Yes Continue!",
                 cancelButtonText: "No, Exit!",
