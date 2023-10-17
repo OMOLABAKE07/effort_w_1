@@ -61,7 +61,7 @@ class StudentRegistrationController extends Controller
         }
 
         // event(new StudentAnalyticsEvent($activeSesTerm));
-        studentAnalyticsReport($activeSesTerm);
+        // studentAnalyticsReport($activeSesTerm);
 
         return Inertia::render('App/StudentsRegistration/Index', [
             'migrate' => $status,
