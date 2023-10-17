@@ -18,7 +18,6 @@ class PayCashSubscriptionController extends Controller
 
     public function create_pay_cash_transaction(Request $request)
     {
-        // dd($request->input('bank_amount'));
         $trans_id = $request->trans_ref_no;
 
         $checkSubscriptionTransaction = SubscriptionTransaction::where('trans_id', $trans_id)->first();
