@@ -1,24 +1,14 @@
 <template>
   <div>
     <div class="main-card mb-3 mt-3 card">
-      <VueElementLoading
-        :active="subLoading"
-        spinner="line-scale"
-        color="var(--primary)"
-      />
+      <VueElementLoading :active="subLoading" spinner="line-scale" color="var(--primary)" />
       <div class="card-header-tab card-header">
-        <div
-          class="card-header-title font-size-lg text-capitalize font-weight-normal"
-        >
+        <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
           <i class="header-icon lnr-list icon-gradient bg-amy-crisp"></i>
           Subscriptions
         </div>
         <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
-          <b-dropdown
-            toggle-class="btn-icon btn-icon-only"
-            variant="link"
-            right
-          >
+          <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
             <span slot="button-content">
               <font-awesome-icon icon="th" />
             </span>
@@ -34,12 +24,7 @@
               </button>
             </div> -->
             <div>
-              <button
-                type="button"
-                tabindex="0"
-                class="dropdown-item"
-                @click="$bvModal.show('view-transaction')"
-              >
+              <button type="button" tabindex="0" class="dropdown-item" @click="$bvModal.show('view-transaction')">
                 <i class="pe-7s-menu icon-gradient bg-grow-early mr-2"></i>
                 <span>View All Transactions</span>
               </button>
@@ -55,10 +40,8 @@
               button and select <b>New Subscription</b> to subscribe to a plan.
             </p>
           </div>
-          <table
-            class="table table-sm table-striped table-bordered table-hover table-responsive-sm"
-            v-if="sub.length != 0"
-          >
+          <table class="table table-sm table-striped table-bordered table-hover table-responsive-sm"
+            v-if="sub.length != 0">
             <thead>
               <th>#</th>
               <th>Session/Term</th>
@@ -83,43 +66,28 @@
                 <td>
                   {{
                     (sub.amount - (sub.amount * sub.discount) / 100)
-                      | toNumber
+                    | toNumber
                   }}
                 </td>
                 <td>
-                  <div
-                    class="mb-2 mr-2 badge badge-pill"
-                    :class="{
-                      'badge-success': sub.status == 'active',
-                      'badge-warning': sub.status == 'pending',
-                      'badge-danger': sub.status == 'expired',
-                    }"
-                  >
+                  <div class="mb-2 mr-2 badge badge-pill" :class="{
+                        'badge-success': sub.status == 'active',
+                        'badge-warning': sub.status == 'pending',
+                        'badge-danger': sub.status == 'expired',
+                      }">
                     {{ sub.status }}
                   </div>
                 </td>
                 <td>
-                  <div
-                    class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                  >
-                    <b-dropdown
-                      toggle-class="btn-icon btn-icon-only"
-                      variant="link"
-                      right
-                    >
+                  <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
+                    <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
                       <span slot="button-content">
                         <font-awesome-icon icon="th" />
                       </span>
                       <div>
-                        <button
-                          type="submit"
-                          tabindex="0"
-                          class="dropdown-item"
-                          @click="setCurrent(sub); $bvModal.show('set-discount')"
-                        >
-                          <i
-                            class="pe-7s-edit icon-gradient bg-happy-itmeo mr-2"
-                          ></i>
+                        <button type="submit" tabindex="0" class="dropdown-item"
+                          @click="setCurrent(sub); $bvModal.show('set-discount')">
+                          <i class="pe-7s-edit icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>Set Discount</span>
                         </button>
                       </div>
@@ -131,51 +99,26 @@
           </table>
         </div>
         <div class="card-footer">
-          <pagination
-            :links="subscriptions.links"
-            @fetchDataFrom="getNextPage($event)"
-          ></pagination>
+          <pagination :links="subscriptions.links" @fetchDataFrom="getNextPage($event)"></pagination>
         </div>
       </div>
     </div>
 
     <!-- View Transaction -->
-    <b-modal
-      size="lg"
-      id="view-transaction"
-      hide-footer
-      :title="'View All Transactions'"
-    >
+    <b-modal size="lg" id="view-transaction" hide-footer :title="'View All Transactions'">
       <view-transaction :my_modal="this.$bvModal" :subSchoolId="subSchoolId" />
     </b-modal>
     <!-- View Transaction-->
 
     <!-- View Subscription Transaction -->
-    <b-modal
-      size="lg"
-      id="subscription-transaction"
-      hide-footer
-      :title="'View Transaction'"
-    >
-      <subscription-transaction
-        :my_modal="this.$bvModal"
-        :subscription="current_sub"
-      />
+    <b-modal size="lg" id="subscription-transaction" hide-footer :title="'View Transaction'">
+      <subscription-transaction :my_modal="this.$bvModal" :subscription="current_sub" />
     </b-modal>
     <!-- View  SubscriptionTransaction-->
 
     <!-- Create Subscription -->
-    <b-modal
-      id="create-subscription"
-      hide-footer
-      size="md"
-      :title="'Create New Subscription'"
-    >
-      <create-subscription
-        :my_modal="this.$bvModal"
-        :subschid="subSchoolId"
-        @subscriptionCreated="getSubscription"
-      />
+    <b-modal id="create-subscription" hide-footer size="md" :title="'Create New Subscription'">
+      <create-subscription :my_modal="this.$bvModal" :subschid="subSchoolId" @subscriptionCreated="getSubscription" />
     </b-modal>
     <!-- Create Subscription-->
 
@@ -187,11 +130,7 @@
 
     <!-- Set Discount -->
     <b-modal id="set-discount" hide-footer size="md" :title="'Set Discount'">
-      <set-discount
-        :my_modal="this.$bvModal"
-        :subscription="current_sub"
-        @discountSet="getSubscription"
-      />
+      <set-discount :my_modal="this.$bvModal" :subscription="current_sub" @discountSet="getSubscription" />
     </b-modal>
     <!-- Set Discount -->
   </div>
@@ -249,7 +188,7 @@ export default {
     current_sub: "",
     my_data: [],
     limit: {},
-    sub:{},
+    sub: {},
     pay: new Form({
       sub_id: "",
       amount: "",
@@ -272,9 +211,9 @@ export default {
       axios
         .get(
           "/subscription/subschool/get/" +
-            this.subSchool.school.sch_title +
-            "/" +
-            this.subSchool.id
+          this.subSchool.school.sch_title +
+          "/" +
+          this.subSchool.id
         )
         .then((res) => {
           this.subscriptions = res.data;
@@ -309,7 +248,7 @@ export default {
           //   this.$emit("subscriptionCreated");
         })
         .catch((err) => {
-         
+
           this.subLoading = false;
           this.$swal(
             "Error",
@@ -322,8 +261,8 @@ export default {
     payWithAutocredit() {
       var trans_id = this.my_data["trans_id"];
       var handler = PayDirect.invoice({
-        key: "PUB_DEMO_AC5F5103D6A3D41",
-        orderid: this.my_data["trans_id"],
+        public_key: "PUB_DEMO_AC5F5103D6A3D41",
+        order_id: this.my_data["trans_id"],
         customer: {
           first_name: '"' + this.my_data["fname"] + '"',
           last_name: '"' + this.my_data["lname"] + '"',
@@ -336,6 +275,7 @@ export default {
           {
             item: "Subscription Payment",
             unit_cost: this.my_data["amount"],
+            "revenue_head_code": this.my_data["receivers"][0]['subAccountCode']
           },
         ],
         callback: function (response) {
@@ -364,7 +304,7 @@ export default {
     // console.log(this.$page.app.url)
   },
   mounted: function () {
-   
+
     eventBus.$on("subscriptionSuccessful", () => {
       this.$inertia.reload({
         method: "get",
