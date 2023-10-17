@@ -765,7 +765,7 @@ class SubscriptionController extends Controller
                 ]);
             SubscriptionTransaction::where('trans_bulk_id', $id)
                 ->update([
-                    'trans_status' => $response['data']['status'] == 'approved' ? 'APPROVED' : 'DECLINED'
+                    'trans_status' => $response['status'] == 'approved' ? 'APPROVED' : 'DECLINED'
                 ]);
 
             // $trans->trans_status = $response['data']['status'] == 'approved' ? 'APPROVED' : 'DECLINED';
