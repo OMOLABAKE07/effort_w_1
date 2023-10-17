@@ -522,11 +522,12 @@ export default {
     },
 
     payWithAutocredit() {
+      console.log(this.$page.app.auto_credit_pri_key);
+
       var trans_id = this.my_data["trans_bulk_id"];
       var handler = PayDirect.invoice({
-        key: this.$page.app.auto_credit_pub_key,
-        orderid: this.my_data["trans_bulk_id"],
-        "revhead_id": this.my_data["receivers"][0]['subAccountCode'],
+        public_key: this.$page.app.auto_credit_pub_key,
+        order_id: this.my_data["trans_bulk_id"],
         customer: {
           first_name: this.my_data["fname"],
           last_name: this.my_data["lname"],
@@ -539,7 +540,8 @@ export default {
           {
             item: "Subscription Payment",
             unit_cost: this.my_data["amount"],
-            "quantity": "1"
+            "quantity": "1",
+            "revenue_head_code": this.my_data["receivers"][0]['subAccountCode']
           },
         ],
         split_details: this.my_data["receivers"],
