@@ -4,14 +4,14 @@ function auto_credit(data) {
         var person = {
             item: d['paymentname']['name'],
             unit_cost: d['instValue'],
-            revhead_id: d['paymentname']['rev_code'],
+            revenue_head_code: d['paymentname']['rev_code'],
         }
         items.push(person);
     });
     var trans_id = data[0]['bulk_orderid'];
     var handler = PayDirect.invoice({
-        key: data[0]['pub_key'],
-        orderid: trans_id,
+        public_key: data[0]['pub_key'],
+        order_id: trans_id,
         customer: {
             first_name: data[0]['fname'],
             last_name: data[0]['lname'],
