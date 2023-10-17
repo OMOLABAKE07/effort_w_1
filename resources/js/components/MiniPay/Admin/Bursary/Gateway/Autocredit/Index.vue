@@ -6,8 +6,8 @@ export default {
   methods: {
     payWithAutocredit() {
       var handler = PayDirect.invoice({
-        key: "PUB_DEMO_AC5F192BBDEDBDC",
-        orderid: this.trans_id,
+        public_key: "PUB_DEMO_AC5F192BBDEDBDC",
+        order_id: this.trans_id,
         customer: {
           first_name: this.fname,
           last_name: this.lname,

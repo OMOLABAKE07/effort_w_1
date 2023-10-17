@@ -752,13 +752,11 @@ class SubscriptionController extends Controller
 
         $id = $request->get('id');
 
-        $pub_key = env('AUTO_CREDIT_PRI_KEY', 'PRI_Key731629282358');
-        // $trans = SubscriptionTransaction::where('trans_id', $id)->first();
-        // $subscription = Subscription::where('id', $trans->subscription_id)->first();
+        $private_key = env('AUTO_CREDIT_PRI_KEY', 'PRI_Key731629282358');
 
-        $response = Http::withHeaders([
-            'Cache-Control' => 'no-cache'
-        ])->get(env('AUTO_CREDIT_URL2', 'https://live.autocredit.cc') . "/payments/$id?token=$pub_key");
+        $url = env('AUTO_CREDIT_URL2', 'https://live.autocredit.cc') . "/api/v1/payment/new/transactions/verify-transaction?private_key=$private_key&transaction_id=$id";
+
+        $response = Http::get($url);
 
         if ($response['status'] == 'success') {
             Subscription::join('subscription_transactions as st', 'subscriptions.id', 'st.subscription_id')
