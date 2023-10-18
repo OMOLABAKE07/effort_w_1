@@ -912,7 +912,6 @@ class SubscriptionController extends Controller
         return true;
     }
 
-    //get subscription paid for
     public function activeSubscription()
     {
         $sub_school_id = Cookie::get('current_sub_school');

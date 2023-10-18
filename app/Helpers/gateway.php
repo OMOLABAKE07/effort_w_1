@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Http;
  */
 
 
-function verify_AutocreditPayment($transref, $user_id)
+function verifyAutocreditPayment($transref, $user_id)
 {
 
 
