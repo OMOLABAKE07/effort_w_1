@@ -26,6 +26,8 @@ use App\Result\Setup\ResultBroadsheetController;
 
 Route::get('minipay/admin', 'MiniPayController@minipay_admin_index')->name('minipay.admin');
 
+//  learnerID request webhook process url
+Route::post('/ogsera/learners/process-webhook', 'OgmoestController@processWebhook')->name('ogsera.lin.processwebhook');
 
 //////preview setup controller
 Route::get('/sub-school/preview', 'previewSetupController@getSubSchoolBk')->name('sub-school.preview');
@@ -47,9 +49,6 @@ Route::get('/states', 'StateLgaController@states')->name('app.fetch.states');
 Route::get('/lgas/state/{id}', 'StateLgaController@lgas')->name('app.fetch.lgas');
 
 
-
-
-
 Route::middleware([
     'web',
     InitializeTenancyByDomain::class,
@@ -59,6 +58,8 @@ Route::middleware([
     Route::group(['prefix' => '/data_update'], function () {
         Route::post('/auto_update', 'App\DataUpdateController@auto_update_from_ogsera')->name('data_update.auto_update');
     });
+    
+    
 
     //////  minipay route
     Route::get('/minipay', 'MiniPayController@minipay_index')->name('minipay');
@@ -141,6 +142,7 @@ Route::middleware([
         Route::post('/admin/login_as/{id}', 'App\MyWard\MyWardController@loginAs')->name('admin.login.as');
         Route::post('/admission/activeSessionTerm', 'App\Admission\Application\ApplicationController@activeSessionTerm')->name('active.SessionTerm');
         Route::post('/admission/getNextTerm', 'App\Admission\Application\ApplicationController@getNextTerm')->name('active.getNextSession');
+        
 
         /*
         |--------------------------------------------------------------------------
@@ -245,6 +247,7 @@ Route::middleware([
                 Route::get('/registration/student_registration', 'App\StudentRegistrationController@register_student')->name('registration.student_registration');
                 //Subscription Routes
                 Route::get('/subscription', 'SubscriptionController@index')->name('app.subscription');
+                Route::get('/pay_cash_subscription', 'SubscriptionController@pay_cash_index')->name('app.pay_cash_subscription');
                 Route::get('/subscription_transaction', 'SubscriptionController@view_transaction')->name('app.subscription_transaction.view');
                 ///setup route
                 Route::get('/setup', 'App\SetupController@setup')->name('setup');
@@ -620,6 +623,7 @@ Route::middleware([
 
                 //  Result upload routes
                 Route::post('/admin/result/manual_uploads', 'App\Result\Upload\ResultUploadController@result_manual_uploads')->name('result.admin.manual.upload');
+                Route::post('/get-student-scores', 'App\Result\Upload\ResultUploadController@getStudentScores')->name('get.student.scores');
                 Route::get('/admin/uploads', 'App\Result\Upload\ResultUploadController@uploaded_result_view')->name('result.admin.upload');
                 Route::post('/admin/uploads/subject_allocation', 'App\Result\Upload\ResultUploadController@get_subject_teacher_allocation')->name('result.admin.upload.subject_allocation');
                 Route::get('/admin/uploads/programme', 'App\Result\Upload\ResultUploadController@get_programme')->name('result.admin.upload.programme');
@@ -628,8 +632,10 @@ Route::middleware([
                 Route::post('/admin/uploads/subjects', 'App\Result\Upload\ResultUploadController@get_class_subjects')->name('result.admin.upload.subjects');
                 Route::post('/admin/uploads/sample', 'App\Result\Upload\ResultUploadController@download_result_sample')->name('result.admin.upload.sample');
                 Route::post('/admin/uploads/combined', 'App\Result\Upload\ResultUploadController@download_combined_subject_result_sample')->name('result.admin.upload.combined');
+                Route::post('/admin/uploads/combined_ca_exam', 'App\Result\Upload\ResultUploadController@download_combined_ca_and_exam_result_sample')->name('result.admin.upload.combined_ca_exam');
                 Route::post('/admin/uploads/upload_result', 'App\Result\Upload\ResultUploadController@upload_result_file')->name('result.admin.upload.upload_result');
                 Route::post('/admin/uploads/upload_combined', 'App\Result\Upload\ResultUploadController@upload_combined_subject_file')->name('result.admin.upload.upload_combined');
+                Route::post('/admin/uploads/upload_ca_exam', 'App\Result\Upload\ResultUploadController@upload_ca_and_exam_file')->name('result.admin.upload.upload_ca_exam');
                 Route::post('/admin/uploads/marks_configuration', 'App\Result\Upload\ResultUploadController@get_result_marks_config')->name('result.admin.upload.marks_configuration');
                 Route::post('/admin/grade/create', 'App\Result\Setup\ResultSettingsController@createGrade')->name('result.admin.grade.create');
                 Route::post('/admin/grade/update', 'App\Result\Setup\ResultSettingsController@updateGrade')->name('result.admin.grade.update');
@@ -1648,7 +1654,6 @@ Route::middleware([
                 Route::post('/learners/get_lin_student', 'OgmoestController@get_lin_student')->name('ogsera.lin.get_student');
                 Route::post('/learners/request_lin', 'OgmoestController@request_lin')->name('ogsera.lin.request_lin');
                 Route::post('/learners/setwebhook/{school_code}', 'OgmoestController@setWebhook')->name('ogsera.lin.setwebhook');
-                Route::post('/learners/process-webhook', 'OgmoestController@processWebhook')->name('ogsera.lin.processwebhook');
                 Route::get('/learners/generate_id', 'OgmoestController@generate_learner_id')->name('ogsera.learners.generate_id');
                 Route::get('/registration/sync', 'OgmoestController@registration_index')->name('ogsera.registration.sync');
                 Route::get('/certificate/create_entry/{code}/{sess_term}', 'OgmoestController@create_entry')->name('ogsera.create_entry');

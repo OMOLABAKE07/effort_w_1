@@ -9,23 +9,19 @@
             <tr>
               <th width="5%" rowspan="2">#</th>
               <th width="20%" rowspan="2">Student Info</th>
-              <th
-                width="15%"
-                v-for="ca in caType"
-                :key="ca.display_name"
-                :colspan="getColspan(ca)"
-              >
+              <th width="15%" v-for="ca in caType" :key="ca.display_name" :colspan="getColspan(ca)">
                 {{ ca.display_name }}
                 <!-- {{ ca.entities.entity1.display_name }} -->
               </th>
-              <th width="15%" rowspan="2">Exam Score</th>
-              <th width="10%" rowspan="2">Total</th>
+              <th width="15%" rowspan="2">Exam Score <span v-if="settings.exam_max_score !== undefined">({{
+                settings.exam_max_score }})</span></th>
               <th width="10%" rowspan="2">Action</th>
             </tr>
             <tr>
               <template v-for="ca in caType">
                 <th v-for="entity in ca.entities" :key="entity.display_name">
                   {{ entity.display_name }}
+                  <span v-if="entity.max_score !== undefined">({{ entity.max_score }})</span>
                 </th>
               </template>
             </tr>
@@ -37,58 +33,34 @@
                 {{ all.fullname }}
               </td>
               <template v-for="(ca, caIndex) in caType">
-                <td
-                  v-for="(entity, ind) in ca.entities"
-                  :key="entity.display_name + ind"
-                >
-                  <!-- {{ allocation['students'][index]['ca_details'][caIndex]['entities'][ind] }} -->
+                <td v-for="(entity, ind) in ca.entities" :key="entity.display_name + ind">
                   <div class="input-group">
-                    <input
-                      type="text"
-                      class="form-control"
-                      :key="index"
-                      :id="'index' + index"
-                      v-model="
-                        all['ca_details'][caIndex]['entities'][ind]['score']
-                      "
-                      @input="validateScore(index, caIndex)"
-                    />
+                    <input type="text" class="form-control" :key="index" :id="'index' + index" v-model="all['ca_details'][caIndex]['entities'][ind]['score']
+                      " @input="validateScore(index, caIndex, ind, $event.target.value)" />
                   </div>
-                  <!-- v-model="all['ca_details'][caIndex]['entities'][ind]['score']" -->
-                  <!-- v-model="caScores[index][caIndex]" -->
-                  <p v-if="caScoreErrors[index][caIndex]" style="color: red">
+                  <p v-if="caScoreErrors[index] && caScoreErrors[index][caIndex]" style="color: red">
                     Invalid score
                   </p>
                 </td>
               </template>
               <td>
                 <div class="input-group">
-                  <input
-                    type="text"
-                    class="form-control"
-                    v-model="all['examScores']"
-                    @input="validateExamScore(index)"
-                  />
+                  <input type="text" class="form-control" :key="index" :id="'index' + index" v-model="all['examScores']"
+                    @input="validateExamScore(index, $event.target.value)" />
                 </div>
                 <p v-if="examScoreErrors[index]" style="color: red">
                   Invalid score
                 </p>
               </td>
-              <td>Total score</td>
-
               <td>
                 <div>
-                  <button
-                    class="btn btn-md btn-success"
-                    type="button"
-                    tabindex="0"
-                    @click="saveResults(index)"
-                  >
+                  <button class="btn btn-md btn-success" type="button" tabindex="0" @click="saveResults(index)">
                     <span v-if="all.loading">
                       <i class="fa fa-spinner fa-spin"></i>
                     </span>
                     <span v-else>Save</span>
                   </button>
+
                 </div>
               </td>
             </tr>
@@ -98,7 +70,7 @@
     </div>
   </div>
 </template>
-  <script>
+<script>
 import Main from "@/AppLayouts/Wrappers/baseLayout";
 import PageTitle from "@/AppLayouts/Components/PageTitle.vue";
 import VueElementLoading from "vue-element-loading";
@@ -153,9 +125,9 @@ export default {
       //   sessTermId: "",
       // },
       caScore: "",
-      students: {},
+      students: [],
 
-      caType: {},
+      caType: [],
       caScores: [],
       caScoreErrors: [],
       examScores: [],
@@ -164,22 +136,7 @@ export default {
       loading: false,
     };
   },
-  //   filters: {
-  //     ca1Count(caCount, index) {
-  //       var scoreCount = 0;
-  //       if (caCount.length > 0) {
-  //         caCount.forEach((ca) => {
-  //           var ca = JSON.parse(ca.ca);
-  //           if (ca[index].entities.entity1.score != undefined) {
-  //             scoreCount++;
-  //           }
-  //         });
-  //         return scoreCount;
-  //       } else {
-  //         return 0;
-  //       }
-  //     },
-  //   },
+
   methods: {
     getColspan(ca) {
       // console.log(typeof(ca));
@@ -188,34 +145,45 @@ export default {
 
     saveResults(index) {
       const student = this.students[index];
+      const hasFilledCAScores = this.caScores[index].some(score => score !== "");
+      // const hasFilledCAScores = Array.isArray(this.caScores[index]) && this.caScores[index].some(score => score !== "");
+
+      const hasFilledExamScore = this.examScores[index] !== "";
+
+      if (!hasFilledCAScores && !hasFilledExamScore) {
+
+        toastr.error("Please enter at least one CA score and the Exam score.");
+        return;
+      }
+
+
       student.loading = true;
       const resultsData = {
-        students: this.students,
-        score: this.score,
-        examScores: this.examScores,
+        student: student,
+        progId: this.filter.progId,
+        sessTerm: this.filter.sessTermId,
       };
 
       this.loading = true;
+
       axios
         .post(
           this.$route("result.admin.manual.upload"),
-          {
-            progId: this.filter.progId,
-            sessTerm: this.filter.sessTermId,
-          },
           resultsData
         )
         .then((res) => {
-          console.log(
-            `Results for student ${student.id}: Results saved successfully:`,
-            res
-          );
+          student.loading = false;
+          toastr["success"](this.getMessage("SuccessMessage"), "Success");
         })
         .catch((err) => {
-          // Handle error
+          student.loading = false;
+          if (err.response && err.response.status === 400) {
+            toastr.error("You can only save the Exam score if at least one of the CA scores is filled.");
+          } else {
+            toastr.error("An error occurred while saving the results.");
+          }
         })
         .finally(() => {
-          //   this.loading = false;
           student.loading = false;
         });
     },
@@ -232,7 +200,7 @@ export default {
 
           this.students = this.allocation.students.map((student) => ({
             ...student,
-            ca_details: JSON.parse(JSON.stringify(this.caType)),
+            ca_details: student.ca_details ? student.ca_details : JSON.parse(JSON.stringify(this.caType)),
             loading: false,
           }));
 
@@ -243,10 +211,6 @@ export default {
           this.caScoreErrors = new Array(this.allocation.students.length)
             .fill([])
             .map(() => new Array(this.caType.length).fill(false));
-          this.examScores = new Array(this.allocation.students.length).fill("");
-          this.examScoreErrors = new Array(
-            this.allocation.students.length
-          ).fill(false);
 
           this.$emit("input-scores", response.data);
         })
@@ -255,34 +219,43 @@ export default {
         });
     },
 
-    validateScore(studentIndex, caIndex) {
-      this.caScores[studentIndex][caIndex] = this.caScores[studentIndex][caIndex].replace(/[^0-9.]/g, "");
-      const parsedValue = parseFloat(this.caScores[studentIndex][caIndex]);
+    validateScore(studentIndex, caIndex, ind, value) {
+      value = value.replace(/[^0-9.]/g, "");
 
-      if (isNaN(parsedValue) || parsedValue < 0 || parsedValue > 10) {
+      const maxScore = Number(this.caType[caIndex].entities[ind].max_score);
+      if (value > maxScore) {
         this.caScoreErrors[studentIndex][caIndex] = true;
-        this.caScores[studentIndex][caIndex] = "";
-      } else {
+        this.students[studentIndex]['ca_details'][caIndex]['entities'][ind]['score'] = "";
+      }else {
         this.caScoreErrors[studentIndex][caIndex] = false;
       }
+
     },
 
-    validateExamScore(studentIndex) {
-      this.examScores[studentIndex] = this.examScores[studentIndex].replace(
-        /[^0-9.]/g,
-        ""
-      );
-      const parsedValue = parseFloat(this.examScores[studentIndex]);
 
-      if (isNaN(parsedValue) || parsedValue < 0 || parsedValue > 70) {
+    validateExamScore(studentIndex, value) {
+      value = value.replace(/[^0-9.]/g, "");
+
+      this.students[studentIndex]['examScores'] = value;
+
+      const examMaxScore = parseFloat(this.settings.exam_max_score);
+      this.examScores[studentIndex] = value;
+
+      if (value === "") {
+        this.examScoreErrors[studentIndex] = false;
+        return;
+      }
+
+      const parsedValue = parseFloat(value);
+
+      if (isNaN(parsedValue) || parsedValue < 0 || parsedValue > examMaxScore) {
         this.examScoreErrors[studentIndex] = true;
-        this.examScores[studentIndex] = "";
+        this.students[studentIndex]['examScores'] = "";
       } else {
         this.examScoreErrors[studentIndex] = false;
       }
     },
 
-    
 
     closeMe() {
       this.my_modal.hide("input-score");
@@ -297,9 +270,18 @@ export default {
   mounted: function () {
     this.getCaConfig();
     this.students = this.allocation.students;
+
+    this.students.forEach((student, index) => {
+      student.ca_details = JSON.parse(student.ca_details)
+    });
+    // this.students.forEach((student, index) => {
+    //   student.ca_details = student.ca_details
+    // });
   },
-  computed: {},
+  computed: {
+
+  },
 };
 </script>
-  <style scoped>
-</style>
+<style scoped></style>
+

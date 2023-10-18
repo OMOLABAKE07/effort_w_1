@@ -1,59 +1,36 @@
 <template>
   <div>
-    <VueElementLoading
-      :active="loading"
-      spinner="line-scale"
-      color="var(--primary)"
-    />
+    <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
     <div class="col-sm-12 mt-2">
       <!-- <stats :statistics="stats" :key="componentKey"/> -->
     </div>
     <div class="card-hover-shadow-2x mb-3 card">
       <div class="card-header-tab card-header">
-        <div
-          class="card-header-title font-size-lg text-capitalize font-weight-normal"
-        >
-          <i
-            class="header-icon pe-7s-cloud-upload icon-gradient bg-amy-crisp"
-          ></i>
+        <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
+          <i class="header-icon pe-7s-cloud-upload icon-gradient bg-amy-crisp"></i>
           Upload Results
         </div>
         <div class="btn-actions-pane-right actions-icon-btn">
-          <div
-            v-if="
-              settings &&
-              settings.result_upload_choice == 'combined_subject' &&
-              filter.sessTermId &&
-              filter.classDescId &&
-              filter.progId &&
-              userHasPermission('result.admin.upload.score')
-            "
-          >
-            <button
-              class="btn btn-info"
-              @click="$bvModal.show('download-combined-subject')"
-            >
+          <div v-if="settings &&
+            settings.result_upload_choice == 'combined_subject' &&
+            filter.sessTermId &&
+            filter.classDescId &&
+            filter.progId &&
+            userHasPermission('result.admin.upload.score')
+            ">
+            <button class="btn btn-info" @click="$bvModal.show('download-combined-subject')">
               Download Bulk
             </button>
-            <button
-              class="btn btn-success ml-2"
-              @click="$bvModal.show('upload-combined-subject')"
-            >
+            <button class="btn btn-success ml-2" @click="$bvModal.show('upload-combined-subject')">
               Upload Bulk
             </button>
           </div>
-          <div
-            v-if="
-              filter.sessTermId &&
-              filter.classDescId &&
-              filter.progId &&
-              userHasPermission('result.admin.setup')
-            "
-          >
-            <button
-              class="btn btn-warning text-white ml-2"
-              @click="submitAllSubjectScores"
-            >
+          <div v-if="filter.sessTermId &&
+            filter.classDescId &&
+            filter.progId &&
+            userHasPermission('result.admin.setup')
+            ">
+            <button class="btn btn-warning text-white ml-2" @click="submitAllSubjectScores">
               Submit All Scores
             </button>
           </div>
@@ -61,10 +38,7 @@
       </div>
 
       <div class="card-body">
-        <div
-          v-if="duplicates.length"
-          class="alert alert-danger alert-dismissible fade show"
-        >
+        <div v-if="duplicates.length" class="alert alert-danger alert-dismissible fade show">
           <button type="button" class="close" data-dismiss="alert">
             &times;
           </button>
@@ -84,9 +58,7 @@
               install on your PC, you can also use the Open source WPS for
               result sheet download and Editing click the button below to
               download the latest WPS
-              <a href="https://www.wps.com"
-                ><button class="btn btn-primary ml-2">Download</button></a
-              >
+              <a href="https://www.wps.com"><button class="btn btn-primary ml-2">Download</button></a>
             </div>
           </div>
           <div class="col-md-3 mb-3">
@@ -94,17 +66,10 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Session-Term</span>
               </div>
-              <select
-                class="form-control custom-select"
-                v-model="filter.sessTermId"
-                @change="getSubjectTeacherAllocation()"
-              >
+              <select class="form-control custom-select" v-model="filter.sessTermId"
+                @change="getSubjectTeacherAllocation()">
                 <option value="">-- Select Term --</option>
-                <option
-                  v-for="ses_term in sesTermAll"
-                  :key="ses_term.id"
-                  :value="ses_term.id"
-                >
+                <option v-for="ses_term in sesTermAll" :key="ses_term.id" :value="ses_term.id">
                   {{
                     ses_term.session.sesname + " - " + ses_term.term.term_name
                   }}
@@ -117,20 +82,12 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Programme</span>
               </div>
-              <select
-                class="form-control custom-select"
-                v-model="filter.progId"
-                @change="
-                  getClasses();
-                  searchSubjectAllocation();
-                "
-              >
+              <select class="form-control custom-select" v-model="filter.progId" @change="
+                getClasses();
+              searchSubjectAllocation();
+              ">
                 <option value="">-- Select Programme --</option>
-                <option
-                  v-for="prog in programmes"
-                  :key="prog.id"
-                  :value="prog.id"
-                >
+                <option v-for="prog in programmes" :key="prog.id" :value="prog.id">
                   {{ prog.prog_name }}
                 </option>
               </select>
@@ -144,20 +101,13 @@
                 </span>
                 <span class="input-group-text" v-else>Class</span>
               </div>
-              <select
-                class="form-control custom-select"
-                v-model="filter.classDescId"
-                @change="
-                  getSubject();
-                  searchSubjectAllocation();
-                "
-              >
+              <select class="form-control custom-select" v-model="filter.classDescId" @change="
+                getSubject();
+              searchSubjectAllocation();
+              ">
                 <option value="">-- Select Class --</option>
-                <option
-                  v-for="class_desc in class_descriptions"
-                  :key="class_desc.class_description_id"
-                  :value="class_desc.class_description_id"
-                >
+                <option v-for="class_desc in class_descriptions" :key="class_desc.class_description_id"
+                  :value="class_desc.class_description_id">
                   {{ class_desc.className }}
                 </option>
               </select>
@@ -171,30 +121,17 @@
                 </span>
                 <span class="input-group-text" v-else>Subject</span>
               </div>
-              <select
-                class="form-control custom-select"
-                v-model="filter.subjectId"
-                @change="searchSubjectAllocation"
-              >
+              <select class="form-control custom-select" v-model="filter.subjectId" @change="searchSubjectAllocation">
                 <option value="">-- Select Subject --</option>
-                <option
-                  v-for="subj in subjects"
-                  :key="subj.subject_id"
-                  :value="subj.subject_id"
-                >
+                <option v-for="subj in subjects" :key="subj.subject_id" :value="subj.subject_id">
                   {{ subj.subject_name }}
                 </option>
               </select>
             </div>
           </div>
         </div>
-        <div
-          class="scroll-area-lg"
-          v-if="allocations.length && this.filter.progId != ''"
-        >
-          <table
-            class="table table-sm table-striped table-bordered table-hover table-responsive-sm"
-          >
+        <div class="scroll-area-lg" v-if="allocations.length && this.filter.progId != ''">
+          <table class="table table-sm table-striped table-bordered table-hover table-responsive-sm">
             <thead>
               <tr>
                 <th width="3%">#</th>
@@ -212,10 +149,7 @@
               </tr>
             </thead>
             <tbody>
-              <tr
-                v-for="(allocation, index) in allocations"
-                :key="allocation.id"
-              >
+              <tr v-for="(allocation, index) in allocations" :key="allocation.id">
                 <td>
                   {{ index + 1 }}
                 </td>
@@ -241,55 +175,37 @@
                   {{ allocation.exam_upload_count }}
                 </td>
                 <td>
-                  <span v-if="allocation.teacher_submit == 'yes'" class="ml-2"
-                    >✔️</span
-                  >
+                  <span v-if="allocation.teacher_submit == 'yes'" class="ml-2">✔️</span>
                 </td>
                 <td>
-                  <div
-                    class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                  >
-                    <b-dropdown
-                      toggle-class="btn-icon btn-icon-only"
-                      variant="link"
-                      right
-                    >
+                  <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
+                    <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
                       <span slot="button-content">
                         <font-awesome-icon icon="th" />
                       </span>
-                      <div
-                        v-if="
-                          userHasPermission('result.admin.score.download') &&
-                          allocation.exam_upload_count < allocation.total_reg
-                        "
-                      >
+                      <div v-if="userHasPermission('result.admin.score.download') &&
+                        allocation.exam_upload_count < allocation.total_reg
+                        ">
+                        <button type="button" tabindex="0" class="dropdown-item" @click="
+                          $bvModal.show('download-result');
+                        setCurrentAllocation(allocation);
+                        ">
+                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                          <span>Download Score Sheet</span>
+                        </button>
+                      </div>
+                      <div v-if="userHasPermission('result.admin.score.download') &&
+                          allocation.exam_upload_count < allocation.total_reg">
                         <button
                           type="button"
                           tabindex="0"
                           class="dropdown-item"
-                          @click="
-                            $bvModal.show('download-result');
-                            setCurrentAllocation(allocation);
-                          "
+                          @click="setCurrentAllocation(allocation);downloadCAExamExcel()"
                         >
-                          <i
-                            class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                          ></i>
-                          <span>Download Score Sheet</span>
+                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                          <span>CA/Exam Scoresheet</span>
                         </button>
                       </div>
-                      <!-- <div v-if="userHasPermission('result.admin.score.download') &&
-                                allocation.exam_upload_count < allocation.total_reg">
-                              <button
-                                type="button"
-                                tabindex="0"
-                                class="dropdown-item"
-                                @click="$bvModal.show('download-ca-exam-result'); setCurrentAllocation(allocation)"
-                              >
-                                <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
-                                <span>CA/Exam Scoresheet</span>
-                              </button>
-                            </div> -->
                       <div
                         v-if="
                           userHasPermission('result.admin.upload.score') &&
@@ -311,63 +227,58 @@
                           <span>Upload Scores</span>
                         </button>
                       </div>
-                      <!-- <div>
-                              <button
-                                type="button"
-                                tabindex="0"
-                                class="dropdown-item"
-                                @click="$bvModal.show('input-score'); setAllocation(allocation)"
-                              >
-                                <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
-                                <span>Input Scores</span>
-                              </button>
-                            </div> -->
-                      <div
-                        v-if="
-                          userHasPermission('result.admin.view.score') &&
-                          allocation.result.length
-                        "
-                      >
-                        <button
-                          type="button"
-                          tabindex="0"
-                          class="dropdown-item"
-                        >
-                          <i
-                            class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                          ></i>
-                          <a
-                            target="_blank"
-                            style="width: 100% !important"
-                            :href="
-                              '/result/admin/view/' +
-                              allocation.id +
-                              '/' +
-                              allocation.session_term_id
-                            "
-                            class="profile"
-                            >View Score Sheet</a
-                          >
-                        </button>
-                      </div>
                       <div
                         v-if="
                           userHasPermission('result.admin.upload.score') &&
-                          allocation.result.length &&
-                          (allocation.spa_approval == null ||
-                            (allocation.spa_approval != null &&
-                              allocation.spa_approval.spa_publish == 'no'))
+                          allocation.exam_upload_count < allocation.total_reg
                         "
                       >
                         <button
                           type="button"
                           tabindex="0"
                           class="dropdown-item"
-                          @click="deleteScores(allocation)"
+                          @click="
+                            $bvModal.show('upload-ca-exam');
+                            setCurrentAllocation(allocation);
+                          "
                         >
                           <i
                             class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
                           ></i>
+                          <span>Upload CA & Exam Scores</span>
+                        </button>
+                      </div>
+                      <div>
+                        <button
+                          type="button"
+                          tabindex="0"
+                          class="dropdown-item"
+                          @click="$bvModal.show('input-score'); setAllocation(allocation)"
+                        >
+                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                          <span>Input Scores</span>
+                        </button>
+                      </div>
+                      <div v-if="userHasPermission('result.admin.view.score') &&
+                        allocation.result.length
+                        ">
+                        <button type="button" tabindex="0" class="dropdown-item">
+                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                          <a target="_blank" style="width: 100% !important" :href="'/result/admin/view/' +
+                            allocation.id +
+                            '/' +
+                            allocation.session_term_id
+                            " class="profile">View Score Sheet</a>
+                        </button>
+                      </div>
+                      <div v-if="userHasPermission('result.admin.upload.score') &&
+                        allocation.result.length &&
+                        (allocation.spa_approval == null ||
+                          (allocation.spa_approval != null &&
+                            allocation.spa_approval.spa_publish == 'no'))
+                        ">
+                        <button type="button" tabindex="0" class="dropdown-item" @click="deleteScores(allocation)">
+                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>Purge Scores</span>
                         </button>
                       </div>
@@ -378,18 +289,12 @@
             </tbody>
           </table>
         </div>
-        <div
-          class="alert alert-info text-center"
-          v-if="this.filter.progId != '' && allocations.length == 0"
-        >
+        <div class="alert alert-info text-center" v-if="this.filter.progId != '' && allocations.length == 0">
           <h5>
             Teacher not allocated for selected filters for this Session and Term
           </h5>
         </div>
-        <div
-          class="alert alert-info text-center"
-          v-if="this.filter.progId == ''"
-        >
+        <div class="alert alert-info text-center" v-if="this.filter.progId == ''">
           <h5>Select a Programme to view Allocations</h5>
         </div>
       </div>
@@ -397,106 +302,61 @@
     <!-- </div> -->
 
     <!-- Download Result Template Modal  -->
-    <b-modal
-      v-if="userHasPermission('result.admin.score.download')"
-      id="download-result"
-      hide-footer
-      :title="
-        'Download Sample for ' +
-        currentAllocation.subject_name +
-        ' (' +
-        currentAllocation.className +
-        ')'
-      "
-    >
-      <download-sample
-        :my_modal="this.$bvModal"
-        :currentAllocation="currentAllocation"
-      />
+    <b-modal v-if="userHasPermission('result.admin.score.download')" id="download-result" hide-footer :title="'Download Sample for ' +
+      currentAllocation.subject_name +
+      ' (' +
+      currentAllocation.className +
+      ')'
+      ">
+      <download-sample :my_modal="this.$bvModal" :currentAllocation="currentAllocation" />
     </b-modal>
 
     <!-- Download Result Template Modal  -->
-    <b-modal
-      v-if="userHasPermission('result.admin.score.download')"
-      id="download-combined-subject"
-      hide-footer
-      :title="
-        'Download Sample for ' + allocations[0].className + ' Combined Subjects'
-      "
-    >
+    <b-modal v-if="userHasPermission('result.admin.score.download')" id="download-combined-subject" hide-footer :title="'Download Sample for ' + allocations[0].className + ' Combined Subjects'
+      ">
       <combined_subject :my_modal="this.$bvModal" :allocation="allocations" />
     </b-modal>
 
-    <!-- Download Result Template Modal  -->
-    <b-modal
-      v-if="userHasPermission('result.admin.score.download')"
-      id="download-ca-exam-result"
-      hide-footer
-      :title="
-        'Download CA & Exam sample for ' +
-        currentAllocation.subject_name +
-        ' (' +
-        currentAllocation.className +
-        ')'
-      "
-    >
-      <combined_ca_exam :my_modal="this.$bvModal" :allocation="allocations" />
-    </b-modal>
-
     <!-- Upload New Result Modal  -->
-    <b-modal
-      v-if="userHasPermission('result.admin.upload.score')"
-      id="upload-result"
-      hide-footer
-      :title="
-        'Upload Result for ' +
-        currentAllocation.subject_name +
-        ' (' +
-        currentAllocation.className +
-        ')'
-      "
-    >
-      <upload-result
-        :my_modal="this.$bvModal"
-        :currentAllocation="currentAllocation"
-        @result-uploaded="showUploaded"
-      />
+    <b-modal v-if="userHasPermission('result.admin.upload.score')" id="upload-result" hide-footer :title="'Upload Result for ' +
+      currentAllocation.subject_name +
+      ' (' +
+      currentAllocation.className +
+      ')'
+      ">
+      <upload-result :my_modal="this.$bvModal" :currentAllocation="currentAllocation" @result-uploaded="showUploaded" />
     </b-modal>
 
     <!-- Upload New Input Score Modal  -->
-    <b-modal
-      size="xl"
-      id="input-score"
-      hide-footer
-      :title="
-        'Input Score for ' +
-        allocation.subject_name +
-        ' (' +
-        allocation.className +
-        ')'
-      "
-    >
-      <input-score
-        :my_modal="this.$bvModal"
-        :filter="filter"
-        :allocation="allocation"
-        @input-scores="showUploaded"
-      />
+    <b-modal size="xl" id="input-score" hide-footer :title="'Input Score for ' +
+      allocation.subject_name +
+      ' (' +
+      allocation.className +
+      ')'
+      ">
+      <input-score :my_modal="this.$bvModal" :filter="filter" :allocation="allocation" @input-scores="showUploaded" />
+    </b-modal>
+
+    <!-- Upload New Result Modal  -->
+    <b-modal v-if="userHasPermission('result.admin.upload.score')" id="upload-combined-subject" hide-footer :title="'Upload Result for ' + allocations[0].className + ' Combined Subjects'
+      ">
+      <upload-combined :my_modal="this.$bvModal" :allocation="allocations" @combined-result-uploaded="showUploaded" />
     </b-modal>
 
     <!-- Upload New Result Modal  -->
     <b-modal
       v-if="userHasPermission('result.admin.upload.score')"
-      id="upload-combined-subject"
+      id="upload-ca-exam"
       hide-footer
       :title="
-        'Upload Result for ' + allocations[0].className + ' Combined Subjects'
+        'Upload CA and Exam Result for ' + allocations[0].className + ' ' + currentAllocation.subject_name
       "
     >
-      <upload-combined
+      <upload-ca-exam
         :my_modal="this.$bvModal"
-        :allocation="allocations"
-        @combined-result-uploaded="showUploaded"
+        :allocation="currentAllocation"
+        :caType="caType"
+        @ca-exam-uploaded="showUploaded"
       />
     </b-modal>
   </div>
@@ -515,6 +375,7 @@ import InputScore from "./Input-score";
 import DownloadSample from "./Download-sample";
 import DownloadCombined from "./DownloadCombined";
 import UploadCombined from "./UploadCombined";
+import UploadCaExam from './UploadCaExam'
 import {
   faTrashAlt,
   faCheck,
@@ -525,7 +386,6 @@ import {
   faQrcode,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
-import DownloadCAExam from "./DownloadCAExam";
 
 library.add(
   faTrashAlt,
@@ -538,6 +398,9 @@ library.add(
 );
 
 export default {
+  props: {
+    
+  },
   components: {
     VuePerfectScrollbar,
     Pagination,
@@ -549,8 +412,8 @@ export default {
     "input-score": InputScore,
     "download-sample": DownloadSample,
     combined_subject: DownloadCombined,
-    combined_ca_exam: DownloadCAExam,
     "upload-combined": UploadCombined,
+    "upload-ca-exam": UploadCaExam
   },
   metaInfo() {
     return {
@@ -563,7 +426,7 @@ export default {
   layout: (h, page) => h(Main, [page]),
   data() {
     return {
-      loading: false,
+      loading: true,
       getSubjectLoading: false,
       getClassesLoading: false,
       sesTermAll: "",
@@ -859,6 +722,34 @@ export default {
         }
       });
     },
+    downloadCAExamExcel(){
+        axios({
+                url: this.$route('result.admin.upload.combined_ca_exam'),
+                method: 'post',
+                data: {
+                    progId: this.allocations[0].prog_id,
+                    classId: this.allocations[0].class_description_id,
+                    classname: this.allocations[0].className,
+                    progName: this.allocations[0].prog_name,
+                    data: this.currentAllocation,
+                    category: 'Combined CA & Exam',
+                    caData: this.caType,
+                    displayName: this.displayName,
+                    sessTerm: this.allocations[0].session_term_id,
+                    exam_max: this.settings.exam_max_score
+                },
+                responseType: 'blob',
+            }).then((response) => {
+                  var fileURL = window.URL.createObjectURL(new Blob([response.data]));
+                  var fileLink = document.createElement('a');
+
+                  fileLink.href = fileURL;
+                  fileLink.setAttribute('download', this.allocations[0].className + '_' + this.currentAllocation.subject_name + '_ca_and_exam_result.xlsx');
+                  document.body.appendChild(fileLink);
+
+                  fileLink.click();
+            });
+    },
     reloadData() {
       this.getAllTerm();
       this.getSubjectTeacherAllocation();
@@ -906,9 +797,11 @@ export default {
 .profile {
   color: #16181b !important;
 }
+
 .profile:hover {
   text-decoration: none !important;
 }
+
 .img {
   width: 40px;
   height: 40px;

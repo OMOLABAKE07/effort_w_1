@@ -162,7 +162,7 @@ class SubscriptionController extends Controller
             'term_id' => $request->term_id,
             'sub_school_id' => $this->subschid
         ])->first();
-       
+
         if ($checkSubscription) {
             return response()->json(['error' => 'Subscription creation failed as the term exists'], 409);
         } else {
@@ -752,13 +752,11 @@ class SubscriptionController extends Controller
 
         $id = $request->get('id');
 
-        $pub_key = env('AUTO_CREDIT_PRI_KEY', 'PRI_Key731629282358');
-        // $trans = SubscriptionTransaction::where('trans_id', $id)->first();
-        // $subscription = Subscription::where('id', $trans->subscription_id)->first();
+        $private_key = env('AUTO_CREDIT_PRI_KEY', 'PRI_Key731629282358');
 
-        $response = Http::withHeaders([
-            'Cache-Control' => 'no-cache'
-        ])->get(env('AUTO_CREDIT_URL2', 'https://live.autocredit.cc') . "/payments/$id?token=$pub_key");
+        $url = env('AUTO_CREDIT_URL2', 'https://live.autocredit.cc') . "/api/v1/payment/new/transactions/verify-transaction?private_key=$private_key&transaction_id=$id";
+
+        $response = Http::get($url);
 
         if ($response['status'] == 'success') {
             Subscription::join('subscription_transactions as st', 'subscriptions.id', 'st.subscription_id')
@@ -767,7 +765,7 @@ class SubscriptionController extends Controller
                 ]);
             SubscriptionTransaction::where('trans_bulk_id', $id)
                 ->update([
-                    'trans_status' => $response['data']['status'] == 'approved' ? 'APPROVED' : 'DECLINED'
+                    'trans_status' => $response['status'] == 'approved' ? 'APPROVED' : 'DECLINED'
                 ]);
 
             // $trans->trans_status = $response['data']['status'] == 'approved' ? 'APPROVED' : 'DECLINED';
@@ -914,7 +912,6 @@ class SubscriptionController extends Controller
         return true;
     }
 
-    //get subscription paid for
     public function activeSubscription()
     {
         $sub_school_id = Cookie::get('current_sub_school');
@@ -969,7 +966,7 @@ class SubscriptionController extends Controller
     public function subscription_account_details()
     {
         $tenant_email = tenant('admin_email');
-        $auto_credit_url = env('AUTO_CREDIT_URL2', 'https://creditpay.ng');
+        $auto_credit_url = env('AUTO_CREDIT_URL2', 'https://live-backend.creditpay.ng');
         $merchant_id = env('AUTO_CREDIT_MERCHANT_ID', 'MC884696');
 
         $response = Http::withHeaders([
@@ -981,8 +978,8 @@ class SubscriptionController extends Controller
             ->get($auto_credit_url . '/api/customer/' . $merchant_id . '/transactions/' . $tenant_email . '?api_token=$2y$10$Q2d4tKpHORo0fX7z5ZTVCeNs5DhzZefHMTI2e602QEbfpbB8V8uDy', []);
 
         $res = $response->json();
-        
-        if($res) {
+
+        if ($res) {
             return $res;
         } else {
             return response()->json([

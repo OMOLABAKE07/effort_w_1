@@ -25,8 +25,8 @@
 
     <VueElementLoading :active="SSLoading" spinner="line-scale" color="var(--primary)" />
     <div class="row justify-content-center">
-      <div class="col-md-12" v-if="subschid > 0 ">
-        <ManageSubscription :subSchoolId="subschid" v-if="userHasPermission('setup.app.subscription')"/>
+      <div class="col-md-12" v-if="subschid > 0">
+        <ManageSubscription :subSchoolId="subschid" v-if="userHasPermission('setup.app.subscription')" />
       </div>
     </div>
   </div>
@@ -56,24 +56,23 @@ export default {
     };
   },
   methods: {
-   getSubSchol(){
-        axios
-          .get(this.$route("app.sub-school", this.$cookies.get("current_sub_school")))
-          .then((res) => {
-              this.subschid = res.data.id
-              // this.subschName = res.data.name
-          })
-          .catch((err) => {
+    getSubSchol() {
+      axios
+        .get(this.$route("app.sub-school", this.$cookies.get("current_sub_school")))
+        .then((res) => {
+          this.subschid = res.data.id
+          // this.subschName = res.data.name
+        })
+        .catch((err) => {
           swal("Error", this.getMessage('failedMessage'), "error");
         })
     }
   },
   mounted: function () {
-  this.getSubSchol()
+    this.getSubSchol()
   },
   computed: {},
 };
 </script>
 
-<style scoped>
-</style>
+<style scoped></style>
