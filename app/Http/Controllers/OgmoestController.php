@@ -258,11 +258,12 @@ class OgmoestController extends Controller
 
     public function setWebhook(Request $request, $school_code)
     {
-        // return "https://ogsera.ogunstate.gov.ng/api/webhook/$school_code";
         $root = $request->root();
+        $ogsera_url =  config('ogsera.url');
+
         try {
-            $response = Http::post("https://ogsera.ogunstate.gov.ng/api/webhook/$school_code", [
-                'school_webhook' => $root . '/webhook'
+            $response = Http::post("$ogsera_url/api/webhook/$school_code", [
+                'school_webhook' => $root . '/ogsera/learners/process-webhook'
             ]);
             $api_response = $response->json();
             return $api_response;
@@ -273,78 +274,45 @@ class OgmoestController extends Controller
 
     public function processWebhook(Request $request)
     {
-        // return "https://ogsera.ogunstate.gov.ng/api/webhook/$school_code";
-        return $request->all();
+        $school_url = $request->getHost();
+        $school_abbrv = explode('.', $school_url)[0];
+        $tenant = tenant::find($school_abbrv);
+        tenancy()->initialize($tenant);
+        $data = $request->getContent();
 
-        // User::where('id', $request->app_uuid)->update([
-        //     'userid' => $request->learner_id,
-        //     'userid' => $request->learner_id,
-        // ]);
+        // $logFile = storage_path('logs/webhooksentdata.json');
+        // file_put_contents($logFile, $data . PHP_EOL, FILE_APPEND);
+
         // Assuming the response is in JSON format, you can decode it.
-        $webhookData = json_decode($request->getContent(), true);
+        $webhookData = json_decode($data, true);
 
         // Extract the necessary data from the response
         $learnerId = $webhookData['learner_id'];
-        $appUuid = $webhookData['app_uuid'];
-        $linStatus = $webhookData['lin_status'];
+        $appUuid = $webhookData['api_uuid'];
+        $linStatus = $webhookData['status'];
+
 
         // Update the student's record in the database based on the learner_id
-        $student = Student::where('learner_id', $learnerId)->first();
+        $student = Student::where('user_id', $appUuid)->first();
 
         if ($student) {
             // Update the student's status and other fields
-            $student->update([
-                'lin_status' => $linStatus,
-                'app_uuid' => $appUuid,
-            ]);
+            $student->learner_id = $learnerId;
+            $student->lin_status = $linStatus;
+
+            $student->save();
         } else {
             // Student not found in the database, handle this case accordingly
             return response()->json(['message' => 'Student not found'], 404);
         }
 
         // Return a response to acknowledge the update
-        return response()->json(['message' => 'Student record updated successfully']);
+        return response()->json(['message' => 'Student record updated successfully'], 200);
     }
 
     public function lin_generation_index(Request $request)
     {
-
-        $selectedStatus = $request->query('selectedStatus');
-        $search = $request->query('search');
-
-        $students = Student::whereNull('learner_id')
-            ->join('users', 'students.user_id', '=', 'users.id')
-            ->select('students.*', 'users.*');
-
-        if ($request->has('filters')) {
-            //todo: query for filters
-            if (!is_null($request->input('filters.search'))) {
-                $searchData = $request->input('filters.search');
-                $students->where(['users.lname', 'like', "%{$searchData}%"])
-                    ->orWhere(['users.fname', 'like', "%{$searchData}%"])
-                    ->orWhere(['users.mname', 'like', "%{$searchData}%"])
-                    ->orWhere(['users.email', 'like', "%{$searchData}%"])
-                    ->orWhere(['users.phone', 'like', "%{$searchData}%"])
-                    ->orWhere(['users.user_id', 'like', "%{$searchData}%"]);
-            }
-        }
-        // https://ogsera.ogunstate.gov.ng/api/lin_manager/request_lin
-
-
-        $students = $students->get();
-        $totalStudents = $students->count(); // Total students
-        $totalStudentsWithoutLIN = $students->whereNull('students.learner_id')->count(); // Total students without LIN
-        $totalStudentsWithLIN = $totalStudents - $totalStudentsWithoutLIN; // Total students with LIN
-        $totalStudentsWithRejectedLIN = $students->where('students.lin_status', '=', 'rejected')->count(); // Total students with rejected LIN
-
-        return Inertia::render('App/Ogsera/LinGeneration/Index.vue', compact(
-            'students',
-            'selectedStatus',
-            'totalStudents',
-            'totalStudentsWithoutLIN',
-            'totalStudentsWithLIN',
-            'totalStudentsWithRejectedLIN'
-        ));
+        return Inertia::render('App/Ogsera/LinGeneration/Index.vue');
     }
 
     public function get_lin_student(Request $request)
@@ -361,14 +329,12 @@ class OgmoestController extends Controller
                     $query->orWhere('users.lname', 'like', "%{$searchData}%")
                         ->orWhere('users.fname', 'like', "%{$searchData}%")
                         ->orWhere('users.mname', 'like', "%{$searchData}%")
-                        ->orWhere('users.email', 'like', "%{$searchData}%")
-                        ->orWhere('users.phone', 'like', "%{$searchData}%")
                         ->orWhere('users.user_id', 'like', "%{$searchData}%");
                 });
             }
             if (!is_null($request->input('filters.status'))) {
                 $searchData = $request->input('filters.status');
-                $students->where(['lin_status', 'like', "%{$searchData}%"]);
+                $students->where('lin_status', $searchData);
             }
         }
         return $students->get();
