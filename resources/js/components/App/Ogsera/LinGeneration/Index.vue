@@ -324,7 +324,6 @@ export default {
             this.loading = true
             axios.post(this.$route('ogsera.lin.get_student'), { filters })
                 .then(response => {
-                    // return console.log(response.data, 2345);
                     this.students = response.data;
                     this.form.students = this.students.data;
                 })
