@@ -1,5 +1,6 @@
 <?php
 
+use App\AnalyticsByMonth;
 use App\Events\SubscriptionSuccessful;
 use App\Month;
 use App\PaymentRevenueHead;
@@ -870,31 +871,18 @@ function studentAnalyticsReport ($session_term, $sub_sch_id = null)  {
 
     $subschid = $sub_sch_id ? $sub_sch_id : Cookie::get('current_sub_school');
     $studentDivisionCode = ['CRE' => 0, 'KG' => 0, 'NUR' => 0, 'PRY' => 0, 'JSS' => 0, 'SSS' => 0, 'all' => 0];
-    $currentYear = '2021';//date('Y');
+    $currentYear = 2021; //date('Y');
 
     $active_sess_term = $session_term;
     $subschool_details = SubSchool::where('id', $subschid)->first();
     $tenant_id = Tenant('id');
 
+    $saved_months = Month::all();
+
     //get students count
     $stdReg = StudentRegistration::join('programmes as p', 'p.id', 'student_registrations.programme_id')
         ->join('divisions as d', 'd.id', 'p.division_id')
         ->where('session_term_id', $session_term->id)->get()->toArray();
-
-    $montly_student_reg = StudentRegistration::join('programmes as p', 'p.id', 'student_registrations.programme_id')
-                            ->join('divisions as d', 'd.id', 'p.division_id')
-                            ->where('d.sub_school_id', $subschid)
-                            ->whereYear('student_registrations.created_at', $currentYear)
-                            ->select(DB::raw(
-                                "
-                                    MONTH(student_registrations.created_at) AS 'extracted_months',
-                                    COUNT(*) AS record_count
-                                "
-                            ))
-                            ->groupBy(['student_registrations.user_id', 'extracted_month'])
-                            ->get()->toArray();
-    dd($montly_student_reg);
-        
 
     $studentDivisionCode['all'] += count($stdReg);
 
@@ -932,34 +920,55 @@ function studentAnalyticsReport ($session_term, $sub_sch_id = null)  {
 
     DB::beginTransaction();
 
-    $school_analytic = SchoolAnalyticReport::firstOrNew([
-        'tenant_id' => $tenant_id,
-        'sub_school_name' => $subschool_details->sub_sch_name,
-        'sub_sch_type' => $subschool_details->sub_sch_type,
-        'session_id' => $active_sess_term->session_id,
-        'term_id' => $active_sess_term->term_id
-    ]);
-    $school_analytic->created_session = $first_session->session_id;
-    $school_analytic->student_total = $total_reg_students;
-    $school_analytic->male_students_total = $total_male_registered_students;
-    $school_analytic->female_students_total = $total_female_registered_students;
+        $school_analytic = SchoolAnalyticReport::firstOrNew([
+            'tenant_id' => $tenant_id,
+            'sub_school_name' => $subschool_details->sub_sch_name,
+            'sub_sch_type' => $subschool_details->sub_sch_type,
+            'session_id' => $active_sess_term->session_id,
+            'term_id' => $active_sess_term->term_id
+        ]);
+        $school_analytic->created_session = $first_session->session_id;
+        $school_analytic->student_total = $total_reg_students;
+        $school_analytic->male_students_total = $total_male_registered_students;
+        $school_analytic->female_students_total = $total_female_registered_students;
 
-    $school_analytic->save();
+        $school_analytic->save();
 
-    $school_class_analytic = SchoolClassAnalysis::firstOrNew([
-        'tenant_id' => $tenant_id,
-        'user_type' => 'student',
-        'session_id' => $active_sess_term->session_id,
-        'sub_school_name' => $subschool_details->sub_sch_name,
-        'term_id' => $active_sess_term->term_id
-    ]);
-    $school_class_analytic->pre_pry = $studentDivisionCode['CRE'] + $studentDivisionCode['KG'] + $studentDivisionCode['NUR'];
-    $school_class_analytic->pry = $studentDivisionCode['PRY'];
-    $school_class_analytic->jss = $studentDivisionCode['JSS'];
-    $school_class_analytic->sss = $studentDivisionCode['SSS'];
-    $school_class_analytic->total_students = $studentDivisionCode['all'];
+        $school_class_analytic = SchoolClassAnalysis::firstOrNew([
+            'tenant_id' => $tenant_id,
+            'user_type' => 'student',
+            'session_id' => $active_sess_term->session_id,
+            'sub_school_name' => $subschool_details->sub_sch_name,
+            'term_id' => $active_sess_term->term_id
+        ]);
+        $school_class_analytic->pre_pry = $studentDivisionCode['CRE'] + $studentDivisionCode['KG'] + $studentDivisionCode['NUR'];
+        $school_class_analytic->pry = $studentDivisionCode['PRY'];
+        $school_class_analytic->jss = $studentDivisionCode['JSS'];
+        $school_class_analytic->sss = $studentDivisionCode['SSS'];
+        $school_class_analytic->total_students = $studentDivisionCode['all'];
 
-    $school_class_analytic->save();
+        $school_class_analytic->save();
+
+        foreach($saved_months as $month) {
+            $monthly_student_reg = Student::join('student_registrations', 'student_registrations.user_id', 'students.user_id')
+                                    // ->join('programmes as p', 'p.id', 'student_registrations.programme_id')
+                                    // ->join('divisions as d', 'd.id', 'p.division_id')
+                                    // ->where('d.sub_school_id', $subschid)
+                                    ->whereYear('students.created_at', $currentYear)
+                                    ->whereMonth('students.created_at', $month->id)
+                                    ->groupBy('students.user_id')
+                                    ->get()->toArray();
+
+            $monthly_analytic = AnalyticsByMonth::firstOrNew([
+                'tenant_id' => $tenant_id,
+                'user_type' => 'student',
+                'year' => $currentYear,
+                'month_id' => $month->id
+            ]);
+            $monthly_analytic->total_count = count($monthly_student_reg);
+
+            $monthly_analytic->save();
+        }
 
     DB::commit();
 }
@@ -969,8 +978,9 @@ function teacherAnalyticsReport($session_term, $sub_sch_id = null)
     $subschid = $sub_sch_id ? $sub_sch_id : Cookie::get('current_sub_school');
     $active_sess_term = $session_term;
     $subschool_details = SubSchool::where('id', $subschid)->first();
-    $currentYear = date('Y');
+    $currentYear = 2021; //date('Y');
     $tenant_id = Tenant('id');
+    $saved_months = Month::all();
 
     $teacherDivisionCode = ['CRE' => 0, 'KG' => 0, 'NUR' => 0, 'PRY' => 0, 'JSS' => 0, 'SSS' => 0, 'all' => 0];
     $adminDivisionCode = ['CRE' => 0, 'KG' => 0, 'NUR' => 0, 'PRY' => 0, 'JSS' => 0, 'SSS' => 0, 'all' => 0];
@@ -1027,50 +1037,66 @@ function teacherAnalyticsReport($session_term, $sub_sch_id = null)
     $first_session = SessionTerm::where('id', $first_std_reg->session_term_id)->first();
 
     DB::beginTransaction();
-    $school_analytic = SchoolAnalyticReport::firstOrNew([
-        'tenant_id' => $tenant_id,
-        'sub_school_name' => $subschool_details->sub_sch_name,
-        'sub_sch_type' => $subschool_details->sub_sch_type,
-        'session_id' => $active_sess_term->session_id,
-        'term_id' => $active_sess_term->term_id
-    ]);
-    $school_analytic->created_session = $first_session->session_id;
-    $school_analytic->teacher_total = $teacher_total;
-    $school_analytic->admin_total = $admin_total;
-    $school_analytic->male_teachers_total = $male_teachers_total;
-    $school_analytic->female_teachers_total = $female_teachers_total;
+        $school_analytic = SchoolAnalyticReport::firstOrNew([
+            'tenant_id' => $tenant_id,
+            'sub_school_name' => $subschool_details->sub_sch_name,
+            'sub_sch_type' => $subschool_details->sub_sch_type,
+            'session_id' => $active_sess_term->session_id,
+            'term_id' => $active_sess_term->term_id
+        ]);
+        $school_analytic->created_session = $first_session->session_id;
+        $school_analytic->teacher_total = $teacher_total;
+        $school_analytic->admin_total = $admin_total;
+        $school_analytic->male_teachers_total = $male_teachers_total;
+        $school_analytic->female_teachers_total = $female_teachers_total;
 
-    $school_analytic->save();
+        $school_analytic->save();
 
-    $school_class_analytic = SchoolClassAnalysis::firstOrNew([
-        'tenant_id' => $tenant_id,
-        'user_type' => 'teacher',
-        'session_id' => $active_sess_term->session_id,
-        'sub_school_name' => $subschool_details->sub_sch_name,
-        'term_id' => $active_sess_term->term_id
-    ]);
-    $school_class_analytic->pre_pry = $teacherDivisionCode['CRE'] + $teacherDivisionCode['KG'] + $teacherDivisionCode['NUR'];
-    $school_class_analytic->pry = $teacherDivisionCode['PRY'];
-    $school_class_analytic->jss = $teacherDivisionCode['JSS'];
-    $school_class_analytic->sss = $teacherDivisionCode['SSS'];
-    $school_class_analytic->total_students = $teacherDivisionCode['all'];
+        $school_class_analytic = SchoolClassAnalysis::firstOrNew([
+            'tenant_id' => $tenant_id,
+            'user_type' => 'teacher',
+            'session_id' => $active_sess_term->session_id,
+            'sub_school_name' => $subschool_details->sub_sch_name,
+            'term_id' => $active_sess_term->term_id
+        ]);
+        $school_class_analytic->pre_pry = $teacherDivisionCode['CRE'] + $teacherDivisionCode['KG'] + $teacherDivisionCode['NUR'];
+        $school_class_analytic->pry = $teacherDivisionCode['PRY'];
+        $school_class_analytic->jss = $teacherDivisionCode['JSS'];
+        $school_class_analytic->sss = $teacherDivisionCode['SSS'];
+        $school_class_analytic->total_students = $teacherDivisionCode['all'];
 
-    $school_class_analytic->save();
+        $school_class_analytic->save();
 
-    $school_class_analytic = SchoolClassAnalysis::firstOrNew([
-        'tenant_id' => $tenant_id,
-        'user_type' => 'admin',
-        'session_id' => $active_sess_term->session_id,
-        'sub_school_name' => $subschool_details->sub_sch_name,
-        'term_id' => $active_sess_term->term_id
-    ]);
-    $school_class_analytic->pre_pry = $adminDivisionCode['CRE'] + $adminDivisionCode['KG'] + $adminDivisionCode['NUR'];
-    $school_class_analytic->pry = $adminDivisionCode['PRY'];
-    $school_class_analytic->jss = $adminDivisionCode['JSS'];
-    $school_class_analytic->sss = $adminDivisionCode['SSS'];
-    $school_class_analytic->total_students = $adminDivisionCode['all'];
+        $school_class_analytic = SchoolClassAnalysis::firstOrNew([
+            'tenant_id' => $tenant_id,
+            'user_type' => 'admin',
+            'session_id' => $active_sess_term->session_id,
+            'sub_school_name' => $subschool_details->sub_sch_name,
+            'term_id' => $active_sess_term->term_id
+        ]);
+        $school_class_analytic->pre_pry = $adminDivisionCode['CRE'] + $adminDivisionCode['KG'] + $adminDivisionCode['NUR'];
+        $school_class_analytic->pry = $adminDivisionCode['PRY'];
+        $school_class_analytic->jss = $adminDivisionCode['JSS'];
+        $school_class_analytic->sss = $adminDivisionCode['SSS'];
+        $school_class_analytic->total_students = $adminDivisionCode['all'];
 
-    $school_class_analytic->save();
+        $school_class_analytic->save();
+
+        foreach($saved_months as $month) {
+            $monthly_staff_count = Staff::whereYear('created_at', $currentYear)
+                                    ->whereMonth('created_at', $month->id)
+                                    ->get()->toArray();
+
+            $monthly_analytic = AnalyticsByMonth::firstOrNew([
+                'tenant_id' => $tenant_id,
+                'user_type' => 'staff',
+                'year' => $currentYear,
+                'month_id' => $month->id
+            ]);
+            $monthly_analytic->total_count = count($monthly_staff_count);
+
+            $monthly_analytic->save();
+        }
 
     DB::commit();
 }
@@ -1080,7 +1106,7 @@ function parentAnalyticsreport($session_term, $sub_sch_id = null)
     $subschid = $sub_sch_id ? $sub_sch_id : Cookie::get('current_sub_school');
     $active_sess_term = $session_term;
     $subschool_details = SubSchool::where('id', $subschid)->first();
-    $currentYear = date('Y');
+    $currentYear = 2021; //date('Y');
     $tenant_id = Tenant('id');
 
     $parentDivisionCode = ['CRE' => 0, 'KG' => 0, 'NUR' => 0, 'PRY' => 0, 'JSS' => 0, 'SSS' => 0, 'all' => 0];

@@ -440,7 +440,7 @@ Route::prefix('/agent')->name('agent.')->namespace('Agent')->group(function () {
 
         Route::get('/pay_cash_subscription', [PayCashSubscriptionController::class, 'pay_cash_index'])->name('pay_cash_subscription');
         Route::post('/pay_cash_subscription/create', [PayCashSubscriptionController::class, 'create_pay_cash_transaction'])->name('create_pay_cash_subscription');
-        Route::get('/get_pay_cash_transaction', [PayCashSubscriptionController::class, 'get_pay_cash_transaction'])->name('get_pay_cash_transaction');
+        Route::post('/get_pay_cash_transaction', [PayCashSubscriptionController::class, 'get_pay_cash_transaction'])->name('get_pay_cash_transaction');
         Route::post('/pay_cash_subscription/edit', [PayCashSubscriptionController::class, 'edit_pay_cash_transaction'])->name('edit_pay_cash_subscription');
         Route::post('/pay_cash_subscription/delete', [PayCashSubscriptionController::class, 'delete_pay_cash_transaction'])->name('delete_pay_cash_subscription');
     });

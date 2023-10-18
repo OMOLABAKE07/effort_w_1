@@ -114,6 +114,12 @@ class MenuController extends Controller
                 'permission' => 'add_gateway'
             ],
             [
+                'title' => "Subscription Cash Payments",
+                'icon' => "pe-7s-cash",
+                'to' => "/agent/pay_cash_subscription",
+                'permission' => 'post_cash'
+            ],
+            [
                 'title' => 'PHET Simulation',
                 'icon' => 'pe-7s-keypad',
                 // 'to' => "/agent",
