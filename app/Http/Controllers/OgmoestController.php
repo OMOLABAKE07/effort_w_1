@@ -321,23 +321,35 @@ class OgmoestController extends Controller
             ->join('users', 'students.user_id', '=', 'users.id')
             ->select('students.*', 'users.*');
 
+        $totalStudentsQuery = Student::whereNull('learner_id');
+
         if ($request->has('filters')) {
             //todo: query for filters
             if (!is_null($request->input('filters.search'))) {
                 $searchData = $request->input('filters.search');
-                $students->where(function ($query) use ($searchData) {
+                $students = $students->where(function ($query) use ($searchData) {
                     $query->orWhere('users.lname', 'like', "%{$searchData}%")
                         ->orWhere('users.fname', 'like', "%{$searchData}%")
                         ->orWhere('users.mname', 'like', "%{$searchData}%")
                         ->orWhere('users.user_id', 'like', "%{$searchData}%");
                 });
             }
+
+
             if (!is_null($request->input('filters.status'))) {
                 $searchData = $request->input('filters.status');
-                $students->where('lin_status', $searchData);
+                $students = $students->where('lin_status', $searchData);
+                $totalStudentsQuery = $totalStudentsQuery->where('lin_status', $searchData);
             }
         }
-        return $students->get();
+
+        $totalStudents = $totalStudentsQuery->count();
+        return response()->json([
+            'total' => $totalStudents,
+            'data' => $students->get(),
+            'student_with_lin' => $students->where('lin_status', 'verified')->count(),
+            'student_without_lin' => $students->where('lin_status', 'pending')->count()
+        ]);
     }
 
     //  Teachers View Index
