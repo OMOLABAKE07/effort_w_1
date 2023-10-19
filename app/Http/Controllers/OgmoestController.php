@@ -317,27 +317,61 @@ class OgmoestController extends Controller
 
     public function get_lin_student(Request $request)
     {
-        $students = Student::whereNull('learner_id')
-            ->join('users', 'students.user_id', '=', 'users.id')
-            ->select('students.*', 'users.*');
+        // get current sub-school Id
+        $subschid = Cookie::get('current_sub_school');
+
+        $students = Student::join('student_registrations as sr', 'sr.user_id', '=', 'students.user_id')
+                    ->join('session_terms as st', 'st.id', '=', 'sr.session_term_id')
+                    ->join('users', 'students.user_id', '=', 'users.id')
+                    ->select('students.*', 'users.fname', 'users.lname', 'users.mname', 'users.user_id', 'users.image')
+                    ->groupBy('students.user_id')
+                    ->where(['st.sub_school_id' => $subschid, 'students.status' => 'student'])
+                    ->orderBy('users.lname', 'ASC')
+                    ->orderBy('users.fname', 'ASC');
+                    //2020K240380001
 
         if ($request->has('filters')) {
             //todo: query for filters
             if (!is_null($request->input('filters.search'))) {
                 $searchData = $request->input('filters.search');
-                $students->where(function ($query) use ($searchData) {
+                $students = $students->where(function ($query) use ($searchData) {
                     $query->orWhere('users.lname', 'like', "%{$searchData}%")
                         ->orWhere('users.fname', 'like', "%{$searchData}%")
                         ->orWhere('users.mname', 'like', "%{$searchData}%")
                         ->orWhere('users.user_id', 'like', "%{$searchData}%");
                 });
             }
+
+
             if (!is_null($request->input('filters.status'))) {
                 $searchData = $request->input('filters.status');
-                $students->where('lin_status', $searchData);
+                $students = $students->where('lin_status', $searchData);
             }
         }
-        return $students->get();
+
+        $totalStudents = count($students->get());
+        $totalStudentsWithoutLin = Student::join('student_registrations as sr', 'sr.user_id', '=', 'students.user_id')
+                                        ->join('session_terms as st', 'st.id', '=', 'sr.session_term_id')
+                                        ->join('users', 'students.user_id', '=', 'users.id')
+                                        ->select('students.*', 'users.fname', 'users.lname', 'users.mname', 'users.user_id', 'users.image')
+                                        ->groupBy('students.user_id')
+                                        ->where(['st.sub_school_id' => $subschid, 'students.status' => 'student'])
+                                        ->whereNull('students.learner_id')->get();
+
+        $totalStudentsWithLin = Student::join('student_registrations as sr', 'sr.user_id', '=', 'students.user_id')
+                                    ->join('session_terms as st', 'st.id', '=', 'sr.session_term_id')
+                                    ->join('users', 'students.user_id', '=', 'users.id')
+                                    ->select('students.*', 'users.fname', 'users.lname', 'users.mname', 'users.user_id', 'users.image')
+                                    ->groupBy('students.user_id')
+                                    ->where(['st.sub_school_id' => $subschid, 'students.status' => 'student'])
+                                    ->whereNotNull('students.learner_id')->get();
+
+        return response()->json([
+            'total' => $totalStudents,
+            'data' => $students->whereNull('students.learner_id')->get(),
+            'student_with_lin' => count($totalStudentsWithLin),
+            'student_without_lin' => count($totalStudentsWithoutLin)
+        ]);
     }
 
     //  Teachers View Index
@@ -608,7 +642,6 @@ class OgmoestController extends Controller
         if ($students) {
             activity()->log('Generated Learners ID for All Students');
         }
-
 
         return true;
     }
