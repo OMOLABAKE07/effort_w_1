@@ -15,7 +15,7 @@ function verifyAutocreditPayment($transref, $user_id)
 
   $private_key = TenantGateway::where('tenant_id', tenant('id'))->with('gateway')->first()->gateway_private_key;
 
-  $url = config('autocredit.url.creditpay') . "/api/v1/payment/new/transactions/verify-transaction?private_key=$private_key&transaction_id=$transref";
+  $url = env('AUTO_CREDIT_URL2') . "/api/v1/payment/new/transactions/verify-transaction?private_key=$private_key&transaction_id=$transref";
 
   $response = Http::get($url);
 
