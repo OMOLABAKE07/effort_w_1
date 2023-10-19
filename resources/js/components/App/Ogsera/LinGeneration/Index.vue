@@ -9,7 +9,54 @@
                 </ol>
             </nav>
             <div class="col-sm-12 mt-2">
-                <stats :statistics="stats" :key="componentKey" />
+                <!-- <stats :statistics="stats" :key="componentKey" /> -->
+                <div>
+                    <div class="row mb-4" style="border-bottom: 1px solid #dddddd !important">
+                        <div class="col-md-3">
+                            <div class="card mb-3 widget-content">
+                                <div class="widget-content-wrapper">
+                                    <div class="widget-content-left">
+                                        <div class="widget-heading">Total Students</div>
+                                    </div>
+                                    <div class="widget-content-right">
+                                        <div class="widget-numbers text-success">
+                                            <span>{{ students && students.total }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card mb-3 widget-content">
+                                <div class="widget-content-wrapper">
+                                    <div class="widget-content-left">
+                                        <div class="widget-heading">Total Students</div>
+                                        <!-- <div class="widget-subheading">{{ 2 }}</div> -->
+                                    </div>
+                                    <div class="widget-content-right">
+                                        <div class="widget-numbers text-success">
+                                            <span>{{ students && students.student_with_lin }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card mb-3 widget-content">
+                                <div class="widget-content-wrapper">
+                                    <div class="widget-content-left">
+                                        <div class="widget-heading">Total Students</div>
+                                    </div>
+                                    <div class="widget-content-right">
+                                        <div class="widget-numbers text-success">
+                                            <span>{{ students && students.student_without_lin }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
             <div class="row">
 
@@ -49,25 +96,28 @@
                                 <div class="input-group-prepend">
                                     <span class="input-group-text">Search Students</span>
                                 </div>
-                                <input type="text" @keyup.enter="getStudentsStatus()" v-model="filters.search"
-                                    class="form-control" placeholder="Name, Student ID, email or Phone Number" />
+                                <input type="text" v-model="filter.search" class="form-control"
+                                    placeholder="Name or Student ID" />
 
                             </div>
                         </div>
                         <div class="col-md-3 mb-3">
                             <div class="input-group">
                                 <div class="input-group-prepend">
-                                    <span class="input-group-text">status</span>
+                                    <span class="input-group-text">Name Verification status</span>
                                 </div>
-                                <select class="form-control custom-select" v-model="filters.status"
-                                    @change="filteredStudents">
-                                    <option value="">-- Select Status -- </option>
+                                <select class="form-control custom-select" v-model="filter.status">
+                                    <option value="">-- All -- </option>
                                     <option value="verified">Verified</option>
                                     <option value="pending">Pending</option>
                                     <option value="declined">Declined</option>
                                 </select>
                             </div>
-
+                        </div>
+                        <div>
+                            <button class="btn btn-alternate" @click="searchData">
+                                Filter
+                            </button>
                         </div>
                         <div class="ml-sm-3 ml-md-auto mr-3">
                             <button class="btn btn-success" @click="setwebhook">
@@ -92,64 +142,74 @@
                                 <tr>
                                     <th width="5%">#</th>
                                     <th width="40%">Learners Detail</th>
-                                    <th width="25%">Learners Identification No</th>
+                                    <!-- <th width="25%">Learners Identification No</th> -->
                                     <th width="15%">Name Verification Status</th>
-                                    <th width="15%">Status</th>
+                                    <!-- <th width="15%">Status</th> -->
                                 </tr>
                             </thead>
                             <tbody>
+                                <template v-if="(students && students.data).length > 0">
+                                    <tr v-for="(reg_std, index) in  (students && students.data)" :key="reg_std.id">
+                                        <td>
+                                            {{ index + 1 }}
+                                        </td>
 
-                                <tr v-for="(reg_std, index) in  students" :key="reg_std.id">
-                                    <td>
-                                        {{ index + 1 }}
-                                    </td>
-
-                                    <td>
-                                        <div class="img float-left mr-2">
-                                            <a href="" target="_blank"><img class="img-fluid rounded-circle"
-                                                    :src="reg_std.image" alt="Student Image" /></a>
-                                        </div>
-                                        <div class="float-left details">
-                                            <p style="margin-bottom: 2px !important">{{ reg_std.user_fname }}</p>
-                                            <p style="margin-bottom: 2px !important">{{ reg_std.user_lname }}</p>
-                                            <p style="font-size: 12px !important; margin-bottom: 1px !important">
-                                                {{ reg_std.lname + " " + reg_std.fname + " " + reg_std.mname + " " }}
-                                            </p>
-                                            <div class="text-bold badge  badge-danger">
-                                                {{ reg_std.user_id }}
+                                        <td>
+                                            <div class="img float-left mr-2">
+                                                <a href="" target="_blank"><img class="img-fluid rounded-circle"
+                                                        :src="reg_std.image" alt="Student Image" /></a>
                                             </div>
+                                            <div class="float-left details">
+                                                <p style="margin-bottom: 2px !important">{{ reg_std.user_fname }}</p>
+                                                <p style="margin-bottom: 2px !important">{{ reg_std.user_lname }}</p>
+                                                <p style="font-size: 12px !important; margin-bottom: 1px !important">
+                                                    {{ reg_std.lname + " " + reg_std.fname + " " + reg_std.mname + " " }}
+                                                </p>
+                                                <div class="text-bold badge  badge-danger">
+                                                    {{ reg_std.user_id }}
+                                                </div>
 
-                                        </div>
-                                    </td>
-                                    <td>
-                                        {{ reg_std.learner_id }}
-                                    </td>
+                                            </div>
+                                        </td>
+                                        <!-- <td>
+                                            {{ reg_std.learner_id }}
+                                        </td> -->
 
-                                    <td>
-                                        <div class="mb-2 mr-2 badge badge-pill badge-success" :class="{
-                                            'badge-success': reg_std.name_verification_status == 'verified',
-                                            'badge-warning': reg_std.name_verification_status == 'pending',
-                                            'badge-danger': reg_std.name_verification_status == 'declined'
-                                        }">
-                                            {{ reg_std.name_verification_status }}
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="mb-2 mr-2 badge badge-pill badge-success" :class="{
-                                            'badge-success': reg_std.lin_status == 'verified',
-                                            'badge-warning': reg_std.lin_status == 'pending',
-                                            'badge-danger': reg_std.lin_status == 'declined'
-                                        }">
-                                            {{ reg_std.lin_status }}
-                                        </div>
-                                    </td>
-                                    <td class="'text-center'" v-if="reg_std.sync_status == 'yes'" width="7%">
-                                        <button class="btn btn-alternate btn-sm"
-                                            @click="filterSynced(reg_std.id); $bvModal.show('select-class')">
-                                            Re-sync
-                                        </button>
-                                    </td>
-                                </tr>
+                                        <td>
+                                            <div class="mb-2 mr-2 badge badge-pill badge-success" :class="{
+                                                'badge-success': reg_std.name_verification_status == 'verified',
+                                                'badge-warning': reg_std.name_verification_status == 'pending',
+                                                'badge-danger': reg_std.name_verification_status == 'declined'
+                                            }">
+                                                {{ reg_std.name_verification_status }}
+                                            </div>
+                                        </td>
+                                        <!-- <td>
+                                            <div class="mb-2 mr-2 badge badge-pill badge-success" :class="{
+                                                'badge-success': reg_std.lin_status == 'verified',
+                                                'badge-warning': reg_std.lin_status == 'pending',
+                                                'badge-danger': reg_std.lin_status == 'declined'
+                                            }">
+                                                {{ reg_std.lin_status }}
+                                            </div>
+                                        </td> -->
+                                        <td class="'text-center'" v-if="reg_std.sync_status == 'yes'" width="7%">
+                                            <button class="btn btn-alternate btn-sm"
+                                                @click="filterSynced(reg_std.id); $bvModal.show('select-class')">
+                                                Re-sync
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </template>
+                                <template v-else>
+                                    <tr>
+                                        <td colspan="3">
+                                            <div class="alert alert-info text-center">
+                                                <h5>No Record found</h5>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </template>
 
                             </tbody>
                         </table>
@@ -192,12 +252,6 @@ library.add(faTrashAlt, faCheck, faAngleDown, faAngleUp, faTh, faCalendarAlt);
 
 export default {
     name: "OgseraRegisteredStudents",
-    props: {
-        totalStudents: Number,
-        totalStudentsWithoutLIN: Number,
-        totalStudentsWithLIN: Number,
-        totalStudentsWithRejectedLIN: Number,
-    },
     components: {
         PageTitle,
         // Pagination,
@@ -213,7 +267,6 @@ export default {
     layout: (h, page) => h(Main, [page]),
     data() {
         return {
-
             students: [],
             heading: "OGSERA Registered Students",
             subheading: "Sync registered students to OGSERA",
@@ -230,17 +283,13 @@ export default {
             currentStudent: {},
             currentPg: false,
             stats: {},
-            filter: {},
+            filter: {
+                search: '',
+                status: ''
+            },
             componentKey: 0,
             statistics: {},
-            stats: [
-                { heading: "Total Students", user_type: "", value: this.totalStudents },
-                { heading: "Total Students without LIN", user_type: "", value: this.totalStudentsWithoutLIN },
-                { heading: "Total Students with LIN", user_type: "", value: this.totalStudentsWithLIN },
-                { heading: "Total Students with Rejected LIN", user_type: "", value: this.totalStudentsWithRejectedLIN },
 
-            ],
-            subscriptionStatus: {},
             unsyncedClasses: {},
             unsyncedStaff: {},
             session_term: '',
@@ -252,7 +301,6 @@ export default {
             selectedStatus: '',
             search: '',
             totalStudentsData: 0,
-            filters: {},
             form: { "sch_code": this.$page.tenant.school_code, "students": null }
         }
     },
@@ -270,25 +318,22 @@ export default {
                 });
         },
         searchData() {
-            this.filter.search = this.search;
-            this.$page.students.filter((student) => {
-
-                return student.fname.toLowerCase().match(this.search.toLowerCase());
-            });
-
+            this.getStudentsStatus(this.filter)
         },
-        getStudentsStatus() {
-            axios.post(this.$route('ogsera.lin.get_student'), { filters: this.filters })
+        getStudentsStatus(filters = null) {
+            this.loading = true
+            axios.post(this.$route('ogsera.lin.get_student'), { filters })
                 .then(response => {
                     this.students = response.data;
-                    this.form.students = this.students;
+                    this.form.students = this.students.data;
                 })
                 .catch(error => {
                     console.error('Error fetching student data:', error);
-                });
+                })
+                .finally(() => this.loading = false);
         },
+
         requestLin(st) {
-            // return console.log(this.form.students);
             const modifiedArray = this.form.students.map(obj => ({
                 "fname": obj.fname,
                 "mname": obj.mname,
@@ -370,31 +415,11 @@ export default {
     },
     mounted: function () {
         this.getStudentsStatus()
-
-        axios
-            .get(this.$route('check_status'))
-            .then((res) => {
-                if (res.data.enable_sync_button == "yes")
-                    this.showButton = true;
-                else this.showButton = false;
-            })
-            .catch((err) => {
-            })
-            .finally(() => {
-                this.loading = false;
-            });
-        this.getSchoolCode()
-
     },
 
 
     computed: {
-        filteredStudents() {
-            this.$page.students.filter((student) => {
-                return student.fname.toLowerCase().match(this.search.toLowerCase());
-            });
 
-        },
     },
 
 
