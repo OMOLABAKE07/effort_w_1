@@ -348,7 +348,7 @@
 
                                     <li><i class='bx bxl-gmail
                     bx-border-circle mail mr-2'></i>
-                                        <a href="mailto:enquiry@edutams.net" style="font-size: 19px; color: white; text-decoration:none;">enquiry@edutams.net</a>
+                                        <a href="mailto:enquiry@edutams.net" style="font-size: 19px; color: white !important; text-decoration:none;">enquiry@edutams.net</a>
                                     </li>
                                 </div>
                             </ul>
