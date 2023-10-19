@@ -91,22 +91,23 @@ class WebController extends Controller
         ];
 
         // tenancy()->end();
-        $states = State::where('id','!=', 27)->get();
+        $states = State::where('id', '!=', 27)->get();
 
         $url = url()->current();
         // return view('web.index', compact('states', 'schools', 'users'));
-        
+
         // return view('web.welcome', compact('states', 'schools', 'users'));
         if (in_array($url, ['https://edutams.net', 'http://tams_basic.test', 'http://mysaas.test', 'http://tamsbasic.com/', 'http://edutams.test'])) {
             return view('web.index', compact('states', 'schools', 'users'));
-        }else {
+        } else {
             $agent = Agent::without('tenants')->where('org_title', 'OGMOEST')->first();
             // dd($agent);
             return Inertia::render('App/Ogsera/Index', ['agent' => $agent ?? []]);
         }
     }
 
-    public function index2() {
+    public function index2()
+    {
         return view('web.index');
     }
 
@@ -236,7 +237,7 @@ class WebController extends Controller
     {
         $input = $request->input('seed');
         $tenants = Tenant::with('domains')->where('tenant_name', 'LIKE', '%' . $input . '%')
-                                        ->orWhere('id', 'LIKE', '%' . $input . '%')->limit(7)->get();
+            ->orWhere('id', 'LIKE', '%' . $input . '%')->limit(7)->get();
 
         if (count($tenants) > 0) {
             return response()->json(['status' => 1, 'result' => $tenants]);
@@ -390,10 +391,10 @@ class WebController extends Controller
 
     public function tenant_with_corrupt_db()
     {
-        $data= [];
+        $data = [];
         // $tenant = Tenant::all();
 
-        Tenant::chunk(100, function($tenant) {
+        Tenant::chunk(100, function ($tenant) {
             foreach ($tenant as $key => $t) { ///loop through all the schoools
                 try {
                     $tent = Tenant::findOrFail($t->id); // for each of the schoool create a new initialisation
@@ -401,17 +402,13 @@ class WebController extends Controller
                     $ct = Student::join('student_registrations', 'student_registrations.user_id', 'students.user_id')->where('student_registrations.session_term_id', 4)->count();
                     $data[$key]['domain'] = $t->id;
                     $data[$key]['tot'] = $ct;
-                   tenancy()->end(); //unset the database configuration to the initialized schoool
+                    tenancy()->end(); //unset the database configuration to the initialized schoool
                 } catch (\Throwable $th) {
                     tenancy()->end(); //unset the database configuration to the initialized schoool
                     // print_r($t);
                     dd($th);
                     //throw $th;
                 }
-
-
-
-
             }
         });
         dd($data);
@@ -420,9 +417,9 @@ class WebController extends Controller
     public function check_enable_button()
     {
 
-        $data=Session::where([
-            'is_current'=> 'yes',
-            'status'=> 'active',
+        $data = Session::where([
+            'is_current' => 'yes',
+            'status' => 'active',
         ])->first();
         return response($data);
     }
@@ -441,9 +438,8 @@ class WebController extends Controller
         ]));
 
         Mail::to('enquiry@edutams.net')
-                ->cc('sales@edutams.net')
-                ->bcc('support@edutams.net')
-                ->send(new EdutamsContactUsMail($requestData));
-
+            ->cc('sales@edutams.net')
+            ->bcc('support@edutams.net')
+            ->send(new EdutamsContactUsMail($requestData));
     }
 }

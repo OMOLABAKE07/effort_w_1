@@ -490,7 +490,7 @@
             $scope.getLga = function(lg) {
                 $http.get('/lgas/state/' + lg).then(function(response) {
                     $scope.lgas = response.data;
-                    $scope.lgas = $scope.lgas.filter(el=>el.id !=27)
+                    $scope.lgas = $scope.lgas.filter(el => el.id != 27)
                 }).catch(function(error) {
                     // console.log(error);
                 })
