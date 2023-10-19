@@ -9,7 +9,56 @@
                 </ol>
             </nav>
             <div class="col-sm-12 mt-2">
-                <stats :statistics="stats" :key="componentKey" />
+                <!-- <stats :statistics="stats" :key="componentKey" /> -->
+                <div>
+                    <div class="row mb-4" style="border-bottom: 1px solid #dddddd !important">
+                        <div class="col-md-3">
+                            <div class="card mb-3 widget-content">
+                                <div class="widget-content-wrapper">
+                                    <div class="widget-content-left">
+                                        <div class="widget-heading">Total</div>
+                                        <div class="widget-subheading">Students</div>
+                                    </div>
+                                    <div class="widget-content-right">
+                                        <div class="widget-numbers text-success">
+                                            <span>{{ students && students.total }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card mb-3 widget-content">
+                                <div class="widget-content-wrapper">
+                                    <div class="widget-content-left">
+                                        <div class="widget-heading">Total</div>
+                                        <div class="widget-subheading">Students with LIN</div>
+                                    </div>
+                                    <div class="widget-content-right">
+                                        <div class="widget-numbers text-success">
+                                            <span>{{ students && students.student_with_lin }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card mb-3 widget-content">
+                                <div class="widget-content-wrapper">
+                                    <div class="widget-content-left">
+                                        <div class="widget-heading">Total</div>
+                                        <div class="widget-subheading">Students without LIN</div>
+                                    </div>
+                                    <div class="widget-content-right">
+                                        <div class="widget-numbers text-success">
+                                            <span>{{ students && students.student_without_lin }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
             <div class="row">
 
@@ -50,7 +99,7 @@
                                     <span class="input-group-text">Search Students</span>
                                 </div>
                                 <input type="text" v-model="filter.search" class="form-control"
-                                    placeholder="Name, Student ID, email or Phone Number" />
+                                    placeholder="Name or Student ID" />
 
                             </div>
                         </div>
@@ -59,8 +108,7 @@
                                 <div class="input-group-prepend">
                                     <span class="input-group-text">Name Verification status</span>
                                 </div>
-                                <select class="form-control custom-select" v-model="filter.status"
-                                    @change="filteredStudents">
+                                <select class="form-control custom-select" v-model="filter.status">
                                     <option value="">-- All -- </option>
                                     <option value="verified">Verified</option>
                                     <option value="pending">Pending</option>
@@ -102,8 +150,8 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <template v-if="students.length > 0">
-                                    <tr v-for="(reg_std, index) in  students" :key="reg_std.id">
+                                <template v-if="(students && students.data).length > 0">
+                                    <tr v-for="(reg_std, index) in (students && students.data)" :key="reg_std.id">
                                         <td>
                                             {{ index + 1 }}
                                         </td>
@@ -243,12 +291,7 @@ export default {
             },
             componentKey: 0,
             statistics: {},
-            stats: [
-                { heading: "Total Students", user_type: "", value: 0 },
-                { heading: "Total Students with LIN", user_type: "", value: 0 },
-                { heading: "Total Students without LIN", user_type: "", value: 0 },
-                // { heading: "Total Students with Rejected LIN", user_type: "", value: 0 },
-            ],
+
             unsyncedClasses: {},
             unsyncedStaff: {},
             session_term: '',
@@ -284,23 +327,15 @@ export default {
             axios.post(this.$route('ogsera.lin.get_student'), { filters })
                 .then(response => {
                     this.students = response.data;
-                    this.updateStats();
-                    this.form.students = this.students;
+                    this.form.students = this.students.data;
                 })
                 .catch(error => {
                     console.error('Error fetching student data:', error);
                 })
                 .finally(() => this.loading = false);
         },
-        updateStats() {
-            // Update the stats array with the actual counts
-            this.stats[0].value = this.students.length;
-            this.stats[1].value = this.students.filter(student => student.lin_status === 'verified').length;
-            this.stats[2].value = this.students.filter(student => student.lin_status === 'pending').length;
-            this.stats[3].value = this.students.filter(student => student.lin_status === 'declined').length;
-        },
+
         requestLin(st) {
-            // return console.log(this.form.students);
             const modifiedArray = this.form.students.map(obj => ({
                 "fname": obj.fname,
                 "mname": obj.mname,
@@ -386,15 +421,7 @@ export default {
 
 
     computed: {
-        totalStudentsWithLIN() {
-            return this.students ? this.students.filter(student => student.lin_status === 'verified').length : 0;
-        },
-        totalStudentsWithoutLIN() {
-            return this.students ? this.students.filter(student => student.lin_status === 'pending').length : 0;
-        },
-        // totalStudentsWithRejectedLIN() {
-        //     return this.students ? this.students.filter(student => student.lin_status === 'declined').length : 0;
-        // },
+
     },
 
 
