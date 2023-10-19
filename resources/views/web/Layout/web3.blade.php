@@ -361,7 +361,7 @@
                             <ul class="sales" style="padding: 0px;">
                                 <li>
                                     <h5 style="display:inline;" class=" mb-0">Location:</h5>
-                                    <p style="display:inline; ">(Headquarters)</p>
+                                    <p style="display:inline; font-size: 15px; ">(Headquarters)</p>
                                 </li>
                                 <div class="address">
 
@@ -383,7 +383,7 @@
                                     </li>
 
                                     <h5 class="mb-0" style="display:inline;">Location:</h5>
-                                    <p style="display:inline;">(Abeokuta Branch)</p>
+                                    <p style="display:inline; font-size: 15px;">(Abeokuta Branch)</p>
 
                                     <div class="address">
 
