@@ -16,7 +16,8 @@
                             <div class="card mb-3 widget-content">
                                 <div class="widget-content-wrapper">
                                     <div class="widget-content-left">
-                                        <div class="widget-heading">Total Students</div>
+                                        <div class="widget-heading">Total</div>
+                                        <div class="widget-subheading">Students</div>
                                     </div>
                                     <div class="widget-content-right">
                                         <div class="widget-numbers text-success">
@@ -30,8 +31,8 @@
                             <div class="card mb-3 widget-content">
                                 <div class="widget-content-wrapper">
                                     <div class="widget-content-left">
-                                        <div class="widget-heading">Total Students</div>
-                                        <!-- <div class="widget-subheading">{{ 2 }}</div> -->
+                                        <div class="widget-heading">Total</div>
+                                        <div class="widget-subheading">Students with LIN</div>
                                     </div>
                                     <div class="widget-content-right">
                                         <div class="widget-numbers text-success">
@@ -45,7 +46,8 @@
                             <div class="card mb-3 widget-content">
                                 <div class="widget-content-wrapper">
                                     <div class="widget-content-left">
-                                        <div class="widget-heading">Total Students</div>
+                                        <div class="widget-heading">Total</div>
+                                        <div class="widget-subheading">Students without LIN</div>
                                     </div>
                                     <div class="widget-content-right">
                                         <div class="widget-numbers text-success">
@@ -149,7 +151,7 @@
                             </thead>
                             <tbody>
                                 <template v-if="(students && students.data).length > 0">
-                                    <tr v-for="(reg_std, index) in  (students && students.data)" :key="reg_std.id">
+                                    <tr v-for="(reg_std, index) in (students && students.data)" :key="reg_std.id">
                                         <td>
                                             {{ index + 1 }}
                                         </td>
