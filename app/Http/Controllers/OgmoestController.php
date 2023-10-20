@@ -239,16 +239,17 @@ class OgmoestController extends Controller
 
         $api_response = $response->json();
 
-
         activity()->log('requested lin for students');
         // if ($api_response['status'] === true) {
         try {
-            if ($api_response && count($api_response['data']['successful']) > 0) {
+            if ($api_response && isset($api_response['data']['successful']) && count($api_response['data']['successful']) > 0) {
                 foreach ($api_response['data']['successful'] as $created_students) {
                     Student::where('user_id', $created_students['api_uuid'])->update([
                         'name_verification_status' => 'verified'
                     ]);
                 }
+            } else if($api_response && isset($api_response['data']['error'])) {
+                throw new \Exception($api_response['data']['error']);
             }
             return response()->json(['status' => true, 'data' => $api_response], 200);
         } catch (\Throwable $th) {
@@ -317,11 +318,18 @@ class OgmoestController extends Controller
 
     public function get_lin_student(Request $request)
     {
-        $students = Student::whereNull('learner_id')
-            ->join('users', 'students.user_id', '=', 'users.id')
-            ->select('students.*', 'users.*');
+        // get current sub-school Id
+        $subschid = Cookie::get('current_sub_school');
 
-        $totalStudentsQuery = Student::whereNull('learner_id');
+        $students = Student::join('student_registrations as sr', 'sr.user_id', '=', 'students.user_id')
+                    ->join('session_terms as st', 'st.id', '=', 'sr.session_term_id')
+                    ->join('users', 'students.user_id', '=', 'users.id')
+                    ->select('students.*', 'users.fname', 'users.lname', 'users.mname', 'users.user_id', 
+                            'users.image', 'users.sex', 'users.dob', 'users.id as id', 'users.lga_id')
+                    ->groupBy('students.user_id')
+                    ->where(['st.sub_school_id' => $subschid, 'students.status' => 'student'])
+                    ->orderBy('users.lname', 'ASC')
+                    ->orderBy('users.fname', 'ASC');
 
         if ($request->has('filters')) {
             //todo: query for filters
@@ -339,16 +347,38 @@ class OgmoestController extends Controller
             if (!is_null($request->input('filters.status'))) {
                 $searchData = $request->input('filters.status');
                 $students = $students->where('lin_status', $searchData);
-                $totalStudentsQuery = $totalStudentsQuery->where('lin_status', $searchData);
             }
         }
 
-        $totalStudents = $totalStudentsQuery->count();
+        $totalStudents = Student::join('student_registrations as sr', 'sr.user_id', '=', 'students.user_id')
+                                        ->join('session_terms as st', 'st.id', '=', 'sr.session_term_id')
+                                        ->join('users', 'students.user_id', '=', 'users.id')
+                                        ->select('students.*', 'users.fname', 'users.lname', 'users.mname', 'users.user_id', 'users.image')
+                                        ->groupBy('students.user_id')
+                                        ->where(['st.sub_school_id' => $subschid, 'students.status' => 'student'])
+                                        ->get();
+                                        
+        $totalStudentsWithoutLin = Student::join('student_registrations as sr', 'sr.user_id', '=', 'students.user_id')
+                                        ->join('session_terms as st', 'st.id', '=', 'sr.session_term_id')
+                                        ->join('users', 'students.user_id', '=', 'users.id')
+                                        ->select('students.*', 'users.fname', 'users.lname', 'users.mname', 'users.user_id', 'users.image')
+                                        ->groupBy('students.user_id')
+                                        ->where(['st.sub_school_id' => $subschid, 'students.status' => 'student'])
+                                        ->whereNull('students.learner_id')->get();
+
+        $totalStudentsWithLin = Student::join('student_registrations as sr', 'sr.user_id', '=', 'students.user_id')
+                                    ->join('session_terms as st', 'st.id', '=', 'sr.session_term_id')
+                                    ->join('users', 'students.user_id', '=', 'users.id')
+                                    ->select('students.*', 'users.fname', 'users.lname', 'users.mname', 'users.user_id', 'users.image')
+                                    ->groupBy('students.user_id')
+                                    ->where(['st.sub_school_id' => $subschid, 'students.status' => 'student'])
+                                    ->whereNotNull('students.learner_id')->get();
+
         return response()->json([
-            'total' => $totalStudents,
-            'data' => $students->get(),
-            'student_with_lin' => $students->where('lin_status', 'verified')->count(),
-            'student_without_lin' => $students->where('lin_status', 'pending')->count()
+            'total' => count($totalStudents),
+            'data' => $students->whereNull('students.learner_id')->get(),
+            'student_with_lin' => count($totalStudentsWithLin),
+            'student_without_lin' => count($totalStudentsWithoutLin)
         ]);
     }
 
@@ -620,7 +650,6 @@ class OgmoestController extends Controller
         if ($students) {
             activity()->log('Generated Learners ID for All Students');
         }
-
 
         return true;
     }

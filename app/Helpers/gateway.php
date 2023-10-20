@@ -17,9 +17,10 @@ function verifyAutocreditPayment($transref, $user_id)
 
   $url = env('AUTO_CREDIT_URL2') . "/api/v1/payment/new/transactions/verify-transaction?private_key=$private_key&transaction_id=$transref";
 
-  $response = Http::get($url);
-
-  if ($response['status'] == 'success') {
+  $res = Http::get($url);
+  $response = $res->json();
+  
+  if ($response['status'] == true) {
     $data = [
       'user_id' => $user_id,
       'transref' => $transref,
@@ -27,7 +28,7 @@ function verifyAutocreditPayment($transref, $user_id)
       'resp_desc' => $response['data']['orderid'],
       'pan' => $response['data']['orderid'],
       'raw_response' => json_encode($response['data']),
-      'status' => $response['data']['status'] == 'approved' ? 'APPROVED' : 'DECLINED',
+      'status' => strtolower($response['data']['status']) == 'approved' ? 'APPROVED' : 'DECLINED',
       'trans_date' => $response['data']['date_paid'],
       // 'amount_paid' => $result['data']['payment']['chargedAmount'],
     ];
