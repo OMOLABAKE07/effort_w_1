@@ -871,7 +871,7 @@ function studentAnalyticsReport ($session_term, $sub_sch_id = null)  {
 
     $subschid = $sub_sch_id ? $sub_sch_id : Cookie::get('current_sub_school');
     $studentDivisionCode = ['CRE' => 0, 'KG' => 0, 'NUR' => 0, 'PRY' => 0, 'JSS' => 0, 'SSS' => 0, 'all' => 0];
-    $currentYear = 2021; //date('Y');
+    $currentYear = date('Y');
 
     $active_sess_term = $session_term;
     $subschool_details = SubSchool::where('id', $subschid)->first();
@@ -978,7 +978,7 @@ function teacherAnalyticsReport($session_term, $sub_sch_id = null)
     $subschid = $sub_sch_id ? $sub_sch_id : Cookie::get('current_sub_school');
     $active_sess_term = $session_term;
     $subschool_details = SubSchool::where('id', $subschid)->first();
-    $currentYear = 2021; //date('Y');
+    $currentYear = date('Y');
     $tenant_id = Tenant('id');
     $saved_months = Month::all();
 
@@ -1106,7 +1106,7 @@ function parentAnalyticsreport($session_term, $sub_sch_id = null)
     $subschid = $sub_sch_id ? $sub_sch_id : Cookie::get('current_sub_school');
     $active_sess_term = $session_term;
     $subschool_details = SubSchool::where('id', $subschid)->first();
-    $currentYear = 2021; //date('Y');
+    $currentYear = date('Y');
     $tenant_id = Tenant('id');
 
     $parentDivisionCode = ['CRE' => 0, 'KG' => 0, 'NUR' => 0, 'PRY' => 0, 'JSS' => 0, 'SSS' => 0, 'all' => 0];
