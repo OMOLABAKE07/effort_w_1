@@ -324,7 +324,8 @@ class OgmoestController extends Controller
         $students = Student::join('student_registrations as sr', 'sr.user_id', '=', 'students.user_id')
                     ->join('session_terms as st', 'st.id', '=', 'sr.session_term_id')
                     ->join('users', 'students.user_id', '=', 'users.id')
-                    ->select('students.*', 'users.fname', 'users.lname', 'users.mname', 'users.user_id', 'users.image')
+                    ->select('students.*', 'users.fname', 'users.lname', 'users.mname', 'users.user_id', 
+                            'users.image', 'users.sex', 'users.dob', 'users.id as id', 'users.lga_id')
                     ->groupBy('students.user_id')
                     ->where(['st.sub_school_id' => $subschid, 'students.status' => 'student'])
                     ->orderBy('users.lname', 'ASC')
