@@ -329,7 +329,6 @@ class OgmoestController extends Controller
                     ->where(['st.sub_school_id' => $subschid, 'students.status' => 'student'])
                     ->orderBy('users.lname', 'ASC')
                     ->orderBy('users.fname', 'ASC');
-                    //2020K240380001
 
         if ($request->has('filters')) {
             //todo: query for filters
