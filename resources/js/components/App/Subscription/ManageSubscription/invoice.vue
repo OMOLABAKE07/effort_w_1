@@ -28,13 +28,15 @@
                     <th class="baby">AMOUNT (&#8358;)</th>
                 </tr>
                 <tr>
-                    <td class="td1"><b>EDUTAMS school portal  ({{ subscription.my_plans.display_name }} {{ subscription.my_plans.plan.data | getLimit }} Students)
-                        <br> Subscription Fee ({{subscription.sessions.sesname}} {{subscription.terms.term_name}})</b>
+                    <td class="td1"><b>EDUTAMS school portal ({{ subscription.my_plans.display_name }} {{
+                        subscription.my_plans.plan.data | getLimit }} Students)
+                            <br> Subscription Fee ({{ subscription.sessions.sesname }} {{ subscription.terms.term_name }})</b>
                     </td>
-                    <td class="td1">{{subscription.amount | toNumber}}</td>
+                    <td class="td1">{{ subscription.amount | toNumber }}</td>
                     <td class="td1">1</td>
-                    <td class="td1">{{(subscription.amount * subscription.discount) / 100 | toNumber}}</td>
-                    <td class="td1">{{(subscription.amount - (subscription.amount * subscription.discount) / 100) | toNumber}} </td>
+                    <td class="td1">{{ (subscription.amount * subscription.discount) / 100 | toNumber }}</td>
+                    <td class="td1">{{ (subscription.amount - (subscription.amount * subscription.discount) / 100) |
+                        toNumber }} </td>
                     <!-- <td class="td1">{{subscription.amount - subscription.discount | toNumber}} </td> -->
                 </tr>
                 <tr>
@@ -60,31 +62,31 @@
             </table>
             <hr>
             <div class="row">
-                    <div class="col-6 col-sm-6 mt-2 md-2">
-                        <img src="images/tams@2x.png" alt="image" width="30%">
-                    </div>
-                    <div class="col-6 col-sm-6">
-                        <table  style="width: 100%;" >
-                            <tbody>
-                                <tr>
-                                    <th>SUBTOTAL</th>
-                                    <td class=" float-right">&#8358; {{subtotal | toNumber}}</td>
-                                </tr>
-                                <tr>
-                                    <th>TRANSACTION CHARGE</th>
-                                    <td class=" float-right">&#8358; {{charge}}.00</td>
-                                </tr>
-                                <tr class="baby">
-                                    <th>TOTAL</th>
-                                    <td class=" float-right">&#8358; {{total| toNumber}}</td>
-                                </tr>
-                                <!-- <tr class="baby">
+                <div class="col-6 col-sm-6 mt-2 md-2">
+                    <img src="images/tams@2x.png" alt="image" width="30%">
+                </div>
+                <div class="col-6 col-sm-6">
+                    <table style="width: 100%;">
+                        <tbody>
+                            <tr>
+                                <th>SUBTOTAL</th>
+                                <td class=" float-right">&#8358; {{ subtotal | toNumber }}</td>
+                            </tr>
+                            <tr>
+                                <th>TRANSACTION CHARGE</th>
+                                <td class=" float-right">&#8358; {{ charge }}.00</td>
+                            </tr>
+                            <tr class="baby">
+                                <th>TOTAL</th>
+                                <td class=" float-right">&#8358; {{ total | toNumber }}</td>
+                            </tr>
+                            <!-- <tr class="baby">
                                     <th>BALANCE DUE</th>
                                     <td class=" float-right">&#8358; {{subscription.amount - subscription.discount + 500 | toNumber}}</td>
                                 </tr> -->
-                            </tbody>
+                        </tbody>
                     </table>
-                    </div>
+                </div>
             </div>
         </vue-easy-print>
         <div class="text-center mt-5">
@@ -97,42 +99,42 @@ import PrintHeader from '@/components/App/Academic/PrintHeaderInfo';
 import vueEasyPrint from "vue-easy-print";
 
 export default {
-    components:{
-        "print-header" : PrintHeader,
-        'vue-easy-print' : vueEasyPrint,
+    components: {
+        "print-header": PrintHeader,
+        'vue-easy-print': vueEasyPrint,
     },
-  props: {
-    my_modal: Object,
-    subscription: Object
-  },
-   filters: {
-    getLimit(value) {
-      var limit = JSON.parse(value);
-      return limit.students_limit;
+    props: {
+        my_modal: Object,
+        subscription: Object
     },
-    toNumber(value) {
-      return Number(value).toLocaleString();
+    filters: {
+        getLimit(value) {
+            var limit = JSON.parse(value);
+            return limit.students_limit;
+        },
+        toNumber(value) {
+            return Number(value).toLocaleString();
+        },
     },
-  },
-  data(){
-      return{
-          subtotal:0,
-          charge:0,
-          total:0,
-      }
-  },
-  methods:{
-      calc(){
-          this.subtotal = this.subscription.amount - (this.subscription.amount * this.subscription.discount) / 100;
-          var charges = this.subtotal > 0 ? (this.subtotal / 100) + 100 : 0;
-          this.charge = charges > 500 ? 500: charges
-          this.total =  this.subtotal + this.charge;
-      },
-    printDemo(){
-        this.$refs.easyPrint.print();
+    data() {
+        return {
+            subtotal: 0,
+            charge: 0,
+            total: 0,
+        }
     },
-  },
-    mounted: function() {
+    methods: {
+        calc() {
+            this.subtotal = this.subscription.amount - (this.subscription.amount * this.subscription.discount) / 100;
+            var charges = this.subtotal > 0 ? (this.subtotal / 100) + 100 : 0;
+            this.charge = charges > 500 ? 500 : charges
+            this.total = this.subtotal + this.charge;
+        },
+        printDemo() {
+            this.$refs.easyPrint.print();
+        },
+    },
+    mounted: function () {
         this.calc();
         // console.log(this.subscription);
     },
@@ -140,20 +142,21 @@ export default {
 </script>
 
 <style scoped>
-    .baby{
+.baby {
     border-top: 1px solid black;
     border-bottom: 1px solid black;
     padding-top: 10px;
     padding-bottom: 10px;
-    }
-    .table1{
-    width: 100%;
-    }
-    .td1{
-    padding-top: 10px;
-    }
+}
 
-    .border{
-        border-top: 1px solid black;
-    }
-</style>
+.table1 {
+    width: 100%;
+}
+
+.td1 {
+    padding-top: 10px;
+}
+
+.border {
+    border-top: 1px solid black;
+}</style>

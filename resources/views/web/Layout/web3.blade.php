@@ -389,7 +389,6 @@
 
                                         <li>
                                             <p class="mb-1">
-                                                Abeokuta office address
 
                                                 DOTS ICT opposite centenary Hall, Ake Palace, Abeokuta.
                                             </p>
