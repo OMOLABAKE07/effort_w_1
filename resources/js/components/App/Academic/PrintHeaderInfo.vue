@@ -1,12 +1,14 @@
 <template>
   <div>
-      <center class=" text-center">
-         <span><img :src="subschool.image" width="80px" alt /></span>
-         <span>
-          <h3 style="text-transform:uppercase; font-weight:bold;">{{subschool.sub_sch_name}}</h3>
-          <p><b>Address:</b> {{subschool.sub_sch_address}}  <b>Phone:</b> {{subschool.sub_sch_phone}}</p>
-         </span>
-      </center> 
+    <center class=" text-center">
+      <div class="col-6 col-sm-6 mt-2 md-2">
+        <img src="images/tams@2x.png" alt="image" width="30%">
+      </div>
+      <span>
+        <h3 style="text-transform:uppercase; font-weight:bold;">{{ subschool.sub_sch_name }}</h3>
+        <p><b>Address:</b> {{ subschool.sub_sch_address }} <b>Phone:</b> {{ subschool.sub_sch_phone }}</p>
+      </span>
+    </center>
   </div>
 </template>
 
@@ -19,7 +21,7 @@ import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 library.add(faTh);
 
 export default {
-  props:{
+  props: {
   },
   components: {
     Main,
@@ -34,24 +36,23 @@ export default {
   }),
 
   methods: {
-      getSubSch() {
-        axios
+    getSubSch() {
+      axios
         .get(this.$route("app.current.sub-school"))
         .then((res) => {
-            this.subschool = res.data;
+          this.subschool = res.data;
         })
         .catch((err) => {
-            // swal("Error", "Unable to fetch Local Govt Data ", "error");
+          // swal("Error", "Unable to fetch Local Govt Data ", "error");
         })
         .finally(() => {
-            // this.getLgaLoading = false;
+          // this.getLgaLoading = false;
         });
-      }
+    }
   },
   created() {
-     this.getSubSch();
+    this.getSubSch();
   }
 };
 </script>
-<style scoped>
-</style>
+<style scoped></style>

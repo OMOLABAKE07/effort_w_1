@@ -122,9 +122,9 @@
                             </button>
                         </div>
                         <div class="ml-sm-3 ml-md-auto mr-3">
-                            <button class="btn btn-success" @click="setwebhook">
+                            <!-- <button class="btn btn-success" @click="setwebhook">
                                 Set Webhook
-                            </button>
+                            </button> -->
                             <button class="btn btn-success" @click="requestLin">
                                 Request LIN
                             </button>
@@ -146,7 +146,7 @@
                                     <th width="40%">Learners Detail</th>
                                     <!-- <th width="25%">Learners Identification No</th> -->
                                     <th width="15%">Name Verification Status</th>
-                                    <!-- <th width="15%">Status</th> -->
+                                    <th width="15%">Status</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -186,15 +186,15 @@
                                                 {{ reg_std.name_verification_status }}
                                             </div>
                                         </td>
-                                        <!-- <td>
+                                        <td>
                                             <div class="mb-2 mr-2 badge badge-pill badge-success" :class="{
                                                 'badge-success': reg_std.lin_status == 'verified',
                                                 'badge-warning': reg_std.lin_status == 'pending',
                                                 'badge-danger': reg_std.lin_status == 'declined'
                                             }">
-                                                {{ reg_std.lin_status }}
+                                                {{ reg_std.lin_status == 'pending' ? 'Awaiting Approval' : reg_std.lin_status }}
                                             </div>
-                                        </td> -->
+                                        </td>
                                         <td class="'text-center'" v-if="reg_std.sync_status == 'yes'" width="7%">
                                             <button class="btn btn-alternate btn-sm"
                                                 @click="filterSynced(reg_std.id); $bvModal.show('select-class')">

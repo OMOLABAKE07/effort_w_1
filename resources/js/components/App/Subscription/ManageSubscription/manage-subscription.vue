@@ -522,7 +522,6 @@ export default {
     },
 
     payWithAutocredit() {
-      console.log(this.$page.app.auto_credit_pri_key);
 
       var trans_id = this.my_data["trans_bulk_id"];
       var handler = PayDirect.invoice({
