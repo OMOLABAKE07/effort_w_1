@@ -146,7 +146,7 @@
                                     <th width="40%">Learners Detail</th>
                                     <!-- <th width="25%">Learners Identification No</th> -->
                                     <th width="15%">Name Verification Status</th>
-                                    <th width="15%">Status</th>
+                                    <th width="15%">LIN Generation Status</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -190,7 +190,7 @@
                                             <div class="mb-2 mr-2 badge badge-pill badge-success" :class="{
                                                 'badge-success': reg_std.lin_status == 'verified',
                                                 'badge-warning': reg_std.lin_status == 'pending',
-                                                'badge-danger': reg_std.lin_status == 'declined'
+                                                'badge-danger': reg_std.lin_status == 'rejected'
                                             }">
                                                 {{ reg_std.lin_status == 'pending' ? 'Awaiting Approval' : reg_std.lin_status }}
                                             </div>
