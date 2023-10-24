@@ -92,7 +92,7 @@ class PaymentNameController extends Controller
                 CURLOPT_FOLLOWLOCATION => true,
                 CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
                 CURLOPT_CUSTOMREQUEST => "POST",
-                CURLOPT_POSTFIELDS => array('api_token' =>  env('AUTO_CREDIT_API_TOKEN'), 'revname' => $request->input('name'), 'account_no' => $request->input('account_number'), 'bank_code' => $bankDetail[0], 'merchant_id' => $gateway->gateway_merchant_id),
+                CURLOPT_POSTFIELDS => array('api_token' =>  env('AUTO_CREDIT_API_TOKEN'), 'revname' => $request->input('name'), 'account_no' => $request->input('account_number'), 'bank_code' => $bankDetail[0], 'private_key' => $gateway->gateway_private_key),
             ));
 
             $revHead = curl_exec($curl);
