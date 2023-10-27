@@ -223,6 +223,9 @@ class OgmoestController extends Controller
     }
     public function request_lin(Request $request)
     {
+        $root = $request->root();
+        $ogsera_url =  config('ogsera.url');
+
         // dd($request->students);
         $response = Http::withHeaders([
             "access-control-allow-credentials" => "false",
@@ -234,7 +237,8 @@ class OgmoestController extends Controller
             // https://ogsera.ogunstate.gov.ng/api/webhook/c12001
             ->post('https://ogsera.ogunstate.gov.ng/api/lin_manager/request_lin', [
                 'sch_code' => $request->sch_code,
-                'students' => $request->students
+                'students' => $request->students,
+                'webhook_url' => $root . '/ogsera/learners/process-webhook'
             ]);
 
         $api_response = $response->json();
@@ -243,11 +247,11 @@ class OgmoestController extends Controller
         // if ($api_response['status'] === true) {
         try {
             if ($api_response && isset($api_response['data']['successful']) && count($api_response['data']['successful']) > 0) {
-                foreach ($api_response['data']['successful'] as $created_students) {
-                    Student::where('user_id', $created_students['api_uuid'])->update([
-                        'name_verification_status' => 'verified'
-                    ]);
-                }
+                // foreach ($api_response['data']['successful'] as $created_students) {
+                //     Student::where('user_id', $created_students['api_uuid'])->update([
+                //         'name_verification_status' => 'verified'
+                //     ]);
+                // }
             } else if($api_response && isset($api_response['data']['error'])) {
                 throw new \Exception($api_response['data']['error']);
             }
@@ -291,7 +295,7 @@ class OgmoestController extends Controller
         $learnerId = $webhookData['learner_id'];
         $appUuid = $webhookData['api_uuid'];
         $linStatus = $webhookData['status'];
-
+        $is_verified = $webhookData['is_verified'];
 
         // Update the student's record in the database based on the learner_id
         $student = Student::where('user_id', $appUuid)->first();
@@ -300,6 +304,7 @@ class OgmoestController extends Controller
             // Update the student's status and other fields
             $student->learner_id = $learnerId;
             $student->lin_status = $linStatus;
+            $student->name_verification_status = $is_verified == 'true' ? 'verified' : 'pending';
 
             $student->save();
         } else {

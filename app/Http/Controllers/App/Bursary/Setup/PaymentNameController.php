@@ -55,7 +55,7 @@ class PaymentNameController extends Controller
         } else {
             /////////////connecting to paystack API to validate account number
             $response = Http::withHeaders([
-                'Authorization' => 'Bearer sk_test_cd438921d196b7e197e0d63f0524cdd2e7f57f95',
+                'Authorization' => 'Bearer sk_test_0d6f9bd91b2f78af2f23d1198ab8dbcd2fc6a9a9',
                 'Cache-Control' => 'no-cache'
             ])->get("https://api.paystack.co/bank/resolve?account_number=" . $request->input('account_number') . "&bank_code=" . $bankDetail[0]);
     
@@ -84,7 +84,7 @@ class PaymentNameController extends Controller
             $curl = curl_init();
 
             curl_setopt_array($curl, array(
-                CURLOPT_URL => env('AUTO_CREDIT_URL2', 'https://live.autocredit.cc') . "/api/revhead",
+                CURLOPT_URL => env('AUTO_CREDIT_URL2', 'https://live.autocredit.cc') . "/api/v1/revhead",
                 CURLOPT_RETURNTRANSFER => true,
                 CURLOPT_ENCODING => "",
                 CURLOPT_MAXREDIRS => 10,
@@ -92,7 +92,7 @@ class PaymentNameController extends Controller
                 CURLOPT_FOLLOWLOCATION => true,
                 CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
                 CURLOPT_CUSTOMREQUEST => "POST",
-                CURLOPT_POSTFIELDS => array('api_token' =>  env('AUTO_CREDIT_API_TOKEN'), 'revname' => $request->input('name'), 'account_no' => $request->input('account_number'), 'bank_code' => $bankDetail[0], 'merchant_id' => $gateway->gateway_merchant_id),
+                CURLOPT_POSTFIELDS => array('api_token' =>  env('AUTO_CREDIT_API_TOKEN'), 'revname' => $request->input('name'), 'account_no' => $request->input('account_number'), 'bank_code' => $bankDetail[0], 'private_key' => $gateway->gateway_private_key),
             ));
 
             $revHead = curl_exec($curl);
@@ -214,7 +214,7 @@ class PaymentNameController extends Controller
         if($agent->org_name != 'WEMA BANK') {
             /////////////connecting to paystack API to validate account number
             $response = Http::withHeaders([
-                'Authorization' => 'Bearer sk_test_3ea40300eee280c991f7ef050973c11613b001fc',
+                'Authorization' => 'Bearer sk_test_0d6f9bd91b2f78af2f23d1198ab8dbcd2fc6a9a9',
                 'Cache-Control' => 'no-cache'
             ])->get("https://api.paystack.co/bank/resolve?account_number=" . $request->input('account_number') . "&bank_code=" . $bankDetail[0]);
     
@@ -259,7 +259,7 @@ class PaymentNameController extends Controller
         } else {
             /////////////connecting to paystack API to validate account number
             $response = Http::withHeaders([
-                'Authorization' => 'Bearer sk_test_3ea40300eee280c991f7ef050973c11613b001fc',
+                'Authorization' => 'Bearer sk_test_0d6f9bd91b2f78af2f23d1198ab8dbcd2fc6a9a9',
                 'Cache-Control' => 'no-cache'
             ])->get("https://api.paystack.co/bank/resolve?account_number=" . $request->input('account_number') . "&bank_code=" . $bankDetail[0]);
     
