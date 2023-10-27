@@ -135,7 +135,7 @@ export default {
         .then((res) => {
           this.pay = res.data;
           this.paymentname.name = this.pay.name;
-          this.paymentname_revcode = this.pay.rev_code
+          this.paymentname.rev_code = this.pay.rev_code
         })
         .catch((err) => {
           // swal("Error", "Unable to fetch Local Govt Data ", "error");
