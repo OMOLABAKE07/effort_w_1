@@ -744,7 +744,14 @@ class ApplicationController extends Controller
         $payment = BursarySchedule::join('adm_pay_schedules as aps', 'aps.payment_schedule_id', '=', 'bursary_schedules.id')
             ->join('bursary_payment_names as pn', 'bursary_schedules.bursary_payment_name_id', '=', 'pn.id')
             ->join('adm_admission_batches as bh', 'bh.id', '=', 'aps.admission_batch_id')
-            ->select('pn.name', 'pn.fee_bearer', 'bursary_schedules.amount', 'bursary_schedules.id as id', 'bursary_schedules.session_term_id')
+            ->select(
+                'pn.name',
+                'pn.fee_bearer',
+                'bursary_schedules.amount',
+                'bursary_schedules.id as id',
+                'bursary_schedules.session_term_id',
+                'pn.rev_code'
+            )
             ->where(['bh.id' => $batchid, 'aps.pay_stage' => '0'])
             ->first();
         return $payment;
@@ -863,39 +870,39 @@ class ApplicationController extends Controller
     {
         try {
             DB::beginTransaction();
-                $prospective = Prospective::where('user_id', $request->uuid)->first();
-    
-                $prospective->update([
-                    'accept_admission_offer' => 'yes'
-                ]);
-                // add student ID to students table in DB
-                Student::firstOrCreate([
-                    'user_id' => $request->uuid
-                ]);
-        
-                //  get the bursary payment category of a new student
-                $bursary_pay_cat = BursaryPaymentCategory::where('code', 'new')->first();
-        
-                //  get the first term of the admission session
-                //$sess_term_id = SessionTerm::where(['session_id' => $request->input('data')['session_id'], 'term_id' => 1])->first();
-                //$sess_term_id = SessionTerm::where(['session_id' => $request->session_id, 'term_id' => 1])->first();
-                $sess_term = getActiveTerm($this->subschool_id);
-        
-                //  create admitted student details in student registration table
-                StudentRegistration::firstOrCreate(
-                    [
-                        'user_id' => $request->user_id,
-                        'session_term_id' => $request->admitted_session_term_id,
-                        'programme_id' => $request->admitted_programme_id
-                    ],
-                    [
-                        'study_mod_id' => $request->study_id ? $request->study_id : $request->study_mode_id,
-                        'curriculum_id' => $request->curriculum_id,
-                        'bursary_payment_category_id' => $bursary_pay_cat->id,
-                        'class_description_id' => $request->admitted_class_description_id
-                    ]
-                );
-    
+            $prospective = Prospective::where('user_id', $request->uuid)->first();
+
+            $prospective->update([
+                'accept_admission_offer' => 'yes'
+            ]);
+            // add student ID to students table in DB
+            Student::firstOrCreate([
+                'user_id' => $request->uuid
+            ]);
+
+            //  get the bursary payment category of a new student
+            $bursary_pay_cat = BursaryPaymentCategory::where('code', 'new')->first();
+
+            //  get the first term of the admission session
+            //$sess_term_id = SessionTerm::where(['session_id' => $request->input('data')['session_id'], 'term_id' => 1])->first();
+            //$sess_term_id = SessionTerm::where(['session_id' => $request->session_id, 'term_id' => 1])->first();
+            $sess_term = getActiveTerm($this->subschool_id);
+
+            //  create admitted student details in student registration table
+            StudentRegistration::firstOrCreate(
+                [
+                    'user_id' => $request->user_id,
+                    'session_term_id' => $request->admitted_session_term_id,
+                    'programme_id' => $request->admitted_programme_id
+                ],
+                [
+                    'study_mod_id' => $request->study_id ? $request->study_id : $request->study_mode_id,
+                    'curriculum_id' => $request->curriculum_id,
+                    'bursary_payment_category_id' => $bursary_pay_cat->id,
+                    'class_description_id' => $request->admitted_class_description_id
+                ]
+            );
+
             DB::commit();
             return response()->json(['status' => 'success', 'message' => "Admission offer accepted successfully"], 400);
         } catch (\Throwable $th) {

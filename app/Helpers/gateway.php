@@ -19,7 +19,7 @@ function verifyAutocreditPayment($transref, $user_id)
 
   $res = Http::get($url);
   $response = $res->json();
-  
+
   if ($response['status'] == true) {
     $data = [
       'user_id' => $user_id,
