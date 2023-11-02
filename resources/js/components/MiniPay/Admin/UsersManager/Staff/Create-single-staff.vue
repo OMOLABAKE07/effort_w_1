@@ -9,13 +9,8 @@
               <b-badge href="#" variant="info" id="staffCreate" pill>
                 <i class="fa fa-question" aria-hidden="true"></i>
               </b-badge>
-              <b-popover
-                :target="'staffCreate'"
-                :placement="'right'"
-                title="Add a single Staff"
-                triggers="hover focus"
-                :content="'Kindly fill in the information of your staff  appropriately then click on the save button.'"
-              ></b-popover>
+              <b-popover :target="'staffCreate'" :placement="'right'" title="Add a single Staff" triggers="hover focus"
+                :content="'Kindly fill in the information of your staff  appropriately then click on the save button.'"></b-popover>
             </div>
             <h5 style="color:#777777">
               <b>BASIC INFORMATION</b>
@@ -28,14 +23,8 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Staff ID</span>
               </div>
-              <input
-                type="text"
-                class="form-control"
-                v-model="form.userId"
-                :class="{ 'is-invalid': form.errors.has('userId') }"
-                name="userId"
-                required
-              />
+              <input type="text" class="form-control" v-model="form.userId"
+                :class="{ 'is-invalid': form.errors.has('userId') }" name="userId" required />
               <has-error :form="form" field="userId"></has-error>
             </div>
             <p></p>
@@ -45,14 +34,8 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Firstname</span>
               </div>
-              <input
-                type="text"
-                class="form-control"
-                v-model="form.firstName"
-                :class="{ 'is-invalid': form.errors.has('firstName') }"
-                name="firstName"
-                required
-              />
+              <input type="text" class="form-control" v-model="form.firstName"
+                :class="{ 'is-invalid': form.errors.has('firstName') }" name="firstName" required />
               <has-error :form="form" field="firstName"></has-error>
             </div>
             <p></p>
@@ -62,14 +45,8 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Lastname</span>
               </div>
-              <input
-                type="text"
-                class="form-control"
-                v-model="form.lastName"
-                :class="{ 'is-invalid': form.errors.has('lastName') }"
-                name="lastName"
-                required
-              />
+              <input type="text" class="form-control" v-model="form.lastName"
+                :class="{ 'is-invalid': form.errors.has('lastName') }" name="lastName" required />
               <has-error :form="form" field="lastName"></has-error>
             </div>
             <p></p>
@@ -79,13 +56,8 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Other Name</span>
               </div>
-              <input
-                type="text"
-                class="form-control"
-                v-model="form.middleName"
-                :class="{ 'is-invalid': form.errors.has('middleName') }"
-                name="middleName"
-              />
+              <input type="text" class="form-control" v-model="form.middleName"
+                :class="{ 'is-invalid': form.errors.has('middleName') }" name="middleName" />
               <has-error :form="form" field="middleName"></has-error>
             </div>
             <p></p>
@@ -95,16 +67,8 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Staff Phone</span>
               </div>
-              <input
-                type="text"
-                class="form-control"
-                placeholder="(e.g. 08051111111)"
-                v-model="form.phone"
-                :class="{ 'is-invalid': form.errors.has('phone') }"
-                name="phone"
-                v-mask="'###########'"
-                required
-              />
+              <input type="text" class="form-control" placeholder="(e.g. 08051111111)" v-model="form.phone"
+                :class="{ 'is-invalid': form.errors.has('phone') }" name="phone" v-mask="'###########'" required />
               <has-error :form="form" field="phone"></has-error>
             </div>
             <p></p>
@@ -114,13 +78,8 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Sex</span>
               </div>
-              <select
-                class="form-control custom-select"
-                v-model="form.sex"
-                name="sex"
-                :class="{ 'is-invalid': form.errors.has('sex') }"
-                required
-              >
+              <select class="form-control custom-select" v-model="form.sex" name="sex"
+                :class="{ 'is-invalid': form.errors.has('sex') }" required>
                 <option value>-Choose-</option>
                 <option value="male">Male</option>
                 <option value="female">Female</option>
@@ -134,13 +93,8 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Staff Type</span>
               </div>
-              <select
-                class="form-control custom-select"
-                v-model="form.staff_type"
-                name="staff_type"
-                :class="{ 'is-invalid': form.errors.has('staff_type') }"
-                required
-              >
+              <select class="form-control custom-select" v-model="form.staff_type" name="staff_type"
+                :class="{ 'is-invalid': form.errors.has('staff_type') }" required>
                 <option value>-Choose-</option>
                 <option value="teaching">Teaching</option>
                 <option value="non-teaching">Non-Teaching</option>
@@ -149,26 +103,22 @@
             </div>
             <p></p>
           </div>
-          <div class="col-sm-6" v-if="form.staff_type=='teaching'">
+          <div class="col-sm-6" v-if="form.staff_type == 'teaching'">
             <div class="input-group">
               <div class="input-group-prepend">
                 <span class="input-group-text">School Division</span>
               </div>
-              <select
-                class="form-control custom-select"
-                v-model="form.type_id"
-                name="staff_type"
-                :class="{ 'is-invalid': form.errors.has('staff_type') }"
-                required
-              >
+              <select class="form-control custom-select" v-model="form.type_id" name="staff_type"
+                :class="{ 'is-invalid': form.errors.has('staff_type') }" required>
                 <option value>-Choose-</option>
-                <option v-for="(div, index) in division" :key="index" :value="div.id">{{div.div_name}}</option>              </select>
+                <option v-for="(div, index) in division" :key="index" :value="div.id">{{ div.div_name }}</option>
+              </select>
               <has-error :form="form" field="staff_type"></has-error>
             </div>
             <p></p>
           </div>
           <div class="col-sm-6 mb-3">
-            <a class="btn btn-light" @click="showForm">{{text}}</a>
+            <a class="btn btn-light" @click="showForm">{{ text }}</a>
           </div>
         </div>
         <div class="row" v-if="showmore == true">
@@ -184,13 +134,8 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Staff Email</span>
               </div>
-              <input
-                type="email"
-                class="form-control"
-                v-model="form.email"
-                :class="{ 'is-invalid': form.errors.has('email') }"
-                name="email"
-              />
+              <input type="email" class="form-control" v-model="form.email"
+                :class="{ 'is-invalid': form.errors.has('email') }" name="email" />
               <has-error :form="form" field="email"></has-error>
             </div>
             <p></p>
@@ -200,13 +145,8 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Date of Birth</span>
               </div>
-              <input
-                type="date"
-                class="form-control"
-                :class="{ 'is-invalid': form.errors.has('birthDate') }"
-                name="birthDate"
-                v-model="form.birthDate"
-              />
+              <input type="date" class="form-control" :class="{ 'is-invalid': form.errors.has('birthDate') }"
+                name="birthDate" v-model="form.birthDate" />
               <has-error :form="form" field="birthDate"></has-error>
             </div>
             <p></p>
@@ -216,14 +156,9 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">State</span>
               </div>
-              <select
-                class="form-control custom-select"
-                v-model="form.state"
-                @change="getLga()"
-                name="state"
-              >
+              <select class="form-control custom-select" v-model="form.state" @change="getLga()" name="state">
                 <option value>-- Choose --</option>
-                <option v-for="state in states" :key="state.id" :value="state.id">{{state.stname}}</option>
+                <option v-for="state in states" :key="state.id" :value="state.id">{{ state.stname }}</option>
               </select>
             </div>
           </div>
@@ -238,7 +173,7 @@
               </div>
               <select class="form-control custom-select" v-model="form.lga_id" name="lga_id">
                 <option>-- Choose --</option>
-                <option v-for="lga in lgas" :key="lga.id" :value="lga.id">{{lga.lganame}}</option>
+                <option v-for="lga in lgas" :key="lga.id" :value="lga.id">{{ lga.lganame }}</option>
               </select>
             </div>
           </div>
@@ -247,12 +182,8 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Religion</span>
               </div>
-              <select
-                class="form-control custom-select"
-                v-model="form.religion"
-                name="religion"
-                :class="{ 'is-invalid': form.errors.has('religion') }"
-              >
+              <select class="form-control custom-select" v-model="form.religion" name="religion"
+                :class="{ 'is-invalid': form.errors.has('religion') }">
                 <option value>-Choose-</option>
                 <option value="islam">Islam</option>
                 <option value="christianity">Christianity</option>
@@ -268,13 +199,8 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Employment Date</span>
               </div>
-              <input
-                type="date"
-                class="form-control"
-                :class="{ 'is-invalid': form.errors.has('empDate') }"
-                name="empDate"
-                v-model="form.empDate"
-              />
+              <input type="date" class="form-control" :class="{ 'is-invalid': form.errors.has('empDate') }" name="empDate"
+                v-model="form.empDate" />
               <has-error :form="form" field="empDate"></has-error>
             </div>
             <p></p>
@@ -284,13 +210,8 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Confirmation Date</span>
               </div>
-              <input
-                type="date"
-                class="form-control"
-                :class="{ 'is-invalid': form.errors.has('confDate') }"
-                name="confDate"
-                v-model="form.confDate"
-              />
+              <input type="date" class="form-control" :class="{ 'is-invalid': form.errors.has('confDate') }"
+                name="confDate" v-model="form.confDate" />
               <has-error :form="form" field="confDate"></has-error>
             </div>
             <p></p>
@@ -300,12 +221,8 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Contact Address</span>
               </div>
-              <textarea
-                class="form-control"
-                v-model="form.address"
-                name="address"
-                :class="{ 'is-invalid': form.errors.has('address') }"
-              ></textarea>
+              <textarea class="form-control" v-model="form.address" name="address"
+                :class="{ 'is-invalid': form.errors.has('address') }"></textarea>
               <has-error :form="form" field="address"></has-error>
             </div>
             <p></p>
@@ -318,13 +235,8 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Guarantor Name</span>
               </div>
-              <input
-                type="text"
-                class="form-control"
-                :class="{ 'is-invalid': form.errors.has('guarantorName') }"
-                name="guarantorName"
-                v-model="form.guarantorName"
-              />
+              <input type="text" class="form-control" :class="{ 'is-invalid': form.errors.has('guarantorName') }"
+                name="guarantorName" v-model="form.guarantorName" />
               <has-error :form="form" field="guarantorName"></has-error>
             </div>
             <p></p>
@@ -334,15 +246,9 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Guarantor Phone</span>
               </div>
-              <input
-                type="text"
-                class="form-control"
-                placeholder="(e.g. 08051111111)"
-                v-model="form.guarantorPhone"
-                :class="{ 'is-invalid': form.errors.has('guarantorPhone') }"
-                name="guarantorPhone"
-                v-mask="'###########'"
-              />
+              <input type="text" class="form-control" placeholder="(e.g. 08051111111)" v-model="form.guarantorPhone"
+                :class="{ 'is-invalid': form.errors.has('guarantorPhone') }" name="guarantorPhone"
+                v-mask="'###########'" />
               <has-error :form="form" field="guarantorPhone"></has-error>
             </div>
             <p></p>
@@ -352,12 +258,8 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Guarantor Address</span>
               </div>
-              <textarea
-                class="form-control"
-                v-model="form.guarantorAddress"
-                name="guarantorAddress"
-                :class="{ 'is-invalid': form.errors.has('guarantorAddress') }"
-              ></textarea>
+              <textarea class="form-control" v-model="form.guarantorAddress" name="guarantorAddress"
+                :class="{ 'is-invalid': form.errors.has('guarantorAddress') }"></textarea>
               <has-error :form="form" field="guarantorAddress"></has-error>
             </div>
             <p></p>
@@ -374,13 +276,8 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Name</span>
               </div>
-              <input
-                type="text"
-                class="form-control"
-                :class="{ 'is-invalid': form.errors.has('nxtName') }"
-                name="nxtName"
-                v-model="form.nxtName"
-              />
+              <input type="text" class="form-control" :class="{ 'is-invalid': form.errors.has('nxtName') }" name="nxtName"
+                v-model="form.nxtName" />
               <has-error :form="form" field="nxtName"></has-error>
             </div>
             <p></p>
@@ -390,15 +287,8 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Phone Number</span>
               </div>
-              <input
-                type="text"
-                class="form-control"
-                placeholder="(e.g. 08051111111)"
-                v-model="form.nxtPhone"
-                :class="{ 'is-invalid': form.errors.has('nxtPhone') }"
-                name="nxtPhone"
-                v-mask="'###########'"
-              />
+              <input type="text" class="form-control" placeholder="(e.g. 08051111111)" v-model="form.nxtPhone"
+                :class="{ 'is-invalid': form.errors.has('nxtPhone') }" name="nxtPhone" v-mask="'###########'" />
               <has-error :form="form" field="nxtPhone"></has-error>
             </div>
             <p></p>
@@ -408,13 +298,8 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Relationship</span>
               </div>
-              <input
-                type="text"
-                class="form-control"
-                :class="{ 'is-invalid': form.errors.has('nxtRel') }"
-                name="nxtRel"
-                v-model="form.nxtRel"
-              />
+              <input type="text" class="form-control" :class="{ 'is-invalid': form.errors.has('nxtRel') }" name="nxtRel"
+                v-model="form.nxtRel" />
               <has-error :form="form" field="nxtRel"></has-error>
             </div>
             <p></p>
@@ -424,12 +309,8 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Address</span>
               </div>
-              <textarea
-                class="form-control"
-                v-model="form.nxtAddress"
-                name="nxtAddress"
-                :class="{ 'is-invalid': form.errors.has('nxtAddress') }"
-              ></textarea>
+              <textarea class="form-control" v-model="form.nxtAddress" name="nxtAddress"
+                :class="{ 'is-invalid': form.errors.has('nxtAddress') }"></textarea>
               <has-error :form="form" field="nxtAddress"></has-error>
             </div>
             <p></p>
@@ -498,7 +379,7 @@ export default {
       showmore: false,
       text: "Show More",
       lgas: {},
-      division : {},
+      division: {},
       createStaffLoading: false,
       form: new Form({
         userId: "",
@@ -522,8 +403,8 @@ export default {
         nxtPhone: "",
         nxtRel: "",
         nxtAddress: "",
-        staff_type : "",
-        type_id : ""
+        staff_type: "",
+        type_id: ""
       }),
       getLgaLoading: false,
     };
@@ -578,7 +459,7 @@ export default {
           this.getLgaLoading = false;
         });
     },
-    getDivision(){
+    getDivision() {
       axios
         .get("/academics/subschool/divisions")
         .then((res) => {
@@ -594,5 +475,4 @@ export default {
   },
 };
 </script>
-<style scoped>
-</style>
+<style scoped></style>
