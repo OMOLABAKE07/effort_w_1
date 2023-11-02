@@ -505,15 +505,15 @@ class DownloadCsvSampleController extends Controller
         ];
         $sheet->getStyle('A2:S2')->getFont()->getColor()->setARGB(Color::COLOR_WHITE);  //  set white font color for cell A2 to S2
         $sheet->getStyle('A2:S2')->getFill()->setFillType(Fill::FILL_SOLID);            //  set solid background style for cell A2 to S2
-        $sheet->getStyle('A1:S1')->getFill()->setFillType(Fill::FILL_SOLID);            //  set solid background style for cell A1 to S1
+        $sheet->getStyle('A1:S1')->getFill()->setFillType(Fill::FILL_SOLID);            //  set solid background style for cell A2 to S2
+        $sheet->getStyle('A1:S1')->getFill()->getStartColor()->setARGB('FF0000');       //  set red background color for cell A2 to S2
         $sheet->getStyle('A2:S2')->getFill()->getStartColor()->setARGB('FF0000');       //  set red background color for cell A2 to S2
-        $sheet->getStyle('A1:S1')->getFill()->getStartColor()->setARGB('FF4e8cf9');       //  set blue background color for cell A1 to S1
         $sheet->getStyle('A2:S2')->getAlignment()->setWrapText(true);                   //  Add text wrap for cell A2 to S2
 
-        $sheet->setCellValue('A1', 'This excel sheet can not be edited but read-only');
+        // $sheet->setCellValue('A1', 'This excel sheet can not be edited but read-only');
 
         $sheet->getStyle('A2')->applyFromArray($styleArray);
-        $sheet->setCellValue('A2', 'Staff Nominal Role for ' . $school_name);
+        $sheet->setCellValue('A2', 'Staff List ' . $school_name);
         $sheet->mergeCells('A2:S2'); // merge cells A2 to S2
         $sheet->getRowDimension(2)->setRowHeight(30); // Increase the row height
 
