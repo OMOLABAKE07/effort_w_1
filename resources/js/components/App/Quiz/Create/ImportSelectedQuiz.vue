@@ -24,100 +24,49 @@
     <div name="fade" tag="div">
       <div v-if="selectedOption === 'categorized'" key="categorized">
         <div class="main-card mb-4 card">
-          <div
-            class="card-body scroll-area-xl"
-            ref="quizEditorDiv"
-            style="background-color: #f2f5f7 !important"
-          >
+          <div class="card-body scroll-area-xl" ref="quizEditorDiv" style="background-color: #f2f5f7 !important">
             <div class="row justify-content-center">
               <div class="col-md-10">
                 <b-card v-if="showQuestionCompnentValue == true" class="mb-5">
-                  <addQuestionIndex
-                    @CloseAddQuestionComponent="hideQuestionCompnent"
-                    :quiz="quiz"
-                    :currentQuestion="currentQuestion"
-                  />
+                  <addQuestionIndex @CloseAddQuestionComponent="hideQuestionCompnent" :quiz="quiz"
+                    :currentQuestion="currentQuestion" />
                 </b-card>
-                <b-card
-                  v-if="showEditQuestionCompnentValue == true"
-                  class="mb-5"
-                >
-                  <EditQuestionIndex
-                    @CloseEditQuestionComponent="hideEditQuestionCompnent"
-                    :quiz="quiz"
-                    :currentQuestion="currentQuestion"
-                  />
+                <b-card v-if="showEditQuestionCompnentValue == true" class="mb-5">
+                  <EditQuestionIndex @CloseEditQuestionComponent="hideEditQuestionCompnent" :quiz="quiz"
+                    :currentQuestion="currentQuestion" />
                 </b-card>
               </div>
 
               <div class="col-md-12">
                 <div class="row">
-                  <VueElementLoading
-                    :active="Loading"
-                    spinner="line-scale"
-                    color="var(--primary)"
-                  />
+                  <VueElementLoading :active="Loading" spinner="line-scale" color="var(--primary)" />
                   <div class="col-md-12">
-                    <b-card
-                      header-tag="header"
-                      :header-bg-variant="
-                        isQuestionSelected(q) ? 'primary' : ''
-                      "
-                      class="mb-5"
-                      v-for="(q, index) in questions"
-                      :key="index"
-                    >
+                    <b-card header-tag="header" :header-bg-variant="isQuestionSelected(q) ? 'primary' : ''
+                      " class="mb-5" v-for="(q, index) in questions" :key="index">
                       <template #header>
                         <h6 class="mb-0">
                           <b>Question {{ index + 1 }}</b>
                         </h6>
                         &nbsp; &nbsp;
-                        <b-badge pill variant="info"
-                          >{{ q.mark }} Mark(s)</b-badge
-                        >
-                        <div
-                          class="form-check btn-actions-pane-right actions-icon-btn mt-1 mr-2"
-                        >
-                          <input
-                            class="form-check-input"
-                            type="checkbox"
-                            :value="q"
-                            v-model="selectedQuestion"
-                            :id="'flexCheckDefault-' + index"
-                          />
-                          <label
-                            class="form-check-label"
-                            :for="'flexCheckDefault-' + index"
-                          >
+                        <b-badge pill variant="info">{{ q.mark }} Mark(s)</b-badge>
+                        <div class="form-check btn-actions-pane-right actions-icon-btn mt-1 mr-2">
+                          <input class="form-check-input" type="checkbox" :value="q" v-model="selectedQuestion"
+                            :id="'flexCheckDefault-' + index" />
+                          <label class="form-check-label" :for="'flexCheckDefault-' + index">
                             Select
                           </label>
                         </div>
                       </template>
-                      <p
-                        v-html="q.question"
-                        style="font-size: 16px !important"
-                      ></p>
+                      <p v-html="q.question" style="font-size: 16px !important"></p>
                       <div class="separator">answer choices</div>
                       <div class="row mt-3">
-                        <div
-                          class="col-md-6"
-                          v-for="(op, index) in JSON.parse(q.options)"
-                          :key="index"
-                        >
-                          <button
-                            type="button"
-                            tabindex="0"
-                            class="center-elem dropdown-item"
-                          >
+                        <div class="col-md-6" v-for="(op, index) in JSON.parse(q.options)" :key="index">
+                          <button type="button" tabindex="0" class="center-elem dropdown-item">
                             <div v-if="op.status == true" class="ml-0 mr-3">
-                              <b-badge pill variant="success"
-                                ><i class="pe-7s-check"></i
-                              ></b-badge>
+                              <b-badge pill variant="success"><i class="pe-7s-check"></i></b-badge>
                             </div>
-                            <div
-                              v-if="op.status == false"
-                              class="ml-0 mr-3 badge badge-dot badge-dot-xl badge-secondary"
-                            ></div>
+                            <div v-if="op.status == false" class="ml-0 mr-3 badge badge-dot badge-dot-xl badge-secondary">
+                            </div>
                             <div v-html="op.text" class="option-field"></div>
                             <h3 class="mt-2 mr-2 ml-2" v-if="op.shape">
                               {{ op.shape }}
@@ -136,30 +85,17 @@
         <b-modal id="createName" hide-footer size="xl">
           <template v-slot:modal-title>
             Create New Quiz
-            <b-badge href="#" variant="info" id="creatNameHelp" pill
-              ><i class="fa fa-question" aria-hidden="true"></i
-            ></b-badge>
-            <b-popover
-              :target="'creatNameHelp'"
-              :placement="'right'"
-              title="Live Class"
-              triggers="hover focus"
-              :content="'Here a teacher can set a live class and Students can join a live class for their respective subjects. '"
-            >
+            <b-badge href="#" variant="info" id="creatNameHelp" pill><i class="fa fa-question"
+                aria-hidden="true"></i></b-badge>
+            <b-popover :target="'creatNameHelp'" :placement="'right'" title="Live Class" triggers="hover focus"
+              :content="'Here a teacher can set a live class and Students can join a live class for their respective subjects. '">
             </b-popover>
           </template>
 
-          <createName
-            :my_modal="this.$bvModal"
-            :quiz="quiz"
-            @quizUpdated="getQuiz"
-          />
+          <createName :my_modal="this.$bvModal" :quiz="quiz" @quizUpdated="getQuiz" />
         </b-modal>
 
-        <button
-          class="btn btn-primary mr-3 float-right"
-          @click="submitQuestion()"
-        >
+        <button class="btn btn-primary mr-3 float-right" @click="submitQuestion()">
           <i class="pe-7s-check"></i>Save
         </button>
         <button class="mr-2 btn btn-link btn-sm float-right" @click="closeMe">
@@ -169,57 +105,31 @@
 
       <div v-if="selectedOption === 'all'" key="all">
         <div class="main-card mb-4 card">
-          <div
-            class="card-body scroll-area-xl"
-            ref="quizEditorDiv"
-            style="background-color: #f2f5f7 !important"
-          >
+          <div class="card-body scroll-area-xl" ref="quizEditorDiv" style="background-color: #f2f5f7 !important">
             <div class="row justify-content-center">
               <div class="col-md-10">
                 <b-card v-if="showQuestionCompnentValue == true" class="mb-5">
-                  <addQuestionIndex
-                    @CloseAddQuestionComponent="hideQuestionCompnent"
-                    :quiz="quiz"
-                    :currentQuestion="currentQuestion"
-                  />
+                  <addQuestionIndex @CloseAddQuestionComponent="hideQuestionCompnent" :quiz="quiz"
+                    :currentQuestion="currentQuestion" />
                 </b-card>
-                <b-card
-                  v-if="showEditQuestionCompnentValue == true"
-                  class="mb-5"
-                >
-                  <EditQuestionIndex
-                    @CloseEditQuestionComponent="hideEditQuestionCompnent"
-                    :quiz="quiz"
-                    :currentQuestion="currentQuestion"
-                  />
+                <b-card v-if="showEditQuestionCompnentValue == true" class="mb-5">
+                  <EditQuestionIndex @CloseEditQuestionComponent="hideEditQuestionCompnent" :quiz="quiz"
+                    :currentQuestion="currentQuestion" />
                 </b-card>
               </div>
 
               <div class="col-md-12">
                 <div class="row">
-                  <VueElementLoading
-                    :active="Loading"
-                    spinner="line-scale"
-                    color="var(--primary)"
-                  />
+                  <VueElementLoading :active="Loading" spinner="line-scale" color="var(--primary)" />
                   <div class="col-md-12">
-                    <b-card
-                      header-tag="header"
-                      :header-bg-variant="
-                        isQuestionSelected(q) ? 'primary' : ''
-                      "
-                      class="mb-5"
-                      v-for="(q, index) in all_questions"
-                      :key="index"
-                    >
+                    <b-card header-tag="header" :header-bg-variant="isQuestionSelected(q) ? 'primary' : ''
+                      " class="mb-5" v-for="(q, index) in all_questions" :key="index">
                       <template #header>
                         <h6 class="mb-0">
                           <b>Question {{ index + 1 }}</b>
                         </h6>
                         &nbsp; &nbsp;
-                        <b-badge pill variant="info"
-                          >{{ q.mark }} Mark(s)</b-badge
-                        >
+                        <b-badge pill variant="info">{{ q.mark }} Mark(s)</b-badge>
                         <!-- <div
                           class="form-check btn-actions-pane-right actions-icon-btn mt-1 mr-2"
                         >
@@ -238,31 +148,16 @@
                           </label>
                         </div> -->
                       </template>
-                      <p
-                        v-html="q.question"
-                        style="font-size: 16px !important"
-                      ></p>
+                      <p v-html="q.question" style="font-size: 16px !important"></p>
                       <div class="separator">answer choices</div>
                       <div class="row mt-3">
-                        <div
-                          class="col-md-6"
-                          v-for="(op, index) in JSON.parse(q.options)"
-                          :key="index"
-                        >
-                          <button
-                            type="button"
-                            tabindex="0"
-                            class="center-elem dropdown-item"
-                          >
+                        <div class="col-md-6" v-for="(op, index) in JSON.parse(q.options)" :key="index">
+                          <button type="button" tabindex="0" class="center-elem dropdown-item">
                             <div v-if="op.status == true" class="ml-0 mr-3">
-                              <b-badge pill variant="success"
-                                ><i class="pe-7s-check"></i
-                              ></b-badge>
+                              <b-badge pill variant="success"><i class="pe-7s-check"></i></b-badge>
                             </div>
-                            <div
-                              v-if="op.status == false"
-                              class="ml-0 mr-3 badge badge-dot badge-dot-xl badge-secondary"
-                            ></div>
+                            <div v-if="op.status == false" class="ml-0 mr-3 badge badge-dot badge-dot-xl badge-secondary">
+                            </div>
                             <div v-html="op.text" class="option-field"></div>
                             <h3 class="mt-2 mr-2 ml-2" v-if="op.shape">
                               {{ op.shape }}
@@ -281,30 +176,17 @@
         <b-modal id="createName" hide-footer size="xl">
           <template v-slot:modal-title>
             Create New Quiz
-            <b-badge href="#" variant="info" id="creatNameHelp" pill
-              ><i class="fa fa-question" aria-hidden="true"></i
-            ></b-badge>
-            <b-popover
-              :target="'creatNameHelp'"
-              :placement="'right'"
-              title="Live Class"
-              triggers="hover focus"
-              :content="'Here a teacher can set a live class and Students can join a live class for their respective subjects. '"
-            >
+            <b-badge href="#" variant="info" id="creatNameHelp" pill><i class="fa fa-question"
+                aria-hidden="true"></i></b-badge>
+            <b-popover :target="'creatNameHelp'" :placement="'right'" title="Live Class" triggers="hover focus"
+              :content="'Here a teacher can set a live class and Students can join a live class for their respective subjects. '">
             </b-popover>
           </template>
 
-          <createName
-            :my_modal="this.$bvModal"
-            :quiz="quiz"
-            @quizUpdated="getQuiz"
-          />
+          <createName :my_modal="this.$bvModal" :quiz="quiz" @quizUpdated="getQuiz" />
         </b-modal>
 
-        <button
-          class="btn btn-primary mr-3 float-right"
-          @click="submitAllQuestions()"
-        >
+        <button class="btn btn-primary mr-3 float-right" @click="submitAllQuestions()">
           <i class="pe-7s-check"></i>Save
         </button>
         <button class="mr-2 btn btn-link btn-sm float-right" @click="closeMe">
@@ -765,37 +647,37 @@ mfrac {
   font-size: 1em;
 }
 
-mfrac > * {
+mfrac>* {
   line-height: 1.3em;
   font-size: 0.9em;
 }
 
-mfrac > *:first-child {
+mfrac>*:first-child {
   display: inline-table;
   vertical-align: text-bottom;
 }
 
-mfrac > * + * {
+mfrac>*+* {
   border-top: solid thin;
   display: table-row;
 }
 
-mfrac[linethickness="0"] > * + * {
+mfrac[linethickness="0"]>*+* {
   border-top: none;
 }
 
-mfrac[linethickness="2"] > * + *,
-mfrac[linethickness="thick"] > * + * {
+mfrac[linethickness="2"]>*+*,
+mfrac[linethickness="thick"]>*+* {
   border-top: solid medium;
 }
 
-mfrac[numalign="left"] > *:first-child,
-mfrac[denalign="left"] > * + * {
+mfrac[numalign="left"]>*:first-child,
+mfrac[denalign="left"]>*+* {
   text-align: left;
 }
 
-mfrac[numalign="right"] > *:first-child,
-mfrac[denalign="right"] > * + * {
+mfrac[numalign="right"]>*:first-child,
+mfrac[denalign="right"]>*+* {
   text-align: right;
 }
 
@@ -825,7 +707,7 @@ msup {
   direction: rtl;
 }
 
-msub > * {
+msub>* {
   display: table-row;
 }
 
@@ -833,47 +715,47 @@ none {
   content: "\A0";
 }
 
-msubsup > *,
-msup > * {
+msubsup>*,
+msup>* {
   display: table-row;
   direction: ltr;
   text-align: left;
 }
 
-mmultiscripts > * {
+mmultiscripts>* {
   display: none;
 }
 
-mmultiscripts > *:first-child,
-mmultiscripts > mprescripts + * {
+mmultiscripts>*:first-child,
+mmultiscripts>mprescripts+* {
   display: table-row;
 }
 
-mmultiscripts > mprescripts + * + * {
+mmultiscripts>mprescripts+*+* {
   display: table-header-group;
 }
 
-msub > *:first-child:after,
-msub > * + *:before,
-msubsup > *:first-child:before,
-msup > *:first-child:before,
-mmultiscripts > *:first-child:before {
+msub>*:first-child:after,
+msub>*+*:before,
+msubsup>*:first-child:before,
+msup>*:first-child:before,
+mmultiscripts>*:first-child:before {
   display: table-cell;
   content: "\A0";
 }
 
-msubsup > * + * + *,
-msup > * + * {
+msubsup>*+*+*,
+msup>*+* {
   display: table-header-group;
 }
 
-msub > * + *,
-msup > * + *,
-msubsup > * + *,
-munder > * + *,
-mover > * + *,
-munderover > * + *,
-mmultiscripts > * + * {
+msub>*+*,
+msup>*+*,
+msubsup>*+*,
+munder>*+*,
+mover>*+*,
+munderover>*+*,
+mmultiscripts>*+* {
   font-size: 0.7em;
 }
 
@@ -885,14 +767,14 @@ mover {
   text-align: center;
 }
 
-munder > *,
-munderover > *,
-mover > * {
+munder>*,
+munderover>*,
+mover>* {
   display: table-row;
 }
 
-mover > * + *,
-munderover > * + * + * {
+mover>*+*,
+munderover>*+*+* {
   display: table-header-group;
 }
 
@@ -920,7 +802,7 @@ msqrt:before {
 }
 
 msqrt:before,
-mroot > * + *:after {
+mroot>*+*:after {
   background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAOCAYAAAArMezNAAAArklEQVR42mNgIAzkgJiRgYpAGIgnAfFvIF4JxKyUGsgOxKVA/ASI5wCxHRBvA+K9QMxHrqGRQLweiDOBmBdJnAWI5wPxeSAWJ8VAPSBOAWJTAuo6gPguEKsQY6gQEPOQ4Ih8IH4JxCYMNABhQPwOiN1pYbgzEL8C4hhaGG4AxM+BuJgWhisB8W0g7qOF4SJAfBqIl1EjI6EDbiDeAcQ7SUxlRAGQa5cA8RkGGoFeACG1GGdqegJfAAAAAElFTkSuQmCC");
 }
 
@@ -929,26 +811,26 @@ mroot {
   direction: rtl;
 }
 
-mroot > * {
+mroot>* {
   display: table-cell;
   direction: ltr;
   text-align: left;
 }
 
-mroot > *:first-child {
+mroot>*:first-child {
   border-top: solid 1px;
   border-left: groove 2px;
   padding: 2px 5px 0 3px;
 }
 
-mroot > * + * {
+mroot>*+* {
   vertical-align: bottom;
   text-align: right;
   font-size: 0.7em;
   line-height: 1em;
 }
 
-mroot > * + *:after {
+mroot>*+*:after {
   display: block;
   content: "";
   width: 22px;
@@ -965,136 +847,136 @@ mfenced {
   margin: 1px;
 }
 
-mfenced > *:first-child {
+mfenced>*:first-child {
   display: table-row;
 }
 
-mfenced > * + * {
+mfenced>*+* {
   display: none;
 }
 
-mfenced > *:before,
-mfenced > *:after {
+mfenced>*:before,
+mfenced>*:after {
   display: table-cell;
   content: "\A0";
   background-repeat: no-repeat;
   background-size: 100% 100%;
 }
 
-mfenced > *:before {
+mfenced>*:before {
   background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAABQCAYAAAAZQFV3AAABtElEQVR42s2ZK0hEURCGr8UiPhYVRJAFoxssFtsafDXRKLogNpNNDDazTSxiMYhoMdtWsAibtKhssCj4ALWIoM4s58Awdb7gD3+45eO8z5z/FgWnfnEfAWoTz4tHCJhCdsQDBGxKXBd3EbBl8a14kIBtiF+pMdsS/4pnCNic+Ed8SMAq4g/xM7HWetIEaFdrROtOEuySgE0kmHqB2FKNBLtP3yGtmtatRWGd4scEexF3RIHrpnV7xGRcG+BsFDZuYO/i9ihw3wCPicn4NMDFKHDJwNS9UeCBgTWJ2W0a4GkUVnbd3YwCaw44TY6fOnyQ3hjYE3FUfRngVRQ45Lp7FgVWHXA3Clyhl8y2A4ZvtyMHnIwCzx1wLAq8cMDRKLDhgMNR4J0DlqPABwcsRYFvDtgdBX47YPHvgHiX8UnBlw2+sPGthx8O+PGFH7D4FVAt4EsKv0bxi16FliIqvFjCyzm84FShJbEfR6Rox58V+MNHhT7NVPjjUYU+b1X4AxyPCFRoiKHCYxYVGgRloVGVCg/TVGjcl4UGklloZJqFhrpZaOychQbjWWh0b7co9nPBqvX74w/Kju1j59IjnwAAAABJRU5ErkJggg==");
 }
 
-mfenced > *:after {
+mfenced>*:after {
   background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAABQCAYAAAAZQFV3AAABl0lEQVR42s3ZPyhFYRjH8ddiEa5cJaVbd2SwWGwM/m1yR3FKNpNNBpvZJossBonFbKMs6k4s6A4Wyp/CIoXfqXd4etbnOzj1Wz+97znv3+eklFJV6UvwM6TMK20k2q9sZxx7upRzZYpEB5RbZYl+p6/KOonOKL/KJokeKD/KHAWWY/RZ+VCGKbTIXS8/VIVCLzN6TIGNDJaZIMBySt5nsElN0VXTyhUC7FBeMviodBLormnlGgHOGvCaANuVd4OOEeiRAfcIcMGAn8TH6TVgmUWilS0D7hPgiQFbBLjhul2LgtMOLKJg1YHIe3wy4A0BXhnwKwFL2qnr9mAU3HHgOD10lqNg4cCtKDjpwMMoOOrAsyg44sCLKFh3YDMK1hx4FwV7HPgQBbsd+EbMZwt+/zsQ7zL+UfBhgw9sfOrhiwO+fOELLL4F4JsUvo3iGz16FMEPS/hxDj9w4kdi9NCOXyvwiw96NcMvj/j1Fr2A4yUCtIiBl1nwQhBaqkKLaXi5Dy1IoiVTtKiLlp3Rwjhaukd/LqC/P/4AwHbtY0GeJ20AAAAASUVORK5CYII=");
 }
 
-mfenced[open="["] > *:before {
+mfenced[open="["]>*:before {
   border-style: solid;
   border-width: 1px 0 1px 1px;
   background-image: none;
 }
 
-mfenced[close="]"] > *:after {
+mfenced[close="]"]>*:after {
   border-style: solid;
   border-width: 1px 1px 1px 0;
   background-image: none;
 }
 
-mfenced[open="\2016"] > *:before {
+mfenced[open="\2016"]>*:before {
   border-style: double;
   border-width: 0 0 0 3px;
   background-image: none;
 }
 
-mfenced[close="\2016"] > *:after {
+mfenced[close="\2016"]>*:after {
   border-style: double;
   border-width: 0 3px 0 0;
   background-image: none;
 }
 
-mfenced[open="\27e6"] > *:before {
+mfenced[open="\27e6"]>*:before {
   border-style: double;
   border-width: 2px 0 2px 3px;
   background-image: none;
 }
 
-mfenced[close="\27e7"] > *:after {
+mfenced[close="\27e7"]>*:after {
   border-style: double;
   border-width: 2px 3px 2px 0;
   background-image: none;
 }
 
-mfenced[open="|"] > *:before {
+mfenced[open="|"]>*:before {
   border-style: solid;
   border-width: 0 0 0 1px;
   background-image: none;
 }
 
-mfenced[close="|"] > *:after {
+mfenced[close="|"]>*:after {
   border-style: solid;
   border-width: 0 1px 0 0;
   background-image: none;
 }
 
-mfenced[open="\230a"] > *:before {
+mfenced[open="\230a"]>*:before {
   border-style: solid;
   border-width: 0 0 1px 1px;
   background-image: none;
 }
 
-mfenced[close="\230b"] > *:after {
+mfenced[close="\230b"]>*:after {
   border-style: solid;
   border-width: 0 1px 1px 0;
   background-image: none;
 }
 
-mfenced[open="\2308"] > *:before {
+mfenced[open="\2308"]>*:before {
   border-style: solid;
   border-width: 1px 0 0 1px;
   background-image: none;
 }
 
-mfenced[close="\2309"] > *:after {
+mfenced[close="\2309"]>*:after {
   border-style: solid;
   border-width: 1px 1px 0 0;
   background-image: none;
 }
 
-mfenced[open="{"] > *:before {
+mfenced[open="{"]>*:before {
   content: "\A0\A0";
   background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAABQCAYAAAAZQFV3AAABuklEQVR42rWZuy9EURCHj0c8Qta7pRMh0WgUqBQqG4leNGRL2VZpO6GiIYobHf+DhIiSf8AjFBIkmwiNRNZvsmdjtM53J/naL+fec+7MnLkhpMeoWBZDoi1F1C12REW0pK6qQ1yIY+AJQ5M4ES+inxCWRU2UCFmXeBWfokAIN+PqMkJmG1GNwnlCWIyyL9FJCI+i8IqQNcfNMOE2IZyNMmOJPHvGGCHMouw7NQE04iYKHwlZazwqJjwjhJPu/R0SwkUn3CKEa05YJhOCsUoI95ywSAhPnXCGEF464QQhvHbCEUJ4SwvvnXCQED47YQ8hrNLCdydEUlfNkRwFJ3sjhONOeE4IF5zwgBD61LVBCPfDb3GaSpUNiI8o3CVWV4myu1Bv45J3176QBzGdKlsRT6FeP9r/I7DPqU8MizmxLnpTVoQL8UfOfVNyOTa5HGz808slOeDpC0+weAkIAS5SFngZxQs93orgzRLezuENJ94S4007fq3ALz741Qy/POLXW/wCboGOCCzwIQY+ZsEHQfioygIdpoWQw7gPH0j6RJFRQnyo689kiRLig/HGBmGj+0agPxd8/Pn98QMoXcSZw6bNQwAAAABJRU5ErkJggg==");
 }
 
-mfenced[close="}"] > *:after {
+mfenced[close="}"]>*:after {
   content: "\A0\A0";
   background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAABQCAYAAAAZQFV3AAABoklEQVR42sWZvUpDQRBGxx+iosS/2GoXJIKNjYVapbAyCPbBRrEMaS1NJ1ppo1gEO30HQZGU+gIxooWgQkC0ESR+iwOZBzjghdMe9t7dnZ39rplZRkyJDZE38OkTNXEgRkjxubgRg5RwQryKC9FDSXdER1QpYVZ8iTcxTEnrPspdSlh0YZuaoCHx7dISNcqGC88o4b4L0+T0EsJ1FyaWCeFsECJrMhWOHxfWqe/45MJ7SnjlwrSE+gnhafiO84RwLwjXCGE1CLcI4WYQIoWiFIRHhHApCC8J4VwQ3hLCmSC8o4VNQpgLwhYhHA3CF1rYJoSZIPygKk4ngDzvQZglhNdBWCCEJ0G4SggrBpewBeseVsfUxBy68FNMEsLU1j24tEaNclE8+o4pUNIB+ztnnkXZwGdMbIsVMS3GfZv+vxB9ZXRS8GWDLmx86+HFAS9feIHFjwD0kMKPUfygx1sRvFnC2zm84cRbYrxpx68V+MUHv5rhl0f8eotfwNGIAA8x8JgFD4LwqAoN0/C4Dw8k0cgUD3XR2BkPxrHoHvu5gP7++AUnfMSZodLInwAAAABJRU5ErkJggg==");
 }
 
-mfenced[open="\27e8"] > *:before,
-mfenced[open="\2329"] > *:before {
+mfenced[open="\27e8"]>*:before,
+mfenced[open="\2329"]>*:before {
   background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAABZCAYAAAA+TwS/AAAB50lEQVR42s2ZPyiFURiHj7+Lrkhks0goEqtFWSilW8oqg5GULExWk5K6g26ZrFI3i24Go8kkkWQwSPkTA673lzOcvu7kfZSnfuvTe77vnO+c834hsORgX+gjZR2WIVI4T8oaLGukcNYyTgoPLfWUbNiyR1ZXtOQpWbvl0dJECfVmDyhZneXWMkcJZywfljZKeGIpUzKt2YplkRLuRmEXIdMze7OcUdWtxurWqalyE4UDhDAfZZfUcMtRuEnIBqNMGSWEhSi7t9R4Za2W1ygsENWtJMOd9MpqLddR9mRp9Aqnk+r2ieEeJ8JZr6zf8hVl75Zmr3Anqa7klbVYXhLhgle4nMg+LZ0emVbCVSI89VY3lcgqcWK7OMoIuz2y3mSqKOfe6rYz1W14ZJq4zxnhiEe4lJHdeKfKRUa45RFOZGTKmEdYysgews+2+St6MlNFKXqq26oy3GmP8K6KsPVfVYg/Q/wt/8k8xFcKvpb/5GuDfw8F/sUW6J4i8F0P35cFenIQ+NlGoKcvgZ8PBXqCFfgZG78FhADfUwR+kwoBvusJ/DYqygG8Lwv8Ro/3HATaFRF430agnSWB974E2p0TeP8Q73AKtAcr8C6xKAawjy3wTrtA/wUI/G8F/j9FzNNC/J+U6KOFuW87Lt0vtp6NAwAAAABJRU5ErkJggg==");
 }
 
-mfenced[close="\27e9"] > *:after,
-mfenced[close="\232A"] > *:after {
+mfenced[close="\27e9"]>*:after,
+mfenced[close="\232A"]>*:after {
   background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAABZCAYAAAA+TwS/AAAByElEQVR42s2ZPSjFURiH/z4XkZvIZpFQJFaLslDqdkvdVQYjqZuFyWq6JXUH3TJZpW4WyWA0mSS6yWCQ8hGDr9+pdzid7vY+g1PP+vSe//89H+97sizLOjN4jNDCCdFHS5dp4aZoI4WzokgKW8UxPe0DMUkKC6JKCjvEs+glpUf2x7GxJO5FCyXsEV9ikYzyTJyTwlXxa2scGQMm3CejvBQf9k2RsWVRblDCMRPWyRS6MWmBEu6Y8IwSTpswME4Im8SjCStUlBUTvoscIZyPpl0ihO3ixYR3opmQHkZR5glhMRKeEsIu8WnCHzFKSGtRlHuEcCUSvolur7BffEfSdSLKi0h4ayvJNUqRMLDgFQ4mwhNi2leRMKTQsFe4nUS56xVOJcJXS3zXqCfSNa+wnAivvSk0kwgDcx5hOFafEmHNO+1qIgwpNOQR5htMu+wR5hoIH/5VhOg3xP8ynof4SkHXMr7b4PshumPjZwp+6qHnMn5zwO826O0Lvx/iN1j0jo1XAXidglZSeK2HV6N4vYxW9HjPAe+KoH0bvLOE975CmmDdObx/iHc40R4s3iXG+9hopx1/C8BfK/D3FPTFB3+Twl/N0He9P0bV3S+iamc2AAAAAElFTkSuQmCC");
 }
 
-mfenced[open=""] > *:before,
-mfenced[close=""] > *:after {
+mfenced[open=""]>*:before,
+mfenced[close=""]>*:after {
   content: normal;
 }
 
-mover > * + mo[fence="true"],
-munder > * + mo[fence="true"] {
+mover>*+mo[fence="true"],
+munder>*+mo[fence="true"] {
   content: "\A0";
   line-height: 1ex;
   background-size: 100% 100%;
   background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAUCAYAAAAa2LrXAAABxElEQVR42u2YsUsCURzHnxlncmJlttYWkeDi4pBNDU6J0C4tRmPc2phb2KSL0iBt9T8EhTjWP2CFDoInCFKLINe3+gaH1ekdZ6S8L3yWd+/d7/v7+t5xpxD/WwqRcqhlIuVQa0TKoXaIlANlwCHJyDjsaQs0wRJpckxqhFZADnSBZhrXOJbjHCkoyF2VBFlQBC/AAM/AZ5rr45jBOUWuSfIewWkNYR5EwR4bOgEFcA2q4B7UwRNocRf1GMRvPIL4D7XivGa1tscaLdas00OVngr0mKXnKHv4E82BBI9TBTyA/oiG7DAA50C18KByzsDFun32UmFvCfbqihZAClwA3UXT73TALSiBYxCz4SvGNSXeo+OyN509p5iBbanc6l2L3dIAN6AMTvnrHbDoNoiAdRIGi2SSn2aKqU7YVD9CTyl61Oi5zB4aFru6yyzUcQx4eHN9aIvXwBlIg00xm9+nCntLs9fa0CNKZzYeq+N6xcmvfCbsAv8MhjWu/MygwkwMZvTtWAfAHWiDIzHFrwUTVJDZtJlVwHwxDy5BSOY0UiFmlf8a2BCfb/hS9pRjdmIfeGUetuVldmJVZuFYH9nJv8ydS3kDn8bEmYaXZFsAAAAASUVORK5CYII=");
 }
 
-munder > * + mo[fence="true"] {
+munder>*+mo[fence="true"] {
   background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAUCAYAAAAa2LrXAAABzElEQVR42u2Xv0tCURzFrxlPRbEyW2uLSHBxccimBqdEaJcWozFcG3MLm3RRGqSt/oegEEf7B6zQQVBBkFoEsfPsCA8zX+9m0Y974LNc773f7znvPrlPCCE0oSSrYXYrKgdpDbPbA3aVhWXZmZ1YB2mVh2Wlmd1QGXABfCoXU/mYVcY46AG3oAkOgVfl9EZeZtNkVp7xCU5wCQbgGRTBDnD949BczKDITAbMyPneAhtIgRYn6/RAGZyCONgQf/Pqo9FbnF7L9D7KocVsbB/ZzA2OQcewgZE+qIFrUAAn3HwfxMAWCIA14gcLRPviEEZ1/Ib6AfYUY48p9lyghxo9TfLaYRZumYacLHo+dipnQRvcgDw4AiELfYW4Js892jPurUXPsWmvq1XNgQifnv6fcDd2xD+LfgLOTJ60m3P6M6zbo5civUXo9Vs0D4JgFyR51LPgCpRABVTBA2jwdeiaGLoH4Qm1wvxt2touazRYs8oeSuwpyx6T7DlID79S+rVgE0RpKAeeGMQjcBjmOjg24Jwc10S5h7p2Ucvi9Ybf4es0Uopjac5RMpF+qupgkdQ5pmRBCXBAEioOOW0TJUmtEiVJLRElSWnih393vwCZOsSZn592GQAAAABJRU5ErkJggg==");
 }
 
@@ -1189,19 +1071,19 @@ mtable[columnlines="dashed"] {
   border-collapse: collapse;
 }
 
-mtable[rowlines="solid"] > mtr + mtr {
+mtable[rowlines="solid"]>mtr+mtr {
   border-top: solid thin;
 }
 
-mtable[rowlines="dashed"] > mtr + mtr {
+mtable[rowlines="dashed"]>mtr+mtr {
   border-top: dashed thin;
 }
 
-mtable[columnlines="solid"] > mtr > mtd + mtd {
+mtable[columnlines="solid"]>mtr>mtd+mtd {
   border-left: solid thin;
 }
 
-mtable[columnlines="dashed"] > mtr > mtd + mtd {
+mtable[columnlines="dashed"]>mtr>mtd+mtd {
   border-left: dashed thin;
 }
 
@@ -1246,7 +1128,7 @@ mo[largeop="true"] {
 }
 
 mo[form="infix"],
-* + mo {
+*+mo {
   padding: 0 0.3ex;
 }
 
@@ -1422,29 +1304,29 @@ msline {
   border-bottom: solid thin;
 }
 
-mstack > *,
-mlongdiv > mn:first-child {
+mstack>*,
+mlongdiv>mn:first-child {
   display: table-row;
 }
 
-mlongdiv > *:first-child + * {
+mlongdiv>*:first-child+* {
   display: table-cell;
 }
 
-mlongdiv > *:first-child + * + * {
+mlongdiv>*:first-child+*+* {
   border-top: solid thin;
 }
 
-mlongdiv > *:first-child:before {
+mlongdiv>*:first-child:before {
   display: table-cell;
   content: "\a0";
 }
 
-mlongdiv > *:first-child + *:after {
+mlongdiv>*:first-child+*:after {
   content: ")";
 }
 
-mlongdiv > * {
+mlongdiv>* {
   display: block;
 }
 
@@ -1452,12 +1334,12 @@ mscarry {
   display: none;
 }
 
-maction > * + * {
+maction>*+* {
   display: none;
 }
 
-maction[actiontype="tooltip"]:focus > * + *,
-maction[actiontype="tooltip"]:hover > * + * {
+maction[actiontype="tooltip"]:focus>*+*,
+maction[actiontype="tooltip"]:hover>*+* {
   position: fixed;
   display: block;
   top: 0;

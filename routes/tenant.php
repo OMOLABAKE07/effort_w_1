@@ -58,8 +58,8 @@ Route::middleware([
     Route::group(['prefix' => '/data_update'], function () {
         Route::post('/auto_update', 'App\DataUpdateController@auto_update_from_ogsera')->name('data_update.auto_update');
     });
-    
-    
+
+
 
     //////  minipay route
     Route::get('/minipay', 'MiniPayController@minipay_index')->name('minipay');
@@ -142,7 +142,7 @@ Route::middleware([
         Route::post('/admin/login_as/{id}', 'App\MyWard\MyWardController@loginAs')->name('admin.login.as');
         Route::post('/admission/activeSessionTerm', 'App\Admission\Application\ApplicationController@activeSessionTerm')->name('active.SessionTerm');
         Route::post('/admission/getNextTerm', 'App\Admission\Application\ApplicationController@getNextTerm')->name('active.getNextSession');
-        
+
 
         /*
         |--------------------------------------------------------------------------

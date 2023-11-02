@@ -45,8 +45,8 @@
                 <div class="col-md-9">
                   <b-card header-tag="header" v-for="(q, index) in questions" :key="index" class="mb-5">
                     <template #header>
-                      <h6 class="mb-0"><b>Question {{ index + 1 }}</b></h6> &nbsp; &nbsp; <b-badge pill
-                        variant="info">{{ q.mark }} Mark(s)</b-badge>
+                      <h6 class="mb-0"><b>Question {{ index + 1 }}</b></h6> &nbsp; &nbsp; <b-badge pill variant="info">{{
+                        q.mark }} Mark(s)</b-badge>
                       <div class="btn-actions-pane-right text-capitalize actions-icon-btn mt-1"
                         v-if="userHasPermission('quiz.admin.create.library')">
                         <!-- <div class="btn-actions-pane-right text-capitalize actions-icon-btn mt-1"> -->
@@ -1151,4 +1151,5 @@ maction[actiontype="tooltip"]:hover>*+* {
 annotation,
 annotation-xml {
   display: none;
-}</style>
+}
+</style>
