@@ -5,9 +5,10 @@
       <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
       <div class="row">
         <div class="col-sm-4">
-              <center>
-                  <img :src="user.image" alt="Avatar 5" style="width:300px; height:300px; border: 4px solid #eee; border-radius: 15px;"/>
-              </center>
+          <center>
+            <img :src="user.image" alt="Avatar 5"
+              style="width:300px; height:300px; border: 4px solid #eee; border-radius: 15px;" />
+          </center>
         </div>
         <div class="col-sm-8">
           <div class="row">
@@ -25,34 +26,19 @@
                         <font-awesome-icon icon="th" />
                       </span>
                       <div>
-                        <button
-                          type="button"
-                          tabindex="0"
-                          class="dropdown-item"
-                          @click="$bvModal.show('edit-profile')"
-                        >
+                        <button type="button" tabindex="0" class="dropdown-item" @click="$bvModal.show('edit-profile')">
                           <span>Edit Profile Details</span>
                         </button>
-                        <button
-                          type="button"
-                          tabindex="0"
-                          class="dropdown-item"
-                          @click="$bvModal.show('change-image')"
-                        >
+                        <button type="button" tabindex="0" class="dropdown-item" @click="$bvModal.show('change-image')">
                           <span>Change Profile Picture</span>
                         </button>
-                        <button
-                          type="button"
-                          tabindex="0"
-                          class="dropdown-item"
-                          @click="$bvModal.show('change-password')"
-
-                        >
+                        <button type="button" tabindex="0" class="dropdown-item"
+                          @click="$bvModal.show('change-password')">
                           <span>Change Password</span>
                         </button>
 
-                        <button type="button" tabindex="0" class="dropdown-item" >
-                          <inertia-link style="width: 100% !important" :href="('/activitylog/singleuser/'+ user.id)" 
+                        <button type="button" tabindex="0" class="dropdown-item">
+                          <inertia-link style="width: 100% !important" :href="('/activitylog/singleuser/' + user.id)"
                             class="profile"><span>View Activity Log</span>
                           </inertia-link>
                         </button>
@@ -60,8 +46,8 @@
                         <button type="button" tabindex="0" class="dropdown-item">
                           <span>Print Profile</span>
                         </button>
-                        <button type="button" tabindex="0" class="dropdown-item" >
-                          <inertia-link style="width: 100% !important" :href="('/2fa/settings/'+ user.id)" 
+                        <button type="button" tabindex="0" class="dropdown-item">
+                          <inertia-link style="width: 100% !important" :href="('/2fa/settings/' + user.id)"
                             class="profile"><span>2FA Settings</span>
                           </inertia-link>
                         </button>
@@ -71,135 +57,85 @@
                   </div>
                 </div>
                 <div class="card-body">
-                      <div class="row">
-                        <div class="col-md-6 mb-4">
-                          <div class="input-group">
-                            <div class="input-group-prepend">
-                              <span class="input-group-text">First Name</span>
-                            </div>
-                            <input
-                              type="text"
-                              class="form-control"
-                              v-model="user.fname"
-                              disabled
-                              required
-                            />
-                          </div>
+                  <div class="row">
+                    <div class="col-md-6 mb-4">
+                      <div class="input-group">
+                        <div class="input-group-prepend">
+                          <span class="input-group-text">First Name</span>
                         </div>
-
-                        <div class="col-md-6 mb-4">
-                          <div class="input-group">
-                            <div class="input-group-prepend">
-                              <span class="input-group-text">Last Name</span>
-                            </div>
-                            <input
-                              type="text"
-                              class="form-control"
-                              v-model="user.lname"
-                              disabled
-                              required
-                            />
-                          </div>
-                        </div>
+                        <input type="text" class="form-control" v-model="user.fname" disabled required />
                       </div>
+                    </div>
 
-                      <div class="row">
-                        <div class="col-md-6 mb-4">
-                          <div class="input-group">
-                            <div class="input-group-prepend">
-                              <span class="input-group-text">Other Name</span>
-                            </div>
-                            <input
-                              type="text"
-                              class="form-control"
-                              v-model="user.mname"
-
-                              disabled
-                              required
-                            />
-                          </div>
+                    <div class="col-md-6 mb-4">
+                      <div class="input-group">
+                        <div class="input-group-prepend">
+                          <span class="input-group-text">Last Name</span>
                         </div>
-
-                        <div class="col-md-6 mb-4">
-                          <div class="input-group">
-                            <div class="input-group-prepend">
-                              <span class="input-group-text">Email</span>
-                            </div>
-                            <input
-                              type="text"
-                              class="form-control"
-                              v-model="user.email"
-                              disabled
-                              required
-                            />
-                          </div>
-                        </div>
+                        <input type="text" class="form-control" v-model="user.lname" disabled required />
                       </div>
+                    </div>
+                  </div>
 
-                      <div class="row">
-                        <div class="col-md-6 mb-4">
-                          <div class="input-group">
-                            <div class="input-group-prepend">
-                              <span class="input-group-text">DOB</span>
-                            </div>
-                            <input
-                              type="text"
-                              class="form-control"
-                              v-model="user.dob"
-
-                              disabled
-                              required
-                            />
-                          </div>
+                  <div class="row">
+                    <div class="col-md-6 mb-4">
+                      <div class="input-group">
+                        <div class="input-group-prepend">
+                          <span class="input-group-text">Other Name</span>
                         </div>
-
-                        <div class="col-md-6 mb-4">
-                          <div class="input-group">
-                            <div class="input-group-prepend">
-                              <span class="input-group-text">Sex</span>
-                            </div>
-                            <input
-                              type="text"
-                              class="form-control"
-                              v-model="user.sex"
-                              disabled
-                              required
-                            />
-                          </div>
-                        </div>
+                        <input type="text" class="form-control" v-model="user.mname" disabled required />
                       </div>
+                    </div>
 
-                        <div class="row">
-                        <div class="col-md-6 mb-4">
-                          <div class="input-group">
-                            <div class="input-group-prepend">
-                              <span class="input-group-text">Phone</span>
-                            </div>
-                            <input
-                              type="text"
-                              class="form-control"
-                              v-model="user.phone"
-                              disabled
-                              required
-                            />
-                          </div>
+                    <div class="col-md-6 mb-4">
+                      <div class="input-group">
+                        <div class="input-group-prepend">
+                          <span class="input-group-text">Email</span>
                         </div>
-
-                        <div class="col-md-6 mb-4">
-                          <div class="input-group">
-                            <div class="input-group-prepend">
-                              <span class="input-group-text"> Address</span>
-                            </div>
-                            <textarea
-                              name
-                              id
-                              class="form-control"
-                              v-model="user.address"
-                              disabled
-                            ></textarea>
-                          </div>
-                        </div>
+                        <input type="text" class="form-control" v-model="user.email" disabled required />
                       </div>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-md-6 mb-4">
+                      <div class="input-group">
+                        <div class="input-group-prepend">
+                          <span class="input-group-text">DOB</span>
+                        </div>
+                        <input type="text" class="form-control" v-model="user.dob" disabled required />
+                      </div>
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                      <div class="input-group">
+                        <div class="input-group-prepend">
+                          <span class="input-group-text">Sex</span>
+                        </div>
+                        <input type="text" class="form-control" v-model="user.sex" disabled required />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-md-6 mb-4">
+                      <div class="input-group">
+                        <div class="input-group-prepend">
+                          <span class="input-group-text">Phone</span>
+                        </div>
+                        <input type="text" class="form-control" v-model="user.phone" disabled required />
+                      </div>
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                      <div class="input-group">
+                        <div class="input-group-prepend">
+                          <span class="input-group-text"> Address</span>
+                        </div>
+                        <textarea name id class="form-control" v-model="user.address" disabled></textarea>
+                      </div>
+                    </div>
+                  </div>
                 </div>
                 <div class="d-block text-right card-footer"></div>
               </div>
@@ -218,144 +154,89 @@
                   </div>
                 </div>
                 <div class="card-body">
-                      <div class="row">
-                        <div class="col-md-6 mb-4">
-                          <div class="input-group">
-                            <div class="input-group-prepend">
-                              <span class="input-group-text">Employment Date</span>
-                            </div>
-                            <input
-                              type="text"
-                              class="form-control"
-                              v-model="user.staff.emp_date"
-                              disabled
-                              required
-                            />
-                          </div>
+                  <div class="row">
+                    <div class="col-md-6 mb-4">
+                      <div class="input-group">
+                        <div class="input-group-prepend">
+                          <span class="input-group-text">Employment Date</span>
                         </div>
-
-                        <div class="col-md-6 mb-4">
-                          <div class="input-group">
-                            <div class="input-group-prepend">
-                              <span class="input-group-text">Confirmation Date</span>
-                            </div>
-                            <input
-                              type="text"
-                              class="form-control"
-                              v-model="user.staff.confirm_date"
-                              disabled
-                              required
-                            />
-                          </div>
-                        </div>
+                        <input type="text" class="form-control" v-model="user.staff.emp_date" disabled required />
                       </div>
-                      <div class="row">
-                        <div class="col-md-6 mb-4">
-                          <div class="input-group">
-                            <div class="input-group-prepend">
-                              <span class="input-group-text">Guarantor Name</span>
-                            </div>
-                            <input
-                              type="text"
-                              class="form-control"
-                              v-model="user.staff.guarantor_name"
+                    </div>
 
-                              disabled
-                              required
-                            />
-                          </div>
+                    <div class="col-md-6 mb-4">
+                      <div class="input-group">
+                        <div class="input-group-prepend">
+                          <span class="input-group-text">Confirmation Date</span>
                         </div>
+                        <input type="text" class="form-control" v-model="user.staff.confirm_date" disabled required />
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-md-6 mb-4">
+                      <div class="input-group">
+                        <div class="input-group-prepend">
+                          <span class="input-group-text">Guarantor Name</span>
+                        </div>
+                        <input type="text" class="form-control" v-model="user.staff.guarantor_name" disabled required />
+                      </div>
+                    </div>
 
-                        <div class="col-md-6 mb-4">
-                          <div class="input-group">
-                            <div class="input-group-prepend">
-                              <span class="input-group-text">Guarantor Phone</span>
-                            </div>
-                            <input
-                              type="text"
-                              class="form-control"
-                              v-model="user.staff.guarantor_phone"
-                              disabled
-                              required
-                            />
-                          </div>
+                    <div class="col-md-6 mb-4">
+                      <div class="input-group">
+                        <div class="input-group-prepend">
+                          <span class="input-group-text">Guarantor Phone</span>
                         </div>
-                        <div class="col-md-6 mb-4">
-                          <div class="input-group">
-                            <div class="input-group-prepend">
-                              <span class="input-group-text">Guarantor Address</span>
-                            </div>
-                            <textarea
-                              name
-                              id
-                              class="form-control"
-                              v-model="user.staff.guarantor_address"
-                              disabled
-                            ></textarea>
-                          </div>
+                        <input type="text" class="form-control" v-model="user.staff.guarantor_phone" disabled required />
+                      </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                      <div class="input-group">
+                        <div class="input-group-prepend">
+                          <span class="input-group-text">Guarantor Address</span>
                         </div>
-                      <!-- </div>
+                        <textarea name id class="form-control" v-model="user.staff.guarantor_address" disabled></textarea>
+                      </div>
+                    </div>
+                    <!-- </div>
 
                       <div class="row"> -->
-                        <div class="col-md-6 mb-4">
-                          <div class="input-group">
-                            <div class="input-group-prepend">
-                              <span class="input-group-text">Next of Kin's Name</span>
-                            </div>
-                            <input
-                              type="text"
-                              class="form-control"
-                              v-model="user.staff.nxt_kin_name"
-
-                              disabled
-                              required
-                            />
-                          </div>
+                    <div class="col-md-6 mb-4">
+                      <div class="input-group">
+                        <div class="input-group-prepend">
+                          <span class="input-group-text">Next of Kin's Name</span>
                         </div>
-
-                        <div class="col-md-6 mb-4">
-                          <div class="input-group">
-                            <div class="input-group-prepend">
-                              <span class="input-group-text">Next of kin's relationship</span>
-                            </div>
-                            <input
-                              type="text"
-                              class="form-control"
-                              v-model="user.staff.nxt_kin_relationship"
-                              disabled
-                              required
-                            />
-                          </div>
-                        </div>
-                        <div class="col-md-6 mb-4">
-                          <div class="input-group">
-                            <div class="input-group-prepend">
-                              <span class="input-group-text">Next of kin's Phone</span>
-                            </div>
-                            <input
-                              type="text"
-                              class="form-control"
-                              v-model="user.staff.nxt_kin_phone"
-                              disabled
-                              required
-                            />
-                          </div>
-                        </div>
-                        <div class="col-md-6 mb-4">
-                          <div class="input-group">
-                            <div class="input-group-prepend">
-                              <span class="input-group-text">Next of kin's Address</span>
-                            </div>
-                            <textarea
-                              name
-                              id
-                              class="form-control"
-                              v-model="user.staff.nxt_kin_address"
-                              disabled
-                            ></textarea>
-                          </div>
-                        </div>
+                        <input type="text" class="form-control" v-model="user.staff.nxt_kin_name" disabled required />
                       </div>
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                      <div class="input-group">
+                        <div class="input-group-prepend">
+                          <span class="input-group-text">Next of kin's relationship</span>
+                        </div>
+                        <input type="text" class="form-control" v-model="user.staff.nxt_kin_relationship" disabled
+                          required />
+                      </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                      <div class="input-group">
+                        <div class="input-group-prepend">
+                          <span class="input-group-text">Next of kin's Phone</span>
+                        </div>
+                        <input type="text" class="form-control" v-model="user.staff.nxt_kin_phone" disabled required />
+                      </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                      <div class="input-group">
+                        <div class="input-group-prepend">
+                          <span class="input-group-text">Next of kin's Address</span>
+                        </div>
+                        <textarea name id class="form-control" v-model="user.staff.nxt_kin_address" disabled></textarea>
+                      </div>
+                    </div>
+                  </div>
                 </div>
                 <div class="d-block text-right card-footer"></div>
               </div>
@@ -374,37 +255,26 @@
                   </div>
                 </div>
                 <div class="card-body">
-                      <div class="row">
-                        <div class="col-md-6 mb-4">
-                          <div class="input-group">
-                            <div class="input-group-prepend">
-                              <span class="input-group-text">Marital Status</span>
-                            </div>
-                            <input
-                              type="text"
-                              class="form-control"
-                              v-model="user.guardian.marital_status"
-                              disabled
-                              required
-                            />
-                          </div>
+                  <div class="row">
+                    <div class="col-md-6 mb-4">
+                      <div class="input-group">
+                        <div class="input-group-prepend">
+                          <span class="input-group-text">Marital Status</span>
                         </div>
-
-                        <div class="col-md-6 mb-4">
-                          <div class="input-group">
-                            <div class="input-group-prepend">
-                              <span class="input-group-text">Occupation</span>
-                            </div>
-                            <input
-                              type="text"
-                              class="form-control"
-                              v-model="user.guardian.occupation"
-                              disabled
-                              required
-                            />
-                          </div>
-                        </div>
+                        <input type="text" class="form-control" v-model="user.guardian.marital_status" disabled
+                          required />
                       </div>
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                      <div class="input-group">
+                        <div class="input-group-prepend">
+                          <span class="input-group-text">Occupation</span>
+                        </div>
+                        <input type="text" class="form-control" v-model="user.guardian.occupation" disabled required />
+                      </div>
+                    </div>
+                  </div>
                 </div>
                 <div class="d-block text-right card-footer"></div>
               </div>
@@ -414,7 +284,7 @@
         </div>
       </div>
     </div>
-     <!-- Edit Profile modal  -->
+    <!-- Edit Profile modal  -->
     <b-modal id="edit-profile" size="lg" hide-footer title="Edit Profile">
       <EditProfile :my_modal="this.$bvModal" :user="user" @update-user="getUser" />
     </b-modal>
@@ -430,17 +300,9 @@
     <b-modal id="change-image" hide-footer title="Change Display Image">
       <VueElementLoading :active="picLoading" spinner="line-scale" color="var(--primary)" />
 
-      <ImageUpload
-        :formTitle="formTitle"
-        :imgType="imgType"
-        v-on:imgData="getImgData($event)"        
-      ></ImageUpload>
+      <ImageUpload :formTitle="formTitle" :imgType="imgType" v-on:imgData="getImgData($event)"></ImageUpload>
       <div class="d-block text-right card-footer">
-        <button
-          type="button"
-          class="mr-2 btn btn-link btn-sm"
-          @click="closeMe('change-image')"
-        >Cancel</button>
+        <button type="button" class="mr-2 btn btn-link btn-sm" @click="closeMe('change-image')">Cancel</button>
         <button type="submit" class="btn btn-primary btn-sm" @click="changeImage()">Upload</button>
       </div>
     </b-modal>
@@ -480,9 +342,9 @@ import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 library.add(faTrashAlt, faCheck, faAngleDown, faAngleUp, faTh, faCalendarAlt);
 
 export default {
-props:{
-  id:{},
-},
+  props: {
+    id: {},
+  },
   components: {
     Main,
     PageTitle,
@@ -504,31 +366,32 @@ props:{
   layout: (h, page) => h(Main, [page]),
   data: function () {
     return {
-    heading: "Profile ",
-    subheading:
-      "Manage Profile Information",
-    icon: "pe-7s-user icon-gradient bg-tempting-azure",
-    loading: false,
-    slickOptions2: {
-      slidesToShow: 1,
-      dots: true,
-    },
-    fileName: 'Select an image...',
-    filetype:'',
-    formTitle: "Upload Image ",
-    imgType: "image/x-png,image/gif,image/jpeg",
-    img: "",
-    my_modal: Object,
-    user:{},
-    picLoading:false,
-    form: new Form({
+      heading: "Profile ",
+      subheading:
+        "Manage Profile Information",
+      icon: "pe-7s-user icon-gradient bg-tempting-azure",
+      loading: false,
+      slickOptions2: {
+        slidesToShow: 1,
+        dots: true,
+      },
+      fileName: 'Select an image...',
+      filetype: '',
+      formTitle: "Upload Image ",
+      imgType: "image/x-png,image/gif,image/jpeg",
+      img: "",
+      my_modal: Object,
+      user: {},
+      picLoading: false,
+      form: new Form({
         img: "",
         id: "",
         // title: "",
       }),
 
 
-  }},
+    }
+  },
 
   methods: {
     getImgData(data) {
@@ -553,11 +416,11 @@ props:{
         });
     },
 
-      closeMe() {
+    closeMe() {
       this.$bvModal.hide('change-image');
     },
     getUser() {
-        this.loading = true;
+      this.loading = true;
       axios
         .get(this.$route("app.getUser", this.id))
         .then((res) => {
@@ -572,20 +435,22 @@ props:{
         });
     },
   },
-  mounted : function(){
+  mounted: function () {
     this.getUser();
   }
 };
 </script>
 <style scoped>
-  .profile{
-      color: #16181b !important;
-    }
-    .profile:hover{
-      text-decoration: none !important;
-    }
-    .img{
-      width: 40px;
-      height: 40px;
-    }
+.profile {
+  color: #16181b !important;
+}
+
+.profile:hover {
+  text-decoration: none !important;
+}
+
+.img {
+  width: 40px;
+  height: 40px;
+}
 </style>
