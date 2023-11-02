@@ -121,7 +121,7 @@ class StaffController extends Controller
 
 
             $last_entry_id = $created_staff['user_id'];
-            
+
 
             TeacherQualification::where('user_id', $last_entry_id)->delete();
             $qualifications = json_decode($request->qualifications);
@@ -177,7 +177,7 @@ class StaffController extends Controller
             ->join('users as u', 'u.id', '=', 'staff.user_id')
             ->leftJoin('state_lgas as sl', 'u.lga_id', '=', 'sl.id')
             ->leftJoin('states as s', 'sl.state_id', '=', 's.id')
-            ->leftJoin( 'guardians as g', 'g.user_id', 'staff.user_id')
+            ->leftJoin('guardians as g', 'g.user_id', 'staff.user_id')
             ->select(
                 's.id as state_id',
                 's.stname',
@@ -237,6 +237,73 @@ class StaffController extends Controller
 
         return $staffs->orderBy('lname')->paginate(10);
     }
+    // public function get_staffs_print(Request $request)
+    // {
+    //     $staffs = User::where('is_admin', '!=', 1)->has('staff')->with('lgas', 'staff');
+    //     $staffs = Staff::with(['teachersQualification'])
+    //         ->join('users as u', 'u.id', '=', 'staff.user_id')
+    //         ->leftJoin('state_lgas as sl', 'u.lga_id', '=', 'sl.id')
+    //         ->leftJoin('states as s', 'sl.state_id', '=', 's.id')
+    //         ->leftJoin('guardians as g', 'g.user_id', 'staff.user_id')
+    //         ->select(
+    //             's.id as state_id',
+    //             's.stname',
+    //             'sl.id as lga_id',
+    //             'sl.lganame',
+    //             'u.fname',
+    //             'u.lname',
+    //             'u.mname',
+    //             'u.email',
+    //             'u.phone',
+    //             'u.sex',
+    //             'u.dob',
+    //             'u.image',
+    //             'u.address',
+    //             'u.lga_id',
+    //             'u.religion',
+    //             'u.user_id',
+    //             'u.id',
+    //             'u.google2fa_enable',
+    //             'u.google2fa_verified',
+    //             'u.google2fa_secret',
+    //             'staff.emp_date',
+    //             'staff.confirm_date',
+    //             'staff.guarantor_name',
+    //             'staff.guarantor_address',
+    //             'staff.guarantor_phone',
+    //             'staff.nxt_kin_name',
+    //             'staff.nxt_kin_phone',
+    //             'staff.nxt_kin_address',
+    //             'staff.nxt_kin_relationship',
+    //             'staff.staff_type',
+    //             'staff.staff_status',
+    //             'g.user_id as parent_id',
+    //             'staff.date_of_first_appointment',
+    //             'staff.employment_status_id',
+    //             'staff.specialization_id',
+    //             'staff.grade_id',
+    //             'staff.major_subject_id',
+    //             'staff.minor_subject_id',
+    //             'staff.date_posted_to_school',
+    //         )
+    //         ->where('is_admin', '!=', 1)
+    //         ->orWhere('is_admin', '=', null);
+
+    //     // if ($request->has('filters')) {
+    //     //     //todo: query for filters
+    //     //     if (!is_null($request->input('filters.search'))) {
+    //     //         $searchData = $request->input('filters.search');
+    //     //         $staffs->where('u.lname', 'like', "%{$searchData}%")
+    //     //             ->orWhere('u.fname', 'like', "%{$searchData}%")
+    //     //             ->orWhere('u.mname', 'like', "%{$searchData}%")
+    //     //             ->orWhere('u.phone', 'like', "%{$searchData}%")
+    //     //             ->orWhere('u.email', 'like', "%{$searchData}%")
+    //     //             ->orWhere('u.user_id', 'like', "%{$searchData}%");
+    //     //     }
+    //     // }
+
+    //     return $staffs->get();
+    // }
 
     public function get_all_staff(Request $request)
     {
@@ -314,7 +381,7 @@ class StaffController extends Controller
 
         // save updated record into the database
 
-        
+
         $user->user_id = $request->input('user_id');
         $user->fname = $request->input('fname');
         $user->lname = $request->input('lname');
@@ -394,8 +461,8 @@ class StaffController extends Controller
             ])
             ->log('Updated a Staff details at ' . $school_name);
 
-            // event(new TeacherAnalyticsEvent($activeSesTerm));
-            teacherAnalyticsReport($activeSesTerm);
+        // event(new TeacherAnalyticsEvent($activeSesTerm));
+        teacherAnalyticsReport($activeSesTerm);
 
         return true;
     }
@@ -414,12 +481,12 @@ class StaffController extends Controller
         activity()
             ->withProperties([
                 'Staff' => $request->fullname,
-                'Staff Id'=> $request->user_id
+                'Staff Id' => $request->user_id
             ])
             ->performedOn($staff_parent)
             ->log('Made a Staff a Parent at ' . $school_name);
 
-        
+
         return true;
     }
 
@@ -434,7 +501,7 @@ class StaffController extends Controller
         $role = Role::where('name', 'parent')->first();
 
         $staff_role = DB::table('model_has_roles')
-                            ->where(['model_id' => $request->id, 'role_id' => $role->id])->delete();
+            ->where(['model_id' => $request->id, 'role_id' => $role->id])->delete();
 
         Guardian::where('user_id', $request->id)->delete();
         $user = User::where('id', $request->id)->first();
@@ -443,12 +510,12 @@ class StaffController extends Controller
             ->performedOn($user)
             ->withProperties([
                 'Staff' => $request->fullname,
-                'Staff Id'=> $request->user_id
+                'Staff Id' => $request->user_id
             ])
             ->log('Removed a Staff as Parent at ' . $school_name);
 
-            // event(new TeacherAnalyticsEvent($activeSesTerm));
-            teacherAnalyticsReport($activeSesTerm);
+        // event(new TeacherAnalyticsEvent($activeSesTerm));
+        teacherAnalyticsReport($activeSesTerm);
 
         return true;
     }
@@ -465,7 +532,8 @@ class StaffController extends Controller
         return $teachers_grades;
     }
 
-    public function specializations(){
+    public function specializations()
+    {
 
         $employement_status = TeacherSpecialization::all();
         return $employement_status;

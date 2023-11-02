@@ -58,8 +58,8 @@ Route::middleware([
     Route::group(['prefix' => '/data_update'], function () {
         Route::post('/auto_update', 'App\DataUpdateController@auto_update_from_ogsera')->name('data_update.auto_update');
     });
-    
-    
+
+
 
     //////  minipay route
     Route::get('/minipay', 'MiniPayController@minipay_index')->name('minipay');
@@ -142,7 +142,7 @@ Route::middleware([
         Route::post('/admin/login_as/{id}', 'App\MyWard\MyWardController@loginAs')->name('admin.login.as');
         Route::post('/admission/activeSessionTerm', 'App\Admission\Application\ApplicationController@activeSessionTerm')->name('active.SessionTerm');
         Route::post('/admission/getNextTerm', 'App\Admission\Application\ApplicationController@getNextTerm')->name('active.getNextSession');
-        
+
 
         /*
         |--------------------------------------------------------------------------
@@ -1260,6 +1260,7 @@ Route::middleware([
 
 
 
+
             //  Allocation Routes
             Route::match(['get', 'post'], 'allocation/get_subject_teacher', 'App\SubjectTeacherController@subj_tch')->name('allocation.get_subject_teacher');
             Route::match(['get', 'post'], 'allocation/class_description/{id}', 'App\SubjectTeacherController@getClassDesc')->name('allocation.class_description');
@@ -1303,6 +1304,10 @@ Route::middleware([
             Route::post('/upload/staff', 'DownloadCsvSampleController@upload_staff')->name('upload_excel.staff')->middleware(['can:setup.user_management.staff.create']);
             Route::post('/excel/parents', 'DownloadCsvSampleController@export_parents')->name('get_excel.parents');
             Route::post('/upload/parents', 'DownloadCsvSampleController@upload_parents')->name('upload_excel.parents')->middleware(['can:setup.user_management.parents.create']);
+
+            // Download Norminal Role
+            Route::match(['get', 'post'], '/excel/staffs_print', 'DownloadCsvSampleController@get_staffs_print')->name('excel.get_staffs_print');
+
 
 
 
