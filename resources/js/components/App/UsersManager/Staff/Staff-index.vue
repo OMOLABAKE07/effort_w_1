@@ -360,11 +360,12 @@ export default {
           var fileLink = document.createElement('a');
 
           fileLink.href = fileURL;
-          fileLink.setAttribute('download', 'norminal_role.xlsx');
+          fileLink.setAttribute('download', `${this.$page.tenant.tenant_name}_staff_list.xlsx`);
           document.body.appendChild(fileLink);
 
           fileLink.click();
-        });
+        })
+        .finally(() => this.loading = false);
     },
     getAllStaffs(filters = null, url = false) {
       this.loading = true;
