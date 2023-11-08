@@ -513,7 +513,7 @@ class DownloadCsvSampleController extends Controller
         // $sheet->setCellValue('A1', 'This excel sheet can not be edited but read-only');
 
         $sheet->getStyle('A2')->applyFromArray($styleArray);
-        $sheet->setCellValue('A2', 'Staff List for' . $school_name);
+        $sheet->setCellValue('A2', 'Staff List for ' . $school_name);
         $sheet->mergeCells('A2:S2'); // merge cells A2 to S2
         $sheet->getRowDimension(2)->setRowHeight(30); // Increase the row height
 

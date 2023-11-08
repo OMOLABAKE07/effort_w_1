@@ -29,6 +29,10 @@ Route::get('minipay/admin', 'MiniPayController@minipay_admin_index')->name('mini
 //  learnerID request webhook process url
 Route::post('/ogsera/learners/process-webhook', 'OgmoestController@processWebhook')->name('ogsera.lin.processwebhook');
 
+Route::get('/tenant-not-identified', function () {
+    return view('tenant.unidentified');
+})->name('tenant-not-identified');
+
 //////preview setup controller
 Route::get('/sub-school/preview', 'previewSetupController@getSubSchoolBk')->name('sub-school.preview');
 Route::get('/school/preview', 'previewSetupController@getInstitution')->name('school.preview');
@@ -1268,6 +1272,7 @@ Route::middleware([
             Route::post('/allocation/subjectteacher/deleteSubjAllocation', 'App\SubjectTeacherController@delete_Subject_allocation')->name('allocation.subjectteacher.deleteSubjAllocation')->middleware(['can:setup.allocation.subject_teacher.create']);
             Route::match(['get', 'post'], 'allocation/get_class_teacher/{id}', 'App\ClassTeacherController@get_class_teacher')->name('allocation.get_class_teacher');
             Route::post('/allocation/classteacher/saveClassTeacherAllocation', 'App\ClassTeacherController@saveClassTchAllocation')->name('allocation.classteacher.saveClassTeacherAllocation')->middleware(['can:setup.allocation.class_teacher.create']);
+            Route::post('/allocation/classteacher/deleteClassTeacherAllocation', 'App\ClassTeacherController@deleteClassTchAllocation')->name('allocation.classteacher.deleteClassTeacherAllocation')->middleware(['can:setup.allocation.class_teacher.create']);
 
 
             /*
