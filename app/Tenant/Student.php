@@ -11,7 +11,8 @@ class Student extends Model
 {
     protected $fillable = [
         'user_id', 'status', 'study_mod_id', 'learner_id', 'birth_cert_no',
-        'physically_challenged', 'challenges_value', 'lga_of_birth_id'
+        'physically_challenged', 'challenges_value', 'lga_of_birth_id',
+        'rejection_reason'
     ];
 
 

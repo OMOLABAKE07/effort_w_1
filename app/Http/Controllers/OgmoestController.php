@@ -296,6 +296,7 @@ class OgmoestController extends Controller
         $appUuid = $webhookData['api_uuid'];
         $linStatus = $webhookData['status'];
         $is_verified = $webhookData['is_verified'];
+        $rejection_reason = $webhookData['reason'];
 
         // Update the student's record in the database based on the learner_id
         $student = Student::where('user_id', $appUuid)->first();
@@ -305,6 +306,7 @@ class OgmoestController extends Controller
             $student->learner_id = $learnerId;
             $student->lin_status = $linStatus;
             $student->name_verification_status = $is_verified == 'true' ? 'verified' : 'pending';
+            $student->rejection_reason  = is_null($rejection_reason) ? NULL : $rejection_reason;
 
             $student->save();
         } else {
@@ -379,9 +381,15 @@ class OgmoestController extends Controller
                                     ->where(['st.sub_school_id' => $subschid, 'students.status' => 'student'])
                                     ->whereNotNull('students.learner_id')->get();
 
+        $students = $students->whereNull('students.learner_id')->get();
+
+        foreach ($students as $key => $student) {
+            $student->base_img = getBase64ImageAttribute($student->image);
+        }
+
         return response()->json([
             'total' => count($totalStudents),
-            'data' => $students->whereNull('students.learner_id')->get(),
+            'data' => $students,
             'student_with_lin' => count($totalStudentsWithLin),
             'student_without_lin' => count($totalStudentsWithoutLin)
         ]);

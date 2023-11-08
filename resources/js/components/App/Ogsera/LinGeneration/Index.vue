@@ -194,11 +194,9 @@
                                             }">
                                                 {{ reg_std.lin_status == 'pending' ? 'Awaiting Approval' : reg_std.lin_status }}
                                             </div>
-                                        </td>
-                                        <td class="'text-center'" v-if="reg_std.sync_status == 'yes'" width="7%">
                                             <button class="btn btn-alternate btn-sm"
-                                                @click="filterSynced(reg_std.id); $bvModal.show('select-class')">
-                                                Re-sync
+                                                @click="setCurrent(reg_std); $bvModal.show('reject-reason')">
+                                                View Reason
                                             </button>
                                         </td>
                                     </tr>
@@ -221,7 +219,25 @@
                     </div>
                 </div>
             </div>
+
+
+            <!-- Rejection Reason -->
+           <b-modal
+             size="md"
+             id="reject-reason"
+             hide-footer
+             title="Reason for rejection"
+           >
+             <div>
+                <h6 class="text-primary font-weight-bold">
+                    {{ currentStudent.lname }} {{ currentStudent.fname }} {{ currentStudent.mname }} 
+                    <span class="text-dark">({{ currentStudent.user_id }})</span>
+                </h6>
+                <p>{{ currentStudent.rejection_reason }}</p>
+             </div>
+           </b-modal>
         </div>
+
     </transition>
 </template>
 
@@ -346,7 +362,9 @@ export default {
                 "phone": obj.phone,
                 "address": obj.address,
                 "religion": obj.religion,
-                "api_uuid": obj.id
+                "api_uuid": obj.id,
+                "image": obj.image == 'https://res.cloudinary.com/crownbirthltd/image/upload/v1597424758/psitywq3w0z4wzpojmp8.png' ? null :
+                        obj.base_img
             }));
             this.form.students = modifiedArray;
 
@@ -413,6 +431,10 @@ export default {
 
                 })
         },
+
+        setCurrent(reg_std) {
+            this.currentStudent = reg_std
+        }
 
     },
     mounted: function () {

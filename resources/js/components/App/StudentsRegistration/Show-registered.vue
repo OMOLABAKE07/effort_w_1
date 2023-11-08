@@ -1173,7 +1173,7 @@ export default {
       this.loading = true;
       this.$swal({
         icon: "warning",
-        title: "Delete Student",
+        title: "Remove Student from Class",
         text: "Are you sure you want to perform this operation?",
         type: "warning",
         showCancelButton: true,
@@ -1188,13 +1188,7 @@ export default {
             .get("/registration/delete_student?id=" + id)
             .then((res) => {
               this.$swal("Success", "Operation Successful", "success");
-              this.$inertia.reload({
-                method: "get",
-                data: {},
-                preserveState: false,
-                preserveScroll: false,
-                only: [],
-              });
+              this.showRegStudents(this.filter);
             })
             .catch((error) => {
               this.$swal("Error", error, "error");

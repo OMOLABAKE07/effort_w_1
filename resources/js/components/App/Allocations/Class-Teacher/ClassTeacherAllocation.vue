@@ -72,13 +72,13 @@
               Select from classes below and allocate teacher to the class
             </div>
             <div v-if="div_id !== ''" class="mb-3 card card-body">
-              <form action="" method="post">
                 <table class="table table-hover">
                   <thead>
                     <th>#</th>
                     <th>Programme</th>
                     <th>Class Name</th>
                     <th>Teachers Name</th>
+                    <th></th>
                   </thead>
                   <tbody
                     v-for="(classname, index) in class_teachers"
@@ -109,27 +109,33 @@
                         </option>
                       </select>
                     </td>
+                    <td class="text-center" v-if="classname.user_id != null">
+                        <button 
+                          class="btn btn-dark" 
+                          @click="removeAllocation(classname)"
+                          :disabled="ses_term_id != st_active"
+                        >Remove Allocation</button>
+                    </td>
                   </tbody>
                 </table>
-              </form>
-              <b-row>
-                <b-col
-                  v-if="
-                    userHasPermission('setup.allocation.class_teacher.create')
-                  "
-                  lg="12"
-                >
-                  <button
-                    type="button"
-                    tabindex="0"
-                    class="btn btn-primary btn-sm float-right"
-                    @click="saveSelections"
+                <b-row>
+                  <b-col
+                    v-if="
+                      userHasPermission('setup.allocation.class_teacher.create')
+                    "
+                    lg="12"
                   >
-                    <!-- <i class="fa fa-spinner fa-spin" v-if="loading"></i> -->
-                    <span> Save All</span>
-                  </button>
-                </b-col>
-              </b-row>
+                    <button
+                      type="button"
+                      tabindex="0"
+                      class="btn btn-primary btn-sm float-right"
+                      @click="saveSelections"
+                    >
+                      <!-- <i class="fa fa-spinner fa-spin" v-if="loading"></i> -->
+                      <span> Save All</span>
+                    </button>
+                  </b-col>
+                </b-row>
             </div>
           </div>
         </div>
@@ -315,6 +321,39 @@ export default {
           // swal("Error", this.getMessage("failedMessage"), "error");
           this.classTeachAllocationLoading = false;
         });
+    },
+    removeAllocation(rec){
+      this.classTeachAllocationLoading = true;
+      rec.progId = this.prog_id,
+      this.$swal({
+        icon: "warning",
+        title: "Remove Allocated Teacher for " + rec.class_name + " " + rec.arm_name,
+        text: "Are you sure you want to perform this operation?",
+        type: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Yes Continue!",
+        cancelButtonText: "No, Exit!",
+        cancelButtonColor: "#d92550",
+        showCloseButton: true,
+        showLoaderOnConfirm: true,
+      }).then((result) => {
+        if (result.value) {
+          axios.post(this.$route("allocation.classteacher.deleteClassTeacherAllocation"), {
+              data: rec})
+            .then(({ data }) => {
+                this.classTeachAllocationLoading = false;
+                toastr["success"]("operation Successful", "success");
+                this.getClassTeacher();
+            })
+            .catch((err) => {
+                this.classTeachAllocationLoading = false;
+                this.$swal("Error", "Operation Failed", "error");
+            });
+        } else {
+          this.$swal("Cancelled", "Operation Cancelled", "info");
+          this.classTeachAllocationLoading = false;
+        }
+      });
     },
     reloadData() {
       this.getAllStaffs();
