@@ -194,7 +194,7 @@
                                             }">
                                                 {{ reg_std.lin_status == 'pending' ? 'Awaiting Approval' : reg_std.lin_status }}
                                             </div>
-                                            <button class="btn btn-alternate btn-sm"
+                                            <button v-if="reg_std.lin_status == 'rejected'" class="btn btn-alternate btn-sm"
                                                 @click="setCurrent(reg_std); $bvModal.show('reject-reason')">
                                                 View Reason
                                             </button>
