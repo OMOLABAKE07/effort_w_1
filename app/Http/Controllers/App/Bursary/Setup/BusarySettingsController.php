@@ -32,8 +32,8 @@ class BusarySettingsController extends Controller
         ]);
 
         activity()
-                ->performedOn($setTerm)
-                ->log('Set an Active Payment Term' );
+            ->performedOn($setTerm)
+            ->log('Set an Active Payment Term');
         return true;
     }
 
@@ -41,41 +41,42 @@ class BusarySettingsController extends Controller
      * Get all bursery settigs except active session term
      */
 
-    public function getBursarySettings(){
+    public function getBursarySettings()
+    {
 
         $subschid = Cookie::get('current_sub_school');
         $settings = BursarySettings::where([['code', '!=', 'active_ses_term'], ['sub_school_id', $subschid]])->get();
         return $settings;
-     }
+    }
 
 
 
-     /**********************************************
-      * function to change bursary settings
-      */
-      public function changeSettings(Request $request){
+    /**********************************************
+     * function to change bursary settings
+     */
+    public function changeSettings(Request $request)
+    {
 
         $subschid = Cookie::get('current_sub_school');
 
-        foreach ($request->all() as $key => $settingRequest) {            
+        foreach ($request->all() as $key => $settingRequest) {
             $settings = BursarySettings::where([['code', $settingRequest['code']], ['sub_school_id', $subschid]])->first();
             $settings->value = $settingRequest['value'];
             $settings->save();
 
             activity()
-            ->performedOn($settings)
-            ->withProperties([
-                'Old Settings' => $settings->getOriginal('name'),
-                'Old Settings Value' => $settings->getOriginal('value'),                
-                'New Setting' => $settingRequest['name'],
-                'New Settings Value' => $settingRequest['value'], 
-            ])
-            ->log('Changed bursary settings');
+                ->performedOn($settings)
+                ->withProperties([
+                    'Old Settings' => $settings->getOriginal('name'),
+                    'Old Settings Value' => $settings->getOriginal('value'),
+                    'New Setting' => $settingRequest['name'],
+                    'New Settings Value' => $settingRequest['value'],
+                ])
+                ->log('Changed bursary settings');
         }
 
         return true;
-
-      }
+    }
     //function to get active payment term
     public function getActivePayTerm()
     {
@@ -95,12 +96,13 @@ class BusarySettingsController extends Controller
     /***************************
      * function to get all students
      */
-    public function showStudents(Request $request){
+    public function showStudents(Request $request)
+    {
         // $students = StudentRegistration::with('user')->where([['session_term_id', $request->input('filters.sessTermId')], ['class_description_id', $request->input('filters.classDescId')]])->get();
         $students = StudentRegistration::join('users', 'student_registrations.user_id', 'users.id')
-                    ->where([['student_registrations.session_term_id', $request->input('filters.sessTermId')], ['student_registrations.class_description_id', $request->input('filters.classDescId')]])
-                    ->select('student_registrations.*', 'users.fname', 'users.mname', 'users.lname', 'users.user_id as user_uuid')
-                    ->get();
+            ->where([['student_registrations.session_term_id', $request->input('filters.sessTermId')], ['student_registrations.class_description_id', $request->input('filters.classDescId')]])
+            ->select('student_registrations.*', 'users.fname', 'users.mname', 'users.lname', 'users.user_id as user_uuid')
+            ->get();
 
         return $students;
     }
@@ -108,22 +110,23 @@ class BusarySettingsController extends Controller
     /***************************
      * function to get all admission batch applicants
      */
-    public function showApplicants(Request $request){
+    public function showApplicants(Request $request)
+    {
         $app_batch_id = $request->batchId;
         $applicants = Prospective::join('users as u', 'u.id', 'adm_prospectives.user_id')
-                        ->select('u.fname', 'u.lname', 'u.mname', 'adm_prospectives.form_number as user_uuid', 'adm_prospectives.*')
-                        ->where('adm_prospectives.admission_batch_id', $app_batch_id)->get();
+            ->select('u.fname', 'u.lname', 'u.mname', 'adm_prospectives.form_number as user_uuid', 'adm_prospectives.*')
+            ->where('adm_prospectives.admission_batch_id', $app_batch_id)->get();
         return $applicants;
     }
 
     /***********************
      * function to get student details
      */
-    public function showStudentDetails($id){
+    public function showStudentDetails($id)
+    {
         $students = User::where('id', $id)->first();
-        
-        return $students;
 
+        return $students;
     }
 
     //func to get user type
@@ -140,8 +143,8 @@ class BusarySettingsController extends Controller
     {
         $subschid = Cookie::get('current_sub_school');
         $sess_term = getActiveTerm($subschid)->id;
-        
-        $result_settings = BursaryResulPaymentSetting::where(['sub_school_id'=> $subschid, 'session_term_id' => $sess_term])->first();
+
+        $result_settings = BursaryResulPaymentSetting::where(['sub_school_id' => $subschid, 'session_term_id' => $sess_term])->first();
 
         return $result_settings;
     }
@@ -152,15 +155,15 @@ class BusarySettingsController extends Controller
         $subschid = Cookie::get('current_sub_school');
         $sess_term = getActiveTerm($subschid)->id;
         $result_settings = BursaryResulPaymentSetting::firstOrNew([
-            'sub_school_id'=> $subschid, 
+            'sub_school_id' => $subschid,
             'session_term_id' => $sess_term
         ]);
 
         $result_settings->pay_condition = $request->payCondition;
-        $result_settings->pay_type = $result_settings->pay_condition=='no' ? null : $request->payType;
-        $result_settings->pay_method = $result_settings->pay_condition=='no' ? null : $request->payMethod;
-        $result_settings->compulsory_pay_method = $result_settings->pay_condition=='no' ? null : $request->compPayMethod;
-        $result_settings->optional_pay_method = $result_settings->pay_condition=='no' ? null : $request->optPayMethod;
+        $result_settings->pay_type = $result_settings->pay_condition == 'no' ? null : $request->payType;
+        $result_settings->pay_method = $result_settings->pay_condition == 'no' ? null : $request->payMethod;
+        $result_settings->compulsory_pay_method = $result_settings->pay_condition == 'no' ? null : $request->compPayMethod;
+        $result_settings->optional_pay_method = $result_settings->pay_condition == 'no' ? null : $request->optPayMethod;
 
         $result_settings->save();
 
