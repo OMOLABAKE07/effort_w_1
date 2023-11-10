@@ -36,7 +36,7 @@ class BursaryReportController extends Controller
     //get payment name
     public function getReportPayName()
     {
-        $paynames = BursaryPaymentName::where(['applicable_to_prospective'=> 'NO', 'status'=>'active'])->get();
+        $paynames = BursaryPaymentName::where(['applicable_to_prospective' => 'NO', 'status' => 'active'])->get();
 
         return $paynames;
     }
@@ -65,20 +65,20 @@ class BursaryReportController extends Controller
          */
 
         $lists = StudentRegistration::where([['session_term_id', $sessionTermID]])
-                    ->join('users as u', 'u.id', 'student_registrations.user_id')
-                    ->join('class_descriptions as cd', 'cd.id', 'student_registrations.class_description_id')
-                    // ->join('classes as c', 'c.id', '=', 'cd.class_id')
-                    ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
-                    ->join('classes as c', 'c.id', '=', 'pc.class_id')
-                    ->join('divisions as d', 'c.division_id', '=', 'd.id')
-                    ->where(function ($query) use ($classDescID, $student, $divisionID, $gender) {
-                        $student != "" ? $query->where('u.fname', 'like', "%{$student}%")->orWhere('u.mname', 'like', "%{$student}%")->orWhere('u.lname', 'like', "%{$student}%") : "";
-                        $classDescID != "" ? $query->where('cd.id', $classDescID) : "";
-                        $divisionID != "" ? $query->where('d.id', $divisionID) : "";
-                        $gender != "" ? $query->where('u.sex', $gender) : "";
-                    })
-                    ->select('u.id as uuid', 'u.user_id as uid', 'u.fname', 'u.mname', 'u.lname', 'u.image', 'student_registrations.bursary_payment_category_id', 'c.class_name')
-                    ->get();
+            ->join('users as u', 'u.id', 'student_registrations.user_id')
+            ->join('class_descriptions as cd', 'cd.id', 'student_registrations.class_description_id')
+            // ->join('classes as c', 'c.id', '=', 'cd.class_id')
+            ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
+            ->join('classes as c', 'c.id', '=', 'pc.class_id')
+            ->join('divisions as d', 'c.division_id', '=', 'd.id')
+            ->where(function ($query) use ($classDescID, $student, $divisionID, $gender) {
+                $student != "" ? $query->where('u.fname', 'like', "%{$student}%")->orWhere('u.mname', 'like', "%{$student}%")->orWhere('u.lname', 'like', "%{$student}%") : "";
+                $classDescID != "" ? $query->where('cd.id', $classDescID) : "";
+                $divisionID != "" ? $query->where('d.id', $divisionID) : "";
+                $gender != "" ? $query->where('u.sex', $gender) : "";
+            })
+            ->select('u.id as uuid', 'u.user_id as uid', 'u.fname', 'u.mname', 'u.lname', 'u.image', 'student_registrations.bursary_payment_category_id', 'c.class_name')
+            ->get();
 
         /******************
          * get all payment schedule attached to each student
@@ -236,11 +236,13 @@ class BursaryReportController extends Controller
 
         $subschool_id = Cookie::get('current_sub_school');
         $division = Division::join('classes as cls', 'divisions.id', 'cls.division_id')
-                            ->join('bursary_schedules as bs', 'bs.class_id', 'cls.id')
-                            ->select('divisions.id', 'divisions.div_title')
-                            ->where(['bs.bursary_payment_name_id' => $request->input('paynameID'),
-                                    'bs.session_term_id' => $request->input('sessionTermID'),
-                                    'divisions.sub_school_id' => $subschool_id])->distinct()->get();
+            ->join('bursary_schedules as bs', 'bs.class_id', 'cls.id')
+            ->select('divisions.id', 'divisions.div_title')
+            ->where([
+                'bs.bursary_payment_name_id' => $request->input('paynameID'),
+                'bs.session_term_id' => $request->input('sessionTermID'),
+                'divisions.sub_school_id' => $subschool_id
+            ])->distinct()->get();
 
 
         $tableData = [];
@@ -254,15 +256,15 @@ class BursaryReportController extends Controller
             foreach ($classes as $key => $cl) {
 
                 $studentReg = StudentRegistration::join('class_descriptions as cd', 'cd.id', 'student_registrations.class_description_id')
-                                ->join('program_class as pc', function($join) use ($cl) {
-                                    $join->on('pc.id', 'cd.program_class_id');
-                                    $join->where('pc.class_id', $cl['id']);
-                                })
+                    ->join('program_class as pc', function ($join) use ($cl) {
+                        $join->on('pc.id', 'cd.program_class_id');
+                        $join->where('pc.class_id', $cl['id']);
+                    })
 
-                // whereHas('class_description', function (Builder $query) use ($cl) {
-                //     $query->where('class_id', $cl['id']);
-                // })
-                ->where('session_term_id', $request->input('sessionTermID'))->get()->toArray();
+                    // whereHas('class_description', function (Builder $query) use ($cl) {
+                    //     $query->where('class_id', $cl['id']);
+                    // })
+                    ->where('session_term_id', $request->input('sessionTermID'))->get()->toArray();
 
                 $pnpSum = 0;
                 foreach ($studentReg as $key => $stu) {
@@ -318,20 +320,20 @@ class BursaryReportController extends Controller
          */
 
         $lists = StudentRegistration::where([['session_term_id', $sessionTermID]])
-                    ->join('users as u', 'u.id', 'student_registrations.user_id')
-                    ->join('class_descriptions as cd', 'cd.id', 'student_registrations.class_description_id')
-                    // ->join('classes as c', 'c.id', '=', 'cd.class_id')
-                    ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
-                    ->join('classes as c', 'c.id', '=', 'pc.class_id')
-                    ->join('divisions as d', 'c.division_id', '=', 'd.id')
-                    ->where(function ($query) use ($classDescID, $student, $divisionID, $gender) {
-                        $student != "" ? $query->where('u.fname', 'like', "%{$student}%")->orWhere('u.mname', 'like', "%{$student}%")->orWhere('u.lname', 'like', "%{$student}%") : "";
-                        $classDescID != "" ? $query->where('cd.id', $classDescID) : "";
-                        $divisionID != "" ? $query->where('d.id', $divisionID) : "";
-                        $gender != "" ? $query->where('u.sex', $gender) : "";
-                    })
-                    ->select('u.id as uuid', 'u.user_id as uid', 'u.fname', 'u.mname', 'u.lname', 'u.image', 'student_registrations.bursary_payment_category_id', 'c.class_name')
-                    ->get();
+            ->join('users as u', 'u.id', 'student_registrations.user_id')
+            ->join('class_descriptions as cd', 'cd.id', 'student_registrations.class_description_id')
+            // ->join('classes as c', 'c.id', '=', 'cd.class_id')
+            ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
+            ->join('classes as c', 'c.id', '=', 'pc.class_id')
+            ->join('divisions as d', 'c.division_id', '=', 'd.id')
+            ->where(function ($query) use ($classDescID, $student, $divisionID, $gender) {
+                $student != "" ? $query->where('u.fname', 'like', "%{$student}%")->orWhere('u.mname', 'like', "%{$student}%")->orWhere('u.lname', 'like', "%{$student}%") : "";
+                $classDescID != "" ? $query->where('cd.id', $classDescID) : "";
+                $divisionID != "" ? $query->where('d.id', $divisionID) : "";
+                $gender != "" ? $query->where('u.sex', $gender) : "";
+            })
+            ->select('u.id as uuid', 'u.user_id as uid', 'u.fname', 'u.mname', 'u.lname', 'u.image', 'student_registrations.bursary_payment_category_id', 'c.class_name')
+            ->get();
 
         /******************
          * get all payment schedule attached to each student
@@ -358,8 +360,8 @@ class BursaryReportController extends Controller
 
                 $scheTrans = checkPaid($list->uuid, $sche['id']);
                 $sche['amount_paid'] = $scheTrans;
-                $trans_date= BursaryPaymentTransaction::where([['user_id', $list->uuid], ['bursary_schedule_id', $sche['id']], ['status', 'APPROVED']])->latest('trans_date')->first();
-                $sche['trans_date'] =$trans_date;
+                $trans_date = BursaryPaymentTransaction::where([['user_id', $list->uuid], ['bursary_schedule_id', $sche['id']], ['status', 'APPROVED']])->latest('trans_date')->first();
+                $sche['trans_date'] = $trans_date;
 
                 if ($scheTrans > 0) {
                     array_push($schedules, $sche);
@@ -398,11 +400,11 @@ class BursaryReportController extends Controller
         );
 
         $report =  DB::table('bursary_payment_names as bpn')
-                        ->join('bursary_schedules as bs', 'bpn.id', 'bs.bursary_payment_name_id')
-                        ->join('bursary_payment_transactions as bpt', 'bs.id', 'bpt.bursary_schedule_id')
-                        ->selectRaw(implode(',', $selects))
-                        ->groupByRaw('bpn.name')
-                        ->where(['bpt.session_term_id' => $ses_term->id, 'bpt.status' => 'APPROVED'])->get()->toArray();
+            ->join('bursary_schedules as bs', 'bpn.id', 'bs.bursary_payment_name_id')
+            ->join('bursary_payment_transactions as bpt', 'bs.id', 'bpt.bursary_schedule_id')
+            ->selectRaw(implode(',', $selects))
+            ->groupByRaw('bpn.name')
+            ->where(['bpt.session_term_id' => $ses_term->id, 'bpt.status' => 'APPROVED'])->get()->toArray();
 
         foreach ($report as $key => $rep) {
             array_push($pay_name, $rep->name);
@@ -455,33 +457,33 @@ class BursaryReportController extends Controller
         // $outstanding = [ $amount_owed - $amount_paid];
 
         $clas = DB::table('class_descriptions as cd')
-                    ->join('classes as cls', 'cls.id', 'cd.class_id')
-                    ->join('bursary_schedules as bs', 'bs.class_id', 'cd.class_id')
-                    ->select('cd.id as class_desc_id', 'cls.id as class_id', 'cls.class_name', 'cd.arm_name')
-                    ->where(['bs.bursary_payment_name_id' => $payname, 'bs.session_term_id' => $ses_term->id])
-                    ->distinct()->get();
+            ->join('classes as cls', 'cls.id', 'cd.class_id')
+            ->join('bursary_schedules as bs', 'bs.class_id', 'cd.class_id')
+            ->select('cd.id as class_desc_id', 'cls.id as class_id', 'cls.class_name', 'cd.arm_name')
+            ->where(['bs.bursary_payment_name_id' => $payname, 'bs.session_term_id' => $ses_term->id])
+            ->distinct()->get();
 
         foreach ($clas as $key => $val) {
             /******************
-         * get all registered students for the sessionterm
-         */
+             * get all registered students for the sessionterm
+             */
 
 
             $classDescID =  $val->class_desc_id;
 
 
             $lists = StudentRegistration::where([['session_term_id', $ses_term->id]])
-            ->join('users as u', 'u.id', 'student_registrations.user_id')
-            ->join('class_descriptions as cd', 'cd.id', 'student_registrations.class_description_id')
-            // ->join('classes as c', 'c.id', '=', 'cd.class_id')
-            ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
-        ->join('classes as c', 'c.id', '=', 'pc.class_id')
-            ->join('divisions as d', 'c.division_id', '=', 'd.id')
-            ->where(function ($query) use ($classDescID) {
-                $classDescID != "" ? $query->where('cd.id', $classDescID) : "";
-            })
-            ->select('u.id as uuid', 'u.user_id as uid', 'u.fname', 'u.mname', 'u.lname', 'u.image', 'student_registrations.bursary_payment_category_id', 'cd.class_id', 'c.class_name', 'cd.arm_name')
-            ->get();
+                ->join('users as u', 'u.id', 'student_registrations.user_id')
+                ->join('class_descriptions as cd', 'cd.id', 'student_registrations.class_description_id')
+                // ->join('classes as c', 'c.id', '=', 'cd.class_id')
+                ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
+                ->join('classes as c', 'c.id', '=', 'pc.class_id')
+                ->join('divisions as d', 'c.division_id', '=', 'd.id')
+                ->where(function ($query) use ($classDescID) {
+                    $classDescID != "" ? $query->where('cd.id', $classDescID) : "";
+                })
+                ->select('u.id as uuid', 'u.user_id as uid', 'u.fname', 'u.mname', 'u.lname', 'u.image', 'student_registrations.bursary_payment_category_id', 'cd.class_id', 'c.class_name', 'cd.arm_name')
+                ->get();
 
             $payment_list = [];
             $debtor_list = [];
@@ -512,7 +514,7 @@ class BursaryReportController extends Controller
                     if ($scheTrans > 0) {
                         $totalPaidSum += $scheTrans;
                         array_push($payment_list, $sche);
-                    }else {
+                    } else {
                         $totalOweSum += $sche['amount'];
                         array_push($debtor_list, $sche);
                     }
@@ -540,8 +542,10 @@ class BursaryReportController extends Controller
             array_push($debtors, $final['debtors']['owing']);
             array_push($amount_owed, $final['debtors']['amount']);
         }
-        return response()->json(['class' => $class, 'payments' => $payments, 'totalPaidAmount' => $amount_paid,
-                                'debtors' => $debtors, 'totalOwedAmount' => $amount_owed]);
+        return response()->json([
+            'class' => $class, 'payments' => $payments, 'totalPaidAmount' => $amount_paid,
+            'debtors' => $debtors, 'totalOwedAmount' => $amount_owed
+        ]);
         /******************
          * get all payment schedule attached to each student
          */
@@ -599,10 +603,10 @@ class BursaryReportController extends Controller
             $to = $date->endOfMonth()->format('Y-m-d');
 
             $paid =  BursaryPaymentTransaction::where('status', 'APPROVED')->whereBetween('trans_date', [$from, $to])
-            ->whereHas('payschedule', function (Builder $query) use ($subschool_id) {
-                $query->where('sub_school_id', $subschool_id);
-            })
-            ->sum('amount_paid');
+                ->whereHas('payschedule', function (Builder $query) use ($subschool_id) {
+                    $query->where('sub_school_id', $subschool_id);
+                })
+                ->sum('amount_paid');
             // $owe =  $sum - $paid;
 
             array_push($monthlyTotalPaid, $paid);
@@ -611,7 +615,6 @@ class BursaryReportController extends Controller
         }
 
         return response()->json(['paidData' => $monthlyTotalPaid, 'oweData' => $monthlyTotalOwe]);
-
     }
 
     //function to get a class payment list
@@ -730,14 +733,14 @@ class BursaryReportController extends Controller
         // })->with('user')->get();
 
         $lists = StudentRegistration::join('class_descriptions as cd', 'cd.id', 'student_registrations.class_description_id')
-                    ->join('program_class as pc', function($join) use ($classID) {
-                        $join->on('pc.id', 'cd.program_class_id');
-                        $join->where('pc.class_id', $classID);
-                    })
-                    ->join('users', 'student_registrations.user_id', 'users.id')
-                    ->where([['session_term_id', $sessionTermID]])
-                    ->select('student_registrations.*', 'users.fname', 'users.mname', 'users.lname', 'users.user_id as user_uuid')
-                    ->get();
+            ->join('program_class as pc', function ($join) use ($classID) {
+                $join->on('pc.id', 'cd.program_class_id');
+                $join->where('pc.class_id', $classID);
+            })
+            ->join('users', 'student_registrations.user_id', 'users.id')
+            ->where([['session_term_id', $sessionTermID]])
+            ->select('student_registrations.*', 'users.fname', 'users.mname', 'users.lname', 'users.user_id as user_uuid')
+            ->get();
 
         $arrayData = [];
         $sum = 0;
@@ -804,17 +807,17 @@ class BursaryReportController extends Controller
         // })->with('user')->get();
 
         $lists = StudentRegistration::join('class_descriptions as cd', 'cd.id', 'student_registrations.class_description_id')
-                        ->join('program_class as pc', function($join) use ($classID) {
-                            $join->on('pc.id', 'cd.program_class_id');
-                            $join->where('pc.class_id', $classID);
-                        })
-                    // whereHas('class_description', function (Builder $query) use ($classID) {
-                    //     $classID != "" ? $query->where('class_id', $classID) : "";
-                    // })
-                    ->join('users', 'student_registrations.user_id', 'users.id')
-                    ->where([['session_term_id', $sessionTermID]])
-                    ->select('student_registrations.*', 'users.fname', 'users.mname', 'users.lname', 'users.user_id as user_uuid')
-                    ->get();
+            ->join('program_class as pc', function ($join) use ($classID) {
+                $join->on('pc.id', 'cd.program_class_id');
+                $join->where('pc.class_id', $classID);
+            })
+            // whereHas('class_description', function (Builder $query) use ($classID) {
+            //     $classID != "" ? $query->where('class_id', $classID) : "";
+            // })
+            ->join('users', 'student_registrations.user_id', 'users.id')
+            ->where([['session_term_id', $sessionTermID]])
+            ->select('student_registrations.*', 'users.fname', 'users.mname', 'users.lname', 'users.user_id as user_uuid')
+            ->get();
 
         $arrayData = [];
         $sum = 0;
@@ -871,7 +874,8 @@ class BursaryReportController extends Controller
     /**
      * Function to print excel payment list
      */
-    public function paymentListExcel(Request $request){
+    public function paymentListExcel(Request $request)
+    {
 
         /*********************
          * all filter variables
@@ -897,20 +901,20 @@ class BursaryReportController extends Controller
          */
 
         $lists = StudentRegistration::where([['session_term_id', $sessionTermID]])
-                    ->join('users as u', 'u.id', 'student_registrations.user_id')
-                    ->join('class_descriptions as cd', 'cd.id', 'student_registrations.class_description_id')
-                    // ->join('classes as c', 'c.id', '=', 'cd.class_id')
-                    ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
-                    ->join('classes as c', 'c.id', '=', 'pc.class_id')
-                    ->join('divisions as d', 'c.division_id', '=', 'd.id')
-                    ->where(function ($query) use ($classDescID, $student, $divisionID, $gender) {
-                        $student != "" ? $query->where('u.fname', 'like', "%{$student}%")->orWhere('u.mname', 'like', "%{$student}%")->orWhere('u.lname', 'like', "%{$student}%") : "";
-                        $classDescID != "" ? $query->where('cd.id', $classDescID) : "";
-                        $divisionID != "" ? $query->where('d.id', $divisionID) : "";
-                        $gender != "" ? $query->where('u.sex', $gender) : "";
-                    })
-                    ->select('u.id as uuid', 'u.user_id as uid', 'u.fname', 'u.mname', 'u.lname', 'u.image', 'student_registrations.bursary_payment_category_id', 'c.class_name')
-                    ->get();
+            ->join('users as u', 'u.id', 'student_registrations.user_id')
+            ->join('class_descriptions as cd', 'cd.id', 'student_registrations.class_description_id')
+            // ->join('classes as c', 'c.id', '=', 'cd.class_id')
+            ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
+            ->join('classes as c', 'c.id', '=', 'pc.class_id')
+            ->join('divisions as d', 'c.division_id', '=', 'd.id')
+            ->where(function ($query) use ($classDescID, $student, $divisionID, $gender) {
+                $student != "" ? $query->where('u.fname', 'like', "%{$student}%")->orWhere('u.mname', 'like', "%{$student}%")->orWhere('u.lname', 'like', "%{$student}%") : "";
+                $classDescID != "" ? $query->where('cd.id', $classDescID) : "";
+                $divisionID != "" ? $query->where('d.id', $divisionID) : "";
+                $gender != "" ? $query->where('u.sex', $gender) : "";
+            })
+            ->select('u.id as uuid', 'u.user_id as uid', 'u.fname', 'u.mname', 'u.lname', 'u.image', 'student_registrations.bursary_payment_category_id', 'c.class_name')
+            ->get();
 
         /******************
          * get all payment schedule attached to each student
@@ -966,13 +970,13 @@ class BursaryReportController extends Controller
 
         //  set workbook metadata
         $spreadsheet->getProperties()
-                    ->setCreator($subschoolname . ' ' . $sessionTerm->session->sesname . ' ' . $sessionTerm->term->term_name)
-                    ->setTitle($subschoolname . ' ' . $sessionTerm->session->sesname . ' ' . $sessionTerm->term->term_name)
-                    ->setSubject("Payment List")
-                    ->setManager("8ukkjkii")
-                    ->setDescription("Generated". $subschoolname . ' ' . $sessionTerm->session->sesname . ' ' . $sessionTerm->term->term_name . ' Payment List')
-                    ->setKeywords("office 2007 openxml ".$sessionTerm->session->sesname . ' ' . $sessionTerm->term->term_name. " Result ")
-                    ->setCategory("Payment List");
+            ->setCreator($subschoolname . ' ' . $sessionTerm->session->sesname . ' ' . $sessionTerm->term->term_name)
+            ->setTitle($subschoolname . ' ' . $sessionTerm->session->sesname . ' ' . $sessionTerm->term->term_name)
+            ->setSubject("Payment List")
+            ->setManager("8ukkjkii")
+            ->setDescription("Generated" . $subschoolname . ' ' . $sessionTerm->session->sesname . ' ' . $sessionTerm->term->term_name . ' Payment List')
+            ->setKeywords("office 2007 openxml " . $sessionTerm->session->sesname . ' ' . $sessionTerm->term->term_name . " Result ")
+            ->setCategory("Payment List");
 
 
         //  get active sheet from the spreadsheet class
@@ -1007,24 +1011,24 @@ class BursaryReportController extends Controller
         $sheet->mergeCells('A3:G3');                                                //  mege cells A3 to G3
         $sheet->setCellValue('A3', 'Session Term  :- ' . $sessionTerm->session->sesname . ' ' . $sessionTerm->term->term_name);                     //  set non editable data to merged cells starting from cell A3
         $sheet->mergeCells('A4:G4');                                                //  merge cells A4 to G4
-        $sheet->setCellValue('A4', 'Class:- '. $class_desc_name);                     //  set non editable data to merged cells starting from cell A4                                        //  set cell A10 to hold serial number header
+        $sheet->setCellValue('A4', 'Class:- ' . $class_desc_name);                     //  set non editable data to merged cells starting from cell A4                                        //  set cell A10 to hold serial number header
         $sheet->getColumnDimension('A')->setWidth(4);                               //  set column width for column A
 
         // auto generate serial numbers and fill into column A, starting from cell A11
         $number = 0;
-        for($cell=7; $cell<=$row_number; $cell++){
-            $sheet->setCellValue('A'.$cell, $number+=1);
+        for ($cell = 7; $cell <= $row_number; $cell++) {
+            $sheet->setCellValue('A' . $cell, $number += 1);
         }
 
         //  auto fill student Details to appropriate column
-        for($cell=0; $cell<=($schedule_count - 1); $cell++){
-            $sheet->setCellValue('B'.($cell + 7), $schedules[$cell]['user_id']);     //  auto fill student ID starting from column B
-            $sheet->setCellValue('C'.($cell + 7), $schedules[$cell]['fname']);       //  auto fill student Firstname starting from column C
-            $sheet->setCellValue('D'.($cell + 7), $schedules[$cell]['lname']);       //  auto fill student lastname starting from column D
-            $sheet->setCellValue('E'.($cell + 7), $schedules[$cell]['mname']);       //  auto fill student middlename starting from column E
-            $sheet->setCellValue('F'.($cell + 7), $schedules[$cell]['class'] . ' ' . $schedules[$cell]['paymentname']['name']);         //  auto fill student sex starting from column F
-            $sheet->setCellValue('G'.($cell + 7), number_format($schedules[$cell]['amount_paid'],2));         //  auto fill student sex starting from column G
-            $sheet->setCellValue('H'.($cell + 7), $schedules[$cell]['amount_paid'] < $schedules[$cell]['amount'] ? 'INCOMPLETE' : 'COMPLETED');         //  auto fill student sex starting from column H
+        for ($cell = 0; $cell <= ($schedule_count - 1); $cell++) {
+            $sheet->setCellValue('B' . ($cell + 7), $schedules[$cell]['user_id']);     //  auto fill student ID starting from column B
+            $sheet->setCellValue('C' . ($cell + 7), $schedules[$cell]['fname']);       //  auto fill student Firstname starting from column C
+            $sheet->setCellValue('D' . ($cell + 7), $schedules[$cell]['lname']);       //  auto fill student lastname starting from column D
+            $sheet->setCellValue('E' . ($cell + 7), $schedules[$cell]['mname']);       //  auto fill student middlename starting from column E
+            $sheet->setCellValue('F' . ($cell + 7), $schedules[$cell]['class'] . ' ' . $schedules[$cell]['paymentname']['name']);         //  auto fill student sex starting from column F
+            $sheet->setCellValue('G' . ($cell + 7), number_format($schedules[$cell]['amount_paid'], 2));         //  auto fill student sex starting from column G
+            $sheet->setCellValue('H' . ($cell + 7), $schedules[$cell]['amount_paid'] < $schedules[$cell]['amount'] ? 'INCOMPLETE' : 'COMPLETED');         //  auto fill student sex starting from column H
         }
 
         $sheet->setCellValue('B6', 'Student ID');           //  set cell B11 to non editable header (Student ID)
@@ -1057,10 +1061,11 @@ class BursaryReportController extends Controller
 
 
 
-     /**
+    /**
      * Function to print excel debtors list
      */
-    public function debtorListExcel(Request $request){
+    public function debtorListExcel(Request $request)
+    {
 
         /*********************
          * all filter variables
@@ -1086,20 +1091,20 @@ class BursaryReportController extends Controller
          */
 
         $lists = StudentRegistration::where([['session_term_id', $sessionTermID]])
-                    ->join('users as u', 'u.id', 'student_registrations.user_id')
-                    ->join('class_descriptions as cd', 'cd.id', 'student_registrations.class_description_id')
-                    // ->join('classes as c', 'c.id', '=', 'cd.class_id')
-                    ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
-                    ->join('classes as c', 'c.id', '=', 'pc.class_id')
-                    ->join('divisions as d', 'c.division_id', '=', 'd.id')
-                    ->where(function ($query) use ($classDescID, $student, $divisionID, $gender) {
-                        $student != "" ? $query->where('u.fname', 'like', "%{$student}%")->orWhere('u.mname', 'like', "%{$student}%")->orWhere('u.lname', 'like', "%{$student}%") : "";
-                        $classDescID != "" ? $query->where('cd.id', $classDescID) : "";
-                        $divisionID != "" ? $query->where('d.id', $divisionID) : "";
-                        $gender != "" ? $query->where('u.sex', $gender) : "";
-                    })
-                    ->select('u.id as uuid', 'u.user_id as uid', 'u.fname', 'u.mname', 'u.lname', 'u.image', 'student_registrations.bursary_payment_category_id', 'c.class_name')
-                    ->get();
+            ->join('users as u', 'u.id', 'student_registrations.user_id')
+            ->join('class_descriptions as cd', 'cd.id', 'student_registrations.class_description_id')
+            // ->join('classes as c', 'c.id', '=', 'cd.class_id')
+            ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
+            ->join('classes as c', 'c.id', '=', 'pc.class_id')
+            ->join('divisions as d', 'c.division_id', '=', 'd.id')
+            ->where(function ($query) use ($classDescID, $student, $divisionID, $gender) {
+                $student != "" ? $query->where('u.fname', 'like', "%{$student}%")->orWhere('u.mname', 'like', "%{$student}%")->orWhere('u.lname', 'like', "%{$student}%") : "";
+                $classDescID != "" ? $query->where('cd.id', $classDescID) : "";
+                $divisionID != "" ? $query->where('d.id', $divisionID) : "";
+                $gender != "" ? $query->where('u.sex', $gender) : "";
+            })
+            ->select('u.id as uuid', 'u.user_id as uid', 'u.fname', 'u.mname', 'u.lname', 'u.image', 'student_registrations.bursary_payment_category_id', 'c.class_name')
+            ->get();
 
         /******************
          * get all payment schedule attached to each student
@@ -1145,13 +1150,13 @@ class BursaryReportController extends Controller
 
         //  set workbook metadata
         $spreadsheet->getProperties()
-                    ->setCreator($subschoolname . ' ' . $sessionTerm->session->sesname . ' ' . $sessionTerm->term->term_name)
-                    ->setTitle($subschoolname . ' ' . $sessionTerm->session->sesname . ' ' . $sessionTerm->term->term_name)
-                    ->setSubject("Payment List")
-                    ->setManager("8ukkjkii")
-                    ->setDescription("Generated". $subschoolname . ' ' . $sessionTerm->session->sesname . ' ' . $sessionTerm->term->term_name . ' Payment List')
-                    ->setKeywords("office 2007 openxml ".$sessionTerm->session->sesname . ' ' . $sessionTerm->term->term_name. " Result ")
-                    ->setCategory("Payment List");
+            ->setCreator($subschoolname . ' ' . $sessionTerm->session->sesname . ' ' . $sessionTerm->term->term_name)
+            ->setTitle($subschoolname . ' ' . $sessionTerm->session->sesname . ' ' . $sessionTerm->term->term_name)
+            ->setSubject("Payment List")
+            ->setManager("8ukkjkii")
+            ->setDescription("Generated" . $subschoolname . ' ' . $sessionTerm->session->sesname . ' ' . $sessionTerm->term->term_name . ' Payment List')
+            ->setKeywords("office 2007 openxml " . $sessionTerm->session->sesname . ' ' . $sessionTerm->term->term_name . " Result ")
+            ->setCategory("Payment List");
 
 
         //  get active sheet from the spreadsheet class
@@ -1186,23 +1191,23 @@ class BursaryReportController extends Controller
         $sheet->mergeCells('A3:G3');                                                //  mege cells A3 to G3
         $sheet->setCellValue('A3', 'Session Term  :- ' . $sessionTerm->session->sesname . ' ' . $sessionTerm->term->term_name);                     //  set non editable data to merged cells starting from cell A3
         $sheet->mergeCells('A4:G4');                                                //  merge cells A4 to G4
-        $sheet->setCellValue('A4', 'Class:- '. $class_desc_name);                     //  set non editable data to merged cells starting from cell A4                                        //  set cell A10 to hold serial number header
+        $sheet->setCellValue('A4', 'Class:- ' . $class_desc_name);                     //  set non editable data to merged cells starting from cell A4                                        //  set cell A10 to hold serial number header
         $sheet->getColumnDimension('A')->setWidth(4);                               //  set column width for column A
 
         // auto generate serial numbers and fill into column A, starting from cell A11
         $number = 0;
-        for($cell=7; $cell<=$row_number; $cell++){
-            $sheet->setCellValue('A'.$cell, $number+=1);
+        for ($cell = 7; $cell <= $row_number; $cell++) {
+            $sheet->setCellValue('A' . $cell, $number += 1);
         }
 
         //  auto fill student Details to appropriate column
-        for($cell=0; $cell<=($schedule_count - 1); $cell++){
-            $sheet->setCellValue('B'.($cell + 7), $schedules[$cell]['user_id']);     //  auto fill student ID starting from column B
-            $sheet->setCellValue('C'.($cell + 7), $schedules[$cell]['fname']);       //  auto fill student Firstname starting from column C
-            $sheet->setCellValue('D'.($cell + 7), $schedules[$cell]['lname']);       //  auto fill student lastname starting from column D
-            $sheet->setCellValue('E'.($cell + 7), $schedules[$cell]['mname']);       //  auto fill student middlename starting from column E
-            $sheet->setCellValue('F'.($cell + 7), $schedules[$cell]['class'] . ' ' . $schedules[$cell]['paymentname']['name']);         //  auto fill student sex starting from column F
-            $sheet->setCellValue('G'.($cell + 7), $schedules[$cell]['ammount_paid'] > 0 ? number_format($schedules[$cell]['ammount_paid'],2) : 'NOT PAID');           //  auto fill student sex starting from column G
+        for ($cell = 0; $cell <= ($schedule_count - 1); $cell++) {
+            $sheet->setCellValue('B' . ($cell + 7), $schedules[$cell]['user_id']);     //  auto fill student ID starting from column B
+            $sheet->setCellValue('C' . ($cell + 7), $schedules[$cell]['fname']);       //  auto fill student Firstname starting from column C
+            $sheet->setCellValue('D' . ($cell + 7), $schedules[$cell]['lname']);       //  auto fill student lastname starting from column D
+            $sheet->setCellValue('E' . ($cell + 7), $schedules[$cell]['mname']);       //  auto fill student middlename starting from column E
+            $sheet->setCellValue('F' . ($cell + 7), $schedules[$cell]['class'] . ' ' . $schedules[$cell]['paymentname']['name']);         //  auto fill student sex starting from column F
+            $sheet->setCellValue('G' . ($cell + 7), $schedules[$cell]['ammount_paid'] > 0 ? number_format($schedules[$cell]['ammount_paid'], 2) : 'NOT PAID');           //  auto fill student sex starting from column G
         }
 
         $sheet->setCellValue('B6', 'Student ID');           //  set cell B11 to non editable header (Student ID)
@@ -1235,12 +1240,14 @@ class BursaryReportController extends Controller
     public function changeSchedule(Request $request)
     {
         $schedules = DB::table('bursary_schedules as bs')
-                        ->join('bursary_payment_names as bn', 'bs.bursary_payment_name_id', 'bn.id')
-                        ->select('bs.*','bn.name')
-                        ->where(['bs.class_id'=> $request->class_id, 'bs.session_term_id'=> $request->session_term_id,
-                                 'bs.bursary_payment_category_id'=>$request->bursary_payment_category_id,
-                                 'bs.sub_school_id'=>$request->sub_school_id])
-                        ->get();
+            ->join('bursary_payment_names as bn', 'bs.bursary_payment_name_id', 'bn.id')
+            ->select('bs.*', 'bn.name')
+            ->where([
+                'bs.class_id' => $request->class_id, 'bs.session_term_id' => $request->session_term_id,
+                'bs.bursary_payment_category_id' => $request->bursary_payment_category_id,
+                'bs.sub_school_id' => $request->sub_school_id
+            ])
+            ->get();
 
         return $schedules;
     }
@@ -1250,18 +1257,18 @@ class BursaryReportController extends Controller
     {
         $transaction = BursaryPaymentTransaction::findOrFail($request->transaction['id']);
 
-        if($transaction){
+        if ($transaction) {
 
             $newschedule = DB::table('bursary_schedules as bs')
-                                ->join('bursary_payment_names as bn', 'bs.bursary_payment_name_id', 'bn.id')
-                                ->select('bn.name')
-                                ->where('bs.id', $request->sch_id)
-                                ->first();
+                ->join('bursary_payment_names as bn', 'bs.bursary_payment_name_id', 'bn.id')
+                ->select('bn.name')
+                ->where('bs.id', $request->sch_id)
+                ->first();
 
             $user = User::findOrFail($request->transaction['user_id']);
 
             $transaction->update([
-                'bursary_schedule_id'=>$request->sch_id,
+                'bursary_schedule_id' => $request->sch_id,
                 'session_term_id' => $request->input('transaction.session_term_id')
             ]);
 
@@ -1271,16 +1278,17 @@ class BursaryReportController extends Controller
                     'old schedule' => $request->transaction['name'],
                     'new schedule id' => $newschedule->name,
                     'Amount paid' => $request->transaction['amount_paid']
-                    ])
-                ->log('Changed a payment schedule for'. ' ' . $user->lname. ' '.$user->fname);
+                ])
+                ->log('Changed a payment schedule for' . ' ' . $user->lname . ' ' . $user->fname);
         }
 
         return true;
     }
 
 
-    public function studentRegistrationCategory(request $request) {
-        $payment_category_analytics=[];
+    public function studentRegistrationCategory(request $request)
+    {
+        $payment_category_analytics = [];
         $subschool_id = Cookie::get('current_sub_school');
         $ses_term_id = getActiveTerm($subschool_id)->id;
 
@@ -1292,7 +1300,7 @@ class BursaryReportController extends Controller
                 'session_term_id' => $ses_term_id,
                 'bursary_payment_category_id' => $bpc_id
             ])->count();
-            $payment_category_analytics[]= ["name" => $value["name"], "total_num" => (int) $st_reg_count];
+            $payment_category_analytics[] = ["name" => $value["name"], "total_num" => (int) $st_reg_count];
         }
         return $payment_category_analytics;
     }
