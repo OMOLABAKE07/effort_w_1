@@ -127,7 +127,7 @@ function getActiveTerm($sub_school_id)
 
 function getPaymentRevenueHead($id)
 {
-   $data= PaymentRevenueHead::where('id', $id)->firstOrFail();
+    $data = PaymentRevenueHead::where('id', $id)->firstOrFail();
     return $data;
 }
 
@@ -164,7 +164,7 @@ function getActiveWeek($sub_school_id)
              */
             if (($sunday <= $today) && ($today <= $saturday)) {
 
-                if(!is_null($active_week)){
+                if (!is_null($active_week)) {
                     session(['active_week' => $active_week]);
                     return $active_week;
                 }
@@ -199,16 +199,16 @@ function getActiveSubscription($sub_school_id)
         'tenant_id' => tenant('id'),
         'session_id' => $sesterm->session_id ?? -1,
         'term_id' => $sesterm->term_id ?? -1,
-        'status'=>'active'
+        'status' => 'active'
     ])
-    ->with(['plans', 'sessions', 'terms'])
-    ->first();
+        ->with(['plans', 'sessions', 'terms'])
+        ->first();
 
     $new_amount = 0;
     $trans_amount = 0;
 
     //Expected price to be paid for subscription
-    if(!is_null($active_subscription)) {
+    if (!is_null($active_subscription)) {
 
         $discounted_price = ($active_subscription->discount / 100) * $active_subscription->amount;
         $new_amount = $active_subscription->amount - $discounted_price;
@@ -221,32 +221,28 @@ function getActiveSubscription($sub_school_id)
 
         $trans_amount = 0;
 
-        foreach($transactions as $transaction) {
+        foreach ($transactions as $transaction) {
 
             $trans_amount = $trans_amount + $transaction['amount'];
-
         }
     }
 
     //Check if the the subscription amount is equal to the  transaction amount
     if (($new_amount > 0 && $new_amount <= $trans_amount) || ($active_subscription && in_array($active_subscription->my_plans->plan_id, $free_sub_ids))) {
         return $active_subscription;
-    }
-    else if($activeweek && $activeweek_id < 5) {
+    } else if ($activeweek && $activeweek_id < 5) {
         $active_subscription = Subscription::where([
             'sub_school_id' => $sub_school_id,
             'tenant_id' => tenant('id'),
             'session_id' => $sesterm->session_id ?? -1,
             'term_id' => $sesterm->term_id ?? -1,
         ])
-        ->with(['plans', 'sessions', 'terms'])
-        ->first();
+            ->with(['plans', 'sessions', 'terms'])
+            ->first();
         return $active_subscription;
-    }
-    else {
+    } else {
         return null;
     }
-
 }
 
 
@@ -321,7 +317,12 @@ function getSchedule($subschool_id, $class_id, $owingST, $pay_cat, $pay_option, 
     $fee_bearer = bursaryFeeBearerSetting();
 
     $scheduleData = [];
-    $schedules = BursarySchedule::where([['sub_school_id', $subschool_id], ['class_id', $class_id], ['session_term_id', $owingST], ['bursary_payment_category_id', $pay_cat]])->whereHas('paymentname', function (Builder $query) use ($pay_option) {
+    $schedules = BursarySchedule::where([
+        ['sub_school_id', $subschool_id],
+        ['status', 'active'],
+        ['class_id', $class_id], ['session_term_id', $owingST],
+        ['bursary_payment_category_id', $pay_cat]
+    ])->whereHas('paymentname', function (Builder $query) use ($pay_option) {
         $query->where('pay_option', $pay_option)->where('status', 'active')->whereNotNull(['account_number', 'rev_code', 'bank_name']);
     })->with(['paymentname', 'payinstalment'])->get()->toArray();
 
@@ -356,10 +357,11 @@ function getSessionTermDetails($sub_school_id, $session_term_id)
 
 
 //This retrun previouse sesseion term
-function getPreviousSessionTerm($current_session_term, $subschool_id = null){
+function getPreviousSessionTerm($current_session_term, $subschool_id = null)
+{
     // todo user session term id to get the term_id
     $subschid = Cookie::get('current_sub_school');
-    if(!is_null($subschool_id)) {
+    if (!is_null($subschool_id)) {
         $subschid = $subschool_id;
     }
     $all_session_term = SessionTerm::where('sub_school_id', $subschid)->orderBy('session_id', 'asc')->orderBy('term_id', 'asc')->get()->toArray();
@@ -367,13 +369,13 @@ function getPreviousSessionTerm($current_session_term, $subschool_id = null){
 
     $cur_index = 0;
     foreach ($all_session_term as $key => $value) {
-        if($value['session_id'] == $cur_session_term->session_id && $value['term_id'] == $cur_session_term->term_id){
+        if ($value['session_id'] == $cur_session_term->session_id && $value['term_id'] == $cur_session_term->term_id) {
             $cur_index = $key;
             break;
         }
     }
 
-    if($cur_index > 0){
+    if ($cur_index > 0) {
         $cur_index = $cur_index - 1;
     }
 
@@ -383,38 +385,37 @@ function getPreviousSessionTerm($current_session_term, $subschool_id = null){
         ->first();
 
     return $sesTermDetails;
-
 }
 
 //  automatically allocate teachers
 function allocateTeachers($sess_term, $teacher_type)
 {
     $prev_ses_term = getPreviousSessionTerm($sess_term);
-    if($prev_ses_term != null){
+    if ($prev_ses_term != null) {
         $staff_subj = StaffSubject::where('session_term_id', $sess_term)->first();
         $class_tch = ClassTeacher::where('session_term_id', $sess_term)->first();
 
         if (!$staff_subj) {
-            if($teacher_type == 'subject_teacher'){
+            if ($teacher_type == 'subject_teacher') {
                 DB::table('staff_subject as ss')->where('ss.session_term_id', $prev_ses_term->id)->orderBy('ss.id')
-                    ->chunk(100, function($allocations) use ( $sess_term) {
-                    foreach ($allocations as $allocation) {
-                        $subject_allocation = StaffSubject::firstOrNew([
-                            'user_id' => $allocation->user_id,
-                            'session_term_id' => $sess_term,
-                            'subject_id' => $allocation->subject_id,
-                            'programme_id' => $allocation->programme_id,
-                            'class_description_id' =>  $allocation->class_description_id
-                        ]);
-                        $subject_allocation->save();
-                    }
-                });
+                    ->chunk(100, function ($allocations) use ($sess_term) {
+                        foreach ($allocations as $allocation) {
+                            $subject_allocation = StaffSubject::firstOrNew([
+                                'user_id' => $allocation->user_id,
+                                'session_term_id' => $sess_term,
+                                'subject_id' => $allocation->subject_id,
+                                'programme_id' => $allocation->programme_id,
+                                'class_description_id' =>  $allocation->class_description_id
+                            ]);
+                            $subject_allocation->save();
+                        }
+                    });
                 //return $subject_allocation;
             }
         }
 
-        if(!$class_tch) {
-            if($teacher_type == 'class_teacher'){
+        if (!$class_tch) {
+            if ($teacher_type == 'class_teacher') {
                 $prev_class_teacher_allocation = ClassTeacher::where('session_term_id', $prev_ses_term->id)->get();
                 foreach ($prev_class_teacher_allocation as $key => $allocation) {
                     $class_teacher_allocation = ClassTeacher::firstOrNew([
@@ -439,8 +440,8 @@ function creatPendingTransaction($data)
 {
     $subschool_id = Cookie::get('current_sub_school');
 
-    if(is_null($subschool_id)) {
-      $subschool_id = session('current_sub_school');
+    if (is_null($subschool_id)) {
+        $subschool_id = session('current_sub_school');
     }
 
     // dd($data);
@@ -557,24 +558,24 @@ Function to get all classes based on the logged in user
 function getAllClasses($sub_school_id)
 {
     $user = User::where('id', Auth::user()->id)->get();
-    if ($user[0]->is_admin == 1 || $user[0]->is_admin == 2){
+    if ($user[0]->is_admin == 1 || $user[0]->is_admin == 2) {
         $classes = DB::table('class_descriptions as cd')
-                    ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
-                    ->join('classes as c', 'c.id', '=', 'pc.class_id')
-                    // ->join('classes as c', 'c.id', '=', 'cd.class_id')
-                    ->join('divisions as d', 'c.division_id', '=', 'd.id')
-                    ->select('cd.id as class_description_id','c.class_name', 'cd.arm_name')
-                    ->where('d.sub_school_id', $sub_school_id)->get();
-    }else if ($user[0]->is_admin == null){
+            ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
+            ->join('classes as c', 'c.id', '=', 'pc.class_id')
+            // ->join('classes as c', 'c.id', '=', 'cd.class_id')
+            ->join('divisions as d', 'c.division_id', '=', 'd.id')
+            ->select('cd.id as class_description_id', 'c.class_name', 'cd.arm_name')
+            ->where('d.sub_school_id', $sub_school_id)->get();
+    } else if ($user[0]->is_admin == null) {
         $teacher_id = Auth::user()->id;
         $classes = DB::table('class_teachers')
-                ->join('class_descriptions as cd', 'cd.id', '=', 'class_teachers.class_description_id')
-                // ->join('classes', 'classes.id', '=', 'class_descriptions.class_id')
-                ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
-                ->join('classes as c', 'c.id', '=', 'pc.class_id')
-                ->join('divisions', 'c.division_id', '=', 'divisions.id')
-                ->select('class_teachers.class_description_id', 'c.class_name', 'cd.arm_name')
-                ->where(['class_teachers.user_id' => $teacher_id, 'divisions.sub_school_id' =>$sub_school_id])->get();
+            ->join('class_descriptions as cd', 'cd.id', '=', 'class_teachers.class_description_id')
+            // ->join('classes', 'classes.id', '=', 'class_descriptions.class_id')
+            ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
+            ->join('classes as c', 'c.id', '=', 'pc.class_id')
+            ->join('divisions', 'c.division_id', '=', 'divisions.id')
+            ->select('class_teachers.class_description_id', 'c.class_name', 'cd.arm_name')
+            ->where(['class_teachers.user_id' => $teacher_id, 'divisions.sub_school_id' => $sub_school_id])->get();
     }
     return $classes;
 }
@@ -589,46 +590,52 @@ function getPayStats($user_id, $ses_term)
     // })->first();
 
     $registration = StudentRegistration::join('class_descriptions as cd', 'cd.id', 'student_registrations.class_description_id')
-                                        ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
-                                        ->join('classes as cls', 'cls.id', 'pc.class_id')
-                                        ->join('programmes as prog', 'prog.id', 'pc.program_id')
-                                        ->join('divisions as div', 'div.id', 'prog.division_id')
-                                        ->select('student_registrations.*', 'cls.id as class_id')
-                                        ->where(['div.sub_school_id'=> $subschool_id, 'user_id' => $user_id,
-                                                'student_registrations.session_term_id'=> $ses_term])
-                                        ->first();
+        ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
+        ->join('classes as cls', 'cls.id', 'pc.class_id')
+        ->join('programmes as prog', 'prog.id', 'pc.program_id')
+        ->join('divisions as div', 'div.id', 'prog.division_id')
+        ->select('student_registrations.*', 'cls.id as class_id')
+        ->where([
+            'div.sub_school_id' => $subschool_id, 'user_id' => $user_id,
+            'student_registrations.session_term_id' => $ses_term
+        ])
+        ->first();
 
     /***********
-         * //////get the compulsory schedule
-         */
-        $Compschedule = BursarySchedule::where([['sub_school_id', $subschool_id], ['class_id', $registration->class_id], ['session_term_id', $registration->session_term_id], ['bursary_payment_category_id', $registration->bursary_payment_category_id]])->whereHas('paymentname', function (Builder $query){
-            $query->where(['pay_option' => 'COMPULSORY', 'status' => 'active']);
-        })->sum('amount');
+     * //////get the compulsory schedule
+     */
+    $Compschedule = BursarySchedule::where([['sub_school_id', $subschool_id], ['class_id', $registration->class_id], ['session_term_id', $registration->session_term_id], ['bursary_payment_category_id', $registration->bursary_payment_category_id]])->whereHas('paymentname', function (Builder $query) {
+        $query->where(['pay_option' => 'COMPULSORY', 'status' => 'active']);
+    })->sum('amount');
 
     /***********
-         * //////get the optional schedule
-         */
-        $Optionschedule = BursarySchedule::where([['sub_school_id', $subschool_id], ['class_id', $registration->class_id], ['session_term_id', $registration->session_term_id], ['bursary_payment_category_id', $registration->bursary_payment_category_id]])->whereHas('paymentname', function (Builder $query){
-            $query->where(['pay_option' => 'OPTIONAL', 'status' => 'active']);
-        })->sum('amount');
+     * //////get the optional schedule
+     */
+    $Optionschedule = BursarySchedule::where([['sub_school_id', $subschool_id], ['class_id', $registration->class_id], ['session_term_id', $registration->session_term_id], ['bursary_payment_category_id', $registration->bursary_payment_category_id]])->whereHas('paymentname', function (Builder $query) {
+        $query->where(['pay_option' => 'OPTIONAL', 'status' => 'active']);
+    })->sum('amount');
 
     //get student compulsory transactions
     $Comptransaction = DB::table('bursary_payment_transactions')
-            ->join('bursary_schedules', 'bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
-            ->join('bursary_payment_names', 'bursary_payment_names.id', '=', 'bursary_schedules.bursary_payment_name_id')
-            ->where(['bursary_schedules.sub_school_id'=> $subschool_id, 'bursary_payment_names.pay_option'=> 'COMPULSORY',
-                        'bursary_payment_transactions.session_term_id'=> $ses_term])
-            ->where(['bursary_payment_transactions.user_id'=> $user_id, 'bursary_payment_transactions.status'=> 'APPROVED'])
-            ->select('bursary_payment_transactions.*','bursary_payment_names.name','bursary_payment_names.id as pnid' )->sum('amount_paid');
+        ->join('bursary_schedules', 'bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
+        ->join('bursary_payment_names', 'bursary_payment_names.id', '=', 'bursary_schedules.bursary_payment_name_id')
+        ->where([
+            'bursary_schedules.sub_school_id' => $subschool_id, 'bursary_payment_names.pay_option' => 'COMPULSORY',
+            'bursary_payment_transactions.session_term_id' => $ses_term
+        ])
+        ->where(['bursary_payment_transactions.user_id' => $user_id, 'bursary_payment_transactions.status' => 'APPROVED'])
+        ->select('bursary_payment_transactions.*', 'bursary_payment_names.name', 'bursary_payment_names.id as pnid')->sum('amount_paid');
 
     //get student optional transactions
     $Optransaction = DB::table('bursary_payment_transactions')
-            ->join('bursary_schedules', 'bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
-            ->join('bursary_payment_names', 'bursary_payment_names.id', '=', 'bursary_schedules.bursary_payment_name_id')
-            ->where(['bursary_schedules.sub_school_id'=> $subschool_id, 'bursary_payment_names.pay_option'=> 'OPTIONAL',
-                        'bursary_payment_transactions.session_term_id'=> $ses_term])
-            ->where(['bursary_payment_transactions.user_id'=> $user_id, 'bursary_payment_transactions.status'=> 'APPROVED'])
-            ->select('bursary_payment_transactions.*','bursary_payment_names.name','bursary_payment_names.id as pnid' )->sum('amount_paid');
+        ->join('bursary_schedules', 'bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
+        ->join('bursary_payment_names', 'bursary_payment_names.id', '=', 'bursary_schedules.bursary_payment_name_id')
+        ->where([
+            'bursary_schedules.sub_school_id' => $subschool_id, 'bursary_payment_names.pay_option' => 'OPTIONAL',
+            'bursary_payment_transactions.session_term_id' => $ses_term
+        ])
+        ->where(['bursary_payment_transactions.user_id' => $user_id, 'bursary_payment_transactions.status' => 'APPROVED'])
+        ->select('bursary_payment_transactions.*', 'bursary_payment_names.name', 'bursary_payment_names.id as pnid')->sum('amount_paid');
 
     //get compulsory balance
     $Compbalance = $Compschedule - $Comptransaction;
@@ -636,28 +643,31 @@ function getPayStats($user_id, $ses_term)
     //get option balance
     $Optbalance = $Optionschedule - $Optransaction;
 
-    $data = ['Compschedule'=>$Compschedule, 'Optionschedule'=>$Optionschedule, 'Comptransaction'=>$Comptransaction,
-                               'Optransaction'=> $Optransaction, 'Compbalance'=> $Compbalance, 'Optbalance'=> $Optbalance];
+    $data = [
+        'Compschedule' => $Compschedule, 'Optionschedule' => $Optionschedule, 'Comptransaction' => $Comptransaction,
+        'Optransaction' => $Optransaction, 'Compbalance' => $Compbalance, 'Optbalance' => $Optbalance
+    ];
 
     return $data;
 }
 
-function position_calculator($array) {
+function position_calculator($array)
+{
     arsort($array);
 
     //re-sort position
     $position_count = 0;
     $pos = 0;
     $previous_score = 0;
-    $new_position=[];
+    $new_position = [];
 
     foreach ($array as $key => $score) {
-        $position_count ++;
-        if ($previous_score == $score ) {
-            $new_position[$key]= $pos == 0 ? 1 : $pos;
+        $position_count++;
+        if ($previous_score == $score) {
+            $new_position[$key] = $pos == 0 ? 1 : $pos;
             $previous_score = $score;
         } else {
-            $new_position[$key]= $position_count;
+            $new_position[$key] = $position_count;
             $previous_score = $score;
             $pos = $position_count;
         }
@@ -670,63 +680,65 @@ function getGrade($score, $division_id, $ses_term_id, $type)
 {
     $round_score = round($score, 2);
     $resultGrade = ResultGrade::where('session_term_id', $ses_term_id)
-                    ->where('division_id', $division_id)
-                    ->whereRaw("$round_score between min_score and max_score")->first();
-    if(is_null($resultGrade)){
+        ->where('division_id', $division_id)
+        ->whereRaw("$round_score between min_score and max_score")->first();
+    if (is_null($resultGrade)) {
         return '-';
     }
-    if($type == 'grade') {
+    if ($type == 'grade') {
         return $resultGrade->grade;
     }
-    if($type == 'remark') {
+    if ($type == 'remark') {
         return $resultGrade->remark;
     }
-    if($type == 'point') {
+    if ($type == 'point') {
         return $resultGrade->point;
     }
 }
 
-function getNumberOfCa($ca, $sesion_term, $div_id){
-    if(!is_null($sesion_term)){
+function getNumberOfCa($ca, $sesion_term, $div_id)
+{
+    if (!is_null($sesion_term)) {
         $ses_term_id = $sesion_term;
     }
 
-    if(gettype($ca) == 'array'){
-      $myCaRec = $ca ?? [];
-    }else{
-      $myCaRec =json_decode($ca, true)??[];
+    if (gettype($ca) == 'array') {
+        $myCaRec = $ca ?? [];
+    } else {
+        $myCaRec = json_decode($ca, true) ?? [];
     }
-  $newArr = [];
-  $ResConf = ResultMarksConfiguration::where(['session_term_id' => $ses_term_id, 'division_id' => $div_id])->first();
-  $noOfCa = array_keys(json_decode($ResConf->ca_content, true));
+    $newArr = [];
+    $ResConf = ResultMarksConfiguration::where(['session_term_id' => $ses_term_id, 'division_id' => $div_id])->first();
+    $noOfCa = array_keys(json_decode($ResConf->ca_content, true));
 
 
     $count = 0;
-    foreach($myCaRec as $entities){
-      $calculated = 0;
-      foreach ($entities['entities'] as $key => $value) {
-        if(isset($value['score']) && is_numeric($value['score'])){
-            $calculated += $value['score'] ;
+    foreach ($myCaRec as $entities) {
+        $calculated = 0;
+        foreach ($entities['entities'] as $key => $value) {
+            if (isset($value['score']) && is_numeric($value['score'])) {
+                $calculated += $value['score'];
+            }
         }
-      }
-      $newArr[] = round($calculated);
+        $newArr[] = round($calculated);
     }
     $anotherArr = [];
     foreach ($noOfCa as $key => $val) {
-        if(!empty($newArr[$key])) {
-            $anotherArr[$val] = ($newArr)?$newArr[$key]:'-';
-        }else {
+        if (!empty($newArr[$key])) {
+            $anotherArr[$val] = ($newArr) ? $newArr[$key] : '-';
+        } else {
             $anotherArr[$val] = 0;
         }
     }
-  return $anotherArr;
+    return $anotherArr;
 }
 
-function getGroupNumberOfCa($report, $sesion_term, $group_no, $div_id, $type){
+function getGroupNumberOfCa($report, $sesion_term, $group_no, $div_id, $type)
+{
 
     $subschid = Cookie::get('current_sub_school');
 
-    if(!is_null($sesion_term)){
+    if (!is_null($sesion_term)) {
         $ses_term_id = $sesion_term;
     }
 
@@ -734,38 +746,38 @@ function getGroupNumberOfCa($report, $sesion_term, $group_no, $div_id, $type){
     $ResConf = ResultMarksConfiguration::where(['session_term_id' => $ses_term_id, 'division_id' => $div_id])->first();
     $noOfCa = array_keys(json_decode($ResConf->ca_content, true));
 
-    foreach($report as $key => $val){
-      $myCaRec =($val->ca)? json_decode($val->ca, true):[];
-      if(gettype($myCaRec) == 'string') {
-        $myCaRec = json_decode($myCaRec, true);
-      }
-      $count = 0;
-      foreach($myCaRec as $keyz => $entities){
-        $calculated = 0;
-
-        foreach ($entities['entities'] as $key => $value) {
-          if(isset($value['score']) && is_numeric($value['score'])){
-              $calculated += $value['score'] ;
-          }
+    foreach ($report as $key => $val) {
+        $myCaRec = ($val->ca) ? json_decode($val->ca, true) : [];
+        if (gettype($myCaRec) == 'string') {
+            $myCaRec = json_decode($myCaRec, true);
         }
+        $count = 0;
+        foreach ($myCaRec as $keyz => $entities) {
+            $calculated = 0;
 
-        if (array_key_exists($keyz,$newArr)){
-          $old_score = $newArr[$keyz];
-          $newArr[$keyz] = $old_score + ($calculated / $group_no);
-        }else{
-          $newArr[$keyz] = $calculated / $group_no;
+            foreach ($entities['entities'] as $key => $value) {
+                if (isset($value['score']) && is_numeric($value['score'])) {
+                    $calculated += $value['score'];
+                }
+            }
+
+            if (array_key_exists($keyz, $newArr)) {
+                $old_score = $newArr[$keyz];
+                $newArr[$keyz] = $old_score + ($calculated / $group_no);
+            } else {
+                $newArr[$keyz] = $calculated / $group_no;
+            }
         }
-      }
     }
 
     $anotherArr = [];
     foreach ($noOfCa as $key => $val) {
-      $anotherArr[$val] = ($newArr)?round($newArr[$val]):'-';
+        $anotherArr[$val] = ($newArr) ? round($newArr[$val]) : '-';
     }
-    if($type == 'breakdown'){
+    if ($type == 'breakdown') {
         return $anotherArr;
     }
-    if($type=='ca_total') {
+    if ($type == 'ca_total') {
         return array_sum($newArr);
     }
 }
@@ -776,13 +788,13 @@ function generate_number($student)
     $subschid = Cookie::get('current_sub_school');
     $subschool = SubSchool::where('id', $subschid)->first();
     $school = School::join('sub_schools as subch', 'schools.id', 'subch.school_id')
-                        ->where('subch.id', $subschid)->first();
+        ->where('subch.id', $subschid)->first();
     $tenant = Tenant::where('id', $school->sch_title)->first();
     $reg = StudentRegistration::where('user_id', $student->user_id)
-                    ->join('session_terms as st', 'st.id', 'student_registrations.session_term_id')
-                    ->join('sessions as ss', 'ss.id', 'st.session_id')
-                    ->select('ss.sesname', 'ss.id')
-                    ->orderBy('student_registrations.session_term_id')->first();
+        ->join('session_terms as st', 'st.id', 'student_registrations.session_term_id')
+        ->join('sessions as ss', 'ss.id', 'st.session_id')
+        ->select('ss.sesname', 'ss.id')
+        ->orderBy('student_registrations.session_term_id')->first();
 
     $year = $reg->sesname;
     $entry_session_id = $reg->id;
@@ -790,7 +802,7 @@ function generate_number($student)
 
     if (strlen($school_code) > 0) {
         $last_code = StudentNumberManager::where('entry_session_id', $entry_session_id)->first();
-        if(!$last_code){
+        if (!$last_code) {
             $last_code =  StudentNumberManager::create([
                 'entry_session_id' => $entry_session_id,
                 'last_generated_code' => 0,
@@ -814,60 +826,62 @@ function generate_number($student)
     }
 }
 
-function getSentences($gender, $text) {
+function getSentences($gender, $text)
+{
     $pronouns = [
-      'he' => 'she',
-      'him' => 'her',
-      'his' => 'her',
-      'himself' => 'herself',
-      'she' => 'he',
-      'her' => 'his',
-      'herself' => 'himself',
+        'he' => 'she',
+        'him' => 'her',
+        'his' => 'her',
+        'himself' => 'herself',
+        'she' => 'he',
+        'her' => 'his',
+        'herself' => 'himself',
     ];
-  
+
     $hasPronoun = false;
     foreach ($pronouns as $pronoun => $replacement) {
-      if (stripos($text, $pronoun) !== false) {
-        $hasPronoun = true;
-        break;
-      }
+        if (stripos($text, $pronoun) !== false) {
+            $hasPronoun = true;
+            break;
+        }
     }
-  
+
     if (!$hasPronoun) {
-      return $text;
+        return $text;
     }
-  
+
     if ($gender === 'male') {
-      foreach ($pronouns as $masculine => $feminine) {
-        $text = preg_replace('/\b' . preg_quote($masculine, '/') . '\b/i', $feminine, $text);
-      }
+        foreach ($pronouns as $masculine => $feminine) {
+            $text = preg_replace('/\b' . preg_quote($masculine, '/') . '\b/i', $feminine, $text);
+        }
     } else if ($gender === 'female') {
-      foreach ($pronouns as $masculine => $feminine) {
-        $text = preg_replace('/\b' . preg_quote($feminine, '/') . '\b/i', $masculine, $text);
-      }
+        foreach ($pronouns as $masculine => $feminine) {
+            $text = preg_replace('/\b' . preg_quote($feminine, '/') . '\b/i', $masculine, $text);
+        }
     }
-  
+
     return $text;
 }
 
 function getClassIds($subschool_id)
 {
     $divisions = Division::where('sub_school_id', $subschool_id)
-                    ->whereIn('div_code', ['PRY', 'SSS'])->get();
+        ->whereIn('div_code', ['PRY', 'SSS'])->get();
     $classIds = [];
     foreach ($divisions as $key => $division) {
         $classId = Classes::join('divisions as div', 'div.id', 'classes.division_id')
-                    ->select('classes.id')
-                    ->where(['div.div_code' => $division->div_code, 'div.sub_school_id' => $subschool_id])
-                    ->orderBy('classes.order', 'DESC')
-                    ->first()->id;
+            ->select('classes.id')
+            ->where(['div.div_code' => $division->div_code, 'div.sub_school_id' => $subschool_id])
+            ->orderBy('classes.order', 'DESC')
+            ->first()->id;
         $classIds[] = $classId;
     }
     return $classIds;
 }
 
 
-function studentAnalyticsReport ($session_term, $sub_sch_id = null)  {
+function studentAnalyticsReport($session_term, $sub_sch_id = null)
+{
 
     $subschid = $sub_sch_id ? $sub_sch_id : Cookie::get('current_sub_school');
     $studentDivisionCode = ['CRE' => 0, 'KG' => 0, 'NUR' => 0, 'PRY' => 0, 'JSS' => 0, 'SSS' => 0, 'all' => 0];
@@ -910,8 +924,8 @@ function studentAnalyticsReport ($session_term, $sub_sch_id = null)  {
         ->join('users as u', 'sr.user_id', '=', 'u.id')
         ->where(['st.sub_school_id' => $subschid, 'sr.session_term_id' => $active_sess_term->id, 'u.sex' => 'female'])
         ->count();
-        
-    
+
+
 
     $first_std_reg = StudentRegistration::orderBy('id', 'ASC')->first();
     $first_session = SessionTerm::where('id', $first_std_reg->session_term_id)->first();
@@ -920,55 +934,55 @@ function studentAnalyticsReport ($session_term, $sub_sch_id = null)  {
 
     DB::beginTransaction();
 
-        $school_analytic = SchoolAnalyticReport::firstOrNew([
-            'tenant_id' => $tenant_id,
-            'sub_school_name' => $subschool_details->sub_sch_name,
-            'sub_sch_type' => $subschool_details->sub_sch_type,
-            'session_id' => $active_sess_term->session_id,
-            'term_id' => $active_sess_term->term_id
-        ]);
-        $school_analytic->created_session = $first_session->session_id;
-        $school_analytic->student_total = $total_reg_students;
-        $school_analytic->male_students_total = $total_male_registered_students;
-        $school_analytic->female_students_total = $total_female_registered_students;
+    $school_analytic = SchoolAnalyticReport::firstOrNew([
+        'tenant_id' => $tenant_id,
+        'sub_school_name' => $subschool_details->sub_sch_name,
+        'sub_sch_type' => $subschool_details->sub_sch_type,
+        'session_id' => $active_sess_term->session_id,
+        'term_id' => $active_sess_term->term_id
+    ]);
+    $school_analytic->created_session = $first_session->session_id;
+    $school_analytic->student_total = $total_reg_students;
+    $school_analytic->male_students_total = $total_male_registered_students;
+    $school_analytic->female_students_total = $total_female_registered_students;
 
-        $school_analytic->save();
+    $school_analytic->save();
 
-        $school_class_analytic = SchoolClassAnalysis::firstOrNew([
+    $school_class_analytic = SchoolClassAnalysis::firstOrNew([
+        'tenant_id' => $tenant_id,
+        'user_type' => 'student',
+        'session_id' => $active_sess_term->session_id,
+        'sub_school_name' => $subschool_details->sub_sch_name,
+        'term_id' => $active_sess_term->term_id
+    ]);
+    $school_class_analytic->pre_pry = $studentDivisionCode['CRE'] + $studentDivisionCode['KG'] + $studentDivisionCode['NUR'];
+    $school_class_analytic->pry = $studentDivisionCode['PRY'];
+    $school_class_analytic->jss = $studentDivisionCode['JSS'];
+    $school_class_analytic->sss = $studentDivisionCode['SSS'];
+    $school_class_analytic->total_students = $studentDivisionCode['all'];
+
+    $school_class_analytic->save();
+
+    foreach ($saved_months as $month) {
+        $monthly_student_reg = Student::join('student_registrations', 'student_registrations.user_id', 'students.user_id')
+            // ->join('programmes as p', 'p.id', 'student_registrations.programme_id')
+            // ->join('divisions as d', 'd.id', 'p.division_id')
+            // ->where('d.sub_school_id', $subschid)
+            ->whereYear('students.created_at', $currentYear)
+            ->whereMonth('students.created_at', $month->id)
+            ->groupBy('students.user_id')
+            ->get()->toArray();
+
+        $monthly_analytic = AnalyticsByMonth::firstOrNew([
             'tenant_id' => $tenant_id,
             'user_type' => 'student',
-            'session_id' => $active_sess_term->session_id,
-            'sub_school_name' => $subschool_details->sub_sch_name,
-            'term_id' => $active_sess_term->term_id
+            'year' => $currentYear,
+            'month_id' => $month->id
         ]);
-        $school_class_analytic->pre_pry = $studentDivisionCode['CRE'] + $studentDivisionCode['KG'] + $studentDivisionCode['NUR'];
-        $school_class_analytic->pry = $studentDivisionCode['PRY'];
-        $school_class_analytic->jss = $studentDivisionCode['JSS'];
-        $school_class_analytic->sss = $studentDivisionCode['SSS'];
-        $school_class_analytic->total_students = $studentDivisionCode['all'];
+        $monthly_analytic->total_count = count($monthly_student_reg);
 
-        $school_class_analytic->save();
-
-        foreach($saved_months as $month) {
-            $monthly_student_reg = Student::join('student_registrations', 'student_registrations.user_id', 'students.user_id')
-                                    // ->join('programmes as p', 'p.id', 'student_registrations.programme_id')
-                                    // ->join('divisions as d', 'd.id', 'p.division_id')
-                                    // ->where('d.sub_school_id', $subschid)
-                                    ->whereYear('students.created_at', $currentYear)
-                                    ->whereMonth('students.created_at', $month->id)
-                                    ->groupBy('students.user_id')
-                                    ->get()->toArray();
-
-            $monthly_analytic = AnalyticsByMonth::firstOrNew([
-                'tenant_id' => $tenant_id,
-                'user_type' => 'student',
-                'year' => $currentYear,
-                'month_id' => $month->id
-            ]);
-            $monthly_analytic->total_count = count($monthly_student_reg);
-
-            $monthly_analytic->save();
-        }
+        $monthly_analytic->save();
+    }
 
     DB::commit();
 }
@@ -1009,7 +1023,7 @@ function teacherAnalyticsReport($session_term, $sub_sch_id = null)
             $adminDivisionCode[$admin['div_code']] += 1;
         }
     }
-    
+
     $maleTeachersTotal = Staff::join('divisions as d', 'd.id', 'staff.type_id')
         ->join('users', 'users.id', 'staff.user_id')
         ->where([
@@ -1027,76 +1041,76 @@ function teacherAnalyticsReport($session_term, $sub_sch_id = null)
         ->get();
 
 
-    $teacher_total = $teacherReg->count() ;
+    $teacher_total = $teacherReg->count();
     $admin_total = $administrators->count();
     $male_teachers_total = $maleTeachersTotal->count();
     $female_teachers_total = $femaleTeachersTotal->count();
 
-    
+
     $first_std_reg = StudentRegistration::orderBy('id', 'ASC')->first();
     $first_session = SessionTerm::where('id', $first_std_reg->session_term_id)->first();
 
     DB::beginTransaction();
-        $school_analytic = SchoolAnalyticReport::firstOrNew([
+    $school_analytic = SchoolAnalyticReport::firstOrNew([
+        'tenant_id' => $tenant_id,
+        'sub_school_name' => $subschool_details->sub_sch_name,
+        'sub_sch_type' => $subschool_details->sub_sch_type,
+        'session_id' => $active_sess_term->session_id,
+        'term_id' => $active_sess_term->term_id
+    ]);
+    $school_analytic->created_session = $first_session->session_id;
+    $school_analytic->teacher_total = $teacher_total;
+    $school_analytic->admin_total = $admin_total;
+    $school_analytic->male_teachers_total = $male_teachers_total;
+    $school_analytic->female_teachers_total = $female_teachers_total;
+
+    $school_analytic->save();
+
+    $school_class_analytic = SchoolClassAnalysis::firstOrNew([
+        'tenant_id' => $tenant_id,
+        'user_type' => 'teacher',
+        'session_id' => $active_sess_term->session_id,
+        'sub_school_name' => $subschool_details->sub_sch_name,
+        'term_id' => $active_sess_term->term_id
+    ]);
+    $school_class_analytic->pre_pry = $teacherDivisionCode['CRE'] + $teacherDivisionCode['KG'] + $teacherDivisionCode['NUR'];
+    $school_class_analytic->pry = $teacherDivisionCode['PRY'];
+    $school_class_analytic->jss = $teacherDivisionCode['JSS'];
+    $school_class_analytic->sss = $teacherDivisionCode['SSS'];
+    $school_class_analytic->total_students = $teacherDivisionCode['all'];
+
+    $school_class_analytic->save();
+
+    $school_class_analytic = SchoolClassAnalysis::firstOrNew([
+        'tenant_id' => $tenant_id,
+        'user_type' => 'admin',
+        'session_id' => $active_sess_term->session_id,
+        'sub_school_name' => $subschool_details->sub_sch_name,
+        'term_id' => $active_sess_term->term_id
+    ]);
+    $school_class_analytic->pre_pry = $adminDivisionCode['CRE'] + $adminDivisionCode['KG'] + $adminDivisionCode['NUR'];
+    $school_class_analytic->pry = $adminDivisionCode['PRY'];
+    $school_class_analytic->jss = $adminDivisionCode['JSS'];
+    $school_class_analytic->sss = $adminDivisionCode['SSS'];
+    $school_class_analytic->total_students = $adminDivisionCode['all'];
+
+    $school_class_analytic->save();
+
+    foreach ($saved_months as $month) {
+        $monthly_staff_count = Staff::whereYear('created_at', $currentYear)
+            ->whereMonth('created_at', $month->id)
+            ->get()->toArray();
+
+        $monthly_analytic = AnalyticsByMonth::firstOrNew([
             'tenant_id' => $tenant_id,
-            'sub_school_name' => $subschool_details->sub_sch_name,
-            'sub_sch_type' => $subschool_details->sub_sch_type,
-            'session_id' => $active_sess_term->session_id,
-            'term_id' => $active_sess_term->term_id
+            'user_type' => 'staff',
+            'year' => $currentYear,
+            'month_id' => $month->id
         ]);
-        $school_analytic->created_session = $first_session->session_id;
-        $school_analytic->teacher_total = $teacher_total;
-        $school_analytic->admin_total = $admin_total;
-        $school_analytic->male_teachers_total = $male_teachers_total;
-        $school_analytic->female_teachers_total = $female_teachers_total;
+        $monthly_analytic->total_count = count($monthly_staff_count);
 
-        $school_analytic->save();
-
-        $school_class_analytic = SchoolClassAnalysis::firstOrNew([
-            'tenant_id' => $tenant_id,
-            'user_type' => 'teacher',
-            'session_id' => $active_sess_term->session_id,
-            'sub_school_name' => $subschool_details->sub_sch_name,
-            'term_id' => $active_sess_term->term_id
-        ]);
-        $school_class_analytic->pre_pry = $teacherDivisionCode['CRE'] + $teacherDivisionCode['KG'] + $teacherDivisionCode['NUR'];
-        $school_class_analytic->pry = $teacherDivisionCode['PRY'];
-        $school_class_analytic->jss = $teacherDivisionCode['JSS'];
-        $school_class_analytic->sss = $teacherDivisionCode['SSS'];
-        $school_class_analytic->total_students = $teacherDivisionCode['all'];
-
-        $school_class_analytic->save();
-
-        $school_class_analytic = SchoolClassAnalysis::firstOrNew([
-            'tenant_id' => $tenant_id,
-            'user_type' => 'admin',
-            'session_id' => $active_sess_term->session_id,
-            'sub_school_name' => $subschool_details->sub_sch_name,
-            'term_id' => $active_sess_term->term_id
-        ]);
-        $school_class_analytic->pre_pry = $adminDivisionCode['CRE'] + $adminDivisionCode['KG'] + $adminDivisionCode['NUR'];
-        $school_class_analytic->pry = $adminDivisionCode['PRY'];
-        $school_class_analytic->jss = $adminDivisionCode['JSS'];
-        $school_class_analytic->sss = $adminDivisionCode['SSS'];
-        $school_class_analytic->total_students = $adminDivisionCode['all'];
-
-        $school_class_analytic->save();
-
-        foreach($saved_months as $month) {
-            $monthly_staff_count = Staff::whereYear('created_at', $currentYear)
-                                    ->whereMonth('created_at', $month->id)
-                                    ->get()->toArray();
-
-            $monthly_analytic = AnalyticsByMonth::firstOrNew([
-                'tenant_id' => $tenant_id,
-                'user_type' => 'staff',
-                'year' => $currentYear,
-                'month_id' => $month->id
-            ]);
-            $monthly_analytic->total_count = count($monthly_staff_count);
-
-            $monthly_analytic->save();
-        }
+        $monthly_analytic->save();
+    }
 
     DB::commit();
 }
@@ -1116,7 +1130,7 @@ function parentAnalyticsreport($session_term, $sub_sch_id = null)
         ->join('student_registrations as st',  'st.user_id', 'gw.ward_user_id')
         ->join('programmes as p', 'p.id', 'st.programme_id')
         ->join('divisions as d', 'd.id', 'p.division_id')
-        ->where(['session_term_id'=> $active_sess_term->id, 'd.sub_school_id' => $subschid])->get();
+        ->where(['session_term_id' => $active_sess_term->id, 'd.sub_school_id' => $subschid])->get();
 
     // $parent_prospective = Guardian::join('guardian_wards as gw',  'gw.guardian_user_id', 'guardians.user_id')
     //     ->join('adm_prospectives as ap',  'ap.user_id', 'gw.ward_user_id')
@@ -1133,50 +1147,47 @@ function parentAnalyticsreport($session_term, $sub_sch_id = null)
     //         }
     //     }
 
-        $parentDivisionCode['all'] += count($parent_student);
+    $parentDivisionCode['all'] += count($parent_student);
 
-        foreach ($parent_student as $key => $par) {
+    foreach ($parent_student as $key => $par) {
 
-            if (in_array($par['div_code'], array_keys($parentDivisionCode))) {
+        if (in_array($par['div_code'], array_keys($parentDivisionCode))) {
 
-                $parentDivisionCode[$par['div_code']] += 1;
-            }
+            $parentDivisionCode[$par['div_code']] += 1;
         }
+    }
 
-        $totalCount = count($parent_student); //+ count($parent_prospective);
+    $totalCount = count($parent_student); //+ count($parent_prospective);
 
-        $first_std_reg = StudentRegistration::orderBy('id', 'ASC')->first();
-        $first_session = SessionTerm::where('id', $first_std_reg->session_term_id)->first();
+    $first_std_reg = StudentRegistration::orderBy('id', 'ASC')->first();
+    $first_session = SessionTerm::where('id', $first_std_reg->session_term_id)->first();
 
-        DB::beginTransaction();
-        $school_analytic = SchoolAnalyticReport::firstOrNew([
-            'tenant_id' => $tenant_id,
-            'sub_school_name' => $subschool_details->sub_sch_name,
-            'sub_sch_type' => $subschool_details->sub_sch_type,
-            'session_id' => $active_sess_term->session_id,
-            'term_id' => $active_sess_term->term_id
-        ]);
-        $school_analytic->created_session = $first_session->session_id;
-        $school_analytic->parent_total = $totalCount;
+    DB::beginTransaction();
+    $school_analytic = SchoolAnalyticReport::firstOrNew([
+        'tenant_id' => $tenant_id,
+        'sub_school_name' => $subschool_details->sub_sch_name,
+        'sub_sch_type' => $subschool_details->sub_sch_type,
+        'session_id' => $active_sess_term->session_id,
+        'term_id' => $active_sess_term->term_id
+    ]);
+    $school_analytic->created_session = $first_session->session_id;
+    $school_analytic->parent_total = $totalCount;
 
-        $school_analytic->save();
+    $school_analytic->save();
 
-        $school_class_analytic = SchoolClassAnalysis::firstOrNew([
-            'tenant_id' => $tenant_id,
-            'user_type' => 'parent',
-            'session_id' => $active_sess_term->session_id,
-            'sub_school_name' => $subschool_details->sub_sch_name,
-            'term_id' => $active_sess_term->term_id
-        ]);
-        $school_class_analytic->pre_pry = $parentDivisionCode['CRE'] + $parentDivisionCode['KG'] + $parentDivisionCode['NUR'];
-        $school_class_analytic->pry = $parentDivisionCode['PRY'];
-        $school_class_analytic->jss = $parentDivisionCode['JSS'];
-        $school_class_analytic->sss = $parentDivisionCode['SSS'];
-        $school_class_analytic->total_students = $parentDivisionCode['all'];
-    
-        $school_class_analytic->save();
-        DB::commit();
+    $school_class_analytic = SchoolClassAnalysis::firstOrNew([
+        'tenant_id' => $tenant_id,
+        'user_type' => 'parent',
+        'session_id' => $active_sess_term->session_id,
+        'sub_school_name' => $subschool_details->sub_sch_name,
+        'term_id' => $active_sess_term->term_id
+    ]);
+    $school_class_analytic->pre_pry = $parentDivisionCode['CRE'] + $parentDivisionCode['KG'] + $parentDivisionCode['NUR'];
+    $school_class_analytic->pry = $parentDivisionCode['PRY'];
+    $school_class_analytic->jss = $parentDivisionCode['JSS'];
+    $school_class_analytic->sss = $parentDivisionCode['SSS'];
+    $school_class_analytic->total_students = $parentDivisionCode['all'];
+
+    $school_class_analytic->save();
+    DB::commit();
 }
-
-
-
