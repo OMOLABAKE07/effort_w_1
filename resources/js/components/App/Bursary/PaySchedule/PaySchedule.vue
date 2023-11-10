@@ -44,13 +44,13 @@
                         </div>
                     </div>
                 </div>
-                <div class="row mb-1 ml-2">
-                    <div>
-                        <span class="badge badge-dark " style="width: 1px;"></span>
+                <div class="my-3 ml-2 d-flex w-lg-50">
+                    <div class="d-flex">
+                        <span class="bg-dark tags mr-2"></span>
                         <a class="text-dark mr-2">Active Payment Schedules</a>
                     </div>
-                    <div>
-                        <span class="badge badge-danger" style="width: 1px;"></span>
+                    <div class="d-flex">
+                        <span class="bg-danger tags mr-2"></span>
                         <a class="text-danger">Inactive Payment Schedules</a>
                     </div>
                 </div>
@@ -347,4 +347,11 @@ export default {
 }
 </script>
 
-<style scoped></style>
+<style scoped>
+.tags {
+    max-width: 15px;
+    max-height: 15px;
+    border-radius: 5px;
+    width: 15px;
+}
+</style>
