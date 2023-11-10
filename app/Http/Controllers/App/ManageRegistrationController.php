@@ -22,25 +22,8 @@ class ManageRegistrationController extends Controller
     {
         $ses_id = $request->sessTermId;
 
-        // $reg = DB::table('students as s')
-        //             ->join('users as u','u.id','s.user_id')
-        //             ->leftJoin('student_registrations as sr', function ($join) use($ses_id) {
-        //                 $join->on('s.user_id', '=', 'sr.user_id');
-        //                 $join->where('sr.session_term_id',$ses_id);
-        //             })
-        //             // ->leftJoin('student_registrations as sr', 's.user_id','sr.user_id')
-        //             ->leftJoin('programmes as p', 'p.id', 'sr.programme_id')
-        //             ->leftJoin('divisions as d', 'd.id', 'p.division_id')
-        //             ->leftJoin('class_descriptions as cd', 'cd.id', '=', 'sr.class_description_id')
-        //             ->leftJoin('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
-        //             ->leftJoin('classes as c', 'c.id', '=', 'pc.class_id')
-
-        //             // ->where('sr.session_term_id',$request->sessTermId)
-        //             ->get();
-
         $reg = DB::table('student_registrations as sr')
                     ->join('users as u','u.id','sr.user_id')
-                    // ->leftJoin('student_registrations as sr', 's.user_id','sr.user_id')
                     ->leftJoin('programmes as p', 'p.id', 'sr.programme_id')
                     ->leftJoin('divisions as d', 'd.id', 'p.division_id')
                     ->leftJoin('class_descriptions as cd', 'cd.id', '=', 'sr.class_description_id')
@@ -48,8 +31,10 @@ class ManageRegistrationController extends Controller
                     ->leftJoin('classes as c', 'c.id', '=', 'pc.class_id')
                     ->where('sr.session_term_id',$request->sessTermId)
                     ->select('sr.id as sr_id','u.lname','u.fname', 'd.id as div_id', 'cd.id as cd_id', 'pc.id as pc_id', 'c.id as class_id',
-                                'u.user_id as reg_id','sr.session_term_id','p.id as prog_id')
-                    ->orderBy('sr.programme_id','asc')
+                                'u.user_id as reg_id','sr.session_term_id','p.id as prog_id',  'u.id as uuid')
+                    ->orderBy('u.lname','asc')
+                    ->orderBy('u.fname','asc')
+                    ->orderBy('u.mname','asc')
                     ->get();
 
         return $reg;

@@ -1191,3 +1191,16 @@ function parentAnalyticsreport($session_term, $sub_sch_id = null)
     $school_class_analytic->save();
     DB::commit();
 }
+
+// Define the function for the 'base64_image' attribute
+function getBase64ImageAttribute($imageUrl)
+{
+    // Fetch the image content
+    $imageContent = file_get_contents($imageUrl);
+
+    // Encode the image content to base64
+    $base64Image = base64_encode($imageContent);
+
+    // Return the base64 representation of the image
+    return "data:image/jpeg;base64," . $base64Image;
+}

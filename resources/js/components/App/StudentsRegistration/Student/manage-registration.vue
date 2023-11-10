@@ -67,6 +67,7 @@
                           <th width="5%">#</th>
                           <th>Name</th>
                           <th>Class</th>
+                          <th></th>
                         </tr>
                       </thead>
                       <tbody>
@@ -79,6 +80,18 @@
                                   {{cd.prog_name}} {{cd.class_name}} {{cd.arm_name}}
                               </option>
                             </select>
+                          </td>
+                          <td class="text-center" v-if="reg.cd_id != null">
+                              <button 
+                                v-if="
+                                  userHasPermission(
+                                    'setup.registration.student_registration.delete'
+                                  )
+                                "
+                                class="btn btn-dark" 
+                                @click="deleteStudent(reg.uuid)"
+                                :disabled="reg.session_term_id != st_active"
+                              >Remove Registration</button>
                           </td>
                         </tr>
                       </tbody>
@@ -141,6 +154,7 @@ data() {
       },
       registration: [],
       class_desc:[],
+      st_active: ''
     };
   },
 methods: {
@@ -269,6 +283,39 @@ methods: {
             });
         }
     },
+
+    deleteStudent(id) {
+      this.loading = true;
+      this.$swal({
+        icon: "warning",
+        title: "Remove Student from Class",
+        text: "Are you sure you want to perform this operation?",
+        type: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Yes Continue!",
+        cancelButtonText: "No, Exit!",
+        cancelButtonColor: "#d92550",
+        showCloseButton: true,
+        showLoaderOnConfirm: true,
+      }).then((result) => {
+        if (result.value) {
+          axios
+            .get("/registration/delete_student?id=" + id)
+            .then((res) => {
+              this.$swal("Success", "Operation Successful", "success");
+              this.registeredStudents()
+            })
+            .catch((error) => {
+              this.$swal("Error", error, "error");
+              this.loading = false;
+              this.errored = true;
+            });
+        } else {
+          this.$swal("Cancelled", "Operation Cancelled", "info");
+          this.loading = false;
+        }
+      });
+    },
 },
   beforeCreate() {
         this.loading = true;
@@ -276,6 +323,7 @@ methods: {
       .get(this.$route("sessionterm.active"))
       .then((res) => {
         this.filter.sessTermId = res.data.data.id;
+        this.st_active = res.data.data.id
       })
       .catch((err) => {
         // swal("Error", "Unable to fetch active session-term", "error");

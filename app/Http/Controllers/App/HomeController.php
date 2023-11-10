@@ -66,4 +66,9 @@ class HomeController extends Controller
         return $color->color;
         // return tenant('color');
     }
+
+    public function unidentified_tenant()
+    {
+        return view('tenant.unidentified');
+    }
 }

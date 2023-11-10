@@ -44,7 +44,8 @@ class ClassTeacherController extends Controller
                 'users.mname',
                 'users.lname',
                 'users.fname',
-                'users.id as user_id'
+                'users.id as user_id',
+                'class_teachers.id as allocation_id'
             )
             ->where('programmes.division_id', $id)
             ->orderBy('order', 'asc')->distinct()->get();
@@ -95,5 +96,33 @@ class ClassTeacherController extends Controller
         }
         return $class_teacher;
         //event(new ClassTeacherCreated($class_teacher));
+    }
+
+    public function deleteClassTchAllocation(Request $request)
+    {
+        $subschid = Cookie::get('current_sub_school');
+        $ses_term = getActiveTerm($subschid);                                               //  get active session-term details
+        $ses_term_name = $ses_term->session->sesname . ' - ' . $ses_term->term->term_name;      //  get the session-term name from session and term
+        $subschoolname = SubSchool::where('id', $subschid)->first()->sub_sch_name;
+        $class_name = $request->input('data.class_name'). ' ' . $request->input('data.arm_name');
+        $prog_name = $request->input('data.prog_name');
+        $user_id = $request->input('data.user_id');
+        $allocation_id = $request->input('data.allocation_id');
+
+        $user = User::where('id', $user_id)->first();
+
+        $allocation = ClassTeacher::where('id', $allocation_id)->first();
+
+        DB::beginTransaction();
+            ClassTeacher::where('id', $allocation_id)->delete();
+            $user->removeRole('classteacher');
+            activity()
+                ->performedOn($allocation)
+                ->withProperties([
+                    'class' => $class_name,
+                    'session-term' => $ses_term_name
+                ])
+                ->log('Removed a Teacher assigned to ' . $class_name . ' for ' . $ses_term_name . ' at ' . $subschoolname);
+        DB::commit();
     }
 }

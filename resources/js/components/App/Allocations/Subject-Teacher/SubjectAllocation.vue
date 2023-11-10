@@ -81,7 +81,7 @@
                                             </select>
                                         </td>
                                         <td class="text-center" v-if="subject.user_id != null">
-                                            <button class="btn btn-dark" @click="removeAllocation(subject)">Remove Allocation</button>
+                                            <button class="btn btn-dark" @click="removeAllocation(subject)" :disabled="ses_term_id != st_active">Remove Allocation</button>
                                         </td>
                                     </tbody>
                                 </table>
