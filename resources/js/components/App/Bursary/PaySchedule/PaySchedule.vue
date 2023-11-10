@@ -44,8 +44,7 @@
                         </div>
                     </div>
                 </div>
-                <!-- Alert indicators -->
-                <div class="row mb-1 ml-2"> <!-- Reduce margin-bottom to 1 -->
+                <div class="row mb-1 ml-2">
                     <div>
                         <span class="badge badge-dark " style="width: 1px;"></span>
                         <a class="text-dark mr-2">Active Payment Schedules</a>
