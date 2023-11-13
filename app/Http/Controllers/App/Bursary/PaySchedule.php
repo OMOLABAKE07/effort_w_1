@@ -162,7 +162,9 @@ class PaySchedule extends Controller
             return response()->json(['message' => 'Cannot delete. This schedule already have a payment made on it'], 422);
         }
     }
-
+    /**********
+     * Function to deactivate pay schedule
+     */
     public function deactivateSchedule(Request $request)
     {
         $id = $request->get('id');
