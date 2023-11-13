@@ -68,22 +68,24 @@
                             <td>{{ sche.name }}</td>
                             <td>
                                 <h5 v-if="sche.payschedules.length > 0">
-                                    <span v-for="cls in sche.payschedules" :key="cls.id">
-                                        <b-badge variant="focus" class="mb-2"
-                                            :class="{ 'bg-danger': cls.status == 'inactive', 'bg-dark': !cls.status == 'active' }">{{
-                                                cls.my_class.class_name }} - ({{ cls.amount | toCurrency
-    }})
-                                            <i class="pe-7s-trash btn-icon-wrapper text-white mr-1 ml-1"
-                                                @click="DeleteSchedule(cls.id)"
-                                                style="cursor: pointer; font-weight: 700 !important;" title="Delete">
-                                            </i>
-                                            <i class="fa fa-shield" @click="toggleInactive(cls)" title="Toggle Status"></i>
-                                        </b-badge> &nbsp;
-                                    </span>
+                                    <b-badge type="badge" tabindex="0" class="badge-icon-wrapper mb-2 ml-2"
+                                        v-for="cls in sche.payschedules" :key="cls.id"
+                                        :variant="cls.status === 'inactive' ? 'danger' : 'dark'">
+                                        <span>
+                                            {{ cls.my_class.class_name }} - ({{ cls.amount | toCurrency }})
+                                        </span>
+                                        <i class="pe-7s-trash btn-icon-wrapper text-white mr-1 ml-1"
+                                            @click="deleteSchedule(cls.id)"
+                                            style="cursor: pointer; font-weight: 700 !important;" title="Delete"></i>
+                                        <i class="fa fa-shield" @click="toggleInactive(cls)" title="Toggle Status"></i>
+                                    </b-badge>
                                 </h5>
-                                <h6 v-else>
-                                    <p class="text-danger">You are yet to set <b>{{ sche.name }}</b> for all classes</p>
-                                </h6>
+                                <div v-else>
+                                    <p class="text-danger">
+                                        You are yet to set
+                                        <b>{{ sche.name }}</b> for all classes
+                                    </p>
+                                </div>
                             </td>
                             <td>
                                 <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
@@ -256,46 +258,48 @@ export default {
             });
         },
         toggleInactive(cls) {
-            const actionText = cls.status ? 'activate' : 'deactivate';
-
+            const actionText = cls.status === 'active' ? 'deactivate' : 'activate';
             this.$swal({
-                icon: "warning",
+                icon: 'warning',
                 title: `Confirm ${actionText} Payment Schedule`,
                 text: `Are you sure you want to ${actionText} this schedule?`,
-                type: "warning",
+                type: 'warning',
                 showCancelButton: true,
                 confirmButtonText: `Yes, ${actionText.charAt(0).toUpperCase() + actionText.slice(1)}`,
-                cancelButtonText: "No, Cancel",
-                cancelButtonColor: "#d92550",
+                cancelButtonText: 'No, Cancel',
+                cancelButtonColor: '#d92550',
                 showCloseButton: true,
                 showLoaderOnConfirm: true,
             }).then((result) => {
                 if (result.value) {
-                    this.Loading = true;
-                    const action = cls.status ? 'activate' : 'deactivate';
+                    this.loading = true;
+                    const action = cls.status === 'active' ? 'deactivate' : 'activate';
 
-                    axios.post('/bursary/payschedule/deactivate', {
-                        id: cls.id,
-                        action: action
-                    })
+                    axios
+                        .post('/bursary/payschedule/deactivate', {
+                            id: cls.id,
+                            action: action,
+                        })
                         .then((response) => {
-                            toastr["success"](response.data.message, "Success");
-                            cls.status = !cls.status;
+                            toastr['success'](response.data.message, 'Success');
+                            cls.status = action === 'activate' ? 'active' : 'inactive';
 
                             // Update the status in the paySchedules array
-                            const updatedSchedule = this.paySchedules.find(schedule => schedule.id === cls.id);
+                            const updatedSchedule = this.paySchedules.find(
+                                (schedule) => schedule.id === cls.id
+                            );
                             if (updatedSchedule) {
-                                updatedSchedule.status = action === 'activate' ? 'active' : 'inactive';
+                                updatedSchedule.status = cls.status;
                             }
                         })
                         .catch((error) => {
-                            this.$swal("Error", error.response.data.message, "error");
+                            this.$swal('Error', error.response.data.message, 'error');
                         })
                         .finally(() => {
-                            this.Loading = false;
+                            this.loading = false;
                         });
                 } else {
-                    this.$swal("Cancelled", "Operation Cancelled", "info");
+                    this.$swal('Cancelled', 'Operation Cancelled', 'info');
                 }
             });
         },
