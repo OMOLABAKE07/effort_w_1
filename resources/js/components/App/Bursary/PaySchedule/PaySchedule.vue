@@ -44,6 +44,17 @@
                         </div>
                     </div>
                 </div>
+                <div class="my-3 ml-2 d-flex w-lg-50">
+                    <div class="d-flex">
+                        <span class="bg-dark tags mr-2"></span>
+                        <a class="text-dark mr-2">Active Payment Schedules</a>
+                    </div>
+                    <div class="d-flex">
+                        <span class="bg-danger tags mr-2"></span>
+                        <a class="text-danger">Inactive Payment Schedules</a>
+                    </div>
+                </div>
+
                 <table class="table table-sm table-striped table-bordered table-hover table-responsive-sm">
                     <thead>
                         <th>#</th>
@@ -59,10 +70,10 @@
                                 <h5 v-if="sche.payschedules.length > 0">
                                     <span v-for="cls in sche.payschedules" :key="cls.id">
                                         <b-badge variant="focus" class="mb-2"
-                                            :class="{ 'bg-dark': cls.isActive, 'bg-success': !cls.isActive }">{{
+                                            :class="{ 'bg-danger': cls.status == 'inactive', 'bg-dark': !cls.status == 'active' }">{{
                                                 cls.my_class.class_name }} - ({{ cls.amount | toCurrency
     }})
-                                            <i class="pe-7s-trash btn-icon-wrapper text-danger mr-1 ml-1"
+                                            <i class="pe-7s-trash btn-icon-wrapper text-white mr-1 ml-1"
                                                 @click="DeleteSchedule(cls.id)"
                                                 style="cursor: pointer; font-weight: 700 !important;" title="Delete">
                                             </i>
@@ -245,7 +256,7 @@ export default {
             });
         },
         toggleInactive(cls) {
-            const actionText = cls.isActive ? 'activate' : 'deactivate';
+            const actionText = cls.status ? 'activate' : 'deactivate';
 
             this.$swal({
                 icon: "warning",
@@ -261,7 +272,7 @@ export default {
             }).then((result) => {
                 if (result.value) {
                     this.Loading = true;
-                    const action = cls.isActive ? 'activate' : 'deactivate';
+                    const action = cls.status ? 'activate' : 'deactivate';
 
                     axios.post('/bursary/payschedule/deactivate', {
                         id: cls.id,
@@ -269,7 +280,7 @@ export default {
                     })
                         .then((response) => {
                             toastr["success"](response.data.message, "Success");
-                            cls.isActive = !cls.isActive;
+                            cls.status = !cls.status;
 
                             // Update the status in the paySchedules array
                             const updatedSchedule = this.paySchedules.find(schedule => schedule.id === cls.id);
@@ -336,4 +347,11 @@ export default {
 }
 </script>
 
-<style scoped></style>
+<style scoped>
+.tags {
+    max-width: 15px;
+    max-height: 15px;
+    border-radius: 5px;
+    width: 15px;
+}
+</style>
