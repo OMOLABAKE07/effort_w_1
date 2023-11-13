@@ -75,8 +75,9 @@
                                             {{ cls.my_class.class_name }} - ({{ cls.amount | toCurrency }})
                                         </span>
                                         <i class="pe-7s-trash btn-icon-wrapper text-white mr-1 ml-1"
-                                            @click="deleteSchedule(cls.id)"
-                                            style="cursor: pointer; font-weight: 700 !important;" title="Delete"></i>
+                                            @click="DeleteSchedule(cls.id)"
+                                            style="cursor: pointer; font-weight: 700 !important;" title="Delete">
+                                        </i>
                                         <i class="fa fa-shield" @click="toggleInactive(cls)" title="Toggle Status"></i>
                                     </b-badge>
                                 </h5>
