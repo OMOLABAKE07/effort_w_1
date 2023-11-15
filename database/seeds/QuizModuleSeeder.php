@@ -8,7 +8,7 @@ use App\Permission as AppPermission;
 
 class QuizModuleSeeder extends Seeder
 {
- /**
+    /**
      * Run the database seeds.
      *
      * @return void
@@ -16,15 +16,16 @@ class QuizModuleSeeder extends Seeder
     public function run()
     {
         $this->seedData();
-    }        
+    }
 
-    private function seedData(){
+    private function seedData()
+    {
 
         /***************************
-        * create list of modules and its permission
-        */
-        $modules = [                      
-             
+         * create list of modules and its permission
+         */
+        $modules = [
+
             [
                 'mod_name' => 'Setup',
                 'permissions' => [
@@ -33,51 +34,51 @@ class QuizModuleSeeder extends Seeder
                 'mod_links' => json_encode(['link' => 'quiz.admin.settings', 'permission' => 'quiz.admin.setup']),
                 'mod_description' => 'Manage all quiz setup',
                 'is_sidebar' => 'YES',
-                'mod_icon' => 'pe-7s-tools',       
+                'mod_icon' => 'pe-7s-tools',
                 'children' => [],
             ],
             [
                 'mod_name' => 'Quiz Bank',
                 'permissions' => [
-                    ['name' => 'quiz.admin.view.library', 'description' => 'View quiz Library page', 'roles' => ['admin','subject_teacher','classteacher']],
-                    ['name' => 'quiz.admin.create.library', 'description' => 'Create quiz page', 'roles' => ['admin','subject_teacher','classteacher']],
-                    ['name' => 'quiz.admin.update.library', 'description' => 'Update quiz page', 'roles' => ['admin','subject_teacher','classteacher']],
+                    ['name' => 'quiz.admin.view.library', 'description' => 'View quiz Library page', 'roles' => ['admin', 'subject_teacher', 'classteacher']],
+                    ['name' => 'quiz.admin.create.library', 'description' => 'Create quiz page', 'roles' => ['admin', 'subject_teacher', 'classteacher']],
+                    ['name' => 'quiz.admin.update.library', 'description' => 'Update quiz page', 'roles' => ['admin', 'subject_teacher', 'classteacher']],
                 ],
                 'mod_links' => json_encode(['link' => 'quiz.admin.library', 'permission' => 'quiz.admin.view.library']),
                 'mod_description' => 'Manage quiz Library',
                 'is_sidebar' => 'YES',
-                'mod_icon' => 'pe-7s-culture',       
+                'mod_icon' => 'pe-7s-culture',
                 'children' => [],
             ],
             [
                 'mod_name' => 'My Quiz',
                 'permissions' => [
-                    ['name' => 'quiz.admin.start.quiz', 'description' => 'Start quiz', 'roles' => ['admin','subject_teacher','classteacher','student','staff','bursar','prospective']],
-                    ['name' => 'quiz.admin.view.list', 'description' => 'View quiz list', 'roles' => ['admin','subject_teacher','admin','subject_teacher','classteacher','student','staff','bursar','prospective']],
-                    
+                    ['name' => 'quiz.admin.start.quiz', 'description' => 'Start quiz', 'roles' => ['admin', 'subject_teacher', 'classteacher', 'student', 'staff', 'bursar', 'prospective']],
+                    ['name' => 'quiz.admin.view.list', 'description' => 'View quiz list', 'roles' => ['admin', 'subject_teacher', 'admin', 'subject_teacher', 'classteacher', 'student', 'staff', 'bursar', 'prospective']],
+
                 ],
                 'mod_links' => json_encode(['link' => 'quiz.admin.quiz-list', 'permission' => 'quiz.admin.view.list']),
                 'mod_description' => 'Manage quiz List',
                 'is_sidebar' => 'YES',
-                'mod_icon' => 'pe-7s-note2',       
+                'mod_icon' => 'pe-7s-note2',
                 'children' => [],
-            ],      
+            ],
             [
                 'mod_name' => 'Quiz Report',
                 'permissions' => [
-                    ['name' => 'quiz.admin.view.report', 'description' => 'View quiz report page', 'roles' => ['admin','subject_teacher','classteacher','student','staff','bursar','prospective']],
+                    ['name' => 'quiz.admin.view.report', 'description' => 'View quiz report page', 'roles' => ['admin', 'subject_teacher', 'classteacher', 'student', 'staff', 'bursar', 'prospective']],
                 ],
                 'mod_links' => json_encode(['link' => 'quiz.admin.report', 'permission' => 'quiz.admin.view.report']),
                 'mod_description' => 'Manage quiz Report',
                 'is_sidebar' => 'NO',
-                'mod_icon' => 'pe-7s-shuffle',       
+                'mod_icon' => 'pe-7s-shuffle',
                 'children' => [],
             ],
-            
+
         ];
         /*********************
-        * Insert into package and module database
-        */
+         * Insert into package and module database
+         */
 
         $package = Package::updateOrCreate([
             'pac_name' => 'Quiz',
@@ -89,13 +90,13 @@ class QuizModuleSeeder extends Seeder
 
         foreach ($modules as $modkey => $module) {
             $moduleCreated = Module::updateOrCreate([
-                 'mod_name' => $module['mod_name'],
-                 'mod_links' => $module['mod_links'],
-                 'mod_description' => $module['mod_description'],
-                 'is_sidebar' => $module['is_sidebar'],
-                 'mod_icon' => $module['mod_icon']
-             ]);
- 
+                'mod_name' => $module['mod_name'],
+                'mod_links' => $module['mod_links'],
+                'mod_description' => $module['mod_description'],
+                'is_sidebar' => $module['is_sidebar'],
+                'mod_icon' => $module['mod_icon']
+            ]);
+
             if (count($module['children']) > 0) {
                 foreach ($module['children'] as $childkey => $modchild) {
                     $moduleChildCreated = Module::updateOrCreate([
@@ -105,7 +106,7 @@ class QuizModuleSeeder extends Seeder
                         'mod_links' => $modchild['mod_links'],
                         'is_sidebar' => $modchild['is_sidebar'],
                         'mod_icon' => $modchild['mod_icon']
-                        ]);
+                    ]);
 
                     ///////add data to package_module table
                     $package->modules()->syncWithoutDetaching([$moduleChildCreated->id]);
@@ -113,7 +114,7 @@ class QuizModuleSeeder extends Seeder
                     $plan = Plan::find(5);
                     $plan->modules()->syncWithoutDetaching([$moduleChildCreated->id]);
                 }
-            } 
+            }
 
             ///////add data to package_module table
             $package->modules()->syncWithoutDetaching([$moduleCreated->id]);
@@ -123,7 +124,7 @@ class QuizModuleSeeder extends Seeder
 
             /*********************
              * Insert into permission database
-            */
+             */
 
             // foreach ($module['permissions'] as $key => $perm) {
             //     AppPermission::updateOrCreate([
@@ -141,9 +142,8 @@ class QuizModuleSeeder extends Seeder
                 ]);
                 $permission->description = $perm['description'];
                 $permission->roles = json_encode($perm['roles']);
-                $permission->save();              
+                $permission->save();
             }
-
-        } 
+        }
     }
 }
