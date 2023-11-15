@@ -22,7 +22,7 @@ class IsSchoolSubscribed
 
         $subscription = getActiveSubscription($sub_school_id);
 
-        if (!is_null($subscription)) {
+        if (is_null($subscription)) {
             return Redirect::route('home');
         }
 
