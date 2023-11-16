@@ -250,7 +250,7 @@ Route::middleware([
                 ///registration route
                 Route::get('/registration/student_registration', 'App\StudentRegistrationController@register_student')->name('registration.student_registration')->middleware('is_school_subscribed');
                 //Subscription Routes
-                Route::get('/subscription', 'SubscriptionController@index')->name('app.subscription');
+                Route::get('/subscription', 'SubscriptionController@index')->name('app.subscription')->middleware('is_school_subscribed');
                 Route::get('/pay_cash_subscription', 'SubscriptionController@pay_cash_index')->name('app.pay_cash_subscription');
                 Route::get('/subscription_transaction', 'SubscriptionController@view_transaction')->name('app.subscription_transaction.view');
                 ///setup route
@@ -267,15 +267,15 @@ Route::middleware([
                 Route::post('/return-previous-log-in', 'App\MyWard\MyWardController@dologinback')->name('dologinback');
 
                 //vendor route
-                Route::get('/vendor', 'App\Vendor\VendorController@index')->name('vendor');
+                Route::get('/vendor', 'App\Vendor\VendorController@index')->name('vendor')->middleware('is_school_subscribed');
 
                 //  finance Route
-                Route::get('/finance', 'App\Finance\FinanceController@index')->name('finance');
-                Route::get('/finance/chart-of-account', 'App\Finance\ChartOfAccountController@index')->name('finance.chart-of-account');
-                Route::get('/finance/transactions', 'App\Finance\VoucherController@index')->name('finance.transactions');
-                Route::get('finance/transactions/approval', 'App\Finance\VoucherController@transaction_index')->name('finance.transactions.approval');
-                Route::get('/finance/bills', 'App\Finance\VoucherBillController@index')->name('finance.bills');
-                Route::get('/finance/account_statement', 'App\Finance\AccountStatementController@index')->name('finance.account_statement');
+                Route::get('/finance', 'App\Finance\FinanceController@index')->name('finance')->middleware('is_school_subscribed');
+                Route::get('/finance/chart-of-account', 'App\Finance\ChartOfAccountController@index')->name('finance.chart-of-account')->middleware('is_school_subscribed');
+                Route::get('/finance/transactions', 'App\Finance\VoucherController@index')->name('finance.transactions')->middleware('is_school_subscribed');
+                Route::get('finance/transactions/approval', 'App\Finance\VoucherController@transaction_index')->name('finance.transactions.approval')->middleware('is_school_subscribed');
+                Route::get('/finance/bills', 'App\Finance\VoucherBillController@index')->name('finance.bills')->middleware('is_school_subscribed');
+                Route::get('/finance/account_statement', 'App\Finance\AccountStatementController@index')->name('finance.account_statement')->middleware('is_school_subscribed');
 
                 /*
                 |------------------------------------------------------
@@ -293,8 +293,8 @@ Route::middleware([
             */
             Route::group(['prefix' => '/learning'], function () {
                 Route::get('/', 'App\ELearningController@index')->name('learning.index')->middleware('is_school_subscribed');
-                Route::get('/classroom', 'App\ELearningController@classroom')->name('learning.classroom');
-                Route::get('/content', 'App\ELearningController@viewContent')->name('learning.content');
+                Route::get('/classroom', 'App\ELearningController@classroom')->name('learning.classroom')->middleware('is_school_subscribed');
+                Route::get('/content', 'App\ELearningController@viewContent')->name('learning.content')->middleware('is_school_subscribed');
                 Route::post('/get/all/subjects', 'App\ELearningController@allSubject')->name('get.all-subjects');
                 Route::post('/get/lesson', 'App\ELearningController@lessonNotes')->name('get.lesson-note');
                 Route::get('/all/classes/{id}', 'App\ELearningController@getAllClasses')->name('elearning.all.classes');
@@ -304,7 +304,7 @@ Route::middleware([
                 Route::post('/save/rate', 'App\ELearningController@saveRating')->name('learning.save.rate');
                 Route::get('/activate', 'App\ELearningController@activate')->name('learning.activate');
                 Route::post('/student/joined', 'App\ELearningController@studentJoined')->name('learning.student.joined');
-                Route::get('/settings', 'App\ELearningController@getSettings')->name('learning.settings');
+                Route::get('/settings', 'App\ELearningController@getSettings')->name('learning.settings')->middleware('is_school_subscribed');
                 Route::post('/settings/update', 'App\ELearningController@updateSettings')->name('learning.settings.update');
                 Route::get('/get/programme', 'App\ELearningController@get_programme')->name('learning.get.programme');
                 Route::post('/get/classes', 'App\ELearningController@get_classes')->name('learning.get.classes');
@@ -339,7 +339,7 @@ Route::middleware([
                 Route::get('/subject-group/delete', 'App\SubjectGroupController@deleteSubject')->name('academics.subject.group.delete');
 
                 //course registration routes
-                Route::get('/manage-courses', 'App\CoursesController@index')->name('academics.manage.courses');
+                Route::get('/manage-courses', 'App\CoursesController@index')->name('academics.manage.courses')->middleware('is_school_subscribed');
                 Route::post('/registered-courses', 'App\CoursesController@getCourses')->name('academics.get.registered-courses');
                 Route::post('/register-course', 'App\CoursesController@saveCourse')->name('academics.register-course');
                 Route::post('/register-course-for-class-students', 'App\CoursesController@registerSubjectForStudent')->name('academics.register-course-for-class-students');
@@ -347,7 +347,7 @@ Route::middleware([
                 Route::post('/register-all-course-for-class-students', 'App\CoursesController@registerAllSubject')->name('academics.register-all-course-for-class-students');
 
                 //manage student registration routes
-                Route::get('/manage-registration', 'App\ManageRegistrationController@index')->name('academics.manage.registration');
+                Route::get('/manage-registration', 'App\ManageRegistrationController@index')->name('academics.manage.registration')->middleware('is_school_subscribed');
                 Route::post('/registered-students', 'App\ManageRegistrationController@getStudents')->name('academics.get.registered-students');
                 Route::post('/get-classes', 'App\ManageRegistrationController@getClasses')->name('academics.get-classes');
                 Route::post('/change-classes', 'App\ManageRegistrationController@changeClasses')->name('academics.register.change-classes');
@@ -355,8 +355,8 @@ Route::middleware([
 
                 Route::group(['prefix' => '/subschool'], function () {
                     // classes route
-                    Route::get('/classes/{id}', 'App\ClassesController@getClasses')->name('academics.subschool.classes');
-                    Route::get('/class/{id}/{prog_id}', 'App\ClassesController@getClass')->name('academics.subschool.class');
+                    Route::get('/classes/{id}', 'App\ClassesController@getClasses')->name('academics.subschool.classes')->middleware('is_school_subscribed');
+                    Route::get('/class/{id}/{prog_id}', 'App\ClassesController@getClass')->name('academics.subschool.class')->middleware('is_school_subscribed');
                     Route::post('/class/create/{id}', 'App\ClassesController@addClass')->name('academics.subschool.class.create')->middleware(['can:setup.academics.class.create']);
                     Route::post('/classes/update/{id}', 'App\ClassesController@updateClass')->name('academics.subschool.classes.update')->middleware(['can:setup.academics.class.edit']);
                     Route::post('/class/delete/{id}', 'App\ClassesController@deleteClass')->name('academics.subschool.class.delete')->middleware(['can:setup.academics.class.delete']);
@@ -370,7 +370,7 @@ Route::middleware([
 
 
                     // Divisions route
-                    Route::get('/divisions/{id}', 'App\DivisionController@getDivision')->name('academics.subschool.divisions');
+                    Route::get('/divisions/{id}', 'App\DivisionController@getDivision')->name('academics.subschool.divisions')->middleware('is_school_subscribed');
                     Route::get('/divisions', 'App\DivisionController@getAllDivision')->name('academics.subschool.divisions.get_all');
                     Route::post('/division/edit/{id}', 'App\DivisionController@editDivision')->name('academics.subschool.division.edit')->middleware(['can:setup.academics.division.edit']);
                     Route::get('/division/manage_status', 'App\DivisionController@manage_status')->name('academics.subschool.division.manage_status')->middleware(['can:setup.academics.division.status']);
