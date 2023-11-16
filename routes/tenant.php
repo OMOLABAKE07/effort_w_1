@@ -197,7 +197,7 @@ Route::middleware([
 
                 Route::get('/', 'App\HomeController@index')->name('home');
                 Route::get('/app/profile/{id}', 'App\ProfileController@index')->name('app.profile');
-                Route::get('/alc', 'App\ALCController@index')->name('alc.index');
+                Route::get('/alc', 'App\ALCController@index')->name('alc.index')->middleware('is_school_subscribed');
 
                 /**
                  *================================================================
@@ -216,9 +216,9 @@ Route::middleware([
 
 
                 // Allocation Route
-                Route::get('/allocation/class_teacher', 'App\ClassTeacherController@ClassTeacher')->name('allocation.class_teacher');
-                Route::get('/allocation/position_allocation', 'App\PositionController@PositionAllocation')->name('allocation.position_allocation')->middleware(['can:setup.allocation.position_allocation']);
-                Route::get('/allocation/subject_teacher', 'App\SubjectTeacherController@SubjectTeacher')->name('allocation.subject_teacher');
+                Route::get('/allocation/class_teacher', 'App\ClassTeacherController@ClassTeacher')->name('allocation.class_teacher')->middleware('is_school_subscribed');
+                Route::get('/allocation/position_allocation', 'App\PositionController@PositionAllocation')->name('allocation.position_allocation')->middleware(['can:setup.allocation.position_allocation', 'is_school_subscribed']);
+                Route::get('/allocation/subject_teacher', 'App\SubjectTeacherController@SubjectTeacher')->name('allocation.subject_teacher')->middleware('is_school_subscribed');
                 //Session Routes
                 Route::get('/session', 'App\SessionController@index')->name('app.sessions');
                 Route::get('/sessionterm/index', 'App\SessionTermController@index')->name('app.sessionterm.index');
@@ -241,14 +241,14 @@ Route::middleware([
 
 
                 //user route
-                Route::get('/user_management/staff', 'App\StaffController@staff')->name('user_management.staff');
-                Route::get('/user_management/students', 'App\StudentController@students')->name('users_management.students');
-                Route::get('/user_management/parents', 'App\GuardianController@parents')->name('user_management.parents');
+                Route::get('/user_management/staff', 'App\StaffController@staff')->name('user_management.staff')->middleware('is_school_subscribed');
+                Route::get('/user_management/students', 'App\StudentController@students')->name('users_management.students')->middleware('is_school_subscribed');
+                Route::get('/user_management/parents', 'App\GuardianController@parents')->name('user_management.parents')->middleware('is_school_subscribed');
 
 
 
                 ///registration route
-                Route::get('/registration/student_registration', 'App\StudentRegistrationController@register_student')->name('registration.student_registration');
+                Route::get('/registration/student_registration', 'App\StudentRegistrationController@register_student')->name('registration.student_registration')->middleware('is_school_subscribed');
                 //Subscription Routes
                 Route::get('/subscription', 'SubscriptionController@index')->name('app.subscription');
                 Route::get('/pay_cash_subscription', 'SubscriptionController@pay_cash_index')->name('app.pay_cash_subscription');
@@ -257,10 +257,10 @@ Route::middleware([
                 Route::get('/setup', 'App\SetupController@setup')->name('setup');
 
                 //e-resources route
-                Route::get('/e-resources', 'App\EResources\EResourcesController@EResources')->name('e.resources');
+                Route::get('/e-resources', 'App\EResources\EResourcesController@EResources')->name('e.resources')->middleware('is_school_subscribed');
 
                 //my ward route
-                Route::get('/myward', 'App\MyWard\MyWardController@MyWard')->name('myward');
+                Route::get('/myward', 'App\MyWard\MyWardController@MyWard')->name('myward')->middleware('is_school_subscribed');
                 //get previous logged in user
                 Route::get('/previous-logged-in-user', 'App\MyWard\MyWardController@previousLoggedUser')->name('previous.user');
                 //return to previous logged in user account
@@ -282,7 +282,7 @@ Route::middleware([
                 |   Messaging Routes
                 |------------------------------------------------------
                 */
-                Route::get('/messaging', 'App\MessagingController@message_view')->name('messaging');
+                Route::get('/messaging', 'App\MessagingController@message_view')->name('messaging')->middleware('is_school_subscribed');
             });
 
             /*
@@ -292,7 +292,7 @@ Route::middleware([
             |
             */
             Route::group(['prefix' => '/learning'], function () {
-                Route::get('/', 'App\ELearningController@index')->name('learning.index');
+                Route::get('/', 'App\ELearningController@index')->name('learning.index')->middleware('is_school_subscribed');
                 Route::get('/classroom', 'App\ELearningController@classroom')->name('learning.classroom');
                 Route::get('/content', 'App\ELearningController@viewContent')->name('learning.content');
                 Route::post('/get/all/subjects', 'App\ELearningController@allSubject')->name('get.all-subjects');
@@ -321,13 +321,13 @@ Route::middleware([
             */
             Route::group(['prefix' => '/academics'], function () {
 
-                Route::get('/school', 'App\AcademicController@school_subschool')->name('academics.school')->middleware(['setup.stage']);
-                Route::get('/division', 'App\AcademicController@division_programme')->name('academics.division')->middleware(['setup.stage']);
-                Route::get('/class', 'App\AcademicController@class_arm')->name('academics.class')->middleware(['setup.stage']);
+                Route::get('/school', 'App\AcademicController@school_subschool')->name('academics.school')->middleware(['setup.stage', 'is_school_subscribed']);
+                Route::get('/division', 'App\AcademicController@division_programme')->name('academics.division')->middleware(['setup.stage', 'is_school_subscribed']);
+                Route::get('/class', 'App\AcademicController@class_arm')->name('academics.class')->middleware(['setup.stage', 'is_school_subscribed']);
                 Route::get('/fix_program_class', 'App\AcademicController@fix_program_class')->name('academics.fix_program_class');
                 Route::get('/session-term-week', 'App\AcademicController@session_term_week')->name('academics.session')->middleware(['setup.stage']);
-                Route::get('/class-subject-manager', 'App\AcademicController@class_subject_manager')->name('academics.class-subject-manager')->middleware(['setup.stage']);
-                Route::get('/scheme-of-work', 'App\AcademicController@scheme_of_work')->name('academics.scheme-of-work')->middleware(['setup.stage']);
+                Route::get('/class-subject-manager', 'App\AcademicController@class_subject_manager')->name('academics.class-subject-manager')->middleware(['setup.stage', 'is_school_subscribed']);
+                Route::get('/scheme-of-work', 'App\AcademicController@scheme_of_work')->name('academics.scheme-of-work')->middleware(['setup.stage', 'is_school_subscribed']);
                 Route::match(['get', 'post'], '/get-scheme-of-work', 'App\SchemeOfWorkController@getSchemeofWork')->name('academics.get-scheme-of-work');
                 Route::post('/scheme-of-work/update_scheme', 'App\SchemeOfWorkController@updateSchemeofWork')->name('academics.scheme-of-work.update');
                 Route::post('/scheme-of-work/load_scheme', 'App\SchemeOfWorkController@loadSchemeofWork')->name('academics.scheme-of-work.load');
@@ -405,7 +405,7 @@ Route::middleware([
             |
             */
             Route::group(['prefix' => '/recorded'], function () {
-                Route::get('/class', 'App\RecordedClassController@index')->name('recorded.index')->middleware(['setup.stage']);
+                Route::get('/class', 'App\RecordedClassController@index')->name('recorded.index')->middleware(['setup.stage', 'is_school_subscribed']);
                 Route::get('/classroom', 'App\RecordedClassController@classroom')->name('recorded.classroom')->middleware(['setup.stage']);
                 Route::get('/content', 'App\RecordedClassController@viewContent')->name('recorded.content')->middleware(['setup.stage']);
                 Route::post('/get/lesson', 'App\RecordedClassController@RecordedVideos')->name('recorded.get.lesson');
@@ -456,16 +456,16 @@ Route::middleware([
             */
             Route::group(['prefix' => '/bursary'], function () {
                 Route::get('/', 'App\BursaryController@bursary')->name('bursary')->middleware(['setup.stage']);
-                Route::get('/payment/info', 'App\BursaryController@payment_info')->name('bursary.payment.info')->middleware(['can:bursary.payfees.client', 'setup.stage']);
-                Route::get('/setup', 'App\BursaryController@showSetup')->name('bursary.setup')->middleware(['can:bursary.setup', 'setup.stage']);
+                Route::get('/payment/info', 'App\BursaryController@payment_info')->name('bursary.payment.info')->middleware(['can:bursary.payfees.client', 'setup.stage', 'is_school_subscribed']);
+                Route::get('/setup', 'App\BursaryController@showSetup')->name('bursary.setup')->middleware(['can:bursary.setup', 'setup.stage', 'is_school_subscribed']);
                 Route::get('/setup/config', 'App\BursaryController@config')->name('bursary.setup.config')->middleware(['can:bursary.setup', 'setup.stage']);
-                Route::get('/payment/history/{id?}', 'App\BursaryController@payment_history')->name('bursary.payment.history');
+                Route::get('/payment/history/{id?}', 'App\BursaryController@payment_history')->name('bursary.payment.history')->middleware('is_school_subscribed');
                 // ->middleware(['can:bursary.payhistory.view', 'setup.stage'])
-                Route::get('/overview', 'App\BursaryController@payment_overview')->name('bursary.payment.overview')->middleware(['can:bursary.report.view', 'setup.stage']);
+                Route::get('/overview', 'App\BursaryController@payment_overview')->name('bursary.payment.overview')->middleware(['can:bursary.report.view', 'setup.stage', 'is_school_subscribed']);
                 Route::get('/payment/list', 'App\BursaryController@payment_list')->name('bursary.payment.list')->middleware(['can:bursary.paylist.view', 'setup.stage']);
                 Route::get('/debtor/list', 'App\BursaryController@debtor_list')->name('bursary.debtor.list')->middleware(['can:bursary.debtorlist.view', 'setup.stage']);
-                Route::get('/payment/schedule', 'App\BursaryController@pay_schedule')->name('bursary.payment.schedule')->middleware(['can:bursary.payschedule.view', 'setup.stage']);
-                Route::get('/payment/cash', 'App\BursaryController@pay_cash')->name('bursary.payment.cash')->middleware(['can:bursary.paycash.admin', 'setup.stage']);
+                Route::get('/payment/schedule', 'App\BursaryController@pay_schedule')->name('bursary.payment.schedule')->middleware(['can:bursary.payschedule.view', 'setup.stage', 'is_school_subscribed']);
+                Route::get('/payment/cash', 'App\BursaryController@pay_cash')->name('bursary.payment.cash')->middleware(['can:bursary.paycash.admin', 'setup.stage', 'is_school_subscribed']);
                 Route::get('/print/receipt', 'App\BursaryController@printReceipt')->name('bursary.print.receipt')->middleware(['can:bursary.payhistory.view', 'setup.stage']);
                 Route::get('/print/bulk/receipt', 'App\BursaryController@printBulkReceipt')->name('bursary.print.bulk.receipt')->middleware(['can:bursary.payhistory.view', 'setup.stage']);
                 Route::get('/registration/payCategory', 'App\BursaryController@bursary_pay_category')->name('bursary.registration.payCategory');
@@ -513,7 +513,7 @@ Route::middleware([
                     Route::post('/application/submit_appform', 'App\Admission\Application\ApplicationController@submit_appform')->name('app.admission.application.submit_appform');
                     Route::get('/application/prospective_details/{id}', 'App\Admission\Application\ApplicationController@uncompletedProspectiveDetails')->name('app.admission.application.prospective_details');
                     Route::get('/application/prospective/{id}', 'App\Admission\Application\ApplicationController@completedProspectiveDetails')->name('app.admission.application.prospective');
-                    Route::get('/applications', 'App\Admission\Application\ApplicationController@my_application')->name('app.admission.my_application');
+                    Route::get('/applications', 'App\Admission\Application\ApplicationController@my_application')->name('app.admission.my_application')->middleware('is_school_subscribed');
                     Route::get('/application/appform/{id}', 'App\Admission\Application\ApplicationController@app_form')->name('app.admission.application.appform');
                     Route::get('/application/edit/{id}', 'App\Admission\Application\ApplicationController@edit_app_form')->name('app.admission.application.edit');
                     Route::get('/application/view_status/{id}', 'App\Admission\Application\ApplicationController@show_adm_status')->name('app.admission.application.view_status');
@@ -557,12 +557,12 @@ Route::middleware([
                 Route::get('/overview', 'App\AdmissionController@index')->name('app.admission.overview');
                 Route::get('/view_list', 'App\AdmissionController@admision_list_index')->name('app.admission.view_list');
                 Route::get('/', 'App\Admission\AdmissionController@dashboard')->name('app.admission');
-                Route::get('/report', 'App\Admission\Report\AdmissionReportController@index')->name('app.admission.report');
+                Route::get('/report', 'App\Admission\Report\AdmissionReportController@index')->name('app.admission.report')->middleware('is_school_subscribed');
 
-                Route::get('/setup', 'App\Admission\Setup\AdmissionSetupController@setup_index')->name('app.admission.setup');
+                Route::get('/setup', 'App\Admission\Setup\AdmissionSetupController@setup_index')->name('app.admission.setup')->middleware('is_school_subscribed');
 
 
-                Route::get('/process_admission', 'App\Admission\AdmissionProcessing\AdmissionProcessingController@adm_process_index')->name('app.admission.process_admission');
+                Route::get('/process_admission', 'App\Admission\AdmissionProcessing\AdmissionProcessingController@adm_process_index')->name('app.admission.process_admission')->middleware('is_school_subscribed');
                 Route::match(['get', 'post'], '/setup/admission_editor/{name}/{id}', 'App\Admission\Setup\AdmissionSetupController@admision_editor')->name('app.admission.setup.admission_editor');
                 Route::match(['get', 'post'], '/setup/admission_docs_view/{name}/{id}', 'App\Admission\Setup\AdmissionSetupController@view_docs')->name('app.admission.setup.admission_docs_view');
                 Route::match(['get', 'post'], '/process_application/{name}/{id}', 'App\Admission\AdmissionProcessing\AdmissionProcessingController@process_form')->name('app.admission.process_application');
@@ -586,14 +586,14 @@ Route::middleware([
                 Route::post('/get/grades/', 'App\Result\Setup\ResultSettingsController@getGrade')->name('result.get.grade');
 
                 //consider result routes
-                Route::get('/admin/consider-result', 'App\Result\ConsiderResult\ConsiderResultController@view')->name('result.admin.consideration');
+                Route::get('/admin/consider-result', 'App\Result\ConsiderResult\ConsiderResultController@view')->name('result.admin.consideration')->middleware('is_school_subscribed');
                 Route::post('/admin/consider-result/result/get', 'App\Result\ConsiderResult\ConsiderResultController@getResult')->name('result.admin.consideration.get');
                 Route::post('/admin/consider-result/result/status', 'App\Result\ConsiderResult\ConsiderResultController@changeStatus')->name('result.admin.consideration.status');
                 Route::post('/admin/consider-result/get/ca-type', 'App\Result\ConsiderResult\ConsiderResultController@getCAType')->name('result.admin.get_ca_type');
                 Route::get('/subject/{id}/{ses_id}', 'App\Result\ConsiderResult\ConsiderResultController@GetSubjects')->name('result.consider.get.subjects');
 
                 //Result setup routes
-                Route::get('/admin/setup', 'App\Result\Setup\ResultSettingsController@index')->name('result.admin.setup');
+                Route::get('/admin/setup', 'App\Result\Setup\ResultSettingsController@index')->name('result.admin.setup')->middleware('is_school_subscribed');
                 Route::get('/admin/setup/marks_configuration/{id}', 'App\Result\Setup\MarksConfigurationController@index')->name('result.admin.setup.marks_configuration');
                 Route::get('/delete/grade/{id}', 'App\Result\Setup\ResultSettingsController@deleteMark')->name('result.admin.setup.delete.mark');
                 Route::post('/admin/setup/get_marks_configuration', 'App\Result\Setup\MarksConfigurationController@get_configuration')->name('result.admin.setup.get_marks_configuration');
@@ -605,7 +605,7 @@ Route::middleware([
                 Route::get('/admin/setup/sync_setup', 'App\Result\Setup\ResultSettingsController@sync_setup')->name('result.admin.setup.sync_setup');
                 Route::get('/admin/setup/sync_marks_config', 'App\Result\Setup\MarksConfigurationController@sync_config')->name('result.admin.setup.sync_marks_config');
                 Route::get('/admin/setup/reset_config', 'App\Result\Setup\MarksConfigurationController@reset_config')->name('result.admin.setup.reset_config');
-                Route::get('/admin/mark_affective_and_psychomotor', 'App\Result\Setup\ResultSettingsController@affective_index')->name('result.admin.mark_affective_and_psychomotor');
+                Route::get('/admin/mark_affective_and_psychomotor', 'App\Result\Setup\ResultSettingsController@affective_index')->name('result.admin.mark_affective_and_psychomotor')->middleware('is_school_subscribed');
                 Route::get('/admin/get_psychomotor', 'App\Result\Setup\AffectivePsychomotorController@get_psychomotor')->name('result.admin.get_psychomotor');
                 Route::get('/admin/get_affective', 'App\Result\Setup\AffectivePsychomotorController@get_affective')->name('result.admin.get_affective');
                 Route::post('/admin/get_affective_psychomotor_record', 'App\Result\Setup\AffectivePsychomotorController@getRatingRecord')->name('result.admin.get_affective_psychomotor_record');
@@ -628,7 +628,7 @@ Route::middleware([
                 //  Result upload routes
                 Route::post('/admin/result/manual_uploads', 'App\Result\Upload\ResultUploadController@result_manual_uploads')->name('result.admin.manual.upload');
                 Route::post('/get-student-scores', 'App\Result\Upload\ResultUploadController@getStudentScores')->name('get.student.scores');
-                Route::get('/admin/uploads', 'App\Result\Upload\ResultUploadController@uploaded_result_view')->name('result.admin.upload');
+                Route::get('/admin/uploads', 'App\Result\Upload\ResultUploadController@uploaded_result_view')->name('result.admin.upload')->middleware('is_school_subscribed');
                 Route::post('/admin/uploads/subject_allocation', 'App\Result\Upload\ResultUploadController@get_subject_teacher_allocation')->name('result.admin.upload.subject_allocation');
                 Route::get('/admin/uploads/programme', 'App\Result\Upload\ResultUploadController@get_programme')->name('result.admin.upload.programme');
                 Route::get('/admin/uploads/myClasses', 'App\Result\Upload\ResultUploadController@get_all_classes')->name('result.admin.upload.myClass');
@@ -654,7 +654,7 @@ Route::middleware([
 
 
                 //edit result routes
-                Route::get('/result-edit', 'App\Result\EditResultController@Tiles')->name('result.edit.tiles');
+                Route::get('/result-edit', 'App\Result\EditResultController@Tiles')->name('result.edit.tiles')->middleware('is_school_subscribed');
                 Route::get('/edit-result/view', 'App\Result\EditResultController@ViewEditResult')->name('result.edit.view');
                 Route::post('/admin/edit-score', 'App\Result\EditResultController@editResult')->name('result.edit.score');
                 Route::post('/admin/scoresheet/edit-score', 'App\Result\EditResultController@edit_uploaded_scores')->name('result.scoresheet.edit.score');
@@ -672,8 +672,8 @@ Route::middleware([
 
                 ///Student report sheet routes
                 Route::get('/admin/mySubjects', 'App\Result\Upload\ResultUploadController@all_subjects')->name('result.admin.mySubjects');
-                Route::get('/admin/reportsheet/landingPage', 'App\Result\ReportSheet\ReportSheetController@reportsheet_landing_page')->name('result.admin.reportsheet.landingPage');
-                Route::get('/client/reportsheet/{id?}/{ses_term?}', 'App\Result\ReportSheet\ReportSheetController@student_index')->name('result.client.reportsheet');
+                Route::get('/admin/reportsheet/landingPage', 'App\Result\ReportSheet\ReportSheetController@reportsheet_landing_page')->name('result.admin.reportsheet.landingPage')->middleware('is_school_subscribed');
+                Route::get('/client/reportsheet/{id?}/{ses_term?}', 'App\Result\ReportSheet\ReportSheetController@student_index')->name('result.client.reportsheet')->middleware('is_school_subscribed');
                 Route::get('/getHighestScore/{type}/{id}/{user_id}', 'App\Result\CaBreakdownController@getHighestScore')->name('result.getHighestScore');
                 Route::post('/reportsheet/next-class', 'App\Result\ReportSheet\ReportSheetController@next_class')->name('result.reportsheet.next_class');
                 Route::get('/calculateallca', 'App\Result\ReportSheet\ReportSheetController@calculate_existing_ca_total');
@@ -683,7 +683,7 @@ Route::middleware([
                 Route::post('/admin/dossier/all_class_student_reg', 'App\Result\ReportSheet\ReportSheetController@getAllClassStudentRegistration')->name('result.admin.dossier.all_class_student_reg');
 
                 //summary sheet routes
-                Route::get('/summarysheet', 'App\Result\ReportSheet\SummarySheetController@summarysheet')->name('result.summarysheet');
+                Route::get('/summarysheet', 'App\Result\ReportSheet\SummarySheetController@summarysheet')->name('result.summarysheet')->middleware('is_school_subscribed');
                 Route::get('/summarysheet/classes', 'App\Result\ReportSheet\SummarySheetController@getClasses')->name('result.summarysheet.get.class');
                 Route::post('/summarysheet/subjects', 'App\Result\ReportSheet\SummarySheetController@getSubjects')->name('result.summarysheet.get.subject');
                 Route::post('/summarysheet/summary/get', 'App\Result\ReportSheet\SummarySheetController@getSummary')->name('result.summarysheet.get.summary');
@@ -691,12 +691,12 @@ Route::middleware([
                 Route::post('/summarysheet/breakdown/get', 'App\Result\ReportSheet\SummarySheetController@getBreakdown')->name('result.admin.summary.get.breakdown');
 
                 //cabreakdown route
-                Route::get('/client/cabreakdown/{id?}/{sessterm?}', 'App\Result\CaBreakdownController@CaBreakdown')->name('result.client.cabreakdown');
+                Route::get('/client/cabreakdown/{id?}/{sessterm?}', 'App\Result\CaBreakdownController@CaBreakdown')->name('result.client.cabreakdown')->middleware('is_school_subscribed');
                 Route::get('/client/cabreakdown/get/courses/{id}/{catyp}', 'App\Result\CaBreakdownController@regCourses')->name('result.client.cabreakdown.get.course');
 
                 Route::get('/view', 'App\Result\ViewResult@index')->name('result.view');
                 Route::get('/subject/{id}', 'App\Result\ViewResult@GetSubjects')->name('result.get.subjects');
-                Route::get('/view/scoresheet', 'App\Result\ViewResult@scoreSheet')->name('result.admin.view.scoresheet');
+                Route::get('/view/scoresheet', 'App\Result\ViewResult@scoreSheet')->name('result.admin.view.scoresheet')->middleware('is_school_subscribed');
                 Route::get('/admin/report/analytics/{name}/{id}/{sess_term}', 'App\Result\ViewResult@analytics_index')->name('result.admin.report.analytics');
                 Route::post('/admin/report/analytics/report_data', 'App\Result\ViewResult@get_result_analytics')->name('result.admin.report.analytics.report_data');
                 Route::post('/admin/report/analytics/participants', 'App\Result\ViewResult@get_result_analytics_participants')->name('result.admin.report.analytics.participants');
@@ -741,7 +741,7 @@ Route::middleware([
                 Route::post('/broadsheet/programme', 'App\Result\ResultBroadsheetController@getProgramme')->name('result.admin.broadsheet.programme');
                 Route::post('/broadsheet/classes', 'App\Result\ResultBroadsheetController@getClasses')->name('result.admin.broadsheet.classes');
                 Route::post('/admin/broadsheet/download', 'App\Result\ResultBroadsheetController@download_broadsheet')->name('result.admin.broadsheet.download');
-                Route::get('/broadsheet', 'App\Result\ResultBroadsheetController@broadsheet')->name('result.broadsheet');
+                Route::get('/broadsheet', 'App\Result\ResultBroadsheetController@broadsheet')->name('result.broadsheet')->middleware('is_school_subscribed');
                 Route::post('/broadsheet/fetch', 'App\Result\ResultBroadsheetController@fetch_broad_sheet_data')->name('result.admin.broadsheet.fetch');
                 Route::post('/broadsheet/class/arm/fetch', 'App\Result\ResultBroadsheetController@fetch_class_arm')->name('result.admin.broadsheet.class.arm.fetch');
                 Route::post('/broadsheet/hos/approve', 'App\Result\ResultBroadsheetController@hos_broadsheet_approve')->name('result.admin.broadsheet.hos.approve');
@@ -779,7 +779,7 @@ Route::middleware([
             |
             */
             Route::group(['prefix' => '/activitylog'], function () {
-                Route::get('/', 'App\ActivityLogController@activitylog')->name('activitylog')->middleware(['can:setup.activitylog'])->middleware(['setup.stage']);
+                Route::get('/', 'App\ActivityLogController@activitylog')->name('activitylog')->middleware(['can:setup.activitylog'])->middleware(['setup.stage', 'is_school_subscribed']);
                 Route::get('/singleuser/{id}', 'App\ActivityLogController@activitylogUser')->name('activitylog.user')->middleware(['setup.stage']);
                 Route::get('/get', 'App\ActivityLogController@get_activity')->name('activitylog.get')->middleware(['can:setup.activitylog']);
                 Route::get('/get/{id}', 'App\ActivityLogController@get_activity_User')->name('activitylog.getSingleUser')->middleware(['can:setup.activitylog']);
@@ -813,7 +813,7 @@ Route::middleware([
             */
             Route::group(['prefix' => '/live_class'], function () {
                 //live class route
-                Route::get('/', 'App\LiveClass\LiveClassController@liveClass')->name('liveclass')->middleware(['setup.stage']);
+                Route::get('/', 'App\LiveClass\LiveClassController@liveClass')->name('liveclass')->middleware(['setup.stage', 'is_school_subscribed']);
                 Route::post('/create', 'App\LiveClass\LiveClassController@CreateMeetingLink')->name('liveclass.meetlink.create');
                 Route::get('/classes/get', 'App\LiveClass\LiveClassController@GetClasses')->name('liveclass.get.classes');
                 Route::get('/subject/{id}', 'App\LiveClass\LiveClassController@GetSubjects')->name('liveclass.get.subjects');
@@ -871,13 +871,13 @@ Route::middleware([
                 Route::get('/all_config', 'App\Attendance\Setup\AttendanceSetupController@get_all_config')->name('app.attendance.setup.config.all');
                 Route::get('/set_configuration', 'App\Attendance\Setup\AttendanceSetupController@manage_status')->name('app.attendance.set_configuration')->middleware(['can:attendance.config']);
                 Route::get('/sync_configuration', 'App\Attendance\Setup\AttendanceSetupController@sync_config')->name('app.attendance.sync_configuration')->middleware(['can:attendance.config']);
-                Route::get('/take_attendance', 'App\Attendance\TakeAttendance\TakeAttendanceController@index')->name('app.attendance.take-attendance')->middleware(['can:attendance.takeattendance']);
+                Route::get('/take_attendance', 'App\Attendance\TakeAttendance\TakeAttendanceController@index')->name('app.attendance.take-attendance')->middleware(['can:attendance.takeattendance', 'is_school_subscribed']);
                 Route::get('/attendance_get_classes', 'App\Attendance\TakeAttendance\TakeAttendanceController@get_classes')->name('app.attendance.take-attendance.get-classes');
                 Route::post('/get_students', 'App\Attendance\TakeAttendance\TakeAttendanceController@getAttendanceRecord')->name('app.attendance.take-attendance.get-students');
                 Route::post('/mark_attendance', 'App\Attendance\TakeAttendance\TakeAttendanceController@markAttendance')->name('app.attendance.take-attendance.mark-attendance');
                 Route::post('/get-date-range', 'App\Attendance\TakeAttendance\TakeAttendanceController@getDateRangeByWeekId')->name('app.attendance.get-date-range');
                 Route::post('/punctuality_rate', 'App\Attendance\Report\AttendanceReportController@calculatePunctuality')->name('app.attendance.punctuality-rate');
-                Route::get('/attendance_report', 'App\Attendance\Report\AttendanceReportController@index')->name('app.attendance.attendance-report')->middleware(['can:attendance.report.view']);
+                Route::get('/attendance_report', 'App\Attendance\Report\AttendanceReportController@index')->name('app.attendance.attendance-report')->middleware(['can:attendance.report.view', 'is_school_subscribed']);
                 Route::post('/attendance_weekly_report', 'App\Attendance\Report\AttendanceReportController@getWeeklyReport')->name('app.attendance.weekly-report');
                 Route::post('/attendance_analytics_report', 'App\Attendance\Report\AttendanceReportController@analyticsReport')->name('app.attendance.analytics-report');
                 Route::post('/attendance_broad_report', 'App\Attendance\Report\AttendanceReportController@broadReport')->name('app.attendance.broad-report');
@@ -1392,7 +1392,7 @@ Route::middleware([
                 Route::get('/check_expired_quiz_date', 'App\Quiz\QuizController@check_expired_quiz_date')->name('quiz.check_expired_quiz_date')->middleware(['setup.stage']);
 
                 ////library route
-                Route::get('/admin/library', 'App\Quiz\QuizController@library')->name('quiz.admin.library');
+                Route::get('/admin/library', 'App\Quiz\QuizController@library')->name('quiz.admin.library')->middleware('is_school_subscribed');
                 Route::post('/admin/submit_pending', 'App\Quiz\QuizController@submit_faulty_quiz_scores')->name('quiz.admin.submit_pending');
                 Route::post('/admin/all/quizzes', 'App\Quiz\QuizController@allQuiz')->name('quiz.admin.quizzes');
                 Route::get('admin/get/quiz/{id}', 'App\Quiz\QuizController@getQuiz')->name('quiz.admin.quiz');
@@ -1421,7 +1421,7 @@ Route::middleware([
                 Route::post('/admin/importQuizQuestion', 'App\Quiz\CreateQuizController@importQuizQuestion')->name('quiz.admin.importQuizQuestion.post');
 
                 //quiz settings route
-                Route::get('/admin/settings', 'App\Quiz\QuizSettingsController@QuizSettingsIndex')->name('quiz.admin.settings');
+                Route::get('/admin/settings', 'App\Quiz\QuizSettingsController@QuizSettingsIndex')->name('quiz.admin.settings')->middleware('is_school_subscribed');
                 Route::post('/admin/settings/add-category', 'App\Quiz\QuizSettingsController@AddCategory')->name('quiz.admin.settings.add.category');
                 Route::post('/admin/settings/edit-category', 'App\Quiz\QuizSettingsController@EditCategory')->name('quiz.admin.settings.edit.category');
                 Route::get('/admin/settings/get-category', 'App\Quiz\QuizSettingsController@GetCategory')->name('quiz.admin.settings.get.category');
@@ -1436,7 +1436,7 @@ Route::middleware([
 
 
                 Route::get('/admin/manage/{id}', 'App\Quiz\QuizController@manageQuiz')->name('quiz.admin.manage');
-                Route::get('/admin/report/{id}/{sess_term}', 'App\Quiz\QuizController@report')->name('quiz.admin.report');
+                Route::get('/admin/report/{id}/{sess_term}', 'App\Quiz\QuizController@report')->name('quiz.admin.report')->middleware('is_school_subscribed');
                 Route::post('/admin/report/export', 'App\Quiz\QuizController@exportReport')->name('quiz.admin.export');
                 Route::get('/admin/report/score-breakdown/{quiz}/{id}', 'App\Quiz\QuizController@score_breakdown')->name('quiz.admin.report.score-breakdown');
                 Route::post('/admin/report/score-breakdown/print', 'App\Quiz\QuizController@print_breakdown')->name('quiz.admin.report.score-breakdown.print');
@@ -1453,7 +1453,7 @@ Route::middleware([
                 Route::get('/client/started/getquiz/{id}', 'App\Quiz\QuizController@quizForQuizStarted')->name('quiz.student.started.getquiz');
 
                 //quiz list route
-                Route::get('/quiz-list', 'App\Quiz\QuizListController@QuizListIndex')->name('quiz.admin.quiz-list');
+                Route::get('/quiz-list', 'App\Quiz\QuizListController@QuizListIndex')->name('quiz.admin.quiz-list')->middleware('is_school_subscribed');
                 Route::get('/get-new-quiz', 'App\Quiz\QuizListController@getNewQuiz')->name('quiz.admin.get-new-quiz');
                 Route::post('/get-new-quizzes', 'App\Quiz\QuizListController@getNewQuizzes')->name('quiz.admin.get-new-quizzes');
                 Route::post('/get-quiz-history', 'App\Quiz\QuizListController@getQuizHistory')->name('quiz.admin.get-quiz-history');
@@ -1478,7 +1478,7 @@ Route::middleware([
                 Route::get('/', 'App\HomeWork\HomeWorkController@HomeWork')->name('homework');
 
                 //homework settings
-                Route::get('/admin/settings', 'App\HomeWork\HomeworkSettingsController@HomeworkSettingsIndex')->name('homework.admin.settings');
+                Route::get('/admin/settings', 'App\HomeWork\HomeworkSettingsController@HomeworkSettingsIndex')->name('homework.admin.settings')->middleware('is_school_subscribed');
                 Route::get('/admin/settings/get-category', 'App\HomeWork\HomeworkSettingsController@GetCategory')->name('homework.admin.settings.get.category');
                 Route::get('/admin/settings/seed-settings', 'App\HomeWork\HomeworkSettingsController@seedHomeworkCategories')->name('homework.admin.seed.settings');
                 Route::post('/admin/settings/add-category', 'App\HomeWork\HomeworkSettingsController@AddCategory')->name('homework.admin.settings.add.category');
@@ -1487,7 +1487,7 @@ Route::middleware([
                 Route::get('/admin/category/delete', 'App\HomeWork\HomeworkSettingsController@deleteCat')->name('homework.admin.settings.category.delete');
 
                 //homework bank
-                Route::get('/admin/bank', 'App\HomeWork\HomeWorkController@bank')->name('homework.admin.bank');
+                Route::get('/admin/bank', 'App\HomeWork\HomeWorkController@bank')->name('homework.admin.bank')->middleware('is_school_subscribed');
                 Route::post('/admin/all/homework', 'App\HomeWork\HomeWorkController@allHomework')->name('homework.admin.get.homeworks');
 
                 //create homework
@@ -1511,7 +1511,7 @@ Route::middleware([
                 Route::get('admin/question/delete', 'App\HomeWork\ManageHomeworkController@deleteQuestion')->name('homework.admin.question.delete');
 
                 //homework list route
-                Route::get('/homework-list', 'App\HomeWork\HomeworkListController@HomeworkListIndex')->name('homework.homework-list');
+                Route::get('/homework-list', 'App\HomeWork\HomeworkListController@HomeworkListIndex')->name('homework.homework-list')->middleware('is_school_subscribed');
                 Route::post('/get-new-homeworks', 'App\HomeWork\HomeworkListController@getNewHomeworks')->name('homework.admin.get-new-homeworks');
                 Route::post('/get-homework-history', 'App\HomeWork\HomeworkListController@getHomeworkHistory')->name('homework.admin.get-homework-history');
 
