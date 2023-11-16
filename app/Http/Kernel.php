@@ -85,6 +85,7 @@ class Kernel extends HttpKernel
         'role' => \Spatie\Permission\Middlewares\RoleMiddleware::class,
         'permission' => \Spatie\Permission\Middlewares\PermissionMiddleware::class,
         'role_or_permission' => \Spatie\Permission\Middlewares\RoleOrPermissionMiddleware::class,
-        'mini_pay' => \App\Http\Middleware\CheckSchoolPaymentMode::class
+        'mini_pay' => \App\Http\Middleware\CheckSchoolPaymentMode::class,
+        'is_school_subscribed' => \App\Http\Middleware\IsSchoolSubscribed::class
     ];
 }

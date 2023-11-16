@@ -1,91 +1,53 @@
 <template>
   <div v-if="userHasPermission('setup.registration.student_registration.view')">
-    <VueElementLoading
-      :active="loading"
-      spinner="line-scale"
-      color="var(--primary)"
-    />
+    <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
     <div class="card-hover-shadow-2x mb-3 card">
       <div class="card-body">
-        <stats :statistics="statistics" :key="componentKey"/>
+        <stats :statistics="statistics" :key="componentKey" />
       </div>
     </div>
     <div class="card-hover-shadow-2x mb-3 card">
       <div class="card-header-tab card-header">
-        <div
-          v-if="filter.classDescId != ''"
-          class="card-header-title font-size-lg text-capitalize font-weight-normal"
-        >
+        <div v-if="filter.classDescId != ''" class="card-header-title font-size-lg text-capitalize font-weight-normal">
           <i class="header-icon lnr-list icon-gradient bg-amy-crisp"></i>
-          All Registered Students for {{classDescName}}
+          All Registered Students for {{ classDescName }}
         </div>
 
-        <div
-          v-else
-          class="card-header-title font-size-lg text-capitalize font-weight-normal"
-        >
+        <div v-else class="card-header-title font-size-lg text-capitalize font-weight-normal">
           <i class="header-icon lnr-list icon-gradient bg-amy-crisp"></i>
           All Registered Students
         </div>
         <div class="col-md-4 ml-2" v-if="migrate">
-              <button @click="migrateStudent()" class="btn btn-success">Register All Student to Current Term</button>
+          <button @click="migrateStudent()" class="btn btn-success">Register All Student to Current Term</button>
 
         </div>
 
         <div class=" btn-actions-pane-right text-capitalize font-weight-normal mx-auto">
-          <button v-if="filter.classDescId != ''"
-            @click="printReg"
-            class="btn btn-alternate">
+          <button v-if="filter.classDescId != ''" @click="printReg" class="btn btn-alternate">
             Print Class Registration
           </button>
-          <VueElementLoading
-            :active="loading"
-            spinner="line-scale"
-            color="var(--primary)"
-          />
+          <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
         </div>
 
-        <div
-          class="btn-actions-pane-right text-capitalize actions-icon-btn"
-        >
+        <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
 
-        <a
-                target="_blank"
-                class="btn btn-success mr-2 btn-actions-pane-right"
-                v-if="
-                  userHasPermission('setup.registration.student_registration.create')
-                "
-              >
-              
-              <inertia-link style="width: 100% !important" target="_blank"
-                          :href="'/academics/manage-courses'" class="profile2 text-white text-capitalize"
-                >Manage Student courses</inertia-link>
-            </a>
-            
-          <b-dropdown
-            toggle-class="btn-icon btn-icon-only"
-            variant="link"
-            right
-          >
+          <a target="_blank" class="btn btn-success mr-2 btn-actions-pane-right" v-if="userHasPermission('setup.registration.student_registration.create')
+            ">
+
+            <inertia-link style="width: 100% !important" target="_blank" :href="'/academics/manage-courses'"
+              class="profile2 text-white text-capitalize">Manage Student courses</inertia-link>
+          </a>
+
+          <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
             <span slot="button-content">
               <font-awesome-icon icon="th" />
             </span>
             <div>
-              <button
-                type="button"
-                tabindex="0"
-                class="dropdown-item"
-                @click="$bvModal.show('register-student')"
-              >
+              <button type="button" tabindex="0" class="dropdown-item" @click="$bvModal.show('register-student')">
                 <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
                 <span>Add Student to class</span>
               </button>
-              <button
-                type="button"
-                tabindex="0"
-                class="dropdown-item"
-                @click="$bvModal.show('enrol-student')"
-              >
+              <button type="button" tabindex="0" class="dropdown-item" @click="$bvModal.show('enrol-student')">
                 <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
                 <span>Enrol All Students to Term</span>
               </button>
@@ -100,42 +62,23 @@
                 <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
                 <span>Register subjects for all students</span>
               </button> -->
-              <button
-                type="button"
-                tabindex="0"
-                class="dropdown-item"
-                @click="$bvModal.show('show-class-distribution')"
-              >
+              <button type="button" tabindex="0" class="dropdown-item" @click="$bvModal.show('show-class-distribution')">
                 <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
                 <span>View Class Distribution</span>
               </button>
 
-              <button
-                type="button"
-                tabindex="0"
-                class="dropdown-item"
-                v-if="
-                  userHasPermission('setup.registration.student_registration.create')
-                "
-              >
+              <button type="button" tabindex="0" class="dropdown-item" v-if="userHasPermission('setup.registration.student_registration.create')
+                ">
                 <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
-                <inertia-link style="width: 100% !important"
-                            :href="'/academics/manage-courses'" class="profile"
-                  >Manage Student courses</inertia-link>
+                <inertia-link style="width: 100% !important" :href="'/academics/manage-courses'" class="profile">Manage
+                  Student courses</inertia-link>
               </button>
 
-              <button
-                type="button"
-                tabindex="0"
-                class="dropdown-item"
-                v-if="
-                  userHasPermission('setup.registration.student_registration.create')
-                "
-              >
+              <button type="button" tabindex="0" class="dropdown-item" v-if="userHasPermission('setup.registration.student_registration.create')
+                ">
                 <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
-                <inertia-link style="width: 100% !important"
-                            :href="'/academics/manage-registration'" class="profile"
-                  >Manage Student registration</inertia-link>
+                <inertia-link style="width: 100% !important" :href="'/academics/manage-registration'"
+                  class="profile">Manage Student registration</inertia-link>
               </button>
             </div>
           </b-dropdown>
@@ -149,17 +92,9 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Session-Term</span>
               </div>
-              <select
-                class="form-control custom-select"
-                v-model="filter.sessTermId"
-                @change="searchRegistered"
-              >
+              <select class="form-control custom-select" v-model="filter.sessTermId" @change="searchRegistered">
                 <option value="">-- Select Term --</option>
-                <option
-                  v-for="ses_term in sesTermAll"
-                  :key="ses_term.id"
-                  :value="ses_term.id"
-                >
+                <option v-for="ses_term in sesTermAll" :key="ses_term.id" :value="ses_term.id">
                   {{
                     ses_term.session.sesname + " - " + ses_term.term.term_name
                   }}
@@ -169,34 +104,28 @@
           </div>
           <div class="col-md-3 mb-3">
             <div class="input-group">
-                <div class="input-group-prepend">
-                    <span class="input-group-text">Programme</span>
-                </div>
-                <select class="form-control custom-select" v-model="filter.progId" @change="getClasses(); searchRegistered()">
-                    <option value="">-- Select Programme -- </option>
-                    <option v-for="program in programmes" :key="program.id" :value="program.id">
-                        {{program.prog_name}}
-                    </option>
-                </select>
+              <div class="input-group-prepend">
+                <span class="input-group-text">Programme</span>
               </div>
+              <select class="form-control custom-select" v-model="filter.progId"
+                @change="getClasses(); searchRegistered()">
+                <option value="">-- Select Programme -- </option>
+                <option v-for="program in programmes" :key="program.id" :value="program.id">
+                  {{ program.prog_name }}
+                </option>
+              </select>
+            </div>
           </div>
           <div class="col-md-2 mb-2">
             <div class="input-group">
               <div class="input-group-prepend">
                 <span class="input-group-text">Class</span>
               </div>
-              <select
-                class="form-control custom-select"
-                v-model="filter.classDescId"
-                @change="searchRegistered(); setClassName(filter.classDescId)"
-                ref="sess"
-              >
+              <select class="form-control custom-select" v-model="filter.classDescId"
+                @change="searchRegistered(); setClassName(filter.classDescId)" ref="sess">
                 <option value="">-- Select Class --</option>
-                <option
-                  v-for="class_desc in class_descriptions"
-                  :key="class_desc.class_description_id"
-                  :value="class_desc.class_description_id"
-                >
+                <option v-for="class_desc in class_descriptions" :key="class_desc.class_description_id"
+                  :value="class_desc.class_description_id">
                   {{ class_desc.className }}
                 </option>
               </select>
@@ -207,13 +136,8 @@
               <div class="input-group-append">
                 <span class="input-group-text">Search</span>
               </div>
-              <input
-                type="text"
-                
-                v-model="filter.search"
-                class="form-control" placeholder="Name or User ID"
-              />
-              
+              <input type="text" v-model="filter.search" class="form-control" placeholder="Name or User ID" />
+
             </div>
           </div>
           <div class="col-md-1 col-12 text-center" @click="searchRegistered">
@@ -223,11 +147,8 @@
           </div>
         </div>
         <div>
-          
-          <div
-            v-if="duplicates.length"
-            class="alert alert-danger alert-dismissible fade show"
-          >
+
+          <div v-if="duplicates.length" class="alert alert-danger alert-dismissible fade show">
             <button type="button" class="close" data-dismiss="alert">
               &times;
             </button>
@@ -241,9 +162,7 @@
               </li>
             </ul>
           </div>
-          <table
-            class="table table-sm table-striped table-bordered table-hover table-responsive-sm"
-          >
+          <table class="table table-sm table-striped table-bordered table-hover table-responsive-sm">
             <thead>
               <tr>
                 <th width="3%">#</th>
@@ -254,16 +173,13 @@
                 <th width="7%">Study Mode</th>
                 <th width="5%">Gender</th>
                 <th v-if="userHasPermission('bursary.report.view')">Bursary Pay Category</th>
-                <th >Registered Subjects</th>
+                <th>Registered Subjects</th>
                 <th width="20%">Parent</th>
                 <th width="5%">Action</th>
               </tr>
             </thead>
             <tbody>
-              <tr
-                v-for="(reg_std, index) in regStudents.data"
-                :key="reg_std.id"
-              >
+              <tr v-for="(reg_std, index) in regStudents.data" :key="reg_std.id">
                 <td>
                   {{ index + 1 }}
                 </td>
@@ -272,12 +188,8 @@
                 </td>
                 <td>
                   <div class="img float-left mr-3">
-                    <a href="" target="_blank"
-                      ><img
-                        class="img-fluid rounded-circle"
-                        :src="reg_std.image"
-                        alt="Student Image"
-                    /></a>
+                    <a href="" target="_blank"><img class="img-fluid rounded-circle" :src="reg_std.image"
+                        alt="Student Image" /></a>
                   </div>
                   <div class="float-left details">
                     <p>{{ reg_std.fullname }}</p>
@@ -302,24 +214,17 @@
                   {{ reg_std.pay_category }}
                 </td>
                 <td>
-                  
+
 
                   <span class="font-weight-bold"><a href="#" @click="
-                            $bvModal.show('registered-courses');
-                            setCurrentStudent(reg_std);
-                          "> {{ reg_std.subjects.length }} </a></span>
+                    $bvModal.show('registered-courses');
+                  setCurrentStudent(reg_std);
+                  "> {{ reg_std.subjects.length }} </a></span>
                 </td>
                 <td>
-                  <div
-                    class="img float-left mr-3"
-                    v-if="reg_std.parent_pic != null"
-                  >
-                    <a href="" target="_blank"
-                      ><img
-                        class="img-fluid rounded-circle"
-                        :src="reg_std.parent_pic"
-                        alt="Parent Image"
-                    /></a>
+                  <div class="img float-left mr-3" v-if="reg_std.parent_pic != null">
+                    <a href="" target="_blank"><img class="img-fluid rounded-circle" :src="reg_std.parent_pic"
+                        alt="Parent Image" /></a>
                   </div>
                   <div class="float-left">
                     <p style="margin-bottom: 2px !important">
@@ -329,97 +234,50 @@
                   </div>
                 </td>
                 <td>
-                  <div
-                    class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                  >
-                    <b-dropdown
-                      toggle-class="btn-icon btn-icon-only"
-                      variant="link"
-                      right
-                    >
+                  <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
+                    <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
                       <span slot="button-content">
                         <font-awesome-icon icon="th" />
                       </span>
-                      <div
-                        v-if="
-                          userHasPermission(
-                            'setup.registration.student_registration.view_details'
-                          )
-                        "
-                      >
-                        <button
-                          type="button"
-                          tabindex="0"
-                          class="dropdown-item"
-                        >
-                          <i
-                            class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                          ></i>
-                          <inertia-link
-                            style="width: 100% !important"
-                            :href="$route('app.profile', { id: reg_std.uuid })"
-                            class="profile"
-                            >View Details</inertia-link
-                          >
+                      <div v-if="userHasPermission(
+                        'setup.registration.student_registration.view_details'
+                      )
+                        ">
+                        <button type="button" tabindex="0" class="dropdown-item">
+                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                          <inertia-link style="width: 100% !important" :href="$route('app.profile', { id: reg_std.uuid })"
+                            class="profile">View Details</inertia-link>
                         </button>
                       </div>
-                      <div
-                        v-if="
-                          userHasPermission(
-                            'setup.registration.student_registration.delete'
-                          )
-                        "
-                      >
-                        <button
-                          type="button"
-                          tabindex="0"
-                          class="dropdown-item"
-                          @click="$bvModal.show('edit-class');setCurrentStudent(reg_std)"
-                        >
-                          <i
-                            class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                          ></i>
+                      <div v-if="userHasPermission(
+                        'setup.registration.student_registration.delete'
+                      )
+                        ">
+                        <button type="button" tabindex="0" class="dropdown-item"
+                          @click="$bvModal.show('edit-class'); setCurrentStudent(reg_std)">
+                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>Change Class</span>
                         </button>
                       </div>
-                      <div
-                        v-if="
-                          userHasPermission(
-                            'setup.registration.student_registration.view'
-                          ) && reg_std.parent_lname == null
-                        "
-                      >
-                        <button
-                          type="button"
-                          tabindex="0"
-                          class="dropdown-item"
-                          @click="
-                            $bvModal.show('attach-parent');
-                            setCurrentStudent(reg_std);
-                          "
-                        >
-                          <i
-                            class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                          ></i>
+                      <div v-if="userHasPermission(
+                        'setup.registration.student_registration.view'
+                      ) && reg_std.parent_lname == null
+                        ">
+                        <button type="button" tabindex="0" class="dropdown-item" @click="
+                          $bvModal.show('attach-parent');
+                        setCurrentStudent(reg_std);
+                        ">
+                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>Attach Parent</span>
                         </button>
                       </div>
-                      <div
-                        v-if="
-                          userHasPermission(
-                            'setup.registration.student_registration.view'
-                          ) && reg_std.parent_lname != null
-                        "
-                      >
-                        <button
-                          type="button"
-                          tabindex="0"
-                          class="dropdown-item"
-                          @click="removeParent(reg_std.uuid, reg_std.parent_id)"
-                        >
-                          <i
-                            class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                          ></i>
+                      <div v-if="userHasPermission(
+                        'setup.registration.student_registration.view'
+                      ) && reg_std.parent_lname != null
+                        ">
+                        <button type="button" tabindex="0" class="dropdown-item"
+                          @click="removeParent(reg_std.uuid, reg_std.parent_id)">
+                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>Remove Parent</span>
                         </button>
                       </div>
@@ -444,81 +302,58 @@
                           <span>Register Course</span>
                         </button>
                       </div> -->
-                      <div
-                        v-if="
-                          userHasPermission(
-                            'setup.registration.student_registration.register_course'
-                          )
-                        "
-                      >
-                        <button
-                          type="button"
-                          tabindex="0"
-                          class="dropdown-item"
-                          @click="
-                            $bvModal.show('registered-courses');
-                            setCurrentStudent(reg_std);
-                          "
-                        >
-                          <i
-                            class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                          ></i>
+                      <div v-if="userHasPermission(
+                        'setup.registration.student_registration.register_course'
+                      )
+                        ">
+                        <button type="button" tabindex="0" class="dropdown-item" @click="
+                          $bvModal.show('registered-courses');
+                        setCurrentStudent(reg_std);
+                        ">
+                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>Manage Reg. Course</span>
                         </button>
                       </div>
-                      <div
-                        v-if="
-                          userHasPermission(
-                            'setup.registration.student_registration.delete'
-                          )
-                        "
-                      >
-                        <button
-                          type="button"
-                          tabindex="0"
-                          class="dropdown-item"
-                          @click="
-                            $bvModal.show('change-pay-cat');
-                            setCurrentStudent(reg_std);
-                          "
-                        >
-                          <i
-                            class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                          ></i>
+                      <div v-if="userHasPermission(
+                        'setup.registration.student_registration.picture.upload'
+                      )
+                        ">
+                        <button type="button" tabindex="0" class="dropdown-item"
+                          @click="$bvModal.show('change-student-image'); setCurrentStudent(reg_std)">
+                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                          <span>Change Profile Picture</span>
+                        </button>
+                      </div>
+
+                      <div v-if="userHasPermission(
+                        'setup.registration.student_registration.delete'
+                      )
+                        ">
+                        <button type="button" tabindex="0" class="dropdown-item" @click="
+                          $bvModal.show('change-pay-cat');
+                        setCurrentStudent(reg_std);
+                        ">
+                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>Edit Pay Category</span>
                         </button>
                       </div>
                       <div v-if="userHasPermission('setup.registration.student_registration.register_course')">
-                        <button
-                          type="button"
-                          tabindex="0"
-                          class="dropdown-item"
-                        >
+                        <button type="button" tabindex="0" class="dropdown-item">
                           <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                           <inertia-link style="width: 100% !important"
-                            :href="'/result/client/reportsheet/'+reg_std.uuid + '/' + filter.sessTermId" class="profile"
-                          >View Result</inertia-link>
+                            :href="'/result/client/reportsheet/' + reg_std.uuid + '/' + filter.sessTermId"
+                            class="profile">View Result</inertia-link>
                         </button>
                       </div>
-                      <div
-                         v-if="
-                           userHasPermission(
-                             'setup.registration.student_registration.delete'
-                           )
-                         "
-                       >
-                        <button
-                          type="button"
-                          tabindex="0"
-                          class="dropdown-item"
-                          @click="deleteStudent(reg_std.uuid)"
-                        >
-                          <i
-                            class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                          ></i>
+                      <div v-if="userHasPermission(
+                        'setup.registration.student_registration.delete'
+                      )
+                        ">
+                        <button type="button" tabindex="0" class="dropdown-item" @click="deleteStudent(reg_std.uuid)">
+                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>Remove From Class</span>
                         </button>
-                       </div>
+                      </div>
                     </b-dropdown>
                   </div>
                 </td>
@@ -531,22 +366,14 @@
         </div>
       </div>
       <div v-if="regStudents.data != ''" class="text-right card-footer">
-        <pagination
-          :links="regStudents.links"
-          v-on:fetchDataFrom="getNextPage($event)"
-        ></pagination>
+        <pagination :links="regStudents.links" v-on:fetchDataFrom="getNextPage($event)"></pagination>
       </div>
 
       <vue-easy-print tableShow ref="easyPrint" v-if="filter.classDescId">
         <div class="reg-table" style="display: none">
           <div class="col-12">
             <div class="text-center mb-4">
-              <img
-                src=""
-                width="100"
-                height="100"
-                alt=""
-              />
+              <img src="" width="100" height="100" alt="" />
               <h4>{{ $page.tenant.tenant_name }}</h4>
               <h5 class="'mt-5">
                 School Class Register for {{ regStudentsAll[0].prog_name }} -
@@ -555,9 +382,7 @@
               </h5>
             </div>
             <div class="table-responsive">
-              <table
-                class="table table-sm table-striped table-bordered table-hover"
-              >
+              <table class="table table-sm table-striped table-bordered table-hover">
                 <thead>
                   <tr>
                     <th width="5%">#</th>
@@ -571,31 +396,27 @@
                     <td>{{ index + 1 }}</td>
                     <td class="">
                       <div class="img float-left mr-3">
-                      <a href="" target="_blank"
-                        ><img
-                          class="img-fluid rounded-circle"
-                          :src="stu.image"
-                          alt="Student Image"
-                      /></a>
-                    </div>
-                    <div class="float-left details">
-                      <!-- <p>{{ stu.lname }}</p> -->
-                      <p>{{ stu.lname + "  " + stu.fname + "  " + stu.mname }}</p>
-                      <p style="font-size: 12px !important">
-                        {{ stu.user_id }}
-                      </p>
-                    </div>
+                        <a href="" target="_blank"><img class="img-fluid rounded-circle" :src="stu.image"
+                            alt="Student Image" /></a>
+                      </div>
+                      <div class="float-left details">
+                        <!-- <p>{{ stu.lname }}</p> -->
+                        <p>{{ stu.lname + " " + stu.fname + " " + stu.mname }}</p>
+                        <p style="font-size: 12px !important">
+                          {{ stu.user_id }}
+                        </p>
+                      </div>
                     </td>
                     <td>
                       {{ stu.class_name }}-{{ stu.class_desc_name }} ({{
                         stu.prog_name
                       }})
                     </td>
-                    
+
                     <td>
                       {{ stu.sex }}
                     </td>
-                    
+
                   </tr>
                 </tbody>
               </table>
@@ -608,122 +429,82 @@
     <!-- </div> -->
 
     <!-- Add new student to class modal  -->
-    <b-modal
-      size="lg"
-      id="register-student"
-      hide-footer
-      title="Add New Student to class"
-    >
-      <register-student
-        @students-added="showAdded"
-        :my_modal="this.$bvModal"
-        :subschid="subschid"
-        :class_descriptions="class_descriptions"
-      />
+    <b-modal size="lg" id="register-student" hide-footer title="Add New Student to class">
+      <register-student @students-added="showAdded" :my_modal="this.$bvModal" :subschid="subschid"
+        :class_descriptions="class_descriptions" />
     </b-modal>
 
     <!-- Attach Parent to Student Modal  -->
-    <b-modal
-      size="lg"
-      id="attach-parent"
-      hide-footer
-      :title="
-        'Attach Parent to ' +
-        currentStudent.fullname +
-        ' ' +
-        '(' +
-        currentStudent.user_id +
-        ')'
-      "
-    >
-      <attach-parent
-        :student="currentStudent"
-        @parent-attached="showAdded"
-        :my_modal="this.$bvModal"
-      />
+    <b-modal size="lg" id="attach-parent" hide-footer :title="'Attach Parent to ' +
+      currentStudent.fullname +
+      ' ' +
+      '(' +
+      currentStudent.user_id +
+      ')'
+      ">
+      <attach-parent :student="currentStudent" @parent-attached="showAdded" :my_modal="this.$bvModal" />
     </b-modal>
 
     <!-- view Registered Courses -->
-    <b-modal
-      size="lg"
-      id="registered-courses"
-      hide-footer
-      :title="
-        'Courses Registered For ' +
-        currentStudent.fullname +
-        ' ' +
-        '(' +
-        currentStudent.user_id +
-        ')'
-      "
-    >
-      <registered-courses
-        @courses-updated="showAdded"
-        :student="currentStudent"
-        :my_modal="this.$bvModal"
-      />
+    <b-modal size="lg" id="registered-courses" hide-footer :title="'Courses Registered For ' +
+      currentStudent.fullname +
+      ' ' +
+      '(' +
+      currentStudent.user_id +
+      ')'
+      ">
+      <registered-courses @courses-updated="showAdded" :student="currentStudent" :my_modal="this.$bvModal" />
     </b-modal>
 
+    <!-- Update user picture  here -->
+    <b-modal id="change-student-image" hide-footer>
+      <template v-slot:modal-title>
+        Change {{ currentStudent.fullname }}'s Picture
+        <b-badge href="#" variant="info" id="changeimage" pill>
+          <i class="fa fa-question" aria-hidden="true"></i>
+        </b-badge>
+      </template>
+      <b-popover :target="'changeimage'" :placement="'right'" title="Change Image" triggers="hover focus"
+        :content="'Select your preference picture from your device then click on upload.'"></b-popover>
+      <VueElementLoading :active="picLoading" spinner="line-scale" color="var(--primary)" />
+      <ImageUpload :formTitle="formTitle" :imgType="imgType" v-on:imgData="getImgData($event)"></ImageUpload>
+      <div class="d-block text-right card-footer">
+        <button type="button" class="mr-2 btn btn-link btn-sm" @click="closeMe('change-student-image')">Cancel</button>
+        <button type="submit" class="btn btn-primary btn-sm" @click="changeImage()">Upload</button>
+      </div>
+    </b-modal>
+
+
     <!-- Change Student Pay Category -->
-    <b-modal
-      size="lg"
-      id="change-pay-cat"
-      hide-footer
-      :title="
-        'Change Payment Category for ' +
-        currentStudent.fullname +
-        ' ' +
-        '(' +
-        currentStudent.user_id +
-        ')'
-      "
-    >
-      <change-pay-cat
-        @category-updated="showAdded"
-        :student="currentStudent"
-        :my_modal="this.$bvModal"
-      />
+    <b-modal size="lg" id="change-pay-cat" hide-footer :title="'Change Payment Category for ' +
+      currentStudent.fullname +
+      ' ' +
+      '(' +
+      currentStudent.user_id +
+      ')'
+      ">
+      <change-pay-cat @category-updated="showAdded" :student="currentStudent" :my_modal="this.$bvModal" />
     </b-modal>
 
     <!-- Edit Student Class -->
-    <b-modal
-      size="md"
-      id="edit-class"
-      hide-footer
-      :title="
-        'Edit Class for ' +
-        currentStudent.fullname +
-        ' ' +
-        '(' +
-        currentStudent.user_id +
-        ')'
-      "
-    >
-      <edit-class
-        @class-updated="showAdded"
-        :student="currentStudent"
-        :my_modal="this.$bvModal"
-      />
+    <b-modal size="md" id="edit-class" hide-footer :title="'Edit Class for ' +
+      currentStudent.fullname +
+      ' ' +
+      '(' +
+      currentStudent.user_id +
+      ')'
+      ">
+      <edit-class @class-updated="showAdded" :student="currentStudent" :my_modal="this.$bvModal" />
     </b-modal>
 
     <!-- View Class Distribution -->
-    <b-modal
-      size="xl"
-      id="show-class-distribution"
-      hide-footer
-      title="Class Distribution"
-    >
+    <b-modal size="xl" id="show-class-distribution" hide-footer title="Class Distribution">
       <class-distribution :my_modal="this.$bvModal" />
     </b-modal>
 
     <!-- Enrol Student -->
-    <b-modal
-      size="md"
-      id="enrol-student"
-      hide-footer
-      title="Enrol Students to Term"
-    >
-      <enrol-student :my_modal="this.$bvModal" @enrol-success="showAdded"/>
+    <b-modal size="md" id="enrol-student" hide-footer title="Enrol Students to Term">
+      <enrol-student :my_modal="this.$bvModal" @enrol-success="showAdded" />
     </b-modal>
   </div>
 </template>
@@ -744,6 +525,7 @@ import StudentRegStatistics from '@/components/App/StudentsRegistration/Partials
 import ClassDistribution from '@/components/App/StudentsRegistration/Partials/ClassDistribution';
 import EditClass from '@/components/App/StudentsRegistration/EditClass';
 import EnrolStudent from '@/components/App/StudentsRegistration/Partials/EnrolStudent';
+import ImageUpload from "@/components/App/Academic/Schools/ImageUpload";
 import vueEasyPrint from "vue-easy-print";
 import {
   faTrashAlt,
@@ -783,13 +565,14 @@ export default {
     "edit-class": EditClass,
     "enrol-student": EnrolStudent,
     "vue-easy-print": vueEasyPrint,
+    ImageUpload,
   },
   metaInfo() {
     return {
       title: "EDUTAMS - Student Registration",
     };
   },
-  props:['migrate', 'prev_ses_term'],
+  props: ['migrate', 'prev_ses_term'],
   mounted() {
     this.reloadData();
   },
@@ -797,6 +580,7 @@ export default {
   data() {
     return {
       loading: false,
+      picLoading: false,
       sesTermAll: "",
       subschid: this.$cookies.get("current_sub_school"),
       programmes: {},
@@ -815,6 +599,13 @@ export default {
       currentPg: false,
       stats: {},
       componentKey: 0,
+      formTitle: "Change Picture ",
+      imgType: "image/x-png,image/gif,image/jpeg",
+      image: "",
+      form: new Form({
+        img: "",
+        id: "",
+      }),
       statistics: {}
     };
   },
@@ -828,27 +619,27 @@ export default {
         prev_ses_term: this.prev_ses_term
       }
       axios.post(this.$route("registration.migrate_students"), payload)
-      .then(() => {
-        toastr["success"](this.getMessage('Operation Successful'), "Success"); 
-        this.reloadData();
-        this.loading = false
+        .then(() => {
+          toastr["success"](this.getMessage('Operation Successful'), "Success");
+          this.reloadData();
+          this.loading = false
 
-      }).catch(err => {
-        this.loading = false
-        toastr["error"]('operation not completed', "error"); 
+        }).catch(err => {
+          this.loading = false
+          toastr["error"]('operation not completed', "error");
 
 
-      })
+        })
     },
     showRegStudents(filters = null, url = false) {
-      
+
       this.loading = true;
       let uri = url ? url : this.$route("registration.students");
       axios
-      .post(uri, { filters: filters })
-      .then((res) => {
-        this.regStudents = res.data;
-        
+        .post(uri, { filters: filters })
+        .then((res) => {
+          this.regStudents = res.data;
+
           this.regStudents.data.forEach((student) => {
             if (student.mname == null) {
               Object.assign(student, {
@@ -888,7 +679,7 @@ export default {
           });
         })
         .catch((err) => {
-        //   swal("Error", this.getMessage("failedMessage"), "error");
+          //   swal("Error", this.getMessage("failedMessage"), "error");
         })
         .finally(() => {
           this.loading = false;
@@ -896,14 +687,14 @@ export default {
     },
 
     showRegStudentsAll(filters = null, url = false) {
-      
+
       this.loading = true;
       let uri = url ? url : this.$route("registration.students.all");
       axios
-      .post(uri, { filters: filters })
-      .then((res) => {
-        this.regStudentsAll = res.data;
-        
+        .post(uri, { filters: filters })
+        .then((res) => {
+          this.regStudentsAll = res.data;
+
           this.regStudentsAll.data.forEach((student) => {
             if (student.mname == null) {
               Object.assign(student, {
@@ -943,7 +734,7 @@ export default {
           });
         })
         .catch((err) => {
-        //   swal("Error", this.getMessage("failedMessage"), "error");
+          //   swal("Error", this.getMessage("failedMessage"), "error");
         })
         .finally(() => {
           this.loading = false;
@@ -962,7 +753,7 @@ export default {
           this.sesTermAll = res.data.data;
         })
         .catch((err) => {
-        //   swal("Error", this.getMessage("failedMessage"), "error");
+          //   swal("Error", this.getMessage("failedMessage"), "error");
         })
         .finally(() => {
           this.loading = false;
@@ -985,25 +776,25 @@ export default {
           });
         })
         .catch((err) => {
-        //   swal("Error", this.getMessage("failedMessage"), "error");
+          //   swal("Error", this.getMessage("failedMessage"), "error");
         })
         .finally(() => {
           this.loading = false;
         });
     },
-    getAllProgrammes(){
+    getAllProgrammes() {
       this.loading = true;
       axios
-          .get("/registration/programme")
-          .then((res) => {
-              this.programmes = res.data;
-          })
-          .catch((err) => {
-            //   swal("Error", this.getMessage('failedMessage'), "error");
-          })
-          .finally(() => {
-              this.loading = false;
-          });
+        .get("/registration/programme")
+        .then((res) => {
+          this.programmes = res.data;
+        })
+        .catch((err) => {
+          //   swal("Error", this.getMessage('failedMessage'), "error");
+        })
+        .finally(() => {
+          this.loading = false;
+        });
     },
     setClassName(id) {
       this.class_descriptions.forEach((class_desc) => {
@@ -1091,6 +882,25 @@ export default {
         }
       });
     },
+    getImgData(data) {
+      this.form.img = data;
+      this.form.id = this.currentStudent.uuid;
+    },
+    changeImage() {
+      this.picLoading = true;
+      this.form
+        .post("/user/changeimage")
+        .then(({ data }) => {
+          this.showRegStudents(this.filter, this.currentPg);
+          this.picLoading = false;
+          this.$bvModal.hide("change-student-image");
+          toastr["success"](this.getMessage("SuccessMessage"), "Success");
+        })
+        .catch((err) => {
+          this.picLoading = false;
+          swal("Error", "Error", "error");
+        });
+    },
     setCurrentStudent(data) {
       this.currentStudent = data;
     },
@@ -1105,7 +915,7 @@ export default {
       this.showRegStudentsAll(this.filter);
       this.getRegStudentStats(this.filter);
     },
-    getRegStudentStats(filters = null, url = false){
+    getRegStudentStats(filters = null, url = false) {
       let uri = url ? url : this.$route("registration.statistics");
       axios
         .post(uri, { filters: filters })
@@ -1115,7 +925,7 @@ export default {
         .catch((err) => {
           swal("Error", "Unable to fetch Registered Students Statistics ", "error");
         })
-        .finally(() => {});
+        .finally(() => { });
     },
     removeParent(studentId, parentId) {
       this.loading = true;
@@ -1227,13 +1037,13 @@ export default {
     },
   },
   watch: {
-    'filter.sessTermId':function(){
+    'filter.sessTermId': function () {
       this.showRegStudents(this.filter);
       // this.showRegStudentsAll(this.filter);
       this.getRegStudentStats(this.filter);
     }
   },
- 
+
 };
 </script>
 <style scoped>
@@ -1241,22 +1051,25 @@ export default {
   color: #040404 !important;
 }
 
-.profile2{
+.profile2 {
   color: #fafafa !important;
   text-decoration: none;
 }
+
 .profile:hover {
   text-decoration: none !important;
 }
+
 .img {
   width: 40px;
   height: 40px;
 }
+
 .details p {
   margin-bottom: 0.3rem !important;
 }
 
-.b-dropdown .dropdown-menu{
+.b-dropdown .dropdown-menu {
   min-width: 18rem !important;
 }
 
