@@ -279,6 +279,7 @@ class CoreModuleSeeder extends Seeder
                     ['name' => 'setup.registration.student_registration.view_details', 'description' => 'view registered student profile', 'roles' => ['admin', 'classteacher', 'bursar']],
                     ['name' => 'setup.registration.student_registration.delete', 'description' => 'remove student from a class', 'roles' => ['admin', 'bursar']],
                     ['name' => 'setup.registration.student_registration.register_course', 'description' => 'register appropriate subjects for a student', 'roles' => ['admin', 'classteacher']],
+                    ['name' => 'setup.registration.student_registration.picture.upload', 'description' => 'update students profile picture', 'roles' => ['admin']],
                 ],
                 'mod_description' => 'student registration',
                 'mod_links' => json_encode(['link' => 'registration.student_registration', 'permission' => 'setup.registration.student_registration.view']),

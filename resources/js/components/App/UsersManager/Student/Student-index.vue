@@ -10,28 +10,19 @@
           All Students
         </div>
 
-        <div v-if="userHasPermission('setup.users_management.students.create')" class="custom-dropdown-menu btn-actions-pane-right text-capitalize actions-icon-btn">
+        <div v-if="userHasPermission('setup.users_management.students.create')"
+          class="custom-dropdown-menu btn-actions-pane-right text-capitalize actions-icon-btn">
           <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
             <span slot="button-content">
               <font-awesome-icon icon="th" />
             </span>
             <div>
-              <button
-                type="button"
-                tabindex="0"
-                class="dropdown-item"
-                @click="addLearner"
-              >
+              <button type="button" tabindex="0" class="dropdown-item" @click="addLearner">
                 <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
                 <span>Add Single Student</span>
               </button>
-              <button
-                type="button"
-                tabindex="0"
-                class="dropdown-item"
-                @click="$bvModal.show('create-multiple-students')"
-              >
-              <!-- v-if="$page.tenant.state != 27" -->
+              <button type="button" tabindex="0" class="dropdown-item" @click="$bvModal.show('create-multiple-students')">
+                <!-- v-if="$page.tenant.state != 27" -->
                 <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
                 <span>Add Multiple Students</span>
               </button>
@@ -56,10 +47,7 @@
           <button type="button" class="close" data-dismiss="alert">&times;</button>
           <strong>Note:</strong> The following student(s) you tried uploading already exists in the database
           <ul class="mt-2">
-            <li
-              v-for="student_details in duplicates"
-              :key="student_details.id"
-            >{{ student_details.duplicate}}</li>
+            <li v-for="student_details in duplicates" :key="student_details.id">{{ student_details.duplicate }}</li>
           </ul>
         </div>
         <div class="row mb-3">
@@ -68,15 +56,14 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Search Filter</span>
               </div>
-              <input type="text" @keyup.enter="searchData" v-model="search" class="form-control" placeholder="Name, Student ID, email or Phone Number"/>
+              <input type="text" @keyup.enter="searchData" v-model="search" class="form-control"
+                placeholder="Name, Student ID, email or Phone Number" />
             </div>
           </div>
         </div>
         <div class="scroll-area-lg">
           <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
-          <table
-            class="table table-sm table-striped table-bordered table-hover table-responsive-sm"
-          >
+          <table class="table table-sm table-striped table-bordered table-hover table-responsive-sm">
             <thead>
               <tr>
                 <th width="5%">#</th>
@@ -90,40 +77,35 @@
             </thead>
             <tbody>
               <tr v-for="(student, index) in students.data" :key="student.id">
-                <td>{{index+1}}</td>
-                <td>{{student.user_id == null ? '-' : student.user_id}}</td>
+                <td>{{ index + 1 }}</td>
+                <td>{{ student.user_id == null ? '-' : student.user_id }}</td>
                 <td>
                   <div style="display: flex">
                     <span class="">
                       <a :href="student.image" target="_blank">
-                        <img
-                          class="img-fluid rounded-circle"
-                          :src="student.image"
-                          alt="Student Image"
-                          width="55px"
-                        />
+                        <img class="img-fluid rounded-circle" :src="student.image" alt="Student Image" width="55px" />
                       </a>
                     </span>
                     <span class="ml-2" style="line-height: 2.0">
-                        <div>{{student.fullname}}</div>
-                        <div v-if="student.learner_id" class="badge badge-danger">{{student.learner_id}}</div>
+                      <div>{{ student.fullname }}</div>
+                      <div v-if="student.learner_id" class="badge badge-danger">{{ student.learner_id }}</div>
                     </span>
                   </div>
                 </td>
-                <td>{{student.email == null ? '-' : student.email}}</td>
+                <td>{{ student.email == null ? '-' : student.email }}</td>
                 <td>
-                  <div :class="`badge ${student.status == 'student' ? 'badge-success' : 
-                    student.status == 'graduated' ? 'badge-info' : 
-                    'badge-secondary'}`"
-                  >{{ student.status }}</div>
+                  <div :class="`badge ${student.status == 'student' ? 'badge-success' :
+                    student.status == 'graduated' ? 'badge-info' :
+                      'badge-secondary'}`">{{ student.status }}</div>
                 </td>
                 <td>
                   <div class="img float-left mr-3" v-if="student.parent_pic != null">
-                    <a href="" target="_blank"><img class="img-fluid rounded-circle" :src="student.parent_pic" alt="Parent Image"></a>
+                    <a href="" target="_blank"><img class="img-fluid rounded-circle" :src="student.parent_pic"
+                        alt="Parent Image"></a>
                   </div>
                   <div class="float-left">
-                    <p style="margin-bottom: 2px !important">{{student.parentFullname}}</p>
-                    <p>{{student.parent_phone}}</p>
+                    <p style="margin-bottom: 2px !important">{{ student.parentFullname }}</p>
+                    <p>{{ student.parent_phone }}</p>
                   </div>
                 </td>
                 <td>
@@ -133,74 +115,45 @@
                         <font-awesome-icon icon="th" />
                       </span>
                       <div v-if="userHasPermission('setup.users_management.students.edit')">
-                        <button
-                          type="button"
-                          tabindex="0"
-                          class="dropdown-item"
-                          @click="$bvModal.show('edit-student'); setCurrentStudent(student)"
-                        >
+                        <button type="button" tabindex="0" class="dropdown-item"
+                          @click="$bvModal.show('edit-student'); setCurrentStudent(student)">
                           <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>Edit Student Details</span>
                         </button>
                       </div>
                       <div v-if="userHasPermission('setup.users_management.students.view')">
-                        <button
-                          type="button"
-                          tabindex="0"
-                          class="dropdown-item"
-                        >
+                        <button type="button" tabindex="0" class="dropdown-item">
                           <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
-                          <inertia-link
-                            style="width: 100% !important"
-                            :href="'/app/profile/'+ student.id"
-                            class="profile"
-                          >View Details</inertia-link>
+                          <inertia-link style="width: 100% !important" :href="'/app/profile/' + student.id"
+                            class="profile">View Details</inertia-link>
                         </button>
                       </div>
                       <div v-if="userHasPermission('setup.users_management.students.edit')">
-                        <button
-                          type="button"
-                          tabindex="0"
-                          class="dropdown-item"
-                          @click="$bvModal.show('change-student-image');setCurrentStudent(student)"
-                        >
+                        <button type="button" tabindex="0" class="dropdown-item"
+                          @click="$bvModal.show('change-student-image'); setCurrentStudent(student)">
                           <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>Change Profile Picture</span>
                         </button>
                       </div>
                       <div v-if="userHasPermission('setup.user_management.password_reset')">
-                        <button
-                          type="button"
-                          tabindex="0"
-                          class="dropdown-item"
-                          @click="resetPassword(student.id, student.lname)"
-                        >
+                        <button type="button" tabindex="0" class="dropdown-item"
+                          @click="resetPassword(student.id, student.lname)">
                           <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>Reset Password</span>
                         </button>
                       </div>
-                      <div
-                        v-if="(userHasPermission('setup.users_management.students.edit')) &&
+                      <div v-if="(userHasPermission('setup.users_management.students.edit')) &&
                         (student.parent_lname == null)">
-                        <button
-                          type="button"
-                          tabindex="0"
-                          class="dropdown-item"
-                          @click="$bvModal.show('attach-parent');setCurrentStudent(student) "
-                        >
+                        <button type="button" tabindex="0" class="dropdown-item"
+                          @click="$bvModal.show('attach-parent'); setCurrentStudent(student)">
                           <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>Attach Parent</span>
                         </button>
                       </div>
-                      <div
-                        v-if="(userHasPermission('setup.users_management.students.edit')) &&
+                      <div v-if="(userHasPermission('setup.users_management.students.edit')) &&
                         (student.parent_lname != null)">
-                        <button
-                          type="button"
-                          tabindex="0"
-                          class="dropdown-item"
-                          @click="removeParent(student.id, student.parent_id)"
-                        >
+                        <button type="button" tabindex="0" class="dropdown-item"
+                          @click="removeParent(student.id, student.parent_id)">
                           <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>Remove Parent</span>
                         </button>
@@ -217,12 +170,8 @@
                         </button>
                       </div> -->
                       <div v-if="userHasPermission('setup.users_management.students.edit')">
-                        <button
-                          type="button"
-                          tabindex="0"
-                          class="dropdown-item"
-                          @click="$bvModal.show('edit-parent'); setCurrentParent(parent)"
-                        >
+                        <button type="button" tabindex="0" class="dropdown-item"
+                          @click="$bvModal.show('edit-parent'); setCurrentParent(parent)">
                           <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>Send Message</span>
                         </button>
@@ -231,7 +180,7 @@
                   </div>
                 </td>
               </tr>
-              <tr v-if="students.data==''" class="text-center">
+              <tr v-if="students.data == ''" class="text-center">
                 <td colspan="7" class="container px-5 pt-3 pb-1">
                   <div class="alert alert-info">
                     <h5>No Student record uploaded yet. Click on the Add menu to start uploading</h5>
@@ -248,87 +197,60 @@
     </div>
 
     <!-- Create Single Entry Modal  -->
-    <b-modal v-if="userHasPermission('setup.users_management.students.create')" size="lg" id="create-single-student" hide-footer title="Add New Student">
-      <create-single-student
-        :my_modal="this.$bvModal"
-        :states="states"
-        @student-created="addCreated"
-      />
+    <b-modal v-if="userHasPermission('setup.users_management.students.create')" size="lg" id="create-single-student"
+      hide-footer title="Add New Student">
+      <create-single-student :my_modal="this.$bvModal" :states="states" @student-created="addCreated" />
     </b-modal>
 
     <!-- Create Ogun Student Modal  -->
-    <b-modal v-if="userHasPermission('setup.users_management.students.create')" size="lg" id="create-ogun-student" hide-footer title="Add New Student">
-      <CreateOgunStudent
-        :my_modal="this.$bvModal"
-        :states="states"
-        @student-created="addCreated"
-      />
+    <b-modal v-if="userHasPermission('setup.users_management.students.create')" size="lg" id="create-ogun-student"
+      hide-footer title="Add New Student">
+      <CreateOgunStudent :my_modal="this.$bvModal" :states="states" @student-created="addCreated" />
     </b-modal>
 
     <!-- Create Multiple Entry  -->
-    <b-modal size="md" id="create-multiple-students" v-if="userHasPermission('setup.users_management.students.create')" hide-footer>
+    <b-modal size="md" id="create-multiple-students" v-if="userHasPermission('setup.users_management.students.create')"
+      hide-footer>
       <template v-slot:modal-title>
         Add Multiple Students
         <b-badge href="#" variant="info" id="multiStudent" pill>
           <i class="fa fa-question" aria-hidden="true"></i>
         </b-badge>
       </template>
-      <b-popover
-        :target="'multiStudent'"
-        :placement="'right'"
-        title="Create Multiple Students"
-        triggers="hover focus"
-        :content="'Click on the download sample excel format in step1, fill in your student details appropriately then upload.'"
-      ></b-popover>
+      <b-popover :target="'multiStudent'" :placement="'right'" title="Create Multiple Students" triggers="hover focus"
+        :content="'Click on the download sample excel format in step1, fill in your student details appropriately then upload.'"></b-popover>
       <create-multiple-student @multiple-student-created="showMultiple" :my_modal="this.$bvModal" />
     </b-modal>
 
     <!-- Edit Student Details  -->
-    <b-modal v-if="userHasPermission('setup.users_management.students.edit')"
-      size="lg"
-      id="edit-student"
-      hide-footer
-      :title="'Edit '+ currentStudent.fullname + '\'s Details'"
-    >
-      <edit-student
-        :my_modal="this.$bvModal"
-        :current_student="currentStudent"
-        :states="states"
-        @student-updated="addCreated"
-      />
+    <b-modal v-if="userHasPermission('setup.users_management.students.edit')" size="lg" id="edit-student" hide-footer
+      :title="'Edit ' + currentStudent.fullname + '\'s Details'">
+      <edit-student :my_modal="this.$bvModal" :current_student="currentStudent" :states="states"
+        @student-updated="addCreated" />
     </b-modal>
 
     <!-- Update user picture  here -->
     <b-modal v-if="userHasPermission('setup.users_management.students.edit')" id="change-student-image" hide-footer>
       <template v-slot:modal-title>
-        Change {{currentStudent.fullname}}'s Picture
+        Change {{ currentStudent.fullname }}'s Picture
         <b-badge href="#" variant="info" id="changeimage" pill>
           <i class="fa fa-question" aria-hidden="true"></i>
         </b-badge>
       </template>
-      <b-popover
-        :target="'changeimage'"
-        :placement="'right'"
-        title="Change Image"
-        triggers="hover focus"
-        :content="'Select your preference picture from your device then click on upload.'"
-      ></b-popover>
+      <b-popover :target="'changeimage'" :placement="'right'" title="Change Image" triggers="hover focus"
+        :content="'Select your preference picture from your device then click on upload.'"></b-popover>
       <VueElementLoading :active="picLoading" spinner="line-scale" color="var(--primary)" />
       <ImageUpload :formTitle="formTitle" :imgType="imgType" v-on:imgData="getImgData($event)"></ImageUpload>
       <div class="d-block text-right card-footer">
-        <button
-          type="button"
-          class="mr-2 btn btn-link btn-sm"
-          @click="closeMe('change-student-image')"
-        >Cancel</button>
+        <button type="button" class="mr-2 btn btn-link btn-sm" @click="closeMe('change-student-image')">Cancel</button>
         <button type="submit" class="btn btn-primary btn-sm" @click="changeImage()">Upload</button>
       </div>
     </b-modal>
 
     <!-- Attach Parent to Student Modal  -->
-    <b-modal v-if="userHasPermission('setup.users_management.students.edit')" size="lg"
-      id="attach-parent" hide-footer :title="'Attach Parent to ' + currentStudent.fullname + ' ' + '(' + currentStudent.user_id + ')'">
-        <attach-parent :student="currentStudent" @parent-attached="addCreated" :my_modal="this.$bvModal" />
+    <b-modal v-if="userHasPermission('setup.users_management.students.edit')" size="lg" id="attach-parent" hide-footer
+      :title="'Attach Parent to ' + currentStudent.fullname + ' ' + '(' + currentStudent.user_id + ')'">
+      <attach-parent :student="currentStudent" @parent-attached="addCreated" :my_modal="this.$bvModal" />
     </b-modal>
   </div>
 </template>
@@ -440,7 +362,7 @@ export default {
         });
     },
     addLearner() {
-      if(this.$page.tenant.state == 27) {
+      if (this.$page.tenant.state == 27) {
         this.$bvModal.show('create-ogun-student')
       } else {
         this.$bvModal.show('create-single-student')
@@ -469,13 +391,13 @@ export default {
               });
             }
 
-            if((student.parent_mname == null) && (student.parent_fname == null) && (student.parent_lname == null)){
-                  Object.assign(student, { parentFullname: '-'});
+            if ((student.parent_mname == null) && (student.parent_fname == null) && (student.parent_lname == null)) {
+              Object.assign(student, { parentFullname: '-' });
             }
-            else if (student.parent_mname == null){
-                Object.assign(student, { parentFullname: student.parent_lname + '  ' + student.parent_fname   });
-            }     else{
-                Object.assign(student, { parentFullname: student.parent_lname + '  ' + student.parent_fname + '  ' + student.parent_mname   });
+            else if (student.parent_mname == null) {
+              Object.assign(student, { parentFullname: student.parent_lname + '  ' + student.parent_fname });
+            } else {
+              Object.assign(student, { parentFullname: student.parent_lname + '  ' + student.parent_fname + '  ' + student.parent_mname });
             }
           });
         })
@@ -499,12 +421,12 @@ export default {
       this.getStudentStats();
       this.componentKey += 1;
     },
-    showMultiple(data){
+    showMultiple(data) {
       this.getAllStudents(this.filter);
       this.getStudentStats();
       this.componentKey += 1;
-      if(data.data.length){
-        this.duplicates = data.data.filter((element)=>{
+      if (data.data.length) {
+        this.duplicates = data.data.filter((element) => {
           return element.duplicate
         });
       }
@@ -520,7 +442,7 @@ export default {
         .catch((err) => {
           swal("Error", "Unable to fetch Users Statistics ", "error");
         })
-        .finally(() => {});
+        .finally(() => { });
     },
     resetPassword(id, surname) {
       this.createStaffLoading = true;
@@ -583,7 +505,7 @@ export default {
           swal("Error", "Error", "error");
         });
     },
-    importStudents(){
+    importStudents() {
       this.loading = true;
       this.$swal({
         icon: "warning",
@@ -600,15 +522,15 @@ export default {
         if (result.value) {
           axios
             .post(this.$route('registration.ogsera.get'),
-                {
-                    schoolCode: this.schoolcode,
-                    schoolUrl: this.$page.tenant.id
-                }
+              {
+                schoolCode: this.schoolcode,
+                schoolUrl: this.$page.tenant.id
+              }
             )
             .then((res) => {
-                toastr["success"](this.getMessage("SuccessMessage"), "Success");
-                this.getAllStudents();
-                this.getStudentStats();
+              toastr["success"](this.getMessage("SuccessMessage"), "Success");
+              this.getAllStudents();
+              this.getStudentStats();
             })
             .catch((error) => {
               this.$swal("Error", error, "error");
@@ -621,7 +543,7 @@ export default {
         }
       });
     },
-    removeParent(studentId, parentId){
+    removeParent(studentId, parentId) {
       this.loading = true;
       this.$swal({
         icon: "warning",
@@ -699,15 +621,17 @@ export default {
 .profile {
   color: #16181b !important;
 }
+
 .profile:hover {
   text-decoration: none !important;
 }
+
 .img {
   width: 40px;
   height: 40px;
 }
 
 .custom-dropdown-menu .dropdown-menu {
-    min-width: 17rem !important
+  min-width: 17rem !important
 }
 </style>
