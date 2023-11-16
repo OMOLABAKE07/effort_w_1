@@ -250,7 +250,7 @@ Route::middleware([
                 ///registration route
                 Route::get('/registration/student_registration', 'App\StudentRegistrationController@register_student')->name('registration.student_registration')->middleware('is_school_subscribed');
                 //Subscription Routes
-                Route::get('/subscription', 'SubscriptionController@index')->name('app.subscription')->middleware('is_school_subscribed');
+                Route::get('/subscription', 'SubscriptionController@index')->name('app.subscription');
                 Route::get('/pay_cash_subscription', 'SubscriptionController@pay_cash_index')->name('app.pay_cash_subscription');
                 Route::get('/subscription_transaction', 'SubscriptionController@view_transaction')->name('app.subscription_transaction.view');
                 ///setup route
