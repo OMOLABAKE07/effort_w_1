@@ -355,8 +355,8 @@ Route::middleware([
 
                 Route::group(['prefix' => '/subschool'], function () {
                     // classes route
-                    Route::get('/classes/{id}', 'App\ClassesController@getClasses')->name('academics.subschool.classes')->middleware('is_school_subscribed');
-                    Route::get('/class/{id}/{prog_id}', 'App\ClassesController@getClass')->name('academics.subschool.class')->middleware('is_school_subscribed');
+                    Route::get('/classes/{id}', 'App\ClassesController@getClasses')->name('academics.subschool.classes');
+                    Route::get('/class/{id}/{prog_id}', 'App\ClassesController@getClass')->name('academics.subschool.class');
                     Route::post('/class/create/{id}', 'App\ClassesController@addClass')->name('academics.subschool.class.create')->middleware(['can:setup.academics.class.create']);
                     Route::post('/classes/update/{id}', 'App\ClassesController@updateClass')->name('academics.subschool.classes.update')->middleware(['can:setup.academics.class.edit']);
                     Route::post('/class/delete/{id}', 'App\ClassesController@deleteClass')->name('academics.subschool.class.delete')->middleware(['can:setup.academics.class.delete']);
