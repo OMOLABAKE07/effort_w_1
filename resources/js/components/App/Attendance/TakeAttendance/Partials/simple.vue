@@ -1,15 +1,9 @@
 <template>
   <div>
     <div class="row">
-      <VueElementLoading
-        :active="simpleLoading"
-        spinner="line-scale"
-        color="var(--primary)"
-      />
+      <VueElementLoading :active="simpleLoading" spinner="line-scale" color="var(--primary)" />
       <div class="col-md-6 col-lg-3">
-        <div
-          class="card-shadow-danger mb-3 widget-chart widget-chart2 text-left card"
-        >
+        <div class="card-shadow-danger mb-3 widget-chart widget-chart2 text-left card">
           <div class="widget-content p-0 w-100">
             <div class="widget-content-outer">
               <div class="widget-content-wrapper">
@@ -20,14 +14,8 @@
                 </div>
                 <div class="widget-content-right w-100">
                   <div class="progress-bar-xs progress">
-                    <div
-                      class="progress-bar bg-danger"
-                      role="progressbar"
-                      :aria-valuenow="used_days"
-                      aria-valuemin="0"
-                      aria-valuemax="total_days"
-                      :style="progressStyles"
-                    ></div>
+                    <div class="progress-bar bg-danger" role="progressbar" :aria-valuenow="used_days" aria-valuemin="0"
+                      aria-valuemax="total_days" :style="progressStyles"></div>
                   </div>
                 </div>
               </div>
@@ -41,9 +29,7 @@
         </div>
       </div>
       <div class="col-md-6 col-lg-3">
-        <div
-          class="card-shadow-success mb-3 widget-chart widget-chart2 text-left card"
-        >
+        <div class="card-shadow-success mb-3 widget-chart widget-chart2 text-left card">
           <div class="widget-content p-0 w-100">
             <div class="widget-content-outer">
               <div class="widget-content-wrapper">
@@ -54,14 +40,8 @@
                 </div>
                 <div class="widget-content-right w-100">
                   <div class="progress-bar-xs progress">
-                    <div
-                      class="progress-bar bg-success"
-                      role="progressbar"
-                      aria-valuenow="54"
-                      aria-valuemin="0"
-                      aria-valuemax="100"
-                      :style="totalStyles"
-                    ></div>
+                    <div class="progress-bar bg-success" role="progressbar" aria-valuenow="54" aria-valuemin="0"
+                      aria-valuemax="100" :style="totalStyles"></div>
                   </div>
                 </div>
               </div>
@@ -75,9 +55,7 @@
         </div>
       </div>
       <div class="col-md-6 col-lg-3">
-        <div
-          class="card-shadow-warning mb-3 widget-chart widget-chart2 text-left card"
-        >
+        <div class="card-shadow-warning mb-3 widget-chart widget-chart2 text-left card">
           <div class="widget-content p-0 w-100">
             <div class="widget-content-outer">
               <div class="widget-content-wrapper">
@@ -88,14 +66,8 @@
                 </div>
                 <div class="widget-content-right w-100">
                   <div class="progress-bar-xs progress">
-                    <div
-                      class="progress-bar bg-warning"
-                      role="progressbar"
-                      aria-valuenow="32"
-                      aria-valuemin="0"
-                      aria-valuemax="100"
-                      :style="morningStyles"
-                    ></div>
+                    <div class="progress-bar bg-warning" role="progressbar" aria-valuenow="32" aria-valuemin="0"
+                      aria-valuemax="100" :style="morningStyles"></div>
                   </div>
                 </div>
               </div>
@@ -109,9 +81,7 @@
         </div>
       </div>
       <div class="col-md-6 col-lg-3">
-        <div
-          class="card-shadow-info mb-3 widget-chart widget-chart2 text-left card"
-        >
+        <div class="card-shadow-info mb-3 widget-chart widget-chart2 text-left card">
           <div class="widget-content p-0 w-100">
             <div class="widget-content-outer">
               <div class="widget-content-wrapper">
@@ -122,14 +92,8 @@
                 </div>
                 <div class="widget-content-right w-100">
                   <div class="progress-bar-xs progress">
-                    <div
-                      class="progress-bar bg-info"
-                      role="progressbar"
-                      aria-valuenow="89"
-                      aria-valuemin="0"
-                      aria-valuemax="100"
-                      :style="afternoonStyles"
-                    ></div>
+                    <div class="progress-bar bg-info" role="progressbar" aria-valuenow="89" aria-valuemin="0"
+                      aria-valuemax="100" :style="afternoonStyles"></div>
                   </div>
                 </div>
               </div>
@@ -148,12 +112,8 @@
       <div class="card-body">
         <div class="text-center">
           <b-form-group>
-            <b-form-radio-group
-              id="radio-group-1"
-              v-model="selected"
-              :options="options"
-              name="radio-options"
-            ></b-form-radio-group>
+            <b-form-radio-group id="radio-group-1" v-model="selected" :options="options"
+              name="radio-options"></b-form-radio-group>
           </b-form-group>
         </div>
         <div class="row mb-4 mt-3">
@@ -162,17 +122,10 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Class</span>
               </div>
-              <select
-                class="form-control custom-select"
-                v-model="filter.classDescId"
-                @change="getRecord"
-              >
+              <select class="form-control custom-select" v-model="filter.classDescId" @change="getRecord">
                 <option value="">-- Select Class --</option>
-                <option
-                  v-for="class_desc in class_descriptions"
-                  :key="class_desc.class_description_id"
-                  :value="class_desc.class_description_id"
-                >
+                <option v-for="class_desc in class_descriptions" :key="class_desc.class_description_id"
+                  :value="class_desc.class_description_id">
                   {{ class_desc.className }}
                 </option>
               </select>
@@ -183,14 +136,10 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Week</span>
               </div>
-              <select
-                class="form-control custom-select"
-                v-model="filter.weekId"
-                @change="
-                  getDates();
-                  getRecord();
-                "
-              >
+              <select class="form-control custom-select" v-model="filter.weekId" @change="
+                getDates();
+              getRecord();
+              ">
                 <option value="">-- Select Week --</option>
                 <option v-for="wk in weeks" :key="wk.wk_id" :value="wk.wk_id">
                   {{ wk.week_name }}
@@ -216,37 +165,110 @@
         <div class="row">
           <center>
             <div class="alert alert-info" v-if="isFriday == true">
-              <strong
-                ><span class="fa fa-info-circle"></span> Its the end of week
+              <strong><span class="fa fa-info-circle"></span> Its the end of week
                 today, kindly
-                <inertia-link
-                  :href="$route('result.admin.mark_affective_and_psychomotor')"
-                  method="get"
-                  class="text-info"
-                  >CLICK HERE</inertia-link
-                >
+                <inertia-link :href="$route('result.admin.mark_affective_and_psychomotor')" method="get"
+                  class="text-info">CLICK HERE</inertia-link>
                 to rate your pupils' affective and psychomotor domain for the
-                week.</strong
-              >
+                week.</strong>
             </div>
           </center>
 
           <div class="col-md-9">
-            <table
-              class="table table-sm table-bordered table-responsive-sm"
-              v-if="selected == 'morning' && record.length != 0"
-            >
+            <table class="table table-sm table-bordered table-responsive-sm"
+              v-if="selected == 'morning' && record.length != 0">
               <thead>
                 <tr>
                   <th width="5%">#</th>
                   <th width="25%">Fullname</th>
                   <!-- <th>Sex</th> -->
-                  <th width="10%">Monday</th>
-                  <th width="10%">Tuesday</th>
-                  <th width="10%">Wednesday</th>
-                  <th width="10%">Thursday</th>
-                  <th width="10%">Friday</th>
-                  <th width="10%">Weekly Total</th>
+                  <th width="10%" class="text-center" v-if="filter.date == dates[0]">
+                    <div class="d-flex">
+                      <i style="cursor:pointer" class="pe-7s-check pe-2x font-weight-bold text-success"
+                        @click="markAllAttendanceTrue(filter.classDescId, 1, 'morn')"></i>
+                      <i style="cursor:pointer" class="pe-7s-close-circle pe-2x font-weight-bold text-danger"
+                        @click="markAllAttendanceTrue(filter.classDescId, 0, 'morn')"></i>
+                      <i style="cursor:pointer" class="fa fa-circle-o fa-2x font-weight-100 text-dark"
+                        @click="markAllAttendanceTrue(filter.classDescId, null, 'morn')"></i>
+                    </div>Monday
+                  </th>
+                  <th width="10%" class="text-center" v-else>
+                    <div class="d-flex">
+                      <i class="pe-7s-check pe-2x font-weight-bold text-success"></i>
+                      <i class="pe-7s-close-circle pe-2x font-weight-bold text-danger"></i>
+                      <i class="fa fa-circle-o fa-2x font-weight-100 text-dark"></i>
+                    </div>Monday
+                  </th>
+                  <th width="10%" class="text-center" v-if="filter.date == dates[1]">
+                    <div class="d-flex">
+                      <i style="cursor:pointer" class="pe-7s-check pe-2x font-weight-bold text-success"
+                        @click="markAllAttendanceTrue(filter.classDescId, 1, 'morn')"></i>
+                      <i style="cursor:pointer" class="pe-7s-close-circle pe-2x font-weight-bold text-danger"
+                        @click="markAllAttendanceTrue(filter.classDescId, 0, 'morn')"></i>
+                      <i style="cursor:pointer" class="fa fa-circle-o fa-2x font-weight-100 text-dark"
+                        @click="markAllAttendanceTrue(filter.classDescId, null, 'morn')"></i>
+                    </div>Tuesday
+                  </th>
+                  <th width="10%" class="text-center" v-else>
+                    <div class="d-flex">
+                      <i class="pe-7s-check pe-2x font-weight-bold text-success"></i>
+                      <i class="pe-7s-close-circle pe-2x font-weight-bold text-danger"></i>
+                      <i class="fa fa-circle-o fa-2x font-weight-100 text-dark"></i>
+                    </div>Tuesday
+                  </th>
+                  <th width="10%" class="text-center" v-if="filter.date == dates[2]">
+                    <div class="d-flex">
+
+                      <i style="cursor:pointer" class="pe-7s-check pe-2x font-weight-bold text-success"
+                        @click="markAllAttendanceTrue(filter.classDescId, 1, 'morn')"></i>
+                      <i style="cursor:pointer" class="pe-7s-close-circle pe-2x font-weight-bold text-danger"
+                        @click="markAllAttendanceTrue(filter.classDescId, 0, 'morn')"></i>
+                      <i style="cursor:pointer" class="fa fa-circle-o fa-2x font-weight-100 text-dark"
+                        @click="markAllAttendanceTrue(filter.classDescId, null, 'morn')"></i>
+                    </div>Wednesday
+                  </th>
+                  <th width="10%" class="text-center" v-else>
+                    <div class="d-flex">
+                      <i class="pe-7s-check pe-2x font-weight-bold text-success"></i>
+                      <i class="pe-7s-close-circle pe-2x font-weight-bold text-danger"></i>
+                      <i class="fa fa-circle-o fa-2x font-weight-100 text-dark"></i>
+                    </div>Wednesday
+                  </th>
+                  <th width="10%" class="text-center" v-if="filter.date == dates[3]">
+                    <div class="d-flex">
+                      <i style="cursor:pointer" class="pe-7s-check pe-2x font-weight-bold text-success"
+                        @click="markAllAttendanceTrue(filter.classDescId, 1, 'morn')"></i>
+                      <i style="cursor:pointer" class="pe-7s-close-circle pe-2x font-weight-bold text-danger"
+                        @click="markAllAttendanceTrue(filter.classDescId, 0, 'morn')"></i>
+                      <i style="cursor:pointer" class="fa fa-circle-o fa-2x font-weight-100 text-dark"
+                        @click="markAllAttendanceTrue(filter.classDescId, null, 'morn')"></i>
+                    </div>Thursday
+                  </th>
+                  <th width="10%" class="text-center" v-else>
+                    <div class="d-flex">
+                      <i class="pe-7s-check pe-2x font-weight-bold text-success"></i>
+                      <i class="pe-7s-close-circle pe-2x font-weight-bold text-danger"></i>
+                      <i class="fa fa-circle-o fa-2x font-weight-100 text-dark"></i>
+                    </div>Thursday
+                  </th>
+                  <th width="10%" class="text-center" v-if="filter.date == dates[4]">
+                    <div class="d-flex">
+                      <i style="cursor:pointer" class="pe-7s-check pe-2x font-weight-bold text-success"
+                        @click="markAllAttendanceTrue(filter.classDescId, 1, 'morn')"></i>
+                      <i style="cursor:pointer" class="pe-7s-close-circle pe-2x font-weight-bold text-danger"
+                        @click="markAllAttendanceTrue(filter.classDescId, 0, 'morn')"></i>
+                      <i style="cursor:pointer" class="fa fa-circle-o fa-2x font-weight-100 text-dark"
+                        @click="markAllAttendanceTrue(filter.classDescId, null, 'morn')"></i>
+                    </div>Friday
+                  </th>
+                  <th width="10%" class="text-center" v-else>
+                    <div class="d-flex">
+                      <i class="pe-7s-check pe-2x font-weight-bold text-success"></i>
+                      <i class="pe-7s-close-circle pe-2x font-weight-bold text-danger"></i>
+                      <i class="fa fa-circle-o fa-2x font-weight-100 text-dark"></i>
+                    </div>Friday
+                  </th>
+                  <th width="10%" class="text-center">Weekly Total</th>
                 </tr>
               </thead>
               <tbody>
@@ -255,62 +277,32 @@
                   <td>
                     {{ rec[0] }}
                   </td>
+
                   <!-- <td>M</td> -->
                   <template v-for="(r, i) in rec[1]">
-                    <td
-                      class="text-center"
-                      :key="r.id"
-                      v-if="!r.holiday_description"
-                    >
-                      <div
-                        style="background: rgb(181, 253, 223) !important"
-                        v-if="r.date == filter.date"
-                      >
-                        <span
-                          :id="'mark' + r.id"
-                          class="fa fa-spinner"
-                          style="display: none"
-                        ></span>
-                        <strong
-                          :id="'check' + r.id"
-                          class="fa fa-times text-danger btn icon"
+                    <td class="text-center" :key="r.id" v-if="!r.holiday_description">
+                      <div style="background: rgb(181, 253, 223) !important" v-if="r.date == filter.date">
+                        <span :id="'mark' + r.id" class="fa fa-spinner" style="display: none"></span>
+                        <span class="fa fa-spinner fa-spin" v-if="attendanceloading">
+                          <i></i>
+                        </span>
+                        <strong :id="'check' + r.id" class="fa fa-times text-danger btn icon"
                           v-if="JSON.parse(r.content).morning.is_present == 0"
-                          @click="markAttendance(rec, r.id, null, 'morn')"
-                        ></strong>
-                        <strong
-                          :id="'check' + r.id"
-                          class="fa fa-check text-success btn icon"
+                          @click="markAttendance(rec, r.id, null, 'morn')"></strong>
+                        <strong :id="'check' + r.id" class="fa fa-check text-success btn icon"
                           v-if="JSON.parse(r.content).morning.is_present == 1"
-                          @click="markAttendance(rec, r.id, 0, 'morn')"
-                        ></strong>
-                        <strong
-                          :id="'check' + r.id"
-                          class="fa fa-circle-o text-focus btn icon"
-                          v-if="
-                            JSON.parse(r.content).morning.is_present == null
-                          "
-                          @click="markAttendance(rec, r.id, 1, 'morn')"
-                        ></strong>
+                          @click="markAttendance(rec, r.id, 0, 'morn')"></strong>
+                        <strong :id="'check' + r.id" class="fa fa-circle-o text-focus btn icon" v-if="JSON.parse(r.content).morning.is_present == null
+                          " @click="markAttendance(rec, r.id, 1, 'morn')"></strong>
                       </div>
                       <div v-else>
                         <!-- <span :id="'mark'+r.id" class="fa fa-spinner" style="display:none;"></span> -->
-                        <strong
-                          :id="'check' + r.id"
-                          class="fa fa-times text-danger icon"
-                          v-if="JSON.parse(r.content).morning.is_present == 0"
-                        ></strong>
-                        <strong
-                          :id="'check' + r.id"
-                          class="fa fa-check text-success icon"
-                          v-if="JSON.parse(r.content).morning.is_present == 1"
-                        ></strong>
-                        <strong
-                          :id="'check' + r.id"
-                          class="fa fa-circle-o text-focus icon"
-                          v-if="
-                            JSON.parse(r.content).morning.is_present == null
-                          "
-                        ></strong>
+                        <strong :id="'check' + r.id" class="fa fa-times text-danger icon"
+                          v-if="JSON.parse(r.content).morning.is_present == 0"></strong>
+                        <strong :id="'check' + r.id" class="fa fa-check text-success icon"
+                          v-if="JSON.parse(r.content).morning.is_present == 1"></strong>
+                        <strong :id="'check' + r.id" class="fa fa-circle-o text-focus icon" v-if="JSON.parse(r.content).morning.is_present == null
+                          "></strong>
                       </div>
                     </td>
                     <td v-else :key="r.id" class="bg-light text-center">
@@ -321,19 +313,97 @@
                 </tr>
               </tbody>
             </table>
-            <table
-              class="table table-sm table-bordered table-responsive-sm"
-              v-if="selected == 'afternoon' && record.length != 0"
-            >
+            <table class="table table-sm table-bordered table-responsive-sm"
+              v-if="selected == 'afternoon' && record.length != 0">
               <thead>
                 <tr>
                   <th width="5%">#</th>
                   <th width="25%">Fullname</th>
-                  <th width="10%">Monday</th>
-                  <th width="10%">Tuesday</th>
-                  <th width="10%">Wednesday</th>
-                  <th width="10%">Thursday</th>
-                  <th width="10%">Friday</th>
+                  <th width="10%" class="text-center" v-if="filter.date == dates[0]">
+                    <div class="d-flex">
+                      <i style="cursor:pointer" class="pe-7s-check pe-2x font-weight-bold text-success"
+                        @click="markAllAttendanceTrue(filter.classDescId, 1, 'aft')"></i>
+                      <i style="cursor:pointer" class="pe-7s-close-circle pe-2x font-weight-bold text-danger"
+                        @click="markAllAttendanceTrue(filter.classDescId, 0, 'aft')"></i>
+                      <i style="cursor:pointer" class="fa fa-circle-o fa-2x font-weight-100 text-dark"
+                        @click="markAllAttendanceTrue(filter.classDescId, null, 'aft')"></i>
+                    </div>Monday
+                  </th>
+                  <th width="10%" class="text-center" v-else>
+                    <div class="d-flex">
+                      <i class="pe-7s-check pe-2x font-weight-bold text-success"></i>
+                      <i class="pe-7s-close-circle pe-2x font-weight-bold text-danger"></i>
+                      <i class="fa fa-circle-o fa-2x font-weight-100 text-dark"></i>
+                    </div>Monday
+                  </th>
+                  <th width="10%" class="text-center" v-if="filter.date == dates[1]">
+                    <div class="d-flex">
+                      <i style="cursor:pointer" class="pe-7s-check pe-2x font-weight-bold text-success"
+                        @click="markAllAttendanceTrue(filter.classDescId, 1, 'aft')"></i>
+                      <i style="cursor:pointer" class="pe-7s-close-circle pe-2x font-weight-bold text-danger"
+                        @click="markAllAttendanceTrue(filter.classDescId, 0, 'aft')"></i>
+                      <i style="cursor:pointer" class="fa fa-circle-o fa-2x font-weight-100 text-dark"
+                        @click="markAllAttendanceTrue(filter.classDescId, null, 'aft')"></i>
+                    </div>Tuesday
+                  </th>
+                  <th width="10%" class="text-center" v-else>
+                    <div class="d-flex">
+                      <i class="pe-7s-check pe-2x font-weight-bold text-success"></i>
+                      <i class="pe-7s-close-circle pe-2x font-weight-bold text-danger"></i>
+                      <i class="fa fa-circle-o fa-2x font-weight-100 text-dark"></i>
+                    </div>Tuesday
+                  </th>
+                  <th width="10%" class="text-center" v-if="filter.date == dates[2]">
+                    <div class="d-flex">
+                      <i style="cursor:pointer" class="pe-7s-check pe-2x font-weight-bold text-success"
+                        @click="markAllAttendanceTrue(filter.classDescId, 1, 'aft')"></i>
+                      <i style="cursor:pointer" class="pe-7s-close-circle pe-2x font-weight-bold text-danger"
+                        @click="markAllAttendanceTrue(filter.classDescId, 0, 'aft')"></i>
+                      <i style="cursor:pointer" class="fa fa-circle-o fa-2x font-weight-100 text-dark"
+                        @click="markAllAttendanceTrue(filter.classDescId, null, 'aft')"></i>
+                    </div>Wednesday
+                  </th>
+                  <th width="10%" class="text-center" v-else>
+                    <div class="d-flex">
+                      <i class="pe-7s-check pe-2x font-weight-bold text-success"></i>
+                      <i class="pe-7s-close-circle pe-2x font-weight-bold text-danger"></i>
+                      <i class="fa fa-circle-o fa-2x font-weight-100 text-dark"></i>
+                    </div>Wednesday
+                  </th>
+                  <th width="10%" class="text-center" v-if="filter.date == dates[3]">
+                    <div class="d-flex">
+                      <i style="cursor:pointer" class="pe-7s-check pe-2x font-weight-bold text-success"
+                        @click="markAllAttendanceTrue(filter.classDescId, 1, 'aft')"></i>
+                      <i style="cursor:pointer" class="pe-7s-close-circle pe-2x font-weight-bold text-danger"
+                        @click="markAllAttendanceTrue(filter.classDescId, 0, 'aft')"></i>
+                      <i style="cursor:pointer" class="fa fa-circle-o fa-2x font-weight-100 text-dark"
+                        @click="markAllAttendanceTrue(filter.classDescId, null, 'aft')"></i>
+                    </div>Thursday
+                  </th>
+                  <th width="10%" class="text-center" v-else>
+                    <div class="d-flex">
+                      <i class="pe-7s-check pe-2x font-weight-bold text-success"></i>
+                      <i class="pe-7s-close-circle pe-2x font-weight-bold text-danger"></i>
+                      <i class="fa fa-circle-o fa-2x font-weight-100 text-dark"></i>
+                    </div>Thursday
+                  </th>
+                  <th width="10%" class="text-center" v-if="filter.date == dates[4]">
+                    <div class="d-flex">
+                      <i style="cursor:pointer" class="pe-7s-check pe-2x font-weight-bold text-success"
+                        @click="markAllAttendanceTrue(filter.classDescId, 1, 'aft')"></i>
+                      <i style="cursor:pointer" class="pe-7s-close-circle pe-2x font-weight-bold text-danger"
+                        @click="markAllAttendanceTrue(filter.classDescId, 0, 'aft')"></i>
+                      <i style="cursor:pointer" class="fa fa-circle-o fa-2x font-weight-100 text-dark"
+                        @click="markAllAttendanceTrue(filter.classDescId, null, 'aft')"></i>
+                    </div>Friday
+                  </th>
+                  <th width="10%" class="text-center" v-else>
+                    <div class="d-flex">
+                      <i class="pe-7s-check pe-2x font-weight-bold text-success"></i>
+                      <i class="pe-7s-close-circle pe-2x font-weight-bold text-danger"></i>
+                      <i class="fa fa-circle-o fa-2x font-weight-100 text-dark"></i>
+                    </div>Friday
+                  </th>
                   <th width="10%">Weekly Total</th>
                 </tr>
               </thead>
@@ -345,61 +415,30 @@
                   </td>
                   <!-- <td>M</td> -->
                   <template v-for="(r, i) in rec[1]">
-                    <td
-                      class="text-center"
-                      :key="r.id"
-                      v-if="!r.holiday_description"
-                    >
-                      <div
-                        style="background: rgb(181, 253, 223) !important"
-                        v-if="r.date == filter.date"
-                      >
-                        <span
-                          :id="'mark' + r.id"
-                          class="fa fa-spinner"
-                          style="display: none"
-                        ></span>
-                        <strong
-                          :id="'check' + r.id"
-                          class="fa fa-times text-danger btn icon"
+                    <td class="text-center" :key="r.id" v-if="!r.holiday_description">
+                      <div style="background: rgb(181, 253, 223) !important" v-if="r.date == filter.date">
+                        <span :id="'mark' + r.id" class="fa fa-spinner" style="display: none"></span>
+                        <span class="fa fa-spinner fa-spin" v-if="attendanceloading">
+                          <i></i>
+                        </span>
+                        <strong :id="'check' + r.id" class="fa fa-times text-danger btn icon"
                           v-if="JSON.parse(r.content).afternoon.is_present == 0"
-                          @click="markAttendance(rec, r.id, null, 'aft')"
-                        ></strong>
-                        <strong
-                          :id="'check' + r.id"
-                          class="fa fa-check text-success btn icon"
+                          @click="markAttendance(rec, r.id, null, 'aft')"></strong>
+                        <strong :id="'check' + r.id" class="fa fa-check text-success btn icon"
                           v-if="JSON.parse(r.content).afternoon.is_present == 1"
-                          @click="markAttendance(rec, r.id, 0, 'aft')"
-                        ></strong>
-                        <strong
-                          :id="'check' + r.id"
-                          class="fa fa-circle-o text-focus btn icon"
-                          v-if="
-                            JSON.parse(r.content).afternoon.is_present == null
-                          "
-                          @click="markAttendance(rec, r.id, 1, 'aft')"
-                        ></strong>
+                          @click="markAttendance(rec, r.id, 0, 'aft')"></strong>
+                        <strong :id="'check' + r.id" class="fa fa-circle-o text-focus btn icon" v-if="JSON.parse(r.content).afternoon.is_present == null
+                          " @click="markAttendance(rec, r.id, 1, 'aft')"></strong>
                       </div>
 
                       <div v-else>
                         <!-- <span :id="'mark'+r.id" class="fa fa-spinner" style="display:none;"></span> -->
-                        <strong
-                          :id="'check' + r.id"
-                          class="fa fa-times text-danger icon"
-                          v-if="JSON.parse(r.content).morning.is_present == 0"
-                        ></strong>
-                        <strong
-                          :id="'check' + r.id"
-                          class="fa fa-check text-success icon"
-                          v-if="JSON.parse(r.content).morning.is_present == 1"
-                        ></strong>
-                        <strong
-                          :id="'check' + r.id"
-                          class="fa fa-circle-o text-focus icon"
-                          v-if="
-                            JSON.parse(r.content).morning.is_present == null
-                          "
-                        ></strong>
+                        <strong :id="'check' + r.id" class="fa fa-times text-danger icon"
+                          v-if="JSON.parse(r.content).morning.is_present == 0"></strong>
+                        <strong :id="'check' + r.id" class="fa fa-check text-success icon"
+                          v-if="JSON.parse(r.content).morning.is_present == 1"></strong>
+                        <strong :id="'check' + r.id" class="fa fa-circle-o text-focus icon" v-if="JSON.parse(r.content).morning.is_present == null
+                          "></strong>
                       </div>
                     </td>
 
@@ -506,6 +545,9 @@ export default {
         id: "",
         status: "",
         type: "",
+        classDescId: "",
+        weekId: "",
+        date: "",
       }),
       filter: {
         classDescId: "",
@@ -513,6 +555,8 @@ export default {
         date: "",
       },
       isFriday: false,
+      active_sess_term: '',
+      attendanceloading: false,
     };
   },
   methods: {
@@ -525,6 +569,11 @@ export default {
         .post(uri, { filters: filters })
         .then((res) => {
           this.record = Object.entries(res.data);
+
+          // Extracting dates from the response
+          const dates = this.record[1][1].map(item => item.date);
+
+          // Log the array of dates
           this.records = res.data;
           // eventBus.$emit("getData");
         })
@@ -629,6 +678,53 @@ export default {
         this.isFriday = true;
       }
     },
+
+    markAllAttendanceTrue(classDescId, status, type) {
+      // console.log(filters, 222);
+      this.$swal({
+        icon: "warning",
+        title: "Mark attendance as present for all students",
+        text: "Are you sure you want to Perform this operation ?",
+        type: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Yes Continue!",
+        cancelButtonText: "No, Exit!",
+        cancelButtonColor: "#d92550",
+        showCloseButton: true,
+        showLoaderOnConfirm: true,
+      }).then((result) => {
+        if (result.value) {
+          this.attendanceloading = true
+
+          this.form.status = status;
+          this.form.type = type;
+          this.form.classDescId = classDescId;
+          this.form.weekId = this.filter.weekId;
+          this.form.date = this.filter.date;
+
+          this.form
+            .post("/attendance/mark_attendance_for_class")
+
+            .then((res) => {
+              toastr.success('Operation Successful', "success");
+              this.loading = false;
+              eventBus.$emit("attendanceMarked");
+            })
+            .catch((err) => {
+              this.attendanceloading = false
+              // toastr.error('Operation Failed', "error");
+            })
+            .finally(() => {
+              this.attendanceloading = false
+            });
+        } else {
+          this.$swal("Cancelled", "Operation Cancelled", "info");
+          this.loading = false;
+        }
+      });
+
+    },
+
   },
   filters: {
     totalMorning(value) {
@@ -681,7 +777,10 @@ export default {
     this.getDateRange(this.filter);
     this.checkFriday();
   },
-  mounted() {},
+  mounted() {
+
+
+  },
   computed: {
     progressStyles() {
       return {
@@ -711,6 +810,7 @@ export default {
 li {
   list-style: none;
 }
+
 .icon {
   font-size: 16px;
 }
