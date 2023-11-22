@@ -185,11 +185,11 @@
                   <th width="10%" class="text-center" v-if="filter.date == dates[0]">
                     <div class="d-flex">
                       <i style="cursor:pointer" class="pe-7s-check pe-2x font-weight-bold text-success"
-                        @click="markAllAttendanceTrue(filter.classDescId, 1, 'morn')"></i>
+                        @click="markAttendanceForAll(filter.classDescId, 1, 'morn', 'present')"></i>
                       <i style="cursor:pointer" class="pe-7s-close-circle pe-2x font-weight-bold text-danger"
-                        @click="markAllAttendanceTrue(filter.classDescId, 0, 'morn')"></i>
+                        @click="markAttendanceForAll(filter.classDescId, 0, 'morn', 'absent')"></i>
                       <i style="cursor:pointer" class="fa fa-circle-o fa-2x font-weight-100 text-dark"
-                        @click="markAllAttendanceTrue(filter.classDescId, null, 'morn')"></i>
+                        @click="markAttendanceForAll(filter.classDescId, null, 'morn', 'unmarked')"></i>
                     </div>Monday
                   </th>
                   <th width="10%" class="text-center" v-else>
@@ -202,11 +202,11 @@
                   <th width="10%" class="text-center" v-if="filter.date == dates[1]">
                     <div class="d-flex">
                       <i style="cursor:pointer" class="pe-7s-check pe-2x font-weight-bold text-success"
-                        @click="markAllAttendanceTrue(filter.classDescId, 1, 'morn')"></i>
+                        @click="markAttendanceForAll(filter.classDescId, 1, 'morn', 'present')"></i>
                       <i style="cursor:pointer" class="pe-7s-close-circle pe-2x font-weight-bold text-danger"
-                        @click="markAllAttendanceTrue(filter.classDescId, 0, 'morn')"></i>
+                        @click="markAttendanceForAll(filter.classDescId, 0, 'morn', 'absent')"></i>
                       <i style="cursor:pointer" class="fa fa-circle-o fa-2x font-weight-100 text-dark"
-                        @click="markAllAttendanceTrue(filter.classDescId, null, 'morn')"></i>
+                        @click="markAttendanceForAll(filter.classDescId, null, 'morn', 'unmarked')"></i>
                     </div>Tuesday
                   </th>
                   <th width="10%" class="text-center" v-else>
@@ -220,11 +220,11 @@
                     <div class="d-flex">
 
                       <i style="cursor:pointer" class="pe-7s-check pe-2x font-weight-bold text-success"
-                        @click="markAllAttendanceTrue(filter.classDescId, 1, 'morn')"></i>
+                        @click="markAttendanceForAll(filter.classDescId, 1, 'morn', 'present')"></i>
                       <i style="cursor:pointer" class="pe-7s-close-circle pe-2x font-weight-bold text-danger"
-                        @click="markAllAttendanceTrue(filter.classDescId, 0, 'morn')"></i>
+                        @click="markAttendanceForAll(filter.classDescId, 0, 'morn', 'absent')"></i>
                       <i style="cursor:pointer" class="fa fa-circle-o fa-2x font-weight-100 text-dark"
-                        @click="markAllAttendanceTrue(filter.classDescId, null, 'morn')"></i>
+                        @click="markAttendanceForAll(filter.classDescId, null, 'morn', 'unmarked')"></i>
                     </div>Wednesday
                   </th>
                   <th width="10%" class="text-center" v-else>
@@ -237,11 +237,11 @@
                   <th width="10%" class="text-center" v-if="filter.date == dates[3]">
                     <div class="d-flex">
                       <i style="cursor:pointer" class="pe-7s-check pe-2x font-weight-bold text-success"
-                        @click="markAllAttendanceTrue(filter.classDescId, 1, 'morn')"></i>
+                        @click="markAttendanceForAll(filter.classDescId, 1, 'morn', 'present')"></i>
                       <i style="cursor:pointer" class="pe-7s-close-circle pe-2x font-weight-bold text-danger"
-                        @click="markAllAttendanceTrue(filter.classDescId, 0, 'morn')"></i>
+                        @click="markAttendanceForAll(filter.classDescId, 0, 'morn', 'absent')"></i>
                       <i style="cursor:pointer" class="fa fa-circle-o fa-2x font-weight-100 text-dark"
-                        @click="markAllAttendanceTrue(filter.classDescId, null, 'morn')"></i>
+                        @click="markAttendanceForAll(filter.classDescId, null, 'morn', 'unmarked')"></i>
                     </div>Thursday
                   </th>
                   <th width="10%" class="text-center" v-else>
@@ -254,11 +254,11 @@
                   <th width="10%" class="text-center" v-if="filter.date == dates[4]">
                     <div class="d-flex">
                       <i style="cursor:pointer" class="pe-7s-check pe-2x font-weight-bold text-success"
-                        @click="markAllAttendanceTrue(filter.classDescId, 1, 'morn')"></i>
+                        @click="markAttendanceForAll(filter.classDescId, 1, 'morn', 'present')"></i>
                       <i style="cursor:pointer" class="pe-7s-close-circle pe-2x font-weight-bold text-danger"
-                        @click="markAllAttendanceTrue(filter.classDescId, 0, 'morn')"></i>
+                        @click="markAttendanceForAll(filter.classDescId, 0, 'morn', 'absent')"></i>
                       <i style="cursor:pointer" class="fa fa-circle-o fa-2x font-weight-100 text-dark"
-                        @click="markAllAttendanceTrue(filter.classDescId, null, 'morn')"></i>
+                        @click="markAttendanceForAll(filter.classDescId, null, 'morn', 'unmarked')"></i>
                     </div>Friday
                   </th>
                   <th width="10%" class="text-center" v-else>
@@ -322,11 +322,11 @@
                   <th width="10%" class="text-center" v-if="filter.date == dates[0]">
                     <div class="d-flex">
                       <i style="cursor:pointer" class="pe-7s-check pe-2x font-weight-bold text-success"
-                        @click="markAllAttendanceTrue(filter.classDescId, 1, 'aft')"></i>
+                        @click="markAttendanceForAll(filter.classDescId, 1, 'aft', 'present')"></i>
                       <i style="cursor:pointer" class="pe-7s-close-circle pe-2x font-weight-bold text-danger"
-                        @click="markAllAttendanceTrue(filter.classDescId, 0, 'aft')"></i>
+                        @click="markAttendanceForAll(filter.classDescId, 0, 'aft', 'absent')"></i>
                       <i style="cursor:pointer" class="fa fa-circle-o fa-2x font-weight-100 text-dark"
-                        @click="markAllAttendanceTrue(filter.classDescId, null, 'aft')"></i>
+                        @click="markAttendanceForAll(filter.classDescId, null, 'aft', 'unmarked')"></i>
                     </div>Monday
                   </th>
                   <th width="10%" class="text-center" v-else>
@@ -339,11 +339,11 @@
                   <th width="10%" class="text-center" v-if="filter.date == dates[1]">
                     <div class="d-flex">
                       <i style="cursor:pointer" class="pe-7s-check pe-2x font-weight-bold text-success"
-                        @click="markAllAttendanceTrue(filter.classDescId, 1, 'aft')"></i>
+                        @click="markAttendanceForAll(filter.classDescId, 1, 'aft', 'present')"></i>
                       <i style="cursor:pointer" class="pe-7s-close-circle pe-2x font-weight-bold text-danger"
-                        @click="markAllAttendanceTrue(filter.classDescId, 0, 'aft')"></i>
+                        @click="markAttendanceForAll(filter.classDescId, 0, 'aft', 'absent')"></i>
                       <i style="cursor:pointer" class="fa fa-circle-o fa-2x font-weight-100 text-dark"
-                        @click="markAllAttendanceTrue(filter.classDescId, null, 'aft')"></i>
+                        @click="markAttendanceForAll(filter.classDescId, null, 'aft', 'unmarked')"></i>
                     </div>Tuesday
                   </th>
                   <th width="10%" class="text-center" v-else>
@@ -356,11 +356,11 @@
                   <th width="10%" class="text-center" v-if="filter.date == dates[2]">
                     <div class="d-flex">
                       <i style="cursor:pointer" class="pe-7s-check pe-2x font-weight-bold text-success"
-                        @click="markAllAttendanceTrue(filter.classDescId, 1, 'aft')"></i>
+                        @click="markAttendanceForAll(filter.classDescId, 1, 'aft', 'present')"></i>
                       <i style="cursor:pointer" class="pe-7s-close-circle pe-2x font-weight-bold text-danger"
-                        @click="markAllAttendanceTrue(filter.classDescId, 0, 'aft')"></i>
+                        @click="markAttendanceForAll(filter.classDescId, 0, 'aft', 'absent')"></i>
                       <i style="cursor:pointer" class="fa fa-circle-o fa-2x font-weight-100 text-dark"
-                        @click="markAllAttendanceTrue(filter.classDescId, null, 'aft')"></i>
+                        @click="markAttendanceForAll(filter.classDescId, null, 'aft', 'unmarked')"></i>
                     </div>Wednesday
                   </th>
                   <th width="10%" class="text-center" v-else>
@@ -373,11 +373,11 @@
                   <th width="10%" class="text-center" v-if="filter.date == dates[3]">
                     <div class="d-flex">
                       <i style="cursor:pointer" class="pe-7s-check pe-2x font-weight-bold text-success"
-                        @click="markAllAttendanceTrue(filter.classDescId, 1, 'aft')"></i>
+                        @click="markAttendanceForAll(filter.classDescId, 1, 'aft', 'present')"></i>
                       <i style="cursor:pointer" class="pe-7s-close-circle pe-2x font-weight-bold text-danger"
-                        @click="markAllAttendanceTrue(filter.classDescId, 0, 'aft')"></i>
+                        @click="markAttendanceForAll(filter.classDescId, 0, 'aft', 'absent')"></i>
                       <i style="cursor:pointer" class="fa fa-circle-o fa-2x font-weight-100 text-dark"
-                        @click="markAllAttendanceTrue(filter.classDescId, null, 'aft')"></i>
+                        @click="markAttendanceForAll(filter.classDescId, null, 'aft', 'unmarked')"></i>
                     </div>Thursday
                   </th>
                   <th width="10%" class="text-center" v-else>
@@ -390,11 +390,11 @@
                   <th width="10%" class="text-center" v-if="filter.date == dates[4]">
                     <div class="d-flex">
                       <i style="cursor:pointer" class="pe-7s-check pe-2x font-weight-bold text-success"
-                        @click="markAllAttendanceTrue(filter.classDescId, 1, 'aft')"></i>
+                        @click="markAttendanceForAll(filter.classDescId, 1, 'aft', 'present')"></i>
                       <i style="cursor:pointer" class="pe-7s-close-circle pe-2x font-weight-bold text-danger"
-                        @click="markAllAttendanceTrue(filter.classDescId, 0, 'aft')"></i>
+                        @click="markAttendanceForAll(filter.classDescId, 0, 'aft', 'absent')"></i>
                       <i style="cursor:pointer" class="fa fa-circle-o fa-2x font-weight-100 text-dark"
-                        @click="markAllAttendanceTrue(filter.classDescId, null, 'aft')"></i>
+                        @click="markAttendanceForAll(filter.classDescId, null, 'aft', 'unmarked')"></i>
                     </div>Friday
                   </th>
                   <th width="10%" class="text-center" v-else>
@@ -679,11 +679,11 @@ export default {
       }
     },
 
-    markAllAttendanceTrue(classDescId, status, type) {
-      // console.log(filters, 222);
+    markAttendanceForAll(classDescId, status, type, attVal) {
+      console.log(attVal, 222);
       this.$swal({
         icon: "warning",
-        title: "Mark attendance as present for all students",
+        title: "Mark attendance as " + attVal + " for all students",
         text: "Are you sure you want to Perform this operation ?",
         type: "warning",
         showCancelButton: true,
