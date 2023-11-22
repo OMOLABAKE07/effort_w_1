@@ -1,72 +1,60 @@
 <template>
   <div class="card-body">
-    <VueElementLoading
-      :active="changePlanLoading"
-      spinner="line-scale"
-      color="var(--primary)"
-    />
+    <VueElementLoading :active="changePlanLoading" spinner="line-scale" color="var(--primary)" />
     <!-- <form @submit.prevent="changePlan"> -->
-      <div class="input-group mb-3">
-        <div class="input-group-prepend">
-          <span class="input-group-text">Students Population</span>
-        </div>
-        <select
-          class="form-control custom-select"
-          v-model="limit.students_limit"
-          @change="getAllPlansA()"
-        >
-          <option value>-- Choose Students Population Range --</option>
-          <template v-if="$page.tenant.state == 27">
-            <option value="1 - 50">1 - 50</option>
-            <option value="51 - 99">51 - 99</option>
-          </template>
-          <template v-else>
-            <option value="0 - 99">0 - 99</option>
-          </template>
+    <div class="input-group mb-3">
+      <div class="input-group-prepend">
+        <span class="input-group-text">Students Population</span>
+      </div>
+      <select class="form-control custom-select" v-model="limit.students_limit" @change="getAllPlansA()">
+        <option value>-- Choose Students Population Range --</option>
+        <template>
+          <option value="1 - 50">1 - 50</option>
+          <option value="51 - 99">51 - 99</option>
+          <option value="0 - 99">0 - 99</option>
           <option value="100 - 199">100 - 199</option>
           <option value="200 and above">200 and above</option>
-        </select>
-      </div>
+        </template>
+      </select>
+    </div>
 
-      <div class="input-group mb-3">
-        <div class="input-group-prepend">
-          <span class="input-group-text" v-show="planAction_a">Plans</span>
-          <span class="input-group-text" v-show="planActionLoading_a">
-            <i class="fa fa-spinner fa-spin"></i>
-          </span>
-        </div>
-        <select class="form-control custom-select" v-model="form.agent_plan_id" @change="getPlanA()">
-          <option value>-- Select Plan --</option>
-          <option v-for="pln in plans_a" :key="pln.id" :value="pln.id">{{pln.display_name}} (&#8358;{{pln.price | toNumber}})</option>
-        </select>
+    <div class="input-group mb-3">
+      <div class="input-group-prepend">
+        <span class="input-group-text" v-show="planAction_a">Plans</span>
+        <span class="input-group-text" v-show="planActionLoading_a">
+          <i class="fa fa-spinner fa-spin"></i>
+        </span>
       </div>
-      <VueElementLoading :active="loading_a" spinner="line-scale" color="var(--primary)" />
-      <div class="card-border mb-3 card card-body border-primary" v-show="showPlanA">
-        <!-- <h5 class="card-title">{{plan_a.name}} (&#8358;{{plan_a.price | toNumber}})</h5> -->
-        <p>{{plan_a.description}}</p>
-        <div class="row">
-          <div class="col-sm-6">
-            <button
-              class="border-0 btn-transition btn btn-outline-primary"
-              @click="showModuleA();"
-            >{{text_a}}</button>
-          </div>
+      <select class="form-control custom-select" v-model="form.agent_plan_id" @change="getPlanA()">
+        <option value>-- Select Plan --</option>
+        <option v-for="pln in plans_a" :key="pln.id" :value="pln.id">{{ pln.display_name }} (&#8358;{{ pln.price |
+          toNumber }})</option>
+      </select>
+    </div>
+    <VueElementLoading :active="loading_a" spinner="line-scale" color="var(--primary)" />
+    <div class="card-border mb-3 card card-body border-primary" v-show="showPlanA">
+      <!-- <h5 class="card-title">{{plan_a.name}} (&#8358;{{plan_a.price | toNumber}})</h5> -->
+      <p>{{ plan_a.description }}</p>
+      <div class="row">
+        <div class="col-sm-6">
+          <button class="border-0 btn-transition btn btn-outline-primary" @click="showModuleA();">{{ text_a }}</button>
         </div>
-        <div class="row" v-if="showTextA == true">
-          <div class="col-sm-6" v-for="pk in package_plan_a" :key="pk.id">
-            <ul>
-              <li>
-                <b>{{pk.pac_name}}</b>
-                <ul v-for="mod in pk.modules" :key="mod.id">
-                  <li>{{mod.mod_name}}</li>
-                </ul>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <br />
-        <button @click="changePlan()" class="btn-shadow align-items-center btn btn-primary">Proceed</button>
       </div>
+      <div class="row" v-if="showTextA == true">
+        <div class="col-sm-6" v-for="pk in package_plan_a" :key="pk.id">
+          <ul>
+            <li>
+              <b>{{ pk.pac_name }}</b>
+              <ul v-for="mod in pk.modules" :key="mod.id">
+                <li>{{ mod.mod_name }}</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <br />
+      <button @click="changePlan()" class="btn-shadow align-items-center btn btn-primary">Proceed</button>
+    </div>
     <!-- </form> -->
   </div>
 </template>  
@@ -98,8 +86,8 @@ export default {
       package_plan_a: {},
       limit: {},
       form: new Form(
-          this.subscription,
-        ),
+        this.subscription,
+      ),
     };
   },
   filters: {
@@ -174,7 +162,7 @@ export default {
         });
     },
     getLimit() {
-          this.limit = JSON.parse(this.form.my_plans.plan.data);
+      this.limit = JSON.parse(this.form.my_plans.plan.data);
     },
     changePlan() {
       this.changePlanLoading = true;
@@ -211,9 +199,9 @@ export default {
   created() {
     this.getActiveSessionTerm();
   },
-  mounted: function() {
-   this.getLimit()
-   this.getAllPlansA()
+  mounted: function () {
+    this.getLimit()
+    this.getAllPlansA()
   }
 };
 </script>

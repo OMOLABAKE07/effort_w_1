@@ -243,7 +243,6 @@ class TakeAttendanceController extends Controller
    */
     public function markAttendance(Request $request)
     {
-
         $mark = Attendance::where('id', $request->input('id'))->first();
 
         // $student = StudentRegistration::with('user','class_description')->where('id', $mark->student_id)->first(); 
@@ -354,6 +353,150 @@ class TakeAttendanceController extends Controller
             'total_attendance' => $days_present
         ]);
 
+        return true;
+    }
+
+    public function combinedClassMarkedAttendance(Request $request)
+    {
+        $subschool_id = Cookie::get('current_sub_school');
+
+        $sess = getActiveTerm($this->subschool_id);
+
+        $sess_term = $sess->id;
+
+
+        $students = DB::table('student_registrations as sr')
+            ->join('users as u', 'u.id', '=', 'sr.user_id')
+            ->join('class_descriptions as cd', 'cd.id', '=', 'sr.class_description_id')
+            ->select('sr.id', 'u.fname', 'u.mname', 'u.lname', 'u.user_id')
+            ->where(['sr.class_description_id' => $request->classDescId, 'sr.session_term_id' => $sess_term])
+            // ->distinct('sr.id', 'u.fname', 'u.mname', 'u.lname', 'u.user_id')
+            ->get();
+
+
+        // Get an array of all "id" values
+        $ids = $students->pluck('id')->toArray();
+
+        $mark3 = Attendance::whereIn('student_id', $ids)
+            ->where('date', $request->date)
+            ->where('week_term_id', $request->weekId)
+            ->get();
+
+
+        $contents = [];
+
+        foreach ($mark3 as $mk) {
+            $content = json_decode(
+                $mk->content,
+                true
+            );
+            // Do something with $content
+            $contents[] = $content;
+        }
+
+        // Perform the attendance logic for each student
+        foreach ($students as $student) {
+            // Get the attendance type set for the school
+
+            $config = AttendanceConfiguration::where(['name' => 'attendance_type', 'status' => 'active', 'sub_school_id' => $this->subschool_id])->first();
+
+            $status = "";
+            if ($request->input('status') == '1') {
+                $status = 'Present';
+            }
+            if ($request->input('status') == '0') {
+                $status = 'Absent';
+            }
+
+            if ($config->value == 'simple') {
+                if ($request->input('type') == 'morn') {
+                    // Pass the new values into an array
+                    $value = ['is_present' => $request->input('status'), 'reason' => null, 'datetime' => date('Y-m-d h:i:s')];
+
+
+                    $replace = array_replace($content['morning'], $value);
+                    $content['morning'] = $replace;
+
+                    if (in_array($request->input('status'), [0, 1])) {
+                        activity()->withProperties([
+                            'Status' => $status,
+                        ])->log('Marked morning attendance of' . ' ' . '(' . $student->user_id . ')' . ' ' . $student->fname . ' ' . $student->lname . ' ' . $student->mname);
+                    } else {
+                        activity()
+                            ->log('Unmarked morning attendance of' . ' ' . '(' . $student->user_id . ')' . ' ' . $student->fname . ' ' . $student->lname . ' ' . $student->mname);
+                    }
+                }
+
+                if ($request->input('type') == 'aft') {
+                    $value = ['is_present' => $request->input('status'), 'reason' => null, 'datetime' => date('Y-m-d h:i:s')];
+                    $replace = array_replace($content['afternoon'], $value);
+                    $content['afternoon'] = $replace;
+                    if (in_array($request->input('status'), [0, 1])) {
+                        activity()->withProperties([
+                            'Status' => $status,
+                        ])->log('Marked afternoon attendance of' . ' ' . '(' . $student->user_id . ')' . ' ' . $student->fname . ' ' . $student->lname . ' ' . $student->mname);
+                    } else {
+                        activity()
+                            ->log('Unmarked afternoon attendance of' . ' ' . '(' . $student->user_id . ')' . ' ' . $student->fname . ' ' . $student->lname . ' ' . $student->mname);
+                    }
+                }
+            }
+
+            if ($config->value == 'extended') {
+                if ($request->input('type') == 'morn') {
+                    // pass the new values into an array
+                    $value = ['is_present' => $request->input('status'), 'reason' => $request->input('reason'), 'datetime' => date('Y-m-d h:i:s')];
+                    // dd($value);
+                    // replace the morning array with the values
+                    $replace = array_replace($content['morning'], $value);
+                    // dd($request->input('status'));
+                    $content['morning'] = $replace;
+
+                    if (in_array($request->input('status'), [0, 1])) {
+                        activity()->withProperties([
+                            'Status' => $status,
+                            'Remark' => $request->input('reason'),
+                        ])
+                            ->log('Marked morning attendance of' . ' ' . '(' . $student->user_id . ')' . ' ' . $student->fname . ' ' . $student->lname . ' ' . $student->mname);
+                    } else {
+                        activity()
+                            ->log('Unmarked morning attendance of' . ' ' . '(' . $student->user_id . ')' . ' ' . $student->fname . ' ' . $student->lname . ' ' . $student->mname);
+                    }
+                } elseif ($request->input('type') == 'aft') {
+
+                    $value = ['is_present' => $request->input('status'), 'reason' => $request->input('reason'), 'datetime' => date('Y-m-d h:i:s')];
+                    $replace = array_replace($content['afternoon'], $value);
+                    $content['afternoon'] = $replace;
+
+                    if (in_array($request->input('status'), [0, 1])) {
+                        activity()->withProperties([
+                            'Status' => $status,
+                            'Remark' => $request->input('reason'),
+                        ])
+                            ->log('Marked afternoon attendance of' . ' ' . '(' . $student->user_id . ')' . ' ' . $student->fname . ' ' . $student->lname . ' ' . $student->mname);
+                    } else {
+                        activity()
+                            ->log('Unmarked morning attendance of' . ' ' . '(' . $student->user_id . ')' . ' ' . $student->fname . ' ' . $student->lname . ' ' . $student->mname);
+                    }
+                }
+            }
+            Attendance::where('student_id', $student->id)
+                ->where('date', $request->date)
+                ->where('week_term_id', $request->weekId)
+                ->update([
+                    'content' => json_encode($content),
+                ]);
+
+            foreach ($mark3 as $mark) {
+                $morning_present = Attendance::where('student_id', $mark->student_id)->whereJsonContains('content->morning->is_present', 1)->count();
+                $afternoon_present = Attendance::where('student_id', $mark->student_id)->whereJsonContains('content->afternoon->is_present', 1)->count();
+                $days_present = $morning_present + $afternoon_present;
+
+                StudentRegistration::where('id', $mark->student_id)->update([
+                    'total_attendance' => $days_present
+                ]);
+            }
+        }
         return true;
     }
 }

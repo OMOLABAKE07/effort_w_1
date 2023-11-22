@@ -1,15 +1,9 @@
 <template>
   <div>
     <div class="row">
-      <VueElementLoading
-        :active="simpleLoading"
-        spinner="line-scale"
-        color="var(--primary)"
-      />
+      <VueElementLoading :active="simpleLoading" spinner="line-scale" color="var(--primary)" />
       <div class="col-md-6 col-lg-3">
-        <div
-          class="card-shadow-danger mb-3 widget-chart widget-chart2 text-left card"
-        >
+        <div class="card-shadow-danger mb-3 widget-chart widget-chart2 text-left card">
           <div class="widget-content p-0 w-100">
             <div class="widget-content-outer">
               <div class="widget-content-wrapper">
@@ -20,14 +14,8 @@
                 </div>
                 <div class="widget-content-right w-100">
                   <div class="progress-bar-xs progress">
-                    <div
-                      class="progress-bar bg-danger"
-                      role="progressbar"
-                      :aria-valuenow="used_days"
-                      aria-valuemin="0"
-                      aria-valuemax="total_days"
-                      :style="progressStyles"
-                    ></div>
+                    <div class="progress-bar bg-danger" role="progressbar" :aria-valuenow="used_days" aria-valuemin="0"
+                      aria-valuemax="total_days" :style="progressStyles"></div>
                   </div>
                 </div>
               </div>
@@ -41,9 +29,7 @@
         </div>
       </div>
       <div class="col-md-6 col-lg-3">
-        <div
-          class="card-shadow-success mb-3 widget-chart widget-chart2 text-left card"
-        >
+        <div class="card-shadow-success mb-3 widget-chart widget-chart2 text-left card">
           <div class="widget-content p-0 w-100">
             <div class="widget-content-outer">
               <div class="widget-content-wrapper">
@@ -54,14 +40,8 @@
                 </div>
                 <div class="widget-content-right w-100">
                   <div class="progress-bar-xs progress">
-                    <div
-                      class="progress-bar bg-success"
-                      role="progressbar"
-                      aria-valuenow="54"
-                      aria-valuemin="0"
-                      aria-valuemax="100"
-                      :style="totalStyles"
-                    ></div>
+                    <div class="progress-bar bg-success" role="progressbar" aria-valuenow="54" aria-valuemin="0"
+                      aria-valuemax="100" :style="totalStyles"></div>
                   </div>
                 </div>
               </div>
@@ -75,9 +55,7 @@
         </div>
       </div>
       <div class="col-md-6 col-lg-3">
-        <div
-          class="card-shadow-warning mb-3 widget-chart widget-chart2 text-left card"
-        >
+        <div class="card-shadow-warning mb-3 widget-chart widget-chart2 text-left card">
           <div class="widget-content p-0 w-100">
             <div class="widget-content-outer">
               <div class="widget-content-wrapper">
@@ -88,14 +66,8 @@
                 </div>
                 <div class="widget-content-right w-100">
                   <div class="progress-bar-xs progress">
-                    <div
-                      class="progress-bar bg-warning"
-                      role="progressbar"
-                      aria-valuenow="32"
-                      aria-valuemin="0"
-                      aria-valuemax="100"
-                      :style="morningStyles"
-                    ></div>
+                    <div class="progress-bar bg-warning" role="progressbar" aria-valuenow="32" aria-valuemin="0"
+                      aria-valuemax="100" :style="morningStyles"></div>
                   </div>
                 </div>
               </div>
@@ -109,9 +81,7 @@
         </div>
       </div>
       <div class="col-md-6 col-lg-3">
-        <div
-          class="card-shadow-info mb-3 widget-chart widget-chart2 text-left card"
-        >
+        <div class="card-shadow-info mb-3 widget-chart widget-chart2 text-left card">
           <div class="widget-content p-0 w-100">
             <div class="widget-content-outer">
               <div class="widget-content-wrapper">
@@ -122,14 +92,8 @@
                 </div>
                 <div class="widget-content-right w-100">
                   <div class="progress-bar-xs progress">
-                    <div
-                      class="progress-bar bg-info"
-                      role="progressbar"
-                      aria-valuenow="89"
-                      aria-valuemin="0"
-                      aria-valuemax="100"
-                      :style="afternoonStyles"
-                    ></div>
+                    <div class="progress-bar bg-info" role="progressbar" aria-valuenow="89" aria-valuemin="0"
+                      aria-valuemax="100" :style="afternoonStyles"></div>
                   </div>
                 </div>
               </div>
@@ -147,12 +111,8 @@
       <div class="card-body">
         <div class="text-center">
           <b-form-group>
-            <b-form-radio-group
-              id="radio-group-1"
-              v-model="selected"
-              :options="options"
-              name="radio-options"
-            ></b-form-radio-group>
+            <b-form-radio-group id="radio-group-1" v-model="selected" :options="options"
+              name="radio-options"></b-form-radio-group>
           </b-form-group>
         </div>
         <div class="row mb-4">
@@ -161,17 +121,10 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Select Class</span>
               </div>
-              <select
-                class="form-control custom-select"
-                v-model="filter.classDescId"
-                @change="getRecord()"
-              >
+              <select class="form-control custom-select" v-model="filter.classDescId" @change="getRecord()">
                 <option value="">-- Select Class --</option>
-                <option
-                  v-for="class_desc in class_descriptions"
-                  :key="class_desc.class_description_id"
-                  :value="class_desc.class_description_id"
-                >
+                <option v-for="class_desc in class_descriptions" :key="class_desc.class_description_id"
+                  :value="class_desc.class_description_id">
                   {{ class_desc.className }}
                 </option>
               </select>
@@ -182,14 +135,10 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Week</span>
               </div>
-              <select
-                class="form-control custom-select"
-                v-model="filter.weekId"
-                @change="
-                  getDates();
-                  getRecord();
-                "
-              >
+              <select class="form-control custom-select" v-model="filter.weekId" @change="
+                getDates();
+              getRecord();
+              ">
                 <option value="">-- Select Week --</option>
                 <option v-for="wk in weeks" :key="wk.wk_id" :value="wk.wk_id">
                   {{ wk.week_name }}
@@ -215,35 +164,107 @@
         <div class="row">
           <center>
             <div class="alert alert-info" v-if="isFriday == true">
-              <strong
-                ><span class="fa fa-info-circle"></span> Its the end of week
+              <strong><span class="fa fa-info-circle"></span> Its the end of week
                 today, kindly
-                <inertia-link
-                  :href="$route('result.admin.mark_affective_and_psychomotor')"
-                  method="get"
-                  class="text-info"
-                  >CLICK HERE</inertia-link
-                >
+                <inertia-link :href="$route('result.admin.mark_affective_and_psychomotor')" method="get"
+                  class="text-info">CLICK HERE</inertia-link>
                 to rate your pupils' affective and psychomotor domain for the
-                week.</strong
-              >
+                week.</strong>
             </div>
           </center>
           <div class="col-md-9">
-            <table
-              class="table table-sm table-bordered table-striped table-hover table-responsive-sm"
-              v-if="selected == 'morning' && record.length != 0"
-            >
+            <table class="table table-sm table-bordered table-striped table-hover table-responsive-sm"
+              v-if="selected == 'morning' && record.length != 0">
               <thead>
                 <tr>
                   <th width="5%">#</th>
                   <th width="25%">Fullname</th>
                   <!-- <th>Sex</th> -->
-                  <th width="11%">Monday</th>
-                  <th width="11%">Tuesday</th>
-                  <th width="11%">Wednesday</th>
-                  <th width="11%">Thursday</th>
-                  <th width="11%">Friday</th>
+                  <th width="11%" class="text-center" v-if="filter.date == dates[0]">
+                    <div class="d-flex">
+                      <i class="pe-7s-check pe-2x font-weight-bold text-success" style="cursor:pointer"
+                        @click="markAttendanceForAll(filter.classDescId, 1, 'morn', 'present')"></i>
+                      <i class="pe-7s-close-circle pe-2x font-weight-bold text-danger" style="cursor:pointer"
+                        @click="markAttendanceForAll(filter.classDescId, 0, 'morn', 'absent')"></i>
+                      <i class="fa fa-circle-o fa-2x font-weight-100 text-dark" style="cursor:pointer"
+                        @click="markAttendanceForAll(filter.classDescId, null, 'morn', 'unmarked')"></i>
+                    </div>Monday
+                  </th>
+                  <th width="10%" class="text-center" v-else>
+                    <div class="d-flex">
+                      <i class="pe-7s-check pe-2x font-weight-bold text-success"></i>
+                      <i class="pe-7s-close-circle pe-2x font-weight-bold text-danger"></i>
+                      <i class="fa fa-circle-o fa-2x font-weight-100 text-dark"></i>
+                    </div>Monday
+                  </th>
+                  <th th width=" 11%" class="text-center" v-if="filter.date == dates[1]">
+                    <div class="d-flex">
+                      <i class="pe-7s-check pe-2x font-weight-bold text-success" style="cursor:pointer"
+                        @click="markAttendanceForAll(filter.classDescId, 1, 'morn', 'present')"></i>
+                      <i class="pe-7s-close-circle pe-2x font-weight-bold text-danger" style="cursor:pointer"
+                        @click="markAttendanceForAll(filter.classDescId, 0, 'morn', 'absent')"></i>
+                      <i class="fa fa-circle-o fa-2x font-weight-100 text-dark" style="cursor:pointer"
+                        @click="markAttendanceForAll(filter.classDescId, null, 'morn', 'unmarked')"></i>
+                    </div>Tuesday
+                  </th>
+                  <th width="10%" class="text-center" v-else>
+                    <div class="d-flex">
+                      <i class="pe-7s-check pe-2x font-weight-bold text-success"></i>
+                      <i class="pe-7s-close-circle pe-2x font-weight-bold text-danger"></i>
+                      <i class="fa fa-circle-o fa-2x font-weight-100 text-dark"></i>
+                    </div>Tuesday
+                  </th>
+                  <th width="11%" class="text-center" v-if="filter.date == dates[2]">
+                    <div class="d-flex">
+                      <i class="pe-7s-check pe-2x font-weight-bold text-success" style="cursor:pointer"
+                        @click="markAttendanceForAll(filter.classDescId, 1, 'morn', 'present')"></i>
+                      <i class="pe-7s-close-circle pe-2x font-weight-bold text-danger" style="cursor:pointer"
+                        @click="markAttendanceForAll(filter.classDescId, 0, 'morn', 'absent')"></i>
+                      <i class="fa fa-circle-o fa-2x font-weight-100 text-dark" style="cursor:pointer"
+                        @click="markAttendanceForAll(filter.classDescId, null, 'morn', 'unmarked')"></i>
+                    </div>Wednesday
+                  </th>
+                  <th width="10%" class="text-center" v-else>
+                    <div class="d-flex">
+                      <i class="pe-7s-check pe-2x font-weight-bold text-success"></i>
+                      <i class="pe-7s-close-circle pe-2x font-weight-bold text-danger"></i>
+                      <i class="fa fa-circle-o fa-2x font-weight-100 text-dark"></i>
+                    </div>Wednesday
+                  </th>
+                  <th width="11%" class="text-center" v-if="filter.date == dates[3]">
+                    <div class="d-flex">
+                      <i class="pe-7s-check pe-2x font-weight-bold text-success" style="cursor:pointer"
+                        @click="markAttendanceForAll(filter.classDescId, 1, 'morn', 'present')"></i>
+                      <i class="pe-7s-close-circle pe-2x font-weight-bold text-danger" style="cursor:pointer"
+                        @click="markAttendanceForAll(filter.classDescId, 0, 'morn', 'absent')"></i>
+                      <i class="fa fa-circle-o fa-2x font-weight-100 text-dark" style="cursor:pointer"
+                        @click="markAttendanceForAll(filter.classDescId, null, 'morn', 'unmarked')"></i>
+                    </div>Thursday
+                  </th>
+                  <th width="10%" class="text-center" v-else>
+                    <div class="d-flex">
+                      <i class="pe-7s-check pe-2x font-weight-bold text-success"></i>
+                      <i class="pe-7s-close-circle pe-2x font-weight-bold text-danger"></i>
+                      <i class="fa fa-circle-o fa-2x font-weight-100 text-dark"></i>
+                    </div>Thursday
+                  </th>
+                  <th width="11%" class="text-center" v-if="filter.date == dates[4]">
+                    <div class="d-flex">
+                      <i class="pe-7s-check pe-2x font-weight-bold text-success" style="cursor:pointer"
+                        @click="markAttendanceForAll(filter.classDescId, 1, 'morn', 'present')"></i>
+                      <i class="pe-7s-close-circle pe-2x font-weight-bold text-danger" style="cursor:pointer"
+                        @click="markAttendanceForAll(filter.classDescId, 0, 'morn', 'absent')"></i>
+                      <i class="fa fa-circle-o fa-2x font-weight-100 text-dark" style="cursor:pointer"
+                        @click="markAttendanceForAll(filter.classDescId, null, 'morn', 'unmarked')"></i>
+                    </div>Friday
+                  </th>
+                  <th width="10%" class="text-center" v-else>
+                    <div class="d-flex">
+                      <i class="pe-7s-check pe-2x font-weight-bold text-success"></i>
+                      <i class="pe-7s-close-circle pe-2x font-weight-bold text-danger"></i>
+                      <i class="fa fa-circle-o fa-2x font-weight-100 text-dark"></i>
+                    </div>Friday
+                  </th>
                   <th width="10%">Weekly Total</th>
                 </tr>
               </thead>
@@ -255,253 +276,130 @@
                   </td>
                   <!-- <td>M</td> -->
                   <template v-for="(r, i) in rec[1]">
-                    <td
-                      class="text-center"
-                      :key="r.id"
-                      v-if="!r.holiday_description"
-                    >
-                      <div
-                        class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                        style="background: rgb(181, 253, 223) !important"
-                        v-if="r.date == filter.date"
-                      >
-                        <b-dropdown
-                          toggle-class="btn-icon btn-icon-only"
-                          variant="link"
-                          right
-                        >
+                    <td class="text-center" :key="r.id" v-if="!r.holiday_description">
+                      <div class="btn-actions-pane-right text-capitalize actions-icon-btn"
+                        style="background: rgb(181, 253, 223) !important" v-if="r.date == filter.date">
+                        <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
                           <span slot="button-content">
-                            <strong
-                              class="fa fa-check-circle text-success icon"
-                              v-if="
-                                JSON.parse(r.content).morning.is_present == 1 &&
-                                JSON.parse(r.content).morning.reason == null
-                              "
-                            ></strong>
-                            <strong
-                              class="fa fa-check-circle text-success icon"
-                              v-if="
-                                JSON.parse(r.content).morning.is_present == 1 &&
-                                JSON.parse(r.content).morning.reason ==
-                                  'punctual'
-                              "
-                            ></strong>
-                            <strong
-                              class="fa fa-check-circle text-info icon"
-                              v-if="
-                                JSON.parse(r.content).morning.is_present == 1 &&
-                                JSON.parse(r.content).morning.reason == 'late'
-                              "
-                            ></strong>
-                            <strong
-                              class="fa fa-times-circle text-warning icon"
-                              v-if="
-                                JSON.parse(r.content).morning.is_present == 0 &&
-                                JSON.parse(r.content).morning.reason == 'sick'
-                              "
-                            ></strong>
-                            <strong
-                              class="fa fa-times-circle text-focus icon"
-                              v-if="
-                                JSON.parse(r.content).morning.is_present == 0 &&
-                                JSON.parse(r.content).morning.reason ==
-                                  'holiday'
-                              "
-                            ></strong>
-                            <strong
-                              class="fa fa-times-circle text-danger icon"
-                              v-if="
-                                JSON.parse(r.content).morning.is_present == 0 &&
-                                JSON.parse(r.content).morning.reason ==
-                                  'unpermitted'
-                              "
-                            ></strong>
-                            <strong
-                              class="fa fa-times-circle text-danger icon"
-                              v-if="
-                                JSON.parse(r.content).morning.is_present == 0 &&
-                                JSON.parse(r.content).morning.reason == null
-                              "
-                            ></strong>
-                            <strong
-                              class="fa fa-circle-o text-focus icon"
-                              v-if="
-                                JSON.parse(r.content).morning.is_present ==
-                                  null &&
-                                JSON.parse(r.content).morning.reason == null
-                              "
-                            ></strong>
+                            <strong class="fa fa-check-circle text-success icon" v-if="JSON.parse(r.content).morning.is_present == 1 &&
+                              JSON.parse(r.content).morning.reason == null
+                              "></strong>
+                            <strong class="fa fa-check-circle text-success icon" v-if="JSON.parse(r.content).morning.is_present == 1 &&
+                              JSON.parse(r.content).morning.reason ==
+                              'punctual'
+                              "></strong>
+                            <strong class="fa fa-check-circle text-info icon" v-if="JSON.parse(r.content).morning.is_present == 1 &&
+                              JSON.parse(r.content).morning.reason == 'late'
+                              "></strong>
+                            <strong class="fa fa-times-circle text-warning icon" v-if="JSON.parse(r.content).morning.is_present == 0 &&
+                              JSON.parse(r.content).morning.reason == 'sick'
+                              "></strong>
+                            <strong class="fa fa-times-circle text-focus icon" v-if="JSON.parse(r.content).morning.is_present == 0 &&
+                              JSON.parse(r.content).morning.reason ==
+                              'holiday'
+                              "></strong>
+                            <strong class="fa fa-times-circle text-danger icon" v-if="JSON.parse(r.content).morning.is_present == 0 &&
+                              JSON.parse(r.content).morning.reason ==
+                              'unpermitted'
+                              "></strong>
+                            <strong class="fa fa-times-circle text-danger icon" v-if="JSON.parse(r.content).morning.is_present == 0 &&
+                              JSON.parse(r.content).morning.reason == null
+                              "></strong>
+                            <strong class="fa fa-circle-o text-focus icon" v-if="JSON.parse(r.content).morning.is_present ==
+                              null &&
+                              JSON.parse(r.content).morning.reason == null
+                              "></strong>
                           </span>
                           <div>
-                            <button
-                              type="button"
-                              tabindex="0"
-                              class="dropdown-item"
-                              @click="
-                                markAttendance(r.id, 'punctual', 1, 'morn')
-                              "
-                            >
-                              <i
-                                class="fa fa-check-circle text-success icon-t"
-                              ></i>
+                            <button type="button" tabindex="0" class="dropdown-item" @click="
+                              markAttendance(r.id, 'punctual', 1, 'morn')
+                              ">
+                              <i class="fa fa-check-circle text-success icon-t"></i>
                               <span> Present (Punctual)</span>
                             </button>
                           </div>
                           <div>
-                            <button
-                              type="button"
-                              tabindex="0"
-                              class="dropdown-item"
-                              @click="markAttendance(r.id, 'late', 1, 'morn')"
-                            >
-                              <i
-                                class="fa fa-check-circle text-info icon-t"
-                              ></i>
+                            <button type="button" tabindex="0" class="dropdown-item"
+                              @click="markAttendance(r.id, 'late', 1, 'morn')">
+                              <i class="fa fa-check-circle text-info icon-t"></i>
                               <span> Present (Late)</span>
                             </button>
                           </div>
                           <div>
-                            <button
-                              type="button"
-                              tabindex="0"
-                              class="dropdown-item"
-                              @click="markAttendance(r.id, 'sick', 0, 'morn')"
-                            >
-                              <i
-                                class="fa fa-times-circle text-warning icon-t"
-                              ></i>
+                            <button type="button" tabindex="0" class="dropdown-item"
+                              @click="markAttendance(r.id, 'sick', 0, 'morn')">
+                              <i class="fa fa-times-circle text-warning icon-t"></i>
                               <span> Absent (Sick)</span>
                             </button>
                           </div>
                           <div>
-                            <button
-                              type="button"
-                              tabindex="0"
-                              class="dropdown-item"
-                              @click="
-                                markAttendance(r.id, 'holiday', 0, 'morn')
-                              "
-                            >
-                              <i
-                                class="fa fa-times-circle text-focus icon-t"
-                              ></i>
+                            <button type="button" tabindex="0" class="dropdown-item" @click="
+                              markAttendance(r.id, 'holiday', 0, 'morn')
+                              ">
+                              <i class="fa fa-times-circle text-focus icon-t"></i>
                               <span> Absent (On Holiday)</span>
                             </button>
                           </div>
                           <div>
-                            <button
-                              type="button"
-                              tabindex="0"
-                              class="dropdown-item"
-                              @click="
-                                markAttendance(r.id, 'unpermitted', 0, 'morn')
-                              "
-                            >
-                              <i
-                                class="fa fa-times-circle text-danger icon-t"
-                              ></i>
+                            <button type="button" tabindex="0" class="dropdown-item" @click="
+                              markAttendance(r.id, 'unpermitted', 0, 'morn')
+                              ">
+                              <i class="fa fa-times-circle text-danger icon-t"></i>
                               <span> Absent (Without Permission)</span>
                             </button>
                           </div>
                           <div>
-                            <button
-                              type="button"
-                              tabindex="0"
-                              class="dropdown-item"
-                              @click="markAttendance(r.id, null, null, 'morn')"
-                            >
+                            <button type="button" tabindex="0" class="dropdown-item"
+                              @click="markAttendance(r.id, null, null, 'morn')">
                               <i class="fa fa-circle-o text-focus icon-t"></i>
                               <span>Unmark</span>
                             </button>
                           </div>
                         </b-dropdown>
-                        <strong
-                          class="fa fa-check-circle text-success icon"
-                          v-if="
-                            JSON.parse(r.content).morning.is_present == 1 &&
-                            JSON.parse(r.content).morning.reason == null &&
-                            r.date != filter.date
-                          "
-                        ></strong>
-                        <strong
-                          class="fa fa-check-circle text-success icon"
-                          v-if="
-                            JSON.parse(r.content).morning.is_present == 1 &&
-                            JSON.parse(r.content).morning.reason ==
-                              'punctual' &&
-                            r.date != filter.date
-                          "
-                        ></strong>
-                        <strong
-                          class="fa fa-check-circle text-info icon"
-                          v-if="
-                            JSON.parse(r.content).morning.is_present == 1 &&
-                            JSON.parse(r.content).morning.reason == 'late' &&
-                            r.date != filter.date
-                          "
-                        ></strong>
-                        <strong
-                          class="fa fa-times-circle text-warning icon"
-                          v-if="
-                            JSON.parse(r.content).morning.is_present == 0 &&
-                            JSON.parse(r.content).morning.reason == 'sick' &&
-                            r.date != filter.date
-                          "
-                        ></strong>
-                        <strong
-                          class="fa fa-times-circle text-focus icon"
-                          v-if="
-                            JSON.parse(r.content).morning.is_present == 0 &&
-                            JSON.parse(r.content).morning.reason == 'holiday' &&
-                            r.date != filter.date
-                          "
-                        ></strong>
-                        <strong
-                          class="fa fa-times-circle text-danger icon"
-                          v-if="
-                            JSON.parse(r.content).morning.is_present == 0 &&
-                            JSON.parse(r.content).morning.reason ==
-                              'unpermitted' &&
-                            r.date != filter.date
-                          "
-                        ></strong>
-                        <strong
-                          class="fa fa-times-circle text-danger icon"
-                          v-if="
-                            JSON.parse(r.content).morning.is_present == 0 &&
-                            JSON.parse(r.content).morning.reason == null &&
-                            r.date != filter.date
-                          "
-                        ></strong>
-                        <strong
-                          class="fa fa-circle-o text-focus icon"
-                          v-if="
-                            JSON.parse(r.content).morning.is_present == null &&
-                            JSON.parse(r.content).morning.reason == null &&
-                            r.date != filter.date
-                          "
-                        ></strong>
+                        <strong class="fa fa-check-circle text-success icon" v-if="JSON.parse(r.content).morning.is_present == 1 &&
+                          JSON.parse(r.content).morning.reason == null &&
+                          r.date != filter.date
+                          "></strong>
+                        <strong class="fa fa-check-circle text-success icon" v-if="JSON.parse(r.content).morning.is_present == 1 &&
+                          JSON.parse(r.content).morning.reason ==
+                          'punctual' &&
+                          r.date != filter.date
+                          "></strong>
+                        <strong class="fa fa-check-circle text-info icon" v-if="JSON.parse(r.content).morning.is_present == 1 &&
+                          JSON.parse(r.content).morning.reason == 'late' &&
+                          r.date != filter.date
+                          "></strong>
+                        <strong class="fa fa-times-circle text-warning icon" v-if="JSON.parse(r.content).morning.is_present == 0 &&
+                          JSON.parse(r.content).morning.reason == 'sick' &&
+                          r.date != filter.date
+                          "></strong>
+                        <strong class="fa fa-times-circle text-focus icon" v-if="JSON.parse(r.content).morning.is_present == 0 &&
+                          JSON.parse(r.content).morning.reason == 'holiday' &&
+                          r.date != filter.date
+                          "></strong>
+                        <strong class="fa fa-times-circle text-danger icon" v-if="JSON.parse(r.content).morning.is_present == 0 &&
+                          JSON.parse(r.content).morning.reason ==
+                          'unpermitted' &&
+                          r.date != filter.date
+                          "></strong>
+                        <strong class="fa fa-times-circle text-danger icon" v-if="JSON.parse(r.content).morning.is_present == 0 &&
+                          JSON.parse(r.content).morning.reason == null &&
+                          r.date != filter.date
+                          "></strong>
+                        <strong class="fa fa-circle-o text-focus icon" v-if="JSON.parse(r.content).morning.is_present == null &&
+                          JSON.parse(r.content).morning.reason == null &&
+                          r.date != filter.date
+                          "></strong>
                       </div>
 
                       <div v-else>
                         <!-- <span :id="'mark'+r.id" class="fa fa-spinner" style="display:none;"></span> -->
-                        <strong
-                          :id="'check' + r.id"
-                          class="fa fa-times text-danger icon"
-                          v-if="JSON.parse(r.content).morning.is_present == 0"
-                        ></strong>
-                        <strong
-                          :id="'check' + r.id"
-                          class="fa fa-check text-success icon"
-                          v-if="JSON.parse(r.content).morning.is_present == 1"
-                        ></strong>
-                        <strong
-                          :id="'check' + r.id"
-                          class="fa fa-circle-o text-focus icon"
-                          v-if="
-                            JSON.parse(r.content).morning.is_present == null
-                          "
-                        ></strong>
+                        <strong :id="'check' + r.id" class="fa fa-times text-danger icon"
+                          v-if="JSON.parse(r.content).morning.is_present == 0"></strong>
+                        <strong :id="'check' + r.id" class="fa fa-check text-success icon"
+                          v-if="JSON.parse(r.content).morning.is_present == 1"></strong>
+                        <strong :id="'check' + r.id" class="fa fa-circle-o text-focus icon" v-if="JSON.parse(r.content).morning.is_present == null
+                          "></strong>
                       </div>
                     </td>
                     <td v-else :key="r.id" class="bg-light text-center">
@@ -513,19 +411,97 @@
                 </tr>
               </tbody>
             </table>
-            <table
-              class="table table-sm table-bordered table-striped table-hover table-responsive-sm"
-              v-if="selected == 'afternoon' && record.length != 0"
-            >
+            <table class="table table-sm table-bordered table-striped table-hover table-responsive-sm"
+              v-if="selected == 'afternoon' && record.length != 0">
               <thead>
                 <tr>
                   <th width="5%">#</th>
                   <th width="25%">Fullname</th>
-                  <th width="11%">Monday</th>
-                  <th width="11%">Tuesday</th>
-                  <th width="11%">Wednesday</th>
-                  <th width="11%">Thursday</th>
-                  <th width="11%">Friday</th>
+                  <th width="11%" class="text-center" v-if="filter.date == dates[0]">
+                    <div class="d-flex">
+                      <i class="pe-7s-check pe-2x font-weight-bold text-success" style="cursor:pointer"
+                        @click="markAttendanceForAll(filter.classDescId, 1, 'aft', 'present')"></i>
+                      <i class="pe-7s-close-circle pe-2x font-weight-bold text-danger" style="cursor:pointer"
+                        @click="markAttendanceForAll(filter.classDescId, 0, 'aft', 'absent')"></i>
+                      <i class="fa fa-circle-o fa-2x font-weight-100 text-dark" style="cursor:pointer"
+                        @click="markAttendanceForAll(filter.classDescId, null, 'aft', 'unmarked')"></i>
+                    </div>Monday
+                  </th>
+                  <th width="10%" class="text-center" v-else>
+                    <div class="d-flex">
+                      <i class="pe-7s-check pe-2x font-weight-bold text-success"></i>
+                      <i class="pe-7s-close-circle pe-2x font-weight-bold text-danger"></i>
+                      <i class="fa fa-circle-o fa-2x font-weight-100 text-dark"></i>
+                    </div>Monday
+                  </th>
+                  <th width="11%" class="text-center" v-if="filter.date == dates[1]">
+                    <div class="d-flex">
+                      <i class="pe-7s-check pe-2x font-weight-bold text-success" style="cursor:pointer"
+                        @click="markAttendanceForAll(filter.classDescId, 1, 'aft', 'present')"></i>
+                      <i class="pe-7s-close-circle pe-2x font-weight-bold text-danger" style="cursor:pointer"
+                        @click="markAttendanceForAll(filter.classDescId, 0, 'aft', 'absent')"></i>
+                      <i class="fa fa-circle-o fa-2x font-weight-100 text-dark" style="cursor:pointer"
+                        @click="markAttendanceForAll(filter.classDescId, null, 'aft', 'unmarked')"></i>
+                    </div>Tuesday
+                  </th>
+                  <th width="10%" class="text-center" v-else>
+                    <div class="d-flex">
+                      <i class="pe-7s-check pe-2x font-weight-bold text-success"></i>
+                      <i class="pe-7s-close-circle pe-2x font-weight-bold text-danger"></i>
+                      <i class="fa fa-circle-o fa-2x font-weight-100 text-dark"></i>
+                    </div>Tuesday
+                  </th>
+                  <th width="11%" class="text-center" v-if="filter.date == dates[2]">
+                    <div class="d-flex">
+                      <i class="pe-7s-check pe-2x font-weight-bold text-success" style="cursor:pointer"
+                        @click="markAttendanceForAll(filter.classDescId, 1, 'aft', 'present')"></i>
+                      <i class="pe-7s-close-circle pe-2x font-weight-bold text-danger" style="cursor:pointer"
+                        @click="markAttendanceForAll(filter.classDescId, 0, 'aft', 'absent')"></i>
+                      <i class="fa fa-circle-o fa-2x font-weight-100 text-dark" style="cursor:pointer"
+                        @click="markAttendanceForAll(filter.classDescId, null, 'aft', 'unmarked')"></i>
+                    </div>Wednesday
+                  </th>
+                  <th width="10%" class="text-center" v-else>
+                    <div class="d-flex">
+                      <i class="pe-7s-check pe-2x font-weight-bold text-success"></i>
+                      <i class="pe-7s-close-circle pe-2x font-weight-bold text-danger"></i>
+                      <i class="fa fa-circle-o fa-2x font-weight-100 text-dark"></i>
+                    </div>Wednesday
+                  </th>
+                  <th width="11%" class="text-center" v-if="filter.date == dates[3]">
+                    <div class="d-flex">
+                      <i class="pe-7s-check pe-2x font-weight-bold text-success" style="cursor:pointer"
+                        @click="markAttendanceForAll(filter.classDescId, 1, 'aft', 'present')"></i>
+                      <i class="pe-7s-close-circle pe-2x font-weight-bold text-danger" style="cursor:pointer"
+                        @click="markAttendanceForAll(filter.classDescId, 0, 'aft', 'absent')"></i>
+                      <i s class="fa fa-circle-o fa-2x font-weight-50 text-dark" style="cursor:pointer"
+                        @click="markAttendanceForAll(filter.classDescId, null, 'aft', 'unmarked')"></i>
+                    </div>Thursday
+                  </th>
+                  <th width="10%" class="text-center" v-else>
+                    <div class="d-flex">
+                      <i class="pe-7s-check pe-2x font-weight-bold text-success"></i>
+                      <i class="pe-7s-close-circle pe-2x font-weight-bold text-danger"></i>
+                      <i class="fa fa-circle-o fa-2x font-weight-100 text-dark"></i>
+                    </div>Thursday
+                  </th>
+                  <th width="11%" class="text-center" v-if="filter.date == dates[4]">
+                    <div class="d-flex">
+                      <i class="pe-7s-check pe-2x font-weight-bold text-success" style="cursor:pointer"
+                        @click="markAttendanceForAll(filter.classDescId, 1, 'aft', 'present')"></i>
+                      <i class="pe-7s-close-circle pe-2x font-weight-bold text-danger" style="cursor:pointer"
+                        @click="markAttendanceForAll(filter.classDescId, 0, 'aft', 'absent')"></i>
+                      <i class="fa fa-circle-o fa-2x font-weight-50 text-dark" style="cursor:pointer"
+                        @click="markAttendanceForAll(filter.classDescId, null, 'aft', 'unmarked')"></i>
+                    </div>Friday
+                  </th>
+                  <th width="10%" class="text-center" v-else>
+                    <div class="d-flex">
+                      <i class="pe-7s-check pe-2x font-weight-bold text-success"></i>
+                      <i class="pe-7s-close-circle pe-2x font-weight-bold text-danger"></i>
+                      <i class="fa fa-circle-o fa-2x font-weight-100 text-dark"></i>
+                    </div>Friday
+                  </th>
                   <th width="10%">Weekly Total</th>
                 </tr>
               </thead>
@@ -538,260 +514,138 @@
                   <!-- <td>M</td> -->
 
                   <template v-for="(r, i) in rec[1]">
-                    <td
-                      class="text-center"
-                      :key="r.id"
-                      v-if="!r.holiday_description"
-                    >
-                      <div
-                        class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                        style="background: rgb(181, 253, 223) !important"
-                        v-if="r.date == filter.date"
-                      >
-                        <b-dropdown
-                          toggle-class="btn-icon btn-icon-only"
-                          variant="link"
-                          right
-                        >
+                    <td class="text-center" :key="r.id" v-if="!r.holiday_description">
+                      <div class="btn-actions-pane-right text-capitalize actions-icon-btn"
+                        style="background: rgb(181, 253, 223) !important" v-if="r.date == filter.date">
+                        <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
                           <span slot="button-content">
-                            <strong
-                              class="fa fa-check-circle text-success icon"
-                              v-if="
-                                JSON.parse(r.content).afternoon.is_present ==
-                                  1 &&
-                                JSON.parse(r.content).afternoon.reason == null
-                              "
-                            ></strong>
-                            <strong
-                              class="fa fa-check-circle text-success icon"
-                              v-if="
-                                JSON.parse(r.content).afternoon.is_present ==
-                                  1 &&
-                                JSON.parse(r.content).afternoon.reason ==
-                                  'punctual'
-                              "
-                            ></strong>
-                            <strong
-                              class="fa fa-check-circle text-info icon"
-                              v-if="
-                                JSON.parse(r.content).afternoon.is_present ==
-                                  1 &&
-                                JSON.parse(r.content).afternoon.reason == 'late'
-                              "
-                            ></strong>
-                            <strong
-                              class="fa fa-times-circle text-warning icon"
-                              v-if="
-                                JSON.parse(r.content).afternoon.is_present ==
-                                  0 &&
-                                JSON.parse(r.content).afternoon.reason == 'sick'
-                              "
-                            ></strong>
-                            <strong
-                              class="fa fa-times-circle text-focus icon"
-                              v-if="
-                                JSON.parse(r.content).afternoon.is_present ==
-                                  0 &&
-                                JSON.parse(r.content).afternoon.reason ==
-                                  'holiday'
-                              "
-                            ></strong>
-                            <strong
-                              class="fa fa-times-circle text-danger icon"
-                              v-if="
-                                JSON.parse(r.content).afternoon.is_present ==
-                                  0 &&
-                                JSON.parse(r.content).afternoon.reason ==
-                                  'unpermitted'
-                              "
-                            ></strong>
-                            <strong
-                              class="fa fa-times-circle text-danger icon"
-                              v-if="
-                                JSON.parse(r.content).afternoon.is_present ==
-                                  0 &&
-                                JSON.parse(r.content).afternoon.reason == null
-                              "
-                            ></strong>
-                            <strong
-                              class="fa fa-circle-o text-focus icon"
-                              v-if="
-                                JSON.parse(r.content).afternoon.is_present ==
-                                  null &&
-                                JSON.parse(r.content).afternoon.reason == null
-                              "
-                            ></strong>
+                            <strong class="fa fa-check-circle text-success icon" v-if="JSON.parse(r.content).afternoon.is_present ==
+                              1 &&
+                              JSON.parse(r.content).afternoon.reason == null
+                              "></strong>
+                            <strong class="fa fa-check-circle text-success icon" v-if="JSON.parse(r.content).afternoon.is_present ==
+                              1 &&
+                              JSON.parse(r.content).afternoon.reason ==
+                              'punctual'
+                              "></strong>
+                            <strong class="fa fa-check-circle text-info icon" v-if="JSON.parse(r.content).afternoon.is_present ==
+                              1 &&
+                              JSON.parse(r.content).afternoon.reason == 'late'
+                              "></strong>
+                            <strong class="fa fa-times-circle text-warning icon" v-if="JSON.parse(r.content).afternoon.is_present ==
+                              0 &&
+                              JSON.parse(r.content).afternoon.reason == 'sick'
+                              "></strong>
+                            <strong class="fa fa-times-circle text-focus icon" v-if="JSON.parse(r.content).afternoon.is_present ==
+                              0 &&
+                              JSON.parse(r.content).afternoon.reason ==
+                              'holiday'
+                              "></strong>
+                            <strong class="fa fa-times-circle text-danger icon" v-if="JSON.parse(r.content).afternoon.is_present ==
+                              0 &&
+                              JSON.parse(r.content).afternoon.reason ==
+                              'unpermitted'
+                              "></strong>
+                            <strong class="fa fa-times-circle text-danger icon" v-if="JSON.parse(r.content).afternoon.is_present ==
+                              0 &&
+                              JSON.parse(r.content).afternoon.reason == null
+                              "></strong>
+                            <strong class="fa fa-circle-o text-focus icon" v-if="JSON.parse(r.content).afternoon.is_present ==
+                              null &&
+                              JSON.parse(r.content).afternoon.reason == null
+                              "></strong>
                           </span>
                           <div>
-                            <button
-                              type="button"
-                              tabindex="0"
-                              class="dropdown-item"
-                              @click="
-                                markAttendance(r.id, 'punctual', 1, 'aft')
-                              "
-                            >
-                              <i
-                                class="fa fa-check-circle text-success icon-t"
-                              ></i>
+                            <button type="button" tabindex="0" class="dropdown-item" @click="
+                              markAttendance(r.id, 'punctual', 1, 'aft')
+                              ">
+                              <i class="fa fa-check-circle text-success icon-t"></i>
                               <span> Present (Punctual)</span>
                             </button>
                           </div>
                           <div>
-                            <button
-                              type="button"
-                              tabindex="0"
-                              class="dropdown-item"
-                              @click="markAttendance(r.id, 'late', 1, 'aft')"
-                            >
-                              <i
-                                class="fa fa-check-circle text-info icon-t"
-                              ></i>
+                            <button type="button" tabindex="0" class="dropdown-item"
+                              @click="markAttendance(r.id, 'late', 1, 'aft')">
+                              <i class="fa fa-check-circle text-info icon-t"></i>
                               <span> Present (Late)</span>
                             </button>
                           </div>
                           <div>
-                            <button
-                              type="button"
-                              tabindex="0"
-                              class="dropdown-item"
-                              @click="markAttendance(r.id, 'sick', 0, 'aft')"
-                            >
-                              <i
-                                class="fa fa-times-circle text-warning icon-t"
-                              ></i>
+                            <button type="button" tabindex="0" class="dropdown-item"
+                              @click="markAttendance(r.id, 'sick', 0, 'aft')">
+                              <i class="fa fa-times-circle text-warning icon-t"></i>
                               <span> Absent (Sick)</span>
                             </button>
                           </div>
                           <div>
-                            <button
-                              type="button"
-                              tabindex="0"
-                              class="dropdown-item"
-                              @click="markAttendance(r.id, 'holiday', 0, 'aft')"
-                            >
-                              <i
-                                class="fa fa-times-circle text-focus icon-t"
-                              ></i>
+                            <button type="button" tabindex="0" class="dropdown-item"
+                              @click="markAttendance(r.id, 'holiday', 0, 'aft')">
+                              <i class="fa fa-times-circle text-focus icon-t"></i>
                               <span> Absent (On Holiday)</span>
                             </button>
                           </div>
                           <div>
-                            <button
-                              type="button"
-                              tabindex="0"
-                              class="dropdown-item"
-                              @click="
-                                markAttendance(r.id, 'unpermitted', 0, 'aft')
-                              "
-                            >
-                              <i
-                                class="fa fa-times-circle text-danger icon-t"
-                              ></i>
+                            <button type="button" tabindex="0" class="dropdown-item" @click="
+                              markAttendance(r.id, 'unpermitted', 0, 'aft')
+                              ">
+                              <i class="fa fa-times-circle text-danger icon-t"></i>
                               <span> Absent (Without Permission)</span>
                             </button>
                           </div>
                           <div>
-                            <button
-                              type="button"
-                              tabindex="0"
-                              class="dropdown-item"
-                              @click="markAttendance(r.id, null, null, 'aft')"
-                            >
+                            <button type="button" tabindex="0" class="dropdown-item"
+                              @click="markAttendance(r.id, null, null, 'aft')">
                               <i class="fa fa-circle-o text-focus icon-t"></i>
                               <span>Unmark</span>
                             </button>
                           </div>
                         </b-dropdown>
-                        <strong
-                          class="fa fa-check-circle text-success icon"
-                          v-if="
-                            JSON.parse(r.content).afternoon.is_present == 1 &&
-                            JSON.parse(r.content).afternoon.reason == null &&
-                            r.date != filter.date
-                          "
-                        ></strong>
-                        <strong
-                          class="fa fa-check-circle text-success icon"
-                          v-if="
-                            JSON.parse(r.content).afternoon.is_present == 1 &&
-                            JSON.parse(r.content).afternoon.reason ==
-                              'punctual' &&
-                            r.date != filter.date
-                          "
-                        ></strong>
-                        <strong
-                          class="fa fa-check-circle text-info icon"
-                          v-if="
-                            JSON.parse(r.content).afternoon.is_present == 1 &&
-                            JSON.parse(r.content).afternoon.reason == 'late' &&
-                            r.date != filter.date
-                          "
-                        ></strong>
-                        <strong
-                          class="fa fa-times-circle text-warning icon"
-                          v-if="
-                            JSON.parse(r.content).afternoon.is_present == 0 &&
-                            JSON.parse(r.content).afternoon.reason == 'sick' &&
-                            r.date != filter.date
-                          "
-                        ></strong>
-                        <strong
-                          class="fa fa-times-circle text-focus icon"
-                          v-if="
-                            JSON.parse(r.content).afternoon.is_present == 0 &&
-                            JSON.parse(r.content).afternoon.reason ==
-                              'holiday' &&
-                            r.date != filter.date
-                          "
-                        ></strong>
-                        <strong
-                          class="fa fa-times-circle text-danger icon"
-                          v-if="
-                            JSON.parse(r.content).afternoon.is_present == 0 &&
-                            JSON.parse(r.content).afternoon.reason ==
-                              'unpermitted' &&
-                            r.date != filter.date
-                          "
-                        ></strong>
-                        <strong
-                          class="fa fa-times-circle text-danger icon"
-                          v-if="
-                            JSON.parse(r.content).afternoon.is_present == 0 &&
-                            JSON.parse(r.content).afternoon.reason == null &&
-                            r.date != filter.date
-                          "
-                        ></strong>
-                        <strong
-                          class="fa fa-circle-o text-focus icon"
-                          v-if="
-                            JSON.parse(r.content).afternoon.is_present ==
-                              null &&
-                            JSON.parse(r.content).afternoon.reason == null &&
-                            r.date != filter.date
-                          "
-                        ></strong>
+                        <strong class="fa fa-check-circle text-success icon" v-if="JSON.parse(r.content).afternoon.is_present == 1 &&
+                          JSON.parse(r.content).afternoon.reason == null &&
+                          r.date != filter.date
+                          "></strong>
+                        <strong class="fa fa-check-circle text-success icon" v-if="JSON.parse(r.content).afternoon.is_present == 1 &&
+                          JSON.parse(r.content).afternoon.reason ==
+                          'punctual' &&
+                          r.date != filter.date
+                          "></strong>
+                        <strong class="fa fa-check-circle text-info icon" v-if="JSON.parse(r.content).afternoon.is_present == 1 &&
+                          JSON.parse(r.content).afternoon.reason == 'late' &&
+                          r.date != filter.date
+                          "></strong>
+                        <strong class="fa fa-times-circle text-warning icon" v-if="JSON.parse(r.content).afternoon.is_present == 0 &&
+                          JSON.parse(r.content).afternoon.reason == 'sick' &&
+                          r.date != filter.date
+                          "></strong>
+                        <strong class="fa fa-times-circle text-focus icon" v-if="JSON.parse(r.content).afternoon.is_present == 0 &&
+                          JSON.parse(r.content).afternoon.reason ==
+                          'holiday' &&
+                          r.date != filter.date
+                          "></strong>
+                        <strong class="fa fa-times-circle text-danger icon" v-if="JSON.parse(r.content).afternoon.is_present == 0 &&
+                          JSON.parse(r.content).afternoon.reason ==
+                          'unpermitted' &&
+                          r.date != filter.date
+                          "></strong>
+                        <strong class="fa fa-times-circle text-danger icon" v-if="JSON.parse(r.content).afternoon.is_present == 0 &&
+                          JSON.parse(r.content).afternoon.reason == null &&
+                          r.date != filter.date
+                          "></strong>
+                        <strong class="fa fa-circle-o text-focus icon" v-if="JSON.parse(r.content).afternoon.is_present ==
+                          null &&
+                          JSON.parse(r.content).afternoon.reason == null &&
+                          r.date != filter.date
+                          "></strong>
                       </div>
 
                       <div v-else>
                         <!-- <span :id="'mark'+r.id" class="fa fa-spinner" style="display:none;"></span> -->
-                        <strong
-                          :id="'check' + r.id"
-                          class="fa fa-times text-danger icon"
-                          v-if="JSON.parse(r.content).morning.is_present == 0"
-                        ></strong>
-                        <strong
-                          :id="'check' + r.id"
-                          class="fa fa-check text-success icon"
-                          v-if="JSON.parse(r.content).morning.is_present == 1"
-                        ></strong>
-                        <strong
-                          :id="'check' + r.id"
-                          class="fa fa-circle-o text-focus icon"
-                          v-if="
-                            JSON.parse(r.content).morning.is_present == null
-                          "
-                        ></strong>
+                        <strong :id="'check' + r.id" class="fa fa-times text-danger icon"
+                          v-if="JSON.parse(r.content).morning.is_present == 0"></strong>
+                        <strong :id="'check' + r.id" class="fa fa-check text-success icon"
+                          v-if="JSON.parse(r.content).morning.is_present == 1"></strong>
+                        <strong :id="'check' + r.id" class="fa fa-circle-o text-focus icon" v-if="JSON.parse(r.content).morning.is_present == null
+                          "></strong>
                       </div>
                     </td>
                     <td v-else :key="r.id" class="bg-light text-center">
@@ -912,6 +766,9 @@ export default {
         status: "",
         reason: "",
         type: "",
+        classDescId: "",
+        weekId: "",
+        date: "",
       }),
       record: {},
       records: {},
@@ -984,7 +841,7 @@ export default {
         .catch((err) => {
           toastr["success"](this.getMessage("attendanceFailed"), "Error");
         })
-        .finally(() => {});
+        .finally(() => { });
     },
     getPunctualityRate(filters = null, url = false) {
       this.simpleLoading = true;
@@ -1016,6 +873,52 @@ export default {
       if (today.getDay() == 5) {
         this.isFriday = true;
       }
+    },
+
+    markAttendanceForAll(classDescId, status, type, attVal) {
+      // console.log(filters, 222);
+      this.$swal({
+        icon: "warning",
+        title: "Mark attendance as " + attVal + " for all students",
+        text: "Are you sure you want to Perform this operation ?",
+        type: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Yes Continue!",
+        cancelButtonText: "No, Exit!",
+        cancelButtonColor: "#d92550",
+        showCloseButton: true,
+        showLoaderOnConfirm: true,
+      }).then((result) => {
+        if (result.value) {
+          this.attendanceloading = true
+
+          this.form.status = status;
+          this.form.type = type;
+          this.form.classDescId = classDescId;
+          this.form.weekId = this.filter.weekId;
+          this.form.date = this.filter.date;
+
+          this.form
+            .post("/attendance/mark_attendance_for_class")
+
+            .then((res) => {
+              toastr.success('Operation Successful', "success");
+              this.loading = false;
+              eventBus.$emit("attendanceMarked");
+            })
+            .catch((err) => {
+              this.attendanceloading = false
+              // toastr.error('Operation Failed', "error");
+            })
+            .finally(() => {
+              this.attendanceloading = false
+            });
+        } else {
+          this.$swal("Cancelled", "Operation Cancelled", "info");
+          this.loading = false;
+        }
+      });
+
     },
   },
   filters: {
@@ -1069,7 +972,7 @@ export default {
     this.getDateRange(this.filter);
     this.checkFriday();
   },
-  mounted() {},
+  mounted() { },
   computed: {
     progressStyles() {
       return {
@@ -1099,12 +1002,15 @@ export default {
 li {
   list-style: none;
 }
+
 .icon {
   font-size: 18px;
 }
+
 .icon-t {
   font-size: 16px !important;
 }
+
 .reduce {
   padding: 3px !important;
   width: 50%;
