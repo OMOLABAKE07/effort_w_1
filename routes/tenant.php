@@ -886,6 +886,7 @@ Route::middleware([
                 Route::post('/attendance_report_overview', 'App\Attendance\Report\AttendanceReportController@attendance_report_overview')->name('app.attendance.attendance_report.overview');
                 Route::get('/attendance_report_download', 'App\Attendance\Report\AttendanceReportController@attendance_report_download')->name('app.attendance.attendance_report.attendance_report_download');
                 // Route::get('/attendance_report_download', [AttendanceController::class, 'attendance_report_download'])->name('attendance_report_download');
+                Route::post('/mark_attendance_for_class', 'App\Attendance\TakeAttendance\TakeAttendanceController@combinedClassMarkedAttendance')->name('app.attendance.take-attendance.mark-attendance-for-class');
             });
             // end attendance route
 

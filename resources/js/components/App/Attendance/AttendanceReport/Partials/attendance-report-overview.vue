@@ -2,36 +2,21 @@
   <div>
     <div class="content">
       <div class="main-card mb-3 p-3 card">
-        <VueElementLoading
-          :active="loading"
-          spinner="line-scale"
-          color="var(--primary)"
-        />
+        <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
         <div class="card-header mb-3">
           <i class="header-icon lnr-chart-bars icon-gradient bg-plum-plate"></i>
-          Take Attendance &nbsp;
+          Attendance Report&nbsp;
           <b-badge href="#" variant="info" id="takeAttendance" pill>
             <i class="fa fa-question" aria-hidden="true"></i>
           </b-badge>
-          <div
-            v-if="attendance_report.length != ''"
-            class="btn-actions-pane-right text-capitalize mt-3 mb-3"
-          >
-            <button
-              class="btn btn-lg btn-focus mr-2"
-              @click="get_attendance_report_download"
-            >
+          <div v-if="attendance_report.length != ''" class="btn-actions-pane-right text-capitalize mt-3 mb-3">
+            <button class="btn btn-lg btn-focus mr-2" @click="get_attendance_report_download">
               <i class="fa fa-print mr-2"></i> Download Attendance Report
             </button>
           </div>
         </div>
-        <b-popover
-          :target="'takeAttendance'"
-          :placement="'right'"
-          title="Attendance Report Help"
-          triggers="hover focus"
-          :content="'Here, class teacher can generate attendance report for the term based on class assigned to him or her and can as well print it.'"
-        ></b-popover>
+        <b-popover :target="'takeAttendance'" :placement="'right'" title="Attendance Report Help" triggers="hover focus"
+          :content="'Here, class teacher can generate attendance report for the term based on class assigned to him or her and can as well print it.'"></b-popover>
 
         <br class="card-body" id="printReport" />
         <div class="row justify-content-center">
@@ -44,16 +29,9 @@
                       <div class="input-group-prepend">
                         <span class="input-group-text">Session-Term</span>
                       </div>
-                      <select
-                        class="form-control custom-select"
-                        v-model="filter.sessTermId"
-                      >
+                      <select class="form-control custom-select" v-model="filter.sessTermId">
                         <option value="">-- Select Term --</option>
-                        <option
-                          v-for="ses_term in sesTermAll"
-                          :key="ses_term.id"
-                          :value="ses_term.id"
-                        >
+                        <option v-for="ses_term in sesTermAll" :key="ses_term.id" :value="ses_term.id">
                           {{
                             ses_term.session.sesname +
                             " - " +
@@ -68,17 +46,9 @@
                       <div class="input-group-prepend">
                         <span class="input-group-text">Programme</span>
                       </div>
-                      <select
-                        class="form-control custom-select"
-                        v-model="filter.progId"
-                        @change="getClasses()"
-                      >
+                      <select class="form-control custom-select" v-model="filter.progId" @change="getClasses()">
                         <option value="">-- Select Programme --</option>
-                        <option
-                          v-for="program in programmes"
-                          :key="program.id"
-                          :value="program.id"
-                        >
+                        <option v-for="program in programmes" :key="program.id" :value="program.id">
                           {{ program.prog_name }}
                         </option>
                       </select>
@@ -89,31 +59,18 @@
                       <div class="input-group-prepend">
                         <span class="input-group-text">Class</span>
                       </div>
-                      <select
-                        class="form-control custom-select"
-                        v-model="filter.classDescId"
-                        ref="sess"
-                        @change="getData()"
-                      >
+                      <select class="form-control custom-select" v-model="filter.classDescId" ref="sess"
+                        @change="getData()">
                         <option value="">-- Select Class --</option>
-                        <option
-                          v-for="class_desc in class_descriptions"
-                          :key="class_desc.class_description_id"
-                          :value="class_desc.class_description_id"
-                        >
+                        <option v-for="class_desc in class_descriptions" :key="class_desc.class_description_id"
+                          :value="class_desc.class_description_id">
                           {{ class_desc.className }}
                         </option>
                       </select>
                     </div>
                   </div>
-                  <div
-                    v-if="selectedTerm && selectedClass && selectedProg"
-                    class="col-md-3 col-12 text-center"
-                  >
-                    <button
-                      class="btn btn-success btn-lg btn-block"
-                      @click="get_attendance_report"
-                    >
+                  <div v-if="selectedTerm && selectedClass && selectedProg" class="col-md-3 col-12 text-center">
+                    <button class="btn btn-success btn-lg btn-block" @click="get_attendance_report">
                       Fetch Report
                     </button>
                   </div>
@@ -131,16 +88,12 @@
                           </div>
                           <div class="widget-content-left fsize-1">
                             <span style="font-size: 15px">
-                              <i
-                                class="fa fa-square font-weight-bold text-success"
-                              ></i>
+                              <i class="fa fa-square font-weight-bold text-success"></i>
                               Morning
                             </span>
                             &nbsp;&nbsp;
                             <span style="font-size: 15px">
-                              <i
-                                class="fa fa-square font-weight-bold text-dark"
-                              ></i>
+                              <i class="fa fa-square font-weight-bold text-dark"></i>
                               Afternoon
                             </span>
                           </div>
@@ -160,23 +113,17 @@
                           </div>
                           <div class="widget-content-left fsize-1">
                             <span style="font-size: 15px">
-                              <i
-                                class="fa fa-check font-weight-bold text-success"
-                              ></i>
+                              <i class="fa fa-check font-weight-bold text-success"></i>
                               Present
                             </span>
                             &nbsp;&nbsp;
                             <span style="font-size: 15px">
-                              <i
-                                class="fa fa-close font-weight-bold text-dark"
-                              ></i>
+                              <i class="fa fa-close font-weight-bold text-dark"></i>
                               Absent
                             </span>
                             &nbsp;&nbsp;
                             <div style="font-size: 15px">
-                              <i
-                                class="fa fa-minus font-weight-bold text-success"
-                              ></i>
+                              <i class="fa fa-minus font-weight-bold text-success"></i>
                               Yet to be marked
                             </div>
                           </div>
@@ -189,19 +136,17 @@
                     <div class="card widget-chart text-left px-0">
                       <div class="card-body">
                         <div class="d-flex">
-                          <span
-                            >No. of time <br />
-                            school opened</span
-                          >
-                          <span class="ml-auto text-right"
-                            ><h1 class="text-success font-weight-bold">
+                          <span>No. of time <br />
+                            school opened</span>
+                          <span class="ml-auto text-right">
+                            <h1 class="text-success font-weight-bold">
                               {{
                                 this.attendance_report.opened
-                                  ? Number(this.attendance_report.opened)
-                                  : "-"
+                                ? Number(this.attendance_report.opened)
+                                : "-"
                               }}
-                            </h1></span
-                          >
+                            </h1>
+                          </span>
                         </div>
                       </div>
                     </div>
@@ -222,24 +167,17 @@
                           </span>
                           <div class="widget-content-wrapper">
                             <div class="widget-content-left pr-2 fsize-1">
-                              <div
-                                class="widget-numbers mt-0 fsize-1 text-alternate"
-                              >
+                              <div class="widget-numbers mt-0 fsize-1 text-alternate">
                                 {{ totalMarkedPercentage }}%
                               </div>
                             </div>
                             <div class="widget-content-right w-100">
                               <div class="progress-bar-xs progress">
-                                <div
-                                  class="progress-bar bg-alternate"
-                                  role="progressbar"
-                                  :aria-valuenow="totalMarkedPercentage + '%'"
-                                  aria-valuemin="0"
-                                  aria-valuemax="100"
+                                <div class="progress-bar bg-alternate" role="progressbar"
+                                  :aria-valuenow="totalMarkedPercentage + '%'" aria-valuemin="0" aria-valuemax="100"
                                   :style="{
                                     width: totalMarkedPercentage + '%',
-                                  }"
-                                ></div>
+                                  }"></div>
                               </div>
                             </div>
                           </div>
@@ -256,33 +194,19 @@
                   </div>
                 </div>
 
-                <div
-                  class="alert alert-warning text-center"
-                  v-if="
-                    !filter.sessTermId || !filter.progId || !filter.classDescId
-                  "
-                >
+                <div class="alert alert-warning text-center" v-if="!filter.sessTermId || !filter.progId || !filter.classDescId
+                  ">
                   <i class="fas fa-info-circle"></i>
                   <b>Select all filters to fetch Attendance Report</b>
                 </div>
-                <div
-                  class="scroll-area-lg"
-                  style="overflow-x: scroll !important; height: 700px"
-                >
-                  <div
-                    class="mb-3 card card-body shadow-none table-wrapper table-responsive-lg"
-                    v-if="attendance_report.length != ''"
-                  >
+                <div class="scroll-area-lg" style="overflow-x: scroll !important; height: 700px">
+                  <div class="mb-3 card card-body shadow-none table-wrapper table-responsive-lg"
+                    v-if="attendance_report.length != ''">
                     <div class="">
-                      <VueElementLoading
-                        :active="loading"
-                        spinner="line-scale"
-                        color="var(--primary)"
-                      />
+                      <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
                       <table
                         class="table table-responsive-sm table-sm scheme-table table-striped table-bordered table-hover"
-                        style="width: 2000px !important"
-                      >
+                        style="width: 2000px !important">
                         <thead>
                           <tr>
                             <!-- <th width="5%" rowspan="2">#</th> -->
@@ -290,33 +214,21 @@
                               Student
                             </th>
                             <th width="1%" rowspan="2">Gender</th>
-                            <th
-                              width="1%"
-                              colspan="5"
-                              class="text-center"
-                              v-for="(wk, index) in attendance_report.weeks"
-                              :key="index"
-                            >
+                            <th width="1%" colspan="5" class="text-center" v-for="(wk, index) in attendance_report.weeks"
+                              :key="index">
                               {{ wk.week_name }}
                             </th>
                             <th width="3%" rowspan="2">Total</th>
                             <th width="3%" rowspan="2">Percentage</th>
                           </tr>
                           <tr>
-                            <th
-                              v-for="(wk, index) in days"
-                              :key="index + '_' + wk"
-                              class="text-center"
-                            >
+                            <th v-for="(wk, index) in days" :key="index + '_' + wk" class="text-center">
                               {{ wk }}
                             </th>
                           </tr>
                         </thead>
 
-                        <tbody
-                          v-for="(wk, index) in extractedContentsPerStudent"
-                          :key="index"
-                        >
+                        <tbody v-for="(wk, index) in extractedContentsPerStudent" :key="index">
                           <td width="3%" class="fixed-column">
                             {{
                               wk.student.lname +
@@ -329,32 +241,16 @@
                           <td width="3%">
                             {{ wk.student.sex }}
                           </td>
-                          <td
-                            width="5%"
-                            v-for="(wk, index) in extractedContentsPerStudent[
-                              index
-                            ].contents"
-                            :key="index"
-                          >
-                            <tr
-                              class="d-flex justify-content-center align-items-center"
-                            >
+                          <td width="5%" v-for="(wk, index) in extractedContentsPerStudent[
+                            index
+                          ].contents" :key="index">
+                            <tr class="d-flex justify-content-center align-items-center">
                               <td>
-                                <p
-                                  style="font-size: 15px"
-                                  class="text-center"
-                                  v-if="wk.morning.is_present == true"
-                                >
+                                <p style="font-size: 15px" class="text-center" v-if="wk.morning.is_present == true">
                                   <i class="fa fa-check text-success"></i>
                                 </p>
-                                <p
-                                  style="font-size: 15px"
-                                  class="text-center"
-                                  v-else-if="wk.morning.is_present == false"
-                                >
-                                  <i
-                                    class="fa fa-times font-weight-bold text-success"
-                                  ></i>
+                                <p style="font-size: 15px" class="text-center" v-else-if="wk.morning.is_present == false">
+                                  <i class="fa fa-times font-weight-bold text-success"></i>
                                 </p>
 
                                 <p style="font-size: 15px" v-else>
@@ -362,18 +258,11 @@
                                 </p>
                               </td>
                               <td>
-                                <p
-                                  style="font-size: 15px"
-                                  class="text-center"
-                                  v-if="wk.afternoon.is_present == true"
-                                >
+                                <p style="font-size: 15px" class="text-center" v-if="wk.afternoon.is_present == true">
                                   <i class="fa fa-check text-dark"></i>
                                 </p>
-                                <p
-                                  style="font-size: 15px"
-                                  class="text-center"
-                                  v-else-if="wk.afternoon.is_present == false"
-                                >
+                                <p style="font-size: 15px" class="text-center"
+                                  v-else-if="wk.afternoon.is_present == false">
                                   <i class="fa fa-times text-dark"></i>
                                 </p>
 
@@ -385,36 +274,20 @@
                           </td>
                           <td>
                             <tr>
-                              <td
-                                v-if="wk.length != ''"
-                                class="font-weight-bold text-center"
-                                style="font-size: 15px"
-                              >
+                              <td v-if="wk.length != ''" class="font-weight-bold text-center" style="font-size: 15px">
                                 {{ wk.totalContent }}
                               </td>
-                              <td
-                                v-else
-                                class="font-weight-bold text-center"
-                                style="font-size: 15px"
-                              >
+                              <td v-else class="font-weight-bold text-center" style="font-size: 15px">
                                 -
                               </td>
                             </tr>
                           </td>
                           <td>
                             <tr>
-                              <td
-                                v-if="wk.length != ''"
-                                class="font-weight-bold text-center"
-                                style="font-size: 15px"
-                              >
+                              <td v-if="wk.length != ''" class="font-weight-bold text-center" style="font-size: 15px">
                                 {{ wk.percentageAttendance }} %
                               </td>
-                              <td
-                                v-else
-                                class="font-weight-bold text-center"
-                                style="font-size: 15px"
-                              >
+                              <td v-else class="font-weight-bold text-center" style="font-size: 15px">
                                 -
                               </td>
                             </tr>
@@ -820,7 +693,7 @@ export default {
     this.getClasses();
     this.checkDropdownsFilled();
   },
-  created() {},
+  created() { },
 };
 </script>
 <style scoped>
