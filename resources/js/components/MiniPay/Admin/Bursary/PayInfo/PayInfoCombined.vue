@@ -101,7 +101,7 @@
               </b-popover>
               <div class="btn-actions-pane-right text-capitalize actions-icon-btn mr-2">
                 <input type="checkbox" @click="selectAllOptional(optionalAll)" class="mr-2" v-model="optionalAll"> Select
-                all optional payments
+                all optional paymentsfgehjkdlv;
               </div>
             </div>
             <div class="card-body table-responsive">
