@@ -16,10 +16,10 @@ class AgentGateway extends Model
      *
      * @var array
      */
-    protected $hidden = [
-        'gateway_merchant_id', 'gateway_public_key',
-        'gateway_private_key'
-    ];
+    // protected $hidden = [
+    //     'gateway_merchant_id', 'gateway_public_key',
+    //     'gateway_private_key'
+    // ];
 
     public function agent()
     {
