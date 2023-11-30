@@ -479,6 +479,8 @@ class DownloadCsvSampleController extends Controller
             ->orWhere('is_admin', '=', null)
             ->get();
 
+        dd($staffs);
+
         // Your existing code for creating a staff record
         $school = School::select('*')->get();
 
