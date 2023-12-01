@@ -10,7 +10,8 @@
             <i class="fa fa-question" aria-hidden="true"></i>
           </b-badge>
           <div v-if="attendance_report.length != ''" class="btn-actions-pane-right text-capitalize mt-3 mb-3">
-            <button class="btn btn-lg btn-info mr-2" @click="get_attendance_report_excel_download">
+            <button v-if="extractedContentsPerStudent.length != ''" class="btn btn-lg btn-info mr-2"
+              @click="get_attendance_report_excel_download">
               <i class="fa fa-print mr-2"></i> Download Attendance Report Excel Format
             </button>
             <button class="btn btn-lg btn-focus mr-2" @click="get_attendance_report_download">
