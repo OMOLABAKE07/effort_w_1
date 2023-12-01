@@ -624,11 +624,11 @@ class AttendanceReportController extends Controller
         // }
 
         $dayMap = [
-            'Monday' => 'M',
-            'Tuesday' => 'T',
-            'Wednesday' => 'W',
-            'Thursday' => 'Th',
-            'Friday' => 'F',
+            'Monday' => 'Monday',
+            'Tuesday' => 'Tuesday',
+            'Wednesday' => 'Wednesday',
+            'Thursday' => 'Thursday',
+            'Friday' => 'Friday',
             // Add more days as needed
         ];
 
@@ -686,7 +686,22 @@ class AttendanceReportController extends Controller
 
 
         // Headers in bold from B4 to S4
-        $headerColumns = range('B', 'S');
+        $headerColumns = range('B', 'Z');
+
+        foreach ($headerColumns as $column) {
+            $cell = $column . '4';
+            $sheet->setCellValue($cell, $sheet->getCell($cell)->getValue());
+            $sheet->getStyle($cell)->applyFromArray($styleArray);
+
+            $cell = $column . '5';
+            $sheet->setCellValue($cell, $sheet->getCell($cell)->getValue());
+            $sheet->getStyle($cell)->applyFromArray($styleArray);
+
+
+            $cell = $column . '6';
+            $sheet->setCellValue($cell, $sheet->getCell($cell)->getValue());
+            $sheet->getStyle($cell)->applyFromArray($styleArray);
+        }
 
 
         $number = 1; // Initialize the starting number
@@ -698,7 +713,20 @@ class AttendanceReportController extends Controller
         $sheet->getStyle('A6')->applyFromArray($styleArray);
 
         // Set column headers
-        $sheet->setCellValue('B6', 'Student');
+        $sheet->setCellValue(
+            'B6',
+            'Student'
+        );
+        $sheet->getColumnDimension('B')->setWidth(21); // set column width for column B
+        $sheet->setCellValue('D3', 'Marking Indicators');
+        $sheet->setCellValue('H3', 'Present');
+        $sheet->setCellValue('I3', '✔');
+        $sheet->setCellValue('K3', 'Absent');
+        $sheet->setCellValue('L3', '✘');
+        $sheet->setCellValue('N3', 'Not Marked');
+        $sheet->getColumnDimension('N')->setWidth(10);
+        $sheet->setCellValue('O3', '-');
+
         $sheet->getColumnDimension('B')->setWidth(21); // set column width for column B
         $sheet->getColumnDimension('C')->setWidth(23);
         $sheet->getColumnDimension('D')->setWidth(23);
@@ -708,16 +736,19 @@ class AttendanceReportController extends Controller
         // Loop through the weeks and populate the headers dynamically
         foreach ($weekNames as $index => $weekName) {
             $startColumn = $index * 10 + 6; // Calculate the start column for each week with 10 columns spacing (2 for week, 8 for days)
-            $sheet->setCellValueByColumnAndRow($startColumn, 5, $weekName);
+            $sheet->setCellValueByColumnAndRow($startColumn, 4, $weekName);
             $sheet->getColumnDimensionByColumn($startColumn)->setWidth(8); // set column width for the week
 
 
             // Populate week days under the respective week spanning 2 columns each
             foreach ($weekDays[$index] as $dayIndex => $day) {
                 $columnIndex = $startColumn + $dayIndex * 2;
-                $sheet->setCellValueByColumnAndRow($columnIndex, 6, $day); // Set the row to 6 for all days
-                $sheet->mergeCellsByColumnAndRow($columnIndex, 6, $columnIndex + 1, 6); // merge cells to span 2 columns
+                $sheet->setCellValueByColumnAndRow($columnIndex, 5, $day); // Set the row to 6 for all days
+                $sheet->mergeCellsByColumnAndRow($columnIndex, 5, $columnIndex + 1, 5); // merge cells to span 2 columns
+                $sheet->setCellValueByColumnAndRow($columnIndex, 6, 'Morning');
+                $sheet->setCellValueByColumnAndRow($columnIndex + 1, 6, 'Afternoon');
             }
+
 
             // Reset the cell to the starting row for the next week
             $cell = 7;
@@ -741,8 +772,8 @@ class AttendanceReportController extends Controller
         $lastWeekStartColumn = $lastWeekIndex * 10 + 6;
         $lastWeekEndColumn = $lastWeekStartColumn + ($lastWeekDaysCount * 2) - 1;
 
-        $sheet->setCellValueByColumnAndRow($lastWeekEndColumn + 2, 6, 'Total');
-        $sheet->setCellValueByColumnAndRow($lastWeekEndColumn + 3, 6, 'Percentage');
+        $sheet->setCellValueByColumnAndRow($lastWeekEndColumn + 1, 6, 'Total');
+        $sheet->setCellValueByColumnAndRow($lastWeekEndColumn + 2, 6, 'Percentage');
 
 
 
@@ -771,12 +802,12 @@ class AttendanceReportController extends Controller
 
                     // Set morning attendance
                     $morningAttendance = $attendanceContent['morning']['is_present'];
-                    $morningCellValue = ($morningAttendance === 1) ? '✔' : (($morningAttendance === 0) ? '✘' : '0');
+                    $morningCellValue = ($morningAttendance === 1) ? '✔' : (($morningAttendance === 0) ? '✘' : '-');
                     $sheet->setCellValueByColumnAndRow($columnIndex, $cell, $morningCellValue);
 
                     // Set afternoon attendance
                     $afternoonAttendance = $attendanceContent['afternoon']['is_present'];
-                    $afternoonCellValue = ($afternoonAttendance === 1) ? '✔' : (($afternoonAttendance === 0) ? '✘' : '0');
+                    $afternoonCellValue = ($afternoonAttendance === 1) ? '✔' : (($afternoonAttendance === 0) ? '✘' : '-');
                     $sheet->setCellValueByColumnAndRow($columnIndex + 1, $cell, $afternoonCellValue);
                 }
             }
@@ -795,8 +826,8 @@ class AttendanceReportController extends Controller
             //     'percentageAttendanceValue' => $percentageAttendanceValue,
             // ]);
             // Set Total and Percentage values
-            $sheet->setCellValueByColumnAndRow($lastWeekEndColumn + 2, $cell, $totalContentValue);
-            $sheet->setCellValueByColumnAndRow($lastWeekEndColumn + 3, $cell, $percentageAttendanceValue . '%');
+            $sheet->setCellValueByColumnAndRow($lastWeekEndColumn + 1, $cell, $totalContentValue);
+            $sheet->setCellValueByColumnAndRow($lastWeekEndColumn + 2, $cell, $percentageAttendanceValue . '%');
 
             $number++; // Increment the serial number
             $cell++;
