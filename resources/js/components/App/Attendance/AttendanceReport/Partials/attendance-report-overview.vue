@@ -9,11 +9,37 @@
           <b-badge href="#" variant="info" id="takeAttendance" pill>
             <i class="fa fa-question" aria-hidden="true"></i>
           </b-badge>
-          <div v-if="attendance_report.length != ''" class="btn-actions-pane-right text-capitalize mt-3 mb-3">
+          <!-- <div v-if="attendance_report.length != ''" class="btn-actions-pane-right text-capitalize mt-3 mb-3">
+            <button v-if="extractedContentsPerStudent.length != ''" class="btn btn-lg btn-info mr-2"
+              @click="get_attendance_report_excel_download">
+              <i class="fa fa-print mr-2"></i> Download Attendance Report Excel Format
+            </button>
             <button class="btn btn-lg btn-focus mr-2" @click="get_attendance_report_download">
               <i class="fa fa-print mr-2"></i> Download Attendance Report
             </button>
+          </div> -->
+
+          <div v-if="attendance_report.length != ''" class="btn-actions-pane-right text-capitalize actions-icon-btn">
+
+            <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
+              <span slot="button-content">
+                <font-awesome-icon icon="th" />
+              </span>
+              <div>
+                <button v-if="extractedContentsPerStudent.length != ''" type="button" tabindex="0" class="dropdown-item"
+                  @click="get_attendance_report_excel_download">
+                  <i class="fa fa-print mr-2"></i>
+                  <span>Download CSV </span>
+                </button>
+                <button type="button" tabindex="0" class="dropdown-item" @click="get_attendance_report_download">
+                  <i class="fa fa-print mr-2"></i>
+                  <span>Download Print </span>
+                </button>
+
+              </div>
+            </b-dropdown>
           </div>
+
         </div>
         <b-popover :target="'takeAttendance'" :placement="'right'" title="Attendance Report Help" triggers="hover focus"
           :content="'Here, class teacher can generate attendance report for the term based on class assigned to him or her and can as well print it.'"></b-popover>
@@ -585,6 +611,7 @@ export default {
       // Initialize an array to store the extracted contents for all students
       this.extractedContentsPerStudent = [];
 
+      console.log(this.extractedContentsPerStudent, 1234);
       // Variable to store the total marked attendance for all students
       let totalMarkedAttendanceAllStudents = 0;
 
@@ -644,6 +671,34 @@ export default {
       this.totalMarkedPercentage = overallPercentage;
 
       this.totalMarkedAttendance = totalMarkedAttendanceAllStudents;
+    },
+
+
+    get_attendance_report_excel_download(filter = null, url = false) {
+      this.loading = true;
+
+      let requestData = {
+        filters: this.filter,
+        current_week: this.current_week,
+        school_id: this.school_id,
+        extractedContentsPerStudent: this.extractedContentsPerStudent, // Add this line
+      };
+
+      let uri = this.$route("app.attendance.attendance_report.attendance_report_excel_download");
+
+      axios
+        .post(uri, requestData, { responseType: 'blob' }) // Set responseType to 'blob'
+        .then((response) => {
+          var fileURL = window.URL.createObjectURL(new Blob([response.data]));
+          var fileLink = document.createElement('a');
+
+          fileLink.href = fileURL;
+          fileLink.setAttribute('download', `${this.$page.tenant.tenant_name}_staff_list.xlsx`);
+          document.body.appendChild(fileLink);
+
+          fileLink.click();
+        })
+        .finally(() => this.loading = false);
     },
   },
 
