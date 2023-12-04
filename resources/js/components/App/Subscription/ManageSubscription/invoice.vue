@@ -136,7 +136,7 @@ export default {
     },
     mounted: function () {
         this.calc();
-        // console.log(this.subscription);
+        console.log(this.subscription);
     },
 };
 </script>
