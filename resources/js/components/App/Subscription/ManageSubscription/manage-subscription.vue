@@ -420,9 +420,9 @@ export default {
           this.subLoading = false;
         });
     },
-    setCurrent(sub) {
+    async setCurrent(sub) {
       this.current_sub = sub;
-      this.getSessionTerm(sub.session_id, sub.term_id);
+      await this.getSessionTerm(sub.session_id, sub.term_id);
     },
     async setView(sub, modalId) {
       await this.setCurrent(sub)
