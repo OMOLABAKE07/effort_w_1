@@ -210,20 +210,15 @@
                         'setup.app.subscription_transaction.view'
                       )
                         ">
-                        <button type="button" tabindex="0" class="dropdown-item" @click="
-                          setCurrent(sub);
-                        $bvModal.show('subscription-transaction');
-                        ">
+                        <button type="button" tabindex="0" class="dropdown-item" @click="setView(sub, 'subscription-transaction')">
                           <i class="pe-7s-menu icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>View Transaction</span>
                         </button>
                       </div>
 
                       <div v-if="userHasPermission('setup.app.subscription_transaction.view')">
-                        <button type="button" tabindex="0" class="dropdown-item" @click="
-                          setCurrent(sub);
-                        $bvModal.show('view-invoice');
-                        ">
+                        <button type="button" tabindex="0" class="dropdown-item" 
+                        @click="setView(sub, 'view-invoice')">
                           <i class="pe-7s-menu icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>View Invoice</span>
 
@@ -428,6 +423,10 @@ export default {
     setCurrent(sub) {
       this.current_sub = sub;
       this.getSessionTerm(sub.session_id, sub.term_id);
+    },
+    async setView(sub, modalId) {
+      await this.setCurrent(sub)
+      this.$bvModal.show(modalId)
     },
     getRegisteredStudent() {
       this.subLoading = true;
