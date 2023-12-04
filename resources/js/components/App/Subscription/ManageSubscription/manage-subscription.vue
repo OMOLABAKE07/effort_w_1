@@ -255,7 +255,7 @@
     <!-- View Subscription Transaction -->
     <b-modal size="lg" id="subscription-transaction" hide-footer :title="'View Transaction'"
       v-if="userHasPermission('setup.app.subscription_transaction.view')">
-      <subscription-transaction :my_modal="this.$bvModal" v-bind:subscription="this.current_sub" />
+      <subscription-transaction :my_modal="this.$bvModal" :subscription="current_sub" />
     </b-modal>
     <!-- View  SubscriptionTransaction-->
 
@@ -269,7 +269,7 @@
     <!-- Change Plan -->
     <b-modal id="change-plan" hide-footer size="md" :title="'Change Plan'"
       v-if="userHasPermission('setup.app.subscription.change-plan')">
-      <change-plan :my_modal="this.$bvModal" :subschid="subSchoolId" v-bind:subscription="this.current_sub"
+      <change-plan :my_modal="this.$bvModal" :subschid="subSchoolId" :subscription="current_sub"
         @planChanged="getSubscription" />
     </b-modal>
     <!-- Change Plan-->
@@ -277,7 +277,7 @@
     <!-- Upgrade Plan -->
     <b-modal id="upgrade-plan" hide-footer size="md" :title="'Upgrade Plan'"
       v-if="userHasPermission('setup.app.subscription.change-plan')">
-      <upgrade-plan :my_modal="this.$bvModal" :subschid="subSchoolId" v-bind:subscription="this.current_sub"
+      <upgrade-plan :my_modal="this.$bvModal" :subschid="subSchoolId" :subscription="current_sub"
         @planUpgraded="getSubscription" />
     </b-modal>
     <!-- Upgrade Plan-->
@@ -285,7 +285,7 @@
     <!-- View Invoice -->
     <b-modal id="view-invoice" hide-footer size="xl" :title="'View Invoice'"
       v-if="userHasPermission('setup.app.subscription.change-plan')">
-      <invoice :my_modal="this.$bvModal" :subschid="subSchoolId" v-bind:subscription="this.current_sub"
+      <invoice :my_modal="this.$bvModal" :subschid="subSchoolId" :subscription="current_sub"
         @planUpgraded="getSubscription" />
     </b-modal>
     <!-- View Invoice-->
@@ -426,7 +426,7 @@ export default {
     },
     async setView(sub, modalId) {
       await this.setCurrent(sub)
-      this.$bvModal.show(modalId)
+      await this.$bvModal.show(modalId)
     },
     getRegisteredStudent() {
       this.subLoading = true;
@@ -709,7 +709,7 @@ export default {
     });
     this.sessTermId = localStorage.getItem("sessTerm");
     this.termActivate = localStorage.getItem('termActive');
-    this.subscriptionDetails();
+    // this.subscriptionDetails();
   },
 };
 </script>
