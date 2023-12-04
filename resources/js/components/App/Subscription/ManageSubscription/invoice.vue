@@ -109,11 +109,11 @@ export default {
     },
     filters: {
         getLimit(value) {
-            var limit = JSON.parse(value);
-            return limit.students_limit;
+            var limit = value ? JSON.parse(value) : NULL;
+            return limit ? students_limit : NULL;
         },
         toNumber(value) {
-            return Number(value).toLocaleString();
+            return value ? Number(value).toLocaleString() : 0;
         },
     },
     data() {
