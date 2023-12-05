@@ -426,7 +426,7 @@ export default {
     },
     async setView(sub, modalId) {
       await this.setCurrent(sub)
-      this.$bvModal.show(modalId)
+      await this.$bvModal.show(modalId)
     },
     getRegisteredStudent() {
       this.subLoading = true;
@@ -709,7 +709,7 @@ export default {
     });
     this.sessTermId = localStorage.getItem("sessTerm");
     this.termActivate = localStorage.getItem('termActive');
-    this.subscriptionDetails();
+    // this.subscriptionDetails();
   },
 };
 </script>
