@@ -1,10 +1,10 @@
 <template>
   <div>
-    <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
     <div class="col-sm-12 mt-2">
       <!-- <stats :statistics="stats" :key="componentKey"/> -->
     </div>
     <div class="card-hover-shadow-2x mb-3 card">
+      <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
       <div class="card-header-tab card-header">
         <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
           <i class="header-icon pe-7s-cloud-upload icon-gradient bg-amy-crisp"></i>
@@ -558,6 +558,7 @@ export default {
         });
     },
     getCaConfig() {
+      this.loading = true
       axios
         .post(this.$route("result.admin.upload.marks_configuration"), {
           progId: this.filter.progId,
@@ -569,7 +570,8 @@ export default {
         })
         .catch((err) => {
           // swal("Error", this.getMessage("failedMessage"), "error");
-        });
+        })
+        .finally(() => this.loading = false);
     },
     setCurrentAllocation(data) {
       this.currentAllocation = data;
