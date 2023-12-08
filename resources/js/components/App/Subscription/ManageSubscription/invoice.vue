@@ -30,7 +30,8 @@
                 <tr>
                     <td class="td1"><b>EDUTAMS school portal ({{ subscription?.my_plans?.display_name }} {{
                         subscription.my_plans.plan.data | getLimit }} Students)
-                            <br> Subscription Fee ({{ subscription.sessions.sesname }} {{ subscription.terms.term_name }})</b>
+                            <br> Subscription Fee ({{ subscription.sessions.sesname }} {{ subscription.terms.term_name
+                            }})</b>
                     </td>
                     <td class="td1">{{ subscription?.amount | toNumber }}</td>
                     <td class="td1">1</td>
@@ -159,4 +160,5 @@ export default {
 
 .border {
     border-top: 1px solid black;
-}</style>
+}
+</style>
