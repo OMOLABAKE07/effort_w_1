@@ -178,7 +178,7 @@ class CaBreakdownController extends Controller
     {
 
         $calculated = 0;
-        if(isset($entities['entities'])){
+        if (isset($entities['entities'])) {
             foreach ($entities['entities'] as $key => $value) {
                 if (isset($value['score']) && is_numeric($value['score'])) {
                     $calculated += $value['score'];
