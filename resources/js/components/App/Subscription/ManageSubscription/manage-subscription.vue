@@ -285,8 +285,7 @@
     <!-- View Invoice -->
     <b-modal id="view-invoice" hide-footer size="xl" :title="'View Invoice'"
       v-if="userHasPermission('setup.app.subscription.change-plan')">
-      <invoice :my_modal="this.$bvModal" :subschid="subSchoolId" :subscription="current_sub"
-        @planUpgraded="getSubscription" />
+      <invoice :my_modal="this.$bvModal" :subscription2="current_sub" @planUpgraded="getSubscription" />
     </b-modal>
     <!-- View Invoice-->
 
@@ -345,7 +344,7 @@ export default {
       subLoading: false,
       subscriptions: {},
       sub: {},
-      current_sub: "",
+      current_sub: {},
       termActivate: 0,
       enrolStudents: false,
       sessTermId: '',
