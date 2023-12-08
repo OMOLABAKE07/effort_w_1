@@ -144,7 +144,7 @@ class PaymentNameController extends Controller
 
             return true;
         } else {
-            return response()->json(['message' => 'Payment gateway error, contact admin.'], 422);
+            return response()->json(['message' => 'Payment gateway error, contact admin.', 'gateway_response' => $revHead], 422);
         }
     }
 

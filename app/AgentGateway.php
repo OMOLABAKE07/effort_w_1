@@ -11,6 +11,16 @@ class AgentGateway extends Model
         'gateway_id', 'agent_id', 'gateway_merchant_id', 'gateway_public_key', 'gateway_private_key', 'currency'
     ];
 
+    /**
+     * The attributes that should be hidden for arrays.
+     *
+     * @var array
+     */
+    // protected $hidden = [
+    //     'gateway_merchant_id', 'gateway_public_key',
+    //     'gateway_private_key'
+    // ];
+
     public function agent()
     {
         return $this->belongsTo(Agent::class);

@@ -53,7 +53,7 @@
                                 </div>
                                 <div class="pb-2">
                                     <span style="color:#4367b6; font-size: 12px; font-weight: 700;"> Wema Account No:</span> 
-                                    <span style="color:#c97947; font-weight: 900; font-size: 14px;">{{sub_details.account_number }}</span>
+                                    <span style="color:#c97947; font-weight: 900; font-size: 14px;">{{sub_details?.account_number }}</span>
                                 </div>
                                 <div class="d-flex">
                                     <span style="font-weight:900; font-size: 12px;">Amount:</span>
@@ -86,7 +86,7 @@
                                     <h3 style="font-size:15px; font-weight: 900;">Amount in Wallet</h3>
                                 </div>
                                 <div class="text-center">
-                                    <span style="font-weight:900; font-size: 17px;" class="p-0 pr-2 ">₦{{ Number(sub_details.balance).toLocaleString() }}</span>
+                                    <span style="font-weight:900; font-size: 17px;" class="p-0 pr-2 ">₦{{sub_details  ? Number(sub_details.balance).toLocaleString() :  '-' }}</span>
                                 </div>
                                 <div class="text-center mt-4 mb-2">
                                     <inertia-link href="subscription" class="btn btn-success px-2  text-white" 
@@ -790,7 +790,7 @@ export default {
       this.getSubSchool();
       this.checkSchoolSubscription();
       this.endedTerm();
-      this.subscriptionDetails();
+    //   this.subscriptionDetails();
   },
   beforeCreate(){
     this.Loading = true;
