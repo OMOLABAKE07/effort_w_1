@@ -464,16 +464,18 @@ class AttendanceReportController extends Controller
         return response()->json(['status' => true, 'data' => $result], 200);
     }
 
-    // function to export staff details Nominal Role
+
     public function attendance_report_excel_download(Request $request)
     {
 
-        // dd($request->extractedContentsPerStudent);
+        $attendanceData = $this->attendance_report_overview($request)->original;
 
+        $students = $attendanceData['students'];
+        $weeks = $attendanceData['weeks'];
+        $opened = $attendanceData['opened'];
 
-        $subschid = Cookie::get('current_sub_school');
-        $ses_term = $request->filters['sessTermId'];
-        // $school_id = Cookie::get('current_sub_school');
+        // dd($weeks);
+
 
         $prog = Programme::where('id', $request->filters['progId'])
             ->select('prog_code')
@@ -487,38 +489,8 @@ class AttendanceReportController extends Controller
 
         $className = $prog->prog_code . ' ' . $request->filters['classDescId'] . ' ' . $class_desc->arm_name;
 
-
-
-        $students = Attendance::join('student_registrations as reg', 'reg.id', 'attendances.student_id')
-            ->join('users', 'users.id', 'reg.user_id')
-            ->join('class_descriptions as cd', 'cd.id', 'reg.class_description_id')
-            ->join('programmes as cp', 'cp.id', 'reg.programme_id')
-            ->select(
-                'reg.id',
-                'reg.user_id',
-                'users.sex',
-                'users.fname',
-                'users.mname',
-                'users.lname'
-            )
-            ->where([
-                'cp.id' => $request->filters['classDescId'],
-
-                'reg.session_term_id' => $ses_term
-
-            ])
-            ->distinct('reg.user_id')
-            ->orderBy('users.lname', 'ASC')
-            ->orderBy('users.fname', 'ASC')
-            ->orderBy('users.mname', 'ASC')
-            ->get();
-
-        $weeks = WeekTerm::join('weeks', 'week_terms.week_id', 'weeks.id')
-            ->select('week_terms.id', 'weeks.week_name')
-            ->where('week_terms.session_term_id', $ses_term)
-            ->get();
-
         $days = [];
+
         foreach ($weeks as $week) {
             $weekId = $week->id;
 
@@ -538,8 +510,6 @@ class AttendanceReportController extends Controller
                 return Carbon::parse($date)->englishDayOfWeek;
             })->values()->all();
         }
-
-
         foreach ($students as $student) {
             $studentId = $student->id;
             $attendanceData = []; // Initialize for each student
@@ -596,54 +566,29 @@ class AttendanceReportController extends Controller
             $student->attendance = $attendanceData;
         }
 
-        $weeks = $weeks->map(function ($week) use ($days) {
-            $weekId = $week->id;
-            $week->days = $days[$weekId];
-            return $week;
-        });
-
-        $total_days_school = ResumptionClosingDate::where(['session_term_id' => $ses_term])->first();
-        $result =  $total_days_school ? $total_days_school->days_school_open : NULL;
-
-        // dd($attendanceData);
-        response()->json(['weeks' => $weeks, 'students' => $students, 'opened' => $result]);
 
         $att_content = [];
         foreach ($attendanceData as $att) {
             $att_content[] = $att['content'];
         }
 
-        // dd($att_content);
 
         $weekNames = [];
         $weekDays = [];
 
-        // foreach ($weeks as $week) {
-        //     $weekNames[] = $week->week_name;
-        //     $weekDays[] = $week->days;
-        // }
 
         $dayMap = [
-            'Monday' => 'Monday',
-            'Tuesday' => 'Tuesday',
-            'Wednesday' => 'Wednesday',
-            'Thursday' => 'Thursday',
-            'Friday' => 'Friday',
-            // Add more days as needed
+            'Monday',
+            'Tuesday',
+            'Wednesday',
+            'Thursday',
+            'Friday',
         ];
 
         foreach ($weeks as $week) {
             $weekNames[] = $week->week_name;
-
-            // Map days to their abbreviated forms
-            $abbreviatedDays = array_map(function ($day) use ($dayMap) {
-                // Use the day mapping or keep the original day if not found in the map
-                return $dayMap[$day] ?? $day;
-            }, $week->days);
-
-            $weekDays[] = $abbreviatedDays;
+            $weekDays[] = $dayMap;
         }
-
 
         // Your existing code for creating a staff record
         $school = School::select('*')->get();
@@ -680,8 +625,7 @@ class AttendanceReportController extends Controller
         $sheet->setCellValue('A2', 'Attendance Report for ' . $className . ' ' . $school_name);
         $sheet->mergeCells('A2:S2');
         $sheet->mergeCells('B6:D6'); // merge cells A2 to S2
-        // $sheet->mergeCells('F6:O6'); // merge cells A2 to S2
-        // $sheet->mergeCells('P6:Y6'); // merge cells A2 to S2
+
         $sheet->getRowDimension(2)->setRowHeight(30); // Increase the row height
 
 
@@ -792,21 +736,22 @@ class AttendanceReportController extends Controller
 
             foreach ($weeks as $index => $week) {
                 $weekId = $week->id;
-                $dates = $days[$weekId]; // Use the days for the current week
+                $dates = $days[$weekId]; // Use the days for the current week, default to an empty array if not set
 
                 foreach ($dates as $dayIndex => $day) {
                     $columnIndex = $index * 10 + $dayIndex * 2 + 6; // Calculate the column index for the current day
                     $attendanceIndex = $index * count($dates) + $dayIndex; // Calculate the index for attendance data
 
-                    $attendanceContent = $student->attendance[$attendanceIndex]['content'];
+                    // Ensure that $student->attendance is an array and has the key $attendanceIndex
+                    $attendanceContent = $student->attendance[$attendanceIndex]['content'] ?? [];
 
                     // Set morning attendance
-                    $morningAttendance = $attendanceContent['morning']['is_present'];
+                    $morningAttendance = $attendanceContent['morning']['is_present'] ?? null;
                     $morningCellValue = ($morningAttendance === 1) ? '✔' : (($morningAttendance === 0) ? '✘' : '-');
                     $sheet->setCellValueByColumnAndRow($columnIndex, $cell, $morningCellValue);
 
                     // Set afternoon attendance
-                    $afternoonAttendance = $attendanceContent['afternoon']['is_present'];
+                    $afternoonAttendance = $attendanceContent['afternoon']['is_present'] ?? null;
                     $afternoonCellValue = ($afternoonAttendance === 1) ? '✔' : (($afternoonAttendance === 0) ? '✘' : '-');
                     $sheet->setCellValueByColumnAndRow($columnIndex + 1, $cell, $afternoonCellValue);
                 }
@@ -819,12 +764,7 @@ class AttendanceReportController extends Controller
             $totalContentValue = isset($totalContent[$cell - 7]) ? $totalContent[$cell - 7] : '';
             $percentageAttendanceValue = isset($percentageAttendance[$cell - 7]) ? $percentageAttendance[$cell - 7] : '';
 
-            // Debug information
-            // dd([
-            //     'index' => $cell - 7,
-            //     'totalContentValue' => $totalContentValue,
-            //     'percentageAttendanceValue' => $percentageAttendanceValue,
-            // ]);
+
             // Set Total and Percentage values
             $sheet->setCellValueByColumnAndRow($lastWeekEndColumn + 1, $cell, $totalContentValue);
             $sheet->setCellValueByColumnAndRow($lastWeekEndColumn + 2, $cell, $percentageAttendanceValue . '%');
