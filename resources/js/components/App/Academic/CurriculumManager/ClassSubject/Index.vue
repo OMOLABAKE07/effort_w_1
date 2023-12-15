@@ -175,7 +175,7 @@ export default {
           toastr["success"](this.getMessage("SuccessMessage"), "Success");
         })
         .catch((err) => {
-          toastr["error"]("Error", err.response.data.message);
+          swal("error")("Error", err.response.data.message);
         })
       this.loading = false;
     },
