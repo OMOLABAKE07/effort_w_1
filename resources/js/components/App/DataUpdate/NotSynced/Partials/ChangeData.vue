@@ -232,7 +232,7 @@ export default {
                     {
                         item: "Biodata and change of class Payment",
                         unit_cost: this.trans_data.price,
-                        revhead_head_code: this.trans_data.revenue_code,
+                        revenue_head_code: this.trans_data.revenue_code,
                         quantity: 1
                     },
                 ],
