@@ -208,7 +208,7 @@ class DataUpdateController extends Controller
         $curl = curl_init();
 
         curl_setopt_array($curl, array(
-            CURLOPT_URL => env('AUTO_CREDIT_URL2', 'http://autocredit.cc') . "/payments/$transref?token=$private_key",
+            CURLOPT_URL => env('AUTO_CREDIT_URL2') . "/api/v1/payment/new/transactions/verify-transaction?private_key=$private_key&transaction_id=$transref",
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_FOLLOWLOCATION => true,
             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
@@ -220,10 +220,7 @@ class DataUpdateController extends Controller
 
         //$transid = $result['data']['transid'];
         $status = $result['status'] ?? false;
-        // $previous_units = SmsSubscription::where('sub_school_id', $this->subschool_id)->first()->sms_units;
-        if ($status == 'success') {
-            
-            
+        if ($status == 'true') {
             $data= PaymentTransaction::where([
                 'bulk_transaction_id'=> $transref,
                 'tenant_id'=> tenant('id'),
