@@ -345,6 +345,7 @@ Route::middleware([
                 Route::post('/register-course-for-class-students', 'App\CoursesController@registerSubjectForStudent')->name('academics.register-course-for-class-students');
                 Route::post('/de-register-course-for-class-students', 'App\CoursesController@deRegisterSubjectForStudent')->name('academics.de-register-course-for-class-students');
                 Route::post('/register-all-course-for-class-students', 'App\CoursesController@registerAllSubject')->name('academics.register-all-course-for-class-students');
+                Route::post('/clear-unregistered-subjects', 'App\CoursesController@clearUnregisteredSubjects')->name('academics.clear-unregistered-subjects');
 
                 //manage student registration routes
                 Route::get('/manage-registration', 'App\ManageRegistrationController@index')->name('academics.manage.registration')->middleware('is_school_subscribed');
