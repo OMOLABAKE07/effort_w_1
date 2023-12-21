@@ -168,7 +168,7 @@ class CoursesController extends Controller
 
 
         DB::table('course_registration as cr')
-            ->join('student_registrations as sr', 'cr.id', '=', 'cr.student_reg_id')
+            ->join('student_registrations as sr', 'sr.id', '=', 'cr.student_reg_id')
             ->leftJoin('results as res', 'res.course_reg_id', '=', 'cr.id')
             ->where(['cr.session_term_id' => $sessTermId, 'sr.class_description_id' => $classDescId, 'sr.programme_id' => $progId])
             ->whereNull('res.ca')
