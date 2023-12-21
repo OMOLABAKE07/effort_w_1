@@ -493,7 +493,7 @@
 
         
         <div v-if="term_ended !== null" class="modalDashboard">
-            <b-modal class="custom-modal" v-model="showModal" hide-footer :no-close-on-backdrop="true" hide-header  :hide-header-close="true">
+            <b-modal class="custom-modal" v-model="showSessTermModal" hide-footer :no-close-on-backdrop="true" hide-header  :hide-header-close="true">
                 <div class="popup">
                     <div class="justify-content-center alert show text-center" role="alert" id="alert" >   
                         <div class="align-items-center mt-4">
@@ -604,7 +604,7 @@ export default {
     showPopup: false,
     showModal: true,
     sessionTerm:'',
-    term_ended:'',
+    term_ended: null,
     next_term:'',
     next_session:'',
     previous_term:'',
@@ -613,6 +613,7 @@ export default {
     sub_error:"",
     subscription_charge: this.$page.app.subscription_charge,
     selected_year: '',
+    showSessTermModal: false
   }},
 
   methods: {
@@ -635,14 +636,17 @@ export default {
           .get(this.$route("app.activeterm"))
           .then(res => {
               if (res.data.session) {
-                  this.term_ended = res.data.term_ended
-
+                this.term_ended = res.data.term_ended
+                if (this.term_ended) {
+                    this.showSessTermModal = true
+                } 
               }                                       
           });
     },
     dismiss(){
         this.showPopup = false;
         this.showModal = false
+        this.showSessTermModal = false
     },
     getData(){
         this.Loading = true;
