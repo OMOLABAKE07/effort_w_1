@@ -252,7 +252,7 @@ class OgmoestController extends Controller
                 //         'name_verification_status' => 'verified'
                 //     ]);
                 // }
-            } else if($api_response && isset($api_response['data']['error'])) {
+            } else if ($api_response && isset($api_response['data']['error'])) {
                 throw new \Exception($api_response['data']['error']);
             }
             return response()->json(['status' => true, 'data' => $api_response], 200);
@@ -327,16 +327,27 @@ class OgmoestController extends Controller
     {
         // get current sub-school Id
         $subschid = Cookie::get('current_sub_school');
+        $sesterm = getActiveTerm($subschid);
 
         $students = Student::join('student_registrations as sr', 'sr.user_id', '=', 'students.user_id')
-                    ->join('session_terms as st', 'st.id', '=', 'sr.session_term_id')
-                    ->join('users', 'students.user_id', '=', 'users.id')
-                    ->select('students.*', 'users.fname', 'users.lname', 'users.mname', 'users.user_id', 
-                            'users.image', 'users.sex', 'users.dob', 'users.id as id', 'users.lga_id')
-                    ->groupBy('students.user_id')
-                    ->where(['st.sub_school_id' => $subschid, 'students.status' => 'student'])
-                    ->orderBy('users.lname', 'ASC')
-                    ->orderBy('users.fname', 'ASC');
+            ->join('session_terms as st', 'st.id', '=', 'sr.session_term_id')
+            ->join('users', 'students.user_id', '=', 'users.id')
+            ->select(
+                'students.*',
+                'users.fname',
+                'users.lname',
+                'users.mname',
+                'users.user_id',
+                'users.image',
+                'users.sex',
+                'users.dob',
+                'users.id as id',
+                'users.lga_id'
+            )
+            ->groupBy('students.user_id')
+            ->where(['st.sub_school_id' => $subschid, 'students.status' => 'student', 'sr.session_term_id' => $sesterm->id])
+            ->orderBy('users.lname', 'ASC')
+            ->orderBy('users.fname', 'ASC');
 
         if ($request->has('filters')) {
             //todo: query for filters
@@ -358,28 +369,28 @@ class OgmoestController extends Controller
         }
 
         $totalStudents = Student::join('student_registrations as sr', 'sr.user_id', '=', 'students.user_id')
-                                        ->join('session_terms as st', 'st.id', '=', 'sr.session_term_id')
-                                        ->join('users', 'students.user_id', '=', 'users.id')
-                                        ->select('students.*', 'users.fname', 'users.lname', 'users.mname', 'users.user_id', 'users.image')
-                                        ->groupBy('students.user_id')
-                                        ->where(['st.sub_school_id' => $subschid, 'students.status' => 'student'])
-                                        ->get();
-                                        
+            ->join('session_terms as st', 'st.id', '=', 'sr.session_term_id')
+            ->join('users', 'students.user_id', '=', 'users.id')
+            ->select('students.*', 'users.fname', 'users.lname', 'users.mname', 'users.user_id', 'users.image')
+            ->groupBy('students.user_id')
+            ->where(['st.sub_school_id' => $subschid, 'students.status' => 'student', 'sr.session_term_id' => $sesterm->id])
+            ->get();
+
         $totalStudentsWithoutLin = Student::join('student_registrations as sr', 'sr.user_id', '=', 'students.user_id')
-                                        ->join('session_terms as st', 'st.id', '=', 'sr.session_term_id')
-                                        ->join('users', 'students.user_id', '=', 'users.id')
-                                        ->select('students.*', 'users.fname', 'users.lname', 'users.mname', 'users.user_id', 'users.image')
-                                        ->groupBy('students.user_id')
-                                        ->where(['st.sub_school_id' => $subschid, 'students.status' => 'student'])
-                                        ->whereNull('students.learner_id')->get();
+            ->join('session_terms as st', 'st.id', '=', 'sr.session_term_id')
+            ->join('users', 'students.user_id', '=', 'users.id')
+            ->select('students.*', 'users.fname', 'users.lname', 'users.mname', 'users.user_id', 'users.image')
+            ->groupBy('students.user_id')
+            ->where(['st.sub_school_id' => $subschid, 'students.status' => 'student', 'sr.session_term_id' => $sesterm->id])
+            ->whereNull('students.learner_id')->get();
 
         $totalStudentsWithLin = Student::join('student_registrations as sr', 'sr.user_id', '=', 'students.user_id')
-                                    ->join('session_terms as st', 'st.id', '=', 'sr.session_term_id')
-                                    ->join('users', 'students.user_id', '=', 'users.id')
-                                    ->select('students.*', 'users.fname', 'users.lname', 'users.mname', 'users.user_id', 'users.image')
-                                    ->groupBy('students.user_id')
-                                    ->where(['st.sub_school_id' => $subschid, 'students.status' => 'student'])
-                                    ->whereNotNull('students.learner_id')->get();
+            ->join('session_terms as st', 'st.id', '=', 'sr.session_term_id')
+            ->join('users', 'students.user_id', '=', 'users.id')
+            ->select('students.*', 'users.fname', 'users.lname', 'users.mname', 'users.user_id', 'users.image')
+            ->groupBy('students.user_id')
+            ->where(['st.sub_school_id' => $subschid, 'students.status' => 'student', 'sr.session_term_id' => $sesterm->id])
+            ->whereNotNull('students.learner_id')->get();
 
         $students = $students->whereNull('students.learner_id')->get();
 
