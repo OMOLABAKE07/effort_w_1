@@ -926,6 +926,7 @@ Route::middleware([
                 Route::post('/enrolAllStudents', 'App\StudentRegistrationController@enrolStudentForActiveTerm')->name('registration.enrolAllStudents');
                 Route::get('/category/get', 'App\StudentRegistrationController@getCategory')->name('registration.paycategory.get');
                 Route::post('/ogsera/fetch', 'App\StudentRegistrationController@fetchStudentsFromOgsera')->name('registration.ogsera.get');
+                Route::post('/ogsera/student/fetch', 'App\StudentRegistrationController@fetchAllStudentsFromOgsera')->name('registration.ogsera.students.get');
                 Route::match(['get', 'post'], '/students/all', 'App\StudentRegistrationController@show_students_all')->name('registration.students.all');
             });
             // End Student Registration Routes

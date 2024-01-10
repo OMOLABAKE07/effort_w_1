@@ -10,8 +10,13 @@ use App\Mail\InstitutionCreatedWelcomeMail;
 use App\Session;
 use App\Subscription;
 use App\Tenant;
+use App\Tenant\Bursary\BursaryPaymentCategory;
+use App\Tenant\ClassDescription;
+use App\Tenant\Curriculum;
 use App\Tenant\School;
 use App\Tenant\Stage;
+use App\Tenant\Student;
+use App\Tenant\StudentRegistration;
 use App\Tenant\SubSchool;
 use App\Tenant\User;
 use App\TenantGateway;
@@ -24,6 +29,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Schema as FacadesSchema;
@@ -100,12 +106,12 @@ class TenantController extends Controller
     public function get_tenants(Request $request)
     {
         $tenants = Tenant::with(['state_lga', 'tenantGateway.gateway'])
-        ->with(['agent' => function ($query) {
-            $query->without('tenants');
-        }])
-        ->with(['domains' => function($query){
-            // $query->where('domain', 'like', '%.edutams.net');
-        }]);
+            ->with(['agent' => function ($query) {
+                $query->without('tenants');
+            }])
+            ->with(['domains' => function ($query) {
+                // $query->where('domain', 'like', '%.edutams.net');
+            }]);
 
         if ($request->has('filters')) {
             if (!is_null($request->input('filters.state_id'))) {
@@ -242,9 +248,9 @@ class TenantController extends Controller
 
         Mail::to($tenant->admin_email)->queue(new InstitutionCreatedWelcomeMail($new_t));
         Mail::to(config('mail.admin.address'))
-                ->cc("info@edutams.net")
-                ->bcc(["sales@edutams.net"])
-                ->queue(new InstitutionCreateAccountAdminMail($new_t));
+            ->cc("info@edutams.net")
+            ->bcc(["sales@edutams.net"])
+            ->queue(new InstitutionCreateAccountAdminMail($new_t));
 
 
         return Redirect::route('agent.tenant')->with('success', 'School account created successfully. A welcome email has been sent to the school admin Email Address');
@@ -436,7 +442,7 @@ class TenantController extends Controller
     // Function to remove the spacial
     public function RemoveSpecialChar($str)
     {
-        $res = str_replace(['\'', '"', ',',';','<','>','/', '#', '+', '(', ')', '$', '~','`','@',':', '*', '?','<','>','{','}', '-', '_','^', '%', '!',' ' ], '', $str);
+        $res = str_replace(['\'', '"', ',', ';', '<', '>', '/', '#', '+', '(', ')', '$', '~', '`', '@', ':', '*', '?', '<', '>', '{', '}', '-', '_', '^', '%', '!', ' '], '', $str);
 
         // Returning the result
         return $res;
@@ -452,12 +458,129 @@ class TenantController extends Controller
         $subscription = Subscription::where('tenant_id', $id)->where('status', 'active')->count();
         $gateway = TenantGateway::where('tenant_id', $id)->count();
         if ($subscription == 0 && $gateway == 0) {
-            $database_name = 'edutams_saas_db_'.$id;
+            $database_name = 'edutams_saas_db_' . $id;
             FacadesSchema::getConnection()->getDoctrineSchemaManager()->dropDatabase("`{$database_name}`");
             Domain::where('tenant_id', $id)->delete();
             Tenant::where('id', $id)->delete();
         } else {
             return response()->json(['message' => 'Active subscription or Payment Gateway Set'], 422);
+        }
+    }
+
+    public function fetchAllStudentsFromOgsera(Request $request)
+    {
+
+        $tenant_id = $request->id;
+
+        $tent = Tenant::find($tenant_id);
+
+        tenancy()->initialize($tent);
+        $school = School::where('sch_title', $request->id)->first();
+
+        $sub_schools = SubSchool::where('school_id', $school->id)->get();
+
+
+        foreach ($sub_schools as $sub_school) {
+
+            $bursary_pay_cat = BursaryPaymentCategory::where('code', 'new')->first();
+            $sess_term = getActiveTerm($sub_school);
+            $curriculum =  Curriculum::where('curname', 'Curriculum 1')->first();
+
+            $response = Http::withHeaders([
+                "access-control-allow-credentials" => "false",
+                "access-control-allow-headers" => "status,content-type,server,x-powered-by,access-control-allow-origin,date",
+                "access-control-allow-methods" => "GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE, PATCH",
+                "access-control-allow-origin" => "*",
+            ])
+                ->post('https://ogsera.ogunstate.gov.ng/api/edutams/registration/fetch', [
+                    'schoolCode' => $request->schoolCode,
+                    'schoolUrl' => $request->schoolUrl
+                ]);
+            $api_response = $response->json();
+            $wrong_classes = [];
+
+            if ($api_response && $api_response['status'] === true) {
+                try {
+                    foreach ($api_response['data'] as $key => $reg) {
+                        $string = $reg['class_school']['class_description'][0]['class_programme'][0]['classess'][0]['name'];
+                        $string = str_replace(' ', '', $string);
+                        $string2 = $reg['class_school']['class_description'][0]['class_programme'][0]['programme'][0]['prog_code'];
+
+                        if ($string2 == 'JS') {
+                            $new_code = 'JSS';
+                        } else if ($string2 == 'SS_SCIENCE') {
+                            $new_code = 'SSS_SCIENCE';
+                        } else if ($string2 == 'SS_HUMANITIES') {
+                            $new_code = 'SSS_HUMANITIES';
+                        } else if ($string2 == 'SS_BUSINESS') {
+                            $new_code = 'SSS_BUSINESS';
+                        } else if ($string2 == 'SS_TECHNOLOGY') {
+                            $new_code = 'SSS_TECHNOLOGY';
+                        } else if ($string2 == 'KG') {
+                            $new_code = 'NUR';
+                        } else if ($string2 == 'CRE') {
+                            $new_code = 'KG';
+                        } else {
+                            $new_code = $string2;
+                        }
+
+                        $class_descriptions = ClassDescription::join('program_class as pc', 'pc.id', 'class_descriptions.program_class_id')
+                            ->join('programmes as prog', 'prog.id', 'pc.program_id')
+                            ->join('classes as cls', 'cls.id', 'pc.class_id')
+                            ->select('class_descriptions.id', 'pc.program_id')
+                            ->where(['prog.prog_code' => $new_code, 'cls.class_name' => $string])
+                            ->first();
+                        if ($class_descriptions) {
+                            $post_data = array(
+                                'image' => $reg['user']['image'], 'address' => $reg['user']['address'],
+                                'lga_id' => $reg['user']['lga_id'], 'password' => bcrypt('12345')
+                            );
+
+                            $check_data = array(
+                                'fname' => $reg['user']['fname'], 'mname' => $reg['user']['mname'],
+                                'lname' => $reg['user']['lname'], 'sex' => $reg['user']['sex'], 'dob' => $reg['user']['dob']
+                            );
+
+                            DB::transaction(function () use ($check_data, $post_data, $reg, $sess_term, $class_descriptions, $bursary_pay_cat, $curriculum) {
+                                $user = User::firstOrCreate($check_data, $post_data);
+
+                                $student = Student::firstOrCreate(
+                                    [
+                                        'user_id' => $user->id,
+                                    ],
+                                    ['learner_id' => $reg['user']['userid']]
+                                );
+
+                                StudentRegistration::firstOrCreate(
+                                    [
+                                        'user_id' => $user->id,
+                                        'session_term_id' => $sess_term->id,
+                                        'programme_id' => $class_descriptions->program_id
+                                    ],
+                                    [
+                                        'study_mod_id' => 1,
+                                        'curriculum_id' => $curriculum->id,
+                                        'bursary_payment_category_id' => $bursary_pay_cat->id,
+                                        'class_description_id' => $class_descriptions->id,
+                                        'sync_status' => 'yes'
+                                    ]
+                                );
+                            });
+                        } else {
+                            $wrong_classes[] = [
+                                'fullname' => $reg['user']['lname'] . ' ' . $reg['user']['lname'] . ' ' . $reg['user']['mname'],
+                                'class' => $string,
+                                'programme' => $string2
+                            ];
+                        }
+                    }
+                    return $wrong_classes;
+                } catch (\Throwable $th) {
+                    return $th->getMessage();
+                }
+            } else {
+                return response()->json(['An error occured. Please, try again'], 400);
+            }
         }
     }
 }
