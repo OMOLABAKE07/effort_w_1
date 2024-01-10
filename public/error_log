@@ -1,0 +1,941 @@
+[09-Nov-2023 13:07:29 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[09-Nov-2023 13:08:07 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[09-Nov-2023 13:08:30 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[20-Nov-2023 04:41:27 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[30-Nov-2023 10:34:17 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[05-Dec-2023 12:26:43 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[08-Dec-2023 14:15:51 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[08-Dec-2023 14:20:16 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[08-Dec-2023 14:47:12 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[09-Dec-2023 18:31:30 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[10-Dec-2023 07:23:34 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[10-Dec-2023 07:24:38 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[10-Dec-2023 07:25:12 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[10-Dec-2023 07:26:32 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[10-Dec-2023 07:26:34 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[10-Dec-2023 07:26:55 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[10-Dec-2023 07:26:56 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[10-Dec-2023 07:27:05 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[10-Dec-2023 07:27:05 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[10-Dec-2023 08:25:58 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[10-Dec-2023 08:29:29 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[10-Dec-2023 08:29:29 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[10-Dec-2023 08:29:32 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[11-Dec-2023 08:10:33 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[11-Dec-2023 08:47:28 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[11-Dec-2023 10:39:27 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[11-Dec-2023 12:31:28 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[11-Dec-2023 12:59:35 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[11-Dec-2023 16:20:23 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[11-Dec-2023 16:42:31 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[11-Dec-2023 16:43:11 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[12-Dec-2023 08:39:23 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[12-Dec-2023 08:45:56 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[12-Dec-2023 09:36:27 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[12-Dec-2023 10:52:36 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 10:53:06 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 10:53:15 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 10:53:26 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 10:53:33 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 10:53:33 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 10:53:34 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 10:53:35 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 10:53:39 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 10:53:45 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 10:54:01 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 10:54:04 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 10:54:06 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 10:54:10 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 10:54:58 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 10:55:00 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 10:55:06 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 10:55:08 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 10:55:13 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 10:55:48 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 10:55:52 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 10:55:55 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 10:56:32 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 10:56:44 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 10:56:46 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 10:56:51 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 10:56:53 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 10:56:57 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 10:56:59 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 10:57:02 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 10:57:04 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 10:57:11 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 11:11:46 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[12-Dec-2023 11:11:47 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[12-Dec-2023 11:20:24 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[12-Dec-2023 11:21:34 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[12-Dec-2023 11:45:10 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[12-Dec-2023 11:56:15 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[12-Dec-2023 12:08:27 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[12-Dec-2023 13:39:15 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 13:39:36 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 13:40:08 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 13:41:06 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 13:41:43 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 13:42:44 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 13:42:55 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 13:43:40 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 13:44:20 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 13:44:52 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 13:44:55 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 13:45:02 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 13:45:09 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 13:45:10 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 13:45:11 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 13:45:47 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 13:46:15 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 13:46:15 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 13:46:36 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 13:46:43 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 13:46:56 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[12-Dec-2023 14:54:20 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[12-Dec-2023 15:21:52 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[12-Dec-2023 15:22:30 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[12-Dec-2023 15:26:09 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[12-Dec-2023 15:26:31 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[13-Dec-2023 08:48:34 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[13-Dec-2023 16:26:11 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[15-Dec-2023 09:45:56 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[15-Dec-2023 14:47:18 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[20-Dec-2023 14:49:14 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[31-Dec-2023 17:43:42 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[31-Dec-2023 17:43:50 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[31-Dec-2023 17:44:15 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[31-Dec-2023 17:46:13 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[01-Jan-2024 09:15:48 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[02-Jan-2024 11:07:43 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[04-Jan-2024 08:49:47 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[05-Jan-2024 10:41:25 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[07-Jan-2024 12:43:42 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[07-Jan-2024 12:43:46 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[07-Jan-2024 12:43:49 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[07-Jan-2024 12:44:16 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[07-Jan-2024 12:44:27 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[07-Jan-2024 12:46:07 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[07-Jan-2024 12:46:07 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[07-Jan-2024 12:47:03 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[07-Jan-2024 12:48:17 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[07-Jan-2024 12:50:49 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[07-Jan-2024 12:50:49 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[07-Jan-2024 12:51:09 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[07-Jan-2024 12:51:15 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[07-Jan-2024 12:51:25 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[07-Jan-2024 12:51:49 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[07-Jan-2024 12:51:57 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[07-Jan-2024 12:52:16 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[07-Jan-2024 12:52:20 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[07-Jan-2024 12:52:44 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[07-Jan-2024 12:52:45 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[07-Jan-2024 12:52:49 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[07-Jan-2024 12:52:49 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[07-Jan-2024 12:52:54 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[07-Jan-2024 12:54:37 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[07-Jan-2024 12:54:42 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[07-Jan-2024 12:54:47 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[07-Jan-2024 12:55:28 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[07-Jan-2024 12:55:35 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[07-Jan-2024 12:56:12 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[07-Jan-2024 12:56:13 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[07-Jan-2024 12:56:16 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[07-Jan-2024 12:56:17 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[07-Jan-2024 12:56:20 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[07-Jan-2024 12:56:24 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[07-Jan-2024 12:56:31 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
