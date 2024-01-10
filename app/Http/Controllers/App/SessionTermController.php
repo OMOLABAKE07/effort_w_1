@@ -147,12 +147,6 @@ class SessionTermController extends Controller
         ]);
 
         if ($request->status == 'active') {
-            if ($create->term_id == 1) {
-                $classIds = getClassIds($this->subschool_id);
-
-                event(new StudentGraduated($create->id, $classIds));
-            }
-
             allocateTeachers($create->id, 'subject_teacher');
             allocateTeachers($create->id, 'class_teacher');
             $this->migrate_result_settings($create->id, 'template');
@@ -160,6 +154,12 @@ class SessionTermController extends Controller
             $this->migrate_result_settings($create->id, 'marks_config');
             $this->migrate_result_settings($create->id, 'grades');
             $this->migrate_result_settings($create->id, 'psychomotor');
+            
+            if ($create->term_id == 1) {
+                $classIds = getClassIds($this->subschool_id);
+
+                event(new StudentGraduated($create->id, $classIds));
+            }
         }
 
         activity()->log('Set a new session-term');
