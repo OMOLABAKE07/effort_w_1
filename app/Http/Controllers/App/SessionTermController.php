@@ -64,7 +64,7 @@ class SessionTermController extends Controller
             }
         }
 
-        return $sesterm->orderBy('status')->paginate(10);
+        return $sesterm->orderBy('status')->orderBy('id', 'DESC')->paginate(10);
     }
 
 

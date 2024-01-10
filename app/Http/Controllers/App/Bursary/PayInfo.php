@@ -106,6 +106,7 @@ class PayInfo extends Controller
             })
                 // ->where('session_term_id', '!=', $owingST)
                 ->get();
+                
 
 
 
@@ -115,6 +116,7 @@ class PayInfo extends Controller
             /***************
              * //for each of the registration get the compulsory schedule and check if the student is owing.
              */
+             $test = [];
             foreach ($registrations as $key => $reg) {
                 /***********
                  * //////get the compulsory schedule
@@ -133,6 +135,7 @@ class PayInfo extends Controller
                         $query->where('status', 'active');
                     })
                     ->get();
+                    
 
                 /*******************
                  * ///for each of the schedule, check if the student is not owing
@@ -152,15 +155,15 @@ class PayInfo extends Controller
 
                     $activeSes = SessionTerm::where('id', $activeBursaryST)->first();
                     //get the total to compare
-                    $owingSesTotal = $owingSes->session_id + $owingSes->term_id;
-                    $regSesTotal = $regSes->session_id + $regSes->term_id;
-                    $activeSesTotal = $activeSes->session_id + $activeSes->term_id;
+                    // $owingSesTotal = $owingSes->session_id + $owingSes->term_id;
+                    // $regSesTotal = $regSes->session_id + $regSes->term_id;
+                    // $activeSesTotal = $activeSes->session_id + $activeSes->term_id;
 
                     /********
                      * /////if the amount paid is less than the schedule amount, then the student is still owing. break the loop
                      */
-                    if (($owingSes->session_id != $regSes->session_id) && ($scheTrans < $sche->amount)) {
-                        if ($owingSes->session_id > $regSes->session_id) {
+                     if ($scheTrans < $sche->amount ) {
+                        if ($owingSes->term_id > $regSes->term_id || $owingSes->session_id > $regSes->session_id) {
                             $owingStatus = 'owing';
                         }
                         $owingST = $reg->session_term_id;
@@ -173,6 +176,21 @@ class PayInfo extends Controller
                         $pay_cat =  $reg->bursary_payment_category_id;
                         //break;
                     }
+                    
+                    // if (($owingSes->session_id != $regSes->session_id) && ($scheTrans < $sche->amount)) {
+                    //     if ($owingSes->session_id > $regSes->session_id) {
+                    //         $owingStatus = 'owing';
+                    //     }
+                    //     $owingST = $reg->session_term_id;
+                    //     $class_id =  $reg->class_description->myClass->class_id;
+                    //     $pay_cat =  $reg->bursary_payment_category_id;
+                    //     break 2;
+                    // } else {
+                    //     //$owingST = $reg->session_term_id;
+                    //     $class_id =  $reg->class_description->myClass->class_id;
+                    //     $pay_cat =  $reg->bursary_payment_category_id;
+                    //     //break;
+                    // }
                 }
 
 
