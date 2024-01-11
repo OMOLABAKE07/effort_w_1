@@ -174,6 +174,8 @@ export default {
         .then((res) => {
           student.loading = false;
           toastr["success"](this.getMessage("SuccessMessage"), "Success");
+          this.$emit("input-scores");
+
         })
         .catch((err) => {
           student.loading = false;
@@ -212,7 +214,7 @@ export default {
             .fill([])
             .map(() => new Array(this.caType.length).fill(false));
 
-          this.$emit("input-scores", response.data);
+          // this.$emit("input-scores", response.data);
         })
         .catch((err) => {
           // Handle error

@@ -2,7 +2,7 @@
   <div>
     <center class=" text-center">
       <div class="col-6 col-sm-6 mt-2 md-2">
-        <img src="images/tams@2x.png" alt="image" width="30%">
+        <img :src="subschool.image" alt="image" width="30%">
       </div>
       <span>
         <h3 style="text-transform:uppercase; font-weight:bold;">{{ subschool.sub_sch_name }}</h3>
@@ -41,6 +41,7 @@ export default {
         .get(this.$route("app.current.sub-school"))
         .then((res) => {
           this.subschool = res.data;
+          console.log(this.subschool.image);
         })
         .catch((err) => {
           // swal("Error", "Unable to fetch Local Govt Data ", "error");
