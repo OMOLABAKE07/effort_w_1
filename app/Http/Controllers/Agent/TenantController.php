@@ -478,12 +478,12 @@ class TenantController extends Controller
         $school = School::where('sch_title', $request->id)->first();
 
         $sub_schools = SubSchool::where('school_id', $school->id)->get();
-
+        $wrong_classes = [];
 
         foreach ($sub_schools as $sub_school) {
 
             $bursary_pay_cat = BursaryPaymentCategory::where('code', 'new')->first();
-            $sess_term = getActiveTerm($sub_school);
+            $sess_term = getActiveTerm($sub_school->id);
             $curriculum =  Curriculum::where('curname', 'Curriculum 1')->first();
 
             $response = Http::withHeaders([
@@ -493,11 +493,10 @@ class TenantController extends Controller
                 "access-control-allow-origin" => "*",
             ])
                 ->post('https://ogsera.ogunstate.gov.ng/api/edutams/registration/fetch', [
-                    'schoolCode' => $request->schoolCode,
-                    'schoolUrl' => $request->schoolUrl
+                    'schoolCode' => tenant('school_code'),
+                    'schoolUrl' => tenant('id')
                 ]);
             $api_response = $response->json();
-            $wrong_classes = [];
 
             if ($api_response && $api_response['status'] === true) {
                 try {
@@ -574,7 +573,6 @@ class TenantController extends Controller
                             ];
                         }
                     }
-                    return $wrong_classes;
                 } catch (\Throwable $th) {
                     return $th->getMessage();
                 }
@@ -582,5 +580,6 @@ class TenantController extends Controller
                 return response()->json(['An error occured. Please, try again'], 400);
             }
         }
+        return $wrong_classes;
     }
 }

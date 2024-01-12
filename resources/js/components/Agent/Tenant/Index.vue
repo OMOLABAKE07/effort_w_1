@@ -753,7 +753,6 @@ export default {
     },
 
     importStudents(url) {
-      console.log(url.id, 11111);
       this.loading = true;
       this.$swal({
         icon: "warning",
