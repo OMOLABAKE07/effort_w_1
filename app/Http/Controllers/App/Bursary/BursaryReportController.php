@@ -1245,10 +1245,11 @@ class BursaryReportController extends Controller
             ->where([
                 'bs.class_id' => $request->class_id, 'bs.session_term_id' => $request->session_term_id,
                 'bs.bursary_payment_category_id' => $request->bursary_payment_category_id,
-                'bs.sub_school_id' => $request->sub_school_id
+                'bs.sub_school_id' => $request->sub_school_id,
+                'bn.status' => 'active',
+                'bs.status' => 'active'
             ])
             ->get();
-
         return $schedules;
     }
 
