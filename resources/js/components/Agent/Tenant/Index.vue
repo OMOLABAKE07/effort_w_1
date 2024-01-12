@@ -141,7 +141,7 @@
                       </tr>
                     </thead>
                     <tbody>
-                      <tr v-for="(tenant, index) in filteredSchools" :key="tenant.id">
+                      <tr v-for="(tenant, index) in  filteredSchools " :key="tenant.id">
                         <th scope="row">{{ index + 1 }}</th>
                         <td>{{ tenant.tenant_name }}</td>
                         <td>
@@ -296,6 +296,11 @@
                           </button>
                         </li>
                         <!-- v-if="tenant.status == 'pending'" -->
+                        <li class="nav-item">
+                          <button @click="importStudents(tenant);" class="nav-link">
+                            Import Student From OGSERA
+                          </button>
+                        </li>
                         <li class="nav-item">
                           <button @click="
                             setCurrentTenant(tenant);
@@ -500,6 +505,7 @@ export default {
       current_tenant: null,
       states: {},
       lgas: {},
+      schoolcode: "",
       filters: {
         from: '',
         to: '',
@@ -745,6 +751,41 @@ export default {
         }
       });
     },
+
+    importStudents(url) {
+      this.loading = true;
+      this.$swal({
+        icon: "warning",
+        title: "Import students from OGSERA",
+        text: "Are you sure you want to perform this operation? This action is irreversible",
+        type: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Yes Continue!",
+        cancelButtonText: "No, Exit!",
+        cancelButtonColor: "#d92550",
+        showCloseButton: true,
+        showLoaderOnConfirm: true,
+      }).then((result) => {
+        if (result.value) {
+          axios
+            .get("/agent/tenant/student/fetch?id=" + url.id) // Corrected URL
+
+            .then((res) => {
+              toastr["success"](this.getMessage("SuccessMessage"), "Success");
+              this.$inertia.visit("/agent/tenant/");
+            })
+            .catch((error) => {
+              this.$swal("Error", error, "error");
+              this.loading = false;
+              this.errored = true;
+            });
+        } else {
+          this.$swal("Cancelled", "Operation Cancelled", "info");
+          this.loading = false;
+        }
+      });
+    },
+
     clear2faSetting(tenant) {
       this.$swal({
         icon: "warning",
