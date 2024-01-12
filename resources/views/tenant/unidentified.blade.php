@@ -19004,7 +19004,7 @@ http://flickity.metafizzy.co
     <div class="error-502__container">
         <div class="error-502">
             <div class="error-502__text">
-                <h1><b>:(</b> Your School is currently not Onboarded on EduTAMS. Kindly reach out to Onboard </h1>
+                <h1><b>:(</b> Account not on Subscription </h1>
                 <h2 class="d-flex">
                     <a class="d-flex" href="tel:09039855429">
                         <i class="mdi mdi-phone-in-talk-outline mr-2"></i>
@@ -19012,7 +19012,7 @@ http://flickity.metafizzy.co
                     </a>
                     <a class="d-flex" href="mailto: sales@edutams.net">
                         <i class="mdi mdi-email-multiple-outline mr-2"></i>
-                        <span>sales@edutams.net</span>
+                        <span>enquiry@edutams.net</span>
                     </a>
                 </h2>
             </div>

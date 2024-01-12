@@ -210,20 +210,15 @@
                         'setup.app.subscription_transaction.view'
                       )
                         ">
-                        <button type="button" tabindex="0" class="dropdown-item" @click="
-                          setCurrent(sub);
-                        $bvModal.show('subscription-transaction');
-                        ">
+                        <button type="button" tabindex="0" class="dropdown-item" @click="setView(sub, 'subscription-transaction')">
                           <i class="pe-7s-menu icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>View Transaction</span>
                         </button>
                       </div>
 
                       <div v-if="userHasPermission('setup.app.subscription_transaction.view')">
-                        <button type="button" tabindex="0" class="dropdown-item" @click="
-                          setCurrent(sub);
-                        $bvModal.show('view-invoice');
-                        ">
+                        <button type="button" tabindex="0" class="dropdown-item" 
+                        @click="setView(sub, 'view-invoice')">
                           <i class="pe-7s-menu icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>View Invoice</span>
 
@@ -290,8 +285,7 @@
     <!-- View Invoice -->
     <b-modal id="view-invoice" hide-footer size="xl" :title="'View Invoice'"
       v-if="userHasPermission('setup.app.subscription.change-plan')">
-      <invoice :my_modal="this.$bvModal" :subschid="subSchoolId" :subscription="current_sub"
-        @planUpgraded="getSubscription" />
+      <invoice :my_modal="this.$bvModal" :subscription2="current_sub" @planUpgraded="getSubscription" />
     </b-modal>
     <!-- View Invoice-->
 
@@ -350,7 +344,7 @@ export default {
       subLoading: false,
       subscriptions: {},
       sub: {},
-      current_sub: "",
+      current_sub: {},
       termActivate: 0,
       enrolStudents: false,
       sessTermId: '',
@@ -425,9 +419,13 @@ export default {
           this.subLoading = false;
         });
     },
-    setCurrent(sub) {
+    async setCurrent(sub) {
       this.current_sub = sub;
-      this.getSessionTerm(sub.session_id, sub.term_id);
+      await this.getSessionTerm(sub.session_id, sub.term_id);
+    },
+    async setView(sub, modalId) {
+      await this.setCurrent(sub)
+      await this.$bvModal.show(modalId)
     },
     getRegisteredStudent() {
       this.subLoading = true;
@@ -710,7 +708,7 @@ export default {
     });
     this.sessTermId = localStorage.getItem("sessTerm");
     this.termActivate = localStorage.getItem('termActive');
-    this.subscriptionDetails();
+    // this.subscriptionDetails();
   },
 };
 </script>

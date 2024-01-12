@@ -28,14 +28,15 @@
                     <th class="baby">AMOUNT (&#8358;)</th>
                 </tr>
                 <tr>
-                    <td class="td1"><b>EDUTAMS school portal ({{ subscription.my_plans.display_name }} {{
+                    <td class="td1"><b>EDUTAMS school portal ({{ subscription?.my_plans?.display_name }} {{
                         subscription.my_plans.plan.data | getLimit }} Students)
-                            <br> Subscription Fee ({{ subscription.sessions.sesname }} {{ subscription.terms.term_name }})</b>
+                            <br> Subscription Fee ({{ subscription.sessions.sesname }} {{ subscription.terms.term_name
+                            }})</b>
                     </td>
-                    <td class="td1">{{ subscription.amount | toNumber }}</td>
+                    <td class="td1">{{ subscription?.amount | toNumber }}</td>
                     <td class="td1">1</td>
-                    <td class="td1">{{ (subscription.amount * subscription.discount) / 100 | toNumber }}</td>
-                    <td class="td1">{{ (subscription.amount - (subscription.amount * subscription.discount) / 100) |
+                    <td class="td1">{{ (subscription?.amount * subscription?.discount) / 100 | toNumber }}</td>
+                    <td class="td1">{{ (subscription?.amount - (subscription?.amount * subscription?.discount) / 100) |
                         toNumber }} </td>
                     <!-- <td class="td1">{{subscription.amount - subscription.discount | toNumber}} </td> -->
                 </tr>
@@ -125,7 +126,7 @@ export default {
     },
     methods: {
         calc() {
-            this.subtotal = this.subscription.amount - (this.subscription.amount * this.subscription.discount) / 100;
+            this.subtotal = this.subscription?.amount - (this.subscription?.amount * this.subscription?.discount) / 100;
             var charges = this.subtotal > 0 ? (this.subtotal / 100) + 100 : 0;
             this.charge = charges > 500 ? 500 : charges
             this.total = this.subtotal + this.charge;
@@ -135,8 +136,8 @@ export default {
         },
     },
     mounted: function () {
+        console.log(this.subscription);
         this.calc();
-        // console.log(this.subscription);
     },
 };
 </script>
@@ -159,4 +160,5 @@ export default {
 
 .border {
     border-top: 1px solid black;
-}</style>
+}
+</style>

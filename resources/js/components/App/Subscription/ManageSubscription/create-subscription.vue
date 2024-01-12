@@ -69,15 +69,13 @@
             </div>
             <select class="form-control custom-select" v-model="form.student_limit" @change="getAllPlansA()">
               <option value>-- Choose Students Population Range --</option>
-              <template v-if="$page.tenant.state == 27">
+              <template>
                 <option value="1 - 50">1 - 50</option>
                 <option value="51 - 99">51 - 99</option>
-              </template>
-              <template v-else>
                 <option value="0 - 99">0 - 99</option>
+                <option value="100 - 199">100 - 199</option>
+                <option value="200 and above">200 and above</option>
               </template>
-              <option value="100 - 199">100 - 199</option>
-              <option value="200 and above">200 and above</option>
             </select>
           </div>
 
@@ -170,15 +168,13 @@
             </div>
             <select class="form-control custom-select" v-model="form.student_limit" @change="getAllPlansA()">
               <option value>-- Choose Students Population Range --</option>
-              <template v-if="$page.tenant.state == 27">
+              <template>
                 <option value="1 - 50">1 - 50</option>
                 <option value="51 - 99">51 - 99</option>
-              </template>
-              <template v-else>
                 <option value="0 - 99">0 - 99</option>
+                <option value="100 - 199">100 - 199</option>
+                <option value="200 and above">200 and above</option>
               </template>
-              <option value="100 - 199">100 - 199</option>
-              <option value="200 and above">200 and above</option>
             </select>
           </div>
 

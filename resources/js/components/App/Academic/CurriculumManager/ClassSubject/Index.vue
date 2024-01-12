@@ -13,12 +13,7 @@
               <font-awesome-icon icon="th" />
             </span>
             <div>
-              <button
-                type="button"
-                tabindex="0"
-                class="dropdown-item"
-                @click="$bvModal.show('create-single-parent')"
-              >
+              <button type="button" tabindex="0" class="dropdown-item" @click="$bvModal.show('create-single-parent')">
                 <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
                 <span>Print Curriculum</span>
               </button>
@@ -34,44 +29,20 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Program</span>
               </div>
-              <select
-                class="custom-select form-control"
-                v-model="progid"
-                @change="getRegisteredSubject(progid)"
-              >
+              <select class="custom-select form-control" v-model="progid" @change="getRegisteredSubject(progid)">
                 <option value>-- Choose --</option>
-                <option
-                  v-for="program in programs"
-                  :key="program.id"
-                  :value="program.id"
-                >{{program.prog_name}}</option>
+                <option v-for="program in programs" :key="program.id" :value="program.id">{{ program.prog_name }}</option>
               </select>
             </div>
           </div>
 
           <div class="col-md-12 mb-3 p-4 table-info w-100" v-if="searchStatus">
-            <input
-              autocomplete="off"
-              type="text"
-              v-model="query"
-              @keyup="searchSubject"
-              @keyup.enter="searchedSubject"
-              class="form-control input-circle-right"
-              placeholder="Search For Subjects here!!!"
-            />
-            <div
-              class="panel-footer bg-light "
-              v-if="subjects.length"
-              style="position:absolute; z-index:1000;"
-            >
+            <input autocomplete="off" type="text" v-model="query" @keyup="searchSubject" @keyup.enter="searchedSubject"
+              class="form-control input-circle-right" placeholder="Search For Subjects here!!!" />
+            <div class="panel-footer bg-light " v-if="subjects.length" style="position:absolute; z-index:1000;">
               <ul class="list-group">
-                <li
-                  class="list-group-item"
-                  id="hover"
-                  v-for="subject in subjects"
-                  :key="subject.id"
-                  @click="getCurrent(subject)"
-                >{{subject.subject_code}} - {{subject.subject_name}}</li>
+                <li class="list-group-item" id="hover" v-for="subject in subjects" :key="subject.id"
+                  @click="getCurrent(subject)">{{ subject.subject_code }} - {{ subject.subject_name }}</li>
               </ul>
             </div>
           </div>
@@ -87,46 +58,37 @@
                 <th width="5%">Unit</th>
                 <th width="5%">Pass Mark</th>
                 <th width="10%">Status</th>
-                <th width="5%">Action</th>
+                <th width="5%">Actinnbon</th>
               </tr>
             </thead>
             <tbody>
               <tr v-for="(subject, index) in current" :key="index">
-                <td>{{index + 1}}</td>
-                <td>{{subject.subject_code}}</td>
-                <td>{{subject.subject_name}}</td>
+                <td>{{ index + 1 }}</td>
+                <td>{{ subject.subject_code }}</td>
+                <td>{{ subject.subject_name }}</td>
                 <td><input type="number" class="form-control" v-model="subject.unit"> </td>
                 <td><input type="number" class="form-control" v-model="subject.pass_mark"> </td>
                 <td>
                   <div class="mb-2 mr-2 badge badge-pill badge-success">Approved</div>
                 </td>
                 <td class="text-center">
-                  <i
-                    class="text-danger fa fa-trash fa-1x"
-                    @click=" removeRec(index)"
-                    style="cursor:pointer;"
-                  ></i>
+                  <i class="text-danger fa fa-trash fa-1x" @click=" removeRec(index, subject.subject_id
+                  )" style="cursor:pointer;"></i>
                 </td>
               </tr>
             </tbody>
           </table>
         </div>
-          
+
       </div>
       <div class="card-footer text-right float-right">
         <b-row>
-            <b-col lg="12">
-              <button
-                type="button"
-                tabindex="0"
-                class="btn btn-primary btn-sm "
-                @click="saveSubject()"
-                v-if="searchStatus"
-              >
-                <span>Save All</span>
-              </button>
-            </b-col>
-          </b-row>
+          <b-col lg="12">
+            <button type="button" tabindex="0" class="btn btn-primary btn-sm " @click="saveSubject()" v-if="searchStatus">
+              <span>Save All</span>
+            </button>
+          </b-col>
+        </b-row>
       </div>
     </div>
   </div>
@@ -163,7 +125,7 @@ library.add(
 
 export default {
   props: {
-    sub_school_id : String,
+    sub_school_id: String,
   },
   components: {
     VuePerfectScrollbar,
@@ -184,8 +146,9 @@ export default {
       subjects: [],
       searchStatus: false,
       current: [],
-      subj_unit:2,
-      curr:{},
+      subj_unit: 2,
+      curr: {},
+      delSubject: [],
     };
   },
 
@@ -198,22 +161,23 @@ export default {
         .then((res) => {
           this.programs = res.data;
         })
-        .catch((err) => {});
+        .catch((err) => { });
     },
 
     saveSubject() {
       this.loading = true;
       let uri = this.$route("app.subschool.subject.savesubject");
       axios
-        .post(uri, { qry: this.current, progid: this.progid })
+        .post(uri, { qry: this.current, progid: this.progid, deletedData: this.delSubject })
         .then((res) => {
           this.subjects = res.data;
           this.loading = false;
           toastr["success"](this.getMessage("SuccessMessage"), "Success");
         })
         .catch((err) => {
-          toastr["error"]("record not found", "Error");
-        });
+          swal("error")("Error", err.response.data.message);
+        })
+      this.loading = false;
     },
     searchSubject() {
       this.loading = true;
@@ -235,16 +199,16 @@ export default {
     },
 
     getCurrent(rec) {
-      
-      if(this.current.some((v) => v.id == rec.id)) {
+
+      if (this.current.some((v) => v.id == rec.id)) {
         return toastr["error"]("Duplicate entry detected for subject " + rec.subject_name, "Error");
 
-      } 
+      }
       // this.rec.forEach(cur=>{
-            // Object.assign(rec, {unit:2})
-          // });
+      // Object.assign(rec, {unit:2})
+      // });
       this.current.push(rec);
-      
+
       this.subjects = [];
       this.query = "";
     },
@@ -268,8 +232,9 @@ export default {
         });
     },
 
-    removeRec(id) {
+    removeRec(id, subject_id) {
       this.current.splice(id, 1);
+      this.delSubject.push(subject_id);
     },
     //fuction to get sub school classes
     getClasses() {
@@ -296,12 +261,12 @@ export default {
           this.loading = false;
           this.current = res.data;
           // this.curr.forEach((cur, i)=>{
-           
+
           //   Object.assign(cur, {unit:2})
           //   console.log(i);
           // });
           // this.current= this.curr;
-            // Vue.set(this.current, i, this.curr)
+          // Vue.set(this.current, i, this.curr)
         })
         .catch((err) => {
           this.loading = false;
