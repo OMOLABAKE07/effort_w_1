@@ -525,7 +525,7 @@ class StudentRegistrationController extends Controller
                     'Parent' =>  $request->input('data')[0]['fullname']
                 ])
                 ->log('Attached a Parent to a Student at ' . $subschoolname . ' for ' . $ses_term_name);
-                
+
             //return $duplicate;
         };
     }
@@ -619,7 +619,7 @@ class StudentRegistrationController extends Controller
         $prev_ses_term = $request->from;
         if ($prev_ses_term != null) {
             StudentRegistration::join('students as std', 'std.user_id', 'student_registrations.user_id')
-                        ->where(['session_term_id' => $prev_ses_term, 'status' => 'student'])->orderBy('id')
+                ->where(['session_term_id' => $prev_ses_term, 'status' => 'student'])->orderBy('id')
                 ->chunk(100, function ($students) use ($ses_term) {
                     foreach ($students as $value) {
                         $student = StudentRegistration::firstOrCreate(
