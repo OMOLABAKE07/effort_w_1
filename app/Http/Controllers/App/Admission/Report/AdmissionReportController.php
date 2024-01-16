@@ -36,7 +36,8 @@ class AdmissionReportController extends Controller
                              ->join('adm_admission_batches as bh' ,'bh.id' , '=' , 'adm_prospectives.admission_batch_id')
                              ->join('adm_admissions as adm', 'bh.admission_id' , '=' , 'adm.id')
                              ->join('class_descriptions as cd' , 'adm_prospectives.admitted_class_description_id' , '=' , 'cd.id')
-                             ->join('classes as cl' , 'cl.id' , '=' , 'cd.class_id')
+                             ->join('program_class as pc', 'pc.id', 'cd.program_class_id')
+                             ->join('classes as cl' , 'cl.id' , '=' , 'pc.class_id')
                              ->join('programmes as pg' , 'pg.id' , '=' , 'adm_prospectives.admitted_programme_id')
                              ->where(['adm_prospectives.admission_status' => 'admitted', 
                                       'adm.sub_school_id' => $this->subschool_id]);
@@ -70,7 +71,8 @@ class AdmissionReportController extends Controller
                              ->join('adm_admission_batches as bh' ,'bh.id' , '=' , 'adm_prospectives.admission_batch_id')
                              ->join('adm_admissions as adm', 'bh.admission_id' , '=' , 'adm.id')
                              ->join('class_descriptions as cd' , 'adm_prospectives.admitted_class_description_id' , '=' , 'cd.id')
-                             ->join('classes as cl' , 'cl.id' , '=' , 'cd.class_id')
+                             ->join('program_class as pc', 'pc.id', 'cd.program_class_id')
+                             ->join('classes as cl' , 'cl.id' , '=' , 'pc.class_id')
                              ->join('programmes as pg' , 'pg.id' , '=' , 'adm_prospectives.admitted_programme_id')
                              ->where(['adm_prospectives.admission_status' => 'admitted', 
                                       'adm.sub_school_id' => $this->subschool_id]);
