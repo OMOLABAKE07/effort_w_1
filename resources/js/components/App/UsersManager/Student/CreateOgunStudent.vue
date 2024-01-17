@@ -98,239 +98,247 @@
             <div class="card-body">
                 <div class="row">
                     <div class="col-12">
-                        <div class="btn-actions-pane-right text-capitalize actions-icon-btn float-right">
-                            <b-badge href="#" variant="info" id="studentCreate" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
-                            <b-popover :target="'studentCreate'"
-                                    :placement="'right'"
-                                    title="Add a single Student"
-                                    triggers="hover focus"
-                                    :content="'Kindly fill in the information of your student then click on the save button.'">
-                            </b-popover>
-                        </div>
-                        <h5 style="color:#777777"><b>BASIC INFORMATION </b><small>(Note: The following fields are required)</small></h5><hr>
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="input-group">
-                            <div class="input-group-prepend">
-                            <span class="input-group-text">Student ID</span>
+                        <div class="row">
+                            <div class="col-4">
+                                <ImageUpload :formTitle="formTitle" :imgType="imgType" v-on:imgData="getImgData($event)" />
                             </div>
-                            <input type="text" class="form-control" v-model="form.userId"
-                                :class="{ 'is-invalid': form.errors.has('userId') }" name="userId"
-                            />
-                            <has-error :form="form" field="userId"></has-error>
-                        </div>
-                        <p></p>
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="input-group">
-                            <div class="input-group-prepend">
-                            <span class="input-group-text">Firstname</span>
+                            <div class="col-8">
+                            <div class="btn-actions-pane-right text-capitalize actions-icon-btn float-right">
+                                <b-badge href="#" variant="info" id="studentCreate" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+                                <b-popover :target="'studentCreate'"
+                                        :placement="'right'"
+                                        title="Add a single Student"
+                                        triggers="hover focus"
+                                        :content="'Kindly fill in the information of your student then click on the save button.'">
+                                </b-popover>
                             </div>
-                            <input type="text" class="form-control" v-model="form.firstName"
-                                :class="{ 'is-invalid': form.errors.has('firstName') }" name="firstName"
-                                :disabled="create_status"
-                            />
-                            <has-error :form="form" field="firstName"></has-error>
-                        </div>
-                        <p></p>
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="input-group">
-                            <div class="input-group-prepend">
-                            <span class="input-group-text">Surname</span>
-                            </div>
-                            <input type="text" class="form-control" v-model="form.lastName"
-                                :class="{ 'is-invalid': form.errors.has('lastName') }" name="lastName"
-                                :disabled="create_status"
-                            />
-                            <has-error :form="form" field="lastName"></has-error>
-                        </div>
-                        <p></p>
-                    </div>
-                    <div class="col-sm-6">
-                    <div class="input-group">
-                        <div class="input-group-prepend">
-                        <span class="input-group-text">Other Name</span>
-                        </div>
-                        <input type="text" class="form-control" v-model="form.middleName"
-                            :class="{ 'is-invalid': form.errors.has('middleName') }" name="middleName"
-                            :disabled="create_status"
-                        />
-                        <has-error :form="form" field="middleName"></has-error>
-                    </div>
-                    <p></p>
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="input-group">
-                            <div class="input-group-prepend">
-                            <span class="input-group-text">Sex</span>
-                            </div>
-                            <select class="form-control custom-select" v-model="form.sex" name="sex" :class="{ 'is-invalid': form.errors.has('sex') }" :disabled="create_status">
-                                <option value="">-Choose-</option>
-                                <option value="male">Male</option>
-                                <option value="female">Female</option>
-                            </select>
-                            <has-error :form="form" field="sex"></has-error>
-                        </div>
-                        <p></p>
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="input-group">
-                            <div class="input-group-prepend">
-                            <span class="input-group-text">Study Mode</span>
-                            </div>
-                            <select class="form-control custom-select" v-model="form.studyMode" name="studyMode" @change="setStudyModeName(form.studyMode)"
-                            :class="{ 'is-invalid': form.errors.has('studyMode') }">
-                                <option value="">-Select Study Mode-</option>
-                                <option v-for="st_mode in studyModes" :key="st_mode.id" :value="st_mode.id">{{st_mode.studymode_name}}</option>
-                            </select>
-                            <has-error :form="form" field="studyMode"></has-error>
-                        </div>
-                        <p></p>
-                    </div>
+                                <div class="col-sm-12">
+                                    <h5 style="color:#777777"><b>BASIC INFORMATION </b><small>(Note: The following fields are required)</small></h5><hr>
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                <span class="input-group-text">Student ID</span>
+                                                </div>
+                                                <input type="text" class="form-control" v-model="form.userId"
+                                                    :class="{ 'is-invalid': form.errors.has('userId') }" name="userId"
+                                                />
+                                                <has-error :form="form" field="userId"></has-error>
+                                            </div>
+                                            <p></p>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                <span class="input-group-text">Firstname</span>
+                                                </div>
+                                                <input type="text" class="form-control" v-model="form.firstName"
+                                                    :class="{ 'is-invalid': form.errors.has('firstName') }" name="firstName"
+                                                    :disabled="create_status"
+                                                />
+                                                <has-error :form="form" field="firstName"></has-error>
+                                            </div>
+                                            <p></p>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                <span class="input-group-text">Surname</span>
+                                                </div>
+                                                <input type="text" class="form-control" v-model="form.lastName"
+                                                    :class="{ 'is-invalid': form.errors.has('lastName') }" name="lastName"
+                                                    :disabled="create_status"
+                                                />
+                                                <has-error :form="form" field="lastName"></has-error>
+                                            </div>
+                                            <p></p>
+                                        </div>
+                                        <div class="col-sm-6">
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                            <span class="input-group-text">Other Name</span>
+                                            </div>
+                                            <input type="text" class="form-control" v-model="form.middleName"
+                                                :class="{ 'is-invalid': form.errors.has('middleName') }" name="middleName"
+                                                :disabled="create_status"
+                                            />
+                                            <has-error :form="form" field="middleName"></has-error>
+                                        </div>
+                                        <p></p>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                <span class="input-group-text">Sex</span>
+                                                </div>
+                                                <select class="form-control custom-select" v-model="form.sex" name="sex" :class="{ 'is-invalid': form.errors.has('sex') }" :disabled="create_status">
+                                                    <option value="">-Choose-</option>
+                                                    <option value="male">Male</option>
+                                                    <option value="female">Female</option>
+                                                </select>
+                                                <has-error :form="form" field="sex"></has-error>
+                                            </div>
+                                            <p></p>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                <span class="input-group-text">Study Mode</span>
+                                                </div>
+                                                <select class="form-control custom-select" v-model="form.studyMode" name="studyMode" @change="setStudyModeName(form.studyMode)"
+                                                :class="{ 'is-invalid': form.errors.has('studyMode') }">
+                                                    <option value="">-Select Study Mode-</option>
+                                                    <option v-for="st_mode in studyModes" :key="st_mode.id" :value="st_mode.id">{{st_mode.studymode_name}}</option>
+                                                </select>
+                                                <has-error :form="form" field="studyMode"></has-error>
+                                            </div>
+                                            <p></p>
+                                        </div>
+                                        
+                                        <div class="col-sm-6">
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                <span class="input-group-text">Date of Birth</span>
+                                                </div>
+                                                <input type="date" required class="form-control" :class="{ 'is-invalid': form.errors.has('birthDate') }"
+                                                    name="birthDate" v-model="form.birthDate"
+                                                />
+                                                <has-error :form="form" field="birthDate"></has-error>
+                                            </div>
+                                            <p></p>
+                                        </div>
+                                        <div class="col-sm-6 mb-3">
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                            <span class="input-group-text">State of Origin</span>
+                                            </div>
+                                            <select
+                                            class="form-control custom-select"
+                                            v-model="form.state"
+                                            @change="getLga()" name=state
+                                            >
+                                            <option value>-- Choose --</option>
+                                            <option v-for="state in states" :key="state.id" :value="state.id">{{state.stname}}</option>
+                                            </select>
+                                        </div>
+                                        </div>
+                        
+                                        <div class="col-sm-6 mb-3">
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text" v-if="getLgaLoading == true"><i class="fa fa-spinner fa-pulse fa-1x"></i></span>
+                                                <span class="input-group-text" v-else>Lga of Origin</span>
+                                            </div>
+                                            <select class="form-control custom-select" v-model="form.lga_id" name="lga_id" required>
+                                            <option>-- Choose --</option>
+                                            <option v-for="lga in lgas" :key="lga.id" :value="lga.id">{{lga.lganame}}</option>
+                                            </select>
+                                        </div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text">State of birth</span>
+                                            </div>
+                                            <select name="" class="form-control custom-select"  v-model="form.birth_state_id" @change="getLga2(form.birth_state_id)">
+                                                <option value="">--Select state--</option>
+                                                <option v-for="(state, i) in states" :key="i" :value="state.id">{{state.stname}}</option>
+                                            </select>
+                                            </div>
+                                        </div>
                     
-                    <div class="col-sm-6">
-                        <div class="input-group">
-                            <div class="input-group-prepend">
-                            <span class="input-group-text">Date of Birth</span>
-                            </div>
-                            <input type="date" required class="form-control" :class="{ 'is-invalid': form.errors.has('birthDate') }"
-                                name="birthDate" v-model="form.birthDate"
-                            />
-                            <has-error :form="form" field="birthDate"></has-error>
-                        </div>
-                        <p></p>
-                    </div>
-                    <div class="col-sm-6 mb-3">
-                    <div class="input-group">
-                        <div class="input-group-prepend">
-                        <span class="input-group-text">State of Origin</span>
-                        </div>
-                        <select
-                        class="form-control custom-select"
-                        v-model="form.state"
-                        @change="getLga()" name=state
-                        >
-                        <option value>-- Choose --</option>
-                        <option v-for="state in states" :key="state.id" :value="state.id">{{state.stname}}</option>
-                        </select>
-                    </div>
-                    </div>
-    
-                    <div class="col-sm-6 mb-3">
-                    <div class="input-group">
-                        <div class="input-group-prepend">
-                            <span class="input-group-text" v-if="getLgaLoading == true"><i class="fa fa-spinner fa-pulse fa-1x"></i></span>
-                            <span class="input-group-text" v-else>Lga of Origin</span>
-                        </div>
-                        <select class="form-control custom-select" v-model="form.lga_id" name="lga_id" required>
-                        <option>-- Choose --</option>
-                        <option v-for="lga in lgas" :key="lga.id" :value="lga.id">{{lga.lganame}}</option>
-                        </select>
-                    </div>
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <div class="input-group">
-                        <div class="input-group-prepend">
-                            <span class="input-group-text">State of birth</span>
-                        </div>
-                        <select name="" class="form-control custom-select"  v-model="form.birth_state_id" @change="getLga2(form.birth_state_id)">
-                            <option value="">--Select state--</option>
-                            <option v-for="(state, i) in states" :key="i" :value="state.id">{{state.stname}}</option>
-                        </select>
-                        </div>
-                    </div>
-
-                    <div class="col-md-6 mb-3">
-                        <div class="input-group">
-                        <div class="input-group-prepend">
-                            <span class="input-group-text" v-if="getBirthLgaLoading"><i class="fa fa-spinner fa-pulse fa-1x"></i></span>
-                            <span v-else class="input-group-text"> Local Govt. of Birth</span>
-                        </div>
-                        <select required name="" class="form-control custom-select"  v-model="form.lga_of_birth_id">
-                            <option value="">--Select lgas--</option>
-                            <option v-for="(lga1, i) in birthLgas" :key="i" :value="lga1.id">{{lga1.lganame}}</option>
-                        </select>
-                        </div>
-                    </div>
-
-                    <div class="col-md-6 mb-3">
-                        <div class="input-group">
-                        <div class="input-group-prepend">
-                            <span class="input-group-text">Birth Certificate No.</span>
-                        </div>
-                        <input type="text" class="form-control" v-model="form.birth_cert_no" />
-                        </div>
-                    </div>
-
-                    <div class="col-sm-6">
-                        <div class="input-group">
-                            <div class="input-group-prepend">
-                            <span class="input-group-text">Programme</span>
-                            </div>
-                            <select class="form-control custom-select" v-model="form.prog_id" name="prog" required
-                            :class="{ 'is-invalid': form.errors.has('prog') }" @change="getClassDesc(); setProgName(form.prog_id)">
-                                <option value="">-- Select Programme -- </option>
-                                <option v-for="program in programmes" :key="program.id" :value="program.id">
-                                    {{program.prog_name}}
-                                </option>
-                            </select>
-                            <has-error :form="form" field="prog"></has-error>
-                        </div>
-                        <p></p>
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="input-group">
-                            <div class="input-group-prepend">
-                                <span class="input-group-text" v-if="getClassesLoading == true"><i class="fa fa-spinner fa-pulse fa-1x"></i></span>
-                                <span class="input-group-text" v-else>Classes</span>
-                            </div>
-                            <select class="form-control custom-select" v-model="form.classDesc" @change="setClassName(form.classDesc, class_descriptions)" name="classDesc"
-                            :class="{ 'is-invalid': form.errors.has('classDesc') }" required>
-                                <option value="">-- Select Class --</option>
-                                <option v-for="classname in class_descriptions" :key="classname.id" :value="classname.id">
-                                    {{classname.className}}
-                                </option>
-                            </select>
-                            <has-error :form="form" field="classDesc"></has-error>
-                        </div>
-                        <p></p>
-                    </div>
-
-                    <div class="col-md-6">
-                        <span class="font-weight-bold mr-3">Physically Challenged:</span>
-                        <div class="custom-control custom-radio custom-control-inline mt-3 pl-3">
-                            <input v-model="form.physically_challenged" type="radio" class="custom-control-input" id="phy_challenge_yes" name="example" value="yes">
-                            <label class="custom-control-label" for="phy_challenge_yes">Yes</label>
-                        </div>
-                        <div class="custom-control custom-radio custom-control-inline">
-                            <input v-model="form.physically_challenged" type="radio" class="custom-control-input" id="phy_challenge_no" name="example" value="no">
-                            <label class="custom-control-label" for="phy_challenge_no">No</label>
-                        </div>
-                        <div v-if="form.physically_challenged == 'yes'" class="mt-3">
-                            <div class="mt-3 p-3">
-                                <b-form-group v-slot="{ ariaDescribedby }">
-                                    <b-form-checkbox-group
-                                        id="checkbox-group-2"
-                                        v-model="challenge_values"
-                                        :aria-describedby="ariaDescribedby"
-                                        name="flavour-2"
-                                    >
-                                        <b-form-checkbox v-for="chlng in allChallenges" :key="chlng.name" :value="chlng.id">
-                                            {{chlng.name}}
-                                        </b-form-checkbox>
-                                    </b-form-checkbox-group>
-                                </b-form-group>
-                            </div>
-                        </div>
-                    </div>
-
+                                        <div class="col-md-6 mb-3">
+                                            <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text" v-if="getBirthLgaLoading"><i class="fa fa-spinner fa-pulse fa-1x"></i></span>
+                                                <span v-else class="input-group-text"> Local Govt. of Birth</span>
+                                            </div>
+                                            <select required name="" class="form-control custom-select"  v-model="form.lga_of_birth_id">
+                                                <option value="">--Select lgas--</option>
+                                                <option v-for="(lga1, i) in birthLgas" :key="i" :value="lga1.id">{{lga1.lganame}}</option>
+                                            </select>
+                                            </div>
+                                        </div>
                     
-                    <div class="col-sm-6">
-                        <a class="btn btn-light" @click="showForm">{{text}}</a>
+                                        <div class="col-md-6 mb-3">
+                                            <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text">Birth Certificate No.</span>
+                                            </div>
+                                            <input type="text" class="form-control" v-model="form.birth_cert_no" />
+                                            </div>
+                                        </div>
+                    
+                                        <div class="col-sm-6">
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                <span class="input-group-text">Programme</span>
+                                                </div>
+                                                <select class="form-control custom-select" v-model="form.prog_id" name="prog" required
+                                                :class="{ 'is-invalid': form.errors.has('prog') }" @change="getClassDesc(); setProgName(form.prog_id)">
+                                                    <option value="">-- Select Programme -- </option>
+                                                    <option v-for="program in programmes" :key="program.id" :value="program.id">
+                                                        {{program.prog_name}}
+                                                    </option>
+                                                </select>
+                                                <has-error :form="form" field="prog"></has-error>
+                                            </div>
+                                            <p></p>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text" v-if="getClassesLoading == true"><i class="fa fa-spinner fa-pulse fa-1x"></i></span>
+                                                    <span class="input-group-text" v-else>Classes</span>
+                                                </div>
+                                                <select class="form-control custom-select" v-model="form.classDesc" @change="setClassName(form.classDesc, class_descriptions)" name="classDesc"
+                                                :class="{ 'is-invalid': form.errors.has('classDesc') }" required>
+                                                    <option value="">-- Select Class --</option>
+                                                    <option v-for="classname in class_descriptions" :key="classname.id" :value="classname.id">
+                                                        {{classname.className}}
+                                                    </option>
+                                                </select>
+                                                <has-error :form="form" field="classDesc"></has-error>
+                                            </div>
+                                            <p></p>
+                                        </div>
+                    
+                                        <div class="col-md-6">
+                                            <span class="font-weight-bold mr-3">Physically Challenged:</span>
+                                            <div class="custom-control custom-radio custom-control-inline mt-3 pl-3">
+                                                <input v-model="form.physically_challenged" type="radio" class="custom-control-input" id="phy_challenge_yes" name="example" value="yes">
+                                                <label class="custom-control-label" for="phy_challenge_yes">Yes</label>
+                                            </div>
+                                            <div class="custom-control custom-radio custom-control-inline">
+                                                <input v-model="form.physically_challenged" type="radio" class="custom-control-input" id="phy_challenge_no" name="example" value="no">
+                                                <label class="custom-control-label" for="phy_challenge_no">No</label>
+                                            </div>
+                                            <div v-if="form.physically_challenged == 'yes'" class="mt-3">
+                                                <div class="mt-3 p-3">
+                                                    <b-form-group v-slot="{ ariaDescribedby }">
+                                                        <b-form-checkbox-group
+                                                            id="checkbox-group-2"
+                                                            v-model="challenge_values"
+                                                            :aria-describedby="ariaDescribedby"
+                                                            name="flavour-2"
+                                                        >
+                                                            <b-form-checkbox v-for="chlng in allChallenges" :key="chlng.name" :value="chlng.id">
+                                                                {{chlng.name}}
+                                                            </b-form-checkbox>
+                                                        </b-form-checkbox-group>
+                                                    </b-form-group>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <a class="btn btn-light" @click="showForm">{{text}}</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-    
                 <div class="row mt-3" v-if="showmore == true">
                     <div class="col-12">
                         <h5 style="color: #777777"><b>OTHER INFORMATION </b><small>(Note: The following fields are optional)</small></h5><hr>
@@ -419,6 +427,7 @@ import {
   faQrcode
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
+import ImageUpload from "@/AgentLayouts/Components/ImageUpload.vue";
 
 library.add(
   faTrashAlt,
@@ -440,7 +449,8 @@ export default {
         VuePerfectScrollbar,
         "font-awesome-icon": FontAwesomeIcon,
         Spinner,
-        VueElementLoading
+        VueElementLoading,
+        ImageUpload
     },
     metaInfo() {
         return {
@@ -493,6 +503,7 @@ export default {
                 birth_cert_no: '',
                 physically_challenged: 'no',
                 stateFrom: 'yes',
+                ImageUpload,
                 learnerId: ''
             })
         }
