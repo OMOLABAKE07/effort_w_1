@@ -99,8 +99,8 @@
                 <div class="row">
                     <div class="col-12">
                         <div class="row">
-                            <div class="col-4">
-                                <ImageUpload :formTitle="formTitle" :imgType="imgType" v-on:imgData="getImgData($event)" />
+                            <div class="col-4 mb-2 py-3">
+                                <ImageUpload :formTitle="'Passport'" :imgType="imgType" v-on:imgData="getImgData($event)"></ImageUpload>
                             </div>
                             <div class="col-8">
                             <div class="btn-actions-pane-right text-capitalize actions-icon-btn float-right">
@@ -427,8 +427,7 @@ import {
   faQrcode
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
-import ImageUpload from "@/AgentLayouts/Components/ImageUpload.vue";
-
+import ImageUpload from "@/components/App/Academic/Schools/ImageUpload";
 library.add(
   faTrashAlt,
   faCheck,
@@ -503,12 +502,16 @@ export default {
                 birth_cert_no: '',
                 physically_challenged: 'no',
                 stateFrom: 'yes',
-                ImageUpload,
-                learnerId: ''
+                learnerId: '',
+                imgType: "image/x-png,image/gif,image/jpeg",
+                image: ""
             })
         }
     },
     methods: {
+        getImgData(data) {
+            this.form.image = data;
+        },
         closeMe() {
             this.my_modal.hide("create-ogun-student");
         },
@@ -544,6 +547,7 @@ export default {
             this.form.birth_cert_no = this.verifiedLaerner.student.birth_cert_no
             this.form.physically_challenged = this.verifiedLearner.student.physically_challenged
             this.form.learnerId = this.verifiedLearner.userid
+            this.form.image = this.verifiedLearner.image
         },
         getLga() {
             this.getLgaLoading = true;
@@ -703,5 +707,8 @@ export default {
 }
 </script>
 <style scoped>
-
+    .img {
+        width: 40px;
+        height: 40px;
+    }
 </style>
