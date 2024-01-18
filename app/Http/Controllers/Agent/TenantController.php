@@ -493,8 +493,7 @@ class TenantController extends Controller
                 "access-control-allow-origin" => "*",
             ])
                 ->post('https://ogsera.ogunstate.gov.ng/api/edutams/registration/fetch', [
-                    'schoolCode' => tenant('school_code'),
-                    'schoolUrl' => tenant('id')
+                    'schoolCode' => tenant('school_code')
                 ]);
             $api_response = $response->json();
 

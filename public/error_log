@@ -939,3 +939,99 @@ Stack trace:
 #1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
 #2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
 #3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[16-Jan-2024 04:37:29 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[16-Jan-2024 04:37:35 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[16-Jan-2024 04:40:26 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[16-Jan-2024 04:40:26 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[16-Jan-2024 04:46:02 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[16-Jan-2024 04:46:05 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[16-Jan-2024 04:48:29 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[16-Jan-2024 04:48:33 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[16-Jan-2024 04:48:49 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[16-Jan-2024 04:48:53 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[16-Jan-2024 04:49:33 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[16-Jan-2024 04:49:41 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[16-Jan-2024 04:52:24 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[16-Jan-2024 04:53:09 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[16-Jan-2024 04:53:12 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[16-Jan-2024 04:53:27 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php:40
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/doctrine/dbal/lib/Doctrine/DBAL/Driver/PDOConnection.php(40): PDO->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
