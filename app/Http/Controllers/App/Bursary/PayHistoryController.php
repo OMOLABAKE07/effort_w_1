@@ -170,7 +170,7 @@ class PayHistoryController extends Controller
         /***********
          * //////get the compulsory schedule
          */
-        $Compschedule = BursarySchedule::where([['sub_school_id', $subschool_id], ['class_id', $registration->class_description->myClass->class_id], ['session_term_id', $registration->session_term_id], ['bursary_payment_category_id', $registration->bursary_payment_category_id]])->whereHas('paymentname', function (Builder $query) {
+        $Compschedule = BursarySchedule::where([['sub_school_id', $subschool_id],['status', 'active'], ['class_id', $registration->class_description->myClass->class_id], ['session_term_id', $registration->session_term_id], ['bursary_payment_category_id', $registration->bursary_payment_category_id]])->whereHas('paymentname', function (Builder $query) {
             // $Compschedule = BursarySchedule::where([['sub_school_id', $subschool_id], ['class_id', $registration->class_description->myClass->class_id], ['session_term_id', $registration->session_term_id], ['bursary_payment_category_id', $registration->bursary_payment_category_id]])->whereHas('paymentname', function (Builder $query){
             $query->where(['pay_option' => 'COMPULSORY', 'status' => 'active']);
         })->sum('amount');
@@ -178,7 +178,7 @@ class PayHistoryController extends Controller
         /***********
          * //////get the optional schedule
          */
-        $Optionschedule = BursarySchedule::where([['sub_school_id', $subschool_id], ['class_id', $registration->class_description->myClass->class_id], ['session_term_id', $registration->session_term_id], ['bursary_payment_category_id', $registration->bursary_payment_category_id]])->whereHas('paymentname', function (Builder $query) {
+        $Optionschedule = BursarySchedule::where([['sub_school_id', $subschool_id], ['status', 'active'], ['class_id', $registration->class_description->myClass->class_id], ['session_term_id', $registration->session_term_id], ['bursary_payment_category_id', $registration->bursary_payment_category_id]])->whereHas('paymentname', function (Builder $query) {
             $query->where(['pay_option' => 'OPTIONAL', 'status' => 'active']);
         })->sum('amount');
 
@@ -234,7 +234,7 @@ class PayHistoryController extends Controller
              */
             $Compschedule = BursarySchedule::where([
                 ['sub_school_id', $subschool_id], ['class_id', $registration->class_description->myClass->class_id],
-                ['session_term_id', $registration->session_term_id], ['bursary_payment_category_id', $registration->bursary_payment_category_id]
+                ['session_term_id', $registration->session_term_id], ['status', 'active'], ['bursary_payment_category_id', $registration->bursary_payment_category_id]
             ])
                 ->whereHas('paymentname', function (Builder $query) {
                     $query->where(['pay_option' => 'COMPULSORY', 'status' => 'active']);
@@ -276,7 +276,7 @@ class PayHistoryController extends Controller
              * //////get the optional schedule
              */
             $Optionschedule = BursarySchedule::where([
-                ['sub_school_id', $subschool_id], ['class_id', $registration->class_description->myClass->class_id],
+                ['sub_school_id', $subschool_id], ['class_id', $registration->class_description->myClass->class_id], ['status', 'active'],
                 ['session_term_id', $registration->session_term_id], ['bursary_payment_category_id', $registration->bursary_payment_category_id]
             ])
                 ->whereHas('paymentname', function (Builder $query) {
