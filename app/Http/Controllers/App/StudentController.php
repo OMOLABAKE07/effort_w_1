@@ -160,6 +160,19 @@ class StudentController extends Controller
         $created_user = User::create($post_data);
 
         if ($created_user) {
+            if($request->image) {
+                $dir = 'user/'.'logo/';
+    
+                ////////calling the upload image function
+                $result = avatarUpload($request->image, $created_user, $dir);
+    
+                ////check if upload image was successful
+                if ($result['status'] == true) {
+                    ////update profile image
+                    $created_user->update(['image' => tenant_asset($dir.$result['imgName'])]);
+                }
+            }
+        
             Student::create([
                 'user_id' => $created_user->id,
                 'birth_cert_no' => $request->birth_cert_no,
