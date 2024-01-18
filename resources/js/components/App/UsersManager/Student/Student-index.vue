@@ -197,13 +197,13 @@
     </div>
 
     <!-- Create Single Entry Modal  -->
-    <b-modal v-if="userHasPermission('setup.users_management.students.create')" size="lg" id="create-single-student"
+    <b-modal v-if="userHasPermission('setup.users_management.students.create')" size="xl" id="create-single-student"
       hide-footer title="Add New Student">
       <create-single-student :my_modal="this.$bvModal" :states="states" @student-created="addCreated" />
     </b-modal>
 
     <!-- Create Ogun Student Modal  -->
-    <b-modal v-if="userHasPermission('setup.users_management.students.create')" size="lg" id="create-ogun-student"
+    <b-modal v-if="userHasPermission('setup.users_management.students.create')" size="xl" id="create-ogun-student"
       hide-footer title="Add New Student">
       <CreateOgunStudent :my_modal="this.$bvModal" :states="states" @student-created="addCreated" />
     </b-modal>
