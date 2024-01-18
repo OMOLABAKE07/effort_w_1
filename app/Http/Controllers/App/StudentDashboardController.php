@@ -27,14 +27,26 @@ class StudentDashboardController extends Controller
          /***********
               * //////get the compulsory schedule
               */
-             $Compschedule = BursarySchedule::where([['sub_school_id', $subschool_id], ['class_id', $registration->class_description->myClass->class_id], ['session_term_id', $registration->session_term_id], ['bursary_payment_category_id', $registration->bursary_payment_category_id]])->whereHas('paymentname', function (Builder $query){
+             $Compschedule = BursarySchedule::where([
+                ['sub_school_id', $subschool_id], 
+                ['class_id', $registration->class_description->myClass->class_id], 
+                ['session_term_id', $registration->session_term_id], 
+                ['bursary_payment_category_id', $registration->bursary_payment_category_id],
+                ['status', 'active']
+            ])->whereHas('paymentname', function (Builder $query){
                  $query->where(['pay_option'=> 'COMPULSORY', 'status'=> 'active']);
              })->sum('amount');
  
          /***********
               * //////get the optional schedule
               */
-             $Optionschedule = BursarySchedule::where([['sub_school_id', $subschool_id], ['class_id', $registration->class_description->myClass->class_id], ['session_term_id', $registration->session_term_id], ['bursary_payment_category_id', $registration->bursary_payment_category_id]])->whereHas('paymentname', function (Builder $query){
+             $Optionschedule = BursarySchedule::where([
+                ['sub_school_id', $subschool_id], 
+                ['class_id', $registration->class_description->myClass->class_id], 
+                ['session_term_id', $registration->session_term_id], 
+                ['bursary_payment_category_id', $registration->bursary_payment_category_id],
+                ['status', 'active']
+            ])->whereHas('paymentname', function (Builder $query){
                  $query->where(['pay_option'=> 'OPTIONAL', 'status'=> 'active']);
              })->sum('amount'); 
  

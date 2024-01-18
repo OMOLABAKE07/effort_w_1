@@ -56,7 +56,7 @@
                 v-model="form.status"
                 :class="{ 'is-invalid': form.errors.has('status') }"
               >
-                <option value="">-Choose-</option>
+                <!-- <option value="">-Choose-</option> -->
                 <option value="active">Active</option>
                 <option value="inactive">Inactive</option>
               </select>
