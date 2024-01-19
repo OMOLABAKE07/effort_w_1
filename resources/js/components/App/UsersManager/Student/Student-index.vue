@@ -26,7 +26,7 @@
                 <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
                 <span>Add Multiple Students</span>
               </button>
-              <!-- <button
+              <button
                 v-if="userHasPermission('setup.users_management.students.create') &&
                     $page.tenant.state == 27"
                 type="button"
@@ -36,7 +36,7 @@
               >
                 <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
                 <span>Import Students from OGSERA</span>
-              </button> -->
+              </button>
             </div>
           </b-dropdown>
         </div>
@@ -533,7 +533,7 @@ export default {
               this.getStudentStats();
             })
             .catch((error) => {
-              this.$swal("Error", error, "error");
+              this.$swal("Error", error.response.data.message, "error");
               this.loading = false;
               this.errored = true;
             });
