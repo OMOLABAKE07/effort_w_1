@@ -1002,6 +1002,10 @@ class StudentRegistrationController extends Controller
 
     public function fetchStudentsFromOgsera(Request $request)
     {
+        if(Auth::user()->is_admin !== '1') {
+            return response()->json(["message" =>'You do not have the permission to perform this operation'], 400);
+        } 
+        
         $subschid = Cookie::get('current_sub_school');
         $bursary_pay_cat = BursaryPaymentCategory::where('code', 'new')->first();
         $sess_term = getActiveTerm($subschid);
@@ -1097,10 +1101,10 @@ class StudentRegistrationController extends Controller
                 }
                 return $wrong_classes;
             } catch (\Throwable $th) {
-                return $th->getMessage();
+                return response()->json(["message" => $th->getMessage()], 400);
             }
         } else {
-            return response()->json(['An error occured. Please, try again'], 400);
+            return response()->json(["message" => 'An error occured. Please, try again'], 400);
         }
     }
 
