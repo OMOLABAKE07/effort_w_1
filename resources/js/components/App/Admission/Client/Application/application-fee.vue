@@ -153,7 +153,8 @@ export default {
       Object.assign(pay, { lname: this.prospective.lname })
       Object.assign(pay, { tenant_id: this.$page.tenant.id })
       Object.assign(pay, { pub_key: this.$page.gateway.gateway_public_key })
-      Object.assign(pay, { admin_email: this.prospective.pr_userid.replace(/\\/g, '') + '@edutams.net' })
+      // Object.assign(pay, { admin_email: this.prospective.pr_userid.replace(/\\/g, '') + '@edutams.net' })
+      Object.assign(pay, { admin_email: this.$page.auth.user.payment_email })
       Object.assign(pay, { admin_phone: this.$page.tenant.admin_phone })
       Object.assign(pay, { instValue: this.pay.amount })
       Object.assign(pay, { paymentname: this.paymentname })
@@ -164,7 +165,7 @@ export default {
       let formData = new Form(arr);
       formData.post("/bursary/pending/payment")
         .then(({ data }) => {
-          eventBus.$emit('pendingApplicationPayment', { 'data': arr, 'hash': data.xpress })
+          eventBus.$emit('pendingApplicationPayment', { 'data': data.data, 'hash': data.xpress })
         })
         .catch((err) => {
           this.Loading = false;
