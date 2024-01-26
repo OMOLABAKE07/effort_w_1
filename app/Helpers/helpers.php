@@ -470,6 +470,14 @@ function creatPendingTransaction($data)
     return $transaction;
 }
 
+function createPaymentEmail($user) {
+    $payment_email =  str_replace(['\\', '/', '-'], '', $user->user_id) . "_" . tenant('id') . "@edutams.net";
+
+    $user->payment_email = $payment_email;
+    $user->save();
+
+    return $payment_email;
+}
 
 /***************************8
  * function to check if student payment made for a payhead in a session term is completed
