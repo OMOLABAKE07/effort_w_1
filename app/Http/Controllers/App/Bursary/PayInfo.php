@@ -267,6 +267,12 @@ class PayInfo extends Controller
 
         $hash = hash('sha256', $public_key . $hashedPayload); #$hash = '';
 
+        if(is_null($data[0]['admin_email'])) {
+            $user = User::where('id', $data[0]['user_id'])->first();
+            $payment_email = createPaymentEmail($user);
+            $data[0]['admin_email'] = $payment_email;
+        }
+
         foreach ($request->all() as $key => $datas) {
             /////first check if user has made complete payment previously
             $scheTrans = checkPaid($datas['user_id'], $datas['id']);
@@ -281,7 +287,7 @@ class PayInfo extends Controller
             }
         }
 
-        return response()->json(['xpress' => $hash]);
+        return response()->json(['data' => $data, 'xpress' => $hash]);
     }
 
     /***********************
