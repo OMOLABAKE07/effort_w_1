@@ -535,7 +535,7 @@ export default {
         .get(this.$route("app.states"))
         .then((res) => {
           this.states = res.data;
-          this.states = this.states.filter(el => el.id != 27)
+          // this.states = this.states.filter(el => el.id != 27)
         })
         .catch((err) => {
           swal("Error", this.getMessage("fetchStateError") + err, "error");
