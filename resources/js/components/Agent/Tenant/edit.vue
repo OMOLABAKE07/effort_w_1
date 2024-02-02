@@ -98,7 +98,10 @@
           <div class="col-sm-6">
             <div class="input-group">
               <div class="input-group-prepend">
-                <span class="input-group-text">Lga Filter</span>
+                <span class="input-group-text" v-if="getLgaLoading == true">
+                  <i class="fa fa-spinner fa-pulse fa-1x"></i>
+                </span>
+                <span class="input-group-text" v-else>Lga</span>
               </div>
               <select class="form-control custom-select" v-model="tenant_details.lga_id">
                 <option>-- Choose --</option>
@@ -146,6 +149,7 @@ export default {
   },
   data: () => ({
     EditTenantLoading : false,
+    getLgaLoading: false,
     lgas : '',
     message : ''
 
@@ -171,14 +175,16 @@ export default {
   },
   methods: {
     getLga() {
+      this.getLgaLoading = true
       axios
-        .get(this.$route("app.lgas", this.tenant_details.state_lga.state_id))
+        .get(this.$route("app.lgas", this.tenant_details.state))
         .then(res => {
           this.lgas = res.data;
         })
         .catch(err => {
           swal("Error", "Unable to fetch Local Govt Data ", "error");
-        });
+        })
+        .finally(() => this.getLgaLoading =  false);
     },
    async updateTenant() {
       this.EditTenantLoading = true;
