@@ -26,7 +26,7 @@
                 <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
                 <span>Add Multiple Students</span>
               </button>
-              <!-- <button
+              <button
                 v-if="userHasPermission('setup.users_management.students.create') &&
                     $page.tenant.state == 27"
                 type="button"
@@ -36,7 +36,7 @@
               >
                 <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
                 <span>Import Students from OGSERA</span>
-              </button> -->
+              </button>
             </div>
           </b-dropdown>
         </div>
@@ -197,13 +197,13 @@
     </div>
 
     <!-- Create Single Entry Modal  -->
-    <b-modal v-if="userHasPermission('setup.users_management.students.create')" size="lg" id="create-single-student"
+    <b-modal v-if="userHasPermission('setup.users_management.students.create')" size="xl" id="create-single-student"
       hide-footer title="Add New Student">
       <create-single-student :my_modal="this.$bvModal" :states="states" @student-created="addCreated" />
     </b-modal>
 
     <!-- Create Ogun Student Modal  -->
-    <b-modal v-if="userHasPermission('setup.users_management.students.create')" size="lg" id="create-ogun-student"
+    <b-modal v-if="userHasPermission('setup.users_management.students.create')" size="xl" id="create-ogun-student"
       hide-footer title="Add New Student">
       <CreateOgunStudent :my_modal="this.$bvModal" :states="states" @student-created="addCreated" />
     </b-modal>
@@ -533,7 +533,7 @@ export default {
               this.getStudentStats();
             })
             .catch((error) => {
-              this.$swal("Error", error, "error");
+              this.$swal("Error", error.response.data.message, "error");
               this.loading = false;
               this.errored = true;
             });

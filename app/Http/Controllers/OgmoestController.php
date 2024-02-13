@@ -344,7 +344,7 @@ class OgmoestController extends Controller
                 'users.id as id',
                 'users.lga_id'
             )
-            ->groupBy('students.user_id')
+            // ->groupBy('students.user_id')
             ->where(['st.sub_school_id' => $subschid, 'students.status' => 'student', 'sr.session_term_id' => $sesterm->id])
             ->orderBy('users.lname', 'ASC')
             ->orderBy('users.fname', 'ASC');
@@ -392,7 +392,7 @@ class OgmoestController extends Controller
             ->where(['st.sub_school_id' => $subschid, 'students.status' => 'student', 'sr.session_term_id' => $sesterm->id])
             ->whereNotNull('students.learner_id')->get();
 
-        $students = $students->whereNull('students.learner_id')->get();
+        $students = $students->whereNull('students.learner_id')->paginate(30);
 
         foreach ($students as $key => $student) {
             $student->base_img = getBase64ImageAttribute($student->image);

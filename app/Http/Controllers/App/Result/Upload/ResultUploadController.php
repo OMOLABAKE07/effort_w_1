@@ -1559,18 +1559,20 @@ class ResultUploadController extends Controller
                     $validation->setFormula2($ca_data[$CAs[($cell+$cell_count)]]['max_score']);
                 }
             } else {
-                $validation = $sheet->getCell($alphabet[($cell+$cell_count)] . ($i + 9))->getDataValidation();
-                $validation->setType(DataValidation::TYPE_DECIMAL);
-                $validation->setErrorStyle(DataValidation::STYLE_STOP);
-                $validation->setAllowBlank(false);
-                $validation->setShowInputMessage(true);
-                $validation->setShowErrorMessage(true);
-                $validation->setErrorTitle('Input error');
-                $validation->setError('Number is not allowed!');
-                $validation->setPromptTitle('Allowed input');
-                $validation->setPrompt('Only numbers between 0 and '. $request->exam_max .' are allowed.');
-                $validation->setFormula1(0);
-                $validation->setFormula2($request->exam_max);
+                for ($i = 0; $i <= ($student_count - 1); $i++) {
+                    $validation = $sheet->getCell($alphabet[($cell+$cell_count)] . ($i + 9))->getDataValidation();
+                    $validation->setType(DataValidation::TYPE_DECIMAL);
+                    $validation->setErrorStyle(DataValidation::STYLE_STOP);
+                    $validation->setAllowBlank(false);
+                    $validation->setShowInputMessage(true);
+                    $validation->setShowErrorMessage(true);
+                    $validation->setErrorTitle('Input error');
+                    $validation->setError('Number is not allowed!');
+                    $validation->setPromptTitle('Allowed input');
+                    $validation->setPrompt('Only numbers between 0 and '. $request->exam_max .' are allowed.');
+                    $validation->setFormula1(0);
+                    $validation->setFormula2($request->exam_max);
+                }
             }
 
         }

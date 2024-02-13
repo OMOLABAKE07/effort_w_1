@@ -137,7 +137,7 @@
                             <!-- <ErrorModal :errors="studentErrors" v-if="modalVisible" @close="closeErrorModal" /> -->
                         </div>
                     </div>
-                    <div class="scroll-area-xlg">
+                    <div >
                         <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
                         <table class="table table-sm table-striped table-bordered table-hover table-responsive-sm">
                             <thead>
@@ -150,8 +150,8 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <template v-if="(students && students.data).length > 0">
-                                    <tr v-for="(reg_std, index) in (students && students.data)" :key="reg_std.id">
+                                <template v-if="(students && students.data.data).length > 0">
+                                    <tr v-for="(reg_std, index) in (students && students.data.data)" :key="reg_std.id">
                                         <td>
                                             {{ index + 1 }}
                                         </td>
@@ -192,7 +192,8 @@
                                                 'badge-warning': reg_std.lin_status == 'pending',
                                                 'badge-danger': reg_std.lin_status == 'rejected'
                                             }">
-                                                {{ reg_std.lin_status == 'pending' ? 'Awaiting Approval' : reg_std.lin_status }}
+                                                {{ reg_std.lin_status == 'pending' ? 'Awaiting Approval' :
+                                                    reg_std.lin_status }}
                                             </div>
                                             <button v-if="reg_std.lin_status == 'rejected'" class="btn btn-alternate btn-sm"
                                                 @click="setCurrent(reg_std); $bvModal.show('reject-reason')">
@@ -217,25 +218,23 @@
                             <h5>No Student record found !!</h5>
                         </div> -->
                     </div>
+                    <div class="text-right card-footer">
+                        <pagination :links="students.data.links" v-on:fetchDataFrom="getNextPage($event)"></pagination>
+                    </div>
                 </div>
             </div>
 
 
             <!-- Rejection Reason -->
-           <b-modal
-             size="md"
-             id="reject-reason"
-             hide-footer
-             title="Reason for rejection"
-           >
-             <div>
-                <h6 class="text-primary font-weight-bold">
-                    {{ currentStudent.lname }} {{ currentStudent.fname }} {{ currentStudent.mname }} 
-                    <span class="text-dark">({{ currentStudent.user_id }})</span>
-                </h6>
-                <p>{{ currentStudent.rejection_reason }}</p>
-             </div>
-           </b-modal>
+            <b-modal size="md" id="reject-reason" hide-footer title="Reason for rejection">
+                <div>
+                    <h6 class="text-primary font-weight-bold">
+                        {{ currentStudent.lname }} {{ currentStudent.fname }} {{ currentStudent.mname }}
+                        <span class="text-dark">({{ currentStudent.user_id }})</span>
+                    </h6>
+                    <p>{{ currentStudent.rejection_reason }}</p>
+                </div>
+            </b-modal>
         </div>
 
     </transition>
@@ -245,7 +244,7 @@
 import Main from "@/AppLayouts/Wrappers/baseLayout";
 import PageTitle from "@/AppLayouts/Components/PageTitle";
 import VuePerfectScrollbar from "vue-perfect-scrollbar";
-// import Pagination from "@/AppLayouts/Components/Pagination.vue";
+import Pagination from "@/AppLayouts/Components/Pagination.vue";
 import VueElementLoading from "vue-element-loading";
 import Slick from "vue-slick";
 import Spinner from "vue-spinkit";
@@ -272,7 +271,7 @@ export default {
     name: "OgseraRegisteredStudents",
     components: {
         PageTitle,
-        // Pagination,
+        Pagination,
         VuePerfectScrollbar,
         VueElementLoading,
         Slick,
@@ -338,19 +337,24 @@ export default {
         searchData() {
             this.getStudentsStatus(this.filter)
         },
-        getStudentsStatus(filters = null) {
+        getStudentsStatus(filters = null, url= false) {
             this.loading = true
-            axios.post(this.$route('ogsera.lin.get_student'), { filters })
+            let uri = url ? url : this.$route('ogsera.lin.get_student');
+            axios.post(uri, { filters })
                 .then(response => {
                     this.students = response.data;
-                    this.form.students = this.students.data;
+                    this.form.students = this.students.data.data;
                 })
                 .catch(error => {
                     console.error('Error fetching student data:', error);
                 })
                 .finally(() => this.loading = false);
         },
-
+        // method to get the next page of items
+        getNextPage(k) {
+            this.getStudentsStatus(this.filter, k);
+            this.currentPg = k;
+        },
         requestLin(st) {
             const modifiedArray = this.form.students.map(obj => ({
                 "fname": obj.fname,
@@ -364,7 +368,7 @@ export default {
                 "religion": obj.religion,
                 "api_uuid": obj.id,
                 "image": obj.image == 'https://res.cloudinary.com/crownbirthltd/image/upload/v1597424758/psitywq3w0z4wzpojmp8.png' ? null :
-                        obj.base_img
+                    obj.base_img
             }));
             this.form.students = modifiedArray;
 
