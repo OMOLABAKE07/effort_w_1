@@ -1687,8 +1687,7 @@ Route::middleware([
                 Route::post('/staff/fetch', 'OgmoestController@fetch_staff')->name('ogsera.staff.fetch');
                 Route::post('/staff/synchronize', 'OgmoestController@sync_staff_to_ogsera')->name('ogsera.staff.synchronize');
                 Route::post('/staff/synchronize/schoolhead', 'OgmoestController@sync_principal_to_ogsera')->name('ogsera.staff.synchronize.schoolhead');
-                Route::get('/private_transfer', 'OgmoestController@private_transfer_index')->name('private_transfer');
-                Route::get('/private_transfer_two', 'OgmoestController@private_transfer_index_two')->name('private_transfer');
+                Route::get('/student_transfer', 'OgmoestController@Index')->name('student_transfer');
                 Route::get('/change_status', 'OgmoestController@change_status')->name('change_status');
                 Route::get('/analytic_admin', 'OgmoestController@analytic_admin')->name('analytic_admin');
 
