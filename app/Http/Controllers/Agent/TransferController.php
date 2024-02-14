@@ -8,13 +8,8 @@ use Inertia\Inertia;
 
 class TransferController extends Controller
 {
-    public function index()
+    public function transfer()
     {
         return Inertia::render('Agent/Transfer/Index');
-    }
-
-    public function private_transfer_index()
-    {
-        return Inertia::render('Agent/Transfer/PrivateTransfer');
     }
 }

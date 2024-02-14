@@ -426,12 +426,8 @@ Route::prefix('/agent')->name('agent.')->namespace('Agent')->group(function () {
         Route::post('term/update', 'TermController@update_term')->name('term.update');
 
         // Transfer
-        Route::get('/transfer', 'TransferController@index')->name('transfer');
+        Route::get('/transfer', 'TransferController@transfer')->name('transfer');
 
-        // Transfer Private
-        Route::get('/private_transfer', 'TransferController@private_transfer_index')->name('private_transfer');
-        Route::get('/change_status', 'TransferController@change_status')->name('change_status');
-        Route::get('/analytic_admin', 'TransferController@analytic_admin')->name('analytic_admin');
 
         //Backup Schools Route
         Route::get('/backup_schools', [BackUpSchoolsController::class, 'index'])->name('backup_schools');

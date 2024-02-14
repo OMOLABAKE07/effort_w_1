@@ -387,18 +387,16 @@
 </template>
 
 <script>
-import Main from "@/AgentLayouts/Wrappers/baseLayout";
-import PageTitle from "@/AgentLayouts/Components/PageTitle.vue";
-import Pagination from "@/AgentLayouts/Components/Pagination.vue";
-import create from "@/components/Agent/Term/create.vue";
-import edit from "@/components/Agent/Term/edit.vue";
-
-import VueElementLoading from "vue-element-loading";
-import toastr from "toastr";
-import swal from "sweetalert";
-import { library } from "@fortawesome/fontawesome-svg-core";
+import Main from "@/AppLayouts/Wrappers/baseLayout";
+import PageTitle from "@/AppLayouts/Components/PageTitle";
 import VuePerfectScrollbar from "vue-perfect-scrollbar";
+// import Pagination from "@/AppLayouts/Components/Pagination.vue";
+import VueElementLoading from "vue-element-loading";
+import Slick from "vue-slick";
 import Spinner from "vue-spinkit";
+import toastr from "toastr";
+
+import { library } from "@fortawesome/fontawesome-svg-core";
 import {
     faTrashAlt,
     faCheck,
@@ -406,29 +404,21 @@ import {
     faAngleDown,
     faAngleUp,
     faTh,
-    faQrcode,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 
-library.add(
-    faTrashAlt,
-    faCheck,
-    faAngleDown,
-    faAngleUp,
-    faTh,
-    faCalendarAlt,
-    faQrcode
-);
+
+library.add(faTrashAlt, faCheck, faAngleDown, faAngleUp, faTh, faCalendarAlt);
+
 export default {
     components: {
         PageTitle,
+        // Pagination,
         VuePerfectScrollbar,
-        Pagination,
-        "create-term": create,
-        "edit-term": edit,
+        VueElementLoading,
+        Slick,
         "font-awesome-icon": FontAwesomeIcon,
         Spinner,
-        VueElementLoading,
     },
     metaInfo() {
         return {

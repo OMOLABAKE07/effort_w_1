@@ -1224,4 +1224,14 @@ class OgmoestController extends Controller
             throw $th;
         }
     }
+
+    public function private_transfer_index()
+    {
+        return Inertia::render('App/Ogsera/StudentTransfer/PrivateTransfer');
+    }
+
+    public function private_transfer_index_two()
+    {
+        return Inertia::render('App/Ogsera/StudentTransfer/PrivateTransfer2');
+    }
 }
