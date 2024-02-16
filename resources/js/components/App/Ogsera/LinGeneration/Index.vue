@@ -444,13 +444,6 @@ export default {
         this.getStudentsStatus()
         this.getSchoolCode()
     },
-
-
-    computed: {
-
-    },
-
-
 };
 </script>
 <style scoped>
