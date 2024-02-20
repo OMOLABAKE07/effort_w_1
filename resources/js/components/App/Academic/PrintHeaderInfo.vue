@@ -41,6 +41,7 @@ export default {
         .get(this.$route("app.current.sub-school"))
         .then((res) => {
           this.subschool = res.data;
+          console.log(this.subschool.image);
         })
         .catch((err) => {
           // swal("Error", "Unable to fetch Local Govt Data ", "error");
