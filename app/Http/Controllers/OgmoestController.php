@@ -29,6 +29,7 @@ use Stancl\Tenancy\Database\Models\Domain;
 use App\Mail\InstitutionCreatedWelcomeMail;
 use App\Mail\InstitutionCreateAccountAdminMail;
 use App\SubjectMapping;
+use App\Tenant\Curriculum;
 use App\Tenant\Classes;
 use App\Tenant\SessionTerm;
 use App\Tenant\Stage;
@@ -56,6 +57,371 @@ class OgmoestController extends Controller
     /**
      *
      */
+
+    public function get_class(Request $request)
+    {
+
+        $response = Http::withHeaders([
+            "access-control-allow-credentials" => "false",
+            "access-control-allow-headers" => "status,content-type,server,x-powered-by,access-control-allow-origin,date",
+            "access-control-allow-methods" => "GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE, PATCH",
+            "access-control-allow-origin" => "*",
+            "accept" => 'application/json'
+        ])
+            ->post('https://ogsera.ogunstate.gov.ng/api/transfer/get_transfer_class', [
+                'regData' => $request->regData,
+                'school_code' => $request->school_code
+            ]);
+
+        $api_response = $response->json();
+        return $api_response;
+    }
+
+    public function get_student_details(Request $request)
+    {
+
+        $response = Http::withHeaders([
+            "access-control-allow-credentials" => "false",
+            "access-control-allow-headers" => "status,content-type,server,x-powered-by,access-control-allow-origin,date",
+            "access-control-allow-methods" => "GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE, PATCH",
+            "access-control-allow-origin" => "*",
+            "accept" => 'application/json'
+        ])
+            ->get('https://ogsera.ogunstate.gov.ng/api/transfer/getDetails/' . $request->leaners_id);
+
+        $api_response = $response->json();
+        return $api_response;
+    }
+
+    public function create_transfer(Request $request)
+    {
+
+        $response = Http::withHeaders([
+            "access-control-allow-credentials" => "false",
+            "access-control-allow-headers" => "status,content-type,server,x-powered-by,access-control-allow-origin,date",
+            "access-control-allow-methods" => "GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE, PATCH",
+            "access-control-allow-origin" => "*",
+            "accept" => 'application/json'
+        ])
+            ->post('https://ogsera.ogunstate.gov.ng/api/transfer/create_transfer',  [
+                'prev_sch_code' => $request->prev_school_code,
+                'current_school_code' => $request->current_school_code,
+                'transfer_type' => $request->transfer_type,
+                'learner_id' => $request->learners_id,
+                'class_school_id' => $request->class_school_id
+            ]);
+
+        $api_response = $response->json();
+
+        return $api_response;
+    }
+    function get_all_session()
+    {
+        $response = Http::withHeaders([
+            "access-control-allow-credentials" => "false",
+            "access-control-allow-headers" => "status,content-type,server,x-powered-by,access-control-allow-origin,date",
+            "access-control-allow-methods" => "GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE, PATCH",
+            "access-control-allow-origin" => "*",
+            "accept" => 'application/json'
+        ])
+
+            ->get('https://ogsera.ogunstate.gov.ng/api/all-session-term');
+
+
+        $api_response = $response->json();
+        return $api_response;
+    }
+
+    public function get_transfer_history(Request $request)
+    {
+
+        $response = Http::withHeaders([
+            "access-control-allow-credentials" => "false",
+            "access-control-allow-headers" => "status,content-type,server,x-powered-by,access-control-allow-origin,date",
+            "access-control-allow-methods" => "GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE, PATCH",
+            "access-control-allow-origin" => "*",
+            "accept" => 'application/json'
+        ])
+
+            ->post('https://ogsera.ogunstate.gov.ng/api/transfer/get_api_transfer/' . $request->school_code, ["filters" => $request->filters]);
+
+
+        $api_response = $response->json();
+        return $api_response;
+    }
+
+    public function get_transfer_analytics(Request $request)
+    {
+
+        $response = Http::withHeaders([
+            "access-control-allow-credentials" => "false",
+            "access-control-allow-headers" => "status,content-type,server,x-powered-by,access-control-allow-origin,date",
+            "access-control-allow-methods" => "GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE, PATCH",
+            "access-control-allow-origin" => "*",
+            "accept" => 'application/json'
+        ])
+
+            ->get('https://ogsera.ogunstate.gov.ng/api/transfer/get_api_transfer_analytic/' . $request->school_code, ["filters" => $request->filters]);
+
+
+        $api_response = $response->json();
+        return $api_response;
+    }
+
+    public function release_student(Request $request)
+    {
+
+        $response = Http::withHeaders([
+            "access-control-allow-credentials" => "false",
+            "access-control-allow-headers" => "status,content-type,server,x-powered-by,access-control-allow-origin,date",
+            "access-control-allow-methods" => "GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE, PATCH",
+            "access-control-allow-origin" => "*",
+            "accept" => 'application/json'
+        ])
+
+            ->post('https://ogsera.ogunstate.gov.ng/api/transfer/release_student', [
+                "user_id" => $request->user_id,
+                "school_code" => $request->school_code
+            ]);
+
+
+        $api_response = $response->json();
+        return $api_response;
+    }
+
+    public function decline_student(Request $request)
+    {
+
+        $response = Http::withHeaders([
+            "access-control-allow-credentials" => "false",
+            "access-control-allow-headers" => "status,content-type,server,x-powered-by,access-control-allow-origin,date",
+            "access-control-allow-methods" => "GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE, PATCH",
+            "access-control-allow-origin" => "*",
+            "accept" => 'application/json'
+        ])
+
+            ->post('https://ogsera.ogunstate.gov.ng/api/transfer/decline_student', [
+                "user_id" => $request->user_id,
+                "school_code" => $request->school_code
+            ]);
+
+
+        $api_response = $response->json();
+        return $api_response;
+    }
+
+    public function add_to_class(Request $request)
+    {
+        $response = Http::withHeaders([
+            "access-control-allow-credentials" => "false",
+            "access-control-allow-headers" => "status,content-type,server,x-powered-by,access-control-allow-origin,date",
+            "access-control-allow-methods" => "GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE, PATCH",
+            "access-control-allow-origin" => "*",
+            "accept" => 'application/json'
+        ])
+
+            ->post('https://ogsera.ogunstate.gov.ng/api/transfer/add_to_class', [
+                "school_code" => $request->school_code,
+                "class_school_id" => $request->class_school_id,
+            ]);
+
+
+        $api_response = $response->json();
+
+
+        $string2 = $api_response['data']['programme_code'];
+
+        $string = $api_response['data']['class_name'];
+
+        if ($string2 == 'JS') {
+            $new_code = 'JSS';
+        } else if ($string2 == 'SS_SCIENCE') {
+            $new_code = 'SSS_SCIENCE';
+        } else if ($string2 == 'SS_HUMANITIES') {
+            $new_code = 'SSS_HUMANITIES';
+        } else if ($string2 == 'SS_BUSINESS') {
+            $new_code = 'SSS_BUSINESS';
+        } else if ($string2 == 'SS_TECHNOLOGY') {
+            $new_code = 'SSS_TECHNOLOGY';
+        } else if ($string2 == 'KG') {
+            $new_code = 'NUR';
+        } else if ($string2 == 'CRE') {
+            $new_code = 'KG';
+        } else if ($string2 == 'PRY') {
+            $new_code = 'PRY';
+        } else {
+            $new_code = $string2;
+        }
+
+        if ($string == 'CRECHE 1') {
+            $new_class_name = 'CRECHE1';
+        } else if ($string == 'CRECHE 2') {
+            $new_class_name = 'CRECHE2';
+        } else if ($string == 'KG 1') {
+            $new_class_name = 'KG1';
+        } else if ($string == 'KG 2') {
+            $new_class_name = 'KG2';
+        } else if ($string == 'JSS 1') {
+            $new_class_name = 'JSS1';
+        } else if ($string == 'JSS 2') {
+            $new_class_name = 'JSS2';
+        } else if ($string == 'JSS 3') {
+            $new_class_name = 'JSS3';
+        } else if ($string == 'SSS 1') {
+            $new_class_name = 'SSS1';
+        } else if ($string == 'SSS 2') {
+            $new_class_name = 'SSS2';
+        } else if ($string == 'SSS 3') {
+            $new_class_name = 'SSS3';
+        } else if ($string == 'NUR 1') {
+            $new_class_name = 'NUR1';
+        } else if ($string == 'NUR 2') {
+            $new_class_name = 'NUR2';
+        } else if ($string == 'PRY 1') {
+            $new_class_name = 'PRY1';
+        } else if ($string == 'PRY 2') {
+            $new_class_name = 'PRY2';
+        } else if ($string == 'PRY 3') {
+            $new_class_name = 'PRY3';
+        } else if ($string == 'PRY 4') {
+            $new_class_name = 'PRY4';
+        } else if ($string == 'PRY 5') {
+            $new_class_name = 'PRY5';
+        } else if ($string == 'PRY 6') {
+            $new_class_name = 'PRY6';
+        } else {
+            $new_class_name = substr($string, 0, 3) . " " . substr($string, -1);
+        }
+
+
+
+        $class_basic_to_add = DB::table('programmes')->join('program_class', 'program_class.program_id', 'programmes.id')
+            ->join('classes', 'classes.id', 'program_class.class_id')
+            ->join('class_descriptions', 'class_descriptions.program_class_id', 'program_class.id')
+            ->where('programmes.prog_code', $new_code)
+            ->where('classes.class_name', $new_class_name)
+            ->get();
+
+
+        $subschid = Cookie::get('current_sub_school');
+
+        $subschoolname = SubSchool::where('id', $subschid)->first()->sub_sch_name;
+
+        $student_details = [
+            'fname' => $request->fname,
+            'lname' => $request->lname,
+            'mname' => $request->mname,
+            'sex' => $request->sex,
+            'dob' => $request->dob,
+            'image' => $request->image,
+            'address' => null,
+            'lga_id' => null,
+            'password' => bcrypt('12345'),
+            'religion' => null
+        ];
+
+        // Check if a user with the same details already exists
+        $existing_user = User::where([
+            'fname' => $request->fname,
+            'lname' => $request->lname,
+            'sex' => $request->sex,
+            'dob' => $request->dob,
+
+        ])->first();
+
+        if ($existing_user) {
+            // User already exists, return a message to the frontend
+            return response()->json(['message' => 'User already exist in the school'], 422);
+        } else {
+            // User does not exist, create a new entry
+            $created_user = User::create($student_details);
+
+            Student::updateOrCreate([
+                'user_id' => $created_user->id,
+                'birth_cert_no' => NULL,
+                'physically_challenged' => $request->physically_challenged ? $request->physically_challenged : 'no',
+                'challenges_value' => $request->challenge_values && count($request->challenge_values) > 0 ? json_encode($request->challenge_values) : NULL,
+                'lga_of_birth_id' => NULL,
+                'learner_id' => $request->learnerId
+            ]);
+
+
+            $ses_term = getActiveTerm($subschid);
+
+            $ses_term_id = $ses_term->id;                                                       //  get active session-term ID
+            $ses_term_name = $ses_term->session->sesname . ' - ' . $ses_term->term->term_name;      //  get the session-term name from session and term 
+            $active_curr = Curriculum::where(['status' => 'active', 'sub_school_id' => $subschid])->get();
+            $prog_id = $class_basic_to_add->pluck('program_id');
+            $class_id = $class_basic_to_add->pluck('class_id');
+            $class_name = $class_basic_to_add->pluck('class_name');
+            $arm_name = $class_basic_to_add->pluck('arm_name');
+            $prog_name = $class_basic_to_add->pluck('prog_name');
+            $student_prog_id = $prog_id[0];
+            $student_class_id = $class_id[0];
+            $student_class_name = $class_name[0];
+            $student_arm_name = $arm_name[0];
+            $student_prog_name = $prog_name[0];
+
+
+
+            StudentRegistration::updateOrCreate([
+                'user_id' => $created_user->id,
+                'study_mod_id' => 1,
+                'session_term_id' => $ses_term_id,
+                'curriculum_id' => $active_curr[0]->id,
+                'programme_id' => $student_prog_id,
+                'class_description_id' => $student_class_id,
+                'bursary_payment_category_id' => 2,
+            ]);
+
+            activity()
+                ->performedOn($created_user)
+                ->withProperties([
+                    'Student ID' => $ses_term->id,
+                    'firstname' => $request->fname,
+                    'lastname' => $request->lname,
+                    'middlename' => $request->mname,
+                    'email' => null,
+                    'phone' => null,
+                    'sex' => $request->sex,
+                    'D.O.B' => $request->dob,
+                    'address' => null,
+                    'religion' => null,
+                    'lga' => null,
+                    'state' => null,
+                    'Active curriculum' => $active_curr[0]->curname,
+                    'Class' => $student_class_name . ' ' . $student_arm_name,
+                    'programme' => $student_prog_name,
+                    'studymode' => null,
+                    'session-term' => $ses_term_name
+                ])
+                ->log('Created a new Student via School Transfer at ' . $subschoolname . ' for ' . $ses_term_name);
+        }
+
+        return response()->json(['student' => $created_user]);
+    }
+
+    public function edit_transfer(Request $request)
+    {
+
+        $response = Http::withHeaders([
+            "access-control-allow-credentials" => "false",
+            "access-control-allow-headers" => "status,content-type,server,x-powered-by,access-control-allow-origin,date",
+            "access-control-allow-methods" => "GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE, PATCH",
+            "access-control-allow-origin" => "*",
+            "accept" => 'application/json'
+        ])
+            ->post('https://ogsera.ogunstate.gov.ng/api/transfer/edit_class_transfer',  [
+                'current_school_code' => $request->current_school_code,
+                'learner_id' => $request->learner_id,
+                'class_school_id' => $request->class_school_id
+            ]);
+
+        $api_response = $response->json();
+
+        return $api_response;
+    }
+
     public function store_ogsera_tenant(Request $request)
     {
         $validatedData = $request->validate([]);
@@ -331,12 +697,12 @@ class OgmoestController extends Controller
         $sesterm = getActiveTerm($subschid);
 
         $classes = Classes::join('divisions', 'classes.division_id', 'divisions.id')
-                        ->where([
-                            'divisions.sub_school_id' => $subschid,
-                            'divisions.div_code' => 'PRY'
-                        ])
-                        ->orderBy('classes.order', 'ASC')
-                        ->first();
+            ->where([
+                'divisions.sub_school_id' => $subschid,
+                'divisions.div_code' => 'PRY'
+            ])
+            ->orderBy('classes.order', 'ASC')
+            ->first();
         $pry_1_class_id = $classes ? $classes->id : 0;
 
         $students = Student::join('student_registrations as sr', 'sr.user_id', '=', 'students.user_id')
@@ -1239,5 +1605,10 @@ class OgmoestController extends Controller
         } catch (\Throwable $th) {
             throw $th;
         }
+    }
+
+    public function Index()
+    {
+        return Inertia::render('App/Ogsera/StudentTransfer/Index');
     }
 }
