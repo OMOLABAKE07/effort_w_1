@@ -26,7 +26,7 @@ class OgseraModuleSeeder extends Seeder
          */
         $modules = [
             [
-                'mod_name' => 'Generate LIN',
+                'mod_name' => 'Request LIN',
                 'permissions' => [
                     ['name' => 'ogsera.admin.learnerid.generate', 'description' => 'View and generate Learner IDs for school students', 'roles' => ['admin']],
                 ],
