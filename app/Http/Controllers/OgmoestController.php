@@ -342,10 +342,10 @@ class OgmoestController extends Controller
         $students = Student::join('student_registrations as sr', 'sr.user_id', '=', 'students.user_id')
             ->join('session_terms as st', 'st.id', '=', 'sr.session_term_id')
             ->join('users', 'students.user_id', '=', 'users.id')
-            ->join('programmes', 'programmes.id', '=', 'sr.programme_id')
-            ->join('divisions', 'divisions.id', '=', 'programmes.division_id')
-            ->join('class_descriptions', 'class_descriptions.id', '=', 'sr.class_description_id')
-            ->join('program_class', 'program_class.id', '=', 'program_class.class_id')
+            // ->join('programmes', 'programmes.id', '=', 'sr.programme_id')
+            // ->join('divisions', 'divisions.id', '=', 'programmes.division_id')
+            // ->join('class_descriptions', 'class_descriptions.id', '=', 'sr.class_description_id')
+            // ->join('program_class', 'program_class.id', '=', 'program_class.class_id')
             ->select(
                 'students.*',
                 'users.fname',
@@ -360,8 +360,8 @@ class OgmoestController extends Controller
             )
             // ->groupBy('students.user_id')
             ->where(['st.sub_school_id' => $subschid, 'students.status' => 'student', 'sr.session_term_id' => $sesterm->id])
-            ->whereIn('divisions.div_code', ['CRE', 'KG', 'NUR',])
-            ->where('program_class.class_id', '!=', $pry_1_class_id)
+            // ->whereIn('divisions.div_code', ['CRE', 'KG', 'NUR',])
+            // ->where('program_class.class_id', '!=', $pry_1_class_id)
             ->orderBy('users.lname', 'ASC')
             ->orderBy('users.fname', 'ASC');
 
