@@ -200,7 +200,7 @@
                           </td> -->
                                             <td>
                                                 <div class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                                                    v-if="has_permission('ogsera.student_transfer')">
+                                                    v-if="userHasPermission('ogsera.student_transfer')">
                                                     <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
                                                         <span slot="button-content">
                                                             <font-awesome-icon icon="th" />

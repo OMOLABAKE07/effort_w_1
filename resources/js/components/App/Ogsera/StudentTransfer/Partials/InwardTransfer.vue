@@ -47,7 +47,7 @@
                     <b-badge href="#" variant="info" id="subTchManager" pill><i class="fa fa-question"
                             aria-hidden="true"></i></b-badge>
                     <div class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                        v-if="has_permission('ogsera.student_transfer')">
+                        v-if="userHasPermission('ogsera.student_transfer')">
 
                         <div v-if="school_code != ''">
                             <button type="button " tabindex="0" class="btn btn-primary"
@@ -209,7 +209,7 @@
                           </td> -->
                                             <td>
                                                 <div class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                                                    v-if="has_permission('ogsera.student_transfer')">
+                                                    v-if="userHasPermission('ogsera.student_transfer')">
                                                     <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
                                                         <span slot="button-content">
                                                             <font-awesome-icon icon="th" />
