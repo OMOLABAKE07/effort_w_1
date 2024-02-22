@@ -1,43 +1,24 @@
 <template>
   <div>
-    <page-title
-      :heading="heading"
-      :subheading="subheading"
-      :icon="icon"
-    ></page-title>
+    <page-title :heading="heading" :subheading="subheading" :icon="icon"></page-title>
     <div class="content">
       <div class="row">
         <div class="col-sm-12">
           <div class="card-hover-shadow-2x mb-3 card">
             <div class="card-header-tab card-header">
-              <div
-                class="card-header-title font-size-lg text-capitalize font-weight-normal"
-              >
+              <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
                 <i class="header-icon lnr-list icon-gradient bg-amy-crisp"></i>
                 All Transfered Student
               </div>
 
-              <div
-                class="btn-actions-pane-right text-capitalize actions-icon-btn"
-              >
-                <b-dropdown
-                  toggle-class="btn-icon btn-icon-only"
-                  variant="link"
-                  right
-                >
+              <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
+                <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
                   <span slot="button-content">
                     <font-awesome-icon icon="th" />
                   </span>
                   <div>
-                    <button
-                      type="button"
-                      tabindex="0"
-                      class="dropdown-item"
-                      @click="$bvModal.show('create-term')"
-                    >
-                      <i
-                        class="pe-7s-note icon-gradient bg-grow-early mr-2"
-                      ></i>
+                    <button type="button" tabindex="0" class="dropdown-item" @click="$bvModal.show('create-term')">
+                      <i class="pe-7s-note icon-gradient bg-grow-early mr-2"></i>
                       <span>Add New Term</span>
                     </button>
                   </div>
@@ -61,10 +42,7 @@
                     <div class="input-group-prepend">
                       <span class="input-group-text bg-light">State</span>
                     </div>
-                    <select
-                      class="form-control text-center custom-select"
-                      id="sel1"
-                    >
+                    <select class="form-control text-center custom-select" id="sel1">
                       <option class="text-dark text-center">
                         -- Select LGA --
                       </option>
@@ -95,10 +73,7 @@
                     <div class="input-group-prepend">
                       <span class="input-group-text bg-light">Lga</span>
                     </div>
-                    <select
-                      class="form-control text-center custom-select"
-                      id="sel1"
-                    >
+                    <select class="form-control text-center custom-select" id="sel1">
                       <option class="text-dark text-center">
                         -- Select LGA --
                       </option>
@@ -128,10 +103,7 @@
                     <div class="input-group-prepend">
                       <span class="input-group-text bg-light">School</span>
                     </div>
-                    <select
-                      class="form-control text-center custom-select"
-                      id="sel1"
-                    >
+                    <select class="form-control text-center custom-select" id="sel1">
                       <option class="text-dark text-center">
                         -- Select School --
                       </option>
@@ -164,9 +136,7 @@
               <div class="scroll-area-lg">
                 <!-- <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" /> -->
                 <div class="table-responsive">
-                  <table
-                    class="table table-sm table-striped table-bordered table-hover"
-                  >
+                  <table class="table table-sm table-striped table-bordered table-hover">
                     <!-- table-responsive -->
                     <thead>
                       <tr>
@@ -191,19 +161,11 @@
                         <td>26/04/2020</td>
                         <td>Change of environment</td>
                         <td>
-                          <span class="badge badge-pill badge-warning"
-                            >Pending</span
-                          >
+                          <span class="badge badge-pill badge-warning">Pending</span>
                         </td>
                         <td>
-                          <div
-                            class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                          >
-                            <b-dropdown
-                              toggle-class="btn-icon btn-icon-only"
-                              variant="link"
-                              right
-                            >
+                          <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
+                            <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
                               <span slot="button-content">
                                 <font-awesome-icon icon="th" />
                               </span>
@@ -219,28 +181,14 @@
                                             </button>
                                         </div>                          -->
                               <div>
-                                <button
-                                  type="button"
-                                  tabindex="0"
-                                  class="dropdown-item"
-                                  @click="studentApproved"
-                                >
-                                  <i
-                                    class="pe-7s-check icon-gradient bg-success mr-2"
-                                  ></i>
+                                <button type="button" tabindex="0" class="dropdown-item" @click="studentApproved">
+                                  <i class="pe-7s-check icon-gradient bg-success mr-2"></i>
                                   <span>Approve Transfer</span>
                                 </button>
                               </div>
                               <div>
-                                <button
-                                  type="button"
-                                  tabindex="0"
-                                  class="dropdown-item"
-                                  @click="studentDecline"
-                                >
-                                  <i
-                                    class="pe-7s-check icon-gradient bg-success mr-2"
-                                  ></i>
+                                <button type="button" tabindex="0" class="dropdown-item" @click="studentDecline">
+                                  <i class="pe-7s-check icon-gradient bg-success mr-2"></i>
                                   <span>Decline Transfer</span>
                                 </button>
                               </div>
@@ -257,19 +205,11 @@
                         <td>22/03/2020</td>
                         <td>Needs a new challenge</td>
                         <td>
-                          <span class="badge badge-pill badge-success"
-                            >Approved</span
-                          >
+                          <span class="badge badge-pill badge-success">Approved</span>
                         </td>
                         <td>
-                          <div
-                            class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                          >
-                            <b-dropdown
-                              toggle-class="btn-icon btn-icon-only"
-                              variant="link"
-                              right
-                            >
+                          <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
+                            <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
                               <span slot="button-content">
                                 <font-awesome-icon icon="th" />
                               </span>
@@ -285,28 +225,14 @@
                                             </button>
                                         </div>                          -->
                               <div>
-                                <button
-                                  type="button"
-                                  tabindex="0"
-                                  class="dropdown-item"
-                                  @click="studentApproved"
-                                >
-                                  <i
-                                    class="pe-7s-check icon-gradient bg-success mr-2"
-                                  ></i>
+                                <button type="button" tabindex="0" class="dropdown-item" @click="studentApproved">
+                                  <i class="pe-7s-check icon-gradient bg-success mr-2"></i>
                                   <span>Approve Transfer</span>
                                 </button>
                               </div>
                               <div>
-                                <button
-                                  type="button"
-                                  tabindex="0"
-                                  class="dropdown-item"
-                                  @click="studentDecline"
-                                >
-                                  <i
-                                    class="pe-7s-check icon-gradient bg-success mr-2"
-                                  ></i>
+                                <button type="button" tabindex="0" class="dropdown-item" @click="studentDecline">
+                                  <i class="pe-7s-check icon-gradient bg-success mr-2"></i>
                                   <span>Decline Transfer</span>
                                 </button>
                               </div>
@@ -323,19 +249,11 @@
                         <td>24/12/2020</td>
                         <td>School fees cost too high</td>
                         <td>
-                          <span class="badge badge-pill badge-danger"
-                            >Declined</span
-                          >
+                          <span class="badge badge-pill badge-danger">Declined</span>
                         </td>
                         <td>
-                          <div
-                            class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                          >
-                            <b-dropdown
-                              toggle-class="btn-icon btn-icon-only"
-                              variant="link"
-                              right
-                            >
+                          <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
+                            <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
                               <span slot="button-content">
                                 <font-awesome-icon icon="th" />
                               </span>
@@ -351,28 +269,14 @@
                                             </button>
                                         </div>                          -->
                               <div>
-                                <button
-                                  type="button"
-                                  tabindex="0"
-                                  class="dropdown-item"
-                                  @click="studentApproved"
-                                >
-                                  <i
-                                    class="pe-7s-check icon-gradient bg-success mr-2"
-                                  ></i>
+                                <button type="button" tabindex="0" class="dropdown-item" @click="studentApproved">
+                                  <i class="pe-7s-check icon-gradient bg-success mr-2"></i>
                                   <span>Approve Transfer</span>
                                 </button>
                               </div>
                               <div>
-                                <button
-                                  type="button"
-                                  tabindex="0"
-                                  class="dropdown-item"
-                                  @click="studentDecline"
-                                >
-                                  <i
-                                    class="pe-7s-check icon-gradient bg-success mr-2"
-                                  ></i>
+                                <button type="button" tabindex="0" class="dropdown-item" @click="studentDecline">
+                                  <i class="pe-7s-check icon-gradient bg-success mr-2"></i>
                                   <span>Decline Transfer</span>
                                 </button>
                               </div>
@@ -386,10 +290,7 @@
               </div>
             </div>
             <div class="d-block text-right card-footer">
-              <pagination
-                :links="terms.links"
-                v-on:fetchDataFrom="getNextPage($event)"
-              ></pagination>
+              <pagination :links="terms.links" v-on:fetchDataFrom="getNextPage($event)"></pagination>
             </div>
           </div>
         </div>
@@ -605,5 +506,4 @@ export default {
 };
 </script>
 
-<style scoped>
-</style>
+<style scoped></style>
