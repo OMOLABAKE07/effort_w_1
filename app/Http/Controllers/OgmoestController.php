@@ -30,6 +30,7 @@ use App\Mail\InstitutionCreatedWelcomeMail;
 use App\Mail\InstitutionCreateAccountAdminMail;
 use App\SubjectMapping;
 use App\Tenant\Curriculum;
+use App\Tenant\Classes;
 use App\Tenant\SessionTerm;
 use App\Tenant\Stage;
 use App\Tenant\User;
@@ -695,9 +696,22 @@ class OgmoestController extends Controller
         $subschid = Cookie::get('current_sub_school');
         $sesterm = getActiveTerm($subschid);
 
+        $classes = Classes::join('divisions', 'classes.division_id', 'divisions.id')
+            ->where([
+                'divisions.sub_school_id' => $subschid,
+                'divisions.div_code' => 'PRY'
+            ])
+            ->orderBy('classes.order', 'ASC')
+            ->first();
+        $pry_1_class_id = $classes ? $classes->id : 0;
+
         $students = Student::join('student_registrations as sr', 'sr.user_id', '=', 'students.user_id')
             ->join('session_terms as st', 'st.id', '=', 'sr.session_term_id')
             ->join('users', 'students.user_id', '=', 'users.id')
+            ->join('programmes', 'programmes.id', '=', 'sr.programme_id')
+            ->join('divisions', 'divisions.id', '=', 'programmes.division_id')
+            ->join('class_descriptions', 'class_descriptions.id', '=', 'sr.class_description_id')
+            ->join('program_class', 'program_class.id', '=', 'program_class.class_id')
             ->select(
                 'students.*',
                 'users.fname',
@@ -712,6 +726,8 @@ class OgmoestController extends Controller
             )
             // ->groupBy('students.user_id')
             ->where(['st.sub_school_id' => $subschid, 'students.status' => 'student', 'sr.session_term_id' => $sesterm->id])
+            ->whereIn('divisions.div_code', ['CRE', 'KG', 'NUR',])
+            ->where('program_class.class_id', '!=', $pry_1_class_id)
             ->orderBy('users.lname', 'ASC')
             ->orderBy('users.fname', 'ASC');
 

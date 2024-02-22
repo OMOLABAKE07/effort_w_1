@@ -101,11 +101,13 @@
                       'setup.app.subscription.make-payment'
                     ) &&
                     sub.amount -
-                    (sub.amount * sub.discount) / 100 > 0
+                    (sub.amount * sub.discount) / 100 > 0 &&
+                    activeSessId == sub.sessions.id &&
+                    activeTermId == sub.terms.id
                     " @click="
-    setCurrent(sub);
-  makeSubscriptionPayment();
-  " class="btn px-2 py-0 ml-2 text-white" style="font-size:11px; font-weight: 700; background-color:#3d93ce; ">
+                    setCurrent(sub);
+                    makeSubscriptionPayment();
+                    " class="btn px-2 py-0 ml-2 text-white" style="font-size:11px; font-weight: 700; background-color:#3d93ce; ">
                     PAY NOW
                   </button>
                   <button v-if="sub.status == 'pending' &&
@@ -115,9 +117,9 @@
                     sub.amount -
                     (sub.amount * sub.discount) / 100 == 0
                     " @click="
-    setCurrent(sub);
-  process100Discount();
-  " class="btn btn-success px-2 py-0 ml-3 rounded-pill text-white" style="font-size:11px; font-weight: 700;">
+                    setCurrent(sub);
+                    process100Discount();
+                    " class="btn btn-success px-2 py-0 ml-3 rounded-pill text-white" style="font-size:11px; font-weight: 700;">
                     Proceed
                   </button>
                 </td>
@@ -166,7 +168,8 @@
                         ) &&
                         sub.amount -
                         (sub.amount * sub.discount) / 100 >
-                        0
+                        0 && activeSessId == sub.sessions.id &&
+                        activeTermId == sub.terms.id
                         ">
                         <button type="submit" tabindex="0" class="dropdown-item" @click="
                           setCurrent(sub);
@@ -210,15 +213,15 @@
                         'setup.app.subscription_transaction.view'
                       )
                         ">
-                        <button type="button" tabindex="0" class="dropdown-item" @click="setView(sub, 'subscription-transaction')">
+                        <button type="button" tabindex="0" class="dropdown-item"
+                          @click="setView(sub, 'subscription-transaction')">
                           <i class="pe-7s-menu icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>View Transaction</span>
                         </button>
                       </div>
 
                       <div v-if="userHasPermission('setup.app.subscription_transaction.view')">
-                        <button type="button" tabindex="0" class="dropdown-item" 
-                        @click="setView(sub, 'view-invoice')">
+                        <button type="button" tabindex="0" class="dropdown-item" @click="setView(sub, 'view-invoice')">
                           <i class="pe-7s-menu icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>View Invoice</span>
 
@@ -362,6 +365,8 @@ export default {
       sub_details: "",
       sub_error: "",
       subscription_charge: this.$page.app.subscription_charge,
+      activeSessId: null,
+      activeTermId: null
     }
   },
   filters: {
@@ -687,6 +692,14 @@ export default {
         }
       });
     },
+  },
+  beforeCreate(){
+        axios
+        .get(this.$route("app.activeterm"))
+        .then(res => {    
+          this.activeSessId = res.data.data.session.id
+          this.activeTermId = res.data.data.term.id                                   
+        })
   },
   created() {
     this.getSubscription();

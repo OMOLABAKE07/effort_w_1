@@ -179,15 +179,18 @@ class DashboardController extends Controller
         $registration = StudentRegistration::where('session_term_id', $ses_term->id)->where('user_id', Auth::user()->id)->with('class_description.myClass.myClass')->first();
         $guardian = DB::table('guardian_wards')->where('ward_user_id', Auth::user()->id)->join('users', 'users.id', '=', 'guardian_wards.guardian_user_id')->first();
 
-        $sumsch = BursarySchedule::where('sub_school_id', $subschool_id)->where('session_term_id', $ses_term->id)->where('bursary_payment_category_id', $registration->bursary_payment_category_id)->where('class_id', $registration->class_description->myClass->class_id)
-        ->whereHas('paymentname', function (Builder $query) {
-            $query->where('pay_option', 'COMPULSORY');
-        })->sum('amount');
+        $sumsch = BursarySchedule::where('sub_school_id', $subschool_id)
+                        ->where('session_term_id', $ses_term->id)
+                        ->where('bursary_payment_category_id', $registration->bursary_payment_category_id)
+                        ->where('class_id', $registration->class_description->myClass->class_id)
+                        ->where('status', 'active')
+                        ->whereHas('paymentname', function (Builder $query) {
+                            $query->where(['pay_option'=> 'COMPULSORY', 'status'=> 'active']);
+                        })->sum('amount');
 
         $paidAmt =  BursaryPaymentTransaction::whereHas('payschedule.paymentname', function (Builder $query) {
             $query->where('pay_option', 'COMPULSORY');
         })->where('status', 'APPROVED')->where('user_id', Auth::user()->id)->where('session_term_id', $ses_term->id)->sum('amount_paid');
-
         $due = $sumsch - $paidAmt;
 
         $liveclass = LiveClass::whereDate('date', Carbon::today())->where('session_term_id', $ses_term->id)->where('class_description_id', $registration->class_description_id)->where('sub_school_id', $subschool_id)->count();
@@ -227,7 +230,11 @@ class DashboardController extends Controller
         foreach ($wards as $key => $g) {
             $registration = StudentRegistration::where('session_term_id', $ses_term->id)->where('user_id', $g->ward_user_id)->with('class_description.myClass.myClass')->first();        
 
-            $sumsch = BursarySchedule::where('sub_school_id', $subschool_id)->where('session_term_id', $ses_term->id)->where('bursary_payment_category_id', $registration->bursary_payment_category_id)->where('class_id', $registration->class_description->myClass->class_id)
+            $sumsch = BursarySchedule::where('sub_school_id', $subschool_id)
+            ->where('session_term_id', $ses_term->id)
+            ->where('bursary_payment_category_id', $registration->bursary_payment_category_id)
+            ->where('class_id', $registration->class_description->myClass->class_id)
+            ->where('status', 'active')
             ->whereHas('paymentname', function (Builder $query) {
                 $query->where('pay_option', 'COMPULSORY');
                 $query->where('status', 'active');
@@ -236,7 +243,6 @@ class DashboardController extends Controller
             $paidAmt =  BursaryPaymentTransaction::whereHas('payschedule.paymentname', function (Builder $query) {
                 $query->where('pay_option', 'COMPULSORY');
             })->where('status', 'APPROVED')->where('user_id', $g->ward_user_id)->where('session_term_id', $ses_term->id)->sum('amount_paid');
-
             $due = $sumsch - $paidAmt;
             $due = $due < 0 ? 0 : $due;
             $dues = number_format($due,2);

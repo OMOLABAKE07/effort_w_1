@@ -318,14 +318,14 @@ export default {
             selectedStatus: '',
             search: '',
             totalStudentsData: 0,
-            form: { "sch_code": this.$page.tenant.school_code, "students": null }
+            form: { "sch_code": null, "students": null }
         }
     },
 
     methods: {
         setwebhook() {
             axios.post(this.$route('ogsera.lin.setwebhook', {
-                school_code: this.$page.tenant.school_code
+                school_code: this.school_code
             }))
                 .then(response => {
                     this.$swal("Success", "Webhook set successfully", "success");
@@ -371,6 +371,7 @@ export default {
                     obj.base_img
             }));
             this.form.students = modifiedArray;
+            this.form.sch_code = this.schoolcode
 
             this.$swal({
                 icon: "info",
@@ -386,7 +387,6 @@ export default {
                 showCloseButton: true,
             }).then((result) => {
                 if (result.value) {
-                    this.loading = true;
                     this.loading = true;
                     axios
                         .post(this.$route('ogsera.lin.request_lin'), this.form)
@@ -432,7 +432,6 @@ export default {
                 .get('/dashboard/admin/subSchool')
                 .then((res) => {
                     this.schoolcode = res.data.school_state_code == null ? this.$page.tenant.school_code : res.data.school_state_code;
-
                 })
         },
 
@@ -441,16 +440,10 @@ export default {
         }
 
     },
-    mounted: function () {
+    mounted () {
         this.getStudentsStatus()
+        this.getSchoolCode()
     },
-
-
-    computed: {
-
-    },
-
-
 };
 </script>
 <style scoped>
