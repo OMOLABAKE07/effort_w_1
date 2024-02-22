@@ -12,7 +12,9 @@
                                     <span class="h5">All Transfer</span>
                                 </th>
                                 <th width="50%">
-                                    <span class="h5"></span>
+                                    <span class="h5">{{
+                                        Number(analytics.inward) + Number(analytics.outward) || 0
+                                    }}</span>
                                 </th>
                             </table>
                         </div>
@@ -24,7 +26,7 @@
                                     <span class="h5">Inward</span>
                                 </th>
                                 <th width="50%">
-                                    <span class="h5"></span>
+                                    <span class="h5">{{ analytics.inward || 0 }}</span>
                                 </th>
                             </table>
                         </div>
@@ -36,7 +38,7 @@
                                     <span class="h5">Outward</span>
                                 </th>
                                 <th width="50%">
-                                    <span class="h5"></span>
+                                    <span class="h5">{{ analytics.outward || 0 }}</span>
                                 </th>
                             </table>
                         </div>
@@ -48,7 +50,7 @@
                                     <span class="h5">Processed Inward</span>
                                 </th>
                                 <th width="50%">
-                                    <span class="h5"></span>
+                                    <span class="h5">{{ analytics.released_outward || 0 }}</span>
                                 </th>
                             </table>
                         </div>
@@ -60,7 +62,7 @@
                                     <span class="h5">Processed Outward</span>
                                 </th>
                                 <th width="50%">
-                                    <span class="h5"></span>
+                                    <span class="h5">{{ analytics.accepted_inward || 0 }}</span>
                                 </th>
                             </table>
                         </div>
@@ -195,6 +197,8 @@ export default {
             analytics: {},
             currentTab: {},
             filters: {},
+            analytics: {},
+
             tabs: [
                 {
                     title:
@@ -229,8 +233,42 @@ export default {
             //   this.currentTab = newTab
             // }
         },
+
+        getTransferHistoryWithFilters(data) {
+            this.filters = data;
+            this.getTransferHistory();
+        },
+        getTransferAnalytics(filters = null) {
+            this.loading = true;
+            axios
+                .post("/ogsera/get_transfer_analytics",
+                    {
+                        school_code: this.$page.tenant.school_code,
+                        filters: this.filters
+                    }, {
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json",
+                    }
+                })
+                .then((res) => {
+                    this.analytics = res.data.data[0];
+                    this.loading = false;
+                })
+                .catch((err) => {
+                    this.loading = false;
+                    toastr.error("Unable to create student");
+                })
+                .finally(() => {
+                    this.loading = false;
+                });
+            // }
+        },
+
+
     },
     mounted() {
+        this.getTransferAnalytics()
     },
 };
 </script>
