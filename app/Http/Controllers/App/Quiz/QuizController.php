@@ -24,6 +24,7 @@ use App\Tenant\Term;
 use App\Tenant\User;
 use App\Tenant\UserRating;
 use Carbon\Carbon;
+use Hamcrest\Core\IsNot;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -108,6 +109,7 @@ class QuizController extends Controller
      */
     public function started($id)
     {
+        $user_id = Auth::user()->id;
         $quiz = Quiz::where('id', $id)->with(['questions.style', 'questions.answer' => function ($query) {
             $query->where('user_id', Auth::user()->id);
         }])
@@ -115,9 +117,15 @@ class QuizController extends Controller
                 $query->where('user_id', Auth::user()->id);
             }])
             ->first();
-        if ($quiz) {
+        $quiz_answer_check = QuizDuration::where([
+            ['user_id', '=', Auth::user()->id],
+            ['quiz_id', '=', $id],
+        ])->first();
+
+        if ($quiz && !$quiz_answer_check) {
             return Inertia::render('App/Quiz/Attempt/Started', ['quizProp' => $quiz]);
         } else {
+            return redirect()->to(url('/quiz/client/show-report/' . $quiz->id . '/' . $user_id));
         }
     }
 

@@ -135,9 +135,11 @@ layout: (h, page) => h(Main, [page]),
         questionData: this.quizProp.questions ,
         randomNum: Math.random(),
         initialPage: 1,
+        user_id: this.$page.auth.user.id
     }
   },
   methods: {  
+    
     endExamButton(){
         this.$swal({
             icon: "warning",
@@ -291,17 +293,43 @@ layout: (h, page) => h(Main, [page]),
         } else {
              this.questionData = this.quiz.questions
         }
-    }
+    },
+
   },
   created() {
     
   },
+  beforeMount: function(e) {
+    axios
+        .get("/quiz/client/started/checkRoute", {
+            params: {
+                id: this.quizProp.id,
+                user_id: this.user_id
+            }
+        })
+        .then((res) => {
+            this.quiz = res.data; 
+            this.handleShuffle("NO"); 
+            this.randomNum = Math.random();          
+            this.nextQuestion();
+        })
+        .catch((error) => {
+            console.error(error);
+        });
+    
+  },
   mounted: function () {
+    window.onpopstate = (event) => {
+        
+        const newUrl = '/quiz/quiz-list'; 
+        window.history.replaceState({}, document.title, newUrl);
+        this.$inertia.visit(newUrl);
+    };
     this.handleShuffle("YES")
     
     
     this.endTime = this.quizProp.quiz_time_spent[0] ? moment().add(this.quizProp.duration, 'm').subtract(this.quizProp.quiz_time_spent[0].minutes, 'm').subtract(this.quizProp.quiz_time_spent[0].seconds, 's') :  moment().add(this.quizProp.duration, 'm')
-
+    
     // window.onbeforeunload = function(){
     //     eventBus.$emit("saveTimeEvent");             
     // }
