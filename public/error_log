@@ -1035,3 +1035,31 @@ Stack trace:
 #1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): Doctrine\DBAL\Driver\PDOConnection->__construct('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
 #2 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(46): Illuminate\Database\Connectors\Connector->createPdoConnection('mysql:host=loca...', 'edutams', 'dqy2gxw_HCW7xgc...', Array)
 #3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConne in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 671
+[19-Jan-2024 11:20:08 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[08-Feb-2024 11:17:43 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[22-Feb-2024 14:28:20 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
+[22-Feb-2024 14:28:29 UTC] PHP Fatal error:  Uncaught BadMethodCallException: Call to undefined method App\Agent::getAllPermissions() in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:50
+Stack trace:
+#0 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php(36): Illuminate\Database\Eloquent\Model::throwBadMethodCallException('getAllPermissio...')
+#1 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(1736): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'getAllPermissio...', Array)
+#2 /home/edutams/public_html/tams_saas/app/Providers/AppServiceProvider.php(80): Illuminate\Database\Eloquent\Model->__call('getAllPermissio...', Array)
+#3 /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->App\Providers\{closure}()
+#4 /home/edutams/public_html/tams_saas/ven in /home/edutams/public_html/tams_saas/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php on line 50
