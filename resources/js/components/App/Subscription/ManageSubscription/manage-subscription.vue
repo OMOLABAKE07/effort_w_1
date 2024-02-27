@@ -105,9 +105,9 @@
                     activeSessId == sub.sessions.id &&
                     activeTermId == sub.terms.id
                     " @click="
-                    setCurrent(sub);
-                    makeSubscriptionPayment();
-                    " class="btn px-2 py-0 ml-2 text-white" style="font-size:11px; font-weight: 700; background-color:#3d93ce; ">
+    setCurrent(sub);
+  makeSubscriptionPayment();
+  " class="btn px-2 py-0 ml-2 text-white" style="font-size:11px; font-weight: 700; background-color:#3d93ce; ">
                     PAY NOW
                   </button>
                   <button v-if="sub.status == 'pending' &&
@@ -117,9 +117,9 @@
                     sub.amount -
                     (sub.amount * sub.discount) / 100 == 0
                     " @click="
-                    setCurrent(sub);
-                    process100Discount();
-                    " class="btn btn-success px-2 py-0 ml-3 rounded-pill text-white" style="font-size:11px; font-weight: 700;">
+    setCurrent(sub);
+  process100Discount();
+  " class="btn btn-success px-2 py-0 ml-3 rounded-pill text-white" style="font-size:11px; font-weight: 700;">
                     Proceed
                   </button>
                 </td>
@@ -228,6 +228,14 @@
                           <!-- <inertia-link style="width: 100% !important"
                             :href="'/academics/manage-registration'" class="profile"
                             >View Invoice</inertia-link> -->
+                        </button>
+                      </div>
+
+                      <div
+                        v-if="($page.auth.user.is_admin === 1) && subschool.subscription_method == 'plan' && sub.status !== 'active'">
+                        <button type="button" tabindex="0" class="dropdown-item" @click="deleteSubscription(sub.id)">
+                          <i class="pe-7s-trash icon-gradient bg-happy-itmeo mr-2"></i>
+                          <span>Delete Plan</span>
                         </button>
                       </div>
                     </b-dropdown>
@@ -400,6 +408,7 @@ export default {
         .get(uri)
         .then((res) => {
           this.subscriptions = res.data;
+          console.log(this.subscriptions , 333);
           this.sub = this.subscriptions.data;
         })
         .catch((err) => {
@@ -523,6 +532,30 @@ export default {
           );
         });
     },
+
+    deleteSubscription(sub) {
+    this.$swal({
+      title: "Are you sure?",
+      text: "Once deleted, you will not be able to recover this plan!",
+      icon: "warning",
+      buttons: true,
+      dangerMode: true,
+    })
+    .then((res) => {
+      if (res) {
+        axios.post(this.$route('ogsera.delete_subscription', { id: sub}))
+          .then(response => {
+            toastr["success"]("Plan deleted successfully", "Success");
+            this.getSubscription();
+          })
+          .catch(error => {
+            toastr["error"]("Failed to delete plan", "Error");
+          });
+      } else {
+        toastr["info"]("Plan deletion canceled", "Info");
+      }
+    });
+  },
 
     payWithAutocredit() {
 
@@ -693,13 +726,13 @@ export default {
       });
     },
   },
-  beforeCreate(){
-        axios
-        .get(this.$route("app.activeterm"))
-        .then(res => {    
-          this.activeSessId = res.data.data.session.id
-          this.activeTermId = res.data.data.term.id                                   
-        })
+  beforeCreate() {
+    axios
+      .get(this.$route("app.activeterm"))
+      .then(res => {
+        this.activeSessId = res.data.data.session.id
+        this.activeTermId = res.data.data.term.id
+      })
   },
   created() {
     this.getSubscription();
