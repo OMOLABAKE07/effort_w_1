@@ -241,7 +241,8 @@
         </div>
         <div class="d-block text-right card-footer">
             <button type="button" class="mr-2 btn btn-link btn-sm" @click="closeMe">Cancel</button>
-            <button type="submit" class="btn btn-primary btn-sm" v-if="confirm">Create Transfer</button>
+            <button type="submit" class="btn btn-primary btn-sm" v-if="confirm && exit_sch_code != entry_sch_code">Create
+                Transfer</button>
         </div>
     </form>
 </template>
@@ -283,6 +284,8 @@ export default {
             classes: [],
             getClassesLoading: false,
             programmes: {},
+            entry_sch_code: this.$page.tenant.school_code,
+            exit_sch_code: '',
 
         }
     },
@@ -392,8 +395,8 @@ export default {
                 })
                 .then((res) => {
                     this.details = res.data;
-
-
+                    this.exit_sch_code = this.details.school.school_code;
+                    console.log(this.exit_sch_code);
                     this.details = res.data;
 
                     this.form.userid = leaners_id;
