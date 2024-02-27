@@ -232,7 +232,7 @@
                       </div>
 
                       <div
-                        v-if="($page.auth.user.is_admin === 1) && subschool.subscription_method == 'plan' && sub.status !== 'active'">
+                        v-if="($page.auth.user.is_admin == 1) && subschool.subscription_method == 'plan' && sub.status !== 'active'">
                         <button type="button" tabindex="0" class="dropdown-item" @click="deleteSubscription(sub.id)">
                           <i class="pe-7s-trash icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>Delete Subscription</span>
@@ -543,7 +543,7 @@ export default {
     })
     .then((res) => {
       if (res) {
-        axios.post(this.$route('ogsera.delete_subscription', { id: sub}))
+        axios.post(this.$route('app.subscription.delete_subscription', { id: sub}))
           .then(response => {
             toastr["success"]("Plan deleted successfully", "Success");
             this.getSubscription();
