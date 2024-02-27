@@ -26,14 +26,8 @@
                 <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
                 <span>Add Multiple Students</span>
               </button>
-              <button
-                v-if="userHasPermission('setup.users_management.students.create') &&
-                    $page.tenant.state == 27"
-                type="button"
-                tabindex="0"
-                class="dropdown-item"
-                @click="importStudents"
-              >
+              <button v-if="userHasPermission('setup.users_management.students.create') &&
+                $page.tenant.state == 27" type="button" tabindex="0" class="dropdown-item" @click="importStudents">
                 <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
                 <span>Import Students from OGSERA</span>
               </button>
@@ -379,6 +373,7 @@ export default {
         .post(uri, { filters: filters })
         .then((res) => {
           this.students = res.data;
+          console.log(this.students, 5555);
           res.data.data.forEach((student) => {
             if (student.mname == null) {
               Object.assign(student, {
