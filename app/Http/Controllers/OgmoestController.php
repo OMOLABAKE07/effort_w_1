@@ -29,6 +29,7 @@ use Stancl\Tenancy\Database\Models\Domain;
 use App\Mail\InstitutionCreatedWelcomeMail;
 use App\Mail\InstitutionCreateAccountAdminMail;
 use App\SubjectMapping;
+use App\SubscriptionTransaction;
 use App\Tenant\Curriculum;
 use App\Tenant\Classes;
 use App\Tenant\SessionTerm;
@@ -1477,7 +1478,20 @@ class OgmoestController extends Controller
 
         return $check_subscription;
     }
+    //to delete a subscription
+    public function deleteSubscription($subscriptionId)
+    {
+        try {
 
+            $subscription = SubscriptionTransaction::where('subscription_id', $subscriptionId)->delete();
+            $subscription = Subscription::where('id', $subscriptionId)->delete();
+
+
+            return response()->json(['message' => 'Subscription plan deleted successfully'], 200);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Failed to delete subscription plan', 'exception' => $e->getMessage()], 500);
+        }
+    }
     //  update admin email from ogsera
     public function update_admin_email(Request $request)
     {
