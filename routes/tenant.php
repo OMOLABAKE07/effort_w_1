@@ -1286,6 +1286,7 @@ Route::middleware([
             |
             */
             Route::post('/subscription/create', 'SubscriptionController@create')->name('app.subscription.create');
+            Route::post('/subscription/delete_subscription/{id}', 'SubscriptionController@deleteSubscription')->name('app.subscription.delete_subscription');
             Route::post('/subscription/createMultipleSubscription', 'SubscriptionController@createMultipleSubscription')->name('app.subscription.createMultipleSubscription');
             Route::post('/subscription/changeplan', 'SubscriptionController@change_plan')->name('app.subscription.changeplan');
             Route::post('/subscription/upgradeplan', 'SubscriptionController@upgrade_plan')->name('app.subscription.upgradeplan');
@@ -1682,7 +1683,6 @@ Route::middleware([
                 Route::post('/registration/fetch', 'OgmoestController@show_reg_students')->name('ogsera.registration.fetch');
                 Route::get('/registration/subscription/{session_term?}', 'OgmoestController@check_school_subscription')->name('ogsera.registration.subscription');
                 Route::post('/registration/synchronize', 'OgmoestController@sync_registration_to_ogsera')->name('ogsera.registration.synchronize');
-                Route::post('/delete_subscription/{id}', 'OgmoestController@deleteSubscription')->name('ogsera.delete_subscription');
 
 
 
