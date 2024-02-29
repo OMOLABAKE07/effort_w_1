@@ -46,8 +46,7 @@
                     Transfer &nbsp;
                     <b-badge href="#" variant="info" id="subTchManager" pill><i class="fa fa-question"
                             aria-hidden="true"></i></b-badge>
-                    <div class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                        v-if="userHasPermission('ogsera.student_transfer')">
+                    <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
 
                         <div v-if="school_code != ''">
                             <button type="button " tabindex="0" class="btn btn-primary"
