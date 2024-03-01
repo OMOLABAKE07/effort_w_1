@@ -373,7 +373,6 @@ export default {
         .post(uri, { filters: filters })
         .then((res) => {
           this.students = res.data;
-          console.log(this.students, 5555);
           res.data.data.forEach((student) => {
             if (student.mname == null) {
               Object.assign(student, {
@@ -523,6 +522,7 @@ export default {
               }
             )
             .then((res) => {
+              this.students = res.data;
               toastr["success"](this.getMessage("SuccessMessage"), "Success");
               this.getAllStudents();
               this.getStudentStats();
