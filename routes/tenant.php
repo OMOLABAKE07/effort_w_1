@@ -1690,6 +1690,19 @@ Route::middleware([
                 Route::post('/staff/fetch', 'OgmoestController@fetch_staff')->name('ogsera.staff.fetch');
                 Route::post('/staff/synchronize', 'OgmoestController@sync_staff_to_ogsera')->name('ogsera.staff.synchronize');
                 Route::post('/staff/synchronize/schoolhead', 'OgmoestController@sync_principal_to_ogsera')->name('ogsera.staff.synchronize.schoolhead');
+                Route::get('/student_transfer', 'OgmoestController@Index')->name('ogsera.student_transfer');
+                Route::get('/change_status', 'OgmoestController@change_status')->name('change_status');
+                Route::get('/analytic_admin', 'OgmoestController@analytic_admin')->name('analytic_admin');
+                Route::post('/get_class', 'OgmoestController@get_class')->name('get_class');
+                Route::post('/get_student_details', 'OgmoestController@get_student_details')->name('get_student_details');
+                Route::post('/create_transfer', 'OgmoestController@create_transfer')->name('create_transfer');
+                Route::post('/get_transfer_history', 'OgmoestController@get_transfer_history')->name('get_transfer_history');
+                Route::get('/get_all_session', 'OgmoestController@get_all_session')->name('get_all_session');
+                Route::post('/get_transfer_analytics', 'OgmoestController@get_transfer_analytics')->name('get_transfer_analytics');
+                Route::post('/release_student', 'OgmoestController@release_student')->name('ogsera.release_student');
+                Route::post('/decline_student', 'OgmoestController@decline_student')->name('ogsera.decline_student');
+                Route::post('/add_to_class', 'OgmoestController@add_to_class')->name('ogsera.add_to_class');
+                Route::post('/edit_transfer', 'OgmoestController@edit_transfer')->name('ogsera.edit_transfer');
 
 
                 /*
