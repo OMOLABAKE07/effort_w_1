@@ -33,6 +33,8 @@ use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Inertia\Inertia;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Collection;
 
 class StudentRegistrationController extends Controller
 {
@@ -1099,7 +1101,15 @@ class StudentRegistrationController extends Controller
                         ];
                     }
                 }
-                $importStudents = collect($importStudents)->paginate(10);
+
+                $page = isset($_GET['page']) ? $_GET['page'] : 1;
+
+                $perPage = 10;
+
+                $items = array_slice($importStudents, ($page - 1) * $perPage, $perPage);
+
+                $importStudents = new LengthAwarePaginator($items, count($importStudents), $perPage, $page);
+
                 return $importStudents;
             } catch (\Throwable $th) {
                 return response()->json(["message" => $th->getMessage()], 400);
