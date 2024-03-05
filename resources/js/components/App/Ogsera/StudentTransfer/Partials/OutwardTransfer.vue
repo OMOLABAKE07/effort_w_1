@@ -180,10 +180,10 @@
                                             <td>
                                                 {{
                                     user.session_term &&
-                                    user.session_term.session.session_name
-                                }}({{
-                                    user.session_term && user.session_term.term.term_name
-                                }})
+                                                user.session_term.session.session_name
+                                                }}({{
+                                                user.session_term && user.session_term.term.term_name
+                                                }})
                                             </td>
                                             <td>
                                                 <span class="badge" :class="{

@@ -157,7 +157,7 @@ class OgmoestController extends Controller
     public function get_outward_transfer_history(Request $request)
     {
 
-        // dd($request->all());
+        // dd($request->school_code);
 
         $response = Http::withHeaders([
             "access-control-allow-credentials" => "false",
