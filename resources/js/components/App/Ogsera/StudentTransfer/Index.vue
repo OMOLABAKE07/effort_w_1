@@ -13,7 +13,7 @@
                                 </th>
                                 <th width="50%">
                                     <span class="h5">{{
-                                        Number(analytics.inward) + Number(analytics.outward) || 0
+                                        analytics && Number(analytics.inward) + Number(analytics.outward) || 0
                                     }}</span>
                                 </th>
                             </table>
@@ -26,7 +26,7 @@
                                     <span class="h5">Inward</span>
                                 </th>
                                 <th width="50%">
-                                    <span class="h5">{{ analytics.inward || 0 }}</span>
+                                    <span class="h5">{{ analytics && analytics.inward || 0 }}</span>
                                 </th>
                             </table>
                         </div>
@@ -38,7 +38,7 @@
                                     <span class="h5">Outward</span>
                                 </th>
                                 <th width="50%">
-                                    <span class="h5">{{ analytics.outward || 0 }}</span>
+                                    <span class="h5">{{ analytics && analytics.outward || 0 }}</span>
                                 </th>
                             </table>
                         </div>
@@ -50,7 +50,7 @@
                                     <span class="h5">Processed Inward</span>
                                 </th>
                                 <th width="50%">
-                                    <span class="h5">{{ analytics.released_outward || 0 }}</span>
+                                    <span class="h5">{{ analytics && analytics.released_outward || 0 }}</span>
                                 </th>
                             </table>
                         </div>
@@ -62,7 +62,7 @@
                                     <span class="h5">Processed Outward</span>
                                 </th>
                                 <th width="50%">
-                                    <span class="h5">{{ analytics.accepted_inward || 0 }}</span>
+                                    <span class="h5">{{ analytics && analytics.accepted_inward || 0 }}</span>
                                 </th>
                             </table>
                         </div>
