@@ -1696,7 +1696,8 @@ Route::middleware([
                 Route::post('/get_class', 'OgmoestController@get_class')->name('get_class');
                 Route::post('/get_student_details', 'OgmoestController@get_student_details')->name('get_student_details');
                 Route::post('/create_transfer', 'OgmoestController@create_transfer')->name('create_transfer');
-                Route::post('/get_transfer_history', 'OgmoestController@get_transfer_history')->name('get_transfer_history');
+                Route::post('/get_inward_transfer_history', 'OgmoestController@get_inward_transfer_history')->name('get_inward_transfer_history');
+                Route::post('/get_outward_transfer_history', 'OgmoestController@get_outward_transfer_history')->name('get_outward_transfer_history');
                 Route::get('/get_all_session', 'OgmoestController@get_all_session')->name('get_all_session');
                 Route::post('/get_transfer_analytics', 'OgmoestController@get_transfer_analytics')->name('get_transfer_analytics');
                 Route::post('/release_student', 'OgmoestController@release_student')->name('ogsera.release_student');
