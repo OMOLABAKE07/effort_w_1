@@ -81,6 +81,7 @@ class OgmoestController extends Controller
     public function get_student_details(Request $request)
     {
 
+        // dd($request->all());
         $response = Http::withHeaders([
             "access-control-allow-credentials" => "false",
             "access-control-allow-headers" => "status,content-type,server,x-powered-by,access-control-allow-origin,date",
@@ -91,6 +92,8 @@ class OgmoestController extends Controller
             ->get('https://ogsera.ogunstate.gov.ng/api/transfer/getDetails/' . $request->leaners_id);
 
         $api_response = $response->json();
+
+        // dd($api_response);
         return $api_response;
     }
 
@@ -133,7 +136,7 @@ class OgmoestController extends Controller
         return $api_response;
     }
 
-    public function get_transfer_history(Request $request)
+    public function get_inward_transfer_history(Request $request)
     {
 
         $response = Http::withHeaders([
@@ -148,6 +151,27 @@ class OgmoestController extends Controller
 
 
         $api_response = $response->json();
+        return $api_response;
+    }
+
+    public function get_outward_transfer_history(Request $request)
+    {
+
+        // dd($request->school_code);
+
+        $response = Http::withHeaders([
+            "access-control-allow-credentials" => "false",
+            "access-control-allow-headers" => "status,content-type,server,x-powered-by,access-control-allow-origin,date",
+            "access-control-allow-methods" => "GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE, PATCH",
+            "access-control-allow-origin" => "*",
+            "accept" => 'application/json'
+        ])
+
+            ->post('https://ogsera.ogunstate.gov.ng/api/transfer/get_api_transfer_outward_history/' . $request->school_code, ["session_term_id" => ($request->filters && $request->filters['session_term_id'])]);
+
+
+        $api_response = $response->json();
+
         return $api_response;
     }
 
