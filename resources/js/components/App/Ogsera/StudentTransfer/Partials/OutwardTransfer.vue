@@ -77,19 +77,20 @@
                                                 <div class="widget-content p-0">
                                                     <div class="widget-content-wrapper">
                                                         <div class="widget-content-left mr-3">
-                                                            <img width="42" height="50" :src="user.user && user.user.image"
-                                                                alt="" class="rounded" />
+                                                            <img width="42" height="50"
+                                                                :src="user.user && user.user.image" alt=""
+                                                                class="rounded" />
                                                         </div>
                                                         <div class="widget-content-left">
                                                             <div class="widget-heading">
                                                                 {{
-                                                                    user.user &&
-                                                                    user.user.lname +
-                                                                    " " +
-                                                                    user.user.fname +
-                                                                    " " +
-                                                                    user.user.mname
-                                                                }}
+                                user.user &&
+                                user.user.lname +
+                                " " +
+                                user.user.fname +
+                                " " +
+                                user.user.mname
+                            }}
                                                             </div>
                                                             <div class="widget-subheading">
                                                                 {{ user.user && user.user.sex }}
@@ -108,88 +109,88 @@
                                                 <div class="widget-content p-0">
                                                     <div class="widget-content-wrapper">
                                                         <div class="widget-content-left mr-3">
-                                                            <img width="42" height="50" :src="user.school &&
-                                                                user.school.school_logo
-                                                                " alt="" class="rounded" />
+                                                            <img width="42" height="50" :src="user.previous_school &&
+                                user.previous_school.school_logo
+                                " alt="" class="rounded" />
                                                         </div>
                                                         <div class="widget-content-left">
                                                             <div class="widget-heading">
                                                                 {{
-                                                                    user.school &&
-                                                                    user.school.school_name
-                                                                }}
+                                user.previous_school &&
+                                user.previous_school.school_name
+                            }}
                                                             </div>
                                                             <div class="widget-subheading">
                                                                 {{
-                                                                    user.school &&
-                                                                    user.school.lga.lganame + " LGA"
-                                                                }}
+                                    user.previous_school &&
+                                    user.previous_school.lga.lganame + " LGA"
+                                }}
                                                             </div>
                                                             <div class="widget-subheading">
                                                                 {{
-                                                                    user.school &&
-                                                                    user.school.school_type.type
-                                                                }}
+                                    user.previous_school &&
+                                    user.previous_school.school_type.type
+                                }}
                                                                 ({{
-                                                                    user.school &&
-                                                                    user.school.school_category
-                                                                }})
+                                    user.previous_school &&
+                                    user.previous_school.school_category
+                                }})
                                                             </div>
                                                         </div>
                                                         <div class="widget-content-right">
                                                             <div class="badge badge-danger">
                                                                 {{
-                                                                    user.school &&
-                                                                    user.school.school_code
-                                                                }}
+                                    user.previous_school &&
+                                    user.previous_school.school_code
+                                }}
                                                             </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </td>
                                             <td v-if="user.class_school.class_description[0]
-                                                        .class_programme[0].classess[0].division_id === 5
-                                                    ">
+                                    .class_programme[0].classess[0].division_id === 5
+                                ">
                                                 {{
-                                                    user.class_school &&
-                                                    user.class_school.class_description[0]
-                                                        .class_programme[0].classess[0].name
-                                                }}
+                                user.class_school &&
+                                user.class_school.class_description[0]
+                                    .class_programme[0].classess[0].name
+                            }}
                                                 {{
-                                                    user.class_school &&
-                                                    user.class_school.class_description[0].name
-                                                }}
+                                    user.class_school &&
+                                    user.class_school.class_description[0].name
+                                }}
                                                 ({{
-                                                    user.class_school &&
-                                                    user.class_school.class_description[0]
-                                                        .class_programme[0].programme[0].name
-                                                }})
+                                    user.class_school &&
+                                    user.class_school.class_description[0]
+                                        .class_programme[0].programme[0].name
+                                }})
                                             </td>
                                             <td v-else>
                                                 {{
-                                                    user.class_school &&
-                                                    user.class_school.class_description[0]
-                                                        .class_programme[0].classess[0].name
-                                                }}
+                                    user.class_school &&
+                                    user.class_school.class_description[0]
+                                        .class_programme[0].classess[0].name
+                                }}
                                                 {{
-                                                    user.class_school &&
-                                                    user.class_school.class_description[0].name
-                                                }}
+                                    user.class_school &&
+                                    user.class_school.class_description[0].name
+                                }}
                                             </td>
                                             <td>
                                                 {{
-                                                    user.session_term &&
-                                                    user.session_term.session.session_name
-                                                }}({{
-    user.session_term && user.session_term.term.term_name
-}})
+                                    user.session_term &&
+                                    user.session_term.session.session_name
+                                }}({{
+                                    user.session_term && user.session_term.term.term_name
+                                }})
                                             </td>
                                             <td>
                                                 <span class="badge" :class="{
-                                                            'badge-info': user.from_status == 'pending',
-                                                            'badge-danger': user.from_status == 'declined',
-                                                            'badge-success': user.from_status == 'released',
-                                                        }">
+                                    'badge-info': user.from_status == 'pending',
+                                    'badge-danger': user.from_status == 'declined',
+                                    'badge-success': user.from_status == 'released',
+                                }">
                                                     {{ user.from_status }}
                                                 </span>
                                             </td>
@@ -201,22 +202,25 @@
                                             <td>
                                                 <div class="btn-actions-pane-right text-capitalize actions-icon-btn"
                                                     v-if="userHasPermission('ogsera.student_transfer')">
-                                                    <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
+                                                    <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link"
+                                                        right>
                                                         <span slot="button-content">
                                                             <font-awesome-icon icon="th" />
                                                         </span>
                                                         <div v-if="user.from_status == 'pending' ||
-                                                            user.from_status == 'declined'
-                                                            ">
+                                user.from_status == 'declined'
+                                ">
                                                             <button type="button" tabindex="0" class="dropdown-item"
                                                                 @click="releaseStudent(user)">
-                                                                <i class="pe-7s-note icon-gradient bg-grow-early mr-2"></i>
+                                                                <i
+                                                                    class="pe-7s-note icon-gradient bg-grow-early mr-2"></i>
                                                                 <span>Release Student</span>
                                                             </button>
                                                             <button v-if="user.from_status == 'pending'" type="button"
                                                                 tabindex="0" class="dropdown-item"
                                                                 @click="declineStudent(user)">
-                                                                <i class="pe-7s-note icon-gradient bg-grow-early mr-2"></i>
+                                                                <i
+                                                                    class="pe-7s-note icon-gradient bg-grow-early mr-2"></i>
                                                                 <span>Decline Student</span>
                                                             </button>
                                                         </div>
@@ -333,7 +337,7 @@ export default {
 
             this.loading = true;
             axios
-                .post("/ogsera/get_transfer_history",
+                .post("/ogsera/get_outward_transfer_history",
                     {
                         school_code: this.$page.tenant.school_code,
                         filters: this.filters
@@ -349,7 +353,7 @@ export default {
                 })
                 .catch((err) => {
                     this.loading = false;
-                    toastr.error("Unable to create student");
+                    toastr.error("Unable to fecth history");
                 })
                 .finally(() => {
                     this.loading = false;
