@@ -367,7 +367,7 @@
                                     <p v-if="nomenclature != ''"><b>{{adminNomen}}'s Signature</b></p>
                                     </div>
                                     <div class="mt-4" style="font-size: 14px">
-                                    {{date}}
+                                    {{school_date.closing_date}}
                                     </div>
                                     <div style="border-top: 1px solid black; padding: 0px 5px">
                                     <p><b>Date</b></p>
