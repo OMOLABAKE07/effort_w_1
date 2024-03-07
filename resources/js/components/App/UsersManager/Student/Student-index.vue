@@ -21,13 +21,14 @@
                 <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
                 <span>Add Single Student</span>
               </button>
-              <button type="button" tabindex="0" class="dropdown-item" @click="$bvModal.show('create-multiple-students')">
+              <button type="button" tabindex="0" class="dropdown-item"
+                @click="$bvModal.show('create-multiple-students')">
                 <!-- v-if="$page.tenant.state != 27" -->
                 <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
                 <span>Add Multiple Students</span>
               </button>
               <button v-if="userHasPermission('setup.users_management.students.create') &&
-                $page.tenant.state == 27" type="button" tabindex="0" class="dropdown-item" @click="importStudents">
+    $page.tenant.state == 27" type="button" tabindex="0" class="dropdown-item" @click="importStudents">
                 <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
                 <span>Import Students from OGSERA</span>
               </button>
@@ -89,8 +90,8 @@
                 <td>{{ student.email == null ? '-' : student.email }}</td>
                 <td>
                   <div :class="`badge ${student.status == 'student' ? 'badge-success' :
-                    student.status == 'graduated' ? 'badge-info' :
-                      'badge-secondary'}`">{{ student.status }}</div>
+    student.status == 'graduated' ? 'badge-info' :
+      'badge-secondary'}`">{{ student.status }}</div>
                 </td>
                 <td>
                   <div class="img float-left mr-3" v-if="student.parent_pic != null">
@@ -137,7 +138,7 @@
                         </button>
                       </div>
                       <div v-if="(userHasPermission('setup.users_management.students.edit')) &&
-                        (student.parent_lname == null)">
+    (student.parent_lname == null)">
                         <button type="button" tabindex="0" class="dropdown-item"
                           @click="$bvModal.show('attach-parent'); setCurrentStudent(student)">
                           <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
@@ -145,7 +146,7 @@
                         </button>
                       </div>
                       <div v-if="(userHasPermission('setup.users_management.students.edit')) &&
-                        (student.parent_lname != null)">
+    (student.parent_lname != null)">
                         <button type="button" tabindex="0" class="dropdown-item"
                           @click="removeParent(student.id, student.parent_id)">
                           <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
@@ -225,6 +226,7 @@
 
     <!-- Update user picture  here -->
     <b-modal v-if="userHasPermission('setup.users_management.students.edit')" id="change-student-image" hide-footer>
+
       <template v-slot:modal-title>
         Change {{ currentStudent.fullname }}'s Picture
         <b-badge href="#" variant="info" id="changeimage" pill>
@@ -248,6 +250,7 @@
     </b-modal>
   </div>
 </template>
+
 <script>
 import Main from "@/AppLayouts/Wrappers/baseLayout";
 import PageTitle from "@/AppLayouts/Components/PageTitle.vue";
@@ -522,7 +525,6 @@ export default {
               }
             )
             .then((res) => {
-              this.students = res.data;
               toastr["success"](this.getMessage("SuccessMessage"), "Success");
               this.getAllStudents();
               this.getStudentStats();
