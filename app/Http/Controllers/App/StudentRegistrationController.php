@@ -1095,14 +1095,20 @@ class StudentRegistrationController extends Controller
                         });
                     } else {
                         $importStudents[] = [
-                            'fname' => $reg['user']['fname'],
-                            'mname' => $reg['user']['mname'],
-                            'lname' => $reg['user']['lname'],
+                            'fullname' => $reg['user']['lname'] . ' ' . $reg['user']['lname'] . ' ' . $reg['user']['mname'],
                             'class' => $string,
                             'programme' => $string2
                         ];
                     }
                 }
+
+                $page = isset($_GET['page']) ? $_GET['page'] : 1;
+
+                $perPage = 10;
+
+                $items = array_slice($importStudents, ($page - 1) * $perPage, $perPage);
+
+                $importStudents = new LengthAwarePaginator($items, count($importStudents), $perPage, $page);
 
                 return $importStudents;
             } catch (\Throwable $th) {
