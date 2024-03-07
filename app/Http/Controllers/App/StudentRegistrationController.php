@@ -1102,14 +1102,6 @@ class StudentRegistrationController extends Controller
                     }
                 }
 
-                $page = isset($_GET['page']) ? $_GET['page'] : 1;
-
-                $perPage = 10;
-
-                $items = array_slice($importStudents, ($page - 1) * $perPage, $perPage);
-
-                $importStudents = new LengthAwarePaginator($items, count($importStudents), $perPage, $page);
-
                 return $importStudents;
             } catch (\Throwable $th) {
                 return response()->json(["message" => $th->getMessage()], 400);
