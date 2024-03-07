@@ -15,6 +15,7 @@ use App\Tenant\ClassDescription;
 use App\Tenant\Curriculum;
 use App\Tenant\School;
 use App\Tenant\Stage;
+use App\Tenant\State;
 use App\Tenant\Student;
 use App\Tenant\StudentRegistration;
 use App\Tenant\SubSchool;
@@ -261,7 +262,8 @@ class TenantController extends Controller
      */
     public function update_tenant(Request $request)
     {
-        $tenant = Tenant::where('id', $request->input('id'));
+        $tenant = Tenant::
+        where('tenants.id', $request->input('id'))->first();
         $module = null;
 
         $validated = $request->validate([
@@ -277,7 +279,7 @@ class TenantController extends Controller
             $module = ['mini_pay'];
             $module = json_encode($module);
         }
-
+        
         $tenant->update([
             'tenant_name' => $request->name,
             'admin_email' => $request->email,
@@ -285,7 +287,9 @@ class TenantController extends Controller
             'admin_lname' => $request->lname,
             'admin_fname' => $request->fname,
             'address' =>    $request->address,
+            'lga_id'=> $request->lga,
             'modular' => $module,
+            
         ]);
         // }
 
