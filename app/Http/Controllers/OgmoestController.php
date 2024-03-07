@@ -237,6 +237,7 @@ class OgmoestController extends Controller
 
     public function add_to_class(Request $request)
     {
+        // dd($request->all());
         $response = Http::withHeaders([
             "access-control-allow-credentials" => "false",
             "access-control-allow-headers" => "status,content-type,server,x-powered-by,access-control-allow-origin,date",
@@ -253,10 +254,11 @@ class OgmoestController extends Controller
 
         $api_response = $response->json();
 
-
         $string2 = $api_response['data']['programme_code'];
 
         $string = $api_response['data']['class_name'];
+
+        // dd($string, $string2);
 
         if ($string2 == 'JS') {
             $new_code = 'JSS';
@@ -327,6 +329,8 @@ class OgmoestController extends Controller
             ->where('classes.class_name', $new_class_name)
             ->get();
 
+        // dd($class_basic_to_add);
+
 
         $subschid = Cookie::get('current_sub_school');
 
@@ -354,14 +358,24 @@ class OgmoestController extends Controller
 
         ])->first();
 
+        // if ($existing_user) {
+        // User already exists, return a message to the frontend
+        // return response()->json(['message' => 'User already exist in the school'], 422);
+        // } else {
+        // User does not exist, create a new entry
         if ($existing_user) {
             // User already exists, return a message to the frontend
-            return response()->json(['message' => 'User already exist in the school'], 422);
-        } else {
-            // User does not exist, create a new entry
-            $created_user = User::create($student_details);
+            return response()->json(['message' => 'User already exists in the school'], 422);
+        }
 
-            Student::updateOrCreate([
+
+        $created_user = User::create($student_details);
+
+        // dd($created_user);
+        $existing_student = Student::where('user_id', $created_user->id)->exists();
+
+        if (!$existing_student) {
+            Student::Create([
                 'user_id' => $created_user->id,
                 'birth_cert_no' => NULL,
                 'physically_challenged' => $request->physically_challenged ? $request->physically_challenged : 'no',
@@ -369,59 +383,67 @@ class OgmoestController extends Controller
                 'lga_of_birth_id' => NULL,
                 'learner_id' => $request->learnerId
             ]);
+        }
 
+
+        $ses_term = getActiveTerm($subschid);
+
+        $ses_term_id = $ses_term->id;                                                       //  get active session-term ID
+        $ses_term_name = $ses_term->session->sesname . ' - ' . $ses_term->term->term_name;      //  get the session-term name from session and term 
+        $active_curr = Curriculum::where(['status' => 'active', 'sub_school_id' => $subschid])->get();
+        $prog_id = $class_basic_to_add->pluck('program_id');
+        $class_id = $class_basic_to_add->pluck('class_id');
+        $class_name = $class_basic_to_add->pluck('class_name');
+        $arm_name = $class_basic_to_add->pluck('arm_name');
+        $prog_name = $class_basic_to_add->pluck('prog_name');
+        $student_prog_id = $prog_id[0];
+        $student_class_id = $class_id[0];
+        $student_class_name = $class_name[0];
+        $student_arm_name = $arm_name[0];
+        $student_prog_name = $prog_name[0];
+
+        $existing_registration = StudentRegistration::where('user_id', $created_user->id)->exists();
+
+        if (!$existing_registration) {
 
             $ses_term = getActiveTerm($subschid);
 
-            $ses_term_id = $ses_term->id;                                                       //  get active session-term ID
-            $ses_term_name = $ses_term->session->sesname . ' - ' . $ses_term->term->term_name;      //  get the session-term name from session and term 
             $active_curr = Curriculum::where(['status' => 'active', 'sub_school_id' => $subschid])->get();
-            $prog_id = $class_basic_to_add->pluck('program_id');
-            $class_id = $class_basic_to_add->pluck('class_id');
-            $class_name = $class_basic_to_add->pluck('class_name');
-            $arm_name = $class_basic_to_add->pluck('arm_name');
-            $prog_name = $class_basic_to_add->pluck('prog_name');
-            $student_prog_id = $prog_id[0];
-            $student_class_id = $class_id[0];
-            $student_class_name = $class_name[0];
-            $student_arm_name = $arm_name[0];
-            $student_prog_name = $prog_name[0];
 
-
-
-            StudentRegistration::updateOrCreate([
+            StudentRegistration::Create([
                 'user_id' => $created_user->id,
                 'study_mod_id' => 1,
                 'session_term_id' => $ses_term_id,
                 'curriculum_id' => $active_curr[0]->id,
-                'programme_id' => $student_prog_id,
+                'programme_id' => $prog_id[0],
                 'class_description_id' => $student_class_id,
                 'bursary_payment_category_id' => 2,
             ]);
-
-            activity()
-                ->performedOn($created_user)
-                ->withProperties([
-                    'Student ID' => $ses_term->id,
-                    'firstname' => $request->fname,
-                    'lastname' => $request->lname,
-                    'middlename' => $request->mname,
-                    'email' => null,
-                    'phone' => null,
-                    'sex' => $request->sex,
-                    'D.O.B' => $request->dob,
-                    'address' => null,
-                    'religion' => null,
-                    'lga' => null,
-                    'state' => null,
-                    'Active curriculum' => $active_curr[0]->curname,
-                    'Class' => $student_class_name . ' ' . $student_arm_name,
-                    'programme' => $student_prog_name,
-                    'studymode' => null,
-                    'session-term' => $ses_term_name
-                ])
-                ->log('Created a new Student via School Transfer at ' . $subschoolname . ' for ' . $ses_term_name);
         }
+
+        activity()
+            ->performedOn($created_user)
+            ->withProperties([
+                'Student ID' => $ses_term->id,
+                'firstname' => $request->fname,
+                'lastname' => $request->lname,
+                'middlename' => $request->mname,
+                'email' => null,
+                'phone' => null,
+                'sex' => $request->sex,
+                'D.O.B' => $request->dob,
+                'address' => null,
+                'religion' => null,
+                'lga' => null,
+                'state' => null,
+                'Active curriculum' => $active_curr[0]->curname,
+                'Class' => $student_class_name . ' ' . $student_arm_name,
+                'programme' => $student_prog_name,
+                'studymode' => null,
+                'session-term' => $ses_term_name
+            ])
+            ->log('Created a new Student via School Transfer at ' . $subschoolname . ' for ' . $ses_term_name);
+        // }
 
         return response()->json(['student' => $created_user]);
     }
