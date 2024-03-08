@@ -1643,7 +1643,7 @@ class OgmoestController extends Controller
     public function fetch_phet_analytics()
     {
         try {
-            Tenant::chunk(500, function ($tenants) {
+            Tenant::chunk(1000, function ($tenants) {
                 foreach ($tenants as $tenant) {
                     $tenant->run(function () {
                         $phet_count = Activity::sum('watch_count');
