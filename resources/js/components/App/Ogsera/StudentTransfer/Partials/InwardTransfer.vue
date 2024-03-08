@@ -348,6 +348,7 @@ export default {
                 sex: data.sex,
                 dob: data.dob,
                 image: data.image,
+                learner_id: data.userid,
             }
             this.$swal({
                 icon: "warning",
@@ -378,7 +379,7 @@ export default {
                             if (err.response.status === 422 && err.response.data.message) {
                                 toastr.warning(err.response.data.message);
                             } else {
-                                toastr.error("User Already Exist In The School");
+                                toastr.error("Could not add to class");
                             }
                         })
                         .finally(() => {
@@ -410,6 +411,7 @@ export default {
                 })
                 .then((res) => {
                     this.quickTransfer = res.data.data;
+                    console.log(this.quickTransfer);
                     this.loading = false;
                 })
                 .catch((err) => {

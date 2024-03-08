@@ -60,19 +60,20 @@
                                         <th
                                             v-if="details.class_school.class_description[0].class_programme[0].classess[0].division_id === 5">
                                             {{ details.class_school &&
-                                                details.class_school.class_description[0].class_programme[0].classess[0].name
+        details.class_school.class_description[0].class_programme[0].classess[0].name
                                             }}{{
-    details.class_school
-    && details.class_school.class_description[0].name }} ({{ details.class_school &&
+        details.class_school
+        && details.class_school.class_description[0].name }} ({{
+        details.class_school &&
         details.class_school.class_description[0].class_programme[0].programme[0].name
     }})
                                         </th>
                                         <th v-else>
                                             {{ details.class_school &&
-                                                details.class_school.class_description[0].class_programme[0].classess[0].name
+        details.class_school.class_description[0].class_programme[0].classess[0].name
                                             }}{{
-    details.class_school
-    && details.class_school.class_description[0].name }}
+        details.class_school
+        && details.class_school.class_description[0].name }}
                                         </th>
 
                                     </tr>
@@ -80,10 +81,12 @@
                                 <div class="col-12 my-2">
                                     <span class="mr-3 font-weight-bold">Please Confirm your details before you create an
                                         account</span>
-                                    <button type="button" class="mr-2 btn btn-link btn-sm" @click.prevent="clearDetails">
+                                    <button type="button" class="mr-2 btn btn-link btn-sm"
+                                        @click.prevent="clearDetails">
                                         No
                                     </button>
-                                    <button type="button" class="btn btn-primary btn-sm" @click.prevent="confirmDetails">
+                                    <button type="button" class="btn btn-primary btn-sm"
+                                        @click.prevent="confirmDetails">
                                         Yes it's me
                                     </button>
                                 </div>
@@ -207,7 +210,8 @@
                                     <select class="form-control custom-select" v-model="filters.prog_code"
                                         @change="getOgseraClasses(filters.prog_code)">
                                         <option value="">-- Select Programme -- </option>
-                                        <option v-for="program in programmes" :key="program.id" :value="program.prog_code">
+                                        <option v-for="program in programmes" :key="program.id"
+                                            :value="program.prog_code">
                                             {{ program.prog_name }}
                                         </option>
                                     </select>
@@ -241,11 +245,13 @@
         </div>
         <div class="d-block text-right card-footer">
             <button type="button" class="mr-2 btn btn-link btn-sm" @click="closeMe">Cancel</button>
-            <button type="submit" class="btn btn-primary btn-sm" v-if="confirm && exit_sch_code != entry_sch_code">Create
+            <button type="submit" class="btn btn-primary btn-sm"
+                v-if="confirm && exit_sch_code != entry_sch_code">Create
                 Transfer</button>
         </div>
     </form>
 </template>
+
 <script>
 import VueMask from 'v-mask';
 import toastr from "toastr";
