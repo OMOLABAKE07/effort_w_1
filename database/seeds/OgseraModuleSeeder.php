@@ -18,19 +18,20 @@ class OgseraModuleSeeder extends Seeder
         $this->seedData();
     }
 
-    private function seedData(){
+    private function seedData()
+    {
 
         /***************************
          * create list of modules and its permission
          */
         $modules = [
             [
-                'mod_name' => 'Generate LIN',
+                'mod_name' => 'Request LIN',
                 'permissions' => [
                     ['name' => 'ogsera.admin.learnerid.generate', 'description' => 'View and generate Learner IDs for school students', 'roles' => ['admin']],
                 ],
                 'mod_links' => json_encode(['link' => 'ogsera.learners.index', 'permission' => 'ogsera.admin.learnerid.generate']),
-                'mod_description' => 'Generate ID for learners',
+                'mod_description' => 'Request LIN for learners',
                 'is_sidebar' => 'YES',
                 'mod_icon' => 'pe-7s-keypad',
                 'children' => [],
@@ -41,7 +42,7 @@ class OgseraModuleSeeder extends Seeder
                     ['name' => 'ogsera.admin.registration.sync', 'description' => 'View and sync student registrations to OGSERA', 'roles' => ['admin']],
                 ],
                 'mod_links' => json_encode(['link' => 'ogsera.registration.sync', 'permission' => 'ogsera.admin.registration.sync']),
-                'mod_description' => 'Generate ID for learners',
+                'mod_description' => 'Sync registered students from EduTAMS Basic to EduTAMS Essential via API',
                 'is_sidebar' => 'YES',
                 'mod_icon' => 'pe-7s-keypad',
                 'children' => [],
@@ -101,11 +102,22 @@ class OgseraModuleSeeder extends Seeder
                 'mod_icon' => 'pe-7s-keypad',
                 'children' => [],
             ],
+            [
+                'mod_name' => 'Student Transfer',
+                'permissions' => [
+                    ['name' => 'ogsera.student_transfer', 'description' => 'Student Intra School Transfer ', 'roles' => ['admin']],
+                ],
+                'mod_links' => json_encode(['link' => 'ogsera.student_transfer', 'permission' => 'ogsera.student_transfer']),
+                'mod_description' => 'Student Intra School Transfer',
+                'is_sidebar' => 'YES',
+                'mod_icon' => 'pe-7s-paper-plane',
+                'children' => [],
+            ],
         ];
 
         /*********************
          * Insert into package and module database
-        */
+         */
 
         $package = Package::firstOrCreate([
             'pac_name' => 'OGSERA',
@@ -117,12 +129,12 @@ class OgseraModuleSeeder extends Seeder
 
         foreach ($modules as $modkey => $module) {
             $moduleCreated = Module::firstOrCreate([
-                 'mod_name' => $module['mod_name'],
-                 'mod_links' => $module['mod_links'],
-                 'mod_description' => $module['mod_description'],
-                 'is_sidebar' => $module['is_sidebar'],
-                 'mod_icon' => $module['mod_icon']
-             ]);
+                'mod_name' => $module['mod_name'],
+                'mod_links' => $module['mod_links'],
+                'mod_description' => $module['mod_description'],
+                'is_sidebar' => $module['is_sidebar'],
+                'mod_icon' => $module['mod_icon']
+            ]);
 
             if (count($module['children']) > 0) {
                 foreach ($module['children'] as $childkey => $modchild) {
@@ -133,7 +145,7 @@ class OgseraModuleSeeder extends Seeder
                         'mod_links' => $modchild['mod_links'],
                         'is_sidebar' => $modchild['is_sidebar'],
                         'mod_icon' => $modchild['mod_icon']
-                        ]);
+                    ]);
 
                     ///////add data to package_module table
                     $package->modules()->syncWithoutDetaching([$moduleChildCreated->id]);
@@ -151,7 +163,7 @@ class OgseraModuleSeeder extends Seeder
 
             /*********************
              * Insert into permission database
-            */
+             */
 
             foreach ($module['permissions'] as $key => $perm) {
                 $permission = Permission::firstOrNew([
@@ -162,7 +174,6 @@ class OgseraModuleSeeder extends Seeder
                 $permission->roles = json_encode($perm['roles']);
                 $permission->save();
             }
-
         }
     }
 }

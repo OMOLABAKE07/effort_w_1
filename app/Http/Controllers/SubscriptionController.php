@@ -215,6 +215,20 @@ class SubscriptionController extends Controller
             return true;
         }
     }
+        //to delete a subscription
+        public function deleteSubscription($subscriptionId)
+        {
+            try {
+    
+                $subscription = SubscriptionTransaction::where('subscription_id', $subscriptionId)->delete();
+                $subscription = Subscription::where('id', $subscriptionId)->delete();
+    
+    
+                return response()->json(['message' => 'Subscription plan deleted successfully'], 200);
+            } catch (\Exception $e) {
+                return response()->json(['error' => 'Failed to delete subscription plan', 'exception' => $e->getMessage()], 500);
+            }
+        }
 
     public function import_previous_subscription(Request $request)
     {

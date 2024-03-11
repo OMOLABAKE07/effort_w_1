@@ -101,7 +101,9 @@
                       'setup.app.subscription.make-payment'
                     ) &&
                     sub.amount -
-                    (sub.amount * sub.discount) / 100 > 0
+                    (sub.amount * sub.discount) / 100 > 0 &&
+                    activeSessId == sub.sessions.id &&
+                    activeTermId == sub.terms.id
                     " @click="
     setCurrent(sub);
   makeSubscriptionPayment();
@@ -166,7 +168,8 @@
                         ) &&
                         sub.amount -
                         (sub.amount * sub.discount) / 100 >
-                        0
+                        0 && activeSessId == sub.sessions.id &&
+                        activeTermId == sub.terms.id
                         ">
                         <button type="submit" tabindex="0" class="dropdown-item" @click="
                           setCurrent(sub);
@@ -210,21 +213,29 @@
                         'setup.app.subscription_transaction.view'
                       )
                         ">
-                        <button type="button" tabindex="0" class="dropdown-item" @click="setView(sub, 'subscription-transaction')">
+                        <button type="button" tabindex="0" class="dropdown-item"
+                          @click="setView(sub, 'subscription-transaction')">
                           <i class="pe-7s-menu icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>View Transaction</span>
                         </button>
                       </div>
 
                       <div v-if="userHasPermission('setup.app.subscription_transaction.view')">
-                        <button type="button" tabindex="0" class="dropdown-item" 
-                        @click="setView(sub, 'view-invoice')">
+                        <button type="button" tabindex="0" class="dropdown-item" @click="setView(sub, 'view-invoice')">
                           <i class="pe-7s-menu icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>View Invoice</span>
 
                           <!-- <inertia-link style="width: 100% !important"
                             :href="'/academics/manage-registration'" class="profile"
                             >View Invoice</inertia-link> -->
+                        </button>
+                      </div>
+
+                      <div
+                        v-if="($page.auth.user.is_admin == 1) && subschool.subscription_method == 'plan' && sub.status !== 'active'">
+                        <button type="button" tabindex="0" class="dropdown-item" @click="deleteSubscription(sub.id)">
+                          <i class="pe-7s-trash icon-gradient bg-happy-itmeo mr-2"></i>
+                          <span>Delete Subscription</span>
                         </button>
                       </div>
                     </b-dropdown>
@@ -362,6 +373,8 @@ export default {
       sub_details: "",
       sub_error: "",
       subscription_charge: this.$page.app.subscription_charge,
+      activeSessId: null,
+      activeTermId: null
     }
   },
   filters: {
@@ -395,6 +408,7 @@ export default {
         .get(uri)
         .then((res) => {
           this.subscriptions = res.data;
+          console.log(this.subscriptions , 333);
           this.sub = this.subscriptions.data;
         })
         .catch((err) => {
@@ -518,6 +532,30 @@ export default {
           );
         });
     },
+
+    deleteSubscription(sub) {
+    this.$swal({
+      title: "Are you sure?",
+      text: "Once deleted, you will not be able to recover this plan!",
+      icon: "warning",
+      buttons: true,
+      dangerMode: true,
+    })
+    .then((res) => {
+      if (res) {
+        axios.post(this.$route('app.subscription.delete_subscription', { id: sub}))
+          .then(response => {
+            toastr["success"]("Plan deleted successfully", "Success");
+            this.getSubscription();
+          })
+          .catch(error => {
+            toastr["error"]("Failed to delete plan", "Error");
+          });
+      } else {
+        toastr["info"]("Plan deletion canceled", "Info");
+      }
+    });
+  },
 
     payWithAutocredit() {
 
@@ -687,6 +725,14 @@ export default {
         }
       });
     },
+  },
+  beforeCreate() {
+    axios
+      .get(this.$route("app.activeterm"))
+      .then(res => {
+        this.activeSessId = res.data.data.session.id
+        this.activeTermId = res.data.data.term.id
+      })
   },
   created() {
     this.getSubscription();

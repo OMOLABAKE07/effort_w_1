@@ -33,6 +33,8 @@ use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Inertia\Inertia;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Collection;
 
 class StudentRegistrationController extends Controller
 {
@@ -1002,10 +1004,10 @@ class StudentRegistrationController extends Controller
 
     public function fetchStudentsFromOgsera(Request $request)
     {
-        if(Auth::user()->is_admin !== '1') {
-            return response()->json(["message" =>'You do not have the permission to perform this operation'], 400);
-        } 
-        
+        if (Auth::user()->is_admin !== '1') {
+            return response()->json(["message" => 'You do not have the permission to perform this operation'], 400);
+        }
+
         $subschid = Cookie::get('current_sub_school');
         $bursary_pay_cat = BursaryPaymentCategory::where('code', 'new')->first();
         $sess_term = getActiveTerm($subschid);
@@ -1022,7 +1024,7 @@ class StudentRegistrationController extends Controller
                 'schoolUrl' => $request->schoolUrl
             ]);
         $api_response = $response->json();
-        $wrong_classes = [];
+        $importStudents = [];
 
         if ($api_response && $api_response['status'] === true) {
             try {
@@ -1092,14 +1094,15 @@ class StudentRegistrationController extends Controller
                             );
                         });
                     } else {
-                        $wrong_classes[] = [
+                        $importStudents[] = [
                             'fullname' => $reg['user']['lname'] . ' ' . $reg['user']['lname'] . ' ' . $reg['user']['mname'],
                             'class' => $string,
                             'programme' => $string2
                         ];
                     }
                 }
-                return $wrong_classes;
+
+                return $importStudents;
             } catch (\Throwable $th) {
                 return response()->json(["message" => $th->getMessage()], 400);
             }

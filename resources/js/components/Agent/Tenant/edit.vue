@@ -195,6 +195,8 @@ export default {
       data.append("fname", this.tenant_details.admin_fname);
       data.append("email", this.tenant_details.admin_email);
       data.append("phone", this.tenant_details.admin_phone);
+      data.append("stname", this.tenant_details.state);
+      data.append("lga", this.tenant_details.lga_id);
       data.append("payModuleType", this.tenant_details.payModuleType);
       data.append("id", this.tenant_details.id);
 
