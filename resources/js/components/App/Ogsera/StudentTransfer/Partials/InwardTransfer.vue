@@ -192,7 +192,7 @@
                                     user.session_term.session.session_name
                                 }}({{
                                     user.session_term && user.session_term.term.term_name
-                                                }})
+                                }})
                                             </td>
                                             <td>
                                                 <span class="badge" :class="{
@@ -217,8 +217,9 @@
                                                             <font-awesome-icon icon="th" />
                                                         </span>
                                                         <div v-if="user.from_status == 'released'">
+                                                            <!-- @click="addToClass(user)" -->
                                                             <button type="button" tabindex="0" class="dropdown-item"
-                                                                @click="addToClass(user)">
+                                                                @click="$bvModal.show('add-student-to-class')">
                                                                 <i
                                                                     class="pe-7s-note icon-gradient bg-grow-early mr-2"></i>
                                                                 <span>Add to class</span>
@@ -301,6 +302,12 @@
         <b-modal id="edit-transfer" size="lg" hide-footer title="Edit Transfer">
             <EditTransfer :my_modal="this.$bvModal" :user="user_info" @transfer-edit="getTransferHistory()" />
         </b-modal>
+
+        <!-- Add new student to class modal  -->
+        <b-modal size="lg" id="add-student-to-class" hide-footer title="Add New Student to class">
+            <AddToClass @students-added="getTransferHistory" :my_modal="this.$bvModal" :subschid="subschid"
+                :student_det="quickTransfer" />
+        </b-modal>
     </div>
 </template>
 
@@ -313,6 +320,7 @@ import VueElementLoading from "vue-element-loading";
 import vSelect from "vue-select";
 import Pagination from "@/AgentLayouts/Components/Pagination.vue";
 import EditTransfer from "./Edit.vue";
+import AddToClass from "./AddToClass.vue";
 
 // import ChangeClass from "../../Core/Registration/Partials/ChangeClass.vue";
 export default {
@@ -324,7 +332,8 @@ export default {
         // ChangeClass,
         "v-select": vSelect,
         Pagination,
-        EditTransfer
+        EditTransfer,
+        AddToClass,
     },
     data() {
         return {
@@ -333,7 +342,8 @@ export default {
             quickTransfer: {},
             filters: {},
             sessions: {},
-            user_info: {}
+            user_info: {},
+            subschid: this.$cookies.get("current_sub_school"),
         }
     },
     methods: {
@@ -411,12 +421,11 @@ export default {
                 })
                 .then((res) => {
                     this.quickTransfer = res.data.data;
-                    console.log(this.quickTransfer);
                     this.loading = false;
                 })
                 .catch((err) => {
                     this.loading = false;
-                    toastr.error("Unable to create student");
+                    toastr.error("Unable to Fetch Transfer History");
                 })
                 .finally(() => {
                     this.loading = false;
@@ -443,6 +452,7 @@ export default {
         this.school_code = this.$page.tenant.school_code;
         this.getTransferHistory()
         this.getAllSession();
+        console.log(this.subschid, 222);
         // this.getTransferAnalytics();
 
     },
