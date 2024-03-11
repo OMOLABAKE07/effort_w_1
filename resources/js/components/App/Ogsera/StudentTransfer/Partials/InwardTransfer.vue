@@ -217,7 +217,6 @@
                                                             <font-awesome-icon icon="th" />
                                                         </span>
                                                         <div v-if="user.from_status == 'released'">
-                                                            <!-- @click="addToClass(user)" -->
                                                             <button type="button" tabindex="0" class="dropdown-item"
                                                                 @click="$bvModal.show('add-student-to-class')">
                                                                 <i
@@ -347,60 +346,6 @@ export default {
         }
     },
     methods: {
-        addToClass(data) {
-            let new_data = {
-                school_code: data.school.school_code,
-                class_school_id: data.class_school_id,
-                user_id: data.user_id,
-                fname: data.fname,
-                lname: data.lname,
-                mname: data.mname,
-                sex: data.sex,
-                dob: data.dob,
-                image: data.image,
-                learner_id: data.userid,
-            }
-            this.$swal({
-                icon: "warning",
-                title: "Add Student To Class",
-                text: `Are you sure you want to add ${data.fname} ${data.lname} to ${data.class_school.class_description[0].class_programme[0].classess[0].name} ${data.class_school.class_description[0].name}?`,
-                type: "warning",
-                showCancelButton: true,
-                confirmButtonText: "Yes Continue!",
-                cancelButtonText: "No, Exit!",
-                cancelButtonColor: "#d92550",
-                showCloseButton: true,
-                showLoaderOnConfirm: true,
-            }).then((result) => {
-                if (result.value) {
-                    this.loading = true;
-                    let url = "/ogsera/add_to_class";
-                    axios
-                        .post(url, new_data)
-                        .then((res) => {
-                            this.loading = false;
-                            toastr.success("Transfer Updated Successfully");
-                            this.getTransferHistory();
-                        })
-
-
-                        .catch((err) => {
-                            this.loading = false;
-                            if (err.response.status === 422 && err.response.data.message) {
-                                toastr.warning(err.response.data.message);
-                            } else {
-                                toastr.error("Could not add to class");
-                            }
-                        })
-                        .finally(() => {
-                            this.loading = false;
-                        });
-                } else {
-                    this.$swal("Cancelled", "Operation Cancelled", "info");
-                    this.loading = false;
-                }
-            });
-        },
 
         getCurrentInfo(data) {
             this.user_info = data;
@@ -452,7 +397,6 @@ export default {
         this.school_code = this.$page.tenant.school_code;
         this.getTransferHistory()
         this.getAllSession();
-        console.log(this.subschid, 222);
         // this.getTransferAnalytics();
 
     },

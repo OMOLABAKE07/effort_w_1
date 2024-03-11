@@ -83,7 +83,6 @@ class OgmoestController extends Controller
     public function get_student_details(Request $request)
     {
 
-        // dd($request->all());
         $response = Http::withHeaders([
             "access-control-allow-credentials" => "false",
             "access-control-allow-headers" => "status,content-type,server,x-powered-by,access-control-allow-origin,date",
@@ -95,7 +94,6 @@ class OgmoestController extends Controller
 
         $api_response = $response->json();
 
-        // dd($api_response);
         return $api_response;
     }
 

@@ -121,7 +121,6 @@ export default {
                     this.session_term = res.data.session + ' - ' + res.data.term;
                 })
                 .catch((err) => {
-                    console.log(err);
                     swal("Error", "Unable to fetch active session-term", "error");
                 })
                 .finally(() => {
@@ -281,7 +280,6 @@ export default {
 
     mounted: function () {
         this.reloadData();
-        console.log(this.student_det, 222);
     }
 };
 </script>
