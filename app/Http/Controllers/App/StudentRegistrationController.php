@@ -425,6 +425,7 @@ class StudentRegistrationController extends Controller
     // function to save set of selected students in the registration table in DB
     public function save_class_students(Request $request)
     {
+        dd($request->all());
         $duplicate = [];
         $study_mode = $request->input('studyMode');
         $classDescId = $request->input('classId');
