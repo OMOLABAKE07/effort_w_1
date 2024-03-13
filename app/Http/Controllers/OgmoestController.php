@@ -290,13 +290,12 @@ class OgmoestController extends Controller
                 'sex' => $request->sex,
                 'dob' => $request->dob,
 
-            ])->get();
-
+            ])->first();
 
             if ($existing_user) {
                 return response()->json(['message' => 'User already exists in the school'], 422);
             } else {
-                $user = User::create($student_details);;
+                $user = User::create($student_details);
 
                 $existing_student = Student::where('user_id', $user->id)->exists();
 

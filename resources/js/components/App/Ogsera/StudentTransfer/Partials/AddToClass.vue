@@ -231,7 +231,6 @@ export default {
                     progId: this.prog_id,
                     sessTerm: this.st_active,
                     payCatId: this.selectedCat,
-                    data: this.student_det,
                     school_code: this.user.school.school_code,
                     class_school_id: this.user.class_school_id,
                     user_id: this.user.user_id,
@@ -255,6 +254,7 @@ export default {
 
                     if (err.response.data.message) {
                         swal("Error", err.response.data.message, "error");
+                        this.closeMe()
                     }
                     else {
                         swal("Error", this.getMessage('failedMessage'), "error");
