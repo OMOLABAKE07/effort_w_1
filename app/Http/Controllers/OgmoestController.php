@@ -238,7 +238,6 @@ class OgmoestController extends Controller
     public function add_to_class(Request $request)
     {
 
-
         $subschid = Cookie::get('current_sub_school');
         $sess_term = getActiveTerm($subschid);
         $bursary_pay_cat = BursaryPaymentCategory::where('code', 'new')->first();
@@ -284,13 +283,14 @@ class OgmoestController extends Controller
                 'religion' => null
             ];
 
+
             $existing_user = User::where([
                 'fname' => $request->fname,
                 'lname' => $request->lname,
                 'sex' => $request->sex,
                 'dob' => $request->dob,
 
-            ])->first();
+            ])->get();
 
 
             if ($existing_user) {
