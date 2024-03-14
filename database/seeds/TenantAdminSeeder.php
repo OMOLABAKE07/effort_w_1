@@ -20,7 +20,7 @@ class TenantAdminSeeder extends Seeder
                 'lname' => tenant('admin_lname'),
                 'fname' => tenant('admin_fname'),
                 'address' => tenant('address'),
-                'image' => "https://res.cloudinary.com/crownbirthltd/image/upload/v1597424758/psitywq3w0z4wzpojmp8.png",
+                'image' => "https://ik.imagekit.io/edx82gwzy/istockphoto-1332100919-612x612.jpg?updatedAt=1710424155848",
                 'lga_id' => tenant('lga_id'),
                 'password' => bcrypt('12345'),
                 'is_admin' => 2
@@ -30,7 +30,7 @@ class TenantAdminSeeder extends Seeder
                 'lname' => 'Crownbirth',
                 'fname' => 'Limited',
                 'address' => 'Igbomokun Ijebu-ife',
-                'image' => "https://res.cloudinary.com/crownbirthltd/image/upload/v1597424758/psitywq3w0z4wzpojmp8.png",
+                'image' => "https://ik.imagekit.io/edx82gwzy/istockphoto-1332100919-612x612.jpg?updatedAt=1710424155848",
                 'lga_id' => 571,
                 'password' => bcrypt('!Crownbirth2#'),
                 'is_admin' =>   1
@@ -42,7 +42,7 @@ class TenantAdminSeeder extends Seeder
         //         'lname' => Auth::user()->lname,
         //         'fname' => Auth::user()->org_name,
         //         'address' => Auth::user()->address,
-        //         'image' => "https://res.cloudinary.com/crownbirthltd/image/upload/v1597424758/psitywq3w0z4wzpojmp8.png",
+        //         'image' => "hthttps://ik.imagekit.io/edx82gwzy/istockphoto-1332100919-612x612.jpg?updatedAt=1710424155848",
         //         'lga_id' => Auth::user()->lga_id,
         //         'password' => bcrypt('12345'),
         //         'is_admin' => 1
