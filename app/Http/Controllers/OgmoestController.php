@@ -238,7 +238,6 @@ class OgmoestController extends Controller
     public function add_to_class(Request $request)
     {
 
-
         $subschid = Cookie::get('current_sub_school');
         $sess_term = getActiveTerm($subschid);
         $bursary_pay_cat = BursaryPaymentCategory::where('code', 'new')->first();
@@ -284,6 +283,7 @@ class OgmoestController extends Controller
                 'religion' => null
             ];
 
+
             $existing_user = User::where([
                 'fname' => $request->fname,
                 'lname' => $request->lname,
@@ -292,11 +292,10 @@ class OgmoestController extends Controller
 
             ])->first();
 
-
             if ($existing_user) {
                 return response()->json(['message' => 'User already exists in the school'], 422);
             } else {
-                $user = User::create($student_details);;
+                $user = User::create($student_details);
 
                 $existing_student = Student::where('user_id', $user->id)->exists();
 
