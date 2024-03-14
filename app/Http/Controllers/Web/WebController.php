@@ -140,7 +140,7 @@ class WebController extends Controller
         $validatedData = $request->input();
 
         $validatedData['status'] = 'inactive';
-        $validatedData['image'] = 'https://res.cloudinary.com/crownbirthltd/image/upload/v1597424758/psitywq3w0z4wzpojmp8.png';
+        $validatedData['image'] = 'https://ik.imagekit.io/edx82gwzy/istockphoto-1332100919-612x612.jpg?updatedAt=1710424155848';
         $validatedData['password'] = bcrypt('12345');
         $validatedData['permissions'] = json_encode(['add_tenant']);
         $validatedData['access_level'] = '3';
