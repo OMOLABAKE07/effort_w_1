@@ -85,7 +85,7 @@ import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 library.add(faTrashAlt, faCheck, faAngleDown, faAngleUp, faTh, faCalendarAlt);
 
 export default {
-    props: ['my_modal', 'subschid', 'student_det'],
+    props: ['my_modal', 'subschid', 'student_det', 'user'],
     components: {
         VuePerfectScrollbar,
         VueElementLoading,
@@ -231,17 +231,16 @@ export default {
                     progId: this.prog_id,
                     sessTerm: this.st_active,
                     payCatId: this.selectedCat,
-                    data: this.student_det,
-                    school_code: this.student_det.data[0].school.school_code,
-                    class_school_id: this.student_det.data[0].class_school_id,
-                    user_id: this.student_det.data[0].user_id,
-                    fname: this.student_det.data[0].fname,
-                    lname: this.student_det.data[0].lname,
-                    mname: this.student_det.data[0].mname,
-                    sex: this.student_det.data[0].sex,
-                    dob: this.student_det.data[0].dob,
-                    image: this.student_det.data[0].image,
-                    learner_id: this.student_det.data[0].userid,
+                    school_code: this.user.school.school_code,
+                    class_school_id: this.user.class_school_id,
+                    user_id: this.user.user_id,
+                    fname: this.user.fname,
+                    lname: this.user.lname,
+                    mname: this.user.mname,
+                    sex: this.user.sex,
+                    dob: this.user.dob,
+                    image: this.user.image,
+                    learner_id: this.user.userid,
                 }
             })
                 .then((res) => {
@@ -255,6 +254,7 @@ export default {
 
                     if (err.response.data.message) {
                         swal("Error", err.response.data.message, "error");
+                        this.closeMe()
                     }
                     else {
                         swal("Error", this.getMessage('failedMessage'), "error");
@@ -280,6 +280,7 @@ export default {
 
     mounted: function () {
         this.reloadData();
+        console.log(this.user, 222);
     }
 };
 </script>

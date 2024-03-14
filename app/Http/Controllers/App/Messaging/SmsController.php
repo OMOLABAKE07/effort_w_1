@@ -200,13 +200,19 @@ class SmsController extends Controller
     //  function to save SMS messages into DB
     public function save_sms_messages(Request $request)
     {
+        DB::beginTransaction();
         $ses_term = getActiveTerm($this->subschool_id);                                               //  get active session-term details
         $ses_term_name = $ses_term->session->sesname . ' - ' . $ses_term->term->term_name;      //  get the session-term name from session and term
         $ses_term_id = $ses_term->id;
         $used_unit = $request->unitUsed;
         $school_subscription = SmsSubscription::where(['sub_school_id' => $this->subschool_id, 'tenant_id' => tenant('id')])->first();
         $existing_unit = $school_subscription->sms_units;
-        $sender_id = $school_subscription->sender_id;
+        $DB_sender_id = SubSchool::where('id', $this->subschool_id)->first()->sub_sch_title;
+        if (strlen($DB_sender_id) > 11) {
+            $new_sender_id = substr($DB_sender_id, 0, 11);
+        } else {
+            $new_sender_id = $DB_sender_id;
+        }
 
         $subschoolname = SubSchool::where('id', $this->subschool_id)->first()->sub_sch_name;
 
@@ -221,38 +227,41 @@ class SmsController extends Controller
                     "access-control-allow-methods" => "GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE, PATCH",
                     "access-control-allow-origin" => "*",
                 ])
-                    ->post(env('X_WIRELESS_SMS_URL', 'http://45.77.146.255:6005/api/v2') . '/SendSMS', [
-                        'SenderId' => $sender_id,
-                        'ApiKey' => env('X_WIRELESS_SMS_API_KEY', 'UtGeItOmL0SuPgN5zaa7x2nlROW44+1gkuGvum6jMyU='),
-                        'ClientId' => env('X_WIRELESS_SMS_API_CLIENT_ID', 'da16d008-505c-488c-b2dd-cadb5d00789e'),
-                        'MobileNumbers' => implode(', ', $request->receivers),
-                        'Message' => $request->message
+                    ->post(env('BULK_SMS_API_URL', 'https://www.bulksmsnigeria.com/api/v1/sms/create'), [
+                        'from' => $new_sender_id,
+                        'api_token' => env('BULK_SMS_API_KEY', 'FHDEnUGTrAGjN6wz1dAIMHPYPHAtykypDpGYGNWi6aDNsPFAGM6hiERHnwaj'),
+                        'to' => implode(', ', $request->receivers),
+                        'body' => $request->message
+                    ]);
+                $api_response = json_decode($response);
+
+                if($api_response && $api_response->data->status == 'success') {
+                    $new_unit = $existing_unit - $used_unit;
+                    if ($new_unit < 0) {
+                        $new_unit = 0;
+                    }
+
+                    $school_subscription->update([
+                        'sms_units' => $new_unit
                     ]);
 
-                $new_unit = $existing_unit - $used_unit;
-                if ($new_unit < 0) {
-                    $new_unit = 0;
-                }
+                    foreach ($request->recipient as $key => $value) {
+                        $save_message = smsMessage::create([
+                            'from' => Auth::user()->id,
+                            'to' => $value['id'],
+                            'message' => $request->message,
+                            'session_term_id' => $ses_term_id
+                        ]);
 
-                $school_subscription->update([
-                    'sms_units' => $new_unit
-                ]);
-
-                foreach ($request->recipient as $key => $value) {
-                    $save_message = smsMessage::create([
-                        'from' => Auth::user()->id,
-                        'to' => $value['id'],
-                        'message' => $request->message,
-                        'session_term_id' => $ses_term_id
-                    ]);
-
-                    activity()
-                        ->withProperties([
-                            'message' => $request->message
-                        ])
-                        ->log('Sent an SMS to' . $value['lname'] . ' ' . $value['fname'] . ' ' . $value['mname'] . ' for ' . $ses_term_name . ' at ' . $subschoolname);
+                        activity()
+                            ->withProperties([
+                                'message' => $request->message
+                            ])
+                            ->log('Sent an SMS to' . $value['lname'] . ' ' . $value['fname'] . ' ' . $value['mname'] . ' for ' . $ses_term_name . ' at ' . $subschoolname);
+                    }
                 }
             }
+            DB::commit();
             return $new_unit;
         }
     }
