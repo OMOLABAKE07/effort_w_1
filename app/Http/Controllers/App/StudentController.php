@@ -156,6 +156,8 @@ class StudentController extends Controller
         if ($request->filled('phone')) {
             $post_data['phone'] = $request->input('phone');
         }
+
+        DB::beginTransaction();
         // store newly created student record into database
         $created_user = User::create($post_data);
 
@@ -195,6 +197,8 @@ class StudentController extends Controller
                 'bursary_payment_category_id' => $paycategory->id,
             ]);
 
+            DB::commit();
+            
             activity()
                 ->performedOn($created_user)
                 ->withProperties([

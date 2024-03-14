@@ -306,7 +306,7 @@ Route::prefix('/agent')->name('agent.')->namespace('Agent')->group(function () {
         Route::match(['get', 'post'], '/tenant/all/sub-schools/{id}', 'TenantController@getTenantSubschools')->name('tenant.sub-schools.all');
         Route::match(['get', 'post'], '/tenant/sub-schools/subscription-method', 'TenantController@updateSubscriptionMethod')->name('tenant.sub-schools.subscription-method');
         Route::match(['get', 'post'], '/agent/all/schools/{id}', 'AgentController@getAgentSchools')->name('agent.schools.all');
-        Route::get('/tenant/student/fetch', 'TenantController@fetchAllStudentsFromOgsera')->name('tenant.registration.ogsera.students.get');
+        Route::get('/tenant/user/fix-image', 'TenantController@fixUserImages')->name('tenant.user.fix-images');
 
 
         //Agents
