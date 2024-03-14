@@ -500,7 +500,7 @@ class ApplicationController extends Controller
                 'mname' => $request->input('mname'),
                 'phone' => $request->input('phone'),
                 'sex' => $request->input('sex'),
-                'image' => 'https://res.cloudinary.com/crownbirthltd/image/upload/v1597424758/psitywq3w0z4wzpojmp8.png',
+                'image' => 'https://ik.imagekit.io/edx82gwzy/istockphoto-1332100919-612x612.jpg?updatedAt=1710424155848',
                 'password' => bcrypt('12345'),
             );
 
@@ -572,7 +572,7 @@ class ApplicationController extends Controller
             $create_user->mname = $request->input('mname');
             $create_user->sex = $request->input('sex');
             $create_user->dob = $request->input('dob');
-            $create_user->image = 'https://res.cloudinary.com/crownbirthltd/image/upload/v1597424758/psitywq3w0z4wzpojmp8.png';
+            $create_user->image = 'https://ik.imagekit.io/edx82gwzy/istockphoto-1332100919-612x612.jpg?updatedAt=1710424155848';
             $create_user->password = bcrypt('12345');
 
             $create_user->save();
@@ -641,7 +641,7 @@ class ApplicationController extends Controller
 
                 $image = '';
                 if ($request->image == null) {
-                    $image = 'https://res.cloudinary.com/crownbirthltd/image/upload/v1597424758/psitywq3w0z4wzpojmp8.png';
+                    $image = 'https://ik.imagekit.io/edx82gwzy/istockphoto-1332100919-612x612.jpg?updatedAt=1710424155848';
                 } else {
                     $check_img = explode(':', $request->image);
                     //return $check_img;
