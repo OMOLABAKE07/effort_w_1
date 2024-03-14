@@ -218,7 +218,7 @@
                                                         </span>
                                                         <div v-if="user.from_status == 'released'">
                                                             <button type="button" tabindex="0" class="dropdown-item"
-                                                                @click="$bvModal.show('add-student-to-class')">
+                                                                @click="$bvModal.show('add-student-to-class'), getCurrentInfo(user);">
                                                                 <i
                                                                     class="pe-7s-note icon-gradient bg-grow-early mr-2"></i>
                                                                 <span>Add to class</span>
@@ -304,8 +304,8 @@
 
         <!-- Add new student to class modal  -->
         <b-modal size="lg" id="add-student-to-class" hide-footer title="Add New Student to class">
-            <AddToClass @students-added="getTransferHistory" :my_modal="this.$bvModal" :subschid="subschid"
-                :student_det="quickTransfer" />
+            <AddToClass @students-added="getTransferHistory" :user="user_info" :my_modal="this.$bvModal"
+                :subschid="subschid" :student_det="quickTransfer" />
         </b-modal>
     </div>
 </template>
