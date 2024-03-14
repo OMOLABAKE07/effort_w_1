@@ -296,9 +296,9 @@
                           </button>
                         </li>
                         <!-- v-if="tenant.status == 'pending'" -->
-                        <li class="nav-item">
-                          <button @click="importStudents(tenant);" class="nav-link">
-                            Import Student From OGSERA
+                        <li class="nav-item" v-if="$page.auth.user.access_level == 1">
+                          <button @click="fixImages(tenant);" class="nav-link">
+                            Fix User Images
                           </button>
                         </li>
                         <li class="nav-item">
@@ -752,11 +752,11 @@ export default {
       });
     },
 
-    importStudents(url) {
+    fixImages(url) {
       this.loading = true;
       this.$swal({
         icon: "warning",
-        title: "Import students from OGSERA",
+        title: "Replace use images with new url",
         text: "Are you sure you want to perform this operation? This action is irreversible",
         type: "warning",
         showCancelButton: true,
@@ -768,7 +768,7 @@ export default {
       }).then((result) => {
         if (result.value) {
           axios
-            .get("/agent/tenant/student/fetch?id=" + url.id) // Corrected URL
+            .get("/agent/tenant/user/fix-image?id=" + url.id) // Corrected URL
 
             .then((res) => {
               toastr["success"](this.getMessage("SuccessMessage"), "Success");
