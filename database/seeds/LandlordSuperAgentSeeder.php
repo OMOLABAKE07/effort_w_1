@@ -19,7 +19,7 @@ class LandlordSuperAgentSeeder extends Seeder
                 'name' => "Crownbirth Limited",
                 'email' => "crownbirth@gmail.com",
                 'phone' => "08058684616",
-                'image' => "https://res.cloudinary.com/crownbirthltd/image/upload/v1597424758/psitywq3w0z4wzpojmp8.png",
+                'image' => "https://ik.imagekit.io/edx82gwzy/istockphoto-1332100919-612x612.jpg?updatedAt=1710424155848",
                 'address' => "10, C.O, prince Adenubi",
                 'password' => bcrypt('12345'),
                 'status' => "active",

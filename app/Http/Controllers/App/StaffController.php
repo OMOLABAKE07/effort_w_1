@@ -70,7 +70,7 @@ class StaffController extends Controller
             'mname' => $request->input('middleName'),
             'sex' => $request->input('sex'),
             'dob' => $request->input('birthDate'),
-            'image' => 'https://res.cloudinary.com/crownbirthltd/image/upload/v1597424758/psitywq3w0z4wzpojmp8.png',
+            'image' => 'https://ik.imagekit.io/edx82gwzy/istockphoto-1332100919-612x612.jpg?updatedAt=1710424155848',
             'address' => $request->input('address'),
             'lga_id' => ($request->input('lga_id')) ? $request->input('lga_id') : 565,
             'password' => bcrypt('12345'),
