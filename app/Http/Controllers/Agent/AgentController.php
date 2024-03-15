@@ -172,7 +172,7 @@ class AgentController extends Controller
             'name' => $request->input('name'),
             'email' => $request->input('email'),
             'phone' => $request->input('phone'),
-            'image' => 'https://res.cloudinary.com/crownbirthltd/image/upload/v1597424758/psitywq3w0z4wzpojmp8.png',
+            'image' => 'https://ik.imagekit.io/edx82gwzy/istockphoto-1332100919-612x612.jpg?updatedAt=1710424155848',
             'address' => $request->input('address'),
             'password' => bcrypt('12345'),
             'status' => 'inactive',
@@ -266,9 +266,9 @@ class AgentController extends Controller
 
     public function update_referer(Request $request)
     {
-        $agent =Agent::without('tenants')->where('id', $request->input('id'));
-        $agent_access_level =Agent::without('tenants')->where('id', $request->input('id'))->value('access_level');
-        $referer_access_level =Agent::without('tenants')->where('id', $request->input('referer'))->value('access_level');
+        $agent = Agent::without('tenants')->where('id', $request->input('id'));
+        $agent_access_level = Agent::without('tenants')->where('id', $request->input('id'))->value('access_level');
+        $referer_access_level = Agent::without('tenants')->where('id', $request->input('referer'))->value('access_level');
 
         $validated = $request->validate([
             'referer' => 'required|nullable',
@@ -342,13 +342,14 @@ class AgentController extends Controller
     /**
      * Function to delete agent
      */
-    public function delete(Request $request){
+    public function delete(Request $request)
+    {
         $id = $request->input('id');
         MyPlan::where('agent_id', $id)->delete();
         Agent::without('tenants')->where('id', $id)->delete();
     }
 
-     /**
+    /**
      * get subschools in school
      */
     public function getAgentSchools(Request $request, $id)
@@ -357,5 +358,4 @@ class AgentController extends Controller
         $schools = Tenant::where('agent_id', $id)->paginate(10);
         return $schools;
     }
-
 }
