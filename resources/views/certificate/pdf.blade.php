@@ -18,7 +18,7 @@ body{
 
 }
 .container-fluid{
-    background-image: url(https://res.cloudinary.com/crownbirthltd/image/upload/v1658305878/gwsqiyhjqy0bhoayuaca.jpg);
+    background-image: url(https://ik.imagekit.io/edx82gwzy/Onboarding%20Certificate%20For%20Schools%20.png?updatedAt=1710495443166);
     background-size: cover;
     background-repeat: no-repeat;
     height: 100vh;
