@@ -334,7 +334,7 @@
 
                                 </li>
                                 <li>
-                                    <a class="nav-link" style="color: white !important;" target="_blank" href="{{ asset('docs/Private_policy.pdf') }}">Private Policy</a>
+                                    <a class="nav-link" style="color: white !important;" target="_blank" href="{{ asset('docs/Private_policy.pdf') }}">Data Privacy & Policy</a>
                                 </li>
 
                             </ul>
