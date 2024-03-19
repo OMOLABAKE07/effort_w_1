@@ -94,7 +94,7 @@ class WebController extends Controller
         $states = State::where('id', '!=', 27)->get();
 
         $url = url()->current();
-        return view('web.index', compact('states', 'schools', 'users'));
+        // return view('web.index', compact('states', 'schools', 'users'));
 
         // return view('web.welcome', compact('states', 'schools', 'users'));
         if (in_array($url, ['https://edutams.net', 'http://tams_basic.test', 'http://mysaas.test', 'http://tamsbasic.com/', 'http://edutams.test'])) {
