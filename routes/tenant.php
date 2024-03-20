@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\App\BursaryController;
 use App\Http\Controllers\App\SessionTermController;
 use Carbon\Carbon;
 use App\Tenant\User;
@@ -482,6 +483,9 @@ Route::middleware([
                 Route::get('/settlements', 'App\BursaryController@settlements')->name('bursary.settlements');
                 Route::get('/settlements2', 'App\BursaryController@settlements2')->name('bursary.settlements');
                 Route::get('/getAllSettlements', 'App\BursaryController@getAllSettlements')->name('bursary.get_all_settlements');
+                // Route::get('/class/payment/list', 'App\BursaryController@class_payment_list')->name('bursary.class.payment.list');
+
+
             });
             // end Busary Routes
 
@@ -1020,7 +1024,7 @@ Route::middleware([
                 Route::post('/get/payment-list', 'App\Bursary\BursaryReportController@paymentList')->name('bursary.get.payment-list');
                 Route::post('/get/payment-list/excel', 'App\Bursary\BursaryReportController@paymentListExcel')->name('bursary.get.payment-list.excel');
                 Route::post('/get/class-payment-list', 'App\Bursary\BursaryReportController@classPaymentList')->name('bursary.get.class-pay-list');
-
+                
                 //Bursary Report
                 Route::post('/get/debtor-list', 'App\Bursary\BursaryReportController@debtorList')->name('bursary.get.debtor-list')->middleware(['can:bursary.debtorlist.view']);
                 Route::get('/get/paymentnamereport', 'App\Bursary\BursaryReportController@getReportPayName')->name('bursary.get.payname.report')->middleware(['can:bursary.report.view']);
@@ -1795,3 +1799,8 @@ Route::middleware([
     //     Route::post('/auto_update', 'App\DataUpdateController@auto_update_from_ogsera')->name('data_update.auto_update');
     // })
 });
+
+Route::get('/another', 'App\BursaryController@New_index');
+
+
+
