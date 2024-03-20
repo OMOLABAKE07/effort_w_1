@@ -205,31 +205,31 @@ class MailController extends Controller
         $sender = Auth::user()->lname . ' ' . Auth::user()->fname. ' '.Auth::user()->mname;
         $sender_email = SubSchool::where('id', $subschid)->first()->sub_sch_email;
 
-        // if(count($request->receivers) > 0)
-        // {
-        //     foreach($request->receivers as $key => $value)
-        //     {
-        //         $fullname = $value['fullname'];
-        //         $save_message = mailMessage::create([
-        //             'from' => Auth::user()->id,
-        //             'to' => $value['id'],
-        //             'subject' => $request->subject,
-        //             'message' => $request->message,
-        //             'is_read' => 0,
-        //             'session_term_id' => $ses_term_id
-        //         ]);
-        //         dispatch(new SubSchoolMessaging($save_message, $fullname, $value, $sender, $sender_email));
+        if(count($request->receivers) > 0)
+        {
+            foreach($request->receivers as $key => $value)
+            {
+                $fullname = $value['fullname'];
+                $save_message = mailMessage::create([
+                    'from' => Auth::user()->id,
+                    'to' => $value['id'],
+                    'subject' => $request->subject,
+                    'message' => $request->message,
+                    'is_read' => 0,
+                    'session_term_id' => $ses_term_id
+                ]);
+                dispatch(new SubSchoolMessaging($save_message, $fullname, $value, $sender, $sender_email));
 
-        //         broadcast(new MailEvent($save_message));
+                broadcast(new MailEvent($save_message));
                 
-        //         activity()
-        //                 ->withProperties([
-        //                     'message' => $request->message
-        //                 ])
-        //                 ->log('Sent a Mail to' . $value['fullname'].' for ' . $ses_term_name . ' at ' . $subschoolname);
-        //     }
-        //     return 'success';
-        // }
+                activity()
+                        ->withProperties([
+                            'message' => $request->message
+                        ])
+                        ->log('Sent a Mail to' . $value['fullname'].' for ' . $ses_term_name . ' at ' . $subschoolname);
+            }
+            return 'success';
+        }
     }
 
     //  function to get inbox messages
