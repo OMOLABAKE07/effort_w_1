@@ -464,6 +464,9 @@ Route::middleware([
                 // ->middleware(['can:bursary.payhistory.view', 'setup.stage'])
                 Route::get('/overview', 'App\BursaryController@payment_overview')->name('bursary.payment.overview')->middleware(['can:bursary.report.view', 'setup.stage', 'is_school_subscribed']);
                 Route::get('/payment/list', 'App\BursaryController@payment_list')->name('bursary.payment.list')->middleware(['can:bursary.paylist.view', 'setup.stage']);
+
+                Route::get('/payment/new-payment', 'App\BursaryController@new_payment')->name('bursary.new_payment.student_pay')->middleware(['can:bursary.new_payment.view', 'setup.stage']);
+
                 Route::get('/debtor/list', 'App\BursaryController@debtor_list')->name('bursary.debtor.list')->middleware(['can:bursary.debtorlist.view', 'setup.stage']);
                 Route::get('/payment/schedule', 'App\BursaryController@pay_schedule')->name('bursary.payment.schedule')->middleware(['can:bursary.payschedule.view', 'setup.stage', 'is_school_subscribed']);
                 Route::get('/payment/cash', 'App\BursaryController@pay_cash')->name('bursary.payment.cash')->middleware(['can:bursary.paycash.admin', 'setup.stage', 'is_school_subscribed']);
@@ -481,7 +484,8 @@ Route::middleware([
                 Route::get('/getAllTransaction', 'App\BursaryController@getAllOnlineTransactions')->name('bursary.get_all_online_transactions');
                 Route::get('/settlements', 'App\BursaryController@settlements')->name('bursary.settlements');
                 Route::get('/settlements2', 'App\BursaryController@settlements2')->name('bursary.settlements');
-                Route::get('/getAllSettlements', 'App\BursaryController@getAllSettlements')->name('bursary.get_all_settlements');
+                Route::get('/getAllSettlements', 'App\BursaryController@getAllSettlements')->name('bursary.get_all_settlements'); 
+
             });
             // end Busary Routes
 
@@ -1795,3 +1799,5 @@ Route::middleware([
     //     Route::post('/auto_update', 'App\DataUpdateController@auto_update_from_ogsera')->name('data_update.auto_update');
     // })
 });
+
+Route::get('/classList', 'App\BursaryController@new_payment_list');
