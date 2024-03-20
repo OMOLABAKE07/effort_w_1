@@ -31,4 +31,6 @@ Route::post('/agent/wema/register_schools', 'WemaController@store_wema_tenant')-
 Route::post('/webhook/callback', 'ChatBotController@hand7leWebhook')->name('webhook.callback');
 
 
-
+Route::post('/another', function() {
+    return 3456;
+});
