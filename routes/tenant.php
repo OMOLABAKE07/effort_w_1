@@ -457,6 +457,7 @@ Route::middleware([
             |
             */
             Route::group(['prefix' => '/bursary'], function () {
+                Route::get('/another', 'App\BursaryController@New_index');
                 Route::get('/', 'App\BursaryController@bursary')->name('bursary')->middleware(['setup.stage']);
                 Route::get('/payment/info', 'App\BursaryController@payment_info')->name('bursary.payment.info')->middleware(['can:bursary.payfees.client', 'setup.stage', 'is_school_subscribed']);
                 Route::get('/setup', 'App\BursaryController@showSetup')->name('bursary.setup')->middleware(['can:bursary.setup', 'setup.stage', 'is_school_subscribed']);
@@ -1800,7 +1801,6 @@ Route::middleware([
     // })
 });
 
-Route::get('/another', 'App\BursaryController@New_index');
 
 
 

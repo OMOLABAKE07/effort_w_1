@@ -68,6 +68,7 @@
             </div>
 
         </div>
+        <reportFilter @reportFIlter="getPayList($event)"></reportFilter>
         <table class="table table-sm table-striped table-bordered table-hover table-responsive-sm">
             <thead>
                 <th>#</th>
@@ -131,7 +132,181 @@
 </template>
 
 <script>
+    import { library } from "@fortawesome/fontawesome-svg-core";
+    import VueElementLoading from "vue-element-loading";
+    import reportFilter from "../reportFilter";
+    import vueEasyPrint from "vue-easy-print";
+    import {
+        faTrashAlt,
+        faCheck,
+        faCalendarAlt,
+        faAngleDown,
+        faAngleUp,
+        faTh,
+    } from "@fortawesome/free-solid-svg-icons";
+    import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 
+    library.add(faTrashAlt, faCheck, faAngleDown, faAngleUp, faTh, faCalendarAlt);
+    export default {
+        components: {
+            "font-awesome-icon": FontAwesomeIcon,
+            VueElementLoading,
+            reportFilter,
+            'vue-easy-print': vueEasyPrint,
+
+        },
+        props: {
+            overview: String,
+            filterdata: Object,
+            class_id: Number,
+        },
+
+        data() {
+            return {
+                loading: false,
+                paymentList: {},
+                // filter:{},
+                comSum: '',
+                optSum: '',
+                totSum: '',
+                singlePayList: {},
+                pageData: {},
+                filter: {
+                    paynameID: this.filterdata ? this.filterdata.paynameID : '',
+                    sessionTermID: this.filterdata ? this.filterdata.sessionTermID : '',
+                    classID: this.class_id ? this.class_id : '',
+                },
+                currentFilter: {},
+                showPrintExcelLoading: false,
+            }
+        },
+        methods: {
+            //set current transaction
+            setCurrent(trans) {
+                this.current_trans = trans;
+            },
+            //get payment list
+            getPayList(data, url = false) {
+                if (data.classID != '') {
+                    this.currentFilter = data
+                    this.loading = true;
+                    let uri = url ? url : this.$route("bursary.get.payment-list");
+                    axios.post(uri, { filters: data })
+                        .then(res => {
+                            this.paymentList = res.data.schedules;
+                            this.comSum = res.data.comSum;
+                            this.optSum = res.data.optSum;
+                            this.totSum = res.data.totSum;
+
+                            this.paymentList.forEach(list => {
+                                if (list.mname == null) {
+                                    Object.assign(list, { fullname: list.lname + '  ' + list.fname });
+                                } else {
+                                    Object.assign(list, { fullname: list.lname + '  ' + list.fname + '  ' + list.mname });
+                                }
+                            });
+                        })
+                        .catch(err => {
+                            swal("Error", err.response.data.message, "error");
+                        })
+                        .finally(er => {
+                            this.loading = false;
+                        });
+                }
+            },
+            generateExcel() {
+                this.showPrintExcelLoading = true;
+                let uri = '/bursary/get/payment-list/excel';
+                axios({
+                    url: uri,
+                    method: 'post',
+                    data: {
+                        filters: this.currentFilter
+                    },
+                    responseType: 'blob',
+                })
+                    .then((response) => {
+                        var fileURL = window.URL.createObjectURL(new Blob([response.data]));
+                        var fileLink = document.createElement('a');
+
+                        fileLink.href = fileURL;
+                        fileLink.setAttribute('download', 'Payment List.xlsx');
+                        document.body.appendChild(fileLink);
+
+                        fileLink.click();
+                    })
+                    .catch(err => {
+                        swal("Error", err.response.data.message, "error");
+                    })
+                    .finally(er => {
+                        this.showPrintExcelLoading = false;
+                    });
+            },
+
+            //get payment list for single class
+            getSinglePayList(url = false) {
+                this.loading = true;
+                let uri = url ? url : this.$route("bursary.get.class-pay-list");
+                axios.post(uri, { filters: this.filterdata, classID: this.class_id })
+                    .then(res => {
+                        this.singlePayList = res.data;
+
+                        this.singlePayList.forEach(list => {
+                            if (list.mname == null) {
+                                Object.assign(list, { fullname: list.lname + '  ' + list.fname });
+                            } else {
+                                Object.assign(list, { fullname: list.lname + '  ' + list.fname + '  ' + list.mname });
+                            }
+                        });
+                    })
+                    .catch(err => {
+                        swal("Error", 'Unable to fetch Data', "error");
+                    })
+                    .finally(er => {
+                        this.loading = false;
+                    });
+            },
+
+            printDemo() {
+                this.$refs.easyPrint.print();
+            },
+
+            //get filter data
+            getData() {
+                this.Loading = true;
+                axios
+                    .post(this.$route("bursary.class.overview"), this.filter)
+                    .then((res) => {
+                        this.pageData = res.data;
+                    })
+                    .catch((err) => {
+                        swal("Error", this.getMessage('failedMessage'), "error");
+                    })
+                    .finally(() => {
+                        this.Loading = false;
+                    });
+            },
+
+            closeMe() {
+                this.$bvModal.hide("paylist");
+            },
+
+
+        },
+
+        mounted() {
+            this.getSinglePayList();
+            this.overview ? this.getData() : '';
+            // this.getData();
+        },
+
+        filters: {
+            toCurrency(value) {
+                return Number(value).toLocaleString();
+            },
+        },
+
+    }
 </script>
 
 <style scoped>
@@ -140,7 +315,8 @@
     padding: 0.5rem !important;
     position: relative;
 }
-.b-color{
+
+.b-color {
     background-color: #e9ecef !important;
 }
 
@@ -188,41 +364,50 @@
 .last-card {
     padding-bottom: 13px !important;
 }
+
 .small-icon-wrapper {
-    width: 30px; 
-    height: 30px; 
+    width: 30px;
+    height: 30px;
 }
 
 .small-icon {
-    font-size: 25px; 
-    line-height: 30px; 
-    text-align: center; 
+    font-size: 25px;
+    line-height: 30px;
+    text-align: center;
 }
-.one{
-    margin-top: 20px ;
+
+.one {
+    margin-top: 20px;
 }
-.oneOpt{
-    margin-top: 25px ;
+
+.oneOpt {
+    margin-top: 25px;
 }
-.oneOpt1{
-    margin-top: 25px ;
+
+.oneOpt1 {
+    margin-top: 25px;
     height: 25px;
     width: 25px;
 }
-.title-txt{
+
+.title-txt {
     margin: 30px 60px 0 10px;
 }
+
 .title-txt1 {
     margin: 30px 90px 0 10px;
 }
+
 .title-txt2 {
     margin: 30px 150px 0 10px;
 }
-.widget-numbers1{
+
+.widget-numbers1 {
     font-weight: bold;
     font-size: 25px;
 }
-.widget-numbers2{
+
+.widget-numbers2 {
     font-weight: bold;
     font-size: 25px;
     /* margin-top: 50px; */
