@@ -91,7 +91,7 @@ class WebController extends Controller
         ];
 
         // tenancy()->end();
-        $states = State::where('id', '!=', 27)->get();
+        $states = State::get();
 
         $url = url()->current();
         // return view('web.index', compact('states', 'schools', 'users'));
