@@ -9,12 +9,13 @@
             <li class="breadcrumb-item active" aria-current="page">Payment List</li>
         </ol>
       </nav>
-        <classPayment/>
+        <StudentPay/>
   </div>
   </transition>
 </template>
 
 <script>
+import StudentPay from './StudentPay';
 import Main from "@/AppLayouts/Wrappers/baseLayout";
 import PageTitle from "@/AppLayouts/Components/PageTitle";
 import VuePerfectScrollbar from "vue-perfect-scrollbar";
@@ -22,7 +23,7 @@ import VueElementLoading from "vue-element-loading";
 import Slick from "vue-slick";
 import Spinner from "vue-spinkit";
 import Trend from "vuetrend";
-import classPayment from './classPayment';
+// import paylist from './PayList';
 import { library } from "@fortawesome/fontawesome-svg-core";
 import {
   faTrashAlt,
@@ -46,7 +47,8 @@ export default {
     "font-awesome-icon": FontAwesomeIcon,
     trend: Trend,
     Spinner,
-    classPayment,
+    // paylist,
+    StudentPay
   },
   layout: (h, page) => h(Main, [page]),
   data () {
