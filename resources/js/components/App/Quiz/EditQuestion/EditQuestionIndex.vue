@@ -15,7 +15,7 @@
               <b-col sm="5">
               </b-col>
               <b-col sm="2">
-                <b-form-input id="input-small" size="sm" v-model="mark" placeholder="Enter Quiz Mark"></b-form-input>
+                <b-form-input id="input-small" size="sm" v-model="mark" placeholder="Enter Quiz Mark" v-mask="'##'"></b-form-input>
                 <i>question obtainable mark</i>
               </b-col>
               <b-col sm="5">
