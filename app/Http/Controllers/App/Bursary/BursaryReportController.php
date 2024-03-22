@@ -380,6 +380,62 @@ class BursaryReportController extends Controller
         return response()->json(['schedules' => $schedules, 'comSum' => $comSum, 'optSum' => $optSum, 'totSum' => $totSum]);
     }
 
+    //New Payment List 
+    public function newPaymentList(Request $request)
+    {
+        // Get filter parameters from the request
+        $filter = $request->input('filter');
+
+        // Fetch all students based on the filter criteria
+        $students = StudentRegistration::where('session_term_id', $filter['sessionTermID'])
+            ->join('users', 'users.id', 'student_registrations.user_id')
+            ->join('class_descriptions', 'class_descriptions.id', 'student_registrations.class_description_id')
+            ->join('divisions', 'divisions.id', 'class_descriptions.division_id')
+            ->when($filter['classDescID'], function ($query) use ($filter) {
+                return $query->where('class_descriptions.id', $filter['classDescID']);
+            })
+            ->when($filter['divisionID'], function ($query) use ($filter) {
+                return $query->where('divisions.id', $filter['divisionID']);
+            })
+            ->when($filter['gender'], function ($query) use ($filter) {
+                return $query->where('users.sex', $filter['gender']);
+            })
+            ->when($filter['student'], function ($query) use ($filter) {
+                return $query->where(function ($subquery) use ($filter) {
+                    $subquery->where('users.fname', 'like', "%{$filter['student']}%")
+                        ->orWhere('users.mname', 'like', "%{$filter['student']}%")
+                        ->orWhere('users.lname', 'like', "%{$filter['student']}%");
+                });
+            })
+            ->select('users.id as user_id', 'users.fname', 'users.mname', 'users.lname', 'users.image')
+            ->get();
+
+        // Initialize totals
+        $compulsoryTotal = 0;
+        $optionalTotal = 0;
+        $outstandingTotal = 0;
+
+        // Fetch aggregate payment data for compulsory and optional payments
+        $compulsoryTotal = BursarySchedule::where('session_term_id', $filter['sessionTermID'])
+            ->where('pay_option', 'COMPULSORY')
+            ->sum('amount');
+
+        $optionalTotal = BursarySchedule::where('session_term_id', $filter['sessionTermID'])
+            ->where('pay_option', 'OPTIONAL')
+            ->sum('amount');
+
+        $outstandingTotal = BursaryPaymentTransaction::where('status', '!=', 'PAID')
+            ->sum('amount');
+
+        return response()->json([
+            'students' => $students,
+            'compulsoryTotal' => $compulsoryTotal,
+            'optionalTotal' => $optionalTotal,
+            'outstandingTotal' => $outstandingTotal,
+        ]);
+    }
+
+
 
     /****************
      * function to get term overview
