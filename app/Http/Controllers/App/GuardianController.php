@@ -60,7 +60,7 @@ class GuardianController extends Controller
             'mname' => $request->input('middleName'),
             'sex' => $request->input('sex'),
             'dob' => $request->input('birthDate'),
-            'image' => 'https://res.cloudinary.com/crownbirthltd/image/upload/v1597424758/psitywq3w0z4wzpojmp8.png',
+            'image' => 'https://ik.imagekit.io/edx82gwzy/istockphoto-1332100919-612x612.jpg?updatedAt=1710424155848',
             'address' => $request->input('address'),
             'lga_id' => ($request->input('lga_id')) ? $request->input('lga_id') : 565,
             'password' => bcrypt('12345'),
@@ -236,8 +236,8 @@ class GuardianController extends Controller
             ])
             ->log('Updated a Parent\'s details at ' . $school_name);
 
-            // event(new ParentAnalyticsEvent($active_term));
-            parentAnalyticsreport($active_term);
+        // event(new ParentAnalyticsEvent($active_term));
+        parentAnalyticsreport($active_term);
 
         return true;
     }
@@ -257,7 +257,7 @@ class GuardianController extends Controller
         $guardian_ward = DB::table('guardian_wards as gw')->where('gw.guardian_user_id', $request['id'])->count();
 
         $existedRecord = [];
-        if($guardian_ward > 0){
+        if ($guardian_ward > 0) {
             $existedRecord[] = 'Guardian  already been attached to a student';
             return $existedRecord;
         }
@@ -272,7 +272,7 @@ class GuardianController extends Controller
         activity()
             ->performedOn($users)
             ->withProperties([
-                'Fullname' => $users->lname." ".$users->fname."-".$users->id,
+                'Fullname' => $users->lname . " " . $users->fname . "-" . $users->id,
             ])
             ->log('Deleted a Parent at ' . $school_name);
 

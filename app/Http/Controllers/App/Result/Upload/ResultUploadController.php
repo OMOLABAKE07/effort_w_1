@@ -52,11 +52,7 @@ class ResultUploadController extends Controller
         return Inertia::render('App/Result/Uploads/Index');
     }
 
-    //function to render the result message page
-    public function result_message()
-    {
-        return Inertia::render('App/Result/Uploads/ResultMessage/Index');
-    }
+
 
     //  function to get details of allocation for a subject teacher
     public function get_subject_teacher_allocation(Request $request)

@@ -9,6 +9,7 @@ use App\MailMessage;
 use App\Tenant;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 
 class MailController extends Controller
@@ -130,22 +131,32 @@ class MailController extends Controller
         $user = Auth::user();
         $sender = $user->name;
         $sender_email = $user->access_level == 1 ? 'support@edutams.net' : $user->email;
+        $file =$request->file('file');
+        $file->storeAs('public/files' , $file->getClientOriginalName());
+        $file_path =storage_path('app/public/files'. $file->getClientOriginalName());
+        $receivers = json_decode($request->receivers, true);
 
-        if(count($request->receivers) > 0)
+        if(count($receivers) > 0)
         {
-            foreach($request->receivers as $key => $value)
+            foreach($receivers as $key => $value)
             {
                 $fullname = $value['name'];
-                $save_message = MailMessage::create([
-                    'from' => $user->id,
-                    'to' => $value['id'],
-                    'subject' => $request->subject,
-                    'message' => $request->message,
-                    'is_read' => 0,
-                ]);
-                dispatch(new AgentMessaging($save_message, $fullname, $value, $sender, $sender_email));
+                if($value['email']){
+                    $save_message = MailMessage::create([
+                        'from' => $user->id,
+                        'to' => $value['id'],
+                        'subject' => $request->subject,
+                        'message' => $request->message,
+                        'is_read' => 0,
+                    ]);
+                    dispatch(new AgentMessaging($save_message, $fullname, $value, $sender, $sender_email, $file_path));
+                }
 
                 //broadcast(new MailEvent($save_message));
+            }
+            
+            if(Storage::exists($file_path)){
+                Storage::delete($file_path);
             }
             return 'success';
         }

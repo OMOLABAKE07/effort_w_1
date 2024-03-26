@@ -18,7 +18,7 @@ class VendorController extends Controller
     {
         $this->subschid = Cookie::get('current_sub_school');
     }
-    
+
     // display index page
     public function index()
     {
@@ -29,7 +29,7 @@ class VendorController extends Controller
     public function fetch_vendors(Request $request)
     {
         $vendors = Vendor::where('sub_school_id', $this->subschid);
-        
+
         if ($request->has('filters')) {
             //todo: query for filters
             if (!is_null($request->input('filters.search'))) {
@@ -58,7 +58,7 @@ class VendorController extends Controller
             'accountName' => 'required',
             'accountNumber' => 'required|unique:vendors,account_no|max:255',
             'companyName' => 'required',
-            'accountType' => 'required',     
+            'accountType' => 'required',
         ]);
 
         $subSchoolId = Cookie::get('current_sub_school');
@@ -71,7 +71,7 @@ class VendorController extends Controller
             'mname' => $request->middleName,
             'phone' => $request->phone,
             'org_name' => $request->companyName,
-            'image' => 'https://res.cloudinary.com/crownbirthltd/image/upload/v1597424758/psitywq3w0z4wzpojmp8.png',
+            'image' => 'https://ik.imagekit.io/edx82gwzy/istockphoto-1332100919-612x612.jpg?updatedAt=1710424155848',
             'address' => $request->address,
             'bank_name' => $request->bankName,
             'account_name' => $request->accountName,
@@ -79,20 +79,20 @@ class VendorController extends Controller
             'account_type' => $request->accountType,
             'sub_school_id' => $subSchoolId
         ]);
-        
-        if($created_vendor){
-            $image = '';
-            if($request->img == null){
-                $image = 'https://res.cloudinary.com/crownbirthltd/image/upload/v1597424758/psitywq3w0z4wzpojmp8.png';
-            } else {
-                $dir = 'vendors/'.'passport/';
 
-            ////////calling the upload image function
+        if ($created_vendor) {
+            $image = '';
+            if ($request->img == null) {
+                $image = 'https://ik.imagekit.io/edx82gwzy/istockphoto-1332100919-612x612.jpg?updatedAt=1710424155848';
+            } else {
+                $dir = 'vendors/' . 'passport/';
+
+                ////////calling the upload image function
                 $result = avatarUpload($request->img, $created_vendor, $dir);
 
                 ////check if upload image was successful
                 if ($result['status'] == true) {
-                    $image = tenant_asset($dir.$result['imgName']);
+                    $image = tenant_asset($dir . $result['imgName']);
                 }
             }
 
@@ -101,20 +101,20 @@ class VendorController extends Controller
         }
 
         activity()
-                ->performedOn($created_vendor)
-                ->withProperties([
-                    'Lastname' => $request->lastName,
-                    'Firstname' => $request->firstName,
-                    'Middlename' => $request->middleName,
-                    'Phone' => $request->phone,
-                    'Company Name' => $request->companyName,
-                    'Address' => $request->address,
-                    'Bank Name' => $request->bankName,
-                    'Account Name' => $request->accountName,
-                    'Account Number' => $request->accountNumber,
-                    'Account Type' => $request->accountType
-                ])
-                ->log('Created a new Vendor at ' . $subschoolname);
+            ->performedOn($created_vendor)
+            ->withProperties([
+                'Lastname' => $request->lastName,
+                'Firstname' => $request->firstName,
+                'Middlename' => $request->middleName,
+                'Phone' => $request->phone,
+                'Company Name' => $request->companyName,
+                'Address' => $request->address,
+                'Bank Name' => $request->bankName,
+                'Account Name' => $request->accountName,
+                'Account Number' => $request->accountNumber,
+                'Account Type' => $request->accountType
+            ])
+            ->log('Created a new Vendor at ' . $subschoolname);
         return true;
     }
 
@@ -124,18 +124,18 @@ class VendorController extends Controller
         $vendor = Vendor::where(['id' => $request->id, 'sub_school_id' => $this->subschid])->first();
         $vendors = Vendor::where(['id' => $request->id, 'sub_school_id' => $this->subschid])->first();
         $subschoolname = SubSchool::where('id', $this->subschid)->first()->sub_sch_name;
-        
+
         // vendor update form field validation
         $validatedData = $request->validate([
             'firstName' => 'required',
             'lastName' => 'required',
             //$request->input('email') == '' ? '' : 'email' => 'unique:users|max:255',
-            'phone' => 'max:255|required|unique:vendors,phone,'.$request->id,
+            'phone' => 'max:255|required|unique:vendors,phone,' . $request->id,
             'bankName' => 'required',
             'accountName' => 'required',
-            'accountNumber' => 'max:255|required|unique:vendors,account_no,'. $request->id,
+            'accountNumber' => 'max:255|required|unique:vendors,account_no,' . $request->id,
             'companyName' => 'required',
-            'accountType' => 'required',     
+            'accountType' => 'required',
         ]);
 
         $vendor->lname = $request->lastName;
@@ -150,22 +150,22 @@ class VendorController extends Controller
         $vendor->account_type = $request->accountType;
 
         $vendor->save();
-        
+
         activity()
-                ->performedOn($vendor)
-                ->withProperties([
-                    'Previous Lastname'=>$vendors->lname, 'New Lastname' => $request->lastName,
-                    'Previous Firstname' => $vendors->fname, 'New Firstname' => $request->firstName,
-                    'Previous Middlename' => $vendors->mname,  'New Middlename' => $request->middleName,
-                    'Previous Phone' => $vendors->phone, 'New Phone' => $request->phone,
-                    'Previous Company Name' => $vendors->org_name, 'New Company Name' => $request->companyName,
-                    'Previous Address' => $vendors->address,  'New Address' => $request->address,
-                    'Previous Bank Name' => $vendors->bank_name, 'New Bank Name' => $request->bankName,
-                    'Previous Account Name' => $vendors->account_name, 'New Account Name' => $request->accountName,
-                    'Previous Account Number' => $vendors->account_no, 'New Account Number' => $request->accountNumber,
-                    'Previous Account Type' => $vendors->account_type, 'New Account Type' => $request->accountType
-                ])
-                ->log("Updated a Vendor's details at " . $subschoolname);
+            ->performedOn($vendor)
+            ->withProperties([
+                'Previous Lastname' => $vendors->lname, 'New Lastname' => $request->lastName,
+                'Previous Firstname' => $vendors->fname, 'New Firstname' => $request->firstName,
+                'Previous Middlename' => $vendors->mname,  'New Middlename' => $request->middleName,
+                'Previous Phone' => $vendors->phone, 'New Phone' => $request->phone,
+                'Previous Company Name' => $vendors->org_name, 'New Company Name' => $request->companyName,
+                'Previous Address' => $vendors->address,  'New Address' => $request->address,
+                'Previous Bank Name' => $vendors->bank_name, 'New Bank Name' => $request->bankName,
+                'Previous Account Name' => $vendors->account_name, 'New Account Name' => $request->accountName,
+                'Previous Account Number' => $vendors->account_no, 'New Account Number' => $request->accountNumber,
+                'Previous Account Type' => $vendors->account_type, 'New Account Type' => $request->accountType
+            ])
+            ->log("Updated a Vendor's details at " . $subschoolname);
         return true;
     }
 
@@ -175,39 +175,52 @@ class VendorController extends Controller
         $subschoolname = SubSchool::where('id', $this->subschid)->first()->sub_sch_name;
         $vendors = Vendor::where(['id' => $request->id, 'sub_school_id' => $this->subschid])->first();
         $vendor = Vendor::where(['id' => $request->id, 'sub_school_id' => $this->subschid])->first()->delete();
-        
+
         activity()
-        ->performedOn($vendors)
-        ->withProperties([
-            'Lastname' => $request->lname,
-            'Firstname' => $request->fname,
-            'Middlename' => $request->mname
+            ->performedOn($vendors)
+            ->withProperties([
+                'Lastname' => $request->lname,
+                'Firstname' => $request->fname,
+                'Middlename' => $request->mname
             ])
             ->log('Deleted a Vendor at ' . $subschoolname);
-            
+
         return true;
     }
 
     // function to show vendor transaction details page
     public function vendor_transaction_index($id)
     {
-        return Inertia::render('App/Vendor/Partials/VendorTransactions', ['vendorId' => $id]); 
+        return Inertia::render('App/Vendor/Partials/VendorTransactions', ['vendorId' => $id]);
     }
 
     //  function to fetch transactions made to a vendor
     public function fetch_vendor_transaction(Request $request)
     {
         $transactions = VoucherTransaction::join('payment_vouchers as pv', 'pv.id', 'voucher_transactions.voucher_id')
-                                            ->join('chart_of_accounts as ch', 'ch.id', 'pv.chart_of_account_id')
-                                            ->join('users as uc', 'uc.id', 'voucher_transactions.paid_by')
-                                            ->join('vendors as v', 'v.id', 'pv.vendor_id')
-                                            ->leftJoin('users as ua', 'ua.id', 'voucher_transactions.approved_by')
-                                            ->select('voucher_transactions.*', 'uc.id as payer_id', 'uc.fname as payer_fname',
-                                                'uc.lname as payer_lname', 'uc.mname as payer_mname', 'ua.lname as approver_lname',
-                                                'ua.fname as approver_fname', 'ua.mname as approver_mname', 'ua.id as approver_id',
-                                                'pv.voucher_code', 'v.lname as vendor_lname', 'v.mname as vendor_mname', 'pv.purpose',
-                                                'v.fname as vendor_fname', 'ch.id as chart_id', 'ch.title')
-                                            ->where(['pv.vendor_id' => $request->vendorId, 'v.sub_school_id' => $this->subschid]);
+            ->join('chart_of_accounts as ch', 'ch.id', 'pv.chart_of_account_id')
+            ->join('users as uc', 'uc.id', 'voucher_transactions.paid_by')
+            ->join('vendors as v', 'v.id', 'pv.vendor_id')
+            ->leftJoin('users as ua', 'ua.id', 'voucher_transactions.approved_by')
+            ->select(
+                'voucher_transactions.*',
+                'uc.id as payer_id',
+                'uc.fname as payer_fname',
+                'uc.lname as payer_lname',
+                'uc.mname as payer_mname',
+                'ua.lname as approver_lname',
+                'ua.fname as approver_fname',
+                'ua.mname as approver_mname',
+                'ua.id as approver_id',
+                'pv.voucher_code',
+                'v.lname as vendor_lname',
+                'v.mname as vendor_mname',
+                'pv.purpose',
+                'v.fname as vendor_fname',
+                'ch.id as chart_id',
+                'ch.title'
+            )
+            ->where(['pv.vendor_id' => $request->vendorId, 'v.sub_school_id' => $this->subschid]);
 
         if ($request->has('filters')) {
             //todo: query for filters
@@ -219,18 +232,18 @@ class VendorController extends Controller
             if (!is_null($request->input('filters.from'))) {
                 $from = $request->input('filters.from');
                 $to = $request->input('filters.to');
-                
+
                 $transactions->whereBetween(DB::raw('substr(voucher_transactions.created_at, 1 , 10)'), [$from, $to]);
             }
 
             if (!is_null($request->input('filters.search'))) {
                 $searchData = $request->input('filters.search');
                 $transactions->where('pv.voucher_code', 'like', "%{$searchData}%")
-                                ->orWhere('pv.purpose', 'like', "%{$searchData}%")
-                                ->orWhere('ch.title', 'like', "%{$searchData}%")
-                                ->orWhere('v.lname', 'like', "%{$searchData}%")
-                                ->orWhere('v.fname', 'like', "%{$searchData}%")
-                                ->orWhere('v.mname', 'like', "%{$searchData}%");
+                    ->orWhere('pv.purpose', 'like', "%{$searchData}%")
+                    ->orWhere('ch.title', 'like', "%{$searchData}%")
+                    ->orWhere('v.lname', 'like', "%{$searchData}%")
+                    ->orWhere('v.fname', 'like', "%{$searchData}%")
+                    ->orWhere('v.mname', 'like', "%{$searchData}%");
             }
         }
 
@@ -241,17 +254,21 @@ class VendorController extends Controller
     public function fetch_vendor_transaction_stats(Request $request)
     {
         $total_amount = PaymentVoucher::join('chart_of_accounts as ch', 'ch.id', 'payment_vouchers.chart_of_account_id')
-                                        ->select(DB::raw('SUM(payment_vouchers.amount) total_amount, payment_vouchers.vendor_id'))
-                                        ->groupByRaw('payment_vouchers.vendor_id')
-                                        ->where(['payment_vouchers.vendor_id' => $request->vendorId, 
-                                                'ch.sub_school_id' => $this->subschid])->get();
+            ->select(DB::raw('SUM(payment_vouchers.amount) total_amount, payment_vouchers.vendor_id'))
+            ->groupByRaw('payment_vouchers.vendor_id')
+            ->where([
+                'payment_vouchers.vendor_id' => $request->vendorId,
+                'ch.sub_school_id' => $this->subschid
+            ])->get();
 
         $paid_amount = VoucherTransaction::join('payment_vouchers as pv', 'pv.id', 'voucher_transactions.voucher_id')
-                                            ->join('chart_of_accounts as ch', 'ch.id', 'pv.chart_of_account_id')
-                                            ->select(DB::raw('SUM(voucher_transactions.amount_paid) paid_amount, pv.vendor_id'))
-                                            ->groupByRaw('pv.vendor_id')
-                                            ->where(['pv.vendor_id' => $request->vendorId, 
-                                                    'ch.sub_school_id' => $this->subschid])->get();
+            ->join('chart_of_accounts as ch', 'ch.id', 'pv.chart_of_account_id')
+            ->select(DB::raw('SUM(voucher_transactions.amount_paid) paid_amount, pv.vendor_id'))
+            ->groupByRaw('pv.vendor_id')
+            ->where([
+                'pv.vendor_id' => $request->vendorId,
+                'ch.sub_school_id' => $this->subschid
+            ])->get();
 
         $data = [
             'totalAmount' => $total_amount,

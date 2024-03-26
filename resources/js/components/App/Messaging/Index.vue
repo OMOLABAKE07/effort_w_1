@@ -195,7 +195,7 @@ export default {
           .get(this.$route("messaging.sms.subscription"))
           .then((res) => {
               this.subscription = res.data;
-              this.unitBought = res.data[0].sms_units;
+              this.unitBought = res.data.length > 0 ? res.data[0].sms_units : 0;
           })
           .catch((err) => {
             swal("Error", "Unable to fetch SMS Subscription ", "error");

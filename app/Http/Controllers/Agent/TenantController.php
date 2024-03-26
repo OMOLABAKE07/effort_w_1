@@ -471,7 +471,7 @@ class TenantController extends Controller
         }
     }
 
-    public function fetchAllStudentsFromOgsera(Request $request)
+    public function fixUserImages(Request $request)
     {
 
         $tenant_id = $request->id;
@@ -479,110 +479,12 @@ class TenantController extends Controller
         $tent = Tenant::find($tenant_id);
 
         tenancy()->initialize($tent);
-        $school = School::where('sch_title', $request->id)->first();
+        
+        User::where('image', 'https://res.cloudinary.com/crownbirthltd/image/upload/v1597424758/psitywq3w0z4wzpojmp8.png')
+            ->update([
+                'image' => 'https://ik.imagekit.io/edx82gwzy/istockphoto-1332100919-612x612.jpg?updatedAt=1710424155848'
+            ]);
 
-        $sub_schools = SubSchool::where('school_id', $school->id)->get();
-        $wrong_classes = [];
-
-        foreach ($sub_schools as $sub_school) {
-
-            $bursary_pay_cat = BursaryPaymentCategory::where('code', 'new')->first();
-            $sess_term = getActiveTerm($sub_school->id);
-            $curriculum =  Curriculum::where('curname', 'Curriculum 1')->first();
-
-            $response = Http::withHeaders([
-                "access-control-allow-credentials" => "false",
-                "access-control-allow-headers" => "status,content-type,server,x-powered-by,access-control-allow-origin,date",
-                "access-control-allow-methods" => "GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE, PATCH",
-                "access-control-allow-origin" => "*",
-            ])
-                ->post('https://ogsera.ogunstate.gov.ng/api/edutams/registration/fetch', [
-                    'schoolCode' => tenant('school_code')
-                ]);
-            $api_response = $response->json();
-
-            if ($api_response && $api_response['status'] === true) {
-                try {
-                    foreach ($api_response['data'] as $key => $reg) {
-                        $string = $reg['class_school']['class_description'][0]['class_programme'][0]['classess'][0]['name'];
-                        $string = str_replace(' ', '', $string);
-                        $string2 = $reg['class_school']['class_description'][0]['class_programme'][0]['programme'][0]['prog_code'];
-
-                        if ($string2 == 'JS') {
-                            $new_code = 'JSS';
-                        } else if ($string2 == 'SS_SCIENCE') {
-                            $new_code = 'SSS_SCIENCE';
-                        } else if ($string2 == 'SS_HUMANITIES') {
-                            $new_code = 'SSS_HUMANITIES';
-                        } else if ($string2 == 'SS_BUSINESS') {
-                            $new_code = 'SSS_BUSINESS';
-                        } else if ($string2 == 'SS_TECHNOLOGY') {
-                            $new_code = 'SSS_TECHNOLOGY';
-                        } else if ($string2 == 'KG') {
-                            $new_code = 'NUR';
-                        } else if ($string2 == 'CRE') {
-                            $new_code = 'KG';
-                        } else {
-                            $new_code = $string2;
-                        }
-
-                        $class_descriptions = ClassDescription::join('program_class as pc', 'pc.id', 'class_descriptions.program_class_id')
-                            ->join('programmes as prog', 'prog.id', 'pc.program_id')
-                            ->join('classes as cls', 'cls.id', 'pc.class_id')
-                            ->select('class_descriptions.id', 'pc.program_id')
-                            ->where(['prog.prog_code' => $new_code, 'cls.class_name' => $string])
-                            ->first();
-                        if ($class_descriptions) {
-                            $post_data = array(
-                                'image' => $reg['user']['image'], 'address' => $reg['user']['address'],
-                                'lga_id' => $reg['user']['lga_id'], 'password' => bcrypt('12345')
-                            );
-
-                            $check_data = array(
-                                'fname' => $reg['user']['fname'], 'mname' => $reg['user']['mname'],
-                                'lname' => $reg['user']['lname'], 'sex' => $reg['user']['sex'], 'dob' => $reg['user']['dob']
-                            );
-
-                            DB::transaction(function () use ($check_data, $post_data, $reg, $sess_term, $class_descriptions, $bursary_pay_cat, $curriculum) {
-                                $user = User::firstOrCreate($check_data, $post_data);
-
-                                $student = Student::firstOrCreate(
-                                    [
-                                        'user_id' => $user->id,
-                                    ],
-                                    ['learner_id' => $reg['user']['userid']]
-                                );
-
-                                StudentRegistration::firstOrCreate(
-                                    [
-                                        'user_id' => $user->id,
-                                        'session_term_id' => $sess_term->id,
-                                        'programme_id' => $class_descriptions->program_id
-                                    ],
-                                    [
-                                        'study_mod_id' => 1,
-                                        'curriculum_id' => $curriculum->id,
-                                        'bursary_payment_category_id' => $bursary_pay_cat->id,
-                                        'class_description_id' => $class_descriptions->id,
-                                        'sync_status' => 'yes'
-                                    ]
-                                );
-                            });
-                        } else {
-                            $wrong_classes[] = [
-                                'fullname' => $reg['user']['lname'] . ' ' . $reg['user']['lname'] . ' ' . $reg['user']['mname'],
-                                'class' => $string,
-                                'programme' => $string2
-                            ];
-                        }
-                    }
-                } catch (\Throwable $th) {
-                    return $th->getMessage();
-                }
-            } else {
-                return response()->json(['An error occured. Please, try again'], 400);
-            }
-        }
-        return $wrong_classes;
+        return "User Images fixed for ".$tenant_id;
     }
 }

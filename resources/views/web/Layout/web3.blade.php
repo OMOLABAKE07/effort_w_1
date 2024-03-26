@@ -333,6 +333,9 @@
                                         us</a>
 
                                 </li>
+                                <li>
+                                    <a class="nav-link" style="color: white !important;" target="_blank" href="{{ asset('docs/Private_policy.pdf') }}">Data Privacy & Policy</a>
+                                </li>
 
                             </ul>
                         </div>
