@@ -586,6 +586,10 @@ Route::middleware([
             |--------------------------------------------------------------------------
             |
             */
+<<<<<<< HEAD
+=======
+
+>>>>>>> e6bb408 (modified route)
             Route::group(['prefix' => '/result'], function () {
                 Route::get('/', 'App\Result\ResultController@index')->name('result');
                 Route::get('/template-one', 'App\Result\Template\ResultTemplateController@student_template_one')->name('result.student_template_one');
@@ -662,6 +666,7 @@ Route::middleware([
                 Route::get('/admin/uploads/mypage', 'App\Result\Upload\ResultUploadController@my_page')->name('result.admin.upload.my_page');
 
                 Route::get('/result-message', 'App\Result\Upload\ResultUploadController@result_message');
+                Route::get('/result-message-index', 'App\Result\Upload\ResultUploadController@result_message_index');
 
                 //edit result routes
                 Route::get('/result-edit', 'App\Result\EditResultController@Tiles')->name('result.edit.tiles')->middleware('is_school_subscribed');
@@ -1804,7 +1809,10 @@ Route::middleware([
     //     Route::post('/auto_update', 'App\DataUpdateController@auto_update_from_ogsera')->name('data_update.auto_update');
     // })
 });
+<<<<<<< HEAD
 
 
 
 
+=======
+>>>>>>> e6bb408 (modified route)
