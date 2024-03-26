@@ -25,9 +25,9 @@ class BursaryController extends Controller
     {
         return Inertia::render('App/Bursary/PayInfo/Index');
     }
-    
+
     public function showSetup()
-    { 
+    {
         return Inertia::render('App/Bursary/BursarySetup/Index');
     }
 
@@ -50,22 +50,22 @@ class BursaryController extends Controller
         } else {
             $id = $id;
         }
-        
+
         return Inertia::render('App/Bursary/PayHistory/Index', ['id'=>$id,'type'=>$type ]);
     }
-    
+
     //function to render pay overview page
     public function payment_overview()
     {
         return Inertia::render('App/Bursary/PayOverview/Index');
     }
-    
+
     //function to render pay list page
     public function payment_list()
     {
         return Inertia::render('App/Bursary/PayList/Index');
     }
-    
+
     //function to render debtors list page
     public function debtor_list()
     {
@@ -91,20 +91,20 @@ class BursaryController extends Controller
      {
         return Inertia::render('App/Bursary/Settlements2/Index');
      }
-     
-    
+
+
     //function to render pay schedule page
     public function pay_schedule()
     {
         return Inertia::render('App/Bursary/PaySchedule/Index');
     }
-    
+
     //function to render edit payment page
     public function pay_edit()
     {
         return Inertia::render('App/Bursary/EditPay/Index');
     }
-    
+
     //function to render cash payment page
     public function pay_cash()
     {
@@ -122,26 +122,26 @@ class BursaryController extends Controller
         $total = 0;
 
 
-        
+
         $subschid = Cookie::get('current_sub_school');
-        $getTransaction = DB::table('bursary_payment_transactions')    
-                ->join('bursary_schedules', 'bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')          
+        $getTransaction = DB::table('bursary_payment_transactions')
+                ->join('bursary_schedules', 'bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
                 ->join('bursary_payment_names', 'bursary_payment_names.id', '=', 'bursary_schedules.bursary_payment_name_id')
                 ->where('bursary_schedules.sub_school_id', $subschid)
                 ->where('bursary_payment_transactions.orderid', $id)
                 ->where('bursary_payment_transactions.user_id', $user_id)
                 ->where('bursary_payment_transactions.status', 'APPROVED')
-                ->select('bursary_payment_transactions.*','bursary_payment_names.name','bursary_payment_names.id as pnid' )->latest()->get();  
+                ->select('bursary_payment_transactions.*','bursary_payment_names.name','bursary_payment_names.id as pnid' )->latest()->get();
 
         foreach ($getTransaction as $key => $tran) {
             $tran->invoiceno = $shortname->sub_sch_title .'-'. substr($tran->trans_date,0, 4) .'-'. substr($tran->orderid, -6);
             $total += intval($tran->amount_paid);
         }
-                
+
         $user = User::where('id', $user_id)->first();
         $sessionDetails = getSessionTermDetails($subschid, $stid);
 
-        return Inertia::render('App/Bursary/PayHistory/PrintReceipt', ['getTransaction' => $getTransaction, 
+        return Inertia::render('App/Bursary/PayHistory/PrintReceipt', ['getTransaction' => $getTransaction,
         'user' => $user, 'session' => $sessionDetails, 'total_paid' => $total]);
     }
 
@@ -154,23 +154,23 @@ class BursaryController extends Controller
         $total = 0;
         // $shortname = tenant('id');
 
-        
+
         $subschid = Cookie::get('current_sub_school');
-        $getTransaction = DB::table('bursary_payment_transactions')    
-                ->join('bursary_schedules', 'bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')          
+        $getTransaction = DB::table('bursary_payment_transactions')
+                ->join('bursary_schedules', 'bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
                 ->join('bursary_payment_names', 'bursary_payment_names.id', '=', 'bursary_schedules.bursary_payment_name_id')
                 ->where('bursary_schedules.sub_school_id', $subschid)
                 ->where('bursary_payment_transactions.user_id', $user_id)
                 ->where('bursary_payment_transactions.session_term_id', $stid)
                 ->where('bursary_payment_transactions.status', 'APPROVED')
-                ->select('bursary_payment_transactions.*','bursary_payment_names.name','bursary_payment_names.id as pnid' )->get();  
+                ->select('bursary_payment_transactions.*','bursary_payment_names.name','bursary_payment_names.id as pnid' )->get();
                 // ->latest()
-                 
+
         foreach ($getTransaction as $key => $tran) {
             $tran->invoiceno = $shortname->sub_sch_title .'-'. substr($tran->trans_date,0, 4).'-'. substr($tran->orderid, -5);
             $total += intval($tran->amount_paid);
         }
-        
+
         $user = User::where('id', $user_id)->first();
         $sessionDetails = getSessionTermDetails($subschid, $stid);
 
@@ -186,7 +186,7 @@ class BursaryController extends Controller
         return Inertia::render('App/Bursary/ManagePayCategory/Index');
     }
 
-    
+
     public function getAllOnlineTransactions() {
 
         $tenant_id = tenant('id');
@@ -201,7 +201,7 @@ class BursaryController extends Controller
             'page' => $page,
         ]);
 
-        $data = $response->body();  
+        $data = $response->body();
         return $data;
 
     }
@@ -214,7 +214,7 @@ class BursaryController extends Controller
         $gateway_merchant_id = $tenant->gateway_merchant_id;
         $page = request()->page;
 
-        
+
         $response = Http::get('https://test.creditpay.ng/api/settlements',[
             'api_token'=> '$2y$10$Q2d4tKpHORo0fX7z5ZTVCeNs5DhzZefHMTI2e602QEbfpbB8V8y',
             'merchant_id'=> $gateway_merchant_id,
@@ -226,5 +226,5 @@ class BursaryController extends Controller
 
         return $data;
     }
-    
+
 }

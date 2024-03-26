@@ -52,6 +52,13 @@ class ResultUploadController extends Controller
         return Inertia::render('App/Result/Uploads/Index');
     }
 
+
+    public function my_page()
+    {
+        // return 444;
+        return Inertia::render('App/Result/Uploads/ResultMessage/WhatsappMessage');
+    }
+
     //  function to get details of allocation for a subject teacher
     public function get_subject_teacher_allocation(Request $request)
     {
@@ -134,17 +141,17 @@ class ResultUploadController extends Controller
             $registered_count = DB::table('course_registration as cr')
                 ->join('student_registrations as sr', 'sr.id', '=', 'cr.student_reg_id')
                 ->where(['cr.subject_id' => $al->subject_id, 'sr.class_description_id' => $class_desc_id, 'cr.session_term_id' => $request->input('filters.sessTermId')])->count();
-            
+
             $registered_students = DB::table('course_registration as cr')
                 ->join('student_registrations as sr', 'sr.id', '=', 'cr.student_reg_id')
                 ->join('users as u', 'u.id', '=', 'cr.user_id')
                 ->leftJoin('results as res', function($q) use ($request) {
                     $q->on('res.course_reg_id', 'cr.id')
-                        ->where('res.session_term_id', $request->input('filters.sessTermId'));  
+                        ->where('res.session_term_id', $request->input('filters.sessTermId'));
                 })
-                ->select('cr.id as course_reg_id', 'u.id', 'u.fname', 'u.lname', 'u.mname', 
+                ->select('cr.id as course_reg_id', 'u.id', 'u.fname', 'u.lname', 'u.mname',
                     'u.user_id', 'u.sex', DB::raw('JSON_UNQUOTE(res.ca) as ca_details'), 'res.exam_score as examScores')
-                ->where(['cr.subject_id' => $al->subject_id, 'sr.class_description_id' => $class_desc_id, 
+                ->where(['cr.subject_id' => $al->subject_id, 'sr.class_description_id' => $class_desc_id,
                     'sr.session_term_id' => $request->input('filters.sessTermId')])
                 ->groupBy('cr.id')
                 ->orderBy('u.lname')->get();
@@ -1539,7 +1546,7 @@ class ResultUploadController extends Controller
         $sheet->setCellValue('C9', 'FULLNAME');              //  set cell C11 to non editable header (Fullname)
         $sheet->getColumnDimension('C')->setWidth(37);       //  set column width for column C
         $sheet->setCellValue('D9', 'SEX');              //  set cell C11 to non editable header (Fullname)
-        $sheet->getColumnDimension('D')->setWidth(15);       
+        $sheet->getColumnDimension('D')->setWidth(15);
 
         $cell_count = 0;
         for ($cell = 0; $cell <= $no_of_count; $cell++) {
@@ -3105,7 +3112,7 @@ class ResultUploadController extends Controller
         $result->ca_total = $allCa;
 
         $result->save();
-        
+
         return response()->json(['message' => 'Results saved successfully', 'data' => $result]);
     }
 
@@ -3113,9 +3120,9 @@ class ResultUploadController extends Controller
     // public function getStudentScores(Request $request)
     // {
     //     // dd($request->all());
-    //     $studentId = $request->input('student_id'); 
-    //     $resultId = $request->input('course_reg_id'); 
-    //     $sessionTermId = $request->input('sessTermId'); 
+    //     $studentId = $request->input('student_id');
+    //     $resultId = $request->input('course_reg_id');
+    //     $sessionTermId = $request->input('sessTermId');
 
     //     $result = Result::where('user_id', $studentId)
     //                     ->where('session_term_id', $sessionTermId)
