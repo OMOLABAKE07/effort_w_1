@@ -1806,7 +1806,3 @@ Route::middleware([
 
 
 
-
-
-
-Route::get('/newOne', 'App\BursaryController@classpayment_list');
