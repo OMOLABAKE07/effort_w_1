@@ -82,7 +82,7 @@
                                 <ul>
                                     <li v-for="(unsub_res, i) in unsyncedStudents" :key="i">
                                         <span><b class="text-danger">{{ unsub_res.lname }} {{ unsub_res.fname }} {{
-                                            unsub_res.mname }}</b></span>
+                unsub_res.mname }}</b></span>
                                         - <p class="mb-0"><b>Reason(s)</b></p>
                                         <ul>
                                             <li v-for="(reason, ind) in unsub_res.reason" :key="ind">
@@ -137,7 +137,7 @@
                             <!-- <ErrorModal :errors="studentErrors" v-if="modalVisible" @close="closeErrorModal" /> -->
                         </div>
                     </div>
-                    <div >
+                    <div>
                         <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
                         <table class="table table-sm table-striped table-bordered table-hover table-responsive-sm">
                             <thead>
@@ -165,7 +165,8 @@
                                                 <p style="margin-bottom: 2px !important">{{ reg_std.user_fname }}</p>
                                                 <p style="margin-bottom: 2px !important">{{ reg_std.user_lname }}</p>
                                                 <p style="font-size: 12px !important; margin-bottom: 1px !important">
-                                                    {{ reg_std.lname + " " + reg_std.fname + " " + reg_std.mname + " " }}
+                                                    {{ reg_std.lname + " " + reg_std.fname + " " + reg_std.mname + " "
+                                                    }}
                                                 </p>
                                                 <div class="text-bold badge  badge-danger">
                                                     {{ reg_std.user_id }}
@@ -179,23 +180,24 @@
 
                                         <td>
                                             <div class="mb-2 mr-2 badge badge-pill badge-success" :class="{
-                                                'badge-success': reg_std.name_verification_status == 'verified',
-                                                'badge-warning': reg_std.name_verification_status == 'pending',
-                                                'badge-danger': reg_std.name_verification_status == 'declined'
-                                            }">
+                'badge-success': reg_std.name_verification_status == 'verified',
+                'badge-warning': reg_std.name_verification_status == 'pending',
+                'badge-danger': reg_std.name_verification_status == 'declined'
+            }">
                                                 {{ reg_std.name_verification_status }}
                                             </div>
                                         </td>
                                         <td>
                                             <div class="mb-2 mr-2 badge badge-pill badge-success" :class="{
-                                                'badge-success': reg_std.lin_status == 'verified',
-                                                'badge-warning': reg_std.lin_status == 'pending',
-                                                'badge-danger': reg_std.lin_status == 'rejected'
-                                            }">
+                'badge-success': reg_std.lin_status == 'verified',
+                'badge-warning': reg_std.lin_status == 'pending',
+                'badge-danger': reg_std.lin_status == 'rejected'
+            }">
                                                 {{ reg_std.lin_status == 'pending' ? 'Awaiting Approval' :
-                                                    reg_std.lin_status }}
+                reg_std.lin_status }}
                                             </div>
-                                            <button v-if="reg_std.lin_status == 'rejected'" class="btn btn-alternate btn-sm"
+                                            <button v-if="reg_std.lin_status == 'rejected'"
+                                                class="btn btn-alternate btn-sm"
                                                 @click="setCurrent(reg_std); $bvModal.show('reject-reason')">
                                                 View Reason
                                             </button>
@@ -337,7 +339,7 @@ export default {
         searchData() {
             this.getStudentsStatus(this.filter)
         },
-        getStudentsStatus(filters = null, url= false) {
+        getStudentsStatus(filters = null, url = false) {
             this.loading = true
             let uri = url ? url : this.$route('ogsera.lin.get_student');
             axios.post(uri, { filters })
@@ -367,7 +369,7 @@ export default {
                 "address": obj.address,
                 "religion": obj.religion,
                 "api_uuid": obj.id,
-                "image": obj.image == 'https://res.cloudinary.com/crownbirthltd/image/upload/v1597424758/psitywq3w0z4wzpojmp8.png' ? null :
+                "image": obj.image == 'https://ik.imagekit.io/edx82gwzy/istockphoto-1332100919-612x612.jpg?updatedAt=1710424155848' ? null :
                     obj.base_img
             }));
             this.form.students = modifiedArray;
@@ -440,7 +442,7 @@ export default {
         }
 
     },
-    mounted () {
+    mounted() {
         this.getStudentsStatus()
         this.getSchoolCode()
     },

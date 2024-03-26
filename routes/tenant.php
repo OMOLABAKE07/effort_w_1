@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\App\BursaryController;
 use App\Http\Controllers\App\SessionTermController;
 use Carbon\Carbon;
 use App\Tenant\User;
@@ -456,6 +457,7 @@ Route::middleware([
             |
             */
             Route::group(['prefix' => '/bursary'], function () {
+
                 Route::get('/', 'App\BursaryController@bursary')->name('bursary')->middleware(['setup.stage']);
                 Route::get('/payment/info', 'App\BursaryController@payment_info')->name('bursary.payment.info')->middleware(['can:bursary.payfees.client', 'setup.stage', 'is_school_subscribed']);
                 Route::get('/setup', 'App\BursaryController@showSetup')->name('bursary.setup')->middleware(['can:bursary.setup', 'setup.stage', 'is_school_subscribed']);
@@ -464,6 +466,9 @@ Route::middleware([
                 // ->middleware(['can:bursary.payhistory.view', 'setup.stage'])
                 Route::get('/overview', 'App\BursaryController@payment_overview')->name('bursary.payment.overview')->middleware(['can:bursary.report.view', 'setup.stage', 'is_school_subscribed']);
                 Route::get('/payment/list', 'App\BursaryController@payment_list')->name('bursary.payment.list')->middleware(['can:bursary.paylist.view', 'setup.stage']);
+
+                Route::get('/payment/new-payment', 'App\BursaryController@new_payment')->name('bursary.new_payment.student_pay')->middleware(['can:bursary.new_payment.view', 'setup.stage']);
+
                 Route::get('/debtor/list', 'App\BursaryController@debtor_list')->name('bursary.debtor.list')->middleware(['can:bursary.debtorlist.view', 'setup.stage']);
                 Route::get('/payment/schedule', 'App\BursaryController@pay_schedule')->name('bursary.payment.schedule')->middleware(['can:bursary.payschedule.view', 'setup.stage', 'is_school_subscribed']);
                 Route::get('/payment/cash', 'App\BursaryController@pay_cash')->name('bursary.payment.cash')->middleware(['can:bursary.paycash.admin', 'setup.stage', 'is_school_subscribed']);
@@ -481,7 +486,10 @@ Route::middleware([
                 Route::get('/getAllTransaction', 'App\BursaryController@getAllOnlineTransactions')->name('bursary.get_all_online_transactions');
                 Route::get('/settlements', 'App\BursaryController@settlements')->name('bursary.settlements');
                 Route::get('/settlements2', 'App\BursaryController@settlements2')->name('bursary.settlements');
+
                 Route::get('/getAllSettlements', 'App\BursaryController@getAllSettlements')->name('bursary.get_all_settlements');
+                // Route::get('/class/payment/list', 'App\BursaryController@class_payment_list')->name('bursary.class.payment.list');
+
             });
             // end Busary Routes
 
@@ -585,7 +593,6 @@ Route::middleware([
                 Route::get('/template-six', 'App\Result\Template\ResultTemplateController@student_template_six')->name('result.student_template_six');
                 Route::get('/staff/broadsheet', 'App\Result\ResultController@viewStaffBroadSheet')->name('result.staff.broadsheet');
                 Route::post('/get/grades/', 'App\Result\Setup\ResultSettingsController@getGrade')->name('result.get.grade');
-
                 //consider result routes
                 Route::get('/admin/consider-result', 'App\Result\ConsiderResult\ConsiderResultController@view')->name('result.admin.consideration')->middleware('is_school_subscribed');
                 Route::post('/admin/consider-result/result/get', 'App\Result\ConsiderResult\ConsiderResultController@getResult')->name('result.admin.consideration.get');
@@ -654,6 +661,7 @@ Route::middleware([
                 Route::post('/admin/uploads/scoresheet/reverse_submit', 'App\Result\Upload\ResultUploadController@subject_teacher_reverse_submitted_scores')->name('result.admin.upload.scoresheet.reverse_submit');
                 Route::get('/admin/uploads/mypage', 'App\Result\Upload\ResultUploadController@my_page')->name('result.admin.upload.my_page');
 
+                Route::get('/result-message', 'App\Result\Upload\ResultUploadController@result_message');
 
                 //edit result routes
                 Route::get('/result-edit', 'App\Result\EditResultController@Tiles')->name('result.edit.tiles')->middleware('is_school_subscribed');

@@ -139,7 +139,7 @@ class StudentController extends Controller
             'mname' => $request->input('middleName'),
             'sex' => $request->input('sex'),
             'dob' => $request->input('birthDate'),
-            'image' => 'https://res.cloudinary.com/crownbirthltd/image/upload/v1597424758/psitywq3w0z4wzpojmp8.png',
+            'image' => 'https://ik.imagekit.io/edx82gwzy/istockphoto-1332100919-612x612.jpg?updatedAt=1710424155848',
             'address' => $request->input('address'),
             'lga_id' => ($request->input('lga_id')) ? $request->input('lga_id') : 565,
             'password' => bcrypt('12345'),
@@ -156,6 +156,8 @@ class StudentController extends Controller
         if ($request->filled('phone')) {
             $post_data['phone'] = $request->input('phone');
         }
+
+        DB::beginTransaction();
         // store newly created student record into database
         $created_user = User::create($post_data);
 
@@ -195,6 +197,8 @@ class StudentController extends Controller
                 'bursary_payment_category_id' => $paycategory->id,
             ]);
 
+            DB::commit();
+            
             activity()
                 ->performedOn($created_user)
                 ->withProperties([
