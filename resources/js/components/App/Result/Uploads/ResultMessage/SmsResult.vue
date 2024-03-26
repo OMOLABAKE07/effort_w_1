@@ -327,13 +327,10 @@
               <div class="card p-5 fw-bold card-border">
                 <h6><b>Dear Parent,</b></h6>
                 <p class="mt-3">
-                  <b
-                    ><span>First Name,</span> Result for 1st Term 2023/2024
-                    Session is ready.</b
-                  >
+                  <b>Result for 1st Term 2023/2024 Session is ready.</b>
                 </p>
                 <p class="mt-3 font-weight-bold">
-                  <b><strong>Click Here:</strong></b>
+                  <b><strong>View Here:</strong></b>
                 </p>
                 <a class="text-success text-decoration-underline">
                   https//ademolabadmus-result-jss2.potters-college.net</a

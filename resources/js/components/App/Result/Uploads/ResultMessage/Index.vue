@@ -33,7 +33,6 @@
             @onClick="handleClick"
           />
         </div>
-
         <div class="col-md-12" v-if="currentTab === 'tab1'">
           <div class="main-card mb-4 card">
             <VueElementLoading
@@ -42,15 +41,48 @@
               color="var(--primary)"
             />
             <div class="card-header">
-              <i class="header-icon pe-7s-tools icon-gradient bg-plum-plate"></i
-              >Send Result By SMS &nbsp;
+              <i
+                class="header-icon pe-7s-display1 icon-gradient bg-plum-plate"
+              ></i
+              >WhatsApp &nbsp;
               <b-badge href="#" variant="info" id="classManager" pill
                 ><i class="fa fa-question" aria-hidden="true"></i
               ></b-badge>
               <b-popover
                 :target="'classManager'"
                 :placement="'right'"
-                title="Send Result By SMS"
+                title="WhatsApp"
+                triggers="hover focus"
+                :content="'Here allow you to choose your own preference of result layout by clicking it.'"
+              >
+              </b-popover>
+            </div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-12">
+                  <ResultByWhatApp />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-12" v-if="currentTab === 'tab2'">
+          <div class="main-card mb-4 card">
+            <VueElementLoading
+              :active="loading"
+              spinner="line-scale"
+              color="var(--primary)"
+            />
+            <div class="card-header">
+              <i class="header-icon pe-7s-tools icon-gradient bg-plum-plate"></i
+              >SMS &nbsp;
+              <b-badge href="#" variant="info" id="classManager" pill
+                ><i class="fa fa-question" aria-hidden="true"></i
+              ></b-badge>
+              <b-popover
+                :target="'classManager'"
+                :placement="'right'"
+                title="SMS"
                 triggers="hover focus"
                 :content="'Set the score range with the appropriate grade and remarks.Kindly note that whatever is set here is what will appear on the students result.'"
               >
@@ -66,40 +98,6 @@
           </div>
         </div>
 
-        <div class="col-md-12" v-if="currentTab === 'tab2'">
-          <div class="main-card mb-4 card">
-            <VueElementLoading
-              :active="loading"
-              spinner="line-scale"
-              color="var(--primary)"
-            />
-            <div class="card-header">
-              <i
-                class="header-icon pe-7s-display1 icon-gradient bg-plum-plate"
-              ></i
-              >Send Result By WhatsApp &nbsp;
-              <b-badge href="#" variant="info" id="classManager" pill
-                ><i class="fa fa-question" aria-hidden="true"></i
-              ></b-badge>
-              <b-popover
-                :target="'classManager'"
-                :placement="'right'"
-                title="Send Result By WhatsApp"
-                triggers="hover focus"
-                :content="'Here allow you to choose your own preference of result layout by clicking it.'"
-              >
-              </b-popover>
-            </div>
-            <div class="card-body">
-              <div class="row">
-                <div class="col-md-12">
-                  <ResultByWhatApp />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
         <div class="col-md-12" v-if="currentTab === 'tab3'">
           <div class="main-card mb-4 card">
             <VueElementLoading
@@ -109,14 +107,14 @@
             />
             <div class="card-header">
               <i class="header-icon pe-7s-check icon-gradient bg-plum-plate"></i
-              >Send Result By Mail &nbsp;
+              >Mail &nbsp;
               <b-badge href="#" variant="info" id="classManager" pill
                 ><i class="fa fa-question" aria-hidden="true"></i
               ></b-badge>
               <b-popover
                 :target="'classManager'"
                 :placement="'right'"
-                title="Send Result By Mail"
+                title="Mail"
                 triggers="hover focus"
                 :content="'Here allow you to set standard for Exam & CA score by clicking on the action button and follow the procedure appropriately.'"
               >
@@ -166,20 +164,17 @@ import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 library.add(faTrashAlt, faCheck, faAngleDown, faAngleUp, faTh, faCalendarAlt);
 const TABS = [
   {
-    title:
-      '<i class="badge badge-pill badge-primary">1</i>  SEND RESULT BY SMS',
+    title: '<i class="badge badge-pill badge-primary">1</i> WHATSAPP  ',
     value: "tab1",
     disabled: false,
   },
   {
-    title:
-      '<i class="badge badge-pill badge-primary">2</i> SEND RESULT BY WHATSAPP ',
+    title: '<i class="badge badge-pill badge-primary">2</i> SMS ',
     value: "tab2",
     disabled: false,
   },
   {
-    title:
-      '<i class="badge badge-pill badge-primary">3</i> SEND RESULT BY MAIL',
+    title: '<i class="badge badge-pill badge-primary">3</i> MAIL',
     value: "tab3",
     disabled: false,
   },
