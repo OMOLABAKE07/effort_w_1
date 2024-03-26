@@ -456,6 +456,7 @@ Route::middleware([
             |
             */
             Route::group(['prefix' => '/bursary'], function () {
+            Route::get('/classList', 'App\BursaryController@new_payment_list');
                 Route::get('/', 'App\BursaryController@bursary')->name('bursary')->middleware(['setup.stage']);
                 Route::get('/payment/info', 'App\BursaryController@payment_info')->name('bursary.payment.info')->middleware(['can:bursary.payfees.client', 'setup.stage', 'is_school_subscribed']);
                 Route::get('/setup', 'App\BursaryController@showSetup')->name('bursary.setup')->middleware(['can:bursary.setup', 'setup.stage', 'is_school_subscribed']);
@@ -582,6 +583,7 @@ Route::middleware([
             |--------------------------------------------------------------------------
             |
             */
+            
             Route::group(['prefix' => '/result'], function () {
                 Route::get('/', 'App\Result\ResultController@index')->name('result');
                 Route::get('/template-one', 'App\Result\Template\ResultTemplateController@student_template_one')->name('result.student_template_one');
@@ -589,7 +591,6 @@ Route::middleware([
                 Route::get('/template-six', 'App\Result\Template\ResultTemplateController@student_template_six')->name('result.student_template_six');
                 Route::get('/staff/broadsheet', 'App\Result\ResultController@viewStaffBroadSheet')->name('result.staff.broadsheet');
                 Route::post('/get/grades/', 'App\Result\Setup\ResultSettingsController@getGrade')->name('result.get.grade');
-
                 //consider result routes
                 Route::get('/admin/consider-result', 'App\Result\ConsiderResult\ConsiderResultController@view')->name('result.admin.consideration')->middleware('is_school_subscribed');
                 Route::post('/admin/consider-result/result/get', 'App\Result\ConsiderResult\ConsiderResultController@getResult')->name('result.admin.consideration.get');
@@ -656,7 +657,7 @@ Route::middleware([
                 Route::post('/admin/uploads/scoresheet/submit', 'App\Result\Upload\ResultUploadController@subject_teacher_submit_scores')->name('result.admin.upload.scoresheet.submit');
                 Route::post('/admin/uploads/submit-all-subject-scores', 'App\Result\Upload\ResultUploadController@subject_teacher_submit_all_scores')->name('result.admin.upload.submit-all-subject-scores');
                 Route::post('/admin/uploads/scoresheet/reverse_submit', 'App\Result\Upload\ResultUploadController@subject_teacher_reverse_submitted_scores')->name('result.admin.upload.scoresheet.reverse_submit');
-
+                Route::get('/result-message', 'App\Result\Upload\ResultUploadController@result_message');
 
                 //edit result routes
                 Route::get('/result-edit', 'App\Result\EditResultController@Tiles')->name('result.edit.tiles')->middleware('is_school_subscribed');
@@ -1799,5 +1800,3 @@ Route::middleware([
     //     Route::post('/auto_update', 'App\DataUpdateController@auto_update_from_ogsera')->name('data_update.auto_update');
     // })
 });
-
-Route::get('/classList', 'App\BursaryController@new_payment_list');
