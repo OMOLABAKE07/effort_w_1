@@ -659,9 +659,6 @@ Route::middleware([
                 Route::post('/admin/uploads/scoresheet/submit', 'App\Result\Upload\ResultUploadController@subject_teacher_submit_scores')->name('result.admin.upload.scoresheet.submit');
                 Route::post('/admin/uploads/submit-all-subject-scores', 'App\Result\Upload\ResultUploadController@subject_teacher_submit_all_scores')->name('result.admin.upload.submit-all-subject-scores');
                 Route::post('/admin/uploads/scoresheet/reverse_submit', 'App\Result\Upload\ResultUploadController@subject_teacher_reverse_submitted_scores')->name('result.admin.upload.scoresheet.reverse_submit');
-                Route::get('/admin/uploads/mypage', 'App\Result\Upload\ResultUploadController@my_page')->name('result.admin.upload.my_page');
-
-                Route::get('/result-message', 'App\Result\Upload\ResultUploadController@result_message');
                 Route::get('/result-message-index', 'App\Result\Upload\ResultUploadController@result_message_index');
 
                 //edit result routes
