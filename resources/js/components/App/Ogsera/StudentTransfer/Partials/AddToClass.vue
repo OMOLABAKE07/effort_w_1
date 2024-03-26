@@ -251,16 +251,12 @@ export default {
                     this.closeMe()
                 })
                 .catch((err) => {
-
-                    if (err.response.data.message) {
-                        swal("Error", err.response.data.message, "error");
-                        this.closeMe()
-                    }
-                    else {
-                        swal("Error", this.getMessage('failedMessage'), "error");
-                    }
-
+                    this.loading = false;
+                    toastr.error("Unable to Add Student To Class");
                 })
+                .finally(() => {
+                    this.regLoading = false;
+                });
         },
 
         // function to be called on mounting the component
