@@ -1,0 +1,369 @@
+<template>
+  <div>
+    <!-- the first card  -->
+    <div class="alert alert-warning" role="alert">
+      <span class="badge badge-info"><i class="bi bi-telegram"></i></span>
+      <span class="mr-2"
+        >Here you will be able to send your Student Result via
+        <strong class="text-sm">MAIL, SMS & PARENT WHATSAPP</strong></span
+      >
+    </div>
+
+
+    <div class="shadow-sm p-2">
+      <div
+          class="row mb-0"
+          style="border-bottom: 1px solid #dddddd !important"
+        >
+          <div class="col-md-6 ">
+            <div class="card mb-3 widget-content TotalBg" style="height: 80px">
+              <div class="widget-content-wrapper">
+                <div class="widget-content-left">
+                  <div class="widget-heading text-dark font-weight"><strong>Total</strong></div>
+                  <div class="widget-subheading text-dark">Result Sent by WhatsApp</div>
+                </div>
+                <div class="widget-content-right">
+                  <div class="widget-numbers text-dark">
+                    <strong> 300 </strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 ">
+            <div class="card mb-3 widget-content TotalBg" style="height: 80px">
+              <div class="widget-content-wrapper">
+                <div class="widget-content-left">
+                  <div class="widget-heading"><strong>Total</strong></div>
+                  <div class="widget-subheading">Result Sent by WhatsApp</div>
+                </div>
+                <div class="widget-content-right">
+                  <div class="widget-numbers text-dark">
+                    <strong> 300 </strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+    </div>
+
+    <!-- another card body -->
+
+    <div class="card">
+      <div class="card-body">
+        <div class="row mb-3">
+          <div data-v-d1e39166="" class="col-md-4 mb-3">
+            <div data-v-d1e39166="" class="input-group">
+              <div data-v-d1e39166="" class="input-group-prepend">
+                <span data-v-d1e39166="" class="input-group-text"
+                  >Session-Term</span
+                >
+              </div>
+              <select data-v-d1e39166="" class="form-control custom-select">
+                <option data-v-d1e39166="" value="">-- Select Term --</option>
+                <option data-v-d1e39166="" value="6">
+                  2022/2023 - First Term
+                </option>
+                <option data-v-d1e39166="" value="7">
+                  2021/2022 - Third Term
+                </option>
+                <option data-v-d1e39166="" value="5">
+                  2021/2022 - Second Term
+                </option>
+                <option data-v-d1e39166="" value="4">
+                  2021/2022 - First Term
+                </option>
+                <option data-v-d1e39166="" value="3">
+                  2020/2021 - Third Term
+                </option>
+                <option data-v-d1e39166="" value="2">
+                  2020/2021 - Second Term
+                </option>
+                <option data-v-d1e39166="" value="1">
+                  2020/2021 - First Term
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <div data-v-d1e39166="" class="col-md-4 mb-3">
+            <div data-v-d1e39166="" class="input-group">
+              <div data-v-d1e39166="" class="input-group-prepend">
+                <span data-v-d1e39166="" class="input-group-text"
+                  >School Division</span
+                >
+              </div>
+              <select data-v-d1e39166="" class="form-control custom-select">
+                <option data-v-d1e39166="" value="">
+                  -- Select Programme --
+                </option>
+                <option data-v-d1e39166="" value="1">Junior Secondary</option>
+                <option data-v-d1e39166="" value="2">
+                  Senior Secondary Science
+                </option>
+                <option data-v-d1e39166="" value="3">
+                  Senior Secondary Humanities
+                </option>
+                <option data-v-d1e39166="" value="4">
+                  Senior Secondary Business
+                </option>
+                <option data-v-d1e39166="" value="5">
+                  Senior Secondary Technology
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <div data-v-d1e39166="" class="col-md-4 mb-2">
+            <div data-v-d1e39166="" class="input-group">
+              <div data-v-d1e39166="" class="input-group-prepend">
+                <span data-v-d1e39166="" class="input-group-text">Class</span>
+              </div>
+              <select data-v-d1e39166="" class="form-control custom-select">
+                <option data-v-d1e39166="" value="">-- Select Class --</option>
+              </select>
+            </div>
+          </div>
+          <div data-v-d1e39166="" class="col-md-4 mb-3">
+            <div data-v-d1e39166="" class="input-group">
+              <div data-v-d1e39166="" class="input-group-append">
+                <span data-v-d1e39166="" class="input-group-text">Student</span>
+              </div>
+              <input
+                data-v-d1e39166=""
+                type="text"
+                placeholder="Name or User ID"
+                class="form-control"
+              />
+            </div>
+          </div>
+          <div data-v-d1e39166="" class="col-md-6 ml-auto">
+            <button data-v-d1e39166="" class="btn btnFetch text-white float-right">
+              Fetch Parent WhatsApp
+            </button>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+
+    <!-- third main card -->
+
+    <div class="card mt-3">
+        <div class="card-body">
+
+            <div class="row">
+
+              <div class="col-md-7">
+                  <div class="card">
+                      <table
+                          class="table table-striped table-sm table-bordered table-hover table-responsive-sm text-left align-middle"
+                        >
+                          <VueElementLoading
+                            :active="loading"
+                            spinner="line-scale"
+                            color="var(--primary)"
+                          />
+                          <thead>
+                            <tr class="text-left">
+                              <th>#</th>
+                              <th>Student Name</th>
+                              <th>Parent Line</th>
+                              <th>status</th>
+                              <th>Action</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr class="text-left font-weight-bolder">
+                              <td>1</td>
+                              <td class="font-weight-bold">
+                                Akindeyin Isiaka<br />
+                                FUNMC/212
+                              </td>
+                              <td>08144034567</td>
+                              <td>
+                                <div class="badge badge-pill badge-success">Sent</div>
+                              </td>
+                              <td><i class="fa fa-th" aria-hidden="true"></i></td>
+                            </tr>
+                            <tr class="text-left font-weight-bolder">
+                              <td>2</td>
+                              <td class="font-weight-bold">
+                                Ademilade Feyi<br />
+                                FUNMC/213
+                              </td>
+                              <td>08144034567</td>
+                              <td>
+                                <div class="badge badge-pill badge-success">Sent</div>
+                              </td>
+                              <td><i class="fa fa-th" aria-hidden="true"></i></td>
+                            </tr>
+                            <tr class="text-left font-weight-bolder">
+                              <td>3</td>
+                              <td class="font-weight-bold">
+                                Alabi Joseph<br />
+                                FUNMC/214
+                              </td>
+                              <td>08144034567</td>
+                              <td>
+                                <div class="badge badge-pill badge-success">Sent</div>
+                              </td>
+                              <td><i class="fa fa-th" aria-hidden="true"></i></td>
+                            </tr>
+                            <tr class="text-left font-weight-bolder">
+                              <td>4</td>
+                              <td>
+                                lamidi John<br />
+                                FUNMC/215
+                              </td>
+                              <td>08144034567</td>
+                              <td>
+                                <div class="badge badge-pill badge-warning">Pending</div>
+                              </td>
+                              <td><i class="fa fa-th" aria-hidden="true"></i></td>
+                            </tr>
+                            <tr class="text-left font-weight-bolder">
+                              <td>5</td>
+                              <td class="font-weight-bold">
+                                Adesare Adegbagi<br />
+                                FUNMC/202
+                              </td>
+                              <td>08144034567</td>
+                              <td>
+                                <div class="badge badge-pill badge-warning">Pending</div>
+                              </td>
+                              <td><i class="fa fa-th" aria-hidden="true"></i></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                  </div>
+              </div>
+
+              <div class="col-md-5 ">
+                <div class="card contentPage">
+                  <p class="dearParent pb-5">
+                    <span
+                      >Dear Parent
+                      <br />
+                      <b>(Adebayo Seun)</b> Result For First Term 2023/2024 Acadeic
+                      Session
+                      <br />
+                      <b>Download Result Here</b>
+                      <br />
+                      <a href="#"
+                        >http//ademolabadmus-Result-jss2-potter-college.net</a
+                      >
+                      <br />
+                      You can login to the School Portal to download your Child Result
+                      <br />
+                      Regards
+                      <br />
+                      Portal'S Modell College</span
+                    >
+                  </p>
+                </div>
+                <button data-v-d1e39166="" class="btn btn-success mt-2 float-right"  style="background-color: #157324;">
+                    <b>Send Result</b>
+                  </button>
+              </div>
+            </div>
+        </div>
+    </div>
+  </div>
+</template>
+
+  <script>
+import Main from "@/AppLayouts/Wrappers/baseLayout";
+import PageTitle from "@/AppLayouts/Components/PageTitle";
+import VuePerfectScrollbar from "vue-perfect-scrollbar";
+import VueElementLoading from "vue-element-loading";
+import Slick from "vue-slick";
+import Spinner from "vue-spinkit";
+import Trend from "vuetrend";
+import { library } from "@fortawesome/fontawesome-svg-core";
+import {
+  faTrashAlt,
+  faCheck,
+  faCalendarAlt,
+  faAngleDown,
+  faAngleUp,
+  faTh,
+} from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
+
+library.add(faTrashAlt, faCheck, faAngleDown, faAngleUp, faTh, faCalendarAlt);
+export default {
+  props: {},
+  components: {
+    PageTitle,
+    VuePerfectScrollbar,
+    VueElementLoading,
+    Slick,
+    "font-awesome-icon": FontAwesomeIcon,
+    trend: Trend,
+    Spinner,
+  },
+  layout: (h, page) => h(Main, [page]),
+  data() {
+    return {
+      heading: "Payment List",
+      subheading: "Manage Payment List",
+      icon: "header-icon pe-7s-piggy icon-gradient bg-tempting-azure",
+      slickOptions2: {
+        slidesToShow: 1,
+        dots: true,
+      },
+    };
+  },
+};
+</script>
+
+  <style scoped>
+.box {
+  padding: 10px;
+  text-align: center;
+  background: white;
+  border-radius: 7px;
+  transition: all 0.5s linear;
+}
+
+.box:hover {
+  padding: 12px;
+  background: #fff5f5;
+}
+
+th {
+  height: 60px;
+  vertical-align: center;
+}
+
+.TotalBg {
+  background-color: #fff5f5;
+}
+
+
+.dearParent {
+  line-height: 2;
+  padding-left: 25px;
+  padding-top: 15px;
+}
+
+.contentPage{
+    border: 1px solid green;
+}
+
+.widget-numbers{
+    font-size: 45px;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+
+}
+
+.btnFetch{
+    background-color: #157324;
+}
+</style>
+

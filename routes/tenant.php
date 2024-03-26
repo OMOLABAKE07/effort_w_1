@@ -586,7 +586,6 @@ Route::middleware([
             |--------------------------------------------------------------------------
             |
             */
-            
             Route::group(['prefix' => '/result'], function () {
                 Route::get('/', 'App\Result\ResultController@index')->name('result');
                 Route::get('/template-one', 'App\Result\Template\ResultTemplateController@student_template_one')->name('result.student_template_one');
@@ -660,6 +659,8 @@ Route::middleware([
                 Route::post('/admin/uploads/scoresheet/submit', 'App\Result\Upload\ResultUploadController@subject_teacher_submit_scores')->name('result.admin.upload.scoresheet.submit');
                 Route::post('/admin/uploads/submit-all-subject-scores', 'App\Result\Upload\ResultUploadController@subject_teacher_submit_all_scores')->name('result.admin.upload.submit-all-subject-scores');
                 Route::post('/admin/uploads/scoresheet/reverse_submit', 'App\Result\Upload\ResultUploadController@subject_teacher_reverse_submitted_scores')->name('result.admin.upload.scoresheet.reverse_submit');
+                Route::get('/admin/uploads/mypage', 'App\Result\Upload\ResultUploadController@my_page')->name('result.admin.upload.my_page');
+
                 Route::get('/result-message', 'App\Result\Upload\ResultUploadController@result_message');
 
                 //edit result routes
@@ -1028,7 +1029,7 @@ Route::middleware([
                 Route::post('/get/payment-list', 'App\Bursary\BursaryReportController@paymentList')->name('bursary.get.payment-list');
                 Route::post('/get/payment-list/excel', 'App\Bursary\BursaryReportController@paymentListExcel')->name('bursary.get.payment-list.excel');
                 Route::post('/get/class-payment-list', 'App\Bursary\BursaryReportController@classPaymentList')->name('bursary.get.class-pay-list');
-                
+
                 //Bursary Report
                 Route::post('/get/debtor-list', 'App\Bursary\BursaryReportController@debtorList')->name('bursary.get.debtor-list')->middleware(['can:bursary.debtorlist.view']);
                 Route::get('/get/paymentnamereport', 'App\Bursary\BursaryReportController@getReportPayName')->name('bursary.get.payname.report')->middleware(['can:bursary.report.view']);
@@ -1803,4 +1804,7 @@ Route::middleware([
     //     Route::post('/auto_update', 'App\DataUpdateController@auto_update_from_ogsera')->name('data_update.auto_update');
     // })
 });
+
+
+
 
