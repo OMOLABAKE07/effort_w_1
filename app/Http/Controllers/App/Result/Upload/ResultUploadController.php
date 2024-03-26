@@ -158,7 +158,6 @@ class ResultUploadController extends Controller
                 ->leftJoin('results as res', function ($q) use ($request) {
                     $q->on('res.course_reg_id', 'cr.id')
                         ->where('res.session_term_id', $request->input('filters.sessTermId'));
-                        ->where('res.session_term_id', $request->input('filters.sessTermId'));
                 })
                 ->select(
                     'cr.id as course_reg_id',
@@ -175,10 +174,21 @@ class ResultUploadController extends Controller
                     'cr.subject_id' => $al->subject_id, 'sr.class_description_id' => $class_desc_id,
                     'sr.session_term_id' => $request->input('filters.sessTermId')
                 ])
-                ->select('cr.id as course_reg_id', 'u.id', 'u.fname', 'u.lname', 'u.mname',
-                    'u.user_id', 'u.sex', DB::raw('JSON_UNQUOTE(res.ca) as ca_details'), 'res.exam_score as examScores')
-                ->where(['cr.subject_id' => $al->subject_id, 'sr.class_description_id' => $class_desc_id,
-                    'sr.session_term_id' => $request->input('filters.sessTermId')])
+                ->select(
+                    'cr.id as course_reg_id',
+                    'u.id',
+                    'u.fname',
+                    'u.lname',
+                    'u.mname',
+                    'u.user_id',
+                    'u.sex',
+                    DB::raw('JSON_UNQUOTE(res.ca) as ca_details'),
+                    'res.exam_score as examScores'
+                )
+                ->where([
+                    'cr.subject_id' => $al->subject_id, 'sr.class_description_id' => $class_desc_id,
+                    'sr.session_term_id' => $request->input('filters.sessTermId')
+                ])
                 ->groupBy('cr.id')
                 ->orderBy('u.lname')->get();
 
