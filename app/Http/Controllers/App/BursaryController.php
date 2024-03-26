@@ -78,6 +78,11 @@ class BursaryController extends Controller
         return Inertia::render('App/Bursary/NewPaymentList/Index');
     }
     
+    //function to render pay list page
+    public function classpayment_list()
+    {
+        return Inertia::render('App/Bursary/NewPayList/index');
+    }
     //function to render debtors list page
     public function debtor_list()
     {
