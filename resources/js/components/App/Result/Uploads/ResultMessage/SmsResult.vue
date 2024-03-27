@@ -111,7 +111,6 @@
                   <select
                     class="form-control custom-select"
                     v-model="filter.sessTermId"
-                    @change="getSubjectTeacherAllocation()"
                   >
                     <option value="">-- Select Term --</option>
                     <option
@@ -137,10 +136,7 @@
                   <select
                     class="form-control custom-select"
                     v-model="filter.progId"
-                    @change="
-                      getClasses();
-                      searchSubjectAllocation();
-                    "
+                    @change="getClasses()"
                   >
                     <option value="">-- Select Programme --</option>
                     <option
@@ -168,10 +164,6 @@
                   <select
                     class="form-control custom-select"
                     v-model="filter.classDescId"
-                    @change="
-                      getSubject();
-                      searchSubjectAllocation();
-                    "
                   >
                     <option value="">-- Select Class --</option>
                     <option
@@ -196,306 +188,133 @@
                     type="text"
                     placeholder="Name or User ID"
                     class="form-control"
+                    v-model="filter.search"
+                    @keyup="FetchSmsData()"
                   />
                 </div>
               </div>
-              <div class="col-md-6 text-center">
-                <button class="btn btn-success">Fetch Parent Number</button>
+              <div
+                class="col-md-6 text-center"
+                v-if="filter.classDescId && filter.progId && filter.sessTermId"
+              >
+                <button
+                  class="btn btn-success"
+                  type="button"
+                  @click="populate()"
+                >
+                  Fetch Parent Number
+                </button>
               </div>
             </div>
           </div>
         </div>
-        <div class="card">
-          <div class="row p-3 d-flex justify-content-between">
+        <div class="card px-3">
+          <div
+            class="row p-3 d-flex justify-content-between"
+            v-if="smsDataload"
+          >
             <div class="col-sm-12 col-md-6 col-xl-6 col-lg-6">
               <div class="card-hover-shadow mb-3 card">
                 <div class="card-body">
-                  <table
-                    class="table table-striped table-sm table-bordered table-hover table-responsive-sm"
-                  >
-                    <VueElementLoading
-                      :active="loading"
-                      spinner="line-scale"
-                      color="var(--primary)"
-                    />
-                    <thead>
-                      <tr class="text-left">
-                        <th>#</th>
-                        <th>Student Name</th>
-                        <th>Parent Line</th>
-                        <th>status</th>
-                        <th>Action</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr class="font-weight-bolder">
-                        <td>1</td>
-                        <td class="font-weight-bold">
-                          <strong>Akindeyin Isiaka</strong><br />
-                          FUNMC/212
-                        </td>
-                        <td class="text-center">08144034567</td>
-                        <td class="text-center">
-                          <div
-                            class="badge badge-pill badge-success text-center"
-                          >
-                            Sent
-                          </div>
-                        </td>
-                        <td class="text-center">
-                          <div
-                            class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                          >
-                            <b-dropdown
-                              toggle-class="btn-icon btn-icon-only"
-                              variant="link"
-                              right
+                  <div class="scroll-area-lg">
+                    <table
+                      class="table table-striped table-sm table-bordered table-hover table-responsive-sm"
+                    >
+                      <VueElementLoading
+                        :active="loading"
+                        spinner="line-scale"
+                        color="var(--primary)"
+                      />
+                      <thead>
+                        <tr class="text-left">
+                          <th>#</th>
+                          <th>Student Name</th>
+                          <th>Parent Line</th>
+                          <th>status</th>
+                          <th>Action</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr v-for="(user, index) in smsData" :key="index">
+                          <td>{{ index + 1 }}</td>
+                          <td>
+                            <strong>{{
+                              user.lname + " " + user.fname + " " + user.mname
+                            }}</strong
+                            ><br />
+                            <span>
+                              {{ user.user_id }}
+                            </span>
+                          </td>
+                          <td class="text-center">
+                            {{ user.res_msg_phone_number }}
+                          </td>
+                          <td>
+                            <span
+                              class="badge"
+                              :class="{
+                                'badge-danger':
+                                  user.res_msg_status == 'pending',
+                                'badge-success': user.res_msg_status == 'sent',
+                              }"
                             >
-                              <span slot="button-content">
-                                <font-awesome-icon icon="th" />
-                              </span>
-                              <div>
-                                <button
-                                  type="button"
-                                  tabindex="0"
-                                  class="dropdown-item"
-                                >
-                                  <i
-                                    class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                                  ></i>
-                                  <span>Edit </span>
-                                </button>
-                              </div>
-                              <div>
-                                <button
-                                  type="button"
-                                  tabindex="0"
-                                  class="dropdown-item"
-                                >
-                                  <i
-                                    class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                                  ></i>
-                                  <span>Remove</span>
-                                </button>
-                              </div>
-                            </b-dropdown>
-                          </div>
-                        </td>
-                      </tr>
-                      <tr class="font-weight-bolder">
-                        <td>2</td>
-                        <td class="font-weight-bold">
-                          <strong>Ademilade Feyi</strong><br />
-                          FUNMC/213
-                        </td>
-                        <td class="text-center">08144034567</td>
-                        <td class="text-center">
-                          <div
-                            class="badge badge-pill badge-success text-center"
-                          >
-                            Sent
-                          </div>
-                        </td>
-                        <td class="text-center">
-                          <div
-                            class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                          >
-                            <b-dropdown
-                              toggle-class="btn-icon btn-icon-only"
-                              variant="link"
-                              right
+                              {{ user.res_msg_status }}
+                            </span>
+                          </td>
+                          <td class="text-center">
+                            <div
+                              class="btn-actions-pane-right text-capitalize actions-icon-btn"
                             >
-                              <span slot="button-content">
-                                <font-awesome-icon icon="th" />
-                              </span>
-                              <div>
-                                <button
-                                  type="button"
-                                  tabindex="0"
-                                  class="dropdown-item"
-                                >
-                                  <i
-                                    class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                                  ></i>
-                                  <span>Edit </span>
-                                </button>
-                              </div>
-                              <div>
-                                <button
-                                  type="button"
-                                  tabindex="0"
-                                  class="dropdown-item"
-                                >
-                                  <i
-                                    class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                                  ></i>
-                                  <span>Remove</span>
-                                </button>
-                              </div>
-                            </b-dropdown>
-                          </div>
-                        </td>
-                      </tr>
-                      <tr class="font-weight-bolder">
-                        <td>3</td>
-                        <td class="font-weight-bold">
-                          <strong>Alabi Joseph</strong><br />
-                          FUNMC/214
-                        </td>
-                        <td class="text-center">08144034567</td>
-                        <td class="text-center">
-                          <div
-                            class="badge badge-pill badge-success text-center"
-                          >
-                            Sent
-                          </div>
-                        </td>
-                        <td class="text-center">
-                          <div
-                            class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                          >
-                            <b-dropdown
-                              toggle-class="btn-icon btn-icon-only"
-                              variant="link"
-                              right
-                            >
-                              <span slot="button-content">
-                                <font-awesome-icon icon="th" />
-                              </span>
-                              <div>
-                                <button
-                                  type="button"
-                                  tabindex="0"
-                                  class="dropdown-item"
-                                >
-                                  <i
-                                    class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                                  ></i>
-                                  <span>Edit </span>
-                                </button>
-                              </div>
-                              <div>
-                                <button
-                                  type="button"
-                                  tabindex="0"
-                                  class="dropdown-item"
-                                >
-                                  <i
-                                    class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                                  ></i>
-                                  <span>Remove</span>
-                                </button>
-                              </div>
-                            </b-dropdown>
-                          </div>
-                        </td>
-                      </tr>
-                      <tr class="font-weight-bolder">
-                        <td>4</td>
-                        <td class="font-weight-bold">
-                          <strong>lamidi John</strong><br />
-                          FUNMC/215
-                        </td>
-                        <td class="text-center">08144034567</td>
-                        <td class="text-center">
-                          <div class="badge badge-pill badge-warning">
-                            Pending
-                          </div>
-                        </td>
-                        <td class="text-center">
-                          <div
-                            class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                          >
-                            <b-dropdown
-                              toggle-class="btn-icon btn-icon-only"
-                              variant="link"
-                              right
-                            >
-                              <span slot="button-content">
-                                <font-awesome-icon icon="th" />
-                              </span>
-                              <div>
-                                <button
-                                  type="button"
-                                  tabindex="0"
-                                  class="dropdown-item"
-                                >
-                                  <i
-                                    class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                                  ></i>
-                                  <span>Edit </span>
-                                </button>
-                              </div>
-                              <div>
-                                <button
-                                  type="button"
-                                  tabindex="0"
-                                  class="dropdown-item"
-                                >
-                                  <i
-                                    class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                                  ></i>
-                                  <span>Remove</span>
-                                </button>
-                              </div>
-                            </b-dropdown>
-                          </div>
-                        </td>
-                      </tr>
-                      <tr class="font-weight-bolder">
-                        <td>5</td>
-                        <td class="font-weight-bold">
-                          <strong>Alabi Joseph</strong><br />
-                          FUNMC/202
-                        </td>
-                        <td class="text-center">08144034567</td>
-                        <td class="text-center">
-                          <div class="badge badge-pill badge-warning">
-                            Pending
-                          </div>
-                        </td>
-                        <td class="text-center">
-                          <div
-                            class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                          >
-                            <b-dropdown
-                              toggle-class="btn-icon btn-icon-only"
-                              variant="link"
-                              right
-                            >
-                              <span slot="button-content">
-                                <font-awesome-icon icon="th" />
-                              </span>
-                              <div>
-                                <button
-                                  type="button"
-                                  tabindex="0"
-                                  class="dropdown-item"
-                                >
-                                  <i
-                                    class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                                  ></i>
-                                  <span>Edit </span>
-                                </button>
-                              </div>
-                              <div>
-                                <button
-                                  type="button"
-                                  tabindex="0"
-                                  class="dropdown-item"
-                                >
-                                  <i
-                                    class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                                  ></i>
-                                  <span>Remove</span>
-                                </button>
-                              </div>
-                            </b-dropdown>
-                          </div>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
+                              <b-dropdown
+                                toggle-class="btn-icon btn-icon-only"
+                                variant="link"
+                                right
+                              >
+                                <span slot="button-content">
+                                  <font-awesome-icon icon="th" />
+                                </span>
+                                <div>
+                                  <button
+                                    type="button"
+                                    tabindex="0"
+                                    class="dropdown-item"
+                                    @click="
+                                      form.id = user.res_msg_id;
+                                      form.phone = user.res_msg_phone_number;
+                                      $bvModal.show('edit-phone');
+                                    "
+                                  >
+                                    <i
+                                      class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
+                                    ></i>
+                                    <span>Edit </span>
+                                  </button>
+                                </div>
+                                <div>
+                                  <button
+                                    type="button"
+                                    tabindex="0"
+                                    class="dropdown-item"
+                                  >
+                                    <i
+                                      class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
+                                    ></i>
+                                    <span>Remove</span>
+                                  </button>
+                                </div>
+                              </b-dropdown>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="card-footer">
+                  <!-- <pagination
+                    :links="smsData.links"
+                    v-on:fetchDataFrom="getNextPage($event)"
+                  ></pagination> -->
                 </div>
               </div>
             </div>
@@ -520,9 +339,66 @@
               </div>
             </div>
           </div>
+          <div class="row" v-else>
+            <div class="col-md-12">
+              <div class="alert alert-warning text-center p-3 my-5">
+                <h4>Select the filters to Send SMS</h4>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
+
+    <!-- Create Multiple Entry  -->
+    <b-modal size="md" id="edit-phone" hide-footer>
+      <template v-slot:modal-title>
+        Edit Parent Phone
+        <!-- <b-badge href="#" variant="info" id="multiStudent" pill>
+          <i class="fa fa-question" aria-hidden="true"></i>
+        </b-badge> -->
+      </template>
+
+      <div class="main-card card">
+        <VueElementLoading
+          :active="loading"
+          spinner="line-scale"
+          color="var(--primary)"
+        />
+        <form @submit.prevent="editpHONE">
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-12">
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text">Phone</span>
+                  </div>
+                  <input
+                    type="text"
+                    class="form-control"
+                    v-model="form.phone"
+                    required
+                  />
+                </div>
+                <!-- <p class="text-danger ml-2">{{validationError('name')}}</p> -->
+              </div>
+            </div>
+          </div>
+          <div class="d-block text-right card-footer">
+            <button
+              type="button"
+              class="mr-2 btn btn-link btn-sm"
+              @click="closeMe"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-primary btn-sm">
+              Edit Parent Phone Number
+            </button>
+          </div>
+        </form>
+      </div>
+    </b-modal>
   </div>
 </template>
 
@@ -535,6 +411,9 @@ import Slick from "vue-slick";
 import Spinner from "vue-spinkit";
 import Trend from "vuetrend";
 import { library } from "@fortawesome/fontawesome-svg-core";
+import Pagination from "@/AgentLayouts/Components/Pagination.vue";
+import toastr from "toastr";
+
 import {
   faTrashAlt,
   faCheck,
@@ -560,18 +439,16 @@ export default {
         search: "",
         sessTermId: "",
         classDescId: "",
-        subjectId: "",
         progId: "",
       },
       programmes: {},
-      subjects: {},
-      duplicates: {},
-      allocations: {},
-      currentAllocation: {},
-      caType: {},
-      duplicates: {},
-      settings: {},
-      allocation: {},
+      smsData: {},
+      currentPg: false,
+      smsDataload: false,
+      form: {
+        phone: "",
+        id: "",
+      },
     };
   },
   components: {
@@ -582,8 +459,32 @@ export default {
     "font-awesome-icon": FontAwesomeIcon,
     trend: Trend,
     Spinner,
+    Pagination,
   },
   methods: {
+    editpHONE() {
+      this.loading = true;
+
+      axios
+        .post("/result/messaging/sms/update_phone", this.form)
+        .then((res) => {
+          this.loading = false;
+          toastr.success("Parent Phone Changed");
+          this.FetchSmsData();
+          this.closeMe();
+        })
+        .catch((err) => {
+          this.loading = false;
+          // toastr.error("Unable to perform action");
+        })
+        .finally(() => {
+          this.loading = false;
+          this.closeMe();
+        });
+    },
+    closeMe() {
+      this.$bvModal.hide("edit-phone");
+    },
     getProgramme() {
       this.loading = true;
       axios
@@ -648,6 +549,56 @@ export default {
           this.loading = false;
         });
     },
+    populate() {
+      this.loading = true;
+      let uri = this.$route("result.messaging.sms.all");
+      this.loading = true;
+      axios
+        .post(uri, {
+          filter: this.filter,
+        })
+        .then((res) => {
+          this.FetchSmsData();
+          // this.smsData = res.data.data;
+          // this.smsDataload = true;
+          this.loading = false;
+        })
+        .catch((err) => {
+          this.loading = false;
+          toastr.error("Unable to Fetch sms data");
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+      // }
+    },
+    FetchSmsData(filters = null, url = false) {
+      this.loading = true;
+      let uri = url ? url : this.$route("result.messaging.sms.fetch_sms");
+      this.loading = true;
+      axios
+        .post(uri, {
+          filter: this.filter,
+        })
+        .then((res) => {
+          this.smsData = res.data.data;
+          this.smsDataload = true;
+          this.loading = false;
+        })
+        .catch((err) => {
+          this.loading = false;
+          toastr.error("Unable to Fetch sms data");
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+      // }
+    },
+
+    getNextPage(k) {
+      this.FetchSmsData(this.filters, k);
+      this.currentPg = k;
+    },
   },
   watch: {
     "filter.progId": function () {
@@ -659,6 +610,9 @@ export default {
       // this.getSubjectTeacherAllocation(this.filter);
     },
   },
+  // beforeDestroy() {
+  //   this.form.phone = this.form.phone;
+  // },
   beforeCreate() {
     axios
       .get(this.$route("sessionterm.active"))

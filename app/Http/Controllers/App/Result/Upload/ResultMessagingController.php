@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\App\Result\Upload;
 
 use App\Http\Controllers\Controller;
+use App\ResultMessaging;
 use App\Tenant\Programme;
+use App\Tenant\StudentRegistration;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
@@ -93,5 +95,102 @@ class ResultMessagingController extends Controller
             // dd($classes);
         }
         return $classes;
+    }
+
+    public function fetch_sms_populate(Request $request)
+    {
+        $classDescId = $request->filter['classDescId'];
+        $sessTermId = $request->filter['sessTermId'];
+        $progId = $request->filter['progId'];
+
+        $student_reg = StudentRegistration::with('users')
+            ->join('users as reg_users', 'student_registrations.user_id', '=', 'reg_users.id')
+            ->leftJoin('guardian_wards', 'student_registrations.user_id', '=', 'guardian_wards.ward_user_id')
+            ->leftJoin('users', 'guardian_wards.guardian_user_id', '=', 'users.id')
+            ->leftJoin('result_messagings as result_message', 'student_registrations.id', '=', 'result_message.student_reg_id')
+            ->where([
+                'session_term_id' => $sessTermId,
+                'programme_id' => $progId,
+                'class_description_id' => $classDescId
+            ])
+            ->select(
+                'result_message.id as res_msg_id',
+                'result_message.parent_sms_phone_number as res_msg_phone_number ',
+                'student_registrations.id as reg_id',
+                'users.phone as parent_sms_phone_number',
+                'reg_users.fname as fname',
+                'reg_users.lname as lname',
+                'reg_users.mname as mname',
+                'reg_users.user_id as user_id'
+            );
+
+        $student_reg = $student_reg->get();
+        // $student_reg = $student_reg->paginate(20);
+
+        $count = 0;
+        foreach ($student_reg as $key => $stu) {
+            $insertStudentForSms =  ResultMessaging::updateOrCreate(
+                [
+                    'student_reg_id' => $stu->reg_id,
+                    'type' => 'sms'
+                ],
+                [
+                    'type' => 'sms',
+                    'student_reg_id' => $stu->reg_id,
+                    'parent_sms_phone_number' => $stu->parent_sms_phone_number,
+                    'status' => 'sent',
+                ]
+            );
+            $count++;
+        }
+        return $count;
+    }
+    public function editPhone(Request $request)
+    {
+        $update = ResultMessaging::where('id', $request->id)->update([
+            'parent_sms_phone_number' => $request->phone
+        ]);
+        return $update;
+    }
+    public function fetch_sms(Request $request)
+    {
+        $classDescId = $request->filter['classDescId'];
+        $sessTermId = $request->filter['sessTermId'];
+        $progId = $request->filter['progId'];
+        $student_reg = StudentRegistration::with('users')
+            ->join('users as reg_users', 'student_registrations.user_id', '=', 'reg_users.id')
+            ->leftJoin('guardian_wards', 'student_registrations.user_id', '=', 'guardian_wards.ward_user_id')
+            ->leftJoin('users', 'guardian_wards.guardian_user_id', '=', 'users.id')
+            ->leftJoin('result_messagings as result_message', 'student_registrations.id', '=', 'result_message.student_reg_id')
+            ->where([
+                'session_term_id' => $sessTermId,
+                'programme_id' => $progId,
+                'class_description_id' => $classDescId,
+                'type' => 'sms'
+            ])
+            ->select(
+                'result_message.id as res_msg_id',
+                'result_message.status as res_msg_status',
+                'result_message.parent_sms_phone_number as res_msg_phone_number',
+                'student_registrations.id as reg_id',
+                'reg_users.fname as fname',
+                'reg_users.lname as lname',
+                'reg_users.mname as mname',
+                'reg_users.user_id as user_id',
+                'reg_users.id as userid'
+            );
+        if ($request->filter['search']) {
+            $student_reg->where(function ($query) use ($request) {
+                $query->where('fname', 'like', '%' . $request->filter['search'] . '%')
+                    ->orWhere('lname', 'like', '%' . $request->filter['search'] . '%')
+                    ->orWhere('mname', 'like', '%' . $request->filter['search'] . '%')
+                    ->orWhere('user_id', 'like', '%' . $request->filter['search'] . '%')
+                    ->orWhere('userid', 'like', '%' . $request->filter['search'] . '%');
+            });
+        }
+        $student_reg->get();
+        // ->paginate(20);
+
+        return response()->json(['data' => $student_reg, 'message' => 'fetch record successfully'], 200);
     }
 }

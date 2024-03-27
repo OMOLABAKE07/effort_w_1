@@ -667,6 +667,9 @@ Route::middleware([
 
 
                     Route::group(['prefix' => '/sms'], function () {
+                        Route::post('/', 'App\Result\Upload\ResultMessagingController@fetch_sms_populate')->name('result.messaging.sms.all');
+                        Route::post('/fetch_sms', 'App\Result\Upload\ResultMessagingController@fetch_sms')->name('result.messaging.sms.fetch_sms');
+                        Route::post('/update_phone', 'App\Result\Upload\ResultMessagingController@editPhone')->name('result.messaging.sms.editPhone');
                     });
                     Route::group(['prefix' => '/whatsapp'], function () {
                     });

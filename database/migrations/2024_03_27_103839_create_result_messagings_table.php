@@ -21,6 +21,7 @@ class CreateResultMessagingsTable extends Migration
             $table->string('parent_email')->nullable();
             $table->enum('status', ['pending', 'sent'])->default('pending');
             $table->enum('type', ['email', 'sms', 'whatsapp'])->nullable();
+
             $table->timestamps();
         });
     }
