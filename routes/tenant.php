@@ -660,6 +660,8 @@ Route::middleware([
                 Route::post('/admin/uploads/submit-all-subject-scores', 'App\Result\Upload\ResultUploadController@subject_teacher_submit_all_scores')->name('result.admin.upload.submit-all-subject-scores');
                 Route::post('/admin/uploads/scoresheet/reverse_submit', 'App\Result\Upload\ResultUploadController@subject_teacher_reverse_submitted_scores')->name('result.admin.upload.scoresheet.reverse_submit');
                 Route::get('/result-message-index', 'App\Result\Upload\ResultUploadController@result_message_index');
+                Route::get('/admin/uploads/get_programme_result_message', 'App\Result\Upload\ResultUploadController@get_programme_result_message')->name('result.admin.upload.get_programme_result_message');
+                Route::post('/admin/uploads/get_all_classes_result_message', 'App\Result\Upload\ResultUploadController@get_all_classes_result_message')->name('result.admin.upload.get_all_classes_result_message');
 
                 //edit result routes
                 Route::get('/result-edit', 'App\Result\EditResultController@Tiles')->name('result.edit.tiles')->middleware('is_school_subscribed');
