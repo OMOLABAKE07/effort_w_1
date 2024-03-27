@@ -2,7 +2,7 @@
   <div>
     <div class="main-card mb-4 card">
       <VueElementLoading
-        :active="Loading"
+        :active="loading"
         spinner="line-scale"
         color="var(--primary)"
       />
@@ -185,7 +185,43 @@
                         </button>
                       </td>
                       <td class="text-center">
-                        <i class="fa fa-th action" aria-hidden="true"></i>
+                        <div
+                          class="btn-actions-pane-right text-capitalize actions-icon-btn"
+                        >
+                          <b-dropdown
+                            toggle-class="btn-icon btn-icon-only"
+                            variant="link"
+                            right
+                          >
+                            <span slot="button-content">
+                              <font-awesome-icon icon="th" />
+                            </span>
+                            <div>
+                              <button
+                                type="button"
+                                tabindex="0"
+                                class="dropdown-item"
+                              >
+                                <i
+                                  class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
+                                ></i>
+                                <span>Edit </span>
+                              </button>
+                            </div>
+                            <div>
+                              <button
+                                type="button"
+                                tabindex="0"
+                                class="dropdown-item"
+                              >
+                                <i
+                                  class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
+                                ></i>
+                                <span>Remove</span>
+                              </button>
+                            </div>
+                          </b-dropdown>
+                        </div>
                       </td>
                     </tr>
                     <tr>
@@ -203,7 +239,43 @@
                         </button>
                       </td>
                       <td class="text-center">
-                        <i class="fa fa-th action" aria-hidden="true"></i>
+                        <div
+                          class="btn-actions-pane-right text-capitalize actions-icon-btn"
+                        >
+                          <b-dropdown
+                            toggle-class="btn-icon btn-icon-only"
+                            variant="link"
+                            right
+                          >
+                            <span slot="button-content">
+                              <font-awesome-icon icon="th" />
+                            </span>
+                            <div>
+                              <button
+                                type="button"
+                                tabindex="0"
+                                class="dropdown-item"
+                              >
+                                <i
+                                  class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
+                                ></i>
+                                <span>Edit </span>
+                              </button>
+                            </div>
+                            <div>
+                              <button
+                                type="button"
+                                tabindex="0"
+                                class="dropdown-item"
+                              >
+                                <i
+                                  class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
+                                ></i>
+                                <span>Remove</span>
+                              </button>
+                            </div>
+                          </b-dropdown>
+                        </div>
                       </td>
                     </tr>
                     <tr>
@@ -221,7 +293,43 @@
                         </button>
                       </td>
                       <td class="text-center">
-                        <i class="fa fa-th action" aria-hidden="true"></i>
+                        <div
+                          class="btn-actions-pane-right text-capitalize actions-icon-btn"
+                        >
+                          <b-dropdown
+                            toggle-class="btn-icon btn-icon-only"
+                            variant="link"
+                            right
+                          >
+                            <span slot="button-content">
+                              <font-awesome-icon icon="th" />
+                            </span>
+                            <div>
+                              <button
+                                type="button"
+                                tabindex="0"
+                                class="dropdown-item"
+                              >
+                                <i
+                                  class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
+                                ></i>
+                                <span>Edit </span>
+                              </button>
+                            </div>
+                            <div>
+                              <button
+                                type="button"
+                                tabindex="0"
+                                class="dropdown-item"
+                              >
+                                <i
+                                  class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
+                                ></i>
+                                <span>Remove</span>
+                              </button>
+                            </div>
+                          </b-dropdown>
+                        </div>
                       </td>
                     </tr>
                     <tr>
@@ -239,7 +347,43 @@
                         </button>
                       </td>
                       <td class="text-center">
-                        <i class="fa fa-th action" aria-hidden="true"></i>
+                        <div
+                          class="btn-actions-pane-right text-capitalize actions-icon-btn"
+                        >
+                          <b-dropdown
+                            toggle-class="btn-icon btn-icon-only"
+                            variant="link"
+                            right
+                          >
+                            <span slot="button-content">
+                              <font-awesome-icon icon="th" />
+                            </span>
+                            <div>
+                              <button
+                                type="button"
+                                tabindex="0"
+                                class="dropdown-item"
+                              >
+                                <i
+                                  class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
+                                ></i>
+                                <span>Edit </span>
+                              </button>
+                            </div>
+                            <div>
+                              <button
+                                type="button"
+                                tabindex="0"
+                                class="dropdown-item"
+                              >
+                                <i
+                                  class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
+                                ></i>
+                                <span>Remove</span>
+                              </button>
+                            </div>
+                          </b-dropdown>
+                        </div>
                       </td>
                     </tr>
                     <tr>
@@ -257,7 +401,43 @@
                         </button>
                       </td>
                       <td class="text-center">
-                        <i class="fa fa-th action" aria-hidden="true"></i>
+                        <div
+                          class="btn-actions-pane-right text-capitalize actions-icon-btn"
+                        >
+                          <b-dropdown
+                            toggle-class="btn-icon btn-icon-only"
+                            variant="link"
+                            right
+                          >
+                            <span slot="button-content">
+                              <font-awesome-icon icon="th" />
+                            </span>
+                            <div>
+                              <button
+                                type="button"
+                                tabindex="0"
+                                class="dropdown-item"
+                              >
+                                <i
+                                  class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
+                                ></i>
+                                <span>Edit </span>
+                              </button>
+                            </div>
+                            <div>
+                              <button
+                                type="button"
+                                tabindex="0"
+                                class="dropdown-item"
+                              >
+                                <i
+                                  class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
+                                ></i>
+                                <span>Remove</span>
+                              </button>
+                            </div>
+                          </b-dropdown>
+                        </div>
                       </td>
                     </tr>
                   </tbody>
@@ -368,7 +548,7 @@ export default {
     getProgramme() {
       this.loading = true;
       axios
-        .get("/result/admin/uploads/get_programme_result_message")
+        .get("/result/messaging/get_programme_result_message")
         .then((res) => {
           this.programmes = res.data;
           this.filter.progId = this.programmes[0].id;
@@ -384,12 +564,9 @@ export default {
       this.filter.classDescId = "";
       this.getClassesLoading = true;
       axios
-        .post(
-          this.$route("result.admin.upload.get_all_classes_result_message"),
-          {
-            progId: this.filter.progId,
-          }
-        )
+        .post(this.$route("result.messaging.get_all_classes_result_message"), {
+          progId: this.filter.progId,
+        })
         .then((res) => {
           this.class_descriptions = res.data;
           this.class_descriptions.forEach((class_description) => {

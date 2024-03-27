@@ -186,7 +186,45 @@
                     <td>
                       <div class="badge badge-pill badge-success">Sent</div>
                     </td>
-                    <td><i class="fa fa-th" aria-hidden="true"></i></td>
+                    <td class="text-center">
+                      <div
+                        class="btn-actions-pane-right text-capitalize actions-icon-btn"
+                      >
+                        <b-dropdown
+                          toggle-class="btn-icon btn-icon-only"
+                          variant="link"
+                          right
+                        >
+                          <span slot="button-content">
+                            <font-awesome-icon icon="th" />
+                          </span>
+                          <div>
+                            <button
+                              type="button"
+                              tabindex="0"
+                              class="dropdown-item"
+                            >
+                              <i
+                                class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
+                              ></i>
+                              <span>Edit </span>
+                            </button>
+                          </div>
+                          <div>
+                            <button
+                              type="button"
+                              tabindex="0"
+                              class="dropdown-item"
+                            >
+                              <i
+                                class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
+                              ></i>
+                              <span>Remove</span>
+                            </button>
+                          </div>
+                        </b-dropdown>
+                      </div>
+                    </td>
                   </tr>
                   <tr class="text-left font-weight-bolder">
                     <td>2</td>
@@ -198,7 +236,45 @@
                     <td>
                       <div class="badge badge-pill badge-success">Sent</div>
                     </td>
-                    <td><i class="fa fa-th" aria-hidden="true"></i></td>
+                    <td class="text-center">
+                      <div
+                        class="btn-actions-pane-right text-capitalize actions-icon-btn"
+                      >
+                        <b-dropdown
+                          toggle-class="btn-icon btn-icon-only"
+                          variant="link"
+                          right
+                        >
+                          <span slot="button-content">
+                            <font-awesome-icon icon="th" />
+                          </span>
+                          <div>
+                            <button
+                              type="button"
+                              tabindex="0"
+                              class="dropdown-item"
+                            >
+                              <i
+                                class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
+                              ></i>
+                              <span>Edit </span>
+                            </button>
+                          </div>
+                          <div>
+                            <button
+                              type="button"
+                              tabindex="0"
+                              class="dropdown-item"
+                            >
+                              <i
+                                class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
+                              ></i>
+                              <span>Remove</span>
+                            </button>
+                          </div>
+                        </b-dropdown>
+                      </div>
+                    </td>
                   </tr>
                   <tr class="text-left font-weight-bolder">
                     <td>3</td>
@@ -210,7 +286,45 @@
                     <td>
                       <div class="badge badge-pill badge-success">Sent</div>
                     </td>
-                    <td><i class="fa fa-th" aria-hidden="true"></i></td>
+                    <td class="text-center">
+                      <div
+                        class="btn-actions-pane-right text-capitalize actions-icon-btn"
+                      >
+                        <b-dropdown
+                          toggle-class="btn-icon btn-icon-only"
+                          variant="link"
+                          right
+                        >
+                          <span slot="button-content">
+                            <font-awesome-icon icon="th" />
+                          </span>
+                          <div>
+                            <button
+                              type="button"
+                              tabindex="0"
+                              class="dropdown-item"
+                            >
+                              <i
+                                class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
+                              ></i>
+                              <span>Edit </span>
+                            </button>
+                          </div>
+                          <div>
+                            <button
+                              type="button"
+                              tabindex="0"
+                              class="dropdown-item"
+                            >
+                              <i
+                                class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
+                              ></i>
+                              <span>Remove</span>
+                            </button>
+                          </div>
+                        </b-dropdown>
+                      </div>
+                    </td>
                   </tr>
                   <tr class="text-left font-weight-bolder">
                     <td>4</td>
@@ -222,7 +336,45 @@
                     <td>
                       <div class="badge badge-pill badge-warning">Pending</div>
                     </td>
-                    <td><i class="fa fa-th" aria-hidden="true"></i></td>
+                    <td class="text-center">
+                      <div
+                        class="btn-actions-pane-right text-capitalize actions-icon-btn"
+                      >
+                        <b-dropdown
+                          toggle-class="btn-icon btn-icon-only"
+                          variant="link"
+                          right
+                        >
+                          <span slot="button-content">
+                            <font-awesome-icon icon="th" />
+                          </span>
+                          <div>
+                            <button
+                              type="button"
+                              tabindex="0"
+                              class="dropdown-item"
+                            >
+                              <i
+                                class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
+                              ></i>
+                              <span>Edit </span>
+                            </button>
+                          </div>
+                          <div>
+                            <button
+                              type="button"
+                              tabindex="0"
+                              class="dropdown-item"
+                            >
+                              <i
+                                class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
+                              ></i>
+                              <span>Remove</span>
+                            </button>
+                          </div>
+                        </b-dropdown>
+                      </div>
+                    </td>
                   </tr>
                   <tr class="text-left font-weight-bolder">
                     <td>5</td>
@@ -234,7 +386,45 @@
                     <td>
                       <div class="badge badge-pill badge-warning">Pending</div>
                     </td>
-                    <td><i class="fa fa-th" aria-hidden="true"></i></td>
+                    <td class="text-center">
+                      <div
+                        class="btn-actions-pane-right text-capitalize actions-icon-btn"
+                      >
+                        <b-dropdown
+                          toggle-class="btn-icon btn-icon-only"
+                          variant="link"
+                          right
+                        >
+                          <span slot="button-content">
+                            <font-awesome-icon icon="th" />
+                          </span>
+                          <div>
+                            <button
+                              type="button"
+                              tabindex="0"
+                              class="dropdown-item"
+                            >
+                              <i
+                                class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
+                              ></i>
+                              <span>Edit </span>
+                            </button>
+                          </div>
+                          <div>
+                            <button
+                              type="button"
+                              tabindex="0"
+                              class="dropdown-item"
+                            >
+                              <i
+                                class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
+                              ></i>
+                              <span>Remove</span>
+                            </button>
+                          </div>
+                        </b-dropdown>
+                      </div>
+                    </td>
                   </tr>
                 </tbody>
               </table>
@@ -348,7 +538,7 @@ export default {
     getProgramme() {
       this.loading = true;
       axios
-        .get("/result/admin/uploads/get_programme_result_message")
+        .get("/result/messaging/get_programme_result_message")
         .then((res) => {
           this.programmes = res.data;
           this.filter.progId = this.programmes[0].id;
@@ -364,12 +554,9 @@ export default {
       this.filter.classDescId = "";
       this.getClassesLoading = true;
       axios
-        .post(
-          this.$route("result.admin.upload.get_all_classes_result_message"),
-          {
-            progId: this.filter.progId,
-          }
-        )
+        .post(this.$route("result.messaging.get_all_classes_result_message"), {
+          progId: this.filter.progId,
+        })
         .then((res) => {
           this.class_descriptions = res.data;
           this.class_descriptions.forEach((class_description) => {

@@ -659,9 +659,21 @@ Route::middleware([
                 Route::post('/admin/uploads/scoresheet/submit', 'App\Result\Upload\ResultUploadController@subject_teacher_submit_scores')->name('result.admin.upload.scoresheet.submit');
                 Route::post('/admin/uploads/submit-all-subject-scores', 'App\Result\Upload\ResultUploadController@subject_teacher_submit_all_scores')->name('result.admin.upload.submit-all-subject-scores');
                 Route::post('/admin/uploads/scoresheet/reverse_submit', 'App\Result\Upload\ResultUploadController@subject_teacher_reverse_submitted_scores')->name('result.admin.upload.scoresheet.reverse_submit');
-                Route::get('/result-message-index', 'App\Result\Upload\ResultUploadController@result_message_index');
-                Route::get('/admin/uploads/get_programme_result_message', 'App\Result\Upload\ResultUploadController@get_programme_result_message')->name('result.admin.upload.get_programme_result_message');
-                Route::post('/admin/uploads/get_all_classes_result_message', 'App\Result\Upload\ResultUploadController@get_all_classes_result_message')->name('result.admin.upload.get_all_classes_result_message');
+
+                Route::group(['prefix' => '/messaging'], function () {
+                    Route::get('/', 'App\Result\Upload\ResultMessagingController@result_message_index');
+                    Route::get('get_programme_result_message', 'App\Result\Upload\ResultMessagingController@get_programme_result_message')->name('result.messaging.get_programme_result_message');
+                    Route::post('get_all_classes_result_message', 'App\Result\Upload\ResultMessagingController@get_all_classes_result_message')->name('result.messaging.get_all_classes_result_message');
+
+
+                    Route::group(['prefix' => '/sms'], function () {
+                    });
+                    Route::group(['prefix' => '/whatsapp'], function () {
+                    });
+                    Route::group(['prefix' => '/mail'], function () {
+                    });
+                });
+
 
                 //edit result routes
                 Route::get('/result-edit', 'App\Result\EditResultController@Tiles')->name('result.edit.tiles')->middleware('is_school_subscribed');
