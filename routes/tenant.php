@@ -457,7 +457,7 @@ Route::middleware([
             |
             */
             Route::group(['prefix' => '/bursary'], function () {
-                Route::get('/another', 'App\BursaryController@New_index');
+
                 Route::get('/', 'App\BursaryController@bursary')->name('bursary')->middleware(['setup.stage']);
                 Route::get('/payment/info', 'App\BursaryController@payment_info')->name('bursary.payment.info')->middleware(['can:bursary.payfees.client', 'setup.stage', 'is_school_subscribed']);
                 Route::get('/setup', 'App\BursaryController@showSetup')->name('bursary.setup')->middleware(['can:bursary.setup', 'setup.stage', 'is_school_subscribed']);
@@ -593,7 +593,6 @@ Route::middleware([
                 Route::get('/template-six', 'App\Result\Template\ResultTemplateController@student_template_six')->name('result.student_template_six');
                 Route::get('/staff/broadsheet', 'App\Result\ResultController@viewStaffBroadSheet')->name('result.staff.broadsheet');
                 Route::post('/get/grades/', 'App\Result\Setup\ResultSettingsController@getGrade')->name('result.get.grade');
-
                 //consider result routes
                 Route::get('/admin/consider-result', 'App\Result\ConsiderResult\ConsiderResultController@view')->name('result.admin.consideration')->middleware('is_school_subscribed');
                 Route::post('/admin/consider-result/result/get', 'App\Result\ConsiderResult\ConsiderResultController@getResult')->name('result.admin.consideration.get');
@@ -660,6 +659,20 @@ Route::middleware([
                 Route::post('/admin/uploads/scoresheet/submit', 'App\Result\Upload\ResultUploadController@subject_teacher_submit_scores')->name('result.admin.upload.scoresheet.submit');
                 Route::post('/admin/uploads/submit-all-subject-scores', 'App\Result\Upload\ResultUploadController@subject_teacher_submit_all_scores')->name('result.admin.upload.submit-all-subject-scores');
                 Route::post('/admin/uploads/scoresheet/reverse_submit', 'App\Result\Upload\ResultUploadController@subject_teacher_reverse_submitted_scores')->name('result.admin.upload.scoresheet.reverse_submit');
+
+                Route::group(['prefix' => '/messaging'], function () {
+                    Route::get('/', 'App\Result\Upload\ResultMessagingController@result_message_index');
+                    Route::get('get_programme_result_message', 'App\Result\Upload\ResultMessagingController@get_programme_result_message')->name('result.messaging.get_programme_result_message');
+                    Route::post('get_all_classes_result_message', 'App\Result\Upload\ResultMessagingController@get_all_classes_result_message')->name('result.messaging.get_all_classes_result_message');
+
+
+                    Route::group(['prefix' => '/sms'], function () {
+                    });
+                    Route::group(['prefix' => '/whatsapp'], function () {
+                    });
+                    Route::group(['prefix' => '/mail'], function () {
+                    });
+                });
 
 
                 //edit result routes
@@ -1028,7 +1041,7 @@ Route::middleware([
                 Route::post('/get/payment-list', 'App\Bursary\BursaryReportController@paymentList')->name('bursary.get.payment-list');
                 Route::post('/get/payment-list/excel', 'App\Bursary\BursaryReportController@paymentListExcel')->name('bursary.get.payment-list.excel');
                 Route::post('/get/class-payment-list', 'App\Bursary\BursaryReportController@classPaymentList')->name('bursary.get.class-pay-list');
-                
+
                 //Bursary Report
                 Route::post('/get/debtor-list', 'App\Bursary\BursaryReportController@debtorList')->name('bursary.get.debtor-list')->middleware(['can:bursary.debtorlist.view']);
                 Route::get('/get/paymentnamereport', 'App\Bursary\BursaryReportController@getReportPayName')->name('bursary.get.payname.report')->middleware(['can:bursary.report.view']);
@@ -1803,7 +1816,3 @@ Route::middleware([
     //     Route::post('/auto_update', 'App\DataUpdateController@auto_update_from_ogsera')->name('data_update.auto_update');
     // })
 });
-
-
-
-

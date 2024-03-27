@@ -53,7 +53,8 @@
                 </div>
             </div>             
         </div>
-        <!-- <reportFilter @reportFIlter="getPayList($event)" ></reportFilter> -->
+        <!-- <reportFilter @reportFIlter="getPayList($event)" ></reportFilter>    -->
+
 
         <div class="col-12">
             <div class="card-header-tab ">
