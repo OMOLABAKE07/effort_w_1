@@ -29,7 +29,9 @@
                   </div>
                   <div class="widget-content-right">
                     <div class="widget-numbers">
-                      <h1 class="font-size-xxl"><strong>300</strong></h1>
+                      <h1 class="font-size-xxl">
+                        <strong>{{ total_active_sess_term_result_sms }}</strong>
+                      </h1>
                     </div>
                   </div>
                 </div>
@@ -57,13 +59,44 @@
                   </div>
                   <div class="widget-content-right">
                     <div class="widget-numbers">
-                      <h1 class="font-size-xxl"><strong>300</strong></h1>
+                      <h1 class="font-size-xxl">
+                        <strong>{{ total_result_sms }}</strong>
+                      </h1>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-            <div class="col-sm-12 col-md-4 col-xl-4">
+            <div class="col-sm-6 col-md-4 col-xl-4">
+              <div
+                class="card mt-3 widget-content bg-pink"
+                style="height: 130px"
+              >
+                <div class="widget-content-wrapper">
+                  <div class="widget-content-left">
+                    <div class="widget-heading">
+                      <h5 class="text-dark font-weight-bold">
+                        <strong>Total</strong>
+                      </h5>
+                    </div>
+                    <div class="widget-subheading">
+                      <h6 class="text-dark">
+                        <strong class="text-dark">Remaining Units</strong>
+                      </h6>
+                    </div>
+                  </div>
+                  <div class="widget-content-right">
+                    <div class="widget-numbers">
+                      <h1 class="font-size-xxl">
+                        <strong>{{ unitBought }}</strong>
+                      </h1>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- <div class="col-sm-12 col-md-4 col-xl-4">
               <div
                 class="card no-shadow rm-border bg-transparent widget-chart text-left d-block pt-4"
               >
@@ -97,7 +130,7 @@
                   <h5>Buy More Units</h5>
                 </div>
               </div>
-            </div>
+            </div> -->
           </div>
         </div>
         <div class="card mb-3">
@@ -214,7 +247,7 @@
             v-if="smsDataload"
           >
             <div class="col-sm-12 col-md-6 col-xl-6 col-lg-6">
-              <div class="card-hover-shadow mb-3 card">
+              <div class="card-hover-shadow mb-3 card" v-if="loader">
                 <div class="card-body">
                   <div class="scroll-area-lg">
                     <table
@@ -295,6 +328,12 @@
                                     type="button"
                                     tabindex="0"
                                     class="dropdown-item"
+                                    @click="
+                                      deleteStudent(
+                                        user.res_msg_id,
+                                        user.reg_id
+                                      )
+                                    "
                                   >
                                     <i
                                       class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
@@ -317,8 +356,17 @@
                   ></pagination> -->
                 </div>
               </div>
+              <div class="row" v-else>
+                <div class="col-md-12">
+                  <div class="alert alert-warning text-center p-3 my-5">
+                    <h4>No Student For the class Select</h4>
+                  </div>
+                </div>
+              </div>
             </div>
             <div class="col-sm-12 col-md-6 col-xl-6 col-lg-6 pb-5">
+              <h5 class="mt-2">Sample SMS</h5>
+
               <div class="card p-5 fw-bold card-border">
                 <h6><b>Dear Parent,</b></h6>
                 <p class="mt-3">
@@ -330,10 +378,13 @@
                 <a class="text-success text-decoration-underline">
                   https//ademolabadmus-result-jss2.potters-college.net</a
                 >
-                <p class="mt-3">demo.edutams.net</p>
               </div>
-              <div class="mt-3">
-                <button type="button" class="mr-2 btn btn-success float-right">
+              <div class="mt-3" v-if="loader">
+                <button
+                  type="button"
+                  class="mr-2 btn btn-success float-right"
+                  @click="sendSms"
+                >
                   Send Result
                 </button>
               </div>
@@ -342,7 +393,7 @@
           <div class="row" v-else>
             <div class="col-md-12">
               <div class="alert alert-warning text-center p-3 my-5">
-                <h4>Select the filters to Send SMS</h4>
+                <h4>Select The Filters to Fetch Student</h4>
               </div>
             </div>
           </div>
@@ -352,12 +403,7 @@
 
     <!-- Create Multiple Entry  -->
     <b-modal size="md" id="edit-phone" hide-footer>
-      <template v-slot:modal-title>
-        Edit Parent Phone
-        <!-- <b-badge href="#" variant="info" id="multiStudent" pill>
-          <i class="fa fa-question" aria-hidden="true"></i>
-        </b-badge> -->
-      </template>
+      <template v-slot:modal-title> Edit Parent Phone </template>
 
       <div class="main-card card">
         <VueElementLoading
@@ -376,6 +422,8 @@
                   <input
                     type="text"
                     class="form-control"
+                    placeholder="(+234) 801-2345-678"
+                    v-mask="'(+###) ###-####-###'"
                     v-model="form.phone"
                     required
                   />
@@ -399,6 +447,9 @@
         </form>
       </div>
     </b-modal>
+    <b-modal size="md" id="buy-unit" hide-footer :title="'Buy More SMS Units'">
+      <buy-unit :my_modal="this.$bvModal" />
+    </b-modal>
   </div>
 </template>
 
@@ -413,6 +464,7 @@ import Trend from "vuetrend";
 import { library } from "@fortawesome/fontawesome-svg-core";
 import Pagination from "@/AgentLayouts/Components/Pagination.vue";
 import toastr from "toastr";
+import buyUnit from "@/components/App/Messaging/SMS/buy-unit";
 
 import {
   faTrashAlt,
@@ -445,11 +497,19 @@ export default {
       smsData: {},
       currentPg: false,
       smsDataload: false,
+      loader: false,
       form: {
         phone: "",
         id: "",
       },
+      total_active_sess_term_result_sms: 0,
+      total_result_sms: 0,
+      st_active: "",
     };
+  },
+  props: {
+    unitBought: String,
+    getSmsSubscription: Function,
   },
   components: {
     PageTitle,
@@ -460,8 +520,44 @@ export default {
     trend: Trend,
     Spinner,
     Pagination,
+    "buy-unit": buyUnit,
   },
   methods: {
+    deleteStudent(rec, stu_reg_id) {
+      this.$swal({
+        icon: "warning",
+        title: "Delete Student For Sms",
+        text: "Are you sure you want to perform this operation?",
+        type: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Yes Continue!",
+        cancelButtonText: "No, Exit!",
+        cancelButtonColor: "#d92550",
+        showCloseButton: true,
+        showLoaderOnConfirm: true,
+      }).then((result) => {
+        if (result.value) {
+          this.loading = true;
+          axios
+            .post(this.$route("result.messaging.sms.delete"), {
+              id: rec,
+              reg_id: stu_reg_id,
+            })
+            .then(({ data }) => {
+              this.loading = false;
+
+              toastr["success"]("operation Successful", "success");
+            })
+            .catch((err) => {
+              this.loading = false;
+              this.$swal("Error", "Operation Failed", "error");
+            });
+        } else {
+          this.$swal("Cancelled", "Operation Cancelled", "info");
+          this.loading = false;
+        }
+      });
+    },
     editpHONE() {
       this.loading = true;
 
@@ -572,7 +668,25 @@ export default {
         });
       // }
     },
+    getAnalytic() {
+      this.loading = true;
+      axios
+        .get("/result/messaging/sms/analytic")
+        .then((res) => {
+          this.total_active_sess_term_result_sms =
+            res.data.total_active_sess_term_result_sms;
+
+          this.total_result_sms = res.data.total_result_sms;
+        })
+        .catch((err) => {
+          // swal("Error", this.getMessage("failedMessage"), "error");
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
     FetchSmsData(filters = null, url = false) {
+      this.filter.sessTermId = this.st_active;
       this.loading = true;
       let uri = url ? url : this.$route("result.messaging.sms.fetch_sms");
       this.loading = true;
@@ -582,8 +696,43 @@ export default {
         })
         .then((res) => {
           this.smsData = res.data.data;
+          this.getAnalytic();
+
           this.smsDataload = true;
+          if (res.data.data.length > 0) {
+            this.loader = true;
+          }
           this.loading = false;
+        })
+        .catch((err) => {
+          this.loading = false;
+          toastr.error("Unable to Fetch sms data");
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+      // }
+    },
+    sendSms() {
+      // return console.log(this.unitBought);
+      this.loading = true;
+      let uri = this.$route("result.messaging.sms.send_sms");
+      this.loading = true;
+
+      let data = this.smsData.filter((ele) => ele.res_msg_status == "pending");
+
+      // .slice(0, 2);
+
+      axios
+        .post(uri, {
+          data: data,
+          filter: this.filter,
+          remain_unit_balance: this.unitBought,
+        })
+        .then((res) => {
+          this.loading = false;
+          this.FetchSmsData();
+          this.getSmsSubscription();
         })
         .catch((err) => {
           this.loading = false;
@@ -619,6 +768,7 @@ export default {
       .then((res) => {
         this.st_active = res.data.data.id;
         this.filter.sessTermId = res.data.data.id;
+
         //this.session_term = res.data.session + ' - ' + res.data.term;
       })
       .catch((err) => {
@@ -631,6 +781,9 @@ export default {
   mounted() {
     this.getAllTerm();
     this.getProgramme();
+    this.getSmsSubscription();
+    // this.FetchSmsData();
+    this.getAnalytic();
   },
 };
 </script>

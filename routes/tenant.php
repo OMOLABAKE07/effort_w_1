@@ -670,6 +670,9 @@ Route::middleware([
                         Route::post('/', 'App\Result\Upload\ResultMessagingController@fetch_sms_populate')->name('result.messaging.sms.all');
                         Route::post('/fetch_sms', 'App\Result\Upload\ResultMessagingController@fetch_sms')->name('result.messaging.sms.fetch_sms');
                         Route::post('/update_phone', 'App\Result\Upload\ResultMessagingController@editPhone')->name('result.messaging.sms.editPhone');
+                        Route::post('/send_sms', 'App\Result\Upload\ResultMessagingController@send_sms')->name('result.messaging.sms.send_sms');
+                        Route::post('/delete', 'App\Result\Upload\ResultMessagingController@removeStudent')->name('result.messaging.sms.delete');
+                        Route::get('/analytic', 'App\Result\Upload\ResultMessagingController@fetch_sms_analytic')->name('result.messaging.sms.analytic');
                     });
                     Route::group(['prefix' => '/whatsapp'], function () {
                     });
