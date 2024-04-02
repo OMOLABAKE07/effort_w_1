@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Controllers\App\BursaryController;
 use App\Http\Controllers\App\SessionTermController;
+use App\Http\Controllers\LessonNoteController;
 use Carbon\Carbon;
 use App\Tenant\User;
 use Illuminate\Support\Facades\Auth;
@@ -312,8 +313,24 @@ Route::middleware([
                 Route::get('/subject/{id}', 'App\ELearningController@GetSubjects')->name('learning.get.subjects');
                 Route::post('/content/import', 'App\ELearningController@importLessonNotes')->name('content.import');
             });
+
+
             // End of Elearning Route
 
+
+            /*
+            |--------------------------------------------------------------------------
+            | Stand-Alone Lesson Note Routes
+            |--------------------------------------------------------------------------
+            |
+            */
+            Route::group(['prefix' => '/lesson_note'], function () {
+                Route::get('/', [LessonNoteController::class, 'Index'])->name('lesson_note.index');
+                Route::get('/subject_assessment', [LessonNoteController::class, 'subjectAssessment'])->name('subject_assessment');
+                Route::get('/lesson_note_content', [LessonNoteController::class, 'Lesson_note_content'])->name('Lesson_note_content');
+                Route::get('/student_assessment', [LessonNoteController::class, 'student_assessment'])->name('student_assessment');
+                Route::get('/end_exam', [LessonNoteController::class, 'end_exam'])->name('end_exam');
+            });
             /*
             |--------------------------------------------------------------------------
             | Academics Routes

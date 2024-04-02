@@ -630,6 +630,8 @@ class ELearningController extends Controller
                     'sr.session_term_id' => $ses_id, 'cd.id' => $id
                 ])->distinct()->get();
         }
+
+        // dd($subjects);
         return $subjects;
     }
 
