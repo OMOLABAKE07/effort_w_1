@@ -52,6 +52,13 @@ class ResultUploadController extends Controller
         return Inertia::render('App/Result/Uploads/Index');
     }
 
+
+    public function my_page()
+    {
+        // return 444;
+        return Inertia::render('App/Result/Uploads/ResultMessage/WhatsappMessage');
+    }
+
     //  function to get details of allocation for a subject teacher
     public function get_subject_teacher_allocation(Request $request)
     {
@@ -134,18 +141,45 @@ class ResultUploadController extends Controller
             $registered_count = DB::table('course_registration as cr')
                 ->join('student_registrations as sr', 'sr.id', '=', 'cr.student_reg_id')
                 ->where(['cr.subject_id' => $al->subject_id, 'sr.class_description_id' => $class_desc_id, 'cr.session_term_id' => $request->input('filters.sessTermId')])->count();
-            
+
+
             $registered_students = DB::table('course_registration as cr')
                 ->join('student_registrations as sr', 'sr.id', '=', 'cr.student_reg_id')
                 ->join('users as u', 'u.id', '=', 'cr.user_id')
-                ->leftJoin('results as res', function($q) use ($request) {
+                ->leftJoin('results as res', function ($q) use ($request) {
                     $q->on('res.course_reg_id', 'cr.id')
-                        ->where('res.session_term_id', $request->input('filters.sessTermId'));  
+                        ->where('res.session_term_id', $request->input('filters.sessTermId'));
                 })
-                ->select('cr.id as course_reg_id', 'u.id', 'u.fname', 'u.lname', 'u.mname', 
-                    'u.user_id', 'u.sex', DB::raw('JSON_UNQUOTE(res.ca) as ca_details'), 'res.exam_score as examScores')
-                ->where(['cr.subject_id' => $al->subject_id, 'sr.class_description_id' => $class_desc_id, 
-                    'sr.session_term_id' => $request->input('filters.sessTermId')])
+                ->select(
+                    'cr.id as course_reg_id',
+                    'u.id',
+                    'u.fname',
+                    'u.lname',
+                    'u.mname',
+                    'u.user_id',
+                    'u.sex',
+                    DB::raw('JSON_UNQUOTE(res.ca) as ca_details'),
+                    'res.exam_score as examScores'
+                )
+                ->where([
+                    'cr.subject_id' => $al->subject_id, 'sr.class_description_id' => $class_desc_id,
+                    'sr.session_term_id' => $request->input('filters.sessTermId')
+                ])
+                ->select(
+                    'cr.id as course_reg_id',
+                    'u.id',
+                    'u.fname',
+                    'u.lname',
+                    'u.mname',
+                    'u.user_id',
+                    'u.sex',
+                    DB::raw('JSON_UNQUOTE(res.ca) as ca_details'),
+                    'res.exam_score as examScores'
+                )
+                ->where([
+                    'cr.subject_id' => $al->subject_id, 'sr.class_description_id' => $class_desc_id,
+                    'sr.session_term_id' => $request->input('filters.sessTermId')
+                ])
                 ->groupBy('cr.id')
                 ->orderBy('u.lname')->get();
 
@@ -1307,7 +1341,7 @@ class ResultUploadController extends Controller
     public function download_combined_ca_and_exam_result_sample(Request $request)
     {
         $ses_term = SessionTerm::with('session', 'term')->where('id', $request->sessTerm)->first();                                               //  get active session-term details
-        $ses_term_name = $ses_term->session->sesname.' - '.$ses_term->term->term_name;            //  get the session-term name from session and term
+        $ses_term_name = $ses_term->session->sesname . ' - ' . $ses_term->term->term_name;            //  get the session-term name from session and term
         $ses_term_id = $ses_term->id;                                                             //  get session-term Id
         $subschoolname = SubSchool::where('id', $this->subschid)->first()->sub_sch_name;          //  get subschool name
         $subschoolTitle = SubSchool::where('id', $this->subschid)->first()->sub_sch_title;        //  get subschool title
@@ -1317,27 +1351,31 @@ class ResultUploadController extends Controller
         $class_desc_id = $request->classId;                 //  get class description Id from input data sent from the Vue end and hold in variable
         $class_desc_name = $request->classname;             //  get class descritpion name from input data sent from the Vue end and hold in variable
         $student = StudentRegistration::join('users as u', 'u.id', 'student_registrations.user_id')->select('u.*', 'student_registrations.user_id as uuid')
-        ->where(['programme_id' => $prog_id, 'class_description_id' => $class_desc_id, 'session_term_id' => $ses_term_id]);
-                            //  get students from input data sent from the Vue end and hold in variable
+            ->where(['programme_id' => $prog_id, 'class_description_id' => $class_desc_id, 'session_term_id' => $ses_term_id]);
+        //  get students from input data sent from the Vue end and hold in variable
 
         $registered_students = DB::table('course_registration as cr')
-                                    ->join('student_registrations as sr', 'sr.id', '=', 'cr.student_reg_id')
-                                    ->join('session_terms as st', 'st.id', 'cr.session_term_id')
-                                    ->join('users as u', 'u.id', '=', 'cr.user_id')
-                                    ->select('cr.id as course_reg_id', 'u.id', 'u.fname', 'u.lname', 'u.mname', 'u.user_id', 'u.sex')
-                                    ->where(['cr.subject_id' => $request->data['subject_id'], 'sr.class_description_id' => $class_desc_id,
-                                            'cr.session_term_id' => $ses_term_id, 'st.sub_school_id' => $this->subschid,
-                                            'sr.programme_id' => $prog_id])
-                                    ->orderBy('u.lname');
+            ->join('student_registrations as sr', 'sr.id', '=', 'cr.student_reg_id')
+            ->join('session_terms as st', 'st.id', 'cr.session_term_id')
+            ->join('users as u', 'u.id', '=', 'cr.user_id')
+            ->select('cr.id as course_reg_id', 'u.id', 'u.fname', 'u.lname', 'u.mname', 'u.user_id', 'u.sex')
+            ->where([
+                'cr.subject_id' => $request->data['subject_id'], 'sr.class_description_id' => $class_desc_id,
+                'cr.session_term_id' => $ses_term_id, 'st.sub_school_id' => $this->subschid,
+                'sr.programme_id' => $prog_id
+            ])
+            ->orderBy('u.lname');
 
         $student = $registered_students->whereNotIn('cr.id', DB::table('results as res')->where('res.session_term_id', $ses_term_id)
-                        ->pluck('res.course_reg_id')->toArray())
-                        ->orWhereIn('cr.id', DB::table('results as res')
-                            ->join('course_registration as cr', 'cr.id', 'res.course_reg_id')
-                            ->join('student_registrations as sr', 'sr.id', '=', 'cr.student_reg_id')
-                            ->where(['res.session_term_id' => $ses_term_id, 'exam_score' => null, 'ca' => null,
-                                    'cr.subject_id' => $request->data['subject_id'], 'sr.class_description_id' => $class_desc_id])
-                            ->pluck('res.course_reg_id')->toArray());
+            ->pluck('res.course_reg_id')->toArray())
+            ->orWhereIn('cr.id', DB::table('results as res')
+                ->join('course_registration as cr', 'cr.id', 'res.course_reg_id')
+                ->join('student_registrations as sr', 'sr.id', '=', 'cr.student_reg_id')
+                ->where([
+                    'res.session_term_id' => $ses_term_id, 'exam_score' => null, 'ca' => null,
+                    'cr.subject_id' => $request->data['subject_id'], 'sr.class_description_id' => $class_desc_id
+                ])
+                ->pluck('res.course_reg_id')->toArray());
 
         $student_count = $student->count();                   //  get the count/ number of students that registered for the subject and selected class
         $row_number = ($student_count + 10) - 1;            //  calculate the max row number for the selected class to be uploaded
@@ -1371,12 +1409,11 @@ class ResultUploadController extends Controller
             'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3',
         );
 
-        $a = array_filter($ca_array, function ($el) use($ca_count) {
-        	if($ca_count == 1) {
-            	return $el == 'ca1';
-            }
-            elseif($ca_count == 2){
-            	return $el == 'ca1' || $el == 'ca2';
+        $a = array_filter($ca_array, function ($el) use ($ca_count) {
+            if ($ca_count == 1) {
+                return $el == 'ca1';
+            } elseif ($ca_count == 2) {
+                return $el == 'ca1' || $el == 'ca2';
             }
             return $el;
         });
@@ -1388,18 +1425,18 @@ class ResultUploadController extends Controller
 
         $security->setLockWindows(true);
         $security->setLockStructure(true);
-        $security->setWorkbookPassword("!".$subschoolname."2#");
+        $security->setWorkbookPassword("!" . $subschoolname . "2#");
 
         //  set workbook metadata
         $spreadsheet->getProperties()
-                    ->setCreator($subschoolname . ' Result Upload')
-                    ->setLastModifiedBy($subschoolname ." Subject Teacher")
-                    ->setTitle($category." result Upload for "."$class_desc_name"." - " .$ses_term_name )
-                    ->setSubject("result")
-                    ->setManager("8ukkjkii")
-                    ->setDescription("Generated ".$category." result for ".$class_desc_name)
-                    ->setKeywords("office 2007 openxml ".$class_desc_name. " ". $category. " Result ")
-                    ->setCategory("Uploadable Result format ");
+            ->setCreator($subschoolname . ' Result Upload')
+            ->setLastModifiedBy($subschoolname . " Subject Teacher")
+            ->setTitle($category . " result Upload for " . "$class_desc_name" . " - " . $ses_term_name)
+            ->setSubject("result")
+            ->setManager("8ukkjkii")
+            ->setDescription("Generated " . $category . " result for " . $class_desc_name)
+            ->setKeywords("office 2007 openxml " . $class_desc_name . " " . $category . " Result ")
+            ->setCategory("Uploadable Result format ");
 
 
         //  get active sheet from the spreadsheet class
@@ -1408,7 +1445,7 @@ class ResultUploadController extends Controller
         $sheet->protectCells('A1:G10', 'James');     //  protect cell A1 to G10 with password to avoid editing
         $sheet->getProtection()->setSheet(true);    //  prevent all other cells from being editable
 
-        $sheet->getStyle('E10:'.$alphabet[$no_of_count].$row_number)->getProtection()->setLocked(Protection::PROTECTION_UNPROTECTED);    //  make cell G11 to the max number of breakdown columns editable
+        $sheet->getStyle('E10:' . $alphabet[$no_of_count] . $row_number)->getProtection()->setLocked(Protection::PROTECTION_UNPROTECTED);    //  make cell G11 to the max number of breakdown columns editable
 
         $sheet->getColumnDimension('XX')->setVisible(false);    // Hide column M (this holds the values of preogramme id, class Id, subschool title, file type, session term Id, category, type, subject id and user Id)
 
@@ -1431,7 +1468,7 @@ class ResultUploadController extends Controller
             ],
         ];
 
-        $sheet->getStyle('A2:'.$alphabet[$no_of_count].'9')->applyFromArray($styleArray);     // set cells A2 to G10 to be bold by picking formatting from the style array
+        $sheet->getStyle('A2:' . $alphabet[$no_of_count] . '9')->applyFromArray($styleArray);     // set cells A2 to G10 to be bold by picking formatting from the style array
 
         $sheet->getStyle('A8:D8')->applyFromArray($outlineArray);
         $sheet->getStyle('A9')->applyFromArray($outlineArray);
@@ -1461,7 +1498,7 @@ class ResultUploadController extends Controller
         $sheet->mergeCells('A8:D8');
         $sheet->setCellValue('A3', 'Session Term  :- ' . $ses_term_name);                     //  set non editable data to merged cells starting from cell A3
         $sheet->mergeCells('A4:G4');                                                //  merge cells A4 to G4
-        $sheet->setCellValue('A4', 'Programme:- '. $prog_name);                     //  set non editable data to merged cells starting from cell A4
+        $sheet->setCellValue('A4', 'Programme:- ' . $prog_name);                     //  set non editable data to merged cells starting from cell A4
         $sheet->mergeCells('A5:G5');                                                //  merge cells A5 to G5
         $sheet->setCellValue('A5', 'Class:- ' . $class_desc_name);                  //  set non editable data to merged cells starting from cell A5
         $sheet->mergeCells('A6:G6');                                                //  merge cells A6 to G6
@@ -1486,7 +1523,7 @@ class ResultUploadController extends Controller
             $cell_count += $ca_count;
         }
 
-        $sheet->getStyle('A9:' .'A'.$row_number)->getAlignment()->setVertical(Alignment::VERTICAL_CENTER)->setWrapText(true);
+        $sheet->getStyle('A9:' . 'A' . $row_number)->getAlignment()->setVertical(Alignment::VERTICAL_CENTER)->setWrapText(true);
 
         // auto generate serial numbers and fill into column A, starting from cell A11
         $number = 0;
@@ -1514,15 +1551,15 @@ class ResultUploadController extends Controller
             for ($i = $cell_count; $i < ($cell_count + $ca_count); $i++) {
                 $sheet->getColumnDimension($alphabet[$i])->setWidth(13);
                 // if($category == 'ca') {
-                    if ($ca_count > 1) {
-                        if ($i < $ca_count) {
-                            $sheet->setCellValue($alphabet[$i] . '9', $ca_data[$CAs[$i]]['display_name']);
-                        } else {
-                            $sheet->setCellValue($alphabet[$i] . '9', $ca_data[$CAs[($i - $ca_count)]]['display_name']);
-                        }
+                if ($ca_count > 1) {
+                    if ($i < $ca_count) {
+                        $sheet->setCellValue($alphabet[$i] . '9', $ca_data[$CAs[$i]]['display_name']);
                     } else {
-                        $sheet->setCellValue($alphabet[$i] . '9', $ca_data[$CAs[0]]['display_name']);
+                        $sheet->setCellValue($alphabet[$i] . '9', $ca_data[$CAs[($i - $ca_count)]]['display_name']);
                     }
+                } else {
+                    $sheet->setCellValue($alphabet[$i] . '9', $ca_data[$CAs[0]]['display_name']);
+                }
                 // } else {
                 //     $sheet->setCellValue($alphabet[$i] . '9', $ca_data[$CAs[0]]['display_name']);
                 // }
@@ -1539,13 +1576,14 @@ class ResultUploadController extends Controller
         $sheet->setCellValue('C9', 'FULLNAME');              //  set cell C11 to non editable header (Fullname)
         $sheet->getColumnDimension('C')->setWidth(37);       //  set column width for column C
         $sheet->setCellValue('D9', 'SEX');              //  set cell C11 to non editable header (Fullname)
-        $sheet->getColumnDimension('D')->setWidth(15);       
+        $sheet->getColumnDimension('D')->setWidth(15);
+        $sheet->getColumnDimension('D')->setWidth(15);
 
         $cell_count = 0;
         for ($cell = 0; $cell <= $no_of_count; $cell++) {
-            if($cell < $ca_count) {
+            if ($cell < $ca_count) {
                 for ($i = 0; $i <= ($student_count - 1); $i++) {
-                    $validation = $sheet->getCell($alphabet[($cell+$cell_count)] . ($i + 10))->getDataValidation();
+                    $validation = $sheet->getCell($alphabet[($cell + $cell_count)] . ($i + 10))->getDataValidation();
                     $validation->setType(DataValidation::TYPE_DECIMAL);
                     $validation->setErrorStyle(DataValidation::STYLE_STOP);
                     $validation->setAllowBlank(false);
@@ -1554,13 +1592,13 @@ class ResultUploadController extends Controller
                     $validation->setErrorTitle('Input error');
                     $validation->setError('Number is not allowed!');
                     $validation->setPromptTitle('Allowed input');
-                    $validation->setPrompt('Only numbers between 0 and '. $ca_data[$CAs[($cell+$cell_count)]]['max_score'] .' are allowed.');
+                    $validation->setPrompt('Only numbers between 0 and ' . $ca_data[$CAs[($cell + $cell_count)]]['max_score'] . ' are allowed.');
                     $validation->setFormula1(0);
-                    $validation->setFormula2($ca_data[$CAs[($cell+$cell_count)]]['max_score']);
+                    $validation->setFormula2($ca_data[$CAs[($cell + $cell_count)]]['max_score']);
                 }
             } else {
                 for ($i = 0; $i <= ($student_count - 1); $i++) {
-                    $validation = $sheet->getCell($alphabet[($cell+$cell_count)] . ($i + 9))->getDataValidation();
+                    $validation = $sheet->getCell($alphabet[($cell + $cell_count)] . ($i + 9))->getDataValidation();
                     $validation->setType(DataValidation::TYPE_DECIMAL);
                     $validation->setErrorStyle(DataValidation::STYLE_STOP);
                     $validation->setAllowBlank(false);
@@ -1569,12 +1607,11 @@ class ResultUploadController extends Controller
                     $validation->setErrorTitle('Input error');
                     $validation->setError('Number is not allowed!');
                     $validation->setPromptTitle('Allowed input');
-                    $validation->setPrompt('Only numbers between 0 and '. $request->exam_max .' are allowed.');
+                    $validation->setPrompt('Only numbers between 0 and ' . $request->exam_max . ' are allowed.');
                     $validation->setFormula1(0);
                     $validation->setFormula2($request->exam_max);
                 }
             }
-
         }
 
         $sheet->setCellValue('XX1', 'result');               //  set hidden cell M1 to non editable value (result)
@@ -2068,7 +2105,7 @@ class ResultUploadController extends Controller
     public function upload_ca_and_exam_file(Request $request)
     {
         $ses_term = SessionTerm::with('session', 'term')->where('id', $request->sessTerm)->first();                                               //  get active session-term details
-        $ses_term_name = $ses_term->session->sesname.' - '.$ses_term->term->term_name;            //  get the session-term name from session and term
+        $ses_term_name = $ses_term->session->sesname . ' - ' . $ses_term->term->term_name;            //  get the session-term name from session and term
         $ses_term_id = $ses_term->id;                                                             //  get session-term Id
         $subschoolname = SubSchool::where('id', $this->subschid)->first()->sub_sch_name;          //  get subschool name
         $subschoolTitle = SubSchool::where('id', $this->subschid)->first()->sub_sch_title;        //  get subschool title
@@ -2106,12 +2143,11 @@ class ResultUploadController extends Controller
             'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3', 'ca1', 'ca2', 'ca3',
         );
 
-        $a = array_filter($ca_array, function ($el) use($ca_count) {
-        	if($ca_count == 1) {
-            	return $el == 'ca1';
-            }
-            elseif($ca_count == 2){
-            	return $el == 'ca1' || $el == 'ca2';
+        $a = array_filter($ca_array, function ($el) use ($ca_count) {
+            if ($ca_count == 1) {
+                return $el == 'ca1';
+            } elseif ($ca_count == 2) {
+                return $el == 'ca1' || $el == 'ca2';
             }
             return $el;
         });
@@ -2139,8 +2175,8 @@ class ResultUploadController extends Controller
 
         if (
             $fileSubschoolTitle != '' && $fileSubschoolTitle == $subschoolTitle && $fileType == 'result' &&
-            $fileSessTerm == $ses_term_id && $fileProgramme == $prog_id && $fileClass == $class_desc_id && $fileCategory == $category)
-        {
+            $fileSessTerm == $ses_term_id && $fileProgramme == $prog_id && $fileClass == $class_desc_id && $fileCategory == $category
+        ) {
             $response = [];       //   Array to hold duplicate student name
 
             for ($row = 10; $row <= $highestRow; $row++) {
@@ -2148,9 +2184,9 @@ class ResultUploadController extends Controller
                 $cell_count = 0;
                 for ($cell = 0; $cell <= ($subject_count - 1); $cell++) {
                     $course_reg = CourseRegistration::where(['user_id' => $user_id, 'subject_id' => $subjects[$cell]['id'], 'session_term_id' => $ses_term_id])->first();
-                    if($course_reg) {
+                    if ($course_reg) {
                         $result = Result::where(['user_id' => $user_id, 'course_reg_id' => $course_reg->id])->first();
-                        if(!$result){
+                        if (!$result) {
                             $status = [];
                             for ($i = $cell_count; $i < ($cell_count + $ca_count); $i++) {
                                 $score = $sheet->getCellByColumnAndRow($columnNumber[$i], $row)->getValue();
@@ -2160,7 +2196,7 @@ class ResultUploadController extends Controller
                                     $status[] = 'filled';
                                 }
 
-                                if($score)  {
+                                if ($score) {
                                     if ($ca_count > 1) {
                                         if ($i < $ca_count) {
                                             $ca_data[$CAs[$i]]['entities']["entity1"]['score'] = $score;
@@ -2178,7 +2214,7 @@ class ResultUploadController extends Controller
                                 'session_term_id' => $ses_term_id,
                                 'course_reg_id' => $course_reg->id
                             ]);
-                            if(in_array('filled', $status, true)){
+                            if (in_array('filled', $status, true)) {
                                 $allCa = 0;
                                 foreach ($ca_data as $key => $val) {
                                     $allCa += $ca_break->calculateAllCa($val);
@@ -2188,7 +2224,7 @@ class ResultUploadController extends Controller
                                 $uploaded->ca_total = $allCa;
                                 $uploaded->save();
                             }
-                        }else {
+                        } else {
                             $array = json_decode($result->ca, true);
                             $status = [];
 
@@ -2200,7 +2236,7 @@ class ResultUploadController extends Controller
                                     array_push($status, 'filled');
                                 }
 
-                                if($score)  {
+                                if ($score) {
                                     if ($ca_count > 1) {
                                         if ($i < $ca_count) {
                                             $ca_data[$CAs[$i]]['entities']["entity1"]['score'] = $score;
@@ -2213,7 +2249,7 @@ class ResultUploadController extends Controller
                                 }
                             }
                             $exam_score = $sheet->getCellByColumnAndRow($columnNumber[$ca_count], $row)->getValue();
-                            if(in_array('filled', $status, true)){
+                            if (in_array('filled', $status, true)) {
                                 $allCa = 0;
                                 foreach ($array as $key => $val) {
                                     $allCa += $ca_break->calculateAllCa($val);
@@ -2223,7 +2259,6 @@ class ResultUploadController extends Controller
                                 $result->exam_score = $exam_score;
                                 $result->save();
                             }
-
                         }
                     }
                     $cell_count += $ca_count;
@@ -2236,27 +2271,27 @@ class ResultUploadController extends Controller
                     'Type' => "CA and Exam",
                     'Programme' => $prog_name
                 ])
-                ->log('Uploaded CA and Exam scores for '. $class_desc_name . ' at ' . $subschoolname . ' for ' . $ses_term_name);
+                ->log('Uploaded CA and Exam scores for ' . $class_desc_name . ' at ' . $subschoolname . ' for ' . $ses_term_name);
             return response()->json($response, 280);
         } else {
             $file_error = [];
-            if($fileSubschoolTitle != $subschoolTitle){
-                array_push($file_error, ['error' => 'This file does not belong to '.$subschoolname.'. Try downloading the correct file for this school']);
+            if ($fileSubschoolTitle != $subschoolTitle) {
+                array_push($file_error, ['error' => 'This file does not belong to ' . $subschoolname . '. Try downloading the correct file for this school']);
             }
-            if($fileType != 'result'){
+            if ($fileType != 'result') {
                 array_push($file_error, ['error' => 'The file you are trying to upload is not a Scores file. Download the appropriate file to upload Scores']);
             }
-            if($fileSessTerm != $ses_term_id){
-                array_push($file_error, ['error' => 'The Scores you are trying to upload is not for '.$ses_term_name.'. Try uploading the correct file']);
+            if ($fileSessTerm != $ses_term_id) {
+                array_push($file_error, ['error' => 'The Scores you are trying to upload is not for ' . $ses_term_name . '. Try uploading the correct file']);
             }
-            if($fileProgramme != $prog_id){
-                array_push($file_error, ['error' => 'The Scores you are trying to upload is not for '.$prog_name.'. Try downloading the appropriate file for '.$prog_name.' or upload the correct file']);
+            if ($fileProgramme != $prog_id) {
+                array_push($file_error, ['error' => 'The Scores you are trying to upload is not for ' . $prog_name . '. Try downloading the appropriate file for ' . $prog_name . ' or upload the correct file']);
             }
-            if($fileClass != $class_desc_id){
-                array_push($file_error, ['error' => 'The Scores you are trying to upload is not for '.$class_desc_name.'. Try downloading the appropriate file for '.$class_desc_name.' or upload the correct file']);
+            if ($fileClass != $class_desc_id) {
+                array_push($file_error, ['error' => 'The Scores you are trying to upload is not for ' . $class_desc_name . '. Try downloading the appropriate file for ' . $class_desc_name . ' or upload the correct file']);
             }
-            if($fileCategory != $category){
-                array_push($file_error, ['error' => 'The Scores you are trying to upload is not for '.$category.'. Try downloading the appropriate file for '.$category.' or upload the correct file']);
+            if ($fileCategory != $category) {
+                array_push($file_error, ['error' => 'The Scores you are trying to upload is not for ' . $category . '. Try downloading the appropriate file for ' . $category . ' or upload the correct file']);
             }
             return response()->json($file_error, 250);
         }
@@ -3105,7 +3140,8 @@ class ResultUploadController extends Controller
         $result->ca_total = $allCa;
 
         $result->save();
-        
+
+
         return response()->json(['message' => 'Results saved successfully', 'data' => $result]);
     }
 
@@ -3113,9 +3149,9 @@ class ResultUploadController extends Controller
     // public function getStudentScores(Request $request)
     // {
     //     // dd($request->all());
-    //     $studentId = $request->input('student_id'); 
-    //     $resultId = $request->input('course_reg_id'); 
-    //     $sessionTermId = $request->input('sessTermId'); 
+    //     $studentId = $request->input('student_id');
+    //     $resultId = $request->input('course_reg_id');
+    //     $sessionTermId = $request->input('sessTermId');
 
     //     $result = Result::where('user_id', $studentId)
     //                     ->where('session_term_id', $sessionTermId)
