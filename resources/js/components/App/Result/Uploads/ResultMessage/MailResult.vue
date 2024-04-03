@@ -537,11 +537,10 @@ export default {
       axios
         .post("/result/messaging/mail/fetch_email_analytics")
         .then((res) => {
+          // console.log(res, 1233);
           this.loading = false;
-          this.total_result_email = data.total_result_email;
-          this.total_active_sess_term_result_email =
-            data.total_active_sess_term_result_email;
-          fetchMailData();
+          this.total_result_email = res.data.total_active_sess_term_result_sms;
+          this.total_active_sess_term_result_email = res.data.total_result_sms;
         })
 
         .finally(() => {
@@ -552,9 +551,11 @@ export default {
       this.loading = true;
       axios
         .post("/result/messaging/mail/send_result_by_email", this.emailData)
-        .then((res) => {})
+        .then((res) => {
+          this.fetchMailData();
+        })
         .catch((err) => {
-          swal("Error", this.getMessage("failedMessage"), "error");
+          // swal("Error", this.getMessage("failedMessage"), "error");
         })
         .finally(() => {
           this.loading = false;
