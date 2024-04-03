@@ -347,9 +347,8 @@ class ResultUploadController extends Controller
     //  function to get subjects by classteachers
     public function all_subjects(Request $request)
     {
-        // dd(234);
         $classes = DB::table('class_descriptions as cd')
-            ->join('program_class as pcc', 'pcc.class_id', 'cd.class_id')
+            ->join('program_class as pcc', 'pcc.id', 'cd.program_class_id')
             ->join('programme_subject as ps', 'ps.programme_id', 'pcc.program_id')
             ->join('subjects as s', 's.id', '=', 'ps.subject_id')
             ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')

@@ -7,6 +7,5 @@ use Illuminate\Database\Eloquent\Model;
 
 class ResultMessaging extends Model
 {
-    use HasFactory;
     protected $guarded = [];
 }
