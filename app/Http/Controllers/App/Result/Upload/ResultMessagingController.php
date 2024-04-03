@@ -3,12 +3,15 @@
 namespace App\Http\Controllers\App\Result\Upload;
 
 use App\Http\Controllers\Controller;
+use App\Mail\sendResultByMail;
+use App\ResultMessaging;
 use App\Tenant\Programme;
+use App\Tenant\StudentRegistration;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
-
+use Illuminate\Support\Facades\Mail;
 use Inertia\Inertia;
 
 class ResultMessagingController extends Controller
@@ -90,8 +93,148 @@ class ResultMessagingController extends Controller
                     'ct.session_term_id' => $active_session_term_id,
                     'pc.program_id' => $prog_id
                 ])->distinct()->orderBy('c.class_name')->get();
-            // dd($classes);
         }
         return $classes;
     }
+
+    public function email_message(Request $request) {
+        $sessTermId = $request->filter['sessTermId'];
+        $progId = $request->filter['progId'];
+        $classDescId = $request->filter['classDescId'];
+
+        $student_reg = StudentRegistration::with('users')
+            ->join('users as reg_users', 'student_registrations.user_id', '=', 'reg_users.id')
+            ->leftJoin('guardian_wards', 'student_registrations.user_id', '=', 'guardian_wards.ward_user_id')
+            ->leftJoin('users', 'guardian_wards.guardian_user_id', '=', 'users.id')
+            ->leftJoin('result_messagings as result_msg', 'student_registrations.id', '=', 'result_msg.student_reg_id')
+            ->where([
+                'student_registrations.session_term_id' => $sessTermId,
+                'programme_id' => $progId,
+                'class_description_id' => $classDescId
+            ])
+            ->select(
+                'result_msg.id as res_msg_id',
+                'result_msg.parent_email as res_email',
+                'student_registrations.id as reg_id', 
+                'users.email as parent_email', 
+                'reg_users.fname as fname', 
+                'reg_users.lname as lname', 
+                'reg_users.mname as mname', 
+                'reg_users.user_id as user_id'
+            );
+            $student_reg = $student_reg->get();
+            // return $student_reg;
+        // $student_reg = $student_reg->paginate(20);
+
+        // $count = 0;
+        foreach ($student_reg as $key => $stu) {
+            $existing_reg = ResultMessaging::where([
+                'student_reg_id'=>$stu->reg_id,
+                'type'=> 'email'
+            ])->first();
+            if(is_null( $existing_reg)){
+                $insertStudentForemail =  ResultMessaging::updateOrCreate(
+                    [
+                        'student_reg_id' => $stu->reg_id,
+                        'type' => 'email'
+                    ],
+                    [
+                        'type' => 'email',
+                        'student_reg_id' => $stu->reg_id,
+                        'parent_email' => $stu->parent_email,
+                        'status' => 'pending',
+                        'session_term_id' =>  $sessTermId,
+                        'sub_school_id' => $this->subschid
+                    ]
+                );
+            }
+        }
+        return true;
+
+
+    }
+
+    public function fetch_email (Request $request){
+        $sessTermId = $request->filter['sessTermId'];
+        $progId = $request->filter['progId'];
+        $classDescId = $request->filter['classDescId'];
+        
+        $student_reg = StudentRegistration::with('users')
+            ->join('users as reg_users', 'student_registrations.user_id', '=', 'reg_users.id')
+            ->leftJoin('guardian_wards', 'student_registrations.user_id', '=', 'guardian_wards.ward_user_id')
+            ->leftJoin('users', 'guardian_wards.guardian_user_id', '=', 'users.id')
+            ->join('result_messagings as result_msg', 'student_registrations.id', '=', 'result_msg.student_reg_id')
+            ->where([
+                'result_msg.session_term_id' => $sessTermId,
+                'programme_id' => $progId,
+                'class_description_id' => $classDescId,
+                'type' => 'email'
+            ])
+            ->select(
+                'result_msg.id as res_msg_id',
+                'result_msg.status as res_msg_status',
+                'result_msg.parent_email as res_email',
+                'student_registrations.id as reg_id', 
+                'reg_users.fname as fname', 
+                'reg_users.lname as lname', 
+                'reg_users.mname as mname', 
+                'reg_users.user_id as user_id',
+                'reg_users.id as userid'
+            )->get();
+        return response()->json(['data'=> $student_reg, 'message'=> 'fetch record successfully'], 200);
+    }
+
+    public function edit_email(Request $request) {
+        $editEmail = ResultMessaging::where('id', $request->id)
+        ->update(['parent_email'=> $request->email]);
+        
+        return $editEmail;
+    }
+
+    public function delete_email(Request $request)
+    {
+        $record = ResultMessaging::where(['id' => $request->id, 'student_reg_id' => $request->reg_id])->delete();
+        if ($record) {
+            return true;
+        }
+    }
+
+    public function fetch_email_analytics(Request $request)
+    {
+
+        $ses_term = getActiveTerm($this->subschid);
+
+        $total_result_email = ResultMessaging::where([
+            'type' => 'email',
+            'status' => 'sent',
+            'sub_school_id' => $this->subschid
+        ])->count();
+
+
+        $total_active_sess_term_result_email = ResultMessaging::where([
+            'session_term_id' => $ses_term->id,
+            'type' => 'email',
+            'status' => 'sent',
+            'sub_school_id' => $this->subschid
+        ])->count();
+
+
+
+
+        return response()->json(
+            [
+                'total_active_sess_term_result_sms' => $total_active_sess_term_result_email, 
+                'total_result_sms' => $total_result_email, 'message' => 'fetch analytic successfully'
+            ],200
+        );
+    }
+
+    public function send_result_by_email(Request $request)
+    {
+        $parent_details = $request->all();
+        foreach ($parent_details as $key => $value) {
+            Mail::to($value['res_email'])->send(new sendResultByMail($value));
+        };
+    }
+    
 }
