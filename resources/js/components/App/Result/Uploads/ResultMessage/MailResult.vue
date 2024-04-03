@@ -549,6 +549,12 @@ export default {
     },
     sendResultByEmail() {
       this.loading = true;
+
+      // let data = this.emailData.filter(
+      //   (ele) => ele.res_msg_status == "pending"
+      // );
+      // return console.log(data, 123344);
+
       axios
         .post("/result/messaging/mail/send_result_by_email", this.emailData)
         .then((res) => {
@@ -559,6 +565,8 @@ export default {
         })
         .finally(() => {
           this.loading = false;
+          this.fetchMailData();
+          this.fetch_email_analytics();
         });
     },
     getProgramme() {
