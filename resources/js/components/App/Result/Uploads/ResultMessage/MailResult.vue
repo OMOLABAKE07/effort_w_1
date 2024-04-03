@@ -1,17 +1,10 @@
 <template>
   <div>
     <div class="main-card mb-4 card">
-      <VueElementLoading
-        :active="loading"
-        spinner="line-scale"
-        color="var(--primary)"
-      />
+      <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
 
       <div class="card-body">
-        <div
-          class="row mb-4"
-          style="border-bottom: 1px solid #dddddd !important"
-        >
+        <div class="row mb-4" style="border-bottom: 1px solid #dddddd !important">
           <div class="col-md-6">
             <div class="card mb-3 widget-content pink" style="height: 80px">
               <div class="widget-content-wrapper">
@@ -25,7 +18,7 @@
                 </div>
                 <div class="widget-content-right">
                   <div class="widget-numbers text-dark">
-                    <h1 class="font-weight-bold">300</h1>
+                    <h1 class="font-weight-bold">{{ total_result_email }}</h1>
                   </div>
                 </div>
               </div>
@@ -44,7 +37,7 @@
                 </div>
                 <div class="widget-content-right">
                   <div class="widget-numbers text-dark">
-                    <h1 class="font-weight-bold">600</h1>
+                    <h1 class="font-weight-bold">{{ total_active_sess_term_result_email }}</h1>
                   </div>
                 </div>
               </div>
@@ -59,20 +52,12 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Session-Term</span>
               </div>
-              <select
-                class="form-control custom-select"
-                v-model="filter.sessTermId"
-                @change="getSubjectTeacherAllocation()"
-              >
+              <select class="form-control custom-select" v-model="filter.sessTermId">
                 <option value="">-- Select Term --</option>
-                <option
-                  v-for="ses_term in sesTermAll"
-                  :key="ses_term.id"
-                  :value="ses_term.id"
-                >
+                <option v-for="ses_term in sesTermAll" :key="ses_term.id" :value="ses_term.id">
                   {{
-                    ses_term.session.sesname + " - " + ses_term.term.term_name
-                  }}
+        ses_term.session.sesname + " - " + ses_term.term.term_name
+      }}
                 </option>
               </select>
             </div>
@@ -83,20 +68,11 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Programme</span>
               </div>
-              <select
-                class="form-control custom-select"
-                v-model="filter.progId"
-                @change="
-                  getClasses();
-                  searchSubjectAllocation();
-                "
-              >
+              <select class="form-control custom-select" v-model="filter.progId" @change="
+        getClasses();
+      ">
                 <option value="">-- Select Programme --</option>
-                <option
-                  v-for="prog in programmes"
-                  :key="prog.id"
-                  :value="prog.id"
-                >
+                <option v-for="prog in programmes" :key="prog.id" :value="prog.id">
                   {{ prog.prog_name }}
                 </option>
               </select>
@@ -111,20 +87,10 @@
                 </span>
                 <span class="input-group-text" v-else>Class</span>
               </div>
-              <select
-                class="form-control custom-select"
-                v-model="filter.classDescId"
-                @change="
-                  getSubject();
-                  searchSubjectAllocation();
-                "
-              >
+              <select class="form-control custom-select" v-model="filter.classDescId">
                 <option value="">-- Select Class --</option>
-                <option
-                  v-for="class_desc in class_descriptions"
-                  :key="class_desc.class_description_id"
-                  :value="class_desc.class_description_id"
-                >
+                <option v-for="class_desc in class_descriptions" :key="class_desc.class_description_id"
+                  :value="class_desc.class_description_id">
                   {{ class_desc.className }}
                 </option>
               </select>
@@ -135,344 +101,175 @@
               <div class="input-group-append">
                 <span class="input-group-text">Student</span>
               </div>
-              <input
-                data-v-d1e39166=""
-                type="text"
-                placeholder="Name or User ID"
-                class="form-control"
-              />
+              <input data-v-d1e39166="" type="text" placeholder="Name or User ID" class="form-control" />
             </div>
           </div>
-          <div class="col-md-6 ml-auto">
-            <button
-              data-v-d1e39166=""
-              class="btn btn-success float-right ms-4 btn-deep"
-            >
+          <div class="col-md-6 ml-auto" v-if="filter.progId && filter.classDescId && filter.sessTermId">
+            <button @click="fetchMail()" data-v-d1e39166="" class="btn btn-success float-right ms-4 btn-deep">
               Fetch Parent Mail
             </button>
           </div>
         </div>
+        <div v-if="emailLoad">
+          <div class="alert alert-warning text-center">
+            <h4>Select all filters to fetch email</h4>
+          </div>
+        </div>
+        <div v-else>
+          <div class="card">
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-6 col-sm-12 col-xl-6 col-lg-6">
+                  <div class="scroll-area-lg">
+                    <table class="table table-sm table-striped table-bordered table-hover table-responsive-sm ">
+                      <thead>
+                        <tr class="text-left">
+                          <th>#</th>
+                          <th>Student name</th>
+                          <th>Parent Mail</th>
+                          <th>Status</th>
+                          <th>Action</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr v-for="(user, index) in emailData" :key="index">
+                          <td>{{ index + 1 }}</td>
+                          <td>
+                            <strong>
+                              {{ user.fname + " " + user.lname + " " + user.mname }} <br />
+                            </strong>
+                            {{ user.user_id }}
+                          </td>
+                          <td class="text-mail">{{ user.res_email }}</td>
+                          <td>
+                            <span class="badge" :class="{
+        'badge-danger':
+          user.res_msg_status == 'pending',
+        'badge-success': user.res_msg_status == 'sent',
+      }">
+                              {{ user.res_msg_status }}
+                            </span>
+                          </td>
+                          <td class="text-center">
+                            <div class="d-flex">
 
-        <div class="card">
-          <div class="card-body">
-            <div class="row">
-              <div class="col-md-6">
-                <table
-                  class="table table-sm table-striped table-bordered table-hover table-responsive-sm font-weight-bold"
-                >
-                  <thead>
-                    <tr>
-                      <th>#</th>
-                      <th>Student name</th>
-                      <th>Parent Mail</th>
-                      <th>Status</th>
-                      <th>Action</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>1</td>
-                      <td>
-                        Akindehin Isiaka <br />
-                        FUNMC/212
-                      </td>
-                      <td>akindeyin@gmail.com</td>
-                      <td class="text-center">
-                        <button
-                          class="ml-1 badge badge-pill badge-success badge-success"
+                              <i @click="
+        form.id = user.res_msg_id;
+      form.email = user.res_email;
+      $bvModal.show('edit-email');
+      " style="cursor: pointer;" title="Edit" class="fa fa-pencil-square-o text-primary" aria-hidden="true"></i>
+                              <i @click="
+        delete_email(
+          user.res_msg_id,
+          user.reg_id,
+          index
+        )
+        " style="cursor: pointer;" title="Remove" class="fa fa-trash text-danger" aria-hidden="true"></i>
+                              <!-- <b-dropdown
+                          toggle-class="btn-icon btn-icon-only"
+                          variant="link"
+                          right
                         >
-                          sent
-                        </button>
-                      </td>
-                      <td class="text-center">
-                        <div
-                          class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                        >
-                          <b-dropdown
-                            toggle-class="btn-icon btn-icon-only"
-                            variant="link"
-                            right
-                          >
-                            <span slot="button-content">
-                              <font-awesome-icon icon="th" />
-                            </span>
-                            <div>
-                              <button
-                                type="button"
-                                tabindex="0"
-                                class="dropdown-item"
-                              >
-                                <i
-                                  class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                                ></i>
-                                <span>Edit </span>
-                              </button>
+                          <span slot="button-content">
+                            <font-awesome-icon icon="th" />
+                          </span>
+                          <div>
+                            <button
+                            @click="
+                                      form.id = user.res_msg_id;
+                                      form.email = user.res_email;
+                                      $bvModal.show('edit-email');
+                                    "
+                              type="button"
+                              tabindex="0"
+                              class="dropdown-item"
+                            >
+                              <i
+                                class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
+                              ></i>
+                              <span>Edit </span>
+                            </button>
+                          </div>
+                          <div>
+                            <button
+                              type="button"
+                              tabindex="0"
+                              class="dropdown-item"
+                            >
+                              <i
+                                class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
+                              ></i>
+                              <span>Remove</span>
+                            </button>
+                          </div>
+                        </b-dropdown> -->
                             </div>
-                            <div>
-                              <button
-                                type="button"
-                                tabindex="0"
-                                class="dropdown-item"
-                              >
-                                <i
-                                  class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                                ></i>
-                                <span>Remove</span>
-                              </button>
-                            </div>
-                          </b-dropdown>
-                        </div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>2</td>
-                      <td>
-                        Ademilade feyi <br />
-                        FUNMC/212
-                      </td>
-                      <td>ademil@gmail.com</td>
-                      <td class="text-center">
-                        <button
-                          class="ml-1 badge badge-pill badge-success badge-success"
-                        >
-                          sent
-                        </button>
-                      </td>
-                      <td class="text-center">
-                        <div
-                          class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                        >
-                          <b-dropdown
-                            toggle-class="btn-icon btn-icon-only"
-                            variant="link"
-                            right
-                          >
-                            <span slot="button-content">
-                              <font-awesome-icon icon="th" />
-                            </span>
-                            <div>
-                              <button
-                                type="button"
-                                tabindex="0"
-                                class="dropdown-item"
-                              >
-                                <i
-                                  class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                                ></i>
-                                <span>Edit </span>
-                              </button>
-                            </div>
-                            <div>
-                              <button
-                                type="button"
-                                tabindex="0"
-                                class="dropdown-item"
-                              >
-                                <i
-                                  class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                                ></i>
-                                <span>Remove</span>
-                              </button>
-                            </div>
-                          </b-dropdown>
-                        </div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>3</td>
-                      <td>
-                        Alabi Joseph <br />
-                        FUNMC/212
-                      </td>
-                      <td>alabi@gmail.com</td>
-                      <td class="text-center">
-                        <button
-                          class="ml-1 badge badge-pill badge-success badge-success"
-                        >
-                          sent
-                        </button>
-                      </td>
-                      <td class="text-center">
-                        <div
-                          class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                        >
-                          <b-dropdown
-                            toggle-class="btn-icon btn-icon-only"
-                            variant="link"
-                            right
-                          >
-                            <span slot="button-content">
-                              <font-awesome-icon icon="th" />
-                            </span>
-                            <div>
-                              <button
-                                type="button"
-                                tabindex="0"
-                                class="dropdown-item"
-                              >
-                                <i
-                                  class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                                ></i>
-                                <span>Edit </span>
-                              </button>
-                            </div>
-                            <div>
-                              <button
-                                type="button"
-                                tabindex="0"
-                                class="dropdown-item"
-                              >
-                                <i
-                                  class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                                ></i>
-                                <span>Remove</span>
-                              </button>
-                            </div>
-                          </b-dropdown>
-                        </div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>4</td>
-                      <td>
-                        Lamidi John <br />
-                        FUNMC/212
-                      </td>
-                      <td>john@gmail.com</td>
-                      <td class="text-center">
-                        <button
-                          class="ml-1 badge badge-pill badge-success badge-warning"
-                        >
-                          pending
-                        </button>
-                      </td>
-                      <td class="text-center">
-                        <div
-                          class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                        >
-                          <b-dropdown
-                            toggle-class="btn-icon btn-icon-only"
-                            variant="link"
-                            right
-                          >
-                            <span slot="button-content">
-                              <font-awesome-icon icon="th" />
-                            </span>
-                            <div>
-                              <button
-                                type="button"
-                                tabindex="0"
-                                class="dropdown-item"
-                              >
-                                <i
-                                  class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                                ></i>
-                                <span>Edit </span>
-                              </button>
-                            </div>
-                            <div>
-                              <button
-                                type="button"
-                                tabindex="0"
-                                class="dropdown-item"
-                              >
-                                <i
-                                  class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                                ></i>
-                                <span>Remove</span>
-                              </button>
-                            </div>
-                          </b-dropdown>
-                        </div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>5</td>
-                      <td>
-                        Lamidi John <br />
-                        FUNMC/212
-                      </td>
-                      <td>john@gmail.com</td>
-                      <td class="text-center">
-                        <button
-                          class="ml-1 badge badge-pill badge-success badge-warning"
-                        >
-                          pending
-                        </button>
-                      </td>
-                      <td class="text-center">
-                        <div
-                          class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                        >
-                          <b-dropdown
-                            toggle-class="btn-icon btn-icon-only"
-                            variant="link"
-                            right
-                          >
-                            <span slot="button-content">
-                              <font-awesome-icon icon="th" />
-                            </span>
-                            <div>
-                              <button
-                                type="button"
-                                tabindex="0"
-                                class="dropdown-item"
-                              >
-                                <i
-                                  class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                                ></i>
-                                <span>Edit </span>
-                              </button>
-                            </div>
-                            <div>
-                              <button
-                                type="button"
-                                tabindex="0"
-                                class="dropdown-item"
-                              >
-                                <i
-                                  class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                                ></i>
-                                <span>Remove</span>
-                              </button>
-                            </div>
-                          </b-dropdown>
-                        </div>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <div class="col-md-6">
-                <div class="card parent p-5 text-bold">
-                  <p><b>Dear Parent,</b> <br /></p>
-                  <p>
-                    (Adebayo Seun) Result for the first Term 2023/2024 Academic
-                    Session <br />
-                  </p>
-                  <p><b>Download Result here:</b> <br /></p>
-                  <a href="#" style="color: green"
-                    >https//ademolabadmus-Result-jss2.potters-college.net</a
-                  ><br />
-                  <p>
-                    You can login to the School portal to download your child
-                    Result <br />
-                  </p>
-                  <p>Regards, <br /></p>
-                  <p>Potter's Model College</p>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
                 </div>
-                <button
-                  data-v-d1e39166=""
-                  class="btn btn-success print float-right mt-3"
-                >
-                  Send Result
-                </button>
+                <div class="col-md-6 col-sm-12 col-xl-6 col-lg-6">
+                  <div class="card parent p-5 text-bold">
+                    <p><b>Dear Parent,</b> <br /></p>
+                    <p>
+                      (Adebayo Seun) Result for the first Term 2023/2024 Academic
+                      Session <br />
+                    </p>
+                    <p><b>Download Result here:</b> <br /></p>
+                    <a href="#" style="color: green">https//ademolabadmus-Result-jss2.potters-college.net</a><br />
+                    <p>
+                      You can login to the School portal to download your child
+                      Result <br />
+                    </p>
+                    <p>Regards, <br /></p>
+                    <p>Potter's Model College</p>
+                  </div>
+                  <button data-v-d1e39166="" class="btn btn-success print float-right mt-3"
+                    @click="sendResultByEmail()">
+                    Send Result
+                  </button>
+                </div>
               </div>
             </div>
           </div>
+
         </div>
       </div>
     </div>
+    <b-modal size="md" id="edit-email" hide-footer>
+      <template v-slot:modal-title> Edit Parent Email </template>
+
+      <div class="main-card card">
+        <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
+        <form @submit.prevent="editEmail">
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-12">
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text">Email address</span>
+                  </div>
+                  <input type="email" class="form-control" placeholder="johndoe@gmail.com" v-model="form.email"
+                    required />
+                </div>
+                <!-- <p class="text-danger ml-2">{{validationError('name')}}</p> -->
+              </div>
+            </div>
+          </div>
+          <div class="d-block text-right card-footer">
+            <button type="button" class="mr-2 btn btn-link btn-sm" @click="closeMe">
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-primary btn-sm">
+              Edit Parent Email Address
+            </button>
+          </div>
+        </form>
+      </div>
+    </b-modal>
   </div>
 
   <!-- create quiz name  -->
@@ -485,6 +282,7 @@ import VuePerfectScrollbar from "vue-perfect-scrollbar";
 import VueElementLoading from "vue-element-loading";
 import Slick from "vue-slick";
 import Spinner from "vue-spinkit";
+import toastr from "toastr";
 import Trend from "vuetrend";
 import { library } from "@fortawesome/fontawesome-svg-core";
 import {
@@ -534,17 +332,165 @@ export default {
         progId: "",
       },
       programmes: {},
-      subjects: {},
-      duplicates: {},
-      allocations: {},
-      currentAllocation: {},
-      caType: {},
-      duplicates: {},
-      settings: {},
-      allocation: {},
+      emailData: {},
+      emailLoad: true,
+      form: {
+        email: "",
+        id: "",
+      },
+      total_active_sess_term_result_email: 0,
+      total_result_email: 0,
+      send_result_by_email: {},
+      // subjects: {},
+      // duplicates: {},
+      // allocations: {},
+      // currentAllocation: {},
+      // caType: {},
+      // duplicates: {},
+      // settings: {},
+      // allocation: {},
     };
   },
   methods: {
+
+    fetchMail() {
+      this.loading = true;
+      axios
+        .post("/result/messaging/mail/email_message",
+          {
+            filter: this.filter
+          })
+        .then((res) => {
+          this.fetchMailData();
+          this.loading = false;
+          this.emailLoad = false;
+        })
+        .catch((err) => {
+          this.loading = false;
+          toastr.error("Unable to fecth history");
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
+
+    fetchMailData(filters = null, url = false) {
+      this.loading = true;
+      let uri = url ? url : this.$route('result.messaging.fetch_email')
+      axios
+        .post(uri,
+          {
+            filter: this.filter
+          })
+        .then((res) => {
+          // console.log(res);
+          this.emailData = res.data.data
+          // this.quickTransfer = res.data.data;
+          this.loading = false;
+        })
+        .catch((err) => {
+          this.loading = false;
+          toastr.error("Unable to fecth history");
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
+
+    editEmail() {
+      this.loading = true;
+
+      axios
+        .post("/result/messaging/mail/edit_email", this.form)
+        .then((res) => {
+          this.loading = false;
+          toastr.success("Parent Email Changed");
+          this.closeMe();
+          this.fetchMailData();
+        })
+        .catch((err) => {
+          this.loading = false;
+          toastr.error("Unable to perform action");
+        })
+        .finally(() => {
+          this.loading = false;
+          this.fetchMailData();
+          this.closeMe();
+
+        });
+    },
+
+    closeMe() {
+      this.$bvModal.hide("edit-email");
+    },
+
+    delete_email(rec, stu_reg_id, idx) {
+      this.$swal({
+        icon: "warning",
+        title: "Delete Student For Email",
+        text: "Are you sure you want to perform this operation?",
+        type: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Yes Continue!",
+        cancelButtonText: "No, Exit!",
+        cancelButtonColor: "#d92550",
+        showCloseButton: true,
+        showLoaderOnConfirm: true,
+      }).then((result) => {
+        if (result.value) {
+          this.loading = true;
+
+          this.emailData.splice(idx, 1);
+
+          axios
+            .post(this.$route("result.messaging.delete_email"), {
+              id: rec,
+              reg_id: stu_reg_id,
+            })
+            .then(({ data }) => {
+              this.loading = false;
+
+              toastr["success"]("operation Successful", "success");
+            })
+            .catch((err) => {
+              this.loading = false;
+              this.$swal("Error", "Operation Failed", "error");
+            });
+        } else {
+          this.$swal("Cancelled", "Operation Cancelled", "info");
+          this.loading = false;
+        }
+      });
+    },
+    fetch_email_analytics() {
+      this.loading = true;
+      axios
+        .get("result.messaging.fetch_email_analytics")
+        .then((res) => {
+          this.loading = false;
+          this.total_result_email = data.total_result_email;
+          this.total_active_sess_term_result_email = data.total_active_sess_term_result_email;
+          fetchMailData();
+        })
+
+        .finally(() => {
+          this.loading = false;
+        });
+    },
+    sendResultByEmail() {
+      this.loading = true;
+      axios
+        .post("/result/messaging/mail/send_result_by_email", this.emailData)
+        .then((res) => {
+
+        })
+        .catch((err) => {
+          swal("Error", this.getMessage("failedMessage"), "error");
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
     getProgramme() {
       this.loading = true;
       axios
@@ -638,6 +584,9 @@ export default {
   mounted() {
     this.getAllTerm();
     this.getProgramme();
+    this.fetch_email_analytics();
+    this.emailLoad = true;
+
   },
 };
 </script>
@@ -659,5 +608,9 @@ export default {
   border: 1px solid green;
   font-size: 16px;
   font-weight: 20px;
+}
+
+.text-mail {
+  width: 2%;
 }
 </style>
