@@ -186,8 +186,19 @@ class ResultMessagingController extends Controller
                 'reg_users.id as userid',
                 'term.term_name',
                 's.sesname'
-            )->get();
-        return response()->json(['data' => $student_reg, 'message' => 'fetch record successfully'], 200);
+            );
+        $data =  $student_reg->get();
+
+        $search = $request->filter['search'];
+        if (!empty($search)) {
+            $data = $data->filter(function ($item) use ($search) {
+                return stripos($item->fname, $search) !== false ||
+                    stripos($item->lname, $search) !== false ||
+                    stripos($item->mname, $search) !== false ||
+                    stripos($item->user_id, $search) !== false;
+            });
+        }
+        return response()->json(['data' => $data, 'message' => 'fetch record successfully'], 200);
     }
 
     public function edit_email(Request $request)

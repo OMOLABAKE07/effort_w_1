@@ -130,10 +130,11 @@
                 <span class="input-group-text">Student</span>
               </div>
               <input
-                data-v-d1e39166=""
                 type="text"
                 placeholder="Name or User ID"
                 class="form-control"
+                v-model="filter.search"
+                @keyup="fetchMailData()"
               />
             </div>
           </div>
@@ -143,7 +144,6 @@
           >
             <button
               @click="fetchMail()"
-              data-v-d1e39166=""
               class="btn btn-success float-right ms-4 btn-deep"
             >
               Fetch Parent Mail
@@ -176,7 +176,7 @@
                       <tbody>
                         <tr v-for="(user, index) in emailData" :key="index">
                           <td>{{ index + 1 }}</td>
-                          <td>
+                          <td style="max-width: 100px; word-wrap: break-word">
                             {{
                               user.fname + " " + user.lname + " " + user.mname
                             }}
@@ -184,20 +184,23 @@
 
                             {{ user.user_id }}
                           </td>
-                          <td class="text-mail">{{ user.res_email }}</td>
+                          <td style="max-width: 150px; word-wrap: break-word">
+                            {{ user.res_email }}
+                          </td>
                           <td>
                             <span
-                              class="badge"
+                              class="badge 'text-center'"
                               :class="{
-                                'badge-danger':
+                                'badge-warning':
                                   user.res_msg_status == 'pending',
                                 'badge-success': user.res_msg_status == 'sent',
                               }"
+                              style="max-width: 80px"
                             >
                               {{ user.res_msg_status }}
                             </span>
                           </td>
-                          <td class="text-center">
+                          <td style="max-width: 80px" class="text-center">
                             <div class="d-flex">
                               <i
                                 @click="
@@ -287,7 +290,6 @@
                     <p>Potter's Model College</p>
                   </div>
                   <button
-                    data-v-d1e39166=""
                     class="btn btn-success print float-right mt-3"
                     @click="sendResultByEmail()"
                   >
@@ -547,6 +549,9 @@ export default {
           this.loading = false;
         });
     },
+    // search_email(){
+    //   this.fetchMailData();
+    // },
     sendResultByEmail() {
       this.loading = true;
 
@@ -685,9 +690,5 @@ export default {
   border: 1px solid green;
   font-size: 16px;
   font-weight: 20px;
-}
-
-.text-mail {
-  width: 2%;
 }
 </style>
