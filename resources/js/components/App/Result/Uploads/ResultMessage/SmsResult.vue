@@ -222,6 +222,7 @@
                     placeholder="Name or User ID"
                     class="form-control"
                     v-model="filter.search"
+                    :disabled="!smsDataload"
                     @keyup="FetchSmsData()"
                   />
                 </div>
@@ -264,6 +265,7 @@
                           <th>Student Name</th>
                           <th>Parent Line</th>
                           <th>status</th>
+
                           <th>Action</th>
                         </tr>
                       </thead>
@@ -295,6 +297,47 @@
                             </span>
                           </td>
                           <td class="text-center">
+                            <p
+                              class="d-flex justify-content-kbetween remove-space"
+                            >
+                              <button
+                                type="button"
+                                tabindex="0"
+                                class="dropdown-item"
+                                title="Edit"
+                                @click="
+                                  form.id = user.res_msg_id;
+                                  form.phone = user.res_msg_phone_number;
+                                  $bvModal.show('edit-phone');
+                                "
+                              >
+                                <i
+                                  class="pe-7s-note text-primary font-weight-bolder mr-2"
+                                ></i>
+                                <!-- <span>Edit </span> -->
+                              </button>
+                              <button
+                                type="button"
+                                tabindex="0"
+                                class="dropdown-item"
+                                title="Remove"
+                                @click="
+                                  deleteStudent(
+                                    user.res_msg_id,
+                                    user.reg_id,
+                                    index
+                                  )
+                                "
+                              >
+                                <i
+                                  class="pe-7s-trash text-danger font-weight-bolder mr-2"
+                                ></i>
+                                <!-- <span>Remove</span> -->
+                              </button>
+                            </p>
+                          </td>
+
+                          <!-- <td class="text-center">
                             <div
                               class="btn-actions-pane-right text-capitalize actions-icon-btn"
                             >
@@ -331,7 +374,8 @@
                                     @click="
                                       deleteStudent(
                                         user.res_msg_id,
-                                        user.reg_id
+                                        user.reg_id,
+                                        index
                                       )
                                     "
                                   >
@@ -343,7 +387,7 @@
                                 </div>
                               </b-dropdown>
                             </div>
-                          </td>
+                          </td> -->
                         </tr>
                       </tbody>
                     </table>
@@ -508,7 +552,7 @@ export default {
     };
   },
   props: {
-    unitBought: String,
+    unitBought: Number,
     getSmsSubscription: Function,
   },
   components: {
@@ -523,7 +567,7 @@ export default {
     "buy-unit": buyUnit,
   },
   methods: {
-    deleteStudent(rec, stu_reg_id) {
+    deleteStudent(rec, stu_reg_id, idx) {
       this.$swal({
         icon: "warning",
         title: "Delete Student For Sms",
@@ -538,6 +582,9 @@ export default {
       }).then((result) => {
         if (result.value) {
           this.loading = true;
+
+          this.smsData.splice(idx, 1);
+
           axios
             .post(this.$route("result.messaging.sms.delete"), {
               id: rec,
@@ -657,7 +704,7 @@ export default {
           this.FetchSmsData();
           // this.smsData = res.data.data;
           // this.smsDataload = true;
-          this.loading = false;
+          this.loading = true;
         })
         .catch((err) => {
           this.loading = false;
@@ -697,10 +744,11 @@ export default {
         .then((res) => {
           this.smsData = res.data.data;
           this.getAnalytic();
-
           this.smsDataload = true;
           if (res.data.data.length > 0) {
             this.loader = true;
+          } else {
+            this.loader = false;
           }
           this.loading = false;
         })
@@ -713,14 +761,15 @@ export default {
         });
       // }
     },
+    showModal() {
+      this.$bvModal.show("buy-unit");
+    },
     sendSms() {
-      // return console.log(this.unitBought);
       this.loading = true;
       let uri = this.$route("result.messaging.sms.send_sms");
       this.loading = true;
 
       let data = this.smsData.filter((ele) => ele.res_msg_status == "pending");
-
       // .slice(0, 2);
 
       axios
@@ -736,7 +785,30 @@ export default {
         })
         .catch((err) => {
           this.loading = false;
-          toastr.error("Unable to Fetch sms data");
+          if (err.response.status == 500) {
+            const swalWithBootstrapButtons = this.$swal.mixin({
+              customClass: {
+                confirmButton: "btn btn-alternate btn-lg mr-2 btn-md",
+              },
+              buttonsStyling: false,
+            });
+            swalWithBootstrapButtons
+              .fire({
+                title: `${err.response.data.message}`,
+                // text: "You won't be able to revert this!",
+                icon: "warning",
+                showCloseButton: false,
+                showCancelButton: false,
+                focusConfirm: false,
+                showConfirmButton: true,
+                confirmButtonText: "Buy More Units",
+              })
+              .then((result) => {
+                if (result.isConfirmed) {
+                  this.showModal();
+                }
+              });
+          }
         })
         .finally(() => {
           this.loading = false;
@@ -803,5 +875,9 @@ export default {
 }
 .lightblue {
   background-color: rgb(250, 250, 252);
+}
+.remove-space {
+  margin: 0px !important;
+  padding: 0px !important;
 }
 </style>

@@ -3,12 +3,12 @@
 namespace App\Http\Controllers\App\Result\Upload;
 
 use App\Http\Controllers\Controller;
-use App\ResultMessaging;
 use App\SmsSubscription;
 use App\Tenant;
 use App\Tenant\Programme;
 use App\Tenant\SessionTerm;
 use App\Tenant\smsMessage;
+use App\Tenant\Result\ResultMessaging;
 use App\Tenant\StudentRegistration;
 use App\Tenant\SubSchool;
 use Illuminate\Support\Facades\Auth;
@@ -177,41 +177,34 @@ class ResultMessagingController extends Controller
             ->join('users as reg_users', 'student_registrations.user_id', '=', 'reg_users.id')
             ->leftJoin('guardian_wards', 'student_registrations.user_id', '=', 'guardian_wards.ward_user_id')
             ->leftJoin('users', 'guardian_wards.guardian_user_id', '=', 'users.id')
-            ->join('result_messagings as result_message', 'student_registrations.id', '=', 'result_message.student_reg_id');
+            ->join('result_messagings as result_message', 'student_registrations.id', '=', 'result_message.student_reg_id')->where([
+                'result_message.session_term_id' => $sessTermId,
+                'programme_id' => $progId,
+                'class_description_id' => $classDescId,
+                'type' => 'sms',
+            ])->select(
+                'result_message.id as res_msg_id',
+                'result_message.status as res_msg_status',
+                'result_message.parent_sms_phone_number as res_msg_phone_number',
+                'student_registrations.id as reg_id',
+                'reg_users.fname as fname',
+                'reg_users.lname as lname',
+                'reg_users.mname as mname',
+                'reg_users.user_id as user_id',
+                'reg_users.id as userid'
+            );
+        $data =  $student_reg->get();
 
 
-        $data = $student_reg->where([
-            'result_message.session_term_id' => $sessTermId,
-            'programme_id' => $progId,
-            'class_description_id' => $classDescId,
-            'type' => 'sms',
-        ])->select(
-            'result_message.id as res_msg_id',
-            'result_message.status as res_msg_status',
-            'result_message.parent_sms_phone_number as res_msg_phone_number',
-            'student_registrations.id as reg_id',
-            'reg_users.fname as fname',
-            'reg_users.lname as lname',
-            'reg_users.mname as mname',
-            'reg_users.user_id as user_id',
-            'reg_users.id as userid'
-        )->get();
-
-
-
-
-        // if ($request->filter['search']) {
-        //     $student_reg->where(function ($query) use ($request) {
-        //         $query->where('fname', 'like', '%' . $request->filter['search'] . '%')
-        //             ->orWhere('lname', 'like', '%' . $request->filter['search'] . '%')
-        //             ->orWhere('mname', 'like', '%' . $request->filter['search'] . '%')
-        //             ->orWhere('user_id', 'like', '%' . $request->filter['search'] . '%')
-        //             ->orWhere('userid', 'like', '%' . $request->filter['search'] . '%');
-        //     });
-        // }
-
-        // ->paginate(20);
-
+        $search = $request->filter['search'];
+        if (!empty($search)) {
+            $data = $data->filter(function ($item) use ($search) {
+                return stripos($item->fname, $search) !== false ||
+                    stripos($item->lname, $search) !== false ||
+                    stripos($item->mname, $search) !== false ||
+                    stripos($item->user_id, $search) !== false;
+            });
+        }
         return response()->json(['data' => $data, 'message' => 'fetch record successfully'], 200);
     }
 
@@ -259,7 +252,7 @@ class ResultMessagingController extends Controller
         // $phoneNumbers = collect($request->data)->pluck('res_msg_phone_number')->toArray();
 
         if (($check_total_student_sms * $SMS_UNIT_PRICE) > $remain_unit_balance) {
-            return response()->json(['message' => 'You do not have sufficient SMS Units to send this message. Click on the BUY MORE UNITS button to buy units'], 500);
+            return response()->json(['message' => 'You do not have sufficient SMS Units to send this message.'], 500);
         }
 
         $DB_sender_id = SubSchool::where('id', $this->subschid)->first()->sub_sch_title;
