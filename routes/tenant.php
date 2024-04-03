@@ -671,7 +671,14 @@ Route::middleware([
                     Route::group(['prefix' => '/whatsapp'], function () {
                     });
                     Route::group(['prefix' => '/mail'], function () {
+                        Route::post('/email_message', 'App\Result\Upload\ResultMessagingController@email_message')->name('result.messaging.email_message');
+                        Route::post('/fetch_email', 'App\Result\Upload\ResultMessagingController@fetch_email')->name('result.messaging.fetch_email');
+                        Route::post('/edit_email', 'App\Result\Upload\ResultMessagingController@edit_email')->name('result.messaging.edit_email');
+                        Route::post('/delete_email', 'App\Result\Upload\ResultMessagingController@delete_email')->name('result.messaging.delete_email');
+                        Route::post('/fetch_email_analytics', 'App\Result\Upload\ResultMessagingController@fetch_email_analytics')->name('result.messaging.fetch_email_analytics');
+                        Route::post('/send_result_by_email', 'App\Result\Upload\ResultMessagingController@send_result_by_email')->name('result.messaging.send_result_by_email');
                     });
+                   
                 });
 
 
@@ -1809,7 +1816,9 @@ Route::middleware([
         });
     });
 
-
+    Route::get('/email_content', function() {
+        return view('emails/result-messaging');
+    });
 
     // Data update api
     // Route::group(['prefix' =>'/data_update'],function() {
