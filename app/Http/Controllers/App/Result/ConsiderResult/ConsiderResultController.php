@@ -66,8 +66,8 @@ class ConsiderResultController extends Controller
     {
         $ses_term_id = getActiveTerm($this->subschid)->id;
         $result_marks_config = DB::table('class_descriptions as cd')
-            ->join('classes as c', 'c.id', '=', 'cd.program_class_id')
-            ->join('program_class as pc', 'pc.id', '=', 'pc.class_id')
+            ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
+            ->join('classes as c', 'c.id', '=', 'pc.class_id')
             ->join('divisions as d', 'c.division_id', '=', 'd.id')
             ->join('result_marks_configurations as rmc', 'rmc.division_id', '=', 'd.id')
             ->where(['cd.id' => $request->input('filter'), 'rmc.session_term_id' => $request->input('ses_id')])
