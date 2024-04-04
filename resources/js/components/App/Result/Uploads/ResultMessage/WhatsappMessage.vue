@@ -24,7 +24,9 @@
               </div>
               <div class="widget-content-right">
                 <div class="widget-numbers text-dark">
-                  <strong> {{ total_active_sess_term_result_whatsapp }} </strong>
+                  <strong>
+                    {{ total_active_sess_term_result_whatsapp }}
+                  </strong>
                 </div>
               </div>
             </div>
@@ -85,9 +87,7 @@
               <select
                 class="form-control custom-select"
                 v-model="filter.progId"
-                @change="
-                  getClasses();
-                "
+                @change="getClasses()"
               >
                 <option value="">-- Select Programme --</option>
                 <option
@@ -136,8 +136,15 @@
               />
             </div>
           </div>
-          <div class="col-md-6 ml-auto" v-if="filter.classDescId && filter.progId && filter.sessTermId">
-            <button class="btn btnFetch text-white float-right" type="button" @click="fetchData()">
+          <div
+            class="col-md-6 ml-auto"
+            v-if="filter.classDescId && filter.progId && filter.sessTermId"
+          >
+            <button
+              class="btn btnFetch text-white float-right"
+              type="button"
+              @click="fetchData()"
+            >
               Fetch Parent WhatsApp
             </button>
           </div>
@@ -152,94 +159,98 @@
         <div class="row">
           <div class="col-md-7">
             <div class="card">
-            <div class="scroll-area-lg">
-              <table
-                class="table table-striped table-sm table-bordered table-hover table-responsive-sm text-left align-middle"
-              >
-                <VueElementLoading
-                  :active="loading"
-                  spinner="line-scale"
-                  color="var(--primary)"
-                />
-                <thead>
-                  <tr class="text-left">
-                    <th>#</th>
-                    <th>Student Name</th>
-                    <th>Parent Line</th>
-                    <th>status</th>
-                    <th>Action</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr class="text-left"  v-for="(user,index) in whatsappData" :key="index">
-                    <td>{{index + 1  }}</td>
-                    <td >
-                     <span class="font-weight-bold">{{ user.fname + " " + user.lname + " " + user.mname }}</span> <br />
-                      {{user.user_id}}
-                    </td>
-                    <td>{{user.res_whatsapp_phone_number}}</td>
-                    <td>
-                            <span
-                              class="badge"
-                              :class="{
-                                'badge-danger':
-                                  user.res_msg_status == 'pending',
-                                'badge-success': user.res_msg_status == 'sent',
-                              }"
-                            >
-                              {{ user.res_msg_status }}
-                            </span>
+              <div class="scroll-area-lg">
+                <table
+                  class="table table-striped table-sm table-bordered table-hover table-responsive-sm text-left align-middle"
+                >
+                  <VueElementLoading
+                    :active="loading"
+                    spinner="line-scale"
+                    color="var(--primary)"
+                  />
+                  <thead>
+                    <tr class="text-left">
+                      <th>#</th>
+                      <th>Student Name</th>
+                      <th>Parent Line</th>
+                      <th>status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr
+                      class="text-left"
+                      v-for="(user, index) in whatsappData"
+                      :key="index"
+                    >
+                      <td>{{ index + 1 }}</td>
+                      <td>
+                        <span class="font-weight-bold">{{
+                          user.fname + " " + user.lname + " " + user.mname
+                        }}</span>
+                        <br />
+                        {{ user.user_id }}
                       </td>
-                    <td class="text-center">
-                      <div
-                        class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                      >
-                        <b-dropdown
-                          toggle-class="btn-icon btn-icon-only"
-                          variant="link"
-                          right
+                      <td>{{ user.res_whatsapp_phone_number }}</td>
+                      <td>
+                        <span
+                          class="badge"
+                          :class="{
+                            'badge-danger': user.res_msg_status == 'pending',
+                            'badge-success': user.res_msg_status == 'sent',
+                          }"
                         >
-                          <span slot="button-content">
-                            <font-awesome-icon icon="th" />
-                          </span>
-                          <div>
-                            <button
-                            @click="
-                                      form.id = user.res_msg_id;
-                                      form.phone = user.res_whatsapp_phone_number;
-                                      $bvModal.show('edit-phone');
-                                    "
-                              type="button"
-                              tabindex="0"
-                              class="dropdown-item"
-                            >
-                              <i
-                                class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                              ></i>
-                              <span>Edit </span>
-                            </button>
-                          </div>
-                          <div>
-                            <button
-                              type="button"
-                              tabindex="0"
-                              class="dropdown-item"
-                            >
-                              <i
-                                class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                              ></i>
-                              <span>Remove</span>
-                            </button>
-                          </div>
-                        </b-dropdown>
-                      </div>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            
-            </div>
-              
+                          {{ user.res_msg_status }}
+                        </span>
+                      </td>
+                      <td class="text-center">
+                        <div
+                          class="btn-actions-pane-right text-capitalize actions-icon-btn"
+                        >
+                          <b-dropdown
+                            toggle-class="btn-icon btn-icon-only"
+                            variant="link"
+                            right
+                          >
+                            <span slot="button-content">
+                              <font-awesome-icon icon="th" />
+                            </span>
+                            <div>
+                              <button
+                                @click="
+                                  form.id = user.res_msg_id;
+                                  form.phone = user.res_whatsapp_phone_number;
+                                  $bvModal.show('edit-phone');
+                                "
+                                type="button"
+                                tabindex="0"
+                                class="dropdown-item"
+                              >
+                                <i
+                                  class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
+                                ></i>
+                                <span>Edit </span>
+                              </button>
+                            </div>
+                            <div>
+                              <button
+                                type="button"
+                                tabindex="0"
+                                class="dropdown-item"
+                              >
+                                <i
+                                  class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
+                                ></i>
+                                <span>Remove</span>
+                              </button>
+                            </div>
+                          </b-dropdown>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
 
@@ -335,6 +346,8 @@ import VueElementLoading from "vue-element-loading";
 import Slick from "vue-slick";
 import Spinner from "vue-spinkit";
 import Trend from "vuetrend";
+import toastr from "toastr";
+
 import { library } from "@fortawesome/fontawesome-svg-core";
 import {
   faTrashAlt,
@@ -383,61 +396,59 @@ export default {
         progId: "",
       },
       programmes: {},
-      whatsappData:{},
+      whatsappData: {},
       form: {
         phone: "",
         id: "",
       },
       total_active_sess_term_result_whatsapp: 0,
-      total_result_whatsapp: 0
+      total_result_whatsapp: 0,
     };
   },
   methods: {
-
     fetchData() {
-            this.loading = true;
-            axios
-                .post("/result/messaging/whatsapp/fetch_whatsapp_populate",
-                    {
-                        filter: this.filter
-                    })
-                .then((res) => {
-                    this.loading = false;
-                    this.FetchSmsData()
-                })
-                .catch((err) => {
-                    this.loading = false;
-                    toastr.error("Unable to Fetch Transfer History");
-                })
-                .finally(() => {
-                    this.loading = false;
-                });
-            // }
-        },
+      this.loading = true;
+      axios
+        .post("/result/messaging/whatsapp/fetch_whatsapp_populate", {
+          filter: this.filter,
+        })
+        .then((res) => {
+          this.loading = false;
+          this.FetchSmsData();
+        })
+        .catch((err) => {
+          this.loading = false;
+          toastr.error("Unable to Fetch Transfer History");
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+      // }
+    },
 
-        getTotal() {
-            this.loading = true;
-            axios
-                .post("/result/messaging/whatsapp/fetch_whatsapp_analytic",
-                    {
-                        filter: this.filter
-                    })
-                .then((res) => {
-                    this.loading = false;
-                    this.total_active_sess_term_result_whatsapp = data.total_active_sess_term_result_whatsapp;
-                    this.total_result_whatsapp = data.total_result_whatsapp;
-                    this.fetchData();
-                })
-                .catch((err) => {
-                    this.loading = false;
-                    toastr.error("Unable to Fetch Total Sent History");
-                })
-                .finally(() => {
-                    this.loading = false;
-                });
-            // }
-        },
-  
+    getTotal() {
+      this.loading = true;
+      axios
+        .post("/result/messaging/whatsapp/fetch_whatsapp_analytic", {
+          filter: this.filter,
+        })
+        .then((res) => {
+          this.loading = false;
+          this.total_active_sess_term_result_whatsapp =
+            data.total_active_sess_term_result_whatsapp;
+          this.total_result_whatsapp = data.total_result_whatsapp;
+          this.fetchData();
+        })
+        .catch((err) => {
+          this.loading = false;
+          toastr.error("Unable to Fetch Total Sent History");
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+      // }
+    },
+
     FetchSmsData(filters = null, url = false) {
       this.loading = true;
       let uri = url ? url : this.$route("result.messaging.whatsapp.fetch");
@@ -447,7 +458,7 @@ export default {
           filter: this.filter,
         })
         .then((res) => {
-          this.whatsappData = res.data.data
+          this.whatsappData = res.data.data;
           // this.smsDataload = true;
           // if (res.data.data.length > 0) {
           //   this.loader = true;

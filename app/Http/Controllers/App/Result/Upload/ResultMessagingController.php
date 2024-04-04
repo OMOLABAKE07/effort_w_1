@@ -504,7 +504,7 @@ class ResultMessagingController extends Controller
             ->leftJoin('users', 'guardian_wards.guardian_user_id', '=', 'users.id')
             ->leftJoin('result_messagings as result_message', 'student_registrations.id', '=', 'result_message.student_reg_id')
             ->where([
-                'session_term_id' => $sessTermId,
+                'student_registrations.session_term_id' => $sessTermId,
                 'programme_id' => $progId,
                 'class_description_id' => $classDescId
             ])
@@ -557,7 +557,7 @@ class ResultMessagingController extends Controller
             ->leftJoin('users', 'guardian_wards.guardian_user_id', '=', 'users.id')
             ->leftJoin('result_messagings as result_message', 'student_registrations.id', '=', 'result_message.student_reg_id')
             ->where([
-                'session_term_id' => $sessTermId,
+                'result_message.session_term_id' => $sessTermId,
                 'programme_id' => $progId,
                 'class_description_id' => $classDescId,
                 'type' => 'whatsapp'
