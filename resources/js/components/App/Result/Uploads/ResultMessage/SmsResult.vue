@@ -213,18 +213,26 @@
 
             <div class="row">
               <div class="col-md-6 mb-3">
-                <div class="input-group">
-                  <div class="input-group-append">
+                <div class="input-group mb-3">
+                  <div class="input-group-prepend">
                     <span class="input-group-text">Student</span>
                   </div>
                   <input
-                    type="text"
-                    placeholder="Name or User ID"
                     class="form-control"
                     v-model="filter.search"
+                    type="text"
+                    placeholder="Search By lastName,firstName or User ID"
                     :disabled="!smsDataload"
-                    @keyup="FetchSmsData()"
                   />
+                  <div class="input-group-append">
+                    <button
+                      type="button"
+                      class="input-group-text"
+                      @click="FetchSmsData()"
+                    >
+                      Search
+                    </button>
+                  </div>
                 </div>
               </div>
               <div
@@ -466,8 +474,8 @@
                   <input
                     type="text"
                     class="form-control"
-                    placeholder="(+234) 801-2345-678"
-                    v-mask="'(+###) ###-####-###'"
+                    placeholder="08012345678"
+                    v-mask="'###########'"
                     v-model="form.phone"
                     required
                   />
@@ -485,7 +493,7 @@
               Cancel
             </button>
             <button type="submit" class="btn btn-primary btn-sm">
-              Edit Parent Phone Number
+              Update Parent Phone Number
             </button>
           </div>
         </form>
@@ -780,6 +788,10 @@ export default {
         })
         .then((res) => {
           this.loading = false;
+
+          if (res.status == 200) {
+            toastr["success"]("SMS Sent Successfully", "success");
+          }
           this.FetchSmsData();
           this.getSmsSubscription();
         })
