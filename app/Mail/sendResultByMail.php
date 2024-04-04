@@ -11,15 +11,17 @@ class sendResultByMail extends Mailable
 {
     use Queueable, SerializesModels;
     public $parentMail;
+    public $schoolInfo;
 
     /**
      * Create a new message instance.
      *
      * @return void
      */
-    public function __construct($parentMail)
+    public function __construct($parentMail, $schoolData)
     {
         $this->parentMail = $parentMail;
+        $this->schoolInfo = $schoolData;
     }
 
     /**

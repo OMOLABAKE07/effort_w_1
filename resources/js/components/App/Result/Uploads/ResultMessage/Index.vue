@@ -87,11 +87,26 @@
                 :content="'Set the score range with the appropriate grade and remarks.Kindly note that whatever is set here is what will appear on the students result.'"
               >
               </b-popover>
+              <div class="btn-actions-pane-right actions-icon-btn">
+                <button
+                  class="btn btn-alternate btn-lg mr-2"
+                  @click="$bvModal.show('buy-unit')"
+                >
+                  <i class="fa fa-money mr-2"></i>Buy More Units
+                </button>
+                <!-- <button class="btn btn-alternate btn-lg">
+                  <span class="badge badge-light mr-2">{{ unitBought }}</span>
+                  Remaining Unit
+                </button> -->
+              </div>
             </div>
             <div class="card-body shadow-none">
               <div class="row">
                 <div class="col-md-12">
-                  <ResultBySms />
+                  <ResultBySms
+                    :unitBought="unitBought"
+                    :getSmsSubscription="getSmsSubscription"
+                  />
                 </div>
               </div>
             </div>
@@ -208,10 +223,26 @@ export default {
       currentTab: "tab1",
       value: Boolean,
       setup: String,
+      unitBought: 0,
     };
   },
 
   methods: {
+    getSmsSubscription() {
+      this.loading = true;
+      axios
+        .get(this.$route("messaging.sms.subscription"))
+        .then((res) => {
+          // this.subscription = res.data;
+          this.unitBought = res.data.length > 0 ? res.data[0].sms_units : 0;
+        })
+        .catch((err) => {
+          swal("Error", "Unable to fetch SMS Subscription ", "error");
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
     handleClick(newTab) {
       var tab = newTab.replace("tab", "");
       if (tab == "1") {
@@ -227,7 +258,9 @@ export default {
   },
 
   created() {},
-  mounted() {},
+  mounted() {
+    this.getSmsSubscription();
+  },
 };
 </script>
 <style scoped>
