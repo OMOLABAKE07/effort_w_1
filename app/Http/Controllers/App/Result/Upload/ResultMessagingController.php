@@ -2,12 +2,6 @@
 
 namespace App\Http\Controllers\App\Result\Upload;
 
-use Inertia\Inertia;
-use App\ResultMessaging;
-use App\Tenant\Programme;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use App\Tenant\StudentRegistration;
 use App\Http\Controllers\Controller;
 use App\Mail\sendResultByMail;
 use App\SmsSubscription;
