@@ -678,7 +678,7 @@ Route::middleware([
                 Route::post('/admin/uploads/scoresheet/reverse_submit', 'App\Result\Upload\ResultUploadController@subject_teacher_reverse_submitted_scores')->name('result.admin.upload.scoresheet.reverse_submit');
 
                 Route::group(['prefix' => '/messaging'], function () {
-                    Route::get('/', 'App\Result\Upload\ResultMessagingController@result_message_index');
+                    Route::get('/', 'App\Result\Upload\ResultMessagingController@result_message_index')->name('result.admin.messaging');
                     Route::get('get_programme_result_message', 'App\Result\Upload\ResultMessagingController@get_programme_result_message')->name('result.messaging.get_programme_result_message');
                     Route::post('get_all_classes_result_message', 'App\Result\Upload\ResultMessagingController@get_all_classes_result_message')->name('result.messaging.get_all_classes_result_message');
 
