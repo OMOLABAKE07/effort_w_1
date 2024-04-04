@@ -156,7 +156,7 @@
 
     <div class="card mt-3">
       <div class="card-body">
-        <div class="row">
+        <div class="row" v-if="whatsappLoad">
           <div class="col-md-7">
             <div class="card">
               <div class="scroll-area-lg">
@@ -204,6 +204,40 @@
                         </span>
                       </td>
                       <td class="text-center">
+                        <p class="d-flex justify-content-kbetween remove-space">
+                          <button
+                            type="button"
+                            tabindex="0"
+                            class="dropdown-item"
+                            title="Edit"
+                            @click="
+                              form.id = user.res_msg_id;
+                              form.phone = user.res_whatsapp_phone_number;
+                              $bvModal.show('edit-phone');
+                            "
+                          >
+                            <i
+                              class="pe-7s-note text-primary font-weight-bolder mr-2"
+                            ></i>
+                            <!-- <span>Edit </span> -->
+                          </button>
+                          <button
+                            type="button"
+                            tabindex="0"
+                            class="dropdown-item"
+                            title="Remove"
+                            @click="
+                              deleteStudent(user.res_msg_id, user.reg_id, index)
+                            "
+                          >
+                            <i
+                              class="pe-7s-trash text-danger font-weight-bolder mr-2"
+                            ></i>
+                            <!-- <span>Remove</span> -->
+                          </button>
+                        </p>
+                      </td>
+                      <!-- <td class="text-center">
                         <div
                           class="btn-actions-pane-right text-capitalize actions-icon-btn"
                         >
@@ -246,7 +280,7 @@
                             </div>
                           </b-dropdown>
                         </div>
-                      </td>
+                      </td> -->
                     </tr>
                   </tbody>
                 </table>
@@ -286,6 +320,11 @@
             </button>
           </div>
         </div>
+        <div class="row text-center" v-else>
+          <div class="alert alert-warning col-md-12">
+            <h4>Select all filters to show students</h4>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -310,8 +349,8 @@
                   <input
                     type="text"
                     class="form-control"
-                    placeholder="(+234) 801-2345-678"
-                    v-mask="'(+###) ###-####-###'"
+                    placeholder="08102345678"
+                    v-mask="'###########'"
                     v-model="form.phone"
                     required
                   />
@@ -329,7 +368,7 @@
               Cancel
             </button>
             <button type="submit" class="btn btn-primary btn-sm">
-              Edit Parent whatsapp Number
+              Update Parent whatsapp Number
             </button>
           </div>
         </form>
@@ -347,7 +386,6 @@ import Slick from "vue-slick";
 import Spinner from "vue-spinkit";
 import Trend from "vuetrend";
 import toastr from "toastr";
-
 import { library } from "@fortawesome/fontawesome-svg-core";
 import {
   faTrashAlt,
@@ -403,6 +441,7 @@ export default {
       },
       total_active_sess_term_result_whatsapp: 0,
       total_result_whatsapp: 0,
+      whatsappLoad: false,
     };
   },
   methods: {
@@ -435,8 +474,8 @@ export default {
         .then((res) => {
           this.loading = false;
           this.total_active_sess_term_result_whatsapp =
-            data.total_active_sess_term_result_whatsapp;
-          this.total_result_whatsapp = data.total_result_whatsapp;
+            res.data.total_active_sess_term_result_whatsapp;
+          this.total_result_whatsapp = res.data.total_result_whatsapp;
           this.fetchData();
         })
         .catch((err) => {
@@ -458,6 +497,7 @@ export default {
           filter: this.filter,
         })
         .then((res) => {
+          this.whatsappLoad = true;
           this.whatsappData = res.data.data;
           // this.smsDataload = true;
           // if (res.data.data.length > 0) {
@@ -499,6 +539,45 @@ export default {
 
     closeMe() {
       this.$bvModal.hide("edit-phone");
+    },
+
+    deleteStudent(rec, stu_reg_id, idx) {
+      this.$swal({
+        icon: "warning",
+        title: "Delete Student For Email",
+        text: "Are you sure you want to perform this operation?",
+        type: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Yes Continue!",
+        cancelButtonText: "No, Exit!",
+        cancelButtonColor: "#d92550",
+        showCloseButton: true,
+        showLoaderOnConfirm: true,
+      }).then((result) => {
+        if (result.value) {
+          this.loading = true;
+
+          this.whatsappData.splice(idx, 1);
+
+          axios
+            .post(this.$route("result.messaging.whatsapp.delete_whatsapp"), {
+              id: rec,
+              reg_id: stu_reg_id,
+            })
+            .then(({ data }) => {
+              this.loading = false;
+
+              toastr["success"]("operation Successful", "success");
+            })
+            .catch((err) => {
+              this.loading = false;
+              this.$swal("Error", "Operation Failed", "error");
+            });
+        } else {
+          this.$swal("Cancelled", "Operation Cancelled", "info");
+          this.loading = false;
+        }
+      });
     },
 
     getProgramme() {
@@ -595,6 +674,7 @@ export default {
     this.getAllTerm();
     this.getProgramme();
     this.getTotal();
+    this.whatsappLoad = false;
   },
 };
 </script>

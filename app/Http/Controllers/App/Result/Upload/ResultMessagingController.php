@@ -167,6 +167,7 @@ class ResultMessagingController extends Controller
         ]);
         return $update;
     }
+
     public function fetch_sms(Request $request)
     {
         $classDescId = $request->filter['classDescId'];
@@ -461,6 +462,7 @@ class ResultMessagingController extends Controller
             return true;
         }
     }
+
     public function fetch_email_analytics(Request $request)
     {
 
@@ -546,16 +548,23 @@ class ResultMessagingController extends Controller
         }
         return true;
     }
+
+
     public function fetch_whatsapp(Request $request)
     {
         $classDescId = $request->filter['classDescId'];
         $sessTermId = $request->filter['sessTermId'];
         $progId = $request->filter['progId'];
-        $student_reg = StudentRegistration::with('users')
+
+
+        $student_reg = StudentRegistration::without('users')
             ->join('users as reg_users', 'student_registrations.user_id', '=', 'reg_users.id')
             ->leftJoin('guardian_wards', 'student_registrations.user_id', '=', 'guardian_wards.ward_user_id')
             ->leftJoin('users', 'guardian_wards.guardian_user_id', '=', 'users.id')
-            ->leftJoin('result_messagings as result_message', 'student_registrations.id', '=', 'result_message.student_reg_id')
+            ->join('result_messagings as result_message', 'student_registrations.id', '=', 'result_message.student_reg_id')
+            ->join('session_terms as st', 'st.id', 'student_registrations.session_term_id')
+            ->join('sessions as s', 's.id', 'st.session_id')
+            ->join('terms as term', 'term.id', 'st.term_id')
             ->where([
                 'result_message.session_term_id' => $sessTermId,
                 'programme_id' => $progId,
@@ -571,11 +580,26 @@ class ResultMessagingController extends Controller
                 'reg_users.lname as lname',
                 'reg_users.mname as mname',
                 'reg_users.user_id as user_id',
-                'reg_users.id as userid'
+                'reg_users.id as userid',
+                'term.term_name',
+                's.sesname'
             )->get();;
+        // $data =  $student_reg->get();
+
+        // $search = $request->filter['search'];
+        // if (!empty($search)) {
+        //     $data = $data->filter(function ($item) use ($search) {
+        //         return stripos($item->fname, $search) !== false ||
+        //             stripos($item->lname, $search) !== false ||
+        //             stripos($item->mname, $search) !== false ||
+        //             stripos($item->user_id, $search) !== false;
+        //     });
+        // }
 
         return response()->json(['data' => $student_reg, 'message' => 'fetch record successfully'], 200);
     }
+
+
     public function editPhone_whatsapp(Request $request)
     {
         $update = ResultMessaging::where('id', $request->id)->update([
@@ -614,5 +638,13 @@ class ResultMessagingController extends Controller
             ],
             200
         );
+    }
+
+    public function delete_whatsapp(Request $request)
+    {
+        $record = ResultMessaging::where(['id' => $request->id, 'student_reg_id' => $request->reg_id])->delete();
+        if ($record) {
+            return true;
+        }
     }
 }

@@ -697,6 +697,7 @@ Route::middleware([
                         Route::post('/fetch_whatsapp', 'App\Result\Upload\ResultMessagingController@fetch_whatsapp')->name('result.messaging.whatsapp.fetch');
                         Route::post('/update_phone', 'App\Result\Upload\ResultMessagingController@editPhone_whatsapp')->name('result.messaging.whatsapp.editPhone');
                         Route::post('/fetch_whatsapp_analytic', 'App\Result\Upload\ResultMessagingController@fetch_whatsapp_analytic')->name('result.messaging.whatsapp.fetch_whatsapp_analytic');
+                        Route::post('/delete_whatsapp', 'App\Result\Upload\ResultMessagingController@delete_whatsapp')->name('result.messaging.whatsapp.delete_whatsapp');
                     });
                     Route::group(['prefix' => '/mail'], function () {
                         Route::post('/email_message', 'App\Result\Upload\ResultMessagingController@email_message')->name('result.messaging.email_message');
