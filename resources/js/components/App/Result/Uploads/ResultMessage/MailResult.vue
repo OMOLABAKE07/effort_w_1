@@ -125,17 +125,26 @@
             </div>
           </div>
           <div class="col-md-4 mb-3">
-            <div class="input-group">
-              <div class="input-group-append">
+            <div class="input-group mb-3">
+              <div class="input-group-prepend">
                 <span class="input-group-text">Student</span>
               </div>
               <input
-                type="text"
-                placeholder="Name or User ID"
                 class="form-control"
                 v-model="filter.search"
-                @keyup="fetchMailData()"
+                type="text"
+                placeholder="Search By lastName,firstName, User ID"
+                :disabled="!emailLoad"
               />
+              <div class="input-group-append">
+                <button
+                  type="button"
+                  class="input-group-text"
+                  @click="fetchMailData()"
+                >
+                  Search
+                </button>
+              </div>
             </div>
           </div>
           <div
@@ -160,17 +169,17 @@
             <div class="card-body">
               <div class="row">
                 <div class="col-md-6 col-sm-12 col-xl-6 col-lg-6">
-                  <div class="scroll-area-lg">
+                  <div class="scroll-area-lg" v-if="loader">
                     <table
                       class="table table-sm table-striped table-bordered table-hover table-responsive-sm"
                     >
                       <thead>
                         <tr class="text-left">
                           <th>#</th>
-                          <th>Student name</th>
-                          <th>Parent Mail</th>
-                          <th>Status</th>
-                          <th>Action</th>
+                          <th width="40%">Student name</th>
+                          <th width="10%">Parent Mail</th>
+                          <th width="10%">Status</th>
+                          <th width="25%">Action</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -184,7 +193,7 @@
 
                             {{ user.user_id }}
                           </td>
-                          <td style="max-width: 150px; word-wrap: break-word">
+                          <td>
                             {{ user.res_email }}
                           </td>
                           <td>
@@ -195,13 +204,14 @@
                                   user.res_msg_status == 'pending',
                                 'badge-success': user.res_msg_status == 'sent',
                               }"
-                              style="max-width: 80px"
                             >
                               {{ user.res_msg_status }}
                             </span>
                           </td>
-                          <td style="max-width: 80px" class="text-center">
-                            <div class="d-flex">
+                          <td class="text-center" width="50%">
+                            <p
+                              class="d-flex justify-content-kbetween remove-space"
+                            >
                               <i
                                 @click="
                                   form.id = user.res_msg_id;
@@ -264,11 +274,18 @@
                             </button>
                           </div>
                         </b-dropdown> -->
-                            </div>
+                            </p>
                           </td>
                         </tr>
                       </tbody>
                     </table>
+                  </div>
+                  <div class="row" v-else>
+                    <div class="col-md-12">
+                      <div class="alert alert-warning text-center p-3 my-5">
+                        <h4>No Student For the class Select</h4>
+                      </div>
+                    </div>
                   </div>
                 </div>
                 <div class="col-md-6 col-sm-12 col-xl-6 col-lg-6">
@@ -340,7 +357,7 @@
               Cancel
             </button>
             <button type="submit" class="btn btn-primary btn-sm">
-              Edit Parent Email Address
+              Update Parent Email Address
             </button>
           </div>
         </form>
@@ -409,11 +426,12 @@ export default {
       },
       programmes: {},
       emailData: {},
-      emailLoad: true,
+      emailLoad: false,
       form: {
         email: "",
         id: "",
       },
+      loader: false,
       total_active_sess_term_result_email: 0,
       total_result_email: 0,
       send_result_by_email: {},
@@ -458,6 +476,11 @@ export default {
         .then((res) => {
           // console.log(res);
           this.emailData = res.data.data;
+          if (res.data.data.length > 0) {
+            this.loader = true;
+          } else {
+            this.loader = false;
+          }
           // this.quickTransfer = res.data.data;
           this.loading = false;
         })
@@ -499,7 +522,7 @@ export default {
     delete_email(rec, stu_reg_id, idx) {
       this.$swal({
         icon: "warning",
-        title: "Delete Student For Email",
+        title: "Remove Student From Email ",
         text: "Are you sure you want to perform this operation?",
         type: "warning",
         showCancelButton: true,
@@ -563,6 +586,10 @@ export default {
       axios
         .post("/result/messaging/mail/send_result_by_email", this.emailData)
         .then((res) => {
+          if (res.status == 200) {
+            toastr["success"]("Mail Sent Successfully", "success");
+          }
+
           this.fetchMailData();
         })
         .catch((err) => {
