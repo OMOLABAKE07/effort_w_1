@@ -151,6 +151,20 @@ class ResultModuleSeeder extends Seeder
                 'mod_icon' => 'pe-7s-culture',
                 'children' => [],
             ],
+            [
+                'mod_name' => 'Messaging',
+                'permissions' => [
+                    ['name' => 'result.admin.messaging', 'description' => 'Send results to students via Email, whatsapp, sms', 'roles' => ['admin','classteacher']],
+                    ['name' => 'result.admin.messaging.sms.send', 'description' => 'Send results to students by sms', 'roles' => ['admin','classteacher']],
+                    ['name' => 'result.admin.messaging.whatsapp.send', 'description' => 'Send results to students by whatsapp', 'roles' => ['admin','classteacher']],
+                    ['name' => 'result.admin.messaging.email.send', 'description' => 'Send results to students by email', 'roles' => ['admin','classteacher']]
+                ],
+                'mod_links' => json_encode(['link' => 'result.admin.messaging', 'permission' => 'result.admin.messaging']),
+                'mod_description' => 'Manage Result Messages',
+                'is_sidebar' => 'YES',
+                'mod_icon' => 'pe-7s-mail',
+                'children' => [],
+            ],
 
 
         ];
