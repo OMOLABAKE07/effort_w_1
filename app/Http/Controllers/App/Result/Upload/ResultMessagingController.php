@@ -435,11 +435,12 @@ class ResultMessagingController extends Controller
             $school_info['url'] = "https://" . tenant('id') . ".edutams.net";
 
             foreach ($parent_details as $key => $value) {
-                // return $value;
-                $value['result_url'] = env('APP_URL') . '/verifyresult/' . tenant('id') . '/' . $value['reg_id'];
-                Mail::to($value['res_email'])->send(new sendResultByMail($value, $school_info));
+                if (!is_null($value['res_email'])) {
+                    $value['result_url'] = env('APP_URL') . '/verifyresult/' . tenant('id') . '/' . $value['reg_id'];
+                    Mail::to($value['res_email'])->send(new sendResultByMail($value, $school_info));
 
-                $email_update_status = ResultMessaging::where(['student_reg_id' => $value['reg_id'], 'id' => $value['res_msg_id']])->update(['status' => 'sent']);
+                    $email_update_status = ResultMessaging::where(['student_reg_id' => $value['reg_id'], 'id' => $value['res_msg_id']])->update(['status' => 'sent']);
+                }
             };
         } catch (\Exception $th) {
             return $th->getMessage();
