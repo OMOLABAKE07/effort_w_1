@@ -91,13 +91,13 @@ class WebController extends Controller
         ];
 
         // tenancy()->end();
-        $states = State::where('id', '!=', 27)->get();
+        $states = State::get();
 
         $url = url()->current();
         // return view('web.index', compact('states', 'schools', 'users'));
 
         // return view('web.welcome', compact('states', 'schools', 'users'));
-        if (in_array($url, ['https://edutams.net', 'http://tams_basic.test', 'http://mysaas.test', 'http://tamsbasic.com/', 'http://edutams.test'])) {
+        if (in_array($url, ['https://edutams.net', 'http://tams_basic.test', 'http://mysaas.test', 'http://tamsbasic.com/', 'http://edutams.test', 'http://tams.test'])) {
             return view('web.index', compact('states', 'schools', 'users'));
         } else {
             $agent = Agent::without('tenants')->where('org_title', 'OGMOEST')->first();
