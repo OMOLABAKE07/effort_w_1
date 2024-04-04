@@ -466,8 +466,8 @@
                   <input
                     type="text"
                     class="form-control"
-                    placeholder="(+234) 801-2345-678"
-                    v-mask="'(+###) ###-####-###'"
+                    placeholder="08012345678"
+                    v-mask="'###########'"
                     v-model="form.phone"
                     required
                   />
@@ -485,7 +485,7 @@
               Cancel
             </button>
             <button type="submit" class="btn btn-primary btn-sm">
-              Edit Parent Phone Number
+              Update Parent Phone Number
             </button>
           </div>
         </form>
@@ -780,6 +780,10 @@ export default {
         })
         .then((res) => {
           this.loading = false;
+
+          if (res.status == 200) {
+            toastr["success"]("SMS Sent Successfully", "success");
+          }
           this.FetchSmsData();
           this.getSmsSubscription();
         })

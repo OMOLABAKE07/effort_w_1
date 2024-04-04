@@ -135,26 +135,26 @@ class ResultMessagingController extends Controller
         // $student_reg = $student_reg->paginate(20);
 
         foreach ($student_reg as $key => $stu) {
-            $existing_reg = ResultMessaging::where([
-                'type' => 'sms',
-                'student_reg_id' => $stu->reg_id,
-            ])->first();
-            if (is_null($existing_reg)) {
-                $insertStudentForSms =  ResultMessaging::updateOrCreate(
-                    [
-                        'student_reg_id' => $stu->reg_id,
-                        'type' => 'sms'
-                    ],
-                    [
-                        'type' => 'sms',
-                        'student_reg_id' => $stu->reg_id,
-                        'parent_sms_phone_number' => $stu->parent_sms_phone_number,
-                        'status' => 'pending',
-                        'session_term_id' =>  $sessTermId,
-                        'sub_school_id' => $this->subschid
-                    ]
-                );
-            }
+            // $existing_reg = ResultMessaging::where([
+            //     'type' => 'sms',
+            //     'student_reg_id' => $stu->reg_id,
+            // ])->first();
+            // if (is_null($existing_reg)) {
+            $insertStudentForSms =  ResultMessaging::updateOrCreate(
+                [
+                    'student_reg_id' => $stu->reg_id,
+                    'type' => 'sms'
+                ],
+                [
+                    'type' => 'sms',
+                    'student_reg_id' => $stu->reg_id,
+                    'parent_sms_phone_number' => $stu->parent_sms_phone_number,
+                    'status' => 'pending',
+                    'session_term_id' =>  $sessTermId,
+                    'sub_school_id' => $this->subschid
+                ]
+            );
+            // }
         }
         return true;
     }
@@ -353,26 +353,28 @@ class ResultMessagingController extends Controller
 
         // $count = 0;
         foreach ($student_reg as $key => $stu) {
-            $existing_reg = ResultMessaging::where([
-                'student_reg_id' => $stu->reg_id,
-                'type' => 'email'
-            ])->first();
-            if (is_null($existing_reg)) {
-                $insertStudentForemail =  ResultMessaging::updateOrCreate(
-                    [
-                        'student_reg_id' => $stu->reg_id,
-                        'type' => 'email'
-                    ],
-                    [
-                        'type' => 'email',
-                        'student_reg_id' => $stu->reg_id,
-                        'parent_email' => $stu->parent_email,
-                        'status' => 'pending',
-                        'session_term_id' =>  $sessTermId,
-                        'sub_school_id' => $this->subschid
-                    ]
-                );
-            }
+            // $existing_reg = ResultMessaging::where([
+            //     'student_reg_id' => $stu->reg_id,
+            //     'type' => 'email'
+            // ])->first();
+            // if (is_null($existing_reg)) {
+            $insertStudentForemail =  ResultMessaging::updateOrCreate(
+                [
+                    'student_reg_id' => $stu->reg_id,
+                    'type' => 'email',
+                    'session_term_id' =>  $sessTermId,
+                    'sub_school_id' => $this->subschid
+                ],
+                [
+                    'type' => 'email',
+                    'student_reg_id' => $stu->reg_id,
+                    'parent_email' => $stu->parent_email,
+                    'status' => 'pending',
+                    'session_term_id' =>  $sessTermId,
+                    'sub_school_id' => $this->subschid
+                ]
+            );
+            // }
         }
         return true;
     }
@@ -523,26 +525,26 @@ class ResultMessagingController extends Controller
         // $student_reg = $student_reg->paginate(20);
 
         foreach ($student_reg as $key => $stu) {
-            $existing_reg = ResultMessaging::where([
-                'type' => 'whatsapp',
-                'student_reg_id' => $stu->reg_id,
-            ])->first();
-            if (is_null($existing_reg)) {
-                $insertStudentForSms =  ResultMessaging::updateOrCreate(
-                    [
-                        'student_reg_id' => $stu->reg_id,
-                        'type' => 'whatsapp'
-                    ],
-                    [
-                        'type' => 'whatsapp',
-                        'student_reg_id' => $stu->reg_id,
-                        'parent_whatsapp_phone_number' => $stu->parent_whatsapp_phone_number,
-                        'status' => 'pending',
-                        'session_term_id' =>  $sessTermId,
-                        'sub_school_id' => $this->subschid
-                    ]
-                );
-            }
+            // $existing_reg = ResultMessaging::where([
+            //     'type' => 'whatsapp',
+            //     'student_reg_id' => $stu->reg_id,
+            // ])->first();
+            // if (is_null($existing_reg)) {
+            $insertStudentForSms =  ResultMessaging::updateOrCreate(
+                [
+                    'student_reg_id' => $stu->reg_id,
+                    'type' => 'whatsapp'
+                ],
+                [
+                    'type' => 'whatsapp',
+                    'student_reg_id' => $stu->reg_id,
+                    'parent_whatsapp_phone_number' => $stu->parent_whatsapp_phone_number,
+                    'status' => 'pending',
+                    'session_term_id' =>  $sessTermId,
+                    'sub_school_id' => $this->subschid
+                ]
+            );
+            // }
         }
         return true;
     }
