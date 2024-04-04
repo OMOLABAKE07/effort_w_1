@@ -24,7 +24,7 @@
               </div>
               <div class="widget-content-right">
                 <div class="widget-numbers text-dark">
-                  <strong> 300 </strong>
+                  <strong> {{ total_active_sess_term_result_whatsapp }} </strong>
                 </div>
               </div>
             </div>
@@ -36,11 +36,11 @@
             <div class="widget-content-wrapper">
               <div class="widget-content-left">
                 <div class="widget-heading"><strong>Total</strong></div>
-                <div class="widget-subheading">Result Sent by WhatsApp</div>
+                <div class="widget-subheading">Result Sent In Active</div>
               </div>
               <div class="widget-content-right">
                 <div class="widget-numbers text-dark">
-                  <strong> 300 </strong>
+                  <strong> {{ total_result_whatsapp }} </strong>
                 </div>
               </div>
             </div>
@@ -62,7 +62,6 @@
               <select
                 class="form-control custom-select"
                 v-model="filter.sessTermId"
-                @change="getSubjectTeacherAllocation()"
               >
                 <option value="">-- Select Term --</option>
                 <option
@@ -88,7 +87,6 @@
                 v-model="filter.progId"
                 @change="
                   getClasses();
-                  searchSubjectAllocation();
                 "
               >
                 <option value="">-- Select Programme --</option>
@@ -114,10 +112,6 @@
               <select
                 class="form-control custom-select"
                 v-model="filter.classDescId"
-                @change="
-                  getSubject();
-                  searchSubjectAllocation();
-                "
               >
                 <option value="">-- Select Class --</option>
                 <option
@@ -142,8 +136,8 @@
               />
             </div>
           </div>
-          <div class="col-md-6 ml-auto">
-            <button class="btn btnFetch text-white float-right">
+          <div class="col-md-6 ml-auto" v-if="filter.classDescId && filter.progId && filter.sessTermId">
+            <button class="btn btnFetch text-white float-right" type="button" @click="fetchData()">
               Fetch Parent WhatsApp
             </button>
           </div>
@@ -158,6 +152,7 @@
         <div class="row">
           <div class="col-md-7">
             <div class="card">
+            <div class="scroll-area-lg">
               <table
                 class="table table-striped table-sm table-bordered table-hover table-responsive-sm text-left align-middle"
               >
@@ -176,16 +171,25 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr class="text-left font-weight-bolder">
-                    <td>1</td>
-                    <td class="font-weight-bold">
-                      Akindeyin Isiaka<br />
-                      FUNMC/212
+                  <tr class="text-left"  v-for="(user,index) in whatsappData" :key="index">
+                    <td>{{index + 1  }}</td>
+                    <td >
+                     <span class="font-weight-bold">{{ user.fname + " " + user.lname + " " + user.mname }}</span> <br />
+                      {{user.user_id}}
                     </td>
-                    <td>08144034567</td>
+                    <td>{{user.res_whatsapp_phone_number}}</td>
                     <td>
-                      <div class="badge badge-pill badge-success">Sent</div>
-                    </td>
+                            <span
+                              class="badge"
+                              :class="{
+                                'badge-danger':
+                                  user.res_msg_status == 'pending',
+                                'badge-success': user.res_msg_status == 'sent',
+                              }"
+                            >
+                              {{ user.res_msg_status }}
+                            </span>
+                      </td>
                     <td class="text-center">
                       <div
                         class="btn-actions-pane-right text-capitalize actions-icon-btn"
@@ -200,206 +204,11 @@
                           </span>
                           <div>
                             <button
-                              type="button"
-                              tabindex="0"
-                              class="dropdown-item"
-                            >
-                              <i
-                                class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                              ></i>
-                              <span>Edit </span>
-                            </button>
-                          </div>
-                          <div>
-                            <button
-                              type="button"
-                              tabindex="0"
-                              class="dropdown-item"
-                            >
-                              <i
-                                class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                              ></i>
-                              <span>Remove</span>
-                            </button>
-                          </div>
-                        </b-dropdown>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr class="text-left font-weight-bolder">
-                    <td>2</td>
-                    <td class="font-weight-bold">
-                      Ademilade Feyi<br />
-                      FUNMC/213
-                    </td>
-                    <td>08144034567</td>
-                    <td>
-                      <div class="badge badge-pill badge-success">Sent</div>
-                    </td>
-                    <td class="text-center">
-                      <div
-                        class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                      >
-                        <b-dropdown
-                          toggle-class="btn-icon btn-icon-only"
-                          variant="link"
-                          right
-                        >
-                          <span slot="button-content">
-                            <font-awesome-icon icon="th" />
-                          </span>
-                          <div>
-                            <button
-                              type="button"
-                              tabindex="0"
-                              class="dropdown-item"
-                            >
-                              <i
-                                class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                              ></i>
-                              <span>Edit </span>
-                            </button>
-                          </div>
-                          <div>
-                            <button
-                              type="button"
-                              tabindex="0"
-                              class="dropdown-item"
-                            >
-                              <i
-                                class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                              ></i>
-                              <span>Remove</span>
-                            </button>
-                          </div>
-                        </b-dropdown>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr class="text-left font-weight-bolder">
-                    <td>3</td>
-                    <td class="font-weight-bold">
-                      Alabi Joseph<br />
-                      FUNMC/214
-                    </td>
-                    <td>08144034567</td>
-                    <td>
-                      <div class="badge badge-pill badge-success">Sent</div>
-                    </td>
-                    <td class="text-center">
-                      <div
-                        class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                      >
-                        <b-dropdown
-                          toggle-class="btn-icon btn-icon-only"
-                          variant="link"
-                          right
-                        >
-                          <span slot="button-content">
-                            <font-awesome-icon icon="th" />
-                          </span>
-                          <div>
-                            <button
-                              type="button"
-                              tabindex="0"
-                              class="dropdown-item"
-                            >
-                              <i
-                                class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                              ></i>
-                              <span>Edit </span>
-                            </button>
-                          </div>
-                          <div>
-                            <button
-                              type="button"
-                              tabindex="0"
-                              class="dropdown-item"
-                            >
-                              <i
-                                class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                              ></i>
-                              <span>Remove</span>
-                            </button>
-                          </div>
-                        </b-dropdown>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr class="text-left font-weight-bolder">
-                    <td>4</td>
-                    <td>
-                      lamidi John<br />
-                      FUNMC/215
-                    </td>
-                    <td>08144034567</td>
-                    <td>
-                      <div class="badge badge-pill badge-warning">Pending</div>
-                    </td>
-                    <td class="text-center">
-                      <div
-                        class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                      >
-                        <b-dropdown
-                          toggle-class="btn-icon btn-icon-only"
-                          variant="link"
-                          right
-                        >
-                          <span slot="button-content">
-                            <font-awesome-icon icon="th" />
-                          </span>
-                          <div>
-                            <button
-                              type="button"
-                              tabindex="0"
-                              class="dropdown-item"
-                            >
-                              <i
-                                class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                              ></i>
-                              <span>Edit </span>
-                            </button>
-                          </div>
-                          <div>
-                            <button
-                              type="button"
-                              tabindex="0"
-                              class="dropdown-item"
-                            >
-                              <i
-                                class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                              ></i>
-                              <span>Remove</span>
-                            </button>
-                          </div>
-                        </b-dropdown>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr class="text-left font-weight-bolder">
-                    <td>5</td>
-                    <td class="font-weight-bold">
-                      Adesare Adegbagi<br />
-                      FUNMC/202
-                    </td>
-                    <td>08144034567</td>
-                    <td>
-                      <div class="badge badge-pill badge-warning">Pending</div>
-                    </td>
-                    <td class="text-center">
-                      <div
-                        class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                      >
-                        <b-dropdown
-                          toggle-class="btn-icon btn-icon-only"
-                          variant="link"
-                          right
-                        >
-                          <span slot="button-content">
-                            <font-awesome-icon icon="th" />
-                          </span>
-                          <div>
-                            <button
+                            @click="
+                                      form.id = user.res_msg_id;
+                                      form.phone = user.res_whatsapp_phone_number;
+                                      $bvModal.show('edit-phone');
+                                    "
                               type="button"
                               tabindex="0"
                               class="dropdown-item"
@@ -428,6 +237,9 @@
                   </tr>
                 </tbody>
               </table>
+            
+            </div>
+              
             </div>
           </div>
 
@@ -437,7 +249,7 @@
                 <span
                   >Dear Parent
                   <br />
-                  <b>(Adebayo Seun)</b> Result For First Term 2023/2024 Acadeic
+                  <b> (Adebayo Seun)</b> Result For First Term 2023/2024 Acadeic
                   Session
                   <br />
                   <b>Download Result Here</b>
@@ -465,6 +277,53 @@
         </div>
       </div>
     </div>
+
+    <!-- Create Multiple Entry  -->
+    <b-modal size="md" id="edit-phone" hide-footer>
+      <template v-slot:modal-title> Edit Parent Whatsapp Number </template>
+
+      <div class="main-card card">
+        <VueElementLoading
+          :active="loading"
+          spinner="line-scale"
+          color="var(--primary)"
+        />
+        <form @submit.prevent="editpHONE">
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-12">
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text">Whatsapp Number</span>
+                  </div>
+                  <input
+                    type="text"
+                    class="form-control"
+                    placeholder="(+234) 801-2345-678"
+                    v-mask="'(+###) ###-####-###'"
+                    v-model="form.phone"
+                    required
+                  />
+                </div>
+                <!-- <p class="text-danger ml-2">{{validationError('name')}}</p> -->
+              </div>
+            </div>
+          </div>
+          <div class="d-block text-right card-footer">
+            <button
+              type="button"
+              class="mr-2 btn btn-link btn-sm"
+              @click="closeMe"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-primary btn-sm">
+              Edit Parent whatsapp Number
+            </button>
+          </div>
+        </form>
+      </div>
+    </b-modal>
   </div>
 </template>
 
@@ -524,17 +383,113 @@ export default {
         progId: "",
       },
       programmes: {},
-      subjects: {},
-      duplicates: {},
-      allocations: {},
-      currentAllocation: {},
-      caType: {},
-      duplicates: {},
-      settings: {},
-      allocation: {},
+      whatsappData:{},
+      form: {
+        phone: "",
+        id: "",
+      },
+      total_active_sess_term_result_whatsapp: 0,
+      total_result_whatsapp: 0
     };
   },
   methods: {
+
+    fetchData() {
+            this.loading = true;
+            axios
+                .post("/result/messaging/whatsapp/fetch_whatsapp_populate",
+                    {
+                        filter: this.filter
+                    })
+                .then((res) => {
+                    this.loading = false;
+                    this.FetchSmsData()
+                })
+                .catch((err) => {
+                    this.loading = false;
+                    toastr.error("Unable to Fetch Transfer History");
+                })
+                .finally(() => {
+                    this.loading = false;
+                });
+            // }
+        },
+
+        getTotal() {
+            this.loading = true;
+            axios
+                .post("/result/messaging/whatsapp/fetch_whatsapp_analytic",
+                    {
+                        filter: this.filter
+                    })
+                .then((res) => {
+                    this.loading = false;
+                    this.total_active_sess_term_result_whatsapp = data.total_active_sess_term_result_whatsapp;
+                    this.total_result_whatsapp = data.total_result_whatsapp;
+                    this.fetchData();
+                })
+                .catch((err) => {
+                    this.loading = false;
+                    toastr.error("Unable to Fetch Total Sent History");
+                })
+                .finally(() => {
+                    this.loading = false;
+                });
+            // }
+        },
+  
+    FetchSmsData(filters = null, url = false) {
+      this.loading = true;
+      let uri = url ? url : this.$route("result.messaging.whatsapp.fetch");
+      this.loading = true;
+      axios
+        .post(uri, {
+          filter: this.filter,
+        })
+        .then((res) => {
+          this.whatsappData = res.data.data
+          // this.smsDataload = true;
+          // if (res.data.data.length > 0) {
+          //   this.loader = true;
+          // }
+          this.loading = false;
+        })
+        .catch((err) => {
+          this.loading = false;
+          toastr.error("Unable to Fetch whatsapp data");
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+      // }
+    },
+
+    editpHONE() {
+      this.loading = true;
+
+      axios
+        .post("/result/messaging/whatsapp/update_phone", this.form)
+        .then((res) => {
+          this.loading = false;
+          toastr.success("Parent Phone Changed");
+          this.closeMe();
+          this.FetchSmsData();
+        })
+        .catch((err) => {
+          this.loading = false;
+          toastr.error("Unable to perform action");
+        })
+        .finally(() => {
+          this.loading = false;
+          this.FetchSmsData();
+          this.closeMe();
+        });
+    },
+
+    closeMe() {
+      this.$bvModal.hide("edit-phone");
+    },
+
     getProgramme() {
       this.loading = true;
       axios
@@ -628,6 +583,7 @@ export default {
   mounted() {
     this.getAllTerm();
     this.getProgramme();
+    this.getTotal();
   },
 };
 </script>
