@@ -125,18 +125,26 @@
             </div>
           </div>
           <div class="col-md-4 mb-3">
-            <div class="input-group">
-              <div class="input-group-append">
+            <div class="input-group mb-3">
+              <div class="input-group-prepend">
                 <span class="input-group-text">Student</span>
               </div>
               <input
-                type="text"
-                placeholder="Name or User ID"
                 class="form-control"
                 v-model="filter.search"
-                :disabled="emailLoad"
-                @keyup="fetchMailData()"
+                type="text"
+                placeholder="Search By lastName,firstName, User ID"
+                :disabled="!emailLoad"
               />
+              <div class="input-group-append">
+                <button
+                  type="button"
+                  class="input-group-text"
+                  @click="fetchMailData()"
+                >
+                  Search
+                </button>
+              </div>
             </div>
           </div>
           <div
@@ -514,7 +522,7 @@ export default {
     delete_email(rec, stu_reg_id, idx) {
       this.$swal({
         icon: "warning",
-        title: "Remove Student From Email List",
+        title: "Remove Student From Email ",
         text: "Are you sure you want to perform this operation?",
         type: "warning",
         showCancelButton: true,
