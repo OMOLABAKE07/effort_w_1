@@ -435,12 +435,15 @@ class ResultMessagingController extends Controller
             $school_info = [];
             $sub_school = SubSchool::where('id', $this->subschid)->first();
             $school_info['name'] = $sub_school->sub_sch_name;
+            $school_info['sch_title'] = $sub_school->sub_sch_title;
+            $school_info['sub_sch_email'] = $sub_school->sub_sch_email;
+
             $school_info['url'] = "https://" . tenant('id') . ".edutams.net";
 
             foreach ($parent_details as $key => $value) {
                 if (!is_null($value['res_email'])) {
                     $value['result_url'] = env('APP_URL') . '/verifyresult/' . tenant('id') . '/' . $value['reg_id'];
-                    Mail::to($value['res_email'])->send(new sendResultByMail($value, $school_info));
+                    Mail::to($value['res_email'])->queue(new sendResultByMail($value, $school_info));
 
                     $email_update_status = ResultMessaging::where(['student_reg_id' => $value['reg_id'], 'id' => $value['res_msg_id']])->update(['status' => 'sent']);
                 }
@@ -585,20 +588,20 @@ class ResultMessagingController extends Controller
                 'reg_users.id as userid',
                 'term.term_name',
                 's.sesname'
-            )->get();;
-        // $data =  $student_reg->get();
+            );
+        $data =  $student_reg->get();
 
-        // $search = $request->filter['search'];
-        // if (!empty($search)) {
-        //     $data = $data->filter(function ($item) use ($search) {
-        //         return stripos($item->fname, $search) !== false ||
-        //             stripos($item->lname, $search) !== false ||
-        //             stripos($item->mname, $search) !== false ||
-        //             stripos($item->user_id, $search) !== false;
-        //     });
-        // }
+        $search = $request->filter['search'];
+        if (!empty($search)) {
+            $data = $data->filter(function ($item) use ($search) {
+                return stripos($item->fname, $search) !== false ||
+                    stripos($item->lname, $search) !== false ||
+                    stripos($item->mname, $search) !== false ||
+                    stripos($item->user_id, $search) !== false;
+            });
+        }
 
-        return response()->json(['data' => $student_reg, 'message' => 'fetch record successfully'], 200);
+        return response()->json(['data' => $data, 'message' => 'fetch record successfully'], 200);
     }
 
 

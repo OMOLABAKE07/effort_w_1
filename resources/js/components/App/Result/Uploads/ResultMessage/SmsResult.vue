@@ -213,18 +213,26 @@
 
             <div class="row">
               <div class="col-md-6 mb-3">
-                <div class="input-group">
-                  <div class="input-group-append">
+                <div class="input-group mb-3">
+                  <div class="input-group-prepend">
                     <span class="input-group-text">Student</span>
                   </div>
                   <input
-                    type="text"
-                    placeholder="Name or User ID"
                     class="form-control"
                     v-model="filter.search"
+                    type="text"
+                    placeholder="Search By lastName,firstName or User ID"
                     :disabled="!smsDataload"
-                    @keyup="FetchSmsData()"
                   />
+                  <div class="input-group-append">
+                    <button
+                      type="button"
+                      class="input-group-text"
+                      @click="FetchSmsData()"
+                    >
+                      Search
+                    </button>
+                  </div>
                 </div>
               </div>
               <div

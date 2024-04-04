@@ -125,15 +125,26 @@
             </div>
           </div>
           <div class="col-md-4 mb-3">
-            <div class="input-group">
-              <div class="input-group-append">
+            <div class="input-group mb-3">
+              <div class="input-group-prepend">
                 <span class="input-group-text">Student</span>
               </div>
               <input
-                type="text"
-                placeholder="Name or User ID"
                 class="form-control"
+                v-model="filter.search"
+                type="text"
+                placeholder="Search By lastName,firstName or User ID"
+                :disabled="!whatsappLoad"
               />
+              <div class="input-group-append">
+                <button
+                  type="button"
+                  class="input-group-text"
+                  @click="fetchData()"
+                >
+                  Search
+                </button>
+              </div>
             </div>
           </div>
           <div
@@ -156,88 +167,95 @@
 
     <div class="card mt-3">
       <div class="card-body">
-        <div class="row" v-if="whatsappLoad">
-          <div class="col-md-7">
-            <div class="card">
-              <div class="scroll-area-lg">
-                <table
-                  class="table table-striped table-sm table-bordered table-hover table-responsive-sm text-left align-middle"
-                >
-                  <VueElementLoading
-                    :active="loading"
-                    spinner="line-scale"
-                    color="var(--primary)"
-                  />
-                  <thead>
-                    <tr class="text-left">
-                      <th>#</th>
-                      <th>Student Name</th>
-                      <th>Parent Line</th>
-                      <th>status</th>
-                      <th>Action</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr
-                      class="text-left"
-                      v-for="(user, index) in whatsappData"
-                      :key="index"
-                    >
-                      <td>{{ index + 1 }}</td>
-                      <td>
-                        <span class="font-weight-bold">{{
-                          user.fname + " " + user.lname + " " + user.mname
-                        }}</span>
-                        <br />
-                        {{ user.user_id }}
-                      </td>
-                      <td>{{ user.res_whatsapp_phone_number }}</td>
-                      <td>
-                        <span
-                          class="badge"
-                          :class="{
-                            'badge-danger': user.res_msg_status == 'pending',
-                            'badge-success': user.res_msg_status == 'sent',
-                          }"
-                        >
-                          {{ user.res_msg_status }}
-                        </span>
-                      </td>
-                      <td class="text-center">
-                        <p class="d-flex justify-content-kbetween remove-space">
-                          <button
-                            type="button"
-                            tabindex="0"
-                            class="dropdown-item"
-                            title="Edit"
-                            @click="
-                              form.id = user.res_msg_id;
-                              form.phone = user.res_whatsapp_phone_number;
-                              $bvModal.show('edit-phone');
-                            "
+        <div v-if="whatsappLoad">
+          <div class="row">
+            <div class="col-md-7">
+              <div class="card">
+                <div class="scroll-area-lg" v-if="loader">
+                  <table
+                    class="table table-striped table-sm table-bordered table-hover table-responsive-sm text-left align-middle"
+                  >
+                    <VueElementLoading
+                      :active="loading"
+                      spinner="line-scale"
+                      color="var(--primary)"
+                    />
+                    <thead>
+                      <tr class="text-left">
+                        <th>#</th>
+                        <th>Student Name</th>
+                        <th>Parent Line</th>
+                        <th>status</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr
+                        class="text-left"
+                        v-for="(user, index) in whatsappData"
+                        :key="index"
+                      >
+                        <td>{{ index + 1 }}</td>
+                        <td>
+                          <span class="font-weight-bold">{{
+                            user.fname + " " + user.lname + " " + user.mname
+                          }}</span>
+                          <br />
+                          {{ user.user_id }}
+                        </td>
+                        <td>{{ user.res_whatsapp_phone_number }}</td>
+                        <td>
+                          <span
+                            class="badge"
+                            :class="{
+                              'badge-danger': user.res_msg_status == 'pending',
+                              'badge-success': user.res_msg_status == 'sent',
+                            }"
                           >
-                            <i
-                              class="pe-7s-note text-primary font-weight-bolder mr-2"
-                            ></i>
-                            <!-- <span>Edit </span> -->
-                          </button>
-                          <button
-                            type="button"
-                            tabindex="0"
-                            class="dropdown-item"
-                            title="Remove"
-                            @click="
-                              deleteStudent(user.res_msg_id, user.reg_id, index)
-                            "
+                            {{ user.res_msg_status }}
+                          </span>
+                        </td>
+                        <td class="text-center">
+                          <p
+                            class="d-flex justify-content-kbetween remove-space"
                           >
-                            <i
-                              class="pe-7s-trash text-danger font-weight-bolder mr-2"
-                            ></i>
-                            <!-- <span>Remove</span> -->
-                          </button>
-                        </p>
-                      </td>
-                      <!-- <td class="text-center">
+                            <button
+                              type="button"
+                              tabindex="0"
+                              class="dropdown-item"
+                              title="Edit"
+                              @click="
+                                form.id = user.res_msg_id;
+                                form.phone = user.res_whatsapp_phone_number;
+                                $bvModal.show('edit-phone');
+                              "
+                            >
+                              <i
+                                class="pe-7s-note text-primary font-weight-bolder mr-2"
+                              ></i>
+                              <!-- <span>Edit </span> -->
+                            </button>
+                            <button
+                              type="button"
+                              tabindex="0"
+                              class="dropdown-item"
+                              title="Remove"
+                              @click="
+                                deleteStudent(
+                                  user.res_msg_id,
+                                  user.reg_id,
+                                  index
+                                )
+                              "
+                            >
+                              <i
+                                class="pe-7s-trash text-danger font-weight-bolder mr-2"
+                              ></i>
+                              <!-- <span>Remove</span> -->
+                            </button>
+                          </p>
+                        </td>
+                        <!-- <td class="text-center">
                         <div
                           class="btn-actions-pane-right text-capitalize actions-icon-btn"
                         >
@@ -281,45 +299,52 @@
                           </b-dropdown>
                         </div>
                       </td> -->
-                    </tr>
-                  </tbody>
-                </table>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="row text-center" v-else>
+                  <div class="alert alert-warning col-md-12">
+                    <h4>No student Found</h4>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="col-md-5">
-            <div class="card contentPage">
-              <p class="dearParent pb-5">
-                <span
-                  >Dear Parent
-                  <br />
-                  <b> (Adebayo Seun)</b> Result For First Term 2023/2024 Acadeic
-                  Session
-                  <br />
-                  <b>Download Result Here</b>
-                  <br />
-                  <a href="#"
-                    >http//ademolabadmus-Result-jss2-potter-college.net</a
+            <div class="col-md-5">
+              <div class="card contentPage">
+                <p class="dearParent pb-5">
+                  <span
+                    >Dear Parent
+                    <br />
+                    <b> (Adebayo Seun)</b> Result For First Term 2023/2024
+                    Acadeic Session
+                    <br />
+                    <b>Download Result Here</b>
+                    <br />
+                    <a href="#"
+                      >http//ademolabadmus-Result-jss2-potter-college.net</a
+                    >
+                    <br />
+                    You can login to the School Portal to download your Child
+                    Result
+                    <br />
+                    Regards
+                    <br />
+                    Portal'S Modell College</span
                   >
-                  <br />
-                  You can login to the School Portal to download your Child
-                  Result
-                  <br />
-                  Regards
-                  <br />
-                  Portal'S Modell College</span
-                >
-              </p>
+                </p>
+              </div>
+              <button
+                class="btn btn-success mt-2 float-right"
+                style="background-color: #157324"
+              >
+                <b>Send Result</b>
+              </button>
             </div>
-            <button
-              class="btn btn-success mt-2 float-right"
-              style="background-color: #157324"
-            >
-              <b>Send Result</b>
-            </button>
           </div>
         </div>
+
         <div class="row text-center" v-else>
           <div class="alert alert-warning col-md-12">
             <h4>Select all filters to show students</h4>
@@ -327,6 +352,7 @@
         </div>
       </div>
     </div>
+    <!-- <p v-else>hhhh</p> -->
 
     <!-- Create Multiple Entry  -->
     <b-modal size="md" id="edit-phone" hide-footer>
@@ -442,6 +468,7 @@ export default {
       total_active_sess_term_result_whatsapp: 0,
       total_result_whatsapp: 0,
       whatsappLoad: false,
+      loader: false,
     };
   },
   methods: {
@@ -476,7 +503,7 @@ export default {
           this.total_active_sess_term_result_whatsapp =
             res.data.total_active_sess_term_result_whatsapp;
           this.total_result_whatsapp = res.data.total_result_whatsapp;
-          this.fetchData();
+          // this.fetchData();
         })
         .catch((err) => {
           this.loading = false;
@@ -497,8 +524,17 @@ export default {
           filter: this.filter,
         })
         .then((res) => {
-          this.whatsappLoad = true;
+          // this.whatsappLoad = true;
           this.whatsappData = res.data.data;
+
+          this.whatsappLoad = true;
+          if (res.data.data.length > 0) {
+            this.loader = true;
+          } else {
+            this.loader = false;
+          }
+          this.loading = false;
+          // this.getTotal();
           // this.smsDataload = true;
           // if (res.data.data.length > 0) {
           //   this.loader = true;
@@ -674,7 +710,6 @@ export default {
     this.getAllTerm();
     this.getProgramme();
     this.getTotal();
-    this.whatsappLoad = false;
   },
 };
 </script>
