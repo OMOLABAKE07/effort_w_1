@@ -630,13 +630,14 @@ export default {
           }
 
           this.FetchSmsData();
+          this.getTotal();
         })
         .catch((err) => {
           // swal("Error", this.getMessage("failedMessage"), "error");
         })
         .finally(() => {
           this.loading = false;
-          this.fetchMailData();
+          this.FetchSmsData();
           this.getTotal();
         });
     },

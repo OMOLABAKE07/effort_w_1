@@ -137,7 +137,7 @@ class ResultMessagingController extends Controller
             );
 
         $student_reg = $student_reg->get();
-        
+
         foreach ($student_reg as $key => $stu) {
             $existing_reg = ResultMessaging::where([
                 'student_reg_id' => $stu->reg_id,
@@ -353,7 +353,7 @@ class ResultMessagingController extends Controller
                 'reg_users.user_id as user_id'
             );
         $student_reg = $student_reg->get();
-        
+
         foreach ($student_reg as $key => $stu) {
             $existing_reg = ResultMessaging::where([
                 'student_reg_id' => $stu->reg_id,
@@ -526,29 +526,28 @@ class ResultMessagingController extends Controller
             );
 
         $student_reg = $student_reg->get();
-        // $student_reg = $student_reg->paginate(20);
 
         foreach ($student_reg as $key => $stu) {
-            // $existing_reg = ResultMessaging::where([
-            //     'type' => 'whatsapp',
-            //     'student_reg_id' => $stu->reg_id,
-            // ])->first();
-            // if (is_null($existing_reg)) {
-            $insertStudentForSms =  ResultMessaging::updateOrCreate(
-                [
-                    'student_reg_id' => $stu->reg_id,
-                    'type' => 'whatsapp'
-                ],
-                [
-                    'type' => 'whatsapp',
-                    'student_reg_id' => $stu->reg_id,
-                    'parent_whatsapp_phone_number' => $stu->parent_whatsapp_phone_number,
-                    'status' => 'pending',
-                    'session_term_id' =>  $sessTermId,
-                    'sub_school_id' => $this->subschid
-                ]
-            );
-            // }
+            $existing_reg = ResultMessaging::where([
+                'student_reg_id' => $stu->reg_id,
+                'type' => 'whatsapp',
+                'sub_school_id' => $this->subschid
+            ])->first();
+            if (is_null($existing_reg)) {
+                ResultMessaging::create(
+                    [
+                        'student_reg_id' => $stu->reg_id,
+                        'type' => 'whatsapp',
+                        'session_term_id' =>  $sessTermId,
+                        'parent_whatsapp_phone_number' => $stu->parent_whatsapp_phone_number,
+                        'status' => 'pending',
+                        'sub_school_id' => $this->subschid
+                    ]
+                );
+            } else {
+                $existing_reg->parent_whatsapp_phone_number = $stu->parent_whatsapp_phone_number;
+                $existing_reg->save();
+            }
         }
         return true;
     }
@@ -651,20 +650,6 @@ class ResultMessagingController extends Controller
             return true;
         }
     }
-
-    // public function send_result_by_whatsapp(Request $request)
-    // {
-    //     return $request->all();
-
-    //     try {
-    //         $parentWhatsapp = $request->all();
-    //         foreach ($parentWhatsapp as $key => $value) {
-
-    //         }
-    //     } catch (\Exception $th) {
-    //         return $th->getMessage();
-    //     }
-    // }
 
 
     public function send_result_by_whatsapp(Request $request)
