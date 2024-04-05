@@ -1,0 +1,1 @@
+(window.webpackJsonp=window.webpackJsonp||[]).push([[950],{141:function(t,e,n){"use strict";n.r(e);var a=n(21);e.default={extends:a.a,props:{chartdata:{type:Object,default:null},options:{type:Object,default:null}},mounted:function(){this.renderChart(this.chartdata,this.options)}}}}]);

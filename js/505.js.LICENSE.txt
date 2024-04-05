@@ -1,0 +1,5 @@
+/*!
+ * vue-spinkit v1.7.12
+ * (c) Chanwit Piromplad <kingkong2103@gmail.com>
+ * Released under the MIT License.
+ */
