@@ -380,7 +380,6 @@ class BursaryReportController extends Controller
         return response()->json(['schedules' => $schedules, 'comSum' => $comSum, 'optSum' => $optSum, 'totSum' => $totSum]);
     }
 
-
     /****************
      * function to get term overview
      */
