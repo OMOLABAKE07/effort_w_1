@@ -629,7 +629,7 @@ export default {
             toastr["success"]("Mail Sent Successfully", "success");
           }
 
-          this.fetchMailData();
+          this.FetchSmsData();
         })
         .catch((err) => {
           // swal("Error", this.getMessage("failedMessage"), "error");
@@ -637,7 +637,7 @@ export default {
         .finally(() => {
           this.loading = false;
           this.fetchMailData();
-          this.fetch_email_analytics();
+          this.getTotal();
         });
     },
 
