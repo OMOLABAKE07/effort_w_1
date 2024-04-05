@@ -338,6 +338,7 @@
               <button
                 class="btn btn-success mt-2 float-right"
                 style="background-color: #157324"
+                @click="sendResultByWhatsapp()"
               >
                 <b>Send Result</b>
               </button>
@@ -614,6 +615,31 @@ export default {
           this.loading = false;
         }
       });
+    },
+
+    sendResultByWhatsapp() {
+      this.loading = true;
+      axios
+        .post(
+          "/result/messaging/whatsapp/send_result_by_whatsapp",
+          this.whatsappData
+        )
+        .then((res) => {
+          if (res.status == 200) {
+            toastr["success"]("Mail Sent Successfully", "success");
+          }
+
+          this.FetchSmsData();
+          this.getTotal();
+        })
+        .catch((err) => {
+          // swal("Error", this.getMessage("failedMessage"), "error");
+        })
+        .finally(() => {
+          this.loading = false;
+          this.FetchSmsData();
+          this.getTotal();
+        });
     },
 
     getProgramme() {
