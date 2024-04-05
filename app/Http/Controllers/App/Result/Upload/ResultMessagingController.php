@@ -19,6 +19,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Http;
 use Inertia\Inertia;
+use Twilio\Rest\Client;
 
 class ResultMessagingController extends Controller
 {
@@ -651,5 +652,34 @@ class ResultMessagingController extends Controller
         if ($record) {
             return true;
         }
+    }
+
+    public function send_result_by_whatsapp(Request $request)
+    {
+        return $request->all();
+
+        try {
+            $parentWhatsapp = $request->all();
+            foreach ($parentWhatsapp as $key => $value) {
+                return $value;
+            }
+        } catch (\Exception $th) {
+            return $th->getMessage();
+        }
+    }
+
+    public function sendWhatsAppMessage(Request $request)
+    {
+        $twilio = new Client(config('services.twilio.account_sid'), config('services.twilio.auth_token'));
+
+        $twilio->messages->create(
+            'whatsapp:' . $request->input('to'),
+            [
+                'from' => 'whatsapp:' . config('services.twilio.whatsapp_from'),
+                'body' => $request->input('message'),
+            ]
+        );
+
+        return response()->json(['message' => 'WhatsApp message sent']);
     }
 }
