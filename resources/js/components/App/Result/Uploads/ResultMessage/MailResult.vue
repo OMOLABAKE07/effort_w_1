@@ -1,7 +1,11 @@
 <template>
   <div>
     <div class="main-card mb-4 card">
-      <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
+      <VueElementLoading
+        :active="loading"
+        spinner="line-scale"
+        color="var(--primary)"
+      />
 
       <div class="card-body">
         <div

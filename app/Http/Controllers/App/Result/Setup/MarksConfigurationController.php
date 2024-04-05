@@ -112,7 +112,7 @@ class MarksConfigurationController extends Controller
         $check_result_publish = DB::table('results_publishes')
             ->join('program_class', 'results_publishes.programme_class_id', '=', 'program_class.id')
             ->join('programmes', 'program_class.program_id', '=', 'programmes.id')
-            ->where(['programmes.division_id' => $division_id, 'results_publishes.spa_publish' => 'yes'])
+            ->where(['programmes.division_id' => $division_id, 'results_publishes.spa_publish' => 'yes', 'results_publishes.session_term_id'  => $sesterm->id])
             ->first();
 
 
@@ -125,10 +125,10 @@ class MarksConfigurationController extends Controller
         $delete_result = Result::join('course_registration', 'results.course_reg_id', '=', 'course_registration.id')
             ->join('student_registrations', 'course_registration.student_reg_id', '=', 'student_registrations.id')
             ->join('programmes', 'student_registrations.programme_id', '=', 'programmes.id')
-            ->where(['results.session_term_id', '=', $sesterm->id, 'programmes.division_id', '=', $division_id])
+            ->where(['results.session_term_id' => $sesterm->id, 'programmes.division_id' => $division_id])
             ->delete();
         // $delete_result = Result::where(['session_term_id', $sesterm->id, 'programmes.division_id' => $division_id])->delete();
-        $delete_config = ResultMarksConfiguration::where('session_term_id', $sesterm->id, 'division_id', $division_id)->delete();
+        $delete_config = ResultMarksConfiguration::where(['session_term_id' => $sesterm->id, 'division_id' => $division_id])->delete();
 
         $marks_configuration = [
             'exam_max_score' => 70,
@@ -162,7 +162,7 @@ class MarksConfigurationController extends Controller
 
         activity()
             ->performedOn($marks_config)
-            ->log('Reset Marks configurations for ' . $divisions->div_name . ' at ' . $subschool . subs_sch_name);
+            ->log('Reset Marks configurations for ' . $divisions->div_name . ' at ' . $subschool->sub_sch_name);
 
         return response()->json([
             'status' => 'success',

@@ -1,12 +1,18 @@
 <template>
   <div class="main-card card">
-    <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
+    <VueElementLoading
+      :active="loading"
+      spinner="line-scale"
+      color="var(--primary)"
+    />
     <div class="card-body">
       <div class="alert alert-info">
         <i class="fa fa-info-circle mr-2"></i>
         Single page SMS sent to a single number is charged at <b>&#8358;3</b>
       </div>
-      <table class="table table-sm table-striped table-hover table-responsive-sm">
+      <table
+        class="table table-sm table-striped table-hover table-responsive-sm"
+      >
         <thead>
           <tr>
             <th width="5%"></th>
@@ -16,12 +22,20 @@
           </tr>
         </thead>
         <tbody>
-          <tr v-for="(pricing) in smsPricing" :key="pricing.id">
+          <tr v-for="pricing in smsPricing" :key="pricing.id">
             <td>
               <div class="custom-radio custom-control">
-                <input type="radio" :id="'priceCheck' + pricing.id" class="custom-control-input" @click="setUnit(pricing)"
-                  name="example">
-                <label class="custom-control-label" :for="'priceCheck' + pricing.id"></label>
+                <input
+                  type="radio"
+                  :id="'priceCheck' + pricing.id"
+                  class="custom-control-input"
+                  @click="setUnit(pricing)"
+                  name="example"
+                />
+                <label
+                  class="custom-control-label"
+                  :for="'priceCheck' + pricing.id"
+                ></label>
               </div>
             </td>
             <td>{{ pricing.units }}</td>
@@ -32,7 +46,9 @@
       </table>
     </div>
     <div class="d-block text-right card-footer">
-      <button type="button" class="mr-2 btn btn-link btn-sm" @click="closeMe">Cancel</button>
+      <button type="button" class="mr-2 btn btn-link btn-sm" @click="closeMe">
+        Cancel
+      </button>
       <button type="button" class="btn btn-primary btn-sm" @click="buyUnit()">
         Buy Unit
       </button>
@@ -55,7 +71,7 @@ import {
   faAngleDown,
   faAngleUp,
   faTh,
-  faQrcode
+  faQrcode,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 
@@ -71,18 +87,18 @@ library.add(
 
 export default {
   props: {
-    my_modal: Object
+    my_modal: Object,
   },
   components: {
     PageTitle,
     VuePerfectScrollbar,
     "font-awesome-icon": FontAwesomeIcon,
     Spinner,
-    VueElementLoading
+    VueElementLoading,
   },
   metaInfo() {
     return {
-      title: "EDUTAMS - Buy More Units"
+      title: "EDUTAMS - Buy More Units",
     };
   },
   data() {
@@ -90,8 +106,8 @@ export default {
       loading: false,
       smsPricing: [],
       selectedCategory: {},
-      trans_data: []
-    }
+      trans_data: [],
+    };
   },
   methods: {
     getPricing() {
@@ -111,7 +127,10 @@ export default {
     buyUnit() {
       this.loading = true;
       axios
-        .post(this.$route('messaging.sms.subscription_transaction.create'), this.selectedCategory)
+        .post(
+          this.$route("messaging.sms.subscription_transaction.create"),
+          this.selectedCategory
+        )
         .then(({ data }) => {
           this.trans_data = data;
           this.payWithAutocredit();
@@ -126,11 +145,11 @@ export default {
         })
         .finally(() => {
           this.loading = false;
-        })
+        });
     },
     payWithAutocredit() {
       let trans_id = this.trans_data["trans_id"];
-      let units = this.trans_data['units'];
+      let units = this.trans_data["units"];
       let handler = PayDirect.invoice({
         public_key: this.$page.app.auto_credit_pub_key,
         order_id: this.trans_data["trans_id"],
@@ -145,12 +164,17 @@ export default {
         items: [
           {
             item: "SMS Units Payment",
-            unit_cost: this.trans_data['amount'],
+            unit_cost: this.trans_data["amount"],
           },
         ],
         callback: function (response) {
           axios
-            .get("/messaging/sms/subscription_transaction/response?transref=" + trans_id + "&units=" + units)
+            .get(
+              "/messaging/sms/subscription_transaction/response?transref=" +
+                trans_id +
+                "&units=" +
+                units
+            )
             .then((response) => {
               eventBus.$emit("unit-bought");
             })
@@ -168,12 +192,12 @@ export default {
       this.selectedCategory = pricing;
     },
     closeMe() {
-      this.my_modal.hide('buy-unit');
-    }
+      this.my_modal.hide("buy-unit");
+    },
   },
   created() {
     this.getPricing();
   },
-}
+};
 </script>
 <style scoped></style>

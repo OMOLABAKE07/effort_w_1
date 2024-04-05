@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Tenant;
+
 use App\Events\CreateStudentRegistration;
 use App\Tenant\Bursary\BursaryPaymentCategory;
 use App\Tenant\Attendance\Attendance;
@@ -13,7 +14,7 @@ class StudentRegistration extends Model
 {
     protected $fillable = [
         'user_id', 'study_mod_id', 'session_term_id', 'curriculum_id', 'programme_id',
-        'class_description_id','bursary_payment_category_id', 'promotion_recommendation',
+        'class_description_id', 'bursary_payment_category_id', 'promotion_recommendation',
         'overall_class_position', 'overall_arm_position', 'subjects_taken', 'obtained_point',
         'obtainable_point', 'sync_status', 'total_attendance'
     ];
@@ -26,7 +27,7 @@ class StudentRegistration extends Model
 
     public function session_term()
     {
-        return $this->belongsTo(SessionTerm::class);
+        return $this->belongsTo(SessionTerm::class, 'session_term_id', 'id');
     }
 
     public function study_mode()
@@ -60,8 +61,9 @@ class StudentRegistration extends Model
         return $this->belongsTo(ClassDescription::class);
     }
 
-    public function attendance() {
-        return $this->hasMany(Attendance::class, 'student_id' , 'id');
+    public function attendance()
+    {
+        return $this->hasMany(Attendance::class, 'student_id', 'id');
     }
 
     public function subjects()
