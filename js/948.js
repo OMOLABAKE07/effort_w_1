@@ -1,1 +1,0 @@
-(window.webpackJsonp=window.webpackJsonp||[]).push([[948],{877:function(e,a,n){"use strict";n.r(a);var o=n(21);a.default={extends:o.b,mounted:function(){this.renderChart({labels:["NUR","PRY","SEC"],datasets:[{data:[300,50,100],backgroundColor:["#8dace7","#71deb9","#ef869e"],hoverBackgroundColor:["#7097e1","#4dd6a7","#eb6886"]}]},{responsive:!0,maintainAspectRatio:!1})}}}}]);

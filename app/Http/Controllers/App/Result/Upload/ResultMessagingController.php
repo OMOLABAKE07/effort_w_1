@@ -132,28 +132,29 @@ class ResultMessagingController extends Controller
             );
 
         $student_reg = $student_reg->get();
-        
+        // $student_reg = $student_reg->paginate(20);
+
         foreach ($student_reg as $key => $stu) {
-            $existing_reg = ResultMessaging::where([
-                'student_reg_id' => $stu->reg_id,
-                'type' => 'sms',
-                'sub_school_id' => $this->subschid
-            ])->first();
-            if (is_null($existing_reg)) {
-                ResultMessaging::create(
-                    [
-                        'student_reg_id' => $stu->reg_id,
-                        'type' => 'sms',
-                        'session_term_id' =>  $sessTermId,
-                        'parent_sms_phone_number' => $stu->parent_sms_phone_number,
-                        'status' => 'pending',
-                        'sub_school_id' => $this->subschid
-                    ]
-                );
-            } else {
-                $existing_reg->parent_sms_phone_number = $stu->parent_sms_phone_number;
-                $existing_reg->save();
-            }
+            // $existing_reg = ResultMessaging::where([
+            //     'type' => 'sms',
+            //     'student_reg_id' => $stu->reg_id,
+            // ])->first();
+            // if (is_null($existing_reg)) {
+            $insertStudentForSms =  ResultMessaging::updateOrCreate(
+                [
+                    'student_reg_id' => $stu->reg_id,
+                    'type' => 'sms'
+                ],
+                [
+                    'type' => 'sms',
+                    'student_reg_id' => $stu->reg_id,
+                    'parent_sms_phone_number' => $stu->parent_sms_phone_number,
+                    'status' => 'pending',
+                    'session_term_id' =>  $sessTermId,
+                    'sub_school_id' => $this->subschid
+                ]
+            );
+            // }
         }
         return true;
     }
@@ -348,28 +349,33 @@ class ResultMessagingController extends Controller
                 'reg_users.user_id as user_id'
             );
         $student_reg = $student_reg->get();
-        
+        // return $student_reg;
+        // $student_reg = $student_reg->paginate(20);
+
+        // $count = 0;
         foreach ($student_reg as $key => $stu) {
-            $existing_reg = ResultMessaging::where([
-                'student_reg_id' => $stu->reg_id,
-                'type' => 'email',
-                'sub_school_id' => $this->subschid
-            ])->first();
-            if (is_null($existing_reg)) {
-                ResultMessaging::create(
-                    [
-                        'student_reg_id' => $stu->reg_id,
-                        'type' => 'email',
-                        'session_term_id' =>  $sessTermId,
-                        'parent_email' => $stu->parent_email,
-                        'status' => 'pending',
-                        'sub_school_id' => $this->subschid
-                    ]
-                );
-            } else {
-                $existing_reg->parent_email = $stu->parent_email;
-                $existing_reg->save();
-            }
+            // $existing_reg = ResultMessaging::where([
+            //     'student_reg_id' => $stu->reg_id,
+            //     'type' => 'email'
+            // ])->first();
+            // if (is_null($existing_reg)) {
+            $insertStudentForemail =  ResultMessaging::updateOrCreate(
+                [
+                    'student_reg_id' => $stu->reg_id,
+                    'type' => 'email',
+                    'session_term_id' =>  $sessTermId,
+                    'sub_school_id' => $this->subschid
+                ],
+                [
+                    'type' => 'email',
+                    'student_reg_id' => $stu->reg_id,
+                    'parent_email' => $stu->parent_email,
+                    'status' => 'pending',
+                    'session_term_id' =>  $sessTermId,
+                    'sub_school_id' => $this->subschid
+                ]
+            );
+            // }
         }
         return true;
     }
