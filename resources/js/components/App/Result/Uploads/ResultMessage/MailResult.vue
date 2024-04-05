@@ -177,9 +177,9 @@
                         <tr class="text-left">
                           <th>#</th>
                           <th width="40%">Student name</th>
-                          <th width="10%">Parent Mail</th>
+                          <th width="30%">Parent Mail</th>
                           <th width="10%">Status</th>
-                          <th width="25%">Action</th>
+                          <th width="20%">Action</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -210,7 +210,7 @@
                           </td>
                           <td class="text-center" width="50%">
                             <p
-                              class="d-flex justify-content-kbetween remove-space"
+                              class="d-flex justify-content-between remove-space"
                             >
                               <i
                                 @click="
