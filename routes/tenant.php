@@ -488,8 +488,12 @@ Route::middleware([
                 // Route::get('/class/payment/list', 'App\BursaryController@class_payment_list')->name('bursary.class.payment.list');
 
                 Route::get('/newPaymentList', 'App\BursaryController@newPaymentList')->name('bursary.new_payment_list');
-                Route::get('/newStudentPay', 'App\BursaryController@studentPay')->name('bursary.student_pay');
+                // Route::get('/newStudentPay', 'App\BursaryController@studentPay')->name('bursary.student_pay');
 
+                Route::post('/newClassPayment', 'App\BursaryController@newClassPayment')->name('bursary.new_class_payment');
+                Route::get('/payment-type', 'App\BursaryController@paymentType')->name('bursary.payment_type');
+
+                Route::post('/studentPay', 'App\BursaryReportController@studentPay')->name('bursary.student_pay');
 
             });
             // end Busary Routes

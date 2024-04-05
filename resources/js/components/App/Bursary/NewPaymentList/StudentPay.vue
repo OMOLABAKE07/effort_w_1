@@ -1,6 +1,6 @@
 <template>
     <div>
-        <div>
+        <!-- <div>
             <page-title :heading="heading" :subheading="subheading" :icon="icon"></page-title>
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb">
@@ -9,8 +9,7 @@
                     <li class="breadcrumb-item active" aria-current="page">Payment List</li>
                 </ol>
             </nav>
-        </div>
-        
+        </div> -->
         <div class="main-card mb-3 shadow">
             <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
             <div class="card-body">
@@ -25,7 +24,7 @@
                                 <div class="widget-chart-content">
                                     <div class="widget-subheading"><strong> Total Bill</strong></div>
                                     <div class="widget-numbers text-success">
-                                        <h6>NGN120,000</h6>
+                                        <h6>NGN {{  current && current.total_schedule_amount_expected }}</h6>
                                     </div>
                                 </div>
                             </div>
@@ -40,7 +39,7 @@
                                 <div class="widget-chart-content">
                                     <div class="widget-subheading"><strong>Amount Paid</strong></div>
                                     <div class="widget-numbers">
-                                        <h6>NGN80,000</h6>
+                                        <h6>NGN  {{  current && current.total_transaction_amount }}</h6>
                                     </div>
                                 </div>
                             </div>
@@ -55,7 +54,7 @@
                                 <div class="widget-chart-content">
                                     <div class="widget-subheading"><strong>Balance</strong></div>
                                     <div class="widget-numbers text-danger">
-                                        <h6>NGN40,000</h6>
+                                        <h6>NGN {{  current && current.total_schedule_amount_expected - current.total_transaction_amount }}</h6>
                                     </div>
                                 </div>
                             </div>
@@ -63,14 +62,12 @@
                     </div>
                 </div>
             </div>
-            <!-- <reportFilter @reportFIlter="getPayList($event)" ></reportFilter> -->
-
             <div class="col-12">
                 <div class="card-header-tab ">
                     <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
 
                         <div class="col-sm-12 pt-3 ">
-                            <h4>Opeyemi Esther Payment List</h4>
+                            <h4>{{(current && current.user  &&  current.user.fname + ' ' +   current.user.lname)}} Payment List</h4>
                         </div>
                     </div>
                 </div>
@@ -80,7 +77,7 @@
                         <table class="table table-striped table-sm table-bordered table-hover table-responsive-sm">
                             <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
                             <thead>
-                                <tr class=text-center>
+                                <tr class=text-center >
                                     <th>#</th>
                                     <!-- <th width="7%">Student Image</th> -->
                                     <th>Payment Items</th>
@@ -92,69 +89,18 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr class="text-center font-weight-bolder">
-                                    <td>1</td>
-                                    <td class="text-left">School (Tuition) Fees</td>
-                                    <td>50,000</td>
-                                    <td>50,000</td>
-                                    <td></td>
-                                    <td>..........</td>
+                                <tr class="text-center font-weight-bolder" v-for="(trans, index) in (current && current.transactions)" :key="index">
+                                    <td class="text-left">{{ index + 1 }}</td>
+                                    <td class="text-left">{{ trans && trans.bursary_schedules && trans.bursary_schedules.paymentname && trans.bursary_schedules.paymentname.name }}</td>
+                                    <td>{{ trans && trans.bursary_schedules  && trans.bursary_schedules.amount }}</td>
+                                    <td>{{ trans && trans.amount_paid }}</td>
+                                    <td>{{ trans && trans.trans_date }}</td>
+                                    <td>{{trans && trans.bursary_schedules.amount - trans.amount_paid  }}</td>
                                     <td>
                                         <div class="badge badge-pill badge-success"> COMPLETED </div>
                                     </td>
                                 </tr>
-                                <tr class="text-center font-weight-bolder">
-                                    <td>2</td>
-                                    <td class="text-left">Textbook</td>
-                                    <td>30,000</td>
-                                    <td>30,000</td>
-                                    <td></td>
-                                    <td>..........</td>
-                                    <td>
-                                        <div class="badge badge-pill badge-success"> COMPLETED </div>
-                                    </td>
-                                </tr>
-                                <tr class="text-center font-weight-bolder">
-                                    <td>3</td>
-                                    <td class="text-left">Cardigan</td>
-                                    <td>30,000</td>
-                                    <td>.......</td>
-                                    <td></td>
-                                    <td>30,000</td>
-                                    <td>
-                                        <div class="badge badge-pill badge-warning">Not COMPLETED </div>
-                                    </td>
-                                </tr>
-                                <tr class="text-center font-weight-bolder">
-                                    <td>4</td>
-                                    <td class="text-left">Transportation</td>
-                                    <td>10,000</td>
-                                    <td>.......</td>
-                                    <td></td>
-                                    <td>10,000</td>
-                                    <td>
-                                        <div class="badge badge-pill badge-warning">Not COMPLETED </div>
-                                    </td>
-                                </tr>
-                                <!-- <tr v-for="(list, index) in singlePayList" :key="index">
-                                <td>{{index + 1}}</td>
-                                <td>
-                                    <div class="img float-left mr-3">
-                                        <a :href="list.image" target="_blank">
-                                            <img class="img-fluid rounded-circle" :src="list.image" alt="Student Image"/>
-                                        </a>
-                                    </div>
-                                </td>
-                                <td>{{list.fullname}} <br> <b>{{list.admission_no}}</b></td>
-                                <td><b>{{list.class}}</b> - <b>{{list.paymentname.name}}</b></td> 
-                                <td>{{list.amount_paid}}</td> 
-                                <td v-if="list.amount_paid == list.amount"> 
-                                    <div class="ml-1 badge badge-pill badge-success"> Completed </div>
-                                </td>
-                                <td v-else> 
-                                    <div class="ml-1 badge badge-pill badge-info"> Incomplete </div>
-                                </td>
-                            </tr>                      -->
+                              
                             </tbody>
                         </table>
                     </div>
@@ -198,8 +144,7 @@ import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 
 library.add(faTrashAlt, faCheck, faAngleDown, faAngleUp, faTh, faCalendarAlt);
 export default {
-    props: {
-    },
+    props: ['current'],
     components: {
         PageTitle,
         VuePerfectScrollbar,
@@ -223,6 +168,9 @@ export default {
 
         }
     },
+    mounted(){
+        // console.log(this.current,1223);
+    }
 
 }
 </script>
