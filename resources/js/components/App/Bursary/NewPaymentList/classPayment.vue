@@ -1,6 +1,6 @@
 <template>
     <div>
-        <div>
+        <!-- <div>
             <page-title :heading="heading" :subheading="subheading" :icon="icon"></page-title>
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb">
@@ -9,7 +9,7 @@
                     <li class="breadcrumb-item active" aria-current="page">Payment List</li>
                 </ol>
             </nav>
-        </div>
+        </div> -->
         <div class="card container-fluid">
             <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
             <div class="card-body">
@@ -310,7 +310,7 @@ export default {
         StudentPay
 
     },
-    layout: (h, page) => h(Main, [page]),
+    // layout: (h, page) => h(Main, [page]),
     data() {
         return {
             filter: {

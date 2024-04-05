@@ -89,10 +89,10 @@ class NewPaymentListController extends Controller
     //         'classDescID' => $registration->class_description->id // Assuming you still need this
     //     ]);
         // return Inertia::render('App/Bursary/NewPaymentList/ClassPayment'); // This line seems unreachable
-    }
-     public function StudentPay()
-     {
-         return Inertia::render('App/Bursary/NewPaymentList/StudentPay');
-     }
+//     }
+//      public function StudentPay()
+//      {
+//          return Inertia::render('App/Bursary/NewPaymentList/StudentPay');
+//      }
  
 }
