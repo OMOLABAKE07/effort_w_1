@@ -97,15 +97,17 @@ Our Team
         </div>
         <div class="d-block d-lg-none d-md-block">
             <div class="row">
-                <div class="col-md-4 col-lg-4 col-6 my-3 text-md-center text-lg-right text-center team-div">
+                <div class="col-md-4 col-lg-4 col-6 my-3 text-md-center text-lg-left text-center team-div">
                     <img src="/webassets2/img/about-us/about image/cenet image/0001image.png" alt="" class=" w-100 animate-img">
                 </div>
+
                 <div class="col-md-4 col-lg-4 col-6 my-3 text-md-center text-lg-right text-center team-div">
                     <img src="/webassets2/img/about-us/about image/cenet image/mrdee.png" alt="" class=" w-100 animate-img">
                 </div>
                 <div class="col-md-4 col-lg-4 col-6 my-3 text-md-center text-lg-left text-center team-div">
                     <img src="/webassets2/img/about-us/about image/cenet image/mrbe.png" alt="" class=" w-100 animate-img">
                 </div>
+                <div class="col-md-4 col-lg-4 col-6 my-3 text-md-center text-lg-left text-center team-div">
                 <!-- <div class="col-md-4 col-lg-4 col-6 my-3 text-md-center text-lg-left text-center team-div">
                     <img src="/webassets2/img/about-us/about image/cenet image/mrbe.png" alt="" class=" w-100 animate-img">
                 </div> -->
@@ -118,6 +120,9 @@ Our Team
                 <div class="col-md-4 col-lg-4 col-6 my-3 text-md-center text-lg-right text-center team-div">
                     <img src="/webassets2/img/about-us/about image/cenet image/mris2.png" alt="" class=" w-100 animate-img">
                 </div>
+                {{-- <div class="col-md-4 col-lg-4 col-6 my-3 text-lg-left text-md-center text-center team-div">
+                    <img src="/webassets2/img/about-us/about image/cenet image/mris2.png" alt="" class=" w-100 animate-img">
+                </div> --}}
             </div>
 
         </div>
