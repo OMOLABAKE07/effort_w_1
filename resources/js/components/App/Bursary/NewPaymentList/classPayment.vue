@@ -619,12 +619,18 @@ export default {
     font-size: 1.7rem !important;
 }
 
+
 .small-icon-wrapper {
+    width: 30px;
+    height: 30px;
     width: 30px;
     height: 30px;
 }
 
 .small-icon {
+    font-size: 25px;
+    line-height: 30px;
+    text-align: center;
     font-size: 25px;
     line-height: 30px;
     text-align: center;
@@ -634,10 +640,20 @@ export default {
     margin-top: 20px;
 }
 
+.one {
+    margin-top: 20px;
+}
+
+.oneOpt {
+    margin-top: 25px;
+}
 .oneOpt {
     margin-top: 25px;
 }
 
+.oneOpt1 {
+    margin-top: 25px;
+}
 .oneOpt1 {
     margin-top: 25px;
     height: 25px;
@@ -645,12 +661,16 @@ export default {
 }
 
 .title-txt {
+}
+.title-txt {
     margin: 30px 60px 0 10px;
 }
+
 
 .title-txt1 {
     margin: 30px 90px 0 10px;
 }
+
 
 .title-txt2 {
     margin: 30px 150px 0 10px;

@@ -71,6 +71,7 @@ class BursaryController extends Controller
         return Inertia::render('App/Bursary/PayList/Index');
     }
 
+<<<<<<< HEAD
     //function to render class payment list page **(**&*&*&*(**))
     public function studentPay()
     {
@@ -83,6 +84,8 @@ class BursaryController extends Controller
         return Inertia::render('App/Bursary/NewPaymentList/ClassPayment');
     }
 
+=======
+>>>>>>> develop
     //function to render debtors list page
     public function debtor_list()
     {
@@ -109,6 +112,10 @@ class BursaryController extends Controller
         return Inertia::render('App/Bursary/Settlements2/Index');
     }
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> develop
     //function to render pay schedule page
     public function pay_schedule()
     {

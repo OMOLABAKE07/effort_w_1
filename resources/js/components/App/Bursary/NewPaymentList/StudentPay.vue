@@ -1,15 +1,5 @@
 <template>
     <div>
-        <!-- <div>
-            <page-title :heading="heading" :subheading="subheading" :icon="icon"></page-title>
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><inertia-link :href="$route('home')">Dashboard</inertia-link></li>
-                    <li class="breadcrumb-item"><inertia-link :href="$route('bursary')">Bursary</inertia-link></li>
-                    <li class="breadcrumb-item active" aria-current="page">Payment List</li>
-                </ol>
-            </nav>
-        </div> -->
         <div class="main-card mb-3 shadow">
             <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
             <div class="card-body">
@@ -64,6 +54,13 @@
             </div>
             <div class="col-12">
                 <div class="card-header-tab ">
+            </div>             
+        </div>
+        <!-- <reportFilter @reportFIlter="getPayList($event)" ></reportFilter>    -->
+
+
+        <div class="col-12">
+            <div class="card-header-tab ">
                     <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
 
                         <div class="col-sm-12 pt-3 ">

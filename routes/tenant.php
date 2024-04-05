@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Controllers\App\BursaryController;
 use App\Http\Controllers\App\SessionTermController;
+use App\Http\Controllers\LessonNoteController;
 use Carbon\Carbon;
 use App\Tenant\User;
 use Illuminate\Support\Facades\Auth;
@@ -312,8 +313,24 @@ Route::middleware([
                 Route::get('/subject/{id}', 'App\ELearningController@GetSubjects')->name('learning.get.subjects');
                 Route::post('/content/import', 'App\ELearningController@importLessonNotes')->name('content.import');
             });
+
+
             // End of Elearning Route
 
+
+            /*
+            |--------------------------------------------------------------------------
+            | Stand-Alone Lesson Note Routes
+            |--------------------------------------------------------------------------
+            |
+            */
+            Route::group(['prefix' => '/lesson_note'], function () {
+                Route::get('/', [LessonNoteController::class, 'Index'])->name('lesson_note.index');
+                Route::get('/subject_assessment', [LessonNoteController::class, 'subjectAssessment'])->name('subject_assessment');
+                Route::get('/lesson_note_content', [LessonNoteController::class, 'Lesson_note_content'])->name('Lesson_note_content');
+                Route::get('/student_assessment', [LessonNoteController::class, 'student_assessment'])->name('student_assessment');
+                Route::get('/end_exam', [LessonNoteController::class, 'end_exam'])->name('end_exam');
+            });
             /*
             |--------------------------------------------------------------------------
             | Academics Routes
@@ -457,6 +474,7 @@ Route::middleware([
             |
             */
             Route::group(['prefix' => '/bursary'], function () {
+
                 Route::get('/', 'App\BursaryController@bursary')->name('bursary')->middleware(['setup.stage']);
                 Route::get('/payment/info', 'App\BursaryController@payment_info')->name('bursary.payment.info')->middleware(['can:bursary.payfees.client', 'setup.stage', 'is_school_subscribed']);
                 Route::get('/setup', 'App\BursaryController@showSetup')->name('bursary.setup')->middleware(['can:bursary.setup', 'setup.stage', 'is_school_subscribed']);
@@ -598,7 +616,6 @@ Route::middleware([
                 Route::get('/template-six', 'App\Result\Template\ResultTemplateController@student_template_six')->name('result.student_template_six');
                 Route::get('/staff/broadsheet', 'App\Result\ResultController@viewStaffBroadSheet')->name('result.staff.broadsheet');
                 Route::post('/get/grades/', 'App\Result\Setup\ResultSettingsController@getGrade')->name('result.get.grade');
-
                 //consider result routes
                 Route::get('/admin/consider-result', 'App\Result\ConsiderResult\ConsiderResultController@view')->name('result.admin.consideration')->middleware('is_school_subscribed');
                 Route::post('/admin/consider-result/result/get', 'App\Result\ConsiderResult\ConsiderResultController@getResult')->name('result.admin.consideration.get');
@@ -665,6 +682,38 @@ Route::middleware([
                 Route::post('/admin/uploads/scoresheet/submit', 'App\Result\Upload\ResultUploadController@subject_teacher_submit_scores')->name('result.admin.upload.scoresheet.submit');
                 Route::post('/admin/uploads/submit-all-subject-scores', 'App\Result\Upload\ResultUploadController@subject_teacher_submit_all_scores')->name('result.admin.upload.submit-all-subject-scores');
                 Route::post('/admin/uploads/scoresheet/reverse_submit', 'App\Result\Upload\ResultUploadController@subject_teacher_reverse_submitted_scores')->name('result.admin.upload.scoresheet.reverse_submit');
+
+                Route::group(['prefix' => '/messaging'], function () {
+                    Route::get('/', 'App\Result\Upload\ResultMessagingController@result_message_index')->name('result.admin.messaging');
+                    Route::get('get_programme_result_message', 'App\Result\Upload\ResultMessagingController@get_programme_result_message')->name('result.messaging.get_programme_result_message');
+                    Route::post('get_all_classes_result_message', 'App\Result\Upload\ResultMessagingController@get_all_classes_result_message')->name('result.messaging.get_all_classes_result_message');
+
+
+                    Route::group(['prefix' => '/sms'], function () {
+                        Route::post('/', 'App\Result\Upload\ResultMessagingController@fetch_sms_populate')->name('result.messaging.sms.all');
+                        Route::post('/fetch_sms', 'App\Result\Upload\ResultMessagingController@fetch_sms')->name('result.messaging.sms.fetch_sms');
+                        Route::post('/update_phone', 'App\Result\Upload\ResultMessagingController@editPhone')->name('result.messaging.sms.editPhone');
+                        Route::post('/send_sms', 'App\Result\Upload\ResultMessagingController@send_sms')->name('result.messaging.sms.send_sms');
+                        Route::post('/delete', 'App\Result\Upload\ResultMessagingController@removeStudent')->name('result.messaging.sms.delete');
+                        Route::get('/analytic', 'App\Result\Upload\ResultMessagingController@fetch_sms_analytic')->name('result.messaging.sms.analytic');
+                    });
+                    Route::group(['prefix' => '/whatsapp'], function () {
+
+                        Route::post('/fetch_whatsapp_populate', 'App\Result\Upload\ResultMessagingController@fetch_whatsapp_populate')->name('result.messaging.whatsapp.populate');
+                        Route::post('/fetch_whatsapp', 'App\Result\Upload\ResultMessagingController@fetch_whatsapp')->name('result.messaging.whatsapp.fetch');
+                        Route::post('/update_phone', 'App\Result\Upload\ResultMessagingController@editPhone_whatsapp')->name('result.messaging.whatsapp.editPhone');
+                        Route::post('/fetch_whatsapp_analytic', 'App\Result\Upload\ResultMessagingController@fetch_whatsapp_analytic')->name('result.messaging.whatsapp.fetch_whatsapp_analytic');
+                        Route::post('/delete_whatsapp', 'App\Result\Upload\ResultMessagingController@delete_whatsapp')->name('result.messaging.whatsapp.delete_whatsapp');
+                    });
+                    Route::group(['prefix' => '/mail'], function () {
+                        Route::post('/email_message', 'App\Result\Upload\ResultMessagingController@email_message')->name('result.messaging.email_message');
+                        Route::post('/fetch_email', 'App\Result\Upload\ResultMessagingController@fetch_email')->name('result.messaging.fetch_email');
+                        Route::post('/edit_email', 'App\Result\Upload\ResultMessagingController@edit_email')->name('result.messaging.edit_email');
+                        Route::post('/delete_email', 'App\Result\Upload\ResultMessagingController@delete_email')->name('result.messaging.delete_email');
+                        Route::post('/fetch_email_analytics', 'App\Result\Upload\ResultMessagingController@fetch_email_analytics')->name('result.messaging.fetch_email_analytics');
+                        Route::post('/send_result_by_email', 'App\Result\Upload\ResultMessagingController@send_result_by_email')->name('result.messaging.send_result_by_email');
+                    });
+                });
 
 
                 //edit result routes
@@ -1033,7 +1082,7 @@ Route::middleware([
                 Route::post('/get/payment-list', 'App\Bursary\BursaryReportController@paymentList')->name('bursary.get.payment-list');
                 Route::post('/get/payment-list/excel', 'App\Bursary\BursaryReportController@paymentListExcel')->name('bursary.get.payment-list.excel');
                 Route::post('/get/class-payment-list', 'App\Bursary\BursaryReportController@classPaymentList')->name('bursary.get.class-pay-list');
-                
+
                 //Bursary Report
                 Route::post('/get/debtor-list', 'App\Bursary\BursaryReportController@debtorList')->name('bursary.get.debtor-list')->middleware(['can:bursary.debtorlist.view']);
                 Route::get('/get/paymentnamereport', 'App\Bursary\BursaryReportController@getReportPayName')->name('bursary.get.payname.report')->middleware(['can:bursary.report.view']);
@@ -1801,7 +1850,9 @@ Route::middleware([
         });
     });
 
-
+    Route::get('/email_content', function () {
+        return view('emails/result-messaging');
+    });
 
     // Data update api
     // Route::group(['prefix' =>'/data_update'],function() {

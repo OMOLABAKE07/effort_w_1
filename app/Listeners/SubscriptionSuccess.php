@@ -56,18 +56,18 @@ class SubscriptionSuccess
                     'sender_id'=>$new_sender_id,
                     'tenant_id' => tenant('id')
                 ]);
-                $response = Http::withHeaders([
-                    "access-control-allow-credentials" => "false",
-                    "access-control-allow-headers" => "status,content-type,server,x-powered-by,access-control-allow-origin,date",
-                    "access-control-allow-methods" => "GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE, PATCH",
-                    "access-control-allow-origin" => "*",
-                ])
-                ->post(env('X_WIRELESS_SMS_URL','http://45.77.146.255:6005/api/v2').'/SenderId', [
-                    'SenderId' => $new_sender_id,
-                    'ApiKey' => env('X_WIRELESS_SMS_API_KEY', 'UtGeItOmL0SuPgN5zaa7x2nlROW44+1gkuGvum6jMyU='),
-                    'ClientId' => env('X_WIRELESS_SMS_API_CLIENT_ID', 'da16d008-505c-488c-b2dd-cadb5d00789e'),
-                    'Purpose' => 'To send SMS to School users',
-                ]);
+                // $response = Http::withHeaders([
+                //     "access-control-allow-credentials" => "false",
+                //     "access-control-allow-headers" => "status,content-type,server,x-powered-by,access-control-allow-origin,date",
+                //     "access-control-allow-methods" => "GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE, PATCH",
+                //     "access-control-allow-origin" => "*",
+                // ])
+                // ->post(env('X_WIRELESS_SMS_URL','http://45.77.146.255:6005/api/v2').'/SenderId', [
+                //     'SenderId' => $new_sender_id,
+                //     'ApiKey' => env('X_WIRELESS_SMS_API_KEY', 'UtGeItOmL0SuPgN5zaa7x2nlROW44+1gkuGvum6jMyU='),
+                //     'ClientId' => env('X_WIRELESS_SMS_API_CLIENT_ID', 'da16d008-505c-488c-b2dd-cadb5d00789e'),
+                //     'Purpose' => 'To send SMS to School users',
+                // ]);
             }
         }
     }

@@ -22,33 +22,33 @@ Our Team
         <div class="d-none d-lg-block">
             <div class="row text-center">
 
-                <div class="col-md-4 col-12 text-md-center text-lg-left text-center team-div mt-5">
-                    <img src="/webassets2/img/about-us/about image/mrbayo.png" alt="" class="myImg animate-img">
-                    <div class="position-absolute d-none" style="width:50%; bottom:10%; left:2%; text-align:center;">
-                        <p class="name">ADEBAYO</p>
-                        <p class="post">GM</p>
-                        <img src="/webassets2/img/about-us/about image/cenet image/mrbe.png" alt="" class="myImg animate-img">
-                    </div>
-                </div>
-                <div class="col-md-4 col-12 text-md-center text-center team-div">
-                    <img src="/webassets2/img/about-us/about image/001image.png" alt="" class="myImg animate-img">
+                <div class="col-md-4 col-12 team-div mt-5">
+                    <img src="/webassets2/img/about-us/about image/001image.png" alt="" class="myImg animate-img" style="height: 430px">
                     <div class="d-none">
                         <p class="name">ADENUBI</p>
                         <p class="post">CEO/DIRECTOR</p>
                         <img src="/webassets2/img/about-us/about image/cenet image/0001image.png" alt="" class="myImg animate-img">
                     </div>
                 </div>
+                <div class="col-md-4 col-12 text-md-center text-center team-div">
+                    {{-- <img src="/webassets2/img/about-us/about image/001image.png" alt="" class="myImg animate-img">
+                    <div class="d-none">
+                        <p class="name">ADENUBI</p>
+                        <p class="post">CEO/DIRECTOR</p>
+                        <img src="/webassets2/img/about-us/about image/cenet image/0001image.png" alt="" class="myImg animate-img">
+                    </div> --}}
+                </div>
                 <div class="col-md-4 col-12 team-div mt-5">
-                    <img src="/webassets2/img/about-us/about image/005image.png" alt="" class="myImg animate-img">
+                    <img src="/webassets2/img/about-us/about image/005image.png" alt="" class="myImg animate-img" style="height: 400px">
                     <div class="position-absolute d-none">
                         <p class="name"> SULE ODU</p>
-                        <p class="post">CTO</p>
+                        <p class="post">COO</p>
                         <img src="/webassets2/img/about-us/about image/cenet image/mrdee.png" alt="" class="myImg animate-img">
                     </div>
                 </div>
 
                 <div class="col-md-4 col-12 team-div mt-5">
-                    <img src="/webassets2/img/about-us/about image/mrtihat.png" alt="" class="myImg animate-img">
+                    <img src="/webassets2/img/about-us/about image/mrtihat.png" alt="" class="myImg animate-img" style="height: 340px">
                     <div class="position-absolute d-none">
                         <p class="name"> TIAMIYU</p>
                         <p class="post">CTO</p>
@@ -60,17 +60,17 @@ Our Team
                     <div class="position-absolute d-none d-md-block">
                     </div>
                 </div>
-                <div class="col-md-4 col-12 team-div text-md-center mt-5">
-                    <img src="/webassets2/img/about-us/about image/mridris.png" alt="" class="myImg animate-img">
+                <div class="col-md-4 col-12 team-div  mt-5">
+                    <img src="/webassets2/img/about-us/about image/mrbayo.png" alt="" class="myImg animate-img" style="height: 400px">
                     <div class="position-absolute d-none">
-                        <p class="name"> KODAOLU</p>
-                        <p class="post">Lead Developer</p>
-                        <img src="/webassets2/img/about-us/about image/cenet image/mridris.png" alt="" class="myImg animate-img">
+                        <p class="name">ADEBAYO</p>
+                        <p class="post">GM</p>
+                        <img src="/webassets2/img/about-us/about image/cenet image/mrbe.png" alt="" class="myImg animate-img">
                     </div>
                 </div>
-                <div class="col-md-4 col-12 text-lg-right text-md-center text-center team-div">
-                    <img src="/webassets2/img/about-us/about image/003image.png" alt="" class="myImg animate-img">
-                    <div class="position-absolute d-none" style="width:50%; bottom:10%; right:2%; text-align:center;">
+                <div class="col-md-4 col-12  team-div mt-5">
+                    <img src="/webassets2/img/about-us/about image/003image.png" alt="" class="myImg animate-img" style="height: 370px">
+                    <div class="position-absolute d-none" >
                         <p class="name"> ADETAYO </p>
                         <p class="post">Project Manager</p>
                         <img src="/webassets2/img/about-us/about image/cenet image/0003image.png" alt="" class="myImg animate-img">
@@ -79,9 +79,9 @@ Our Team
                 <div class="col-md-4 mt-2 col-12 t6xt-md-center text-center team-div">
 
                 </div>
-                <div class="col-md-4 col-12 text-l6-left text-md-center text-center team-div">
-                    <img src="/webassets2/img/about-us/about image/mris.png" alt="" class="myImg animate-img">
-                    <div class="position-absolute d-none" style="width:50%; bottom:10%; right:2%; text-align:center;">
+                <div class="col-md-4 col-12 text-l6-left text-md-center text-center team-div mt-5">
+                    <img src="/webassets2/img/about-us/about image/mris.png" alt="" class="myImg animate-img" style="height: 370px">
+                    <div class="position-absolute d-none" >
                         <p class="name">AKINDEHIN</p>
                         <p class="post">Project Manager</p>
                         <img src="/webassets2/img/about-us/about image/cenet image/mris2.png" alt="" class="myImg animate-img">
@@ -97,30 +97,32 @@ Our Team
         </div>
         <div class="d-block d-lg-none d-md-block">
             <div class="row">
-                <div class="col-md-4 col-lg-4 col-6 my-3 text-md-center text-lg-right text-center team-div">
+                <div class="col-md-4 col-lg-4 col-6 my-3 text-md-center text-lg-left text-center team-div">
                     <img src="/webassets2/img/about-us/about image/cenet image/0001image.png" alt="" class=" w-100 animate-img">
+                </div>
+
+                <div class="col-md-4 col-lg-4 col-6 my-3 text-md-center text-lg-right text-center team-div">
+                    <img src="/webassets2/img/about-us/about image/cenet image/mrdee.png" alt="" class=" w-100 animate-img">
                 </div>
                 <div class="col-md-4 col-lg-4 col-6 my-3 text-md-center text-lg-left text-center team-div">
                     <img src="/webassets2/img/about-us/about image/cenet image/mrbe.png" alt="" class=" w-100 animate-img">
                 </div>
-                <div class="col-md-4 col-lg-4 col-6 my-3 team-div">
-                    <img src="/webassets2/img/about-us/about image/cenet image/mrdee.png" alt="" class=" w-100 animate-img">
-                </div>
-                <div class="col-md-4 col-lg-4 col-6 my-3 team-div text-md-center">
-                    <img src="/webassets2/img/about-us/about image/cenet image/0005image.png" alt="" class=" w-100 animate-img">
-                </div>
-                <div class="col-md-4 col-lg-4 col-6 my-3 text-lg-right text-md-center text-center team-div">
-                    <img src="/webassets2/img/about-us/about image/cenet image/mridris.png" alt="" class=" w-100 animate-img">
-                </div>
-                <div class="col-md-4 col-lg-4 col-6 my-3 text-lg-left text-md-center text-center team-div">
+                <div class="col-md-4 col-lg-4 col-6 my-3 text-md-center text-lg-left text-center team-div">
+                <!-- <div class="col-md-4 col-lg-4 col-6 my-3 text-md-center text-lg-left text-center team-div">
+                    <img src="/webassets2/img/about-us/about image/cenet image/mrbe.png" alt="" class=" w-100 animate-img">
+                </div> -->
+                <div class="col-md-4 col-lg-4 col-6 my-3 text-md-center text-lg-right text-center team-div">
                     <img src="/webassets2/img/about-us/about image/cenet image/mrtiha.png" alt="" class=" w-100 animate-img">
                 </div>
-                <div class="col-md-4 col-lg-4 col-6 my-3 text-lg-left text-md-center text-center team-div">
+                <div class="col-md-4 col-lg-4 col-6 my-3 text-md-center text-lg-right text-center team-div">
                     <img src="/webassets2/img/about-us/about image/cenet image/0003image.png" alt="" class=" w-100 animate-img">
                 </div>
-                <div class="col-md-4 col-lg-4 col-6 my-3 text-lg-left text-md-center text-center team-div">
+                <div class="col-md-4 col-lg-4 col-6 my-3 text-md-center text-lg-right text-center team-div">
                     <img src="/webassets2/img/about-us/about image/cenet image/mris2.png" alt="" class=" w-100 animate-img">
                 </div>
+                {{-- <div class="col-md-4 col-lg-4 col-6 my-3 text-lg-left text-md-center text-center team-div">
+                    <img src="/webassets2/img/about-us/about image/cenet image/mris2.png" alt="" class=" w-100 animate-img">
+                </div> --}}
             </div>
 
         </div>

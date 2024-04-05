@@ -19,18 +19,20 @@ class AgentMessaging implements ShouldQueue
     protected $value;
     protected $sender;
     protected $sender_mail;
+    protected $filePath;
     /**
      * Create a new job instance.
      *
      * @return void
      */
-    public function __construct($save_message, $fullname, $value, $sender, $sender_mail)
+    public function __construct($save_message, $fullname, $value, $sender, $sender_mail,$filePath)
     {
         $this->fullname = $fullname;
         $this->save_message = $save_message;
         $this->value = $value;
         $this->sender = $sender;
         $this->sender_mail = $sender_mail;
+        $this->filePath = $filePath;
     }
 
     /**
@@ -42,6 +44,6 @@ class AgentMessaging implements ShouldQueue
     {
         Mail::to($this->value['email'], $this->fullname)
         //->bcc($this->tenant['admin_email'], $this->tenant['admin_fname'])
-            ->send(new AgentMessage($this->save_message, $this->fullname, $this->value, $this->sender, $this->sender_mail));
+            ->send(new AgentMessage($this->save_message, $this->fullname, $this->value, $this->sender, $this->sender_mail,$this->filePath));
     }
 }

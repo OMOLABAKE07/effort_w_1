@@ -44,20 +44,30 @@ class AdmissionSetupController extends Controller
         $adm_id = intval($id);
 
         $batch = DB::table('adm_admission_batches as adm_batch')
-                ->join('adm_admissions as adm', 'adm.id', '=', 'adm_batch.admission_id')
-                ->join('programmes as p', 'p.id', '=', 'adm.programme_id')
-                ->join('sessions as s', 's.id', '=', 'adm.session_id')
-                ->select('s.id as session_id', 'p.id as prog_id','s.sesname', 'p.prog_name', 'adm.status', 
-                        'adm_batch.id as batch_id', 'adm_batch.batchname', 'adm.id', 'adm_batch.admission_letter', 'adm_batch.admission_instruction')
-                ->where(['adm_batch.id'=>$adm_id, 'adm.sub_school_id' => $this->subschid])->first();
+            ->join('adm_admissions as adm', 'adm.id', '=', 'adm_batch.admission_id')
+            ->join('programmes as p', 'p.id', '=', 'adm.programme_id')
+            ->join('sessions as s', 's.id', '=', 'adm.session_id')
+            ->select(
+                's.id as session_id',
+                'p.id as prog_id',
+                's.sesname',
+                'p.prog_name',
+                'adm.status',
+                'adm_batch.id as batch_id',
+                'adm_batch.batchname',
+                'adm.id',
+                'adm_batch.admission_letter',
+                'adm_batch.admission_instruction'
+            )
+            ->where(['adm_batch.id' => $adm_id, 'adm.sub_school_id' => $this->subschid])->first();
 
-        $batchname = $batch->sesname.' - '.$batch->prog_name.' ('.$batch->batchname.') Admission';
+        $batchname = $batch->sesname . ' - ' . $batch->prog_name . ' (' . $batch->batchname . ') Admission';
         $content = '';
 
-        if($name == 'admission-letter'){
+        if ($name == 'admission-letter') {
             $content = $batch->admission_letter;
         }
-        if($name == 'app-instruction'){
+        if ($name == 'app-instruction') {
             $content = $batch->admission_instruction;
         }
 
@@ -66,30 +76,38 @@ class AdmissionSetupController extends Controller
 
     //  function to show admission docs
     public function view_docs(Request $request, $name, $id)
-    {                                               
+    {
         $adm_id = intval($id);                                                      //  get the aadmission batch ID
         $admission_batch = AdmissionBatch::where('id', $adm_id)->first();           //  get the particular admission batch details
 
         //  get admision batch to get the batchname to the frontend
         $batch = DB::table('adm_admission_batches as adm_batch')
-                ->join('adm_admissions as adm', 'adm.id', '=', 'adm_batch.admission_id')
-                ->join('programmes as p', 'p.id', '=', 'adm.programme_id')
-                ->join('sessions as s', 's.id', '=', 'adm.session_id')
-                ->select('s.id as session_id', 'p.id as prog_id','s.sesname', 'p.prog_name', 'adm.status', 
-                        'adm_batch.id as batch_id', 'adm_batch.batchname', 'adm.id')
-                ->where(['adm_batch.id'=>$adm_id, 'adm.sub_school_id' => $this->subschid])->first();
+            ->join('adm_admissions as adm', 'adm.id', '=', 'adm_batch.admission_id')
+            ->join('programmes as p', 'p.id', '=', 'adm.programme_id')
+            ->join('sessions as s', 's.id', '=', 'adm.session_id')
+            ->select(
+                's.id as session_id',
+                'p.id as prog_id',
+                's.sesname',
+                'p.prog_name',
+                'adm.status',
+                'adm_batch.id as batch_id',
+                'adm_batch.batchname',
+                'adm.id'
+            )
+            ->where(['adm_batch.id' => $adm_id, 'adm.sub_school_id' => $this->subschid])->first();
 
-        $batchname = $batch->sesname.' - '.$batch->prog_name.' ('.$batch->batchname.') Admission';
-        
-        if($name == 'admission-letter'){
+        $batchname = $batch->sesname . ' - ' . $batch->prog_name . ' (' . $batch->batchname . ') Admission';
+
+        if ($name == 'admission-letter') {
             $docs = $admission_batch->admission_letter;
         }
 
-        if($name == 'app-instruction'){
+        if ($name == 'app-instruction') {
             $docs = $admission_batch->admission_instruction;
         }
 
-        return Inertia::render('App/Admission/Admin/Setup/Partials/view-docs', ['id' => $adm_id, 'type' => $name, 'data'=>$docs, 'name' => $batchname]);
+        return Inertia::render('App/Admission/Admin/Setup/Partials/view-docs', ['id' => $adm_id, 'type' => $name, 'data' => $docs, 'name' => $batchname]);
     }
 
     //  function to get all admissions for a subschool
@@ -98,10 +116,10 @@ class AdmissionSetupController extends Controller
 
         //  get admissions and store in variable
         $all_admissions = DB::table('adm_admissions as adm')
-                            ->join('programmes as p', 'p.id', '=', 'adm.programme_id')
-                            ->join('sessions as s', 's.id', '=', 'adm.session_id')
-                            ->select('s.id as session_id', 'p.id as prog_id','s.sesname', 'p.prog_name', 'adm.status', 'adm.id')
-                            ->where('adm.sub_school_id', $this->subschid);
+            ->join('programmes as p', 'p.id', '=', 'adm.programme_id')
+            ->join('sessions as s', 's.id', '=', 'adm.session_id')
+            ->select('s.id as session_id', 'p.id as prog_id', 's.sesname', 'p.prog_name', 'adm.status', 'adm.id')
+            ->where('adm.sub_school_id', $this->subschid);
 
         //  search admissions by filters
         if ($request->has('filters')) {
@@ -125,10 +143,10 @@ class AdmissionSetupController extends Controller
             'session_id' => 'required|unique_with:adm_admissions, programme_id, sub_school_id',
             'status' => 'required'
         ]);
-        
+
         // get active curriculum
         $active_curr = Curriculum::where(['status' => 'active', 'sub_school_id' => $this->subschid])->get();
-    
+
         $active_curr_name = $active_curr[0]->curname;                                               // get curriculum name   
         $curriculum_id = $active_curr[0]->id;                                                      // get curriculum Id
 
@@ -145,16 +163,16 @@ class AdmissionSetupController extends Controller
 
         $session = $request->input('sessionName');                                          //  variable to hold session name
 
-        if ($new_admission){
+        if ($new_admission) {
             //  log all activities during creation
             activity()
-            ->withProperties([
-                'Session' => $session,
-                'Active curriculum' => $active_curr_name,
-                'Programme' => $request->input('progName'),
-                'Status' => $request->input('status')
-            ])
-            ->log('Created a new Admission at '. $subschoolname. ' for '. $session.' academic session');
+                ->withProperties([
+                    'Session' => $session,
+                    'Active curriculum' => $active_curr_name,
+                    'Programme' => $request->input('progName'),
+                    'Status' => $request->input('status')
+                ])
+                ->log('Created a new Admission at ' . $subschoolname . ' for ' . $session . ' academic session');
         }
         return $new_admission;
     }
@@ -168,12 +186,12 @@ class AdmissionSetupController extends Controller
             'session_id' => 'required:adm_admissions',
             'status' => 'required:adm_admissions'
         ]);
-        
+
         //  get the current admission details for updating
-        $admission = Admission::where(['id'=> $request->input('id'), 'sub_school_id' => $this->subschid])->first();
+        $admission = Admission::where(['id' => $request->input('id'), 'sub_school_id' => $this->subschid])->first();
 
         //  get the current admission details for activity logging
-        $adm = Admission::where(['id'=> $request->input('id'), 'sub_school_id' => $this->subschid])->first();
+        $adm = Admission::where(['id' => $request->input('id'), 'sub_school_id' => $this->subschid])->first();
 
         // get active curriculum
         $active_curr = Curriculum::where(['status' => 'active', 'sub_school_id' => $this->subschid])->get();
@@ -183,24 +201,24 @@ class AdmissionSetupController extends Controller
         $new_prog = Programme::where('id', $request->input('prog_id'))->first()->prog_name;         //  get new programme from DB
         $old_session = Session::where('id', $adm->session_id)->first()->sesname;                    //  get previous session from DB
         $new_session = Session::where('id', $request->input('session_id'))->first()->sesname;       //  get new session from DB
-       
+
         //  update selected record in DB
         $adm_updated = $admission->update([
             'programme_id' => $request->input('prog_id'),
             'session_id' => $request->input('session_id'),
-            'status' => $request->input('adm_status')
+            'status' => $request->input('status')
         ]);
 
         if ($adm_updated) {
             //  log all activities during updating
             activity()
-            ->withProperties([
-                'Previous Session' => $old_session, 'New Session' => $new_session,
-                'Active curriculum' => $active_curr_name,
-                'Previous Programme' => $old_prog, 'New Programme' => $new_prog,
-                'Previous Status' => $adm->status, 'New Status' => $request->input('status')
-            ])
-            ->log('Updated Admission details at '. $subschoolname. ' for '. $old_session.' academic session');
+                ->withProperties([
+                    'Previous Session' => $old_session, 'New Session' => $new_session,
+                    'Active curriculum' => $active_curr_name,
+                    'Previous Programme' => $old_prog, 'New Programme' => $new_prog,
+                    'Previous Status' => $adm->status, 'New Status' => $request->input('status')
+                ])
+                ->log('Updated Admission details at ' . $subschoolname . ' for ' . $old_session . ' academic session');
         }
         return $adm_updated;
     }
@@ -213,17 +231,16 @@ class AdmissionSetupController extends Controller
         $subschoolname = SubSchool::where('id', $this->subschid)->first()->sub_sch_name;            //  get subschool name
         $session = Session::where('id', $admission->session_id)->first()->sesname;                  //  get session from DB
         $change_status = $admission->update([
-                            'status' => $request->get('status')
-                        ]);
-        if($change_status){
+            'status' => $request->get('status')
+        ]);
+        if ($change_status) {
             //  log all activities during status change
             activity()
-            ->withProperties([
-                'Previous Status' => $adm->status, 'New Status' => $request->get('status')
-            ])
-            ->log('Changed Admission status at '. $subschoolname. ' for '. $session.' academic session');
+                ->withProperties([
+                    'Previous Status' => $adm->status, 'New Status' => $request->get('status')
+                ])
+                ->log('Changed Admission status at ' . $subschoolname . ' for ' . $session . ' academic session');
         }
-        
     }
 
     //  function to create admission batches
@@ -243,34 +260,36 @@ class AdmissionSetupController extends Controller
         //  store form data into admission batches table in DB
         $create_batches = AdmissionBatch::create([
             'admission_id' => $request->input('admissionId'),
-            'batchname' => $request->input('batchName'), 
-            'use_assessment' => $request->input('entranceExam'), 
+            'batchname' => $request->input('batchName'),
+            'use_assessment' => $request->input('entranceExam'),
             'require_payment' => $request->input('payCondition'),
-            'assessment_passmark' => $request->input('passMark'), 
-            'status' => $request->input('status'), 
-            'penalty_fee' => $request->input('penaltyAmount'), 
+            'assessment_passmark' => $request->input('passMark'),
+            'status' => $request->input('status'),
+            'penalty_fee' => $request->input('penaltyAmount'),
         ]);
 
-        if ($create_batches){
+        if ($create_batches) {
             //  check if application requires payment and application fee is set
-            if ($request->input('appAmount') != ''){
+            if ($request->input('appAmount') != '') {
                 $class = DB::table('program_class as pc')
-                            ->where('pc.program_id', $request->input('progId'))->first();                  //  get class
+                    ->where('pc.program_id', $request->input('progId'))->first();                  //  get class
 
                 //// Check if session term exists
-                $sess_term = SessionTerm::where(['session_id' => $request->input('sessionId') ,
-                                                  'term_id' => 1 ,
-                                                  'sub_school_id' => $this->subschid])->first();
-                if($sess_term == null) {
+                $sess_term = SessionTerm::where([
+                    'session_id' => $request->input('sessionId'),
+                    'term_id' => 1,
+                    'sub_school_id' => $this->subschid
+                ])->first();
+                if ($sess_term == null) {
 
                     $sess_term = SessionTerm::create([
-                        'session_id' => $request->input('sessionId') ,
-                        'term_id' => 1 , 'status' =>'inactive' , 
-                        'sub_school_id' => $this->subschid 
+                        'session_id' => $request->input('sessionId'),
+                        'term_id' => 1, 'status' => 'inactive',
+                        'sub_school_id' => $this->subschid
                     ]);
-                }    
+                }
                 //  get session-term ID
-                
+
                 $bursary_cat_id = BursaryPaymentCategory::where('code', 'new')->first()->id;               //  get bursary category ID
 
                 $bursary_instalment_id = BursaryInstalment::where('code', 100)->first()->id;               //  get bursary instalment ID
@@ -291,11 +310,11 @@ class AdmissionSetupController extends Controller
                     'bursary_payment_category_id' => $bursary_cat_id,
                     'bursary_instalment_id' => $bursary_instalment_id,
                     'bursary_payment_name_id' => $bursary_app_pay_id,
-                    'amount' => $amount 
+                    'amount' => $amount
                 ]);
 
                 //  if successfully stored in bursary schedule, move bursary schedule ID to admission payment schedule table
-                if($bursary_schedule){
+                if ($bursary_schedule) {
                     $admission_schedule = AdmissionPaySchedule::create([
                         'payment_schedule_id' => $bursary_schedule->id,
                         'admission_batch_id' => $create_batches->id,
@@ -305,7 +324,7 @@ class AdmissionSetupController extends Controller
             }
 
             //  check if acceptance fee amount is set
-            if($request->input('acceptanceAmount') != ''){
+            if ($request->input('acceptanceAmount') != '') {
                 //  store acceptance fee amount into bursary pay schedule table
                 $bursary_schedule = BursarySchedule::create([
                     'sub_school_id' => $this->subschid,
@@ -314,11 +333,11 @@ class AdmissionSetupController extends Controller
                     'bursary_payment_category_id' => $bursary_cat_id,
                     'bursary_instalment_id' => $bursary_instalment_id,
                     'bursary_payment_name_id' => $bursary_acceptance_pay_id,
-                    'amount' => $request->input('acceptanceAmount') 
+                    'amount' => $request->input('acceptanceAmount')
                 ]);
-                
+
                 //  if successful, copy bursary pay schedule ID to admission pay schedule table
-                if($bursary_schedule){
+                if ($bursary_schedule) {
                     $admission_schedule = AdmissionPaySchedule::create([
                         'payment_schedule_id' => $bursary_schedule->id,
                         'admission_batch_id' => $create_batches->id,
@@ -329,16 +348,16 @@ class AdmissionSetupController extends Controller
 
             //  log all activities during creation
             activity()
-            ->withProperties([
-                'Admission' => $request->input('sessionName'). ' - '.$request->input('progName'),
-                'batchname' => $request->input('batchName'), 
-                'Entrance Exam' => $request->input('entranceExam'), 
-                'Application Payment' => $request->input('payCondition'),
-                'Exam pass mark' => $request->input('passMark'), 
-                'status' => $request->input('status'), 
-                'Penalty Fee amount' => $request->input('penaltyAmount'),
-            ])
-            ->log('Created a new Admission Batch at '. $subschoolname. ' for '. $request->input('sessionName').' academic session');
+                ->withProperties([
+                    'Admission' => $request->input('sessionName') . ' - ' . $request->input('progName'),
+                    'batchname' => $request->input('batchName'),
+                    'Entrance Exam' => $request->input('entranceExam'),
+                    'Application Payment' => $request->input('payCondition'),
+                    'Exam pass mark' => $request->input('passMark'),
+                    'status' => $request->input('status'),
+                    'Penalty Fee amount' => $request->input('penaltyAmount'),
+                ])
+                ->log('Created a new Admission Batch at ' . $subschoolname . ' for ' . $request->input('sessionName') . ' academic session');
         }
         return $create_batches;
     }
@@ -347,13 +366,21 @@ class AdmissionSetupController extends Controller
     public function get_all_adm_batches()
     {
         $all_adm_batches = DB::table('adm_admission_batches as adm_batch')
-                            ->join('adm_admissions as adm', 'adm.id', '=', 'adm_batch.admission_id')
-                            ->join('programmes as p', 'p.id', '=', 'adm.programme_id')
-                            ->join('sessions as s', 's.id', '=', 'adm.session_id')
-                            ->select('s.id as session_id', 'p.id as prog_id','s.sesname', 'p.prog_name', 'adm.status', 
-                                    'adm_batch.id as batch_id', 'adm_batch.batchname', 'adm.id')
-                            ->where('adm.sub_school_id', $this->subschid);
-                            
+            ->join('adm_admissions as adm', 'adm.id', '=', 'adm_batch.admission_id')
+            ->join('programmes as p', 'p.id', '=', 'adm.programme_id')
+            ->join('sessions as s', 's.id', '=', 'adm.session_id')
+            ->select(
+                's.id as session_id',
+                'p.id as prog_id',
+                's.sesname',
+                'p.prog_name',
+                'adm.status',
+                'adm_batch.id as batch_id',
+                'adm_batch.batchname',
+                'adm.id'
+            )
+            ->where('adm.sub_school_id', $this->subschid);
+
 
         return $all_adm_batches->get();
     }
@@ -363,39 +390,50 @@ class AdmissionSetupController extends Controller
     {
 
         // dd($request);
-        
-        $adm_batches = DB::table('adm_admission_batches as adm_batch')
-                            ->leftJoin('adm_admissions as adm', 'adm.id', '=', 'adm_batch.admission_id')
-                            
-                            ->leftJoin('adm_pay_schedules as adms', function($join) {
-                                $join->on('adms.admission_batch_id', '=', 'adm_batch.id');
-                                $join->where('adms.pay_stage', 1);
-                            })
-                            ->leftJoin('bursary_schedules as bs', 'bs.id', '=', 'adms.payment_schedule_id')
-                            ->leftJoin('bursary_payment_names as bpn', 'bpn.id', 'bs.bursary_payment_name_id')
-                            
-                            ->leftJoin('adm_pay_schedules as admps', function($join) {
-                                $join->on('admps.admission_batch_id', '=', 'adm_batch.id');
-                                $join->where('admps.pay_stage', 2);
-                            })
-                            ->leftJoin('bursary_schedules as bsch', 'bsch.id', '=', 'admps.payment_schedule_id')
-                            ->leftJoin('bursary_payment_names as bpns', 'bpns.id', 'bs.bursary_payment_name_id')
 
-                  
-                            ->select('adm_batch.*', 'adm_batch.id as admission_batch_id','adm_batch.status as adm_status','bs.id as bs_id',
-                             'bsch.id as bsch_id', 'bs.amount as applicationAmount', 'bpn.*', 'bsch.amount as acceptanceAmount','bpns.*')
-                            ->where(['adm.sub_school_id' => $this->subschid, 'adm_batch.admission_id' => $request->input('admId'),
-                            // 'bs.bursary_payment_name_id' => 'Application Fee', 'bsch.bursary_payment_name_id' => 'Acceptance Fee'
-                             ]);
+        $adm_batches = DB::table('adm_admission_batches as adm_batch')
+            ->leftJoin('adm_admissions as adm', 'adm.id', '=', 'adm_batch.admission_id')
+
+            ->leftJoin('adm_pay_schedules as adms', function ($join) {
+                $join->on('adms.admission_batch_id', '=', 'adm_batch.id');
+                $join->where('adms.pay_stage', 1);
+            })
+            ->leftJoin('bursary_schedules as bs', 'bs.id', '=', 'adms.payment_schedule_id')
+            ->leftJoin('bursary_payment_names as bpn', 'bpn.id', 'bs.bursary_payment_name_id')
+
+            ->leftJoin('adm_pay_schedules as admps', function ($join) {
+                $join->on('admps.admission_batch_id', '=', 'adm_batch.id');
+                $join->where('admps.pay_stage', 2);
+            })
+            ->leftJoin('bursary_schedules as bsch', 'bsch.id', '=', 'admps.payment_schedule_id')
+            ->leftJoin('bursary_payment_names as bpns', 'bpns.id', 'bs.bursary_payment_name_id')
+
+
+            ->select(
+                'adm_batch.*',
+                'adm_batch.id as admission_batch_id',
+                'adm_batch.status as adm_status',
+                'bs.id as bs_id',
+                'bsch.id as bsch_id',
+                'bs.amount as applicationAmount',
+                'bpn.*',
+                'bsch.amount as acceptanceAmount',
+                'bpns.*'
+            )
+            ->where([
+                'adm.sub_school_id' => $this->subschid, 'adm_batch.admission_id' => $request->input('admId'),
+                // 'bs.bursary_payment_name_id' => 'Application Fee', 'bsch.bursary_payment_name_id' => 'Acceptance Fee'
+            ]);
 
         return $adm_batches->get();
     }
 
-    public function get_adm_by_session($sesid) {
-        
-        $admission = Admission::with('programmes')->where(['session_id' => $sesid , 'sub_school_id' => $this->subschid])->get();
+    public function get_adm_by_session($sesid)
+    {
 
-         return $admission;
+        $admission = Admission::with('programmes')->where(['session_id' => $sesid, 'sub_school_id' => $this->subschid])->get();
+
+        return $admission;
     }
     //  function to update admission batch sdetails
     public function edit_adm_batch(Request $request)
@@ -412,32 +450,44 @@ class AdmissionSetupController extends Controller
         //     'require_payment' => 'required:adm_admissions_batches',
         //     'status'    =>  'required:adm_admissions_batches',
         // ]);
-        
+
         //  get admission batch detail for update
         // $adm_batch = AdmissionBatch::where('id', $request->input('id'))->first();
 
         //  get admission batch detail for logging
         $admission_batch = DB::table('adm_admission_batches as adm_batch')
-                                ->join('adm_admissions as adm', 'adm.id', '=', 'adm_batch.admission_id')
-                                ->join('programmes as p', 'p.id', '=', 'adm.programme_id')
-                                ->join('sessions as s', 's.id', '=', 'adm.session_id')
-                                ->select('p.prog_name', 's.sesname', 'adm_batch.admission_id as id', 'adm_batch.batchname',
-                                        'adm_batch.use_assessment', 'adm_batch.assessment_id', 'adm_batch.assessment_passmark','adm_batch.require_payment',
-                                        'adm_batch.penalty_fee', 'adm_batch.status',
-                                        'adm.programme_id','adm.session_id','adm.curriculum_id', 'adm.sub_school_id')
-                                ->where(['adm_batch.id'=> $request->input('id'), 'adm.sub_school_id' => $this->subschid])->get();
+            ->join('adm_admissions as adm', 'adm.id', '=', 'adm_batch.admission_id')
+            ->join('programmes as p', 'p.id', '=', 'adm.programme_id')
+            ->join('sessions as s', 's.id', '=', 'adm.session_id')
+            ->select(
+                'p.prog_name',
+                's.sesname',
+                'adm_batch.admission_id as id',
+                'adm_batch.batchname',
+                'adm_batch.use_assessment',
+                'adm_batch.assessment_id',
+                'adm_batch.assessment_passmark',
+                'adm_batch.require_payment',
+                'adm_batch.penalty_fee',
+                'adm_batch.status',
+                'adm.programme_id',
+                'adm.session_id',
+                'adm.curriculum_id',
+                'adm.sub_school_id'
+            )
+            ->where(['adm_batch.id' => $request->input('id'), 'adm.sub_school_id' => $this->subschid])->get();
 
         //  update admission batch details in DB
         $update_adm_batch = AdmissionBatch::where('id', $request->admission_batch_id)->update([
             //'admission_id' => $request->input('admission_id'),
-            'batchname' => $request->input('batchname'), 
-            'use_assessment' => $request->input('use_assessment'), 
+            'batchname' => $request->input('batchname'),
+            'use_assessment' => $request->input('use_assessment'),
             'require_payment' => $request->input('require_payment'),
-            'assessment_passmark' => $request->input('assessment_passmark'), 
-            'status' => $request->input('adm_status'), 
-            'penalty_fee' => $request->input('penalty_fee'), 
-            
-        ]); 
+            'assessment_passmark' => $request->input('assessment_passmark'),
+            'status' => $request->input('adm_status'),
+            'penalty_fee' => $request->input('penalty_fee'),
+
+        ]);
 
         $bursary_app_schedule = BursarySchedule::where('id', $request->input('bs_id'))->update([
             'amount' => $request->applicationAmount
@@ -446,30 +496,30 @@ class AdmissionSetupController extends Controller
         $bursary_app_schedule = BursarySchedule::where('id', $request->input('bsch_id'))->update([
             'amount' => $request->acceptanceAmount
         ]);
-        
 
-            // dd($update_bursary_schedule);
 
-            
+        // dd($update_bursary_schedule);
+
+
         //     $bursary_accept_schedule = BursarySchedule::where('id', $request->input('bsch_id'))->first();
 
         // $update_bursary_schedule = $bursary_accept_schedule->update([
         //     'bursary_payment_name_id'=>$request->input('amount')
         // ]);
 
-        if ($update_adm_batch){
+        if ($update_adm_batch) {
             //  log all activities during update
             activity()
-            ->withProperties([
-                'Admission' => $admission_batch[0]->sesname. ' - '.$admission_batch[0]->prog_name,
-                'Previous Batchname'=> $admission_batch[0]->batchname,'New Batchname' => $request->input('batchname'), 
-                'Previous Entrance Exam' => $admission_batch[0]->use_assessment, 'New Entrance Exam' => $request->input('use_assessment'), 
-                'Previous Application Payment' => $admission_batch[0]->require_payment, 'New Application Payment' => $request->input('require_payment'),
-                'Previous Exam Passmark' => $admission_batch[0]->assessment_passmark, 'New Exam Passmark' => $request->input('assessment_passmark'), 
-                'Previous Status' => $admission_batch[0]->status, 'New status' => $request->input('status'), 
-                'Previous penalty Fee amount' => $admission_batch[0]->penalty_fee, 'New Penalty Fee amount' => $request->input('penalty_fee') 
-            ])
-            ->log('Updated an Admission Batch details at '. $subschoolname. ' for '. $admission_batch[0]->sesname.' academic session');
+                ->withProperties([
+                    'Admission' => $admission_batch[0]->sesname . ' - ' . $admission_batch[0]->prog_name,
+                    'Previous Batchname' => $admission_batch[0]->batchname, 'New Batchname' => $request->input('batchname'),
+                    'Previous Entrance Exam' => $admission_batch[0]->use_assessment, 'New Entrance Exam' => $request->input('use_assessment'),
+                    'Previous Application Payment' => $admission_batch[0]->require_payment, 'New Application Payment' => $request->input('require_payment'),
+                    'Previous Exam Passmark' => $admission_batch[0]->assessment_passmark, 'New Exam Passmark' => $request->input('assessment_passmark'),
+                    'Previous Status' => $admission_batch[0]->status, 'New status' => $request->input('status'),
+                    'Previous penalty Fee amount' => $admission_batch[0]->penalty_fee, 'New Penalty Fee amount' => $request->input('penalty_fee')
+                ])
+                ->log('Updated an Admission Batch details at ' . $subschoolname . ' for ' . $admission_batch[0]->sesname . ' academic session');
         }
         return $admission_batch;
     }
@@ -484,27 +534,39 @@ class AdmissionSetupController extends Controller
 
         //  get admission batch detail for logging
         $admission_batch = DB::table('adm_admission_batches as adm_batch')
-                                ->join('adm_admissions as adm', 'adm.id', '=', 'adm_batch.admission_id')
-                                ->join('programmes as p', 'p.id', '=', 'adm.programme_id')
-                                ->join('sessions as s', 's.id', '=', 'adm.session_id')
-                                ->select('p.prog_name', 's.sesname', 'adm_batch.admission_id as id', 'adm_batch.batchname',
-                                'adm_batch.use_assessment', 'adm_batch.assessment_id', 'adm_batch.assessment_passmark','adm_batch.require_payment',
-                                'adm_batch.penalty_fee', 'adm_batch.status',
-                                'adm.programme_id','adm.session_id','adm.curriculum_id', 'adm.sub_school_id')
-                                ->where(['adm_batch.id'=> $request->get('id'), 'adm.sub_school_id' => $this->subschid])->get();
-        
+            ->join('adm_admissions as adm', 'adm.id', '=', 'adm_batch.admission_id')
+            ->join('programmes as p', 'p.id', '=', 'adm.programme_id')
+            ->join('sessions as s', 's.id', '=', 'adm.session_id')
+            ->select(
+                'p.prog_name',
+                's.sesname',
+                'adm_batch.admission_id as id',
+                'adm_batch.batchname',
+                'adm_batch.use_assessment',
+                'adm_batch.assessment_id',
+                'adm_batch.assessment_passmark',
+                'adm_batch.require_payment',
+                'adm_batch.penalty_fee',
+                'adm_batch.status',
+                'adm.programme_id',
+                'adm.session_id',
+                'adm.curriculum_id',
+                'adm.sub_school_id'
+            )
+            ->where(['adm_batch.id' => $request->get('id'), 'adm.sub_school_id' => $this->subschid])->get();
+
         //  update stautus in admission batch table in DB
         $change_batch_status = $adm_batch->update([
-                                    'status' => $request->get('status')
-                                ]);
-        
-        if ($change_batch_status){
+            'status' => $request->get('status')
+        ]);
+
+        if ($change_batch_status) {
             //  log all activities during status change
             activity()
-            ->withProperties([
-                'Previous Status' => $admission_batch[0]->status, 'New Status' => $request->get('status')
-            ])
-            ->log('Changed Admission Batch status at '. $subschoolname. ' for '. $admission_batch[0]->sesname.' academic session');
+                ->withProperties([
+                    'Previous Status' => $admission_batch[0]->status, 'New Status' => $request->get('status')
+                ])
+                ->log('Changed Admission Batch status at ' . $subschoolname . ' for ' . $admission_batch[0]->sesname . ' academic session');
         }
         return $admission_batch;
     }
@@ -519,52 +581,63 @@ class AdmissionSetupController extends Controller
 
         //  get admission batch detail for logging
         $admission_batch = DB::table('adm_admission_batches as adm_batch')
-                                ->join('adm_admissions as adm', 'adm.id', '=', 'adm_batch.admission_id')
-                                ->join('programmes as p', 'p.id', '=', 'adm.programme_id')
-                                ->join('sessions as s', 's.id', '=', 'adm.session_id')
-                                ->select('p.prog_name', 's.sesname', 'adm_batch.admission_id as id', 'adm_batch.batchname',
-                                'adm_batch.use_assessment', 'adm_batch.assessment_id', 'adm_batch.assessment_passmark','adm_batch.require_payment',
-                                'adm_batch.penalty_fee', 'adm_batch.status',
-                                'adm.programme_id','adm.session_id','adm.curriculum_id', 'adm.sub_school_id')
-                                ->where(['adm_batch.id'=> $request->input('id'), 'adm.sub_school_id' => $this->subschid])->get();
+            ->join('adm_admissions as adm', 'adm.id', '=', 'adm_batch.admission_id')
+            ->join('programmes as p', 'p.id', '=', 'adm.programme_id')
+            ->join('sessions as s', 's.id', '=', 'adm.session_id')
+            ->select(
+                'p.prog_name',
+                's.sesname',
+                'adm_batch.admission_id as id',
+                'adm_batch.batchname',
+                'adm_batch.use_assessment',
+                'adm_batch.assessment_id',
+                'adm_batch.assessment_passmark',
+                'adm_batch.require_payment',
+                'adm_batch.penalty_fee',
+                'adm_batch.status',
+                'adm.programme_id',
+                'adm.session_id',
+                'adm.curriculum_id',
+                'adm.sub_school_id'
+            )
+            ->where(['adm_batch.id' => $request->input('id'), 'adm.sub_school_id' => $this->subschid])->get();
 
         //  check if the editor isnt sending an empty data
-        if($request->input('data') != ''){
+        if ($request->input('data') != '') {
 
-            if($request->input('type') == 'admission-letter'){
+            if ($request->input('type') == 'admission-letter') {
                 $name = 'Admission Letter';
-                
+
                 $adm_docs = $adm_batch->update([
                     'admission_letter' => $request->input('data')
                 ]);
             }
 
-            if($request->input('type') == 'app-instruction'){
+            if ($request->input('type') == 'app-instruction') {
                 $name = 'Application Instruction';
                 $adm_docs = $adm_batch->update([
                     'admission_instruction' => $request->input('data')
                 ]);
             }
 
-            if($adm_docs){
-               //  log all activities for admission documents creation
+            if ($adm_docs) {
+                //  log all activities for admission documents creation
                 activity()
-                ->log('Updated '.$name.' content at '. $subschoolname. ' for '. $admission_batch[0]->sesname.' academic session'); 
+                    ->log('Updated ' . $name . ' content at ' . $subschoolname . ' for ' . $admission_batch[0]->sesname . ' academic session');
             }
         }
         return $admission_batch;
     }
 
-    public function studentInfo(Request $request){
+    public function studentInfo(Request $request)
+    {
         // dd($request->all());
         $prospective = Prospective::join('users', 'users.id', '=', 'adm_prospectives.user_id')
-                                    ->join('adm_admission_batches as aab', 'aab.id', '=', 'adm_prospectives.admission_batch_id')
-                                    ->join('adm_admissions as aa', 'aa.id', '=', 'aab.admission_id')
-                                    ->join('sessions', 'sessions.id', '=', 'aa.session_id')
-                                    ->where('form_number', "$request->formno")
-                                    ->select('admission_status', 'lname', 'mname', 'fname', 'batchname', 'sesname')->first();
-        return response()->json(['prospective'=>$prospective], 200);
+            ->join('adm_admission_batches as aab', 'aab.id', '=', 'adm_prospectives.admission_batch_id')
+            ->join('adm_admissions as aa', 'aa.id', '=', 'aab.admission_id')
+            ->join('sessions', 'sessions.id', '=', 'aa.session_id')
+            ->where('form_number', "$request->formno")
+            ->select('admission_status', 'lname', 'mname', 'fname', 'batchname', 'sesname')->first();
+        return response()->json(['prospective' => $prospective], 200);
     }
-
-   
 }
