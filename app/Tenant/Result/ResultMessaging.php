@@ -1,12 +1,10 @@
 <?php
 
-namespace App;
+namespace App\Tenant\Result;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class ResultMessaging extends Model
 {
-    use HasFactory;
     protected $guarded = [];
 }

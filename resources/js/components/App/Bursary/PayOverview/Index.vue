@@ -24,8 +24,11 @@
       <div class="col-md-12" v-if="currentTab === 'tab1'">
           <payoverview v-if="userHasPermission('bursary.report.view')"/>
       </div>
-      <div class="col-md-12" v-if="currentTab === 'tab2'">
+      <!-- <div class="col-md-12" v-if="currentTab === 'tab2'">
         <paylist v-if="userHasPermission('bursary.paylist.view')"/>
+      </div> -->
+      <div class="col-md-12" v-if="currentTab === 'tab2'">
+        <ClassPayment v-if="userHasPermission('bursary.paylist.view')"/>
       </div>
       <div class="col-md-12" v-if="currentTab === 'tab3'">
         <debtlist v-if="userHasPermission('bursary.debtorlist.view')"/>
@@ -60,6 +63,7 @@ import {
   faTh,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
+import ClassPayment from "../NewPaymentList/classPayment.vue";
 
 library.add(faTrashAlt, faCheck, faAngleDown, faAngleUp, faTh, faCalendarAlt);
 const TABS = [{
@@ -94,6 +98,7 @@ export default {
     Tabs,
     paylist,
     debtlist,
+    ClassPayment,
     studentLedger
   },
   layout: (h, page) => h(Main, [page]),

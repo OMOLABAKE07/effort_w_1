@@ -21,7 +21,7 @@
                                     </span>
                                 </span>
                                 <button class="btn btn-actions-pane-right" style="font-size: 15px; color: white;">
-                                    <inertia-link :href="`/lesson_note/student_assessment/`">
+                                    <inertia-link :href="`/student_lesson_note/student_assessment/`">
                                         <span class="btn btn-primary mr-2" style="font-weight: 800;">Take
                                             Assessment</span>
                                     </inertia-link>

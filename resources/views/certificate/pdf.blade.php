@@ -199,7 +199,7 @@ table {
                     <p>Many thanks.</p>
                 </div>
                 <div class="all-p" style="margin-top: 10px">
-                    <p style="margin-bottom: 2px !important; font-size: 16px">Edun A.O (Mrs)</p>
+                    <p style="margin-bottom: 2px !important; font-size: 16px">Lasilo T.T. (Mr)</p>
                     <p style="margin-bottom: 2px !important; font-size: 16px">DE, PRS</p>
                 </div>
             </div>
