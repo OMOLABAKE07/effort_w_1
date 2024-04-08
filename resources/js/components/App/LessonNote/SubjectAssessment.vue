@@ -21,7 +21,8 @@
                             </span>
                         </div>
                         <div class="col-md-4 text-right">
-                            <span style=" font-size: 13px; color: black; background-color: #FDFEF4;" class="btn">
+                            <span style=" font-size: 13px; color: black; background-color: #FDFEF4;" class="btn"
+                                @click="goBack">
                                 <i class="fa fa-arrow-left mr-2"></i> Back
                             </span>
                         </div>
@@ -34,7 +35,7 @@
                             <div class="mb-4">
                                 <div class="week-heading text-sm ml-2">
                                     <img src="/images/Vector_icon.png" class="mr-3 w-5" alt="">
-                                    <span> <span style="font-weight: 400;">Outline</span></span>
+                                    <span> Week 1:<span style="font-weight: 400;">Outline</span></span>
                                     <!-- <div class="float-right mr-2"> -->
 
                                     <span class="fa fa-angle-down ml-3 mt-1" style="
@@ -62,7 +63,7 @@
                                                     <div style="flex: 1;">
                                                         <span class="mb-2"
                                                             style="font-size: 14px; font-weight: 800; color: #000000;">
-                                                            Lesson
+                                                            Lesson 1
                                                         </span>
                                                         <div>
                                                             <p class="lesson"></p>
@@ -76,7 +77,36 @@
                                                         </span>
                                                         <span class="btn btn-primary">
                                                             <inertia-link style="text-decoration: none;"
-                                                                :href="'/digital_class/student_lesson_note/student_assessment/'">
+                                                                :href="'/student_lesson_note/student_assessment/'">
+                                                                <span class="py-0 px-1"
+                                                                    style="font-size: 11px; color: black;">Take
+                                                                    Quiz</span>
+                                                            </inertia-link>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                                <div class="lesson_note_subtopic"
+                                                    style="border: 1px solid black; cursor: pointer; display: flex; 
+                                                    padding-top: 10px !important; background-color: honeydew !important;
+                                                    justify-content: space-between; margin-bottom: 10px; padding: 0 10px;">
+                                                    <div style="flex: 1;">
+                                                        <span class="mb-2"
+                                                            style="font-size: 14px; font-weight: 800; color: #000000;">
+                                                            Lesson 2
+                                                        </span>
+                                                        <div>
+                                                            <p class="lesson"></p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-2" style="flex-shrink: 0;">
+                                                        <span class="btn btn-alternate text-white py-2 px-2 mr-1"
+                                                            @click="showLessonModal()"
+                                                            style="font-size: 11px; color: black;">
+                                                            <span>View Note</span>
+                                                        </span>
+                                                        <span class="btn btn-primary">
+                                                            <inertia-link style="text-decoration: none;"
+                                                                :href="'/student_lesson_note/student_assessment/'">
                                                                 <span class="py-0 px-1"
                                                                     style="font-size: 11px; color: black;">Take
                                                                     Quiz</span>
@@ -114,9 +144,12 @@
                     :hide-header-close="true">
                     <div class="popup">
                         <div class="alert show " role="alert" id="alert">
-                            <div class=" mt-4">
-                                <i class="fa fa-times-circle-o" aria-hidden="true"></i>
+                            <div class=" mt-4 d-flex">
+
                                 <div class="px-md-5 pt-md-3">
+                                    <i class="fa fa-times-circle fa-2x" style=" color: green; float: right;"
+                                        aria-hidden="true" @click="dismiss"></i>
+
                                     <h3 class="text-center" style="font-size: 25px; font-weight: 800;">Learning Outcome:
                                     </h3>
                                     <div class="d-flex" style="position: relative;">
@@ -125,18 +158,19 @@
                                         </div>
                                         <h3
                                             style="font-size: 20px; top: 38px; left: 94px; font-weight: 700; position: absolute;">
-                                            ...</h3>
+                                            Tunde...</h3>
                                     </div>
                                     <div style="margin-left: 50px;">
                                         <p class="mt-3" style="font-size: 15px; font-weight: 700px;">By the end of this
                                             lesson, You should be able to:</p>
                                         <ul>
-                                            <li> </li>
+                                            <li> At the end of the lesson, learners should be able to define point, line
+                                                and angles</li>
                                         </ul>
                                         <p>Let's get started</p>
                                     </div>
                                     <div class="text-center">
-                                        <inertia-link :href="'/lesson_note/lesson_note_content'"
+                                        <inertia-link :href="'/student_lesson_note/lesson_note_content'"
                                             class="btn btn-success text-white">Let's Get
                                             Started
                                             Now</inertia-link>
@@ -236,7 +270,9 @@ export default {
                 button.classList.remove('active');
             }
         },
-
+        goBack() {
+            window.history.back();
+        },
 
         showLessonModal(schemeOfWorkId, topicIndex, subIndex) {
 
@@ -262,6 +298,11 @@ export default {
                     this.loading = false;
                 })
                 .finally(() => (this.loading = false));
+        },
+
+        dismiss() {
+            this.showPopup = false;
+            this.showModal = false
         },
 
     },

@@ -324,7 +324,7 @@ Route::middleware([
             |--------------------------------------------------------------------------
             |
             */
-            Route::group(['prefix' => '/lesson_note'], function () {
+            Route::group(['prefix' => '/student_lesson_note'], function () {
                 Route::get('/', [LessonNoteController::class, 'Index'])->name('lesson_note.index');
                 Route::get('/subject_assessment', [LessonNoteController::class, 'subjectAssessment'])->name('subject_assessment');
                 Route::get('/lesson_note_content', [LessonNoteController::class, 'Lesson_note_content'])->name('Lesson_note_content');
@@ -695,7 +695,6 @@ Route::middleware([
                         Route::post('/fetch_email_analytics', 'App\Result\Upload\ResultMessagingController@fetch_email_analytics')->name('result.messaging.fetch_email_analytics');
                         Route::post('/send_result_by_email', 'App\Result\Upload\ResultMessagingController@send_result_by_email')->name('result.messaging.send_result_by_email');
                     });
-                   
                 });
 
 
@@ -1833,7 +1832,7 @@ Route::middleware([
         });
     });
 
-    Route::get('/email_content', function() {
+    Route::get('/email_content', function () {
         return view('emails/result-messaging');
     });
 

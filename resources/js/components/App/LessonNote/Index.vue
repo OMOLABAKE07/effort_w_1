@@ -49,10 +49,10 @@
 
                         <div class=" col-md-12 scroll-area-lg">
                             <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
-                            <div class="row">
+                            <div v-if="this.lessonNote == 1" class="row">
                                 <div class="mb-3 col-md-4">
                                     <template>
-                                        <inertia-link :href="'/lesson_note/subject_assessment'"
+                                        <inertia-link :href="'/student_lesson_note/subject_assessment'"
                                             style=" text-decoration: none;">
                                             <div class=" card mb-1" style="color: black; max-height: 200px;">
                                                 <div class="p-2">
@@ -152,7 +152,7 @@
                                             </div>
                                             <div class="p-2" style="background-color: #EAF3D8;">
                                                 <div class=" pt-2" style="font-weight: 700; color: black;">
-                                                    Total Assessment: {
+                                                    Total Assessment:
                                                 </div>
                                                 <span class="progress-label" style="font-size: 10px; ">
 
@@ -173,9 +173,254 @@
                                         </div>
                                     </template>
                                 </div>
+                                <div class="mb-3 col-md-4">
+                                    <template>
+                                        <inertia-link :href="'/student_lesson_note/subject_assessment'"
+                                            style=" text-decoration: none;">
+                                            <div class=" card mb-1" style="color: black; max-height: 200px;">
+                                                <div class="p-2">
+                                                    <div class=" pb-2"
+                                                        style="font-weight: 700; font-size: 13px; color: black;">
 
+                                                    </div>
+                                                    <template>
+                                                        <div class="" style="font-size: 12px;">
+                                                            Total Topics:
+                                                        </div>
+                                                        <!-- {{ (currentQuestionIndex / quizProp.questions.length * 100).toFixed(2) }}% -->
+                                                        <span class="progress-label" style="font-size: 10px;">
+
+
+
+                                                        </span>
+                                                        <div class="progress" style="width: 200px; height: 6px;">
+                                                            <div class="progress-bar" role="progressbar"
+                                                                aria-valuenow="30" aria-valuemin="0"
+                                                                aria-valuemax="100">
+                                                            </div>
+                                                        </div>
+                                                        <div class="d-flex justify-content-center text-center"
+                                                            style="font-size: 11px;">
+                                                            <span class=""> note taken</span>
+                                                        </div>
+                                                    </template>
+                                                    <!-- <template v-else>
+                                                            <div class="alert alert-info text-center">
+                                                                <h6>No Content Available for This Subject</h6>
+                                                            </div>
+                                                        </template> -->
+
+                                                </div>
+                                                <div class="p-2" style="background-color: #EAF3D8;">
+                                                    <div class=" pt-2" style="font-weight: 700; color: black;">
+                                                        Total Assessment:
+                                                    </div>
+                                                    <span class="progress-label" style="font-size: 10px; ">
+                                                        %
+
+                                                    </span>
+                                                    <div class="progress" style="width: 200px; height: 6px;">
+                                                        <div class="progress-bar" role="progressbar" aria-valuenow="30"
+                                                            aria-valuemin="0" aria-valuemax="100">
+                                                        </div>
+                                                    </div>
+                                                    <!-- <div class="progress" style=" height: 10px">
+                                                            <div class="progress-bar" role="progressbar" style="width: 60%"
+                                                                aria-valuenow="30" aria-valuemin="0" aria-valuemax="100">
+                                                                <span class="progress-label">{{ 60 }}%</span>
+                                                            </div>
+                                                        </div> -->
+                                                    <div class="d-flex justify-content-center text-center"
+                                                        style="font-size: 11px;">
+                                                        <span class="">assessment taken
+                                                        </span>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </inertia-link>
+                                    </template>
+                                    <template>
+                                        <div class=" card mb-1" style="color: black;">
+                                            <div class="p-2" style="height: 185px;">
+                                                <div class=" pb-2"
+                                                    style="font-weight: 700; font-size: 13px; color: black; text-transform: uppercase;">
+
+                                                </div>
+                                                <template>
+                                                    <div class="" style="font-size: 12px;">
+                                                        Total Topics:
+                                                    </div>
+                                                    <span class="progress-label" style="font-size: 10px; ">
+
+                                                    </span>
+                                                    <div class="progress" style="width: 200px; height: 6px;">
+                                                        <div class="progress-bar" role="progressbar" aria-valuenow="30"
+                                                            aria-valuemin="0" aria-valuemax="100">
+                                                        </div>
+                                                    </div>
+                                                    <div class="d-flex justify-content-center text-center"
+                                                        style="font-size: 11px;">
+                                                        <span class=""> note taken</span>
+                                                    </div>
+                                                </template>
+                                                <template>
+                                                    <div class="alert alert-info text-center py-5"
+                                                        style="height: 120px;">
+                                                        <h6>No Content Available for This Subject</h6>
+                                                    </div>
+                                                </template>
+
+
+                                            </div>
+                                            <div class="p-2" style="background-color: #EAF3D8;">
+                                                <div class=" pt-2" style="font-weight: 700; color: black;">
+                                                    Total Assessment:
+                                                </div>
+                                                <span class="progress-label" style="font-size: 10px; ">
+
+
+                                                </span>
+                                                <div class="progress" style="width: 200px; height: 6px;">
+                                                    <div class="progress-bar" role="progressbar" aria-valuenow="30"
+                                                        aria-valuemin="0" aria-valuemax="100">
+                                                    </div>
+                                                </div>
+                                                <div class="d-flex justify-content-center text-center"
+                                                    style="font-size: 11px;">
+                                                    <span class="">assessment taken
+                                                    </span>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                                <div class="mb-3 col-md-4">
+                                    <template>
+                                        <inertia-link :href="'/student_lesson_note/subject_assessment'"
+                                            style=" text-decoration: none;">
+                                            <div class=" card mb-1" style="color: black; max-height: 200px;">
+                                                <div class="p-2">
+                                                    <div class=" pb-2"
+                                                        style="font-weight: 700; font-size: 13px; color: black;">
+
+                                                    </div>
+                                                    <template>
+                                                        <div class="" style="font-size: 12px;">
+                                                            Total Topics:
+                                                        </div>
+                                                        <!-- {{ (currentQuestionIndex / quizProp.questions.length * 100).toFixed(2) }}% -->
+                                                        <span class="progress-label" style="font-size: 10px;">
+
+
+
+                                                        </span>
+                                                        <div class="progress" style="width: 200px; height: 6px;">
+                                                            <div class="progress-bar" role="progressbar"
+                                                                aria-valuenow="30" aria-valuemin="0"
+                                                                aria-valuemax="100">
+                                                            </div>
+                                                        </div>
+                                                        <div class="d-flex justify-content-center text-center"
+                                                            style="font-size: 11px;">
+                                                            <span class=""> note taken</span>
+                                                        </div>
+                                                    </template>
+                                                    <!-- <template v-else>
+                                                            <div class="alert alert-info text-center">
+                                                                <h6>No Content Available for This Subject</h6>
+                                                            </div>
+                                                        </template> -->
+
+                                                </div>
+                                                <div class="p-2" style="background-color: #EAF3D8;">
+                                                    <div class=" pt-2" style="font-weight: 700; color: black;">
+                                                        Total Assessment:
+                                                    </div>
+                                                    <span class="progress-label" style="font-size: 10px; ">
+                                                        %
+
+                                                    </span>
+                                                    <div class="progress" style="width: 200px; height: 6px;">
+                                                        <div class="progress-bar" role="progressbar" aria-valuenow="30"
+                                                            aria-valuemin="0" aria-valuemax="100">
+                                                        </div>
+                                                    </div>
+                                                    <!-- <div class="progress" style=" height: 10px">
+                                                            <div class="progress-bar" role="progressbar" style="width: 60%"
+                                                                aria-valuenow="30" aria-valuemin="0" aria-valuemax="100">
+                                                                <span class="progress-label">{{ 60 }}%</span>
+                                                            </div>
+                                                        </div> -->
+                                                    <div class="d-flex justify-content-center text-center"
+                                                        style="font-size: 11px;">
+                                                        <span class="">assessment taken
+                                                        </span>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </inertia-link>
+                                    </template>
+                                    <template>
+                                        <div class=" card mb-1" style="color: black;">
+                                            <div class="p-2" style="height: 185px;">
+                                                <div class=" pb-2"
+                                                    style="font-weight: 700; font-size: 13px; color: black; text-transform: uppercase;">
+
+                                                </div>
+                                                <template>
+                                                    <div class="" style="font-size: 12px;">
+                                                        Total Topics:
+                                                    </div>
+                                                    <span class="progress-label" style="font-size: 10px; ">
+
+                                                    </span>
+                                                    <div class="progress" style="width: 200px; height: 6px;">
+                                                        <div class="progress-bar" role="progressbar" aria-valuenow="30"
+                                                            aria-valuemin="0" aria-valuemax="100">
+                                                        </div>
+                                                    </div>
+                                                    <div class="d-flex justify-content-center text-center"
+                                                        style="font-size: 11px;">
+                                                        <span class=""> note taken</span>
+                                                    </div>
+                                                </template>
+                                                <template>
+                                                    <div class="alert alert-info text-center py-5"
+                                                        style="height: 120px;">
+                                                        <h6>No Content Available for This Subject</h6>
+                                                    </div>
+                                                </template>
+
+
+                                            </div>
+                                            <div class="p-2" style="background-color: #EAF3D8;">
+                                                <div class=" pt-2" style="font-weight: 700; color: black;">
+                                                    Total Assessment:
+                                                </div>
+                                                <span class="progress-label" style="font-size: 10px; ">
+
+
+                                                </span>
+                                                <div class="progress" style="width: 200px; height: 6px;">
+                                                    <div class="progress-bar" role="progressbar" aria-valuenow="30"
+                                                        aria-valuemin="0" aria-valuemax="100">
+                                                    </div>
+                                                </div>
+                                                <div class="d-flex justify-content-center text-center"
+                                                    style="font-size: 11px;">
+                                                    <span class="">assessment taken
+                                                    </span>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
                             </div>
-                            <div class="row">
+                            <div v-else class="row">
                                 <div class="col-md-12 alert alert-info text-center">
                                     <i class="fa fa-info-circle"></i>
                                     <b>No Record Found</b>
@@ -204,9 +449,54 @@
                             <!-- @click="selectWeek(week.id)" -->
                             <inertia-link>
 
+                                <div style="background-color: #9EE83E;" class="mb-1 mx-2 text-center">
+                                    <span class="btn" style="font-weight: 700; font-size: 13px;">
+                                        Week 1 Assessment
+                                        <span>
+                                            <img src="/images/checked_icon.png" class="selectedWeekId" alt="Image" />
+                                        </span>
+                                    </span>
+
+                                </div>
+                                <div style=" background-color: #D6DBD4" class="mb-1 mx-2 text-center">
+                                    <span class="btn" style="font-weight: 700; font-size: 13px;">
+                                        Week 2 Assessment
+                                        <span>
+                                            <img src="/images/checked_icon.png" class="selectedWeekId" alt="Image" />
+                                        </span>
+                                    </span>
+
+                                </div>
                                 <div style=" background-color: #D6DBD4;" class="mb-1 mx-2 text-center">
                                     <span class="btn" style="font-weight: 700; font-size: 13px;">
-                                        Assessment
+                                        Week 3 Assessment
+                                        <span>
+                                            <img src="/images/checked_icon.png" class="selectedWeekId" alt="Image" />
+                                        </span>
+                                    </span>
+
+                                </div>
+                                <div style=" background-color: #D6DBD4;" class="mb-1 mx-2 text-center">
+                                    <span class="btn" style="font-weight: 700; font-size: 13px;">
+                                        Week 4 Assessment
+                                        <span>
+                                            <img src="/images/checked_icon.png" class="selectedWeekId" alt="Image" />
+                                        </span>
+                                    </span>
+
+                                </div>
+                                <div style=" background-color: #D6DBD4;" class="mb-1 mx-2 text-center">
+                                    <span class="btn" style="font-weight: 700; font-size: 13px;">
+                                        Week 5 Assessment
+                                        <span>
+                                            <img src="/images/checked_icon.png" class="selectedWeekId" alt="Image" />
+                                        </span>
+                                    </span>
+
+                                </div>
+                                <div style=" background-color: #D6DBD4;" class="mb-1 mx-2 text-center">
+                                    <span class="btn" style="font-weight: 700; font-size: 13px;">
+                                        Week 6 Assessment
                                         <span>
                                             <img src="/images/checked_icon.png" class="selectedWeekId" alt="Image" />
                                         </span>
@@ -307,6 +597,7 @@ export default {
             ],
             currentTab: "tab1",
             my_modal: Object,
+            lessonNote: 1,
 
         };
     },
@@ -335,7 +626,6 @@ export default {
 
     },
     mounted() {
-        this.getTransferAnalytics()
     },
 };
 </script>
