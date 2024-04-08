@@ -370,10 +370,7 @@
 
                                     <li>
                                         <p class="mb-1">
-                                            10, Prince C.O Adenubi Street, Behind Fowobi Filling Station
-                                            Igbomoku
-                                            Quarters, Ijebu Ife,
-                                            Ogun State.
+                                            Plot 5,Block VIII,Off Conference Hotel Avenue,GRA,Ijebu-Ode,Ogun State,Nigeria
                                         </p>
 
                                     </li>
