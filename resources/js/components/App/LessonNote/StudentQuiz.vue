@@ -142,7 +142,7 @@
                             <div class="my-auto btn-actions-pane-right text-capitalize actions-icon-btn">
                                 <button class="mr-2 btn btn-danger">
                                     <span class="badge badge-focus badge-dot badge-dot-lg"></span>
-                                    <inertia-link :href="`/lesson_note/end_exam/`">
+                                    <inertia-link :href="`/student_lesson_note/end_exam/`">
                                         <span class="btn btn-primary mr-2" style="font-weight: 800;">Submit</span>
                                     </inertia-link>
                                     <!-- <i class="fa fa-question-circle"></i> Ask Question -->
