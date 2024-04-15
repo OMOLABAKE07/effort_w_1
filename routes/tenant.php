@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\App\BursaryController;
+use App\Http\Controllers\App\SchemeOfWorkController;
 use App\Http\Controllers\App\SessionTermController;
 use App\Http\Controllers\LessonNoteController;
 use Carbon\Carbon;
@@ -320,6 +321,20 @@ Route::middleware([
 
             /*
             |--------------------------------------------------------------------------
+            | Stand-Alone Scheme Of Work Routes
+            |--------------------------------------------------------------------------
+            |
+            */
+            Route::group(['prefix' => '/scheme_of_work'], function () {
+                Route::get(
+                    '/',
+                    [SchemeOfWorkController::class, 'Index']
+                )->name('scheme_of_work.index');
+            });
+            /*
+
+            /*
+            |--------------------------------------------------------------------------
             | Stand-Alone Lesson Note Routes
             |--------------------------------------------------------------------------
             |
@@ -502,7 +517,7 @@ Route::middleware([
                 Route::get('/settlements2', 'App\BursaryController@settlements2')->name('bursary.settlements');
 
                 Route::get('/getAllSettlements', 'App\BursaryController@getAllSettlements')->name('bursary.get_all_settlements');
-                
+
                 // Route::get('/class/payment/list', 'App\BursaryController@class_payment_list')->name('bursary.class.payment.list');
 
                 Route::get('/newPaymentList', 'App\BursaryController@newPaymentList')->name('bursary.new_payment_list');
@@ -512,7 +527,6 @@ Route::middleware([
                 Route::get('/payment-type', 'App\BursaryController@paymentType')->name('bursary.payment_type');
 
                 Route::post('/studentPay', 'App\BursaryReportController@studentPay')->name('bursary.student_pay');
-
             });
             // end Busary Routes
 
@@ -1031,6 +1045,9 @@ Route::middleware([
                 Route::get('/category/get', 'App\Bursary\Setup\CategoryController@getCategory')->name('bursary.paycategory.get')->middleware(['can:bursary.paycategory.view']);
                 Route::post('/category/edit', 'App\Bursary\Setup\CategoryController@editCategory')->name('bursary.paycategory.edit')->middleware(['can:bursary.paycategory.edit']);
                 Route::get('/category/manage_status', 'App\Bursary\Setup\CategoryController@manage_status')->name('paycategory.manage_status')->middleware(['can:bursary.paycategory.status']);
+                Route::get('/category/view_pay_category', 'App\Bursary\Setup\CategoryController@view_pay_category')->name('bursary.view_pay_categories');
+                Route::post('/category/fetch_categories', 'App\Bursary\Setup\CategoryController@fetch_categories')->name('bursary.fetch_categories');
+
                 //busary settings route
                 Route::post('/payment/term', 'App\Bursary\Setup\BusarySettingsController@setActiveTerm')->name('bursary.payment.term')->middleware(['can:bursary.settings.active-term']);
                 Route::get('/settings', 'App\Bursary\Setup\BusarySettingsController@getBursarySettings')->name('bursary.settings');
@@ -1057,7 +1074,6 @@ Route::middleware([
                 Route::get('/get/feecollect-setting', 'App\Bursary\PaySchedule@getBursaryFeeCollectSetting')->name('bursary.get.feecollect-setting');
                 Route::get('/payschedule/delete', 'App\Bursary\PaySchedule@deleteSchedule')->name('bursary.payschedule.delete');
                 Route::post('/payschedule/deactivate', 'App\Bursary\PaySchedule@deactivateSchedule')->name('bursary.payschedule.deactivate');
-
                 //payment history route
                 Route::match(['get', 'post'], '/payment/transaction/{id}', 'App\Bursary\PayHistoryController@getPayTransaction')->name('bursary.get.paytransaction');
                 Route::get('/payment/name/get', 'App\Bursary\PayHistoryController@getPayName')->name('bursary.get.payname');
