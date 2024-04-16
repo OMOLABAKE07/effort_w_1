@@ -1147,9 +1147,9 @@ Route::middleware([
 
                 Route::group(['prefix' => '/generate_invoice'], function () {
                     Route::group(['prefix' => '/schedule'], function () {
-                        Route::post('/set_schedule', 'App\Bursary\BursaryInvoiceController@get_users')->name('messaging.chats.users');
                         Route::get('/view', 'App\Bursary\BursaryInvoiceController@view_pay_category')->name('bursary.view_pay_categories');
                         Route::post('/fetch', 'App\Bursary\BursaryInvoiceController@fetch_categories')->name('bursary.fetch_categories');
+                        Route::post('/set_schedule', 'App\Bursary\BursaryInvoiceController@get_users')->name('bursary.set_schedule');
                     });
                 });
             });
