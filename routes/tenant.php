@@ -995,6 +995,9 @@ Route::middleware([
                 Route::get('/payschedule/delete', 'App\Bursary\PaySchedule@deleteSchedule')->name('bursary.payschedule.delete');
                 Route::post('/payschedule/deactivate', 'App\Bursary\PaySchedule@deactivateSchedule')->name('bursary.payschedule.deactivate');
 
+                Route::get('/invoice', 'App\BursaryController@school_invoice')->name('bursary.invoice');
+
+
                 //payment history route
                 Route::match(['get', 'post'], '/payment/transaction/{id}', 'App\Bursary\PayHistoryController@getPayTransaction')->name('bursary.get.paytransaction');
                 Route::get('/payment/name/get', 'App\Bursary\PayHistoryController@getPayName')->name('bursary.get.payname');
