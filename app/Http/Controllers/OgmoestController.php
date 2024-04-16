@@ -83,7 +83,6 @@ class OgmoestController extends Controller
     public function get_student_details(Request $request)
     {
 
-        // dd($request->all());
         $response = Http::withHeaders([
             "access-control-allow-credentials" => "false",
             "access-control-allow-headers" => "status,content-type,server,x-powered-by,access-control-allow-origin,date",
@@ -95,7 +94,6 @@ class OgmoestController extends Controller
 
         $api_response = $response->json();
 
-        // dd($api_response);
         return $api_response;
     }
 
@@ -239,21 +237,6 @@ class OgmoestController extends Controller
 
     public function add_to_class(Request $request)
     {
-        $response = Http::withHeaders([
-            "access-control-allow-credentials" => "false",
-            "access-control-allow-headers" => "status,content-type,server,x-powered-by,access-control-allow-origin,date",
-            "access-control-allow-methods" => "GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE, PATCH",
-            "access-control-allow-origin" => "*",
-            "accept" => 'application/json'
-        ])
-
-            ->post('https://ogsera.ogunstate.gov.ng/api/transfer/add_to_class', [
-                "school_code" => $request->school_code,
-                "class_school_id" => $request->class_school_id,
-            ]);
-
-
-        $api_response = $response->json();
 
         $subschid = Cookie::get('current_sub_school');
         $sess_term = getActiveTerm($subschid);
@@ -262,192 +245,123 @@ class OgmoestController extends Controller
         $active_curr = Curriculum::where(['status' => 'active', 'sub_school_id' => $subschid])->get();
 
 
+        $classes = DB::table('class_descriptions as cd')
+            ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
+            ->join(
+                'classes as c',
+                'c.id',
+                '=',
+                'pc.class_id'
+            )
+            ->join('divisions as d', 'c.division_id', '=', 'd.id')
+            ->select('cd.id as class_description_id', 'c.class_name', 'cd.arm_name')
+            ->where(['d.sub_school_id' => $subschid, 'pc.program_id' => $request->progId, 'pc.class_id' => $request->classId])->get();
+
+
+
+
         $importStudents = [];
 
-        if ($api_response && $api_response['status'] === true) {
-            try {
-                $reg = $api_response['data'];
-                $string2 = $reg['programme_code'];
-                $string = $reg['class_name'];
 
 
-                if ($string2 == 'JS') {
-                    $new_code = 'JSS';
-                } else if ($string2 == 'SS_SCIENCE') {
-                    $new_code = 'SSS_SCIENCE';
-                } else if ($string2 == 'SS_HUMANITIES') {
-                    $new_code = 'SSS_HUMANITIES';
-                } else if ($string2 == 'SS_BUSINESS') {
-                    $new_code = 'SSS_BUSINESS';
-                } else if ($string2 == 'SS_TECHNOLOGY') {
-                    $new_code = 'SSS_TECHNOLOGY';
-                } else if ($string2 == 'KG') {
-                    $new_code = 'NUR';
-                } else if ($string2 == 'CRE') {
-                    $new_code = 'KG';
-                } else {
-                    $new_code = $string2;
+        if ($request->has('studyMode') && $request->has('classId') && $request->has('progId') && $request->has('sessTerm')) {
+
+            $subschid = Cookie::get('current_sub_school');
+            $subschoolname
+                = SubSchool::where('id', $subschid)->first()->sub_sch_name;
+
+            $student_details = [
+                'fname' => $request->fname,
+                'lname' => $request->lname,
+                'mname' => $request->mname,
+                'sex' => $request->sex,
+                'dob' => $request->dob,
+                'image' => $request->image,
+                'address' => null,
+                'lga_id' => null,
+                'password' => bcrypt('12345'),
+                'religion' => null
+            ];
+
+
+            $existing_user = User::where([
+                'fname' => $request->fname,
+                'lname' => $request->lname,
+                'sex' => $request->sex,
+                'dob' => $request->dob,
+
+            ])->first();
+
+            if ($existing_user) {
+                return response()->json(['message' => 'User already exists in the school'], 422);
+            } else {
+                $user = User::create($student_details);
+
+                $existing_student = Student::where('user_id', $user->id)->exists();
+
+
+                if (!$existing_student) {
+
+                    $student = Student::firstOrCreate(
+                        [
+                            'user_id' => $user->id,
+                        ],
+                        ['learner_id' => $request->learner_id]
+                    );
                 }
 
 
-                if ($string == 'CRECHE 1') {
-                    $new_class_name = 'CRECHE1';
-                } else if ($string == 'CRECHE 2') {
-                    $new_class_name = 'CRECHE2';
-                } else if ($string == 'KG 1') {
-                    $new_class_name = 'KG1';
-                } else if ($string == 'KG 2') {
-                    $new_class_name = 'KG2';
-                } else if ($string == 'JSS 1') {
-                    $new_class_name = 'JSS1';
-                } else if ($string == 'JSS 2') {
-                    $new_class_name = 'JSS2';
-                } else if ($string == 'JSS 3') {
-                    $new_class_name = 'JSS3';
-                } else if ($string == 'SSS 1') {
-                    $new_class_name = 'SSS1';
-                } else if ($string == 'SSS 2') {
-                    $new_class_name = 'SSS2';
-                } else if ($string == 'SSS 3') {
-                    $new_class_name = 'SSS3';
-                } else if ($string == 'NUR 1') {
-                    $new_class_name = 'NUR1';
-                } else if ($string == 'NUR 2') {
-                    $new_class_name = 'NUR2';
-                } else if ($string == 'PRY 1') {
-                    $new_class_name = 'PRY1';
-                } else if ($string == 'PRY 2') {
-                    $new_class_name = 'PRY2';
-                } else if ($string == 'PRY 3') {
-                    $new_class_name = 'PRY3';
-                } else if ($string == 'PRY 4') {
-                    $new_class_name = 'PRY4';
-                } else if ($string == 'PRY 5') {
-                    $new_class_name = 'PRY5';
-                } else if ($string == 'PRY 6') {
-                    $new_class_name = 'PRY6';
-                } else {
-                    $new_class_name = substr($string, 0, 3) . " " . substr($string, -1);
+
+                $existing_registration = StudentRegistration::where('user_id', $user->id)->exists();
+
+                if (!$existing_registration) {
+                    StudentRegistration::firstOrCreate(
+                        [
+                            'user_id' => $user->id,
+                            'session_term_id' => $sess_term->id,
+                            'programme_id' => $request->progId
+                        ],
+                        [
+                            'study_mod_id' => 1,
+                            'curriculum_id' => $curriculum->id,
+                            'bursary_payment_category_id' => $bursary_pay_cat->id,
+                            'class_description_id' => $request->classId,
+                            'sync_status' => 'yes'
+                        ]
+                    );
                 }
 
-
-                $class_descriptions = ClassDescription::join('program_class as pc', 'pc.id', 'class_descriptions.program_class_id')
-                    ->join('programmes as prog', 'prog.id', 'pc.program_id')
-                    ->join('classes as cls', 'cls.id', 'pc.class_id')
-
-                    ->where(['prog.prog_code' => $new_code, 'cls.class_name' => $new_class_name])
-                    ->first();
+                $class_name = $classes[0]->class_name;
+                $arm_name = $classes[0]->arm_name;
+                $ses_term = getActiveTerm($subschid);
+                $ses_term_name = $ses_term->session->sesname . ' - ' . $ses_term->term->term_name;      //  get the session-term name from session and term 
 
 
-                if ($class_descriptions) {
 
-                    $subschid = Cookie::get('current_sub_school');
-                    $subschoolname
-                        = SubSchool::where('id', $subschid)->first()->sub_sch_name;
-
-                    $student_details = [
-                        'fname' => $request->fname,
-                        'lname' => $request->lname,
-                        'mname' => $request->mname,
+                activity()
+                    ->performedOn($user)
+                    ->withProperties([
+                        'Student ID' => $sess_term->id,
+                        'firstname' => $request->fname,
+                        'lastname' => $request->lname,
+                        'middlename' => $request->mname,
+                        'email' => null,
+                        'phone' => null,
                         'sex' => $request->sex,
-                        'dob' => $request->dob,
-                        'image' => $request->image,
+                        'D.O.B' => $request->dob,
                         'address' => null,
-                        'lga_id' => null,
-                        'password' => bcrypt('12345'),
-                        'religion' => null
-                    ];
+                        'religion' => null,
+                        'lga' => null,
+                        'state' => null,
+                        'Active curriculum' => $active_curr[0]->curname,
+                        'Class' => $class_name . ' ' . $arm_name,
+                        'studymode' => null,
+                        'session-term' => $ses_term_name
+                    ])
+                    ->log('Created a new Student via School Transfer at ' . $subschoolname . ' for ' . $ses_term_name);
 
-                    $existing_user = User::where([
-                        'fname' => $request->fname,
-                        'lname' => $request->lname,
-                        'sex' => $request->sex,
-                        'dob' => $request->dob,
-
-                    ])->first();
-
-
-                    if ($existing_user) {
-                        return response()->json(['message' => 'User already exists in the school'], 422);
-                    } else {
-                        $user = User::create($student_details);;
-                    }
-
-
-                    $existing_student = Student::where('user_id', $user->id)->exists();
-
-                    if (!$existing_student) {
-
-                        $student = Student::firstOrCreate(
-                            [
-                                'user_id' => $user->id,
-                            ],
-                            ['learner_id' => $request->learner_id]
-                        );
-                    }
-
-                    $existing_registration = StudentRegistration::where('user_id', $user->id)->exists();
-
-                    if (!$existing_registration) {
-                        StudentRegistration::firstOrCreate(
-                            [
-                                'user_id' => $user->id,
-                                'session_term_id' => $sess_term->id,
-                                'programme_id' => $class_descriptions->program_id
-                            ],
-                            [
-                                'study_mod_id' => 1,
-                                'curriculum_id' => $curriculum->id,
-                                'bursary_payment_category_id' => $bursary_pay_cat->id,
-                                'class_description_id' => $class_descriptions->id,
-                                'sync_status' => 'yes'
-                            ]
-                        );
-                    }
-
-
-                    $class_name
-                        = $class_descriptions->class_name;
-                    $arm_name
-                        = $class_descriptions->arm_name;
-                    $prog_name
-                        = $class_descriptions->prog_name;
-                    $ses_term = getActiveTerm($subschid);
-                    $ses_term_name = $ses_term->session->sesname . ' - ' . $ses_term->term->term_name;      //  get the session-term name from session and term 
-
-
-
-                    activity()
-                        ->performedOn($user)
-                        ->withProperties([
-                            'Student ID' => $sess_term->id,
-                            'firstname' => $request->fname,
-                            'lastname' => $request->lname,
-                            'middlename' => $request->mname,
-                            'email' => null,
-                            'phone' => null,
-                            'sex' => $request->sex,
-                            'D.O.B' => $request->dob,
-                            'address' => null,
-                            'religion' => null,
-                            'lga' => null,
-                            'state' => null,
-                            'Active curriculum' => $active_curr[0]->curname,
-                            'Class' => $class_name . ' ' . $arm_name,
-                            'programme' => $prog_name,
-                            'studymode' => null,
-                            'session-term' => $ses_term_name
-                        ])
-                        ->log('Created a new Student via School Transfer at ' . $subschoolname . ' for ' . $ses_term_name);
-                }
-                // }
 
                 return $importStudents;
-                // return response()->json(['student' => $created_user]);
-
-
-            } catch (\Throwable $th) {
-                return response()->json(["message" => $th->getMessage()], 400);
             }
         } else {
             return response()->json(["message" => 'An error occured. Please, try again'], 400);

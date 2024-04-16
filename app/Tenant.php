@@ -29,6 +29,7 @@ class Tenant extends BaseTenant implements TenantWithDatabase
             'address',
             'lga_id',
             'status',
+            'data',
             'color',
             'modular',
             'school_code',

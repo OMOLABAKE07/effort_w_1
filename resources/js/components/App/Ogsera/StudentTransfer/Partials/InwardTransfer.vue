@@ -192,7 +192,7 @@
                                     user.session_term.session.session_name
                                 }}({{
                                     user.session_term && user.session_term.term.term_name
-                                                }})
+                                }})
                                             </td>
                                             <td>
                                                 <span class="badge" :class="{
@@ -218,7 +218,7 @@
                                                         </span>
                                                         <div v-if="user.from_status == 'released'">
                                                             <button type="button" tabindex="0" class="dropdown-item"
-                                                                @click="addToClass(user)">
+                                                                @click="$bvModal.show('add-student-to-class'), getCurrentInfo(user);">
                                                                 <i
                                                                     class="pe-7s-note icon-gradient bg-grow-early mr-2"></i>
                                                                 <span>Add to class</span>
@@ -301,6 +301,12 @@
         <b-modal id="edit-transfer" size="lg" hide-footer title="Edit Transfer">
             <EditTransfer :my_modal="this.$bvModal" :user="user_info" @transfer-edit="getTransferHistory()" />
         </b-modal>
+
+        <!-- Add new student to class modal  -->
+        <b-modal size="lg" id="add-student-to-class" hide-footer title="Add New Student to class">
+            <AddToClass @students-added="getTransferHistory" :user="user_info" :my_modal="this.$bvModal"
+                :subschid="subschid" :student_det="quickTransfer" />
+        </b-modal>
     </div>
 </template>
 
@@ -313,6 +319,7 @@ import VueElementLoading from "vue-element-loading";
 import vSelect from "vue-select";
 import Pagination from "@/AgentLayouts/Components/Pagination.vue";
 import EditTransfer from "./Edit.vue";
+import AddToClass from "./AddToClass.vue";
 
 // import ChangeClass from "../../Core/Registration/Partials/ChangeClass.vue";
 export default {
@@ -324,7 +331,8 @@ export default {
         // ChangeClass,
         "v-select": vSelect,
         Pagination,
-        EditTransfer
+        EditTransfer,
+        AddToClass,
     },
     data() {
         return {
@@ -333,64 +341,11 @@ export default {
             quickTransfer: {},
             filters: {},
             sessions: {},
-            user_info: {}
+            user_info: {},
+            subschid: this.$cookies.get("current_sub_school"),
         }
     },
     methods: {
-        addToClass(data) {
-            let new_data = {
-                school_code: data.school.school_code,
-                class_school_id: data.class_school_id,
-                user_id: data.user_id,
-                fname: data.fname,
-                lname: data.lname,
-                mname: data.mname,
-                sex: data.sex,
-                dob: data.dob,
-                image: data.image,
-                learner_id: data.userid,
-            }
-            this.$swal({
-                icon: "warning",
-                title: "Add Student To Class",
-                text: `Are you sure you want to add ${data.fname} ${data.lname} to ${data.class_school.class_description[0].class_programme[0].classess[0].name} ${data.class_school.class_description[0].name}?`,
-                type: "warning",
-                showCancelButton: true,
-                confirmButtonText: "Yes Continue!",
-                cancelButtonText: "No, Exit!",
-                cancelButtonColor: "#d92550",
-                showCloseButton: true,
-                showLoaderOnConfirm: true,
-            }).then((result) => {
-                if (result.value) {
-                    this.loading = true;
-                    let url = "/ogsera/add_to_class";
-                    axios
-                        .post(url, new_data)
-                        .then((res) => {
-                            this.loading = false;
-                            toastr.success("Transfer Updated Successfully");
-                            this.getTransferHistory();
-                        })
-
-
-                        .catch((err) => {
-                            this.loading = false;
-                            if (err.response.status === 422 && err.response.data.message) {
-                                toastr.warning(err.response.data.message);
-                            } else {
-                                toastr.error("Could not add to class");
-                            }
-                        })
-                        .finally(() => {
-                            this.loading = false;
-                        });
-                } else {
-                    this.$swal("Cancelled", "Operation Cancelled", "info");
-                    this.loading = false;
-                }
-            });
-        },
 
         getCurrentInfo(data) {
             this.user_info = data;
@@ -411,12 +366,11 @@ export default {
                 })
                 .then((res) => {
                     this.quickTransfer = res.data.data;
-                    console.log(this.quickTransfer);
                     this.loading = false;
                 })
                 .catch((err) => {
                     this.loading = false;
-                    toastr.error("Unable to create student");
+                    toastr.error("Unable to Fetch Transfer History");
                 })
                 .finally(() => {
                     this.loading = false;

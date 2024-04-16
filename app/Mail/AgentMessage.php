@@ -14,19 +14,23 @@ class AgentMessage extends Mailable
     public $message;
     public $collection;
     public $sender;
+    protected $sender_mail;
+    protected $filePath;
 
     /**
      * Create a new message instance.
      *
      * @return void
      */
-    public function __construct($message, $user, $collection, $sender, $sender_mail)
+    public function __construct($message, $user, $collection, $sender, $sender_mail,$filePath)
     {
         $this->user = $user;
         $this->message = $message;
         $this->collection = $collection;
         $this->sender = $sender;
         $this->sender_mail = $sender_mail;
+        $this->filePath = $filePath;
+
     }
 
     /**
@@ -38,6 +42,7 @@ class AgentMessage extends Mailable
     {
         return $this->markdown('emails.agent-messaging')
                     ->from($this->sender_mail, $this->sender)
-                    ->subject(ucwords($this->message['subject']));
+                    ->subject(ucwords($this->message['subject']))
+                    ->attach($this->filePath);
     }
 }

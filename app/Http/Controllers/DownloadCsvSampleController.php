@@ -221,7 +221,7 @@ class DownloadCsvSampleController extends Controller
                             'mname' => $mname,
                             'sex' => $sex,
                             'dob' => $dob,
-                            'image' => 'https://res.cloudinary.com/crownbirthltd/image/upload/v1597424758/psitywq3w0z4wzpojmp8.png',
+                            'image' => 'https://ik.imagekit.io/edx82gwzy/istockphoto-1332100919-612x612.jpg?updatedAt=1710424155848',
                             'password' => bcrypt('12345'),
                             'lga_id' => 565,
                         ]);
@@ -708,7 +708,7 @@ class DownloadCsvSampleController extends Controller
                                 'mname' => $mname,
                                 'phone' => $phone,
                                 'sex' => $sex,
-                                'image' => 'https://res.cloudinary.com/crownbirthltd/image/upload/v1597424758/psitywq3w0z4wzpojmp8.png',
+                                'image' => 'https://ik.imagekit.io/edx82gwzy/istockphoto-1332100919-612x612.jpg?updatedAt=1710424155848',
                                 'password' => bcrypt('12345'),
                                 'lga_id' => 565,
                             ]);
@@ -912,7 +912,7 @@ class DownloadCsvSampleController extends Controller
                                 'mname' => $mname,
                                 'phone' => $phone,
                                 'sex' => $sex,
-                                'image' => 'https://res.cloudinary.com/crownbirthltd/image/upload/v1597424758/psitywq3w0z4wzpojmp8.png',
+                                'image' => 'https://ik.imagekit.io/edx82gwzy/istockphoto-1332100919-612x612.jpg?updatedAt=1710424155848',
                                 'password' => bcrypt('12345'),
                                 'lga_id' => 565,
                             ]);
