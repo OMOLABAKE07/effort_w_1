@@ -5,7 +5,6 @@ namespace App\Http\Controllers\App\Bursary\Setup;
 use App\Http\Controllers\Controller;
 use App\Tenant\Bursary\BursaryPaymentCategory;
 use Illuminate\Http\Request;
-use Inertia\Inertia;
 
 class CategoryController extends Controller
 {
@@ -75,16 +74,5 @@ class CategoryController extends Controller
             ->update([
                 'status' => $status,
             ]);
-    }
-
-    public function view_pay_category()
-    {
-        return Inertia::render('App/Bursary/ManagePayCategory/PayCategoriesDisplay');
-    }
-
-
-    public function fetch_categories(Request $request)
-    {
-        dd($request->all());
     }
 }
