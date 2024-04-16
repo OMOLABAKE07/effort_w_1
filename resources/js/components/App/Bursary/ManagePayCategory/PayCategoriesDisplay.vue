@@ -396,7 +396,7 @@ export default {
 
 
         fetchPayCategories(selectedSesTerm, selectedClass) {
-            axios.post('/bursary/category/fetch_categories', { selectedSessterm: selectedSesTerm, selectedClass: selectedClass })
+            axios.post('/bursary/generate_invoice/schedule/fetch', { selectedSessterm: selectedSesTerm, selectedClass: selectedClass })
                 .then(res => {
                     toastr["success"](this.getMessage("SuccessMessage"), "Success");
                     this.getLesson()

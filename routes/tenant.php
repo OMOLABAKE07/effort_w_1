@@ -1144,6 +1144,14 @@ Route::middleware([
                 //wallet route
                 Route::get('/wallet', 'App\Bursary\WalletController@index')->name('bursary.wallet.all');
                 Route::post('/myward/login_as/{id}', 'App\Bursary\WalletController@loginAs')->name('bursary.wallet.login-as');
+
+                Route::group(['prefix' => '/generate_invoice'], function () {
+                    Route::group(['prefix' => '/schedule'], function () {
+                        Route::post('/set_schedule', 'App\Bursary\BursaryInvoiceController@get_users')->name('messaging.chats.users');
+                        Route::get('/view', 'App\Bursary\BursaryInvoiceController@view_pay_category')->name('bursary.view_pay_categories');
+                        Route::post('/fetch', 'App\Bursary\BursaryInvoiceController@fetch_categories')->name('bursary.fetch_categories');
+                    });
+                });
             });
             //bursary module
             Route::get('/instalment/manage_status', 'App\Bursary\Setup\InstalmentController@manage_status')->name('instal.manage_status')->middleware(['can:bursary.instalment.status']);
