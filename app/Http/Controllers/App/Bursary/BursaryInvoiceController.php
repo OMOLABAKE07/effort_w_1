@@ -16,6 +16,12 @@ class BursaryInvoiceController extends Controller
         return Inertia::render('App/Bursary/ManagePayCategory/PayCategoriesDisplay');
     }
 
+    //function to render invoice page created on 04/15/2024
+    public function school_invoice()
+    {
+        return Inertia::render('App/Bursary/InvoiceGeneral/Index');
+    }
+
 
     public function fetch_categories(Request $request)
     {
