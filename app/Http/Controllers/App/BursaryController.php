@@ -56,11 +56,7 @@ class BursaryController extends Controller
             $id = $id;
         }
 
-<<<<<<< HEAD
-        return Inertia::render('App/Bursary/PayHistory/Index', ['id'=>$id,'type'=>$type ]);
-=======
         return Inertia::render('App/Bursary/PayHistory/Index', ['id' => $id, 'type' => $type]);
->>>>>>> dbdfb7ca51eaea701b77ecbcbf8b44c86f6b51c8
     }
 
     //function to render pay overview page
@@ -75,8 +71,6 @@ class BursaryController extends Controller
         return Inertia::render('App/Bursary/PayList/Index');
     }
 
-<<<<<<< HEAD
-=======
     //function to render class payment list page **(**&*&*&*(**))
     public function studentPay()
     {
@@ -89,7 +83,6 @@ class BursaryController extends Controller
         return Inertia::render('App/Bursary/NewPaymentList/ClassPayment');
     }
 
->>>>>>> dbdfb7ca51eaea701b77ecbcbf8b44c86f6b51c8
     //function to render debtors list page
     public function debtor_list()
     {
@@ -114,12 +107,7 @@ class BursaryController extends Controller
     public function settlements2()
     {
         return Inertia::render('App/Bursary/Settlements2/Index');
-<<<<<<< HEAD
-     }
-
-=======
     }
->>>>>>> dbdfb7ca51eaea701b77ecbcbf8b44c86f6b51c8
 
     //function to render pay schedule page
     public function pay_schedule()
@@ -139,14 +127,6 @@ class BursaryController extends Controller
         return Inertia::render('App/Bursary/CashPay/Index');
     }
 
-<<<<<<< HEAD
-    //function to render invoice page created on 04/15/2024
-    public function school_invoice()
-    {
-        return Inertia::render('App/Bursary/InvoiceGeneral/Index');
-    }
-
-=======
     public function paymentType(Request $request){
         $paymentType = BursaryPaymentName::where([
             ['status', 'active']
@@ -164,7 +144,7 @@ class BursaryController extends Controller
         $classDescID = $request->filters['classDescId'];
         $divisionID = $request->filters['progId'];
         $status = $request->filters['status'];
-    
+
         // Get the total amount of compulsory schedule
         $Compschedule = BursarySchedule::where([
             ['sub_school_id', $subschool_id],
@@ -172,9 +152,9 @@ class BursaryController extends Controller
             ['session_term_id', $ses_term],
             ['status', 'active']
         ])->whereHas('paymentname', function (Builder $query) {
-            $query->where(['pay_option' => 'COMPULSORY', 'status' => 'active']); 
+            $query->where(['pay_option' => 'COMPULSORY', 'status' => 'active']);
         })->sum('amount');
-    
+
         // Get the total amount of optional schedule
         $Optionschedule = BursarySchedule::where([
             ['sub_school_id', $subschool_id],
@@ -184,7 +164,7 @@ class BursaryController extends Controller
         ])->whereHas('paymentname', function (Builder $query) {
             $query->where(['pay_option' => 'OPTIONAL', 'status' => 'active']);
         })->sum('amount');
-    
+
         // Get the total amount paid for compulsory transactions
         $Comptransaction = DB::table('bursary_payment_transactions')
             ->join('bursary_schedules', 'bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
@@ -196,7 +176,7 @@ class BursaryController extends Controller
                 'bursary_payment_transactions.status' => 'APPROVED'
             ])
             ->sum('amount_paid');
-    
+
         // Get the total amount paid for optional transactions
         $Optransaction = DB::table('bursary_payment_transactions')
             ->join('bursary_schedules', 'bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
@@ -219,12 +199,12 @@ class BursaryController extends Controller
                 'bursary_schedules.sub_school_id' => $subschool_id,
                 'bursary_payment_transactions.session_term_id' => $ses_term,
                 'cd.id' => $classDescID
-            ])        
+            ])
             // ->select('bursary_payment_transactions.*', 'bursary_payment_transactions.status as transaction_status')
             ->where(['bursary_payment_names.pay_option' => $status])
             ->where(['bursary_payment_transactions.status' => 'APPROVED'])
             ->paginate(10);
-        
+
             $groupedTransactions = [];
             foreach ($transactions as $transaction) {
                 $userId = $transaction->user_id;
@@ -243,7 +223,7 @@ class BursaryController extends Controller
                 if (!in_array($transaction, $groupedTransactions[$userId]['transactions'], true)) {
                     $groupedTransactions[$userId]['transactions'][] = $transaction;
                 }
-                
+
                 // Push associated bursary_schedule to the user's bursary_schedules array if it doesn't already exist
                 if (!in_array($transaction->bursary_schedules, $groupedTransactions[$userId]['bursary_schedules'], true)) {
                     $groupedTransactions[$userId]['bursary_schedules'][] = $transaction->bursary_schedules;
@@ -267,7 +247,7 @@ class BursaryController extends Controller
                 ['path' => \Illuminate\Pagination\Paginator::resolveCurrentPath()]
             );
 
-    
+
       // Calculate the outstanding balances
         $Compbalance = $Compschedule - $Comptransaction;
         $Optbalance = $Optionschedule - $Optransaction;
@@ -291,13 +271,12 @@ class BursaryController extends Controller
 
 
 
-    
+
 
     // return Inertia::render('App/Bursary/NewPaymentList/ClassPayment'); // This line seems unreachable
 
 
 
->>>>>>> dbdfb7ca51eaea701b77ecbcbf8b44c86f6b51c8
     ///function to print receipt
     public function printReceipt(Request $request)
     {
@@ -313,15 +292,6 @@ class BursaryController extends Controller
 
         $subschid = Cookie::get('current_sub_school');
         $getTransaction = DB::table('bursary_payment_transactions')
-<<<<<<< HEAD
-                ->join('bursary_schedules', 'bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
-                ->join('bursary_payment_names', 'bursary_payment_names.id', '=', 'bursary_schedules.bursary_payment_name_id')
-                ->where('bursary_schedules.sub_school_id', $subschid)
-                ->where('bursary_payment_transactions.orderid', $id)
-                ->where('bursary_payment_transactions.user_id', $user_id)
-                ->where('bursary_payment_transactions.status', 'APPROVED')
-                ->select('bursary_payment_transactions.*','bursary_payment_names.name','bursary_payment_names.id as pnid' )->latest()->get();
-=======
             ->join('bursary_schedules', 'bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
             ->join('bursary_payment_names', 'bursary_payment_names.id', '=', 'bursary_schedules.bursary_payment_name_id')
             ->where('bursary_schedules.sub_school_id', $subschid)
@@ -329,7 +299,6 @@ class BursaryController extends Controller
             ->where('bursary_payment_transactions.user_id', $user_id)
             ->where('bursary_payment_transactions.status', 'APPROVED')
             ->select('bursary_payment_transactions.*', 'bursary_payment_names.name', 'bursary_payment_names.id as pnid')->latest()->get();
->>>>>>> dbdfb7ca51eaea701b77ecbcbf8b44c86f6b51c8
 
         foreach ($getTransaction as $key => $tran) {
             $tran->invoiceno = $shortname->sub_sch_title . '-' . substr($tran->trans_date, 0, 4) . '-' . substr($tran->orderid, -6);
@@ -339,15 +308,10 @@ class BursaryController extends Controller
         $user = User::where('id', $user_id)->first();
         $sessionDetails = getSessionTermDetails($subschid, $stid);
 
-<<<<<<< HEAD
-        return Inertia::render('App/Bursary/PayHistory/PrintReceipt', ['getTransaction' => $getTransaction,
-        'user' => $user, 'session' => $sessionDetails, 'total_paid' => $total]);
-=======
         return Inertia::render('App/Bursary/PayHistory/PrintReceipt', [
             'getTransaction' => $getTransaction,
             'user' => $user, 'session' => $sessionDetails, 'total_paid' => $total
         ]);
->>>>>>> dbdfb7ca51eaea701b77ecbcbf8b44c86f6b51c8
     }
 
     ///function to print bulk receipt
@@ -363,16 +327,6 @@ class BursaryController extends Controller
 
         $subschid = Cookie::get('current_sub_school');
         $getTransaction = DB::table('bursary_payment_transactions')
-<<<<<<< HEAD
-                ->join('bursary_schedules', 'bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
-                ->join('bursary_payment_names', 'bursary_payment_names.id', '=', 'bursary_schedules.bursary_payment_name_id')
-                ->where('bursary_schedules.sub_school_id', $subschid)
-                ->where('bursary_payment_transactions.user_id', $user_id)
-                ->where('bursary_payment_transactions.session_term_id', $stid)
-                ->where('bursary_payment_transactions.status', 'APPROVED')
-                ->select('bursary_payment_transactions.*','bursary_payment_names.name','bursary_payment_names.id as pnid' )->get();
-                // ->latest()
-=======
             ->join('bursary_schedules', 'bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
             ->join('bursary_payment_names', 'bursary_payment_names.id', '=', 'bursary_schedules.bursary_payment_name_id')
             ->where('bursary_schedules.sub_school_id', $subschid)
@@ -381,7 +335,6 @@ class BursaryController extends Controller
             ->where('bursary_payment_transactions.status', 'APPROVED')
             ->select('bursary_payment_transactions.*', 'bursary_payment_names.name', 'bursary_payment_names.id as pnid')->get();
         // ->latest()
->>>>>>> dbdfb7ca51eaea701b77ecbcbf8b44c86f6b51c8
 
         foreach ($getTransaction as $key => $tran) {
             $tran->invoiceno = $shortname->sub_sch_title . '-' . substr($tran->trans_date, 0, 4) . '-' . substr($tran->orderid, -5);
@@ -404,12 +357,8 @@ class BursaryController extends Controller
     }
 
 
-<<<<<<< HEAD
-    public function getAllOnlineTransactions() {
-=======
     public function getAllOnlineTransactions()
     {
->>>>>>> dbdfb7ca51eaea701b77ecbcbf8b44c86f6b51c8
 
         $tenant_id = tenant('id');
         $tenant = TenantGateway::where('tenant_id', $tenant_id)->firstOrFail();
@@ -437,15 +386,9 @@ class BursaryController extends Controller
         $page = request()->page;
 
 
-<<<<<<< HEAD
-        $response = Http::get('https://test.creditpay.ng/api/settlements',[
-            'api_token'=> '$2y$10$Q2d4tKpHORo0fX7z5ZTVCeNs5DhzZefHMTI2e602QEbfpbB8V8y',
-            'merchant_id'=> $gateway_merchant_id,
-=======
         $response = Http::get('https://test.creditpay.ng/api/settlements', [
             'api_token' => '$2y$10$Q2d4tKpHORo0fX7z5ZTVCeNs5DhzZefHMTI2e602QEbfpbB8V8y',
             'merchant_id' => $gateway_merchant_id,
->>>>>>> dbdfb7ca51eaea701b77ecbcbf8b44c86f6b51c8
             'page' => $page
         ]);
 
@@ -454,8 +397,4 @@ class BursaryController extends Controller
 
         return $data;
     }
-<<<<<<< HEAD
-
-=======
->>>>>>> dbdfb7ca51eaea701b77ecbcbf8b44c86f6b51c8
 }
