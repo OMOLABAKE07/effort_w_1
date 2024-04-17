@@ -724,12 +724,11 @@ Route::middleware([
                         Route::post('/email_message', 'App\Result\Upload\ResultMessagingController@email_message')->name('result.messaging.email_message');
                         Route::post('/fetch_email', 'App\Result\Upload\ResultMessagingController@fetch_email')->name('result.messaging.fetch_email');
                         Route::post('/edit_email', 'App\Result\Upload\ResultMessagingController@edit_email')->name('result.messaging.edit_email');
-                        Route::post('/delete_email', 'App\Result\Upload\ResultMessagingController@delete_email')->name('result.messaging.delete_email');
+                        Route::post('/delete_email','App\Result\Upload\ResultMessagingController@delete_email')->name('result.messaging.delete_email');
                         Route::post('/fetch_email_analytics', 'App\Result\Upload\ResultMessagingController@fetch_email_analytics')->name('result.messaging.fetch_email_analytics');
                         Route::post('/send_result_by_email', 'App\Result\Upload\ResultMessagingController@send_result_by_email')->name('result.messaging.send_result_by_email');
                     });
                 });
-
 
                 //edit result routes
                 Route::get('/result-edit', 'App\Result\EditResultController@Tiles')->name('result.edit.tiles')->middleware('is_school_subscribed');
@@ -1144,6 +1143,11 @@ Route::middleware([
                 //wallet route
                 Route::get('/wallet', 'App\Bursary\WalletController@index')->name('bursary.wallet.all');
                 Route::post('/myward/login_as/{id}', 'App\Bursary\WalletController@loginAs')->name('bursary.wallet.login-as');
+<<<<<<< HEAD
+                 
+           
+           
+=======
 
                 Route::group(['prefix' => '/generate_invoice'], function () {
                     Route::group(['prefix' => '/schedule'], function () {
@@ -1154,6 +1158,7 @@ Route::middleware([
 
                     });
                 });
+>>>>>>> a2eb7f3e9bbaa8a732e99efda724b6838903eca3
             });
             //bursary module
             Route::get('/instalment/manage_status', 'App\Bursary\Setup\InstalmentController@manage_status')->name('instal.manage_status')->middleware(['can:bursary.instalment.status']);

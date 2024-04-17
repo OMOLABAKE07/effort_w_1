@@ -249,7 +249,15 @@
                                                     </button>
                                                     <button type="button" tabindex="0" class="dropdown-item">
                                                         <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                                                        <b>Update Invoice</b>
+                                                    </button>
+                                                    <button type="button" tabindex="0" class="dropdown-item">
+                                                        <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                                                         <b>Wallet</b>
+                                                    </button>
+                                                    <button type="button" tabindex="0" class="dropdown-item">
+                                                        <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                                                        <b>Online Transaction</b>
                                                     </button>
                                                 </b-dropdown>
                                             </div>
@@ -287,7 +295,7 @@ import Spinner from "vue-spinkit";
 import Trend from "vuetrend";
 import { library } from "@fortawesome/fontawesome-svg-core";
 import Pagination from "@/AgentLayouts/Components/Pagination.vue";
-import StudentPay from "./StudentPay.vue";
+import StudentPay from "./StudentPayment.vue";
 
 import {
     faTrashAlt,
