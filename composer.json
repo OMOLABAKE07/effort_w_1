@@ -32,7 +32,7 @@
         "stancl/tenancy": "^3.2",
         "stevebauman/purify": "^3.0",
         "tightenco/ziggy": "^0.9.4",
-        "twilio/sdk": "8.0.0",
+        "twilio/sdk": "^8.0",
         "uxweb/sweet-alert": "^2.0"
     },
     "require-dev": {

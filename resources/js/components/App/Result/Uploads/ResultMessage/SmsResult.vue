@@ -273,7 +273,6 @@
                           <th>Student Name</th>
                           <th>Parent Line</th>
                           <th>status</th>
-
                           <th>Action</th>
                         </tr>
                       </thead>

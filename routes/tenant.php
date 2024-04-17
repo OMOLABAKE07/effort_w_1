@@ -1103,7 +1103,20 @@ Route::middleware([
                 Route::post('/students', 'App\Bursary\Setup\BusarySettingsController@showStudents')->name('bursary.students');
                 Route::get('/student/details/{id}', 'App\Bursary\Setup\BusarySettingsController@showStudentDetails')->name('bursary.student.details');
 
+                Route::group(['prefix'=> '/messaging'], function (){
 
+                    Route::group(['prefix'=> '/sms'], function () {
+
+                    });
+
+                    Route::group(['prefix'=> '/whatsapp'], function () {
+
+                    });
+
+                    Route::group(['prefix' => '/email'], function () {
+
+                    });
+                });
 
 
                 ///get all applicants
