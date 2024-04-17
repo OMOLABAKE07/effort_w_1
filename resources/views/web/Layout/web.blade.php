@@ -127,7 +127,7 @@
                         <h2 class="ftco-heading-2">Get in Touch</h2>
                         <div class="block-23 mb-3">
                             <ul>
-                                <li><a href="#"><span class="icon icon-map-marker"></span><span class="text">10, Prince C.O Adenubi Street, Behind Fowobi Filling Station Igbomoku Quarters, Ijebu Ife, Ogun State</span></a></li>
+                                <li><a href="#"><span class="icon icon-map-marker"></span><span class="text">Plot 5,Block VIII,Off Conference Hotel Avenue,GRA,Ijebu-Ode,Ogun State,Nigeria</span></a></li>
                                 <li><a href="#"><span class="icon icon-phone"></span><span class="text">+234 (0) 701 112 3736 <br>+234 (0) 805 868 4616</span></a></li>
                                 <li><a href="#"><span class="icon icon-envelope"></span><span class="text">info@edutams.net</span></a></li>
                             </ul>

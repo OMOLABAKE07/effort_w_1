@@ -11,7 +11,7 @@ class CategoryController extends Controller
     //function to get payment category
     public function getCategory()
     {
-        $getcategory = BursaryPaymentCategory::orderBy('updated_at','desc')->paginate(10);
+        $getcategory = BursaryPaymentCategory::orderBy('updated_at', 'desc')->paginate(10);
         return $getcategory;
     }
 
@@ -31,12 +31,12 @@ class CategoryController extends Controller
         ]);
         activity()
             // ->performedOn($create)
-            ->withProperties(['Category name' => $request->input('name'), 'Description' => $request->input('description'),'status' => $request->input('status'),])
-            ->log('Created a Payment Category' );
+            ->withProperties(['Category name' => $request->input('name'), 'Description' => $request->input('description'), 'status' => $request->input('status'),])
+            ->log('Created a Payment Category');
 
-        return true;      
+        return true;
     }
-    
+
     //function to edit payment category
     public function editCategory(Request $request)
     {
@@ -46,18 +46,18 @@ class CategoryController extends Controller
             'description' => 'required',
             'status' => 'required'
         ]);
-            $EditCategory->update([
-                'name' => $request->input('name'),
-                'description' => $request->input('description'),
-                'status' => $request->input('status'),
+        $EditCategory->update([
+            'name' => $request->input('name'),
+            'description' => $request->input('description'),
+            'status' => $request->input('status'),
 
-            ]);
-            
-            activity()
-                // ->performedOn($EditCategory)
-                ->withProperties(['Category name' => $request->input('name'), 'Description' => $request->input('description'),'status' => $request->input('status'),])
-                ->log('Updated a Payment Category' );
-            return true;     
+        ]);
+
+        activity()
+            // ->performedOn($EditCategory)
+            ->withProperties(['Category name' => $request->input('name'), 'Description' => $request->input('description'), 'status' => $request->input('status'),])
+            ->log('Updated a Payment Category');
+        return true;
     }
 
     /*
@@ -66,7 +66,6 @@ class CategoryController extends Controller
     public function manage_status(Request $request)
     {
         return $this->switch_category_status($request->get('id'), $request->get('status'));
-        
     }
 
     private function switch_category_status($id, $status)
@@ -74,6 +73,6 @@ class CategoryController extends Controller
         return BursaryPaymentCategory::where('id', $id)
             ->update([
                 'status' => $status,
-            ]);       
+            ]);
     }
 }

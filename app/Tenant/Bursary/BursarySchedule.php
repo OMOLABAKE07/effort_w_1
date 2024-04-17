@@ -11,6 +11,8 @@ class BursarySchedule extends Model
 {
     protected $fillable = ['sub_school_id','class_id','session_term_id', 'bursary_payment_category_id', 'bursary_instalment_id', 'bursary_payment_name_id', 'amount'];
 
+    protected $with = ['paymentname'];
+
     public function subschool()
     {
         return $this->belongsTo(SubSchool::class);
@@ -23,7 +25,7 @@ class BursarySchedule extends Model
 
     public function sesterm()
     {
-        return $this->belongsTo(SessionTerm::class);
+        return $this->belongsTo(SessionTerm::class,'session_term_id');
     }
 
     public function paycategory()

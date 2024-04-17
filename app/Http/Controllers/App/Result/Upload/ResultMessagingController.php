@@ -4,6 +4,7 @@ namespace App\Http\Controllers\App\Result\Upload;
 
 use App\Http\Controllers\Controller;
 use App\Mail\sendResultByMail;
+use App\Services\TwilioService;
 use App\SmsSubscription;
 use App\Tenant;
 use App\Tenant\Programme;
@@ -19,14 +20,18 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Http;
 use Inertia\Inertia;
+use Twilio\Rest\Client;
 
 class ResultMessagingController extends Controller
 {
     private $subschid;
 
-    public function __construct()
+    protected $twilio;
+
+    public function __construct(TwilioService $twilio)
     {
         $this->subschid = Cookie::get('current_sub_school');
+        $this->twilio = $twilio;
     }
     public function result_message_index()
     {
@@ -132,28 +137,27 @@ class ResultMessagingController extends Controller
             );
 
         $student_reg = $student_reg->get();
-        // $student_reg = $student_reg->paginate(20);
 
         foreach ($student_reg as $key => $stu) {
             $existing_reg = ResultMessaging::where([
-                'type' => 'sms',
                 'student_reg_id' => $stu->reg_id,
+                'type' => 'sms',
+                'sub_school_id' => $this->subschid
             ])->first();
             if (is_null($existing_reg)) {
-                $insertStudentForSms =  ResultMessaging::updateOrCreate(
+                ResultMessaging::create(
                     [
                         'student_reg_id' => $stu->reg_id,
-                        'type' => 'sms'
-                    ],
-                    [
                         'type' => 'sms',
-                        'student_reg_id' => $stu->reg_id,
+                        'session_term_id' =>  $sessTermId,
                         'parent_sms_phone_number' => $stu->parent_sms_phone_number,
                         'status' => 'pending',
-                        'session_term_id' =>  $sessTermId,
                         'sub_school_id' => $this->subschid
                     ]
                 );
+            } else {
+                $existing_reg->parent_sms_phone_number = $stu->parent_sms_phone_number;
+                $existing_reg->save();
             }
         }
         return true;
@@ -167,6 +171,7 @@ class ResultMessagingController extends Controller
         ]);
         return $update;
     }
+
     public function fetch_sms(Request $request)
     {
         $classDescId = $request->filter['classDescId'];
@@ -348,30 +353,27 @@ class ResultMessagingController extends Controller
                 'reg_users.user_id as user_id'
             );
         $student_reg = $student_reg->get();
-        // return $student_reg;
-        // $student_reg = $student_reg->paginate(20);
 
-        // $count = 0;
         foreach ($student_reg as $key => $stu) {
             $existing_reg = ResultMessaging::where([
                 'student_reg_id' => $stu->reg_id,
-                'type' => 'email'
+                'type' => 'email',
+                'sub_school_id' => $this->subschid
             ])->first();
             if (is_null($existing_reg)) {
-                $insertStudentForemail =  ResultMessaging::updateOrCreate(
+                ResultMessaging::create(
                     [
                         'student_reg_id' => $stu->reg_id,
-                        'type' => 'email'
-                    ],
-                    [
                         'type' => 'email',
-                        'student_reg_id' => $stu->reg_id,
+                        'session_term_id' =>  $sessTermId,
                         'parent_email' => $stu->parent_email,
                         'status' => 'pending',
-                        'session_term_id' =>  $sessTermId,
                         'sub_school_id' => $this->subschid
                     ]
                 );
+            } else {
+                $existing_reg->parent_email = $stu->parent_email;
+                $existing_reg->save();
             }
         }
         return true;
@@ -432,12 +434,15 @@ class ResultMessagingController extends Controller
             $school_info = [];
             $sub_school = SubSchool::where('id', $this->subschid)->first();
             $school_info['name'] = $sub_school->sub_sch_name;
+            $school_info['sch_title'] = $sub_school->sub_sch_title;
+            $school_info['sub_sch_email'] = $sub_school->sub_sch_email;
+
             $school_info['url'] = "https://" . tenant('id') . ".edutams.net";
 
             foreach ($parent_details as $key => $value) {
                 if (!is_null($value['res_email'])) {
                     $value['result_url'] = env('APP_URL') . '/verifyresult/' . tenant('id') . '/' . $value['reg_id'];
-                    Mail::to($value['res_email'])->send(new sendResultByMail($value, $school_info));
+                    Mail::to($value['res_email'])->queue(new sendResultByMail($value, $school_info));
 
                     $email_update_status = ResultMessaging::where(['student_reg_id' => $value['reg_id'], 'id' => $value['res_msg_id']])->update(['status' => 'sent']);
                 }
@@ -461,6 +466,7 @@ class ResultMessagingController extends Controller
             return true;
         }
     }
+
     public function fetch_email_analytics(Request $request)
     {
 
@@ -490,5 +496,214 @@ class ResultMessagingController extends Controller
             ],
             200
         );
+    }
+
+    public function fetch_whatsapp_populate(Request $request)
+    {
+        $classDescId = $request->filter['classDescId'];
+        $sessTermId = $request->filter['sessTermId'];
+        $progId = $request->filter['progId'];
+
+        $student_reg = StudentRegistration::with('users')
+            ->join('users as reg_users', 'student_registrations.user_id', '=', 'reg_users.id')
+            ->leftJoin('guardian_wards', 'student_registrations.user_id', '=', 'guardian_wards.ward_user_id')
+            ->leftJoin('users', 'guardian_wards.guardian_user_id', '=', 'users.id')
+            ->leftJoin('result_messagings as result_message', 'student_registrations.id', '=', 'result_message.student_reg_id')
+            ->where([
+                'student_registrations.session_term_id' => $sessTermId,
+                'programme_id' => $progId,
+                'class_description_id' => $classDescId
+            ])
+            ->select(
+                'result_message.id as res_msg_id',
+                'result_message.parent_whatsapp_phone_number as res_whatsapp_phone_number ',
+                'student_registrations.id as reg_id',
+                'users.phone as parent_whatsapp_phone_number',
+                'reg_users.fname as fname',
+                'reg_users.lname as lname',
+                'reg_users.mname as mname',
+                'reg_users.user_id as user_id'
+            );
+
+        $student_reg = $student_reg->get();
+
+        foreach ($student_reg as $key => $stu) {
+            $existing_reg = ResultMessaging::where([
+                'student_reg_id' => $stu->reg_id,
+                'type' => 'whatsapp',
+                'sub_school_id' => $this->subschid
+            ])->first();
+            if (is_null($existing_reg)) {
+                ResultMessaging::create(
+                    [
+                        'student_reg_id' => $stu->reg_id,
+                        'type' => 'whatsapp',
+                        'session_term_id' =>  $sessTermId,
+                        'parent_whatsapp_phone_number' => $stu->parent_whatsapp_phone_number,
+                        'status' => 'pending',
+                        'sub_school_id' => $this->subschid
+                    ]
+                );
+            } else {
+                $existing_reg->parent_whatsapp_phone_number = $stu->parent_whatsapp_phone_number;
+                $existing_reg->save();
+            }
+        }
+        return true;
+    }
+
+
+    public function fetch_whatsapp(Request $request)
+    {
+        $classDescId = $request->filter['classDescId'];
+        $sessTermId = $request->filter['sessTermId'];
+        $progId = $request->filter['progId'];
+
+
+        $student_reg = StudentRegistration::without('users')
+            ->join('users as reg_users', 'student_registrations.user_id', '=', 'reg_users.id')
+            ->leftJoin('guardian_wards', 'student_registrations.user_id', '=', 'guardian_wards.ward_user_id')
+            ->leftJoin('users', 'guardian_wards.guardian_user_id', '=', 'users.id')
+            ->join('result_messagings as result_message', 'student_registrations.id', '=', 'result_message.student_reg_id')
+            ->join('session_terms as st', 'st.id', 'student_registrations.session_term_id')
+            ->join('sessions as s', 's.id', 'st.session_id')
+            ->join('terms as term', 'term.id', 'st.term_id')
+            ->where([
+                'result_message.session_term_id' => $sessTermId,
+                'programme_id' => $progId,
+                'class_description_id' => $classDescId,
+                'type' => 'whatsapp'
+            ])
+            ->select(
+                'result_message.id as res_msg_id',
+                'result_message.status as res_msg_status',
+                'result_message.parent_whatsapp_phone_number as res_whatsapp_phone_number',
+                'student_registrations.id as reg_id',
+                'reg_users.fname as fname',
+                'reg_users.lname as lname',
+                'reg_users.mname as mname',
+                'reg_users.user_id as user_id',
+                'reg_users.id as userid',
+                'term.term_name',
+                's.sesname'
+            );
+        $data =  $student_reg->get();
+
+        $search = $request->filter['search'];
+        if (!empty($search)) {
+            $data = $data->filter(function ($item) use ($search) {
+                return stripos($item->fname, $search) !== false ||
+                    stripos($item->lname, $search) !== false ||
+                    stripos($item->mname, $search) !== false ||
+                    stripos($item->user_id, $search) !== false;
+            });
+        }
+
+        return response()->json(['data' => $data, 'message' => 'fetch record successfully'], 200);
+    }
+
+
+    public function editPhone_whatsapp(Request $request)
+    {
+        $update = ResultMessaging::where('id', $request->id)->update([
+            'parent_whatsapp_phone_number' => $request->phone
+        ]);
+        return $update;
+    }
+    
+    public function fetch_whatsapp_analytic(Request $request)
+    {
+
+
+        $ses_term = getActiveTerm($this->subschid);
+
+        $total_result_whatsapp = ResultMessaging::where([
+            'type' => 'whatsapp',
+            'status' => 'sent',
+            'sub_school_id' => $this->subschid
+        ])->count();
+
+
+        $total_active_sess_term_result_whatsapp = ResultMessaging::where([
+            'session_term_id' => $ses_term->id,
+            'type' => 'whatsapp',
+            'status' => 'sent',
+            'sub_school_id' => $this->subschid
+        ])->count();
+
+
+
+
+        return response()->json(
+            [
+                'total_active_sess_term_result_whatsapp' => $total_active_sess_term_result_whatsapp,
+                'total_result_whatsapp' => $total_result_whatsapp,
+                'message' => 'fetch analytic successfully'
+            ],
+            200
+        );
+    }
+
+    public function delete_whatsapp(Request $request)
+    {
+        $record = ResultMessaging::where(['id' => $request->id, 'student_reg_id' => $request->reg_id])->delete();
+        if ($record) {
+            return true;
+        }
+    }
+
+
+    public function send_result_by_whatsapp(Request $request)
+    {
+        try {
+            $parentWhatsapp = $request->all();
+            $school_info = [];
+            $sub_school = SubSchool::where('id', $this->subschid)->first();
+            $school_info['name'] = $sub_school->sub_sch_name;
+            $school_info['sch_title'] = $sub_school->sub_sch_title;
+            $school_info['sub_sch_phone'] = $sub_school->sub_sch_phone;
+
+            $school_info['url'] = "https://" . tenant('id') . ".edutams.net";
+
+            foreach ($parentWhatsapp as $key => $value) {
+                if (!is_null($value['res_whatsapp_phone_number'])) {
+                    // Compose the dynamic data for the WhatsApp message
+                    $parentWhat = [
+                        'fname' => $value['fname'],
+                        'lname' => $value['lname'],
+                        'term_name' => $value['term_name'],
+                        'sesname' => $value['sesname'],
+                        'result_url' => env('APP_URL') . '/verifyresult/' . tenant('id') . '/' . $value['reg_id'],
+                    ];
+
+                    $schoolInfo = [
+                        'name' => $school_info['name'],
+                        'url' => $school_info['url'],
+                    ];
+
+                    // Render the Blade file with dynamic data
+                    $htmlMessage = view('messaging.whatsapp_message')
+                        ->with('parentWhat', $parentWhat)
+                        ->with('schoolInfo', $schoolInfo)
+                        ->render();
+
+                    // Specify recipient WhatsApp number
+                    $phoneNumber = $value['res_whatsapp_phone_number'];
+
+                    $to = '+234' . substr($phoneNumber, 1);
+
+
+                    // Send the HTML message via Twilio
+                    $this->twilio->sendWhatsAppMessage($to, $htmlMessage);
+
+                    // Update WhatsApp message status
+                    ResultMessaging::where(['student_reg_id' => $value['reg_id'], 'id' => $value['res_msg_id']])->update(['status' => 'sent']);
+                }
+            }
+
+            return response()->json(['success' => true]);
+        } catch (\Exception $th) {
+            return response()->json(['error' => $th->getMessage()], 500);
+        }
     }
 }
