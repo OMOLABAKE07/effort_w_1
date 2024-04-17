@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Http;
 use Inertia\Inertia;
 
 class BursaryController extends Controller
-{
+    {
     public function bursary()
     {
         return Inertia::render('App/Bursary/Index');
@@ -82,6 +82,12 @@ class BursaryController extends Controller
     public function newPaymentList()
     {
         return Inertia::render('App/Bursary/NewPaymentList/ClassPayment');
+    }
+
+    //function to render invoice mail
+    public function invoiceMail()
+    {
+        return Inertia::render('App/Bursary/InvoiceMessage/Index');
     }
 
     //function to render debtors list page
