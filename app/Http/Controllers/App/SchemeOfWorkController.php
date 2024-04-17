@@ -11,6 +11,7 @@ use App\Tenant\SchemeofWork;
 use App\Tenant\Subject;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
+use Inertia\Inertia;
 
 class SchemeOfWorkController extends Controller
 {
@@ -93,5 +94,10 @@ class SchemeOfWorkController extends Controller
         }
       }
     }
+  }
+
+  public function Index()
+  {
+    return Inertia::render('App/SchemeOfWork/Index');
   }
 }
