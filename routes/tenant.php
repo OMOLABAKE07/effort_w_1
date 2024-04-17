@@ -527,15 +527,6 @@ Route::middleware([
                 Route::get('/payment-type', 'App\BursaryController@paymentType')->name('bursary.payment_type');
 
                 Route::post('/studentPay', 'App\BursaryReportController@studentPay')->name('bursary.student_pay');
-<<<<<<< HEAD
-
-                   // invoice
-                   Route::group(['prefix' => '/invoice'], function () {
-                    Route::get('/', 'App\BursaryController@invoiceMail')->name('bursary.invoice');
-        
-                });
-=======
->>>>>>> a2eb7f3e9bbaa8a732e99efda724b6838903eca3
             });
             // end Busary Routes
 
