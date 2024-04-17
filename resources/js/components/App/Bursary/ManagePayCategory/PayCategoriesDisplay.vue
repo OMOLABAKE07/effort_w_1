@@ -153,7 +153,7 @@
                                 <div class="col-sm-12">
                                     <div class="text-center bg-body-light py-2 mb-2">
                                         <h4>
-                                            Payment Schedule for <b>{{ selectedSesterm }} </b>
+                                            Payment Schedule for <b>{{ selectedSesterm }} ({{ this.ClassName }})</b>
                                         </h4>
                                     </div>
                                 </div>
@@ -332,6 +332,8 @@ export default {
             classes: [],
             bursaryPaymentNames: {},
             bursaryPaymentCategories: {},
+            selectedClassName: "",
+            ClassName: "",
         };
     },
 
@@ -372,8 +374,10 @@ export default {
         },
 
         fetchPayCategories(selectedSesTerm, selectedClass) {
-            this.Loading = true;
 
+            // Find the selected class object based on its ID
+            let selectedClassName = this.classes.find(cl => cl.id === this.selectedClass);
+            this.ClassName = selectedClassName.class_name;
             axios
                 .post("/bursary/generate_invoice/schedule/fetch", {
                     selectedSessterm: selectedSesTerm,
