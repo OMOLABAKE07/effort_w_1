@@ -76,62 +76,113 @@
                         <table class="table table-striped table-sm table-bordered table-hover table-responsive-sm">
                             <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
                             <thead>
-                                <tr class=text-center>
+                                <tr class="text-center">
                                     <th width="3%">#</th>
-                                    <th width="10%">Term</th>
+                                    <th width="10%">Session/Term</th>
                                     <th width="23%">Payment Items</th>
                                     <th width="15%">Amount</th>
                                     <th width="15%">Amount Paid (NGN)</th>
-                                    <!-- <th>Transaction Date</th> -->
                                     <th width="20%">Balance</th>
                                     <th width="14%">Cumulative</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr class="text-center font-weight-bolder" v-for="(trans, index) in current.transactions" :key="index">
-                                    <td>1</td>
-                                    <td class="text-left">2020/2021</td>
-                                    <td class="text-left">School Uniform</td>
-                                    <td>8000</td>
-                                    <td>8000</td>
-                                    <td>0</td>
-                                    <td>8000</td>
+                                <tr class="text-center font-weight-bolder" v-for="(trans, index) in  (current && current.session_terms)"
+                                    :key="index">
+                                    <!-- <td>
+                                        {{ trans}}
+                                    </td> -->
+                                    <td>
+                                        {{ index + 1 }}
+                                    </td>
+                                    
+
+                                    <td rowspan="3" class="text-left">
+                                        {{ trans.session.sesname  +'/'+ trans.term.term_name }}
+                                    </td>
+                                    <td>
+                                        <table style="width: 100% !important;" class="table table-striped table-bordered-none">
+                                            <tbody>
+                                                <tr v-for="(transaction, idx) in trans.transactions" :key="idx">
+                                                    <td>
+                                                        {{ transaction.name }}
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                    <td>
+                                        <table style="width: 100% !important;" class="table table-striped table-bordered-none">
+                                            <tbody>
+                                                <tr v-for="(transaction, idx) in trans.transactions" :key="idx">
+                                                    <td>
+                                                        {{ transaction.amount }}
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                    <td>
+                                        <table style="width: 100% !important;" class="table table-striped table-bordered-none">
+                                            <tbody>
+                                                <tr v-for="(transaction, idx) in trans.transactions" :key="idx">
+                                                    <td>
+                                                        {{ transaction.amount_paid }}
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                    <td>
+                                        <table style="width: 100% !important;" class="table table-striped table-bordered-none">
+                                            <tbody>
+                                                <tr v-for="(transaction, idx) in trans.transactions" :key="idx">
+                                                    <td>
+                                                        {{ transaction.amount - transaction.amount_paid }}
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </td>
+
+                                    <!-- <td class="text-left">
+                                        <table>
+                                            <td></td>
+                                            <ul>
+                                                <li v-for="(transaction, idx) in trans.transactions" :key="idx">
+                                                    {{ transaction.name }}
+                                                </li>
+                                            </ul>
+                                        </table>
+                                    </td>
+                                    <td class="text-left">
+                                        <template>
+                                            <ul>
+                                                <li v-for="(transaction, idx) in trans.transactions" :key="idx">
+                                                    {{ transaction.amount }}
+                                                </li>
+                                            </ul>
+                                        </template>
+                                    </td>
+                                    <td class="text-left">
+                                        <template>
+                                            <ul>
+                                                <li v-for="(transaction, idx) in trans.transactions" :key="idx">
+                                                    {{ transaction.amount_paid }}
+                                                </li>
+                                            </ul>
+                                        </template>
+                                    </td>
+                                    <td class="text-left">
+                                        <template>
+                                            <ul>
+                                                <li v-for="(transaction, idx) in trans.transactions" :key="idx">
+                                                    {{ transaction.amount - transaction.amount_paid }}
+                                                </li>
+                                            </ul>
+                                        </template>
+                                    </td> -->
                                 </tr>
-                                <tr class="text-center font-weight-bolder">
-                                    <td>1</td>
-                                    <td class="text-left">2021/2022</td>
-                                    <td class="text-left">School fees</td>
-                                    <td>150000</td>
-                                    <td>90000</td>
-                                    <td>40000</td>
-                                    <td>150000</td>
-                                </tr>
-                                <tr class="text-center font-weight-bolder">
-                                    <td>2</td>
-                                    <td class="text-left">2022/2023</td>
-                                    <td class="text-left">Medical</td>
-                                    <td>15000</td>
-                                    <td>15000</td>
-                                    <td>0</td>
-                                    <td>15000</td>
-                                </tr>
-                                <tr class="text-center font-weight-bolder">
-                                    <td>2</td>
-                                    <td class="text-left">2023/2024</td>
-                                    <td class="text-left">Medical</td>
-                                    <td>15000</td>
-                                    <td>15000</td>
-                                    <td>0</td>
-                                    <td>15000</td>
-                                </tr>
-                                <!-- Total Row -->
-                                <tr class="text-center font-weight-bolder">
-                                    <td colspan="3">Total</td>
-                                    <td>165000</td>
-                                    <td>24000</td>
-                                    <td>40000</td>
-                                    <td>165000</td>
-                                </tr> 
                             </tbody>
                         </table>
                     </div>
@@ -196,10 +247,26 @@ export default {
                 slidesToShow: 1,
                 dots: true,
             },
+            loading: false,
 
         }
     },
-    mounted(){
+    computed: {
+        transactions() {
+            if (!this.current || !this.current.transactions) return [];
+                const transactions = this.current.transactions.map(trans => ({
+                sesTerm: `${trans.session.sesname} ${trans.term.term_name}`,
+                paymentName: trans.bursary_schedules.paymentname.name,
+                amount: trans.bursary_schedules.amount,
+                amountPaid: trans.amount_paid,
+                balance: trans.bursary_schedules.amount - trans.amount_paid,
+                cumulative: trans.bursary_schedules.amount - trans.amount_paid // Assuming cumulative is the same as balance
+            }));
+            console.log(transactions); // Add this line to check the content of transactions
+            return transactions;
+        }
+    },
+    mounted() {
         // console.log(this.current,1223);
     }
 
@@ -208,5 +275,8 @@ export default {
 <style scoped>
 .card-header.text-center {
     text-align: center;
+}
+ul {
+    list-style-type: none;
 }
 </style>
