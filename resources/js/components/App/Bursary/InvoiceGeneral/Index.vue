@@ -1,11 +1,13 @@
 <template>
- <div>
+ <div class="container"><!--  -->
+    <div class="card">
+    <div class="card-body">
         <!-- creating page for generating invoice 04/15/2024 -->
-        <div class="card bodyColor">
+        <div class="container card bodyColor">
             <div class="container">
-                    <div class="row">
-                        <div class="col-md-2">hello</div>
-                        <div class="col-md-10">
+                    <div class="row  ">
+                        <div class="col-md-3"><h1>LOGO</h1></div>
+                        <div class="col-md-9">
 
                             <p><b><span class="potter" >THE POTTER MODEL SCHOOL</span> <br>
                             <span class="plot">Plot 5, Block Viii off conference Avenue,</span> <br>
@@ -16,7 +18,7 @@
                     </div>
                 </div>
         </div>
-        <div class="firstMargin"><h1><b>2023/2024 First Term Invoice</b></h1></div>
+        <div class="text-center mt-3"><h1><b>2023/2024 First Term Invoice</b></h1></div>
 
         <!-- learner details, info and invoice number -->
         <div class="container">
@@ -125,18 +127,7 @@
       <td></td>
       <td>20,000</td>
     </tr>
-    <tr>
-      <td></td>
-      <td></td>
-      <td><b>Arrears(outstanding)</b></td>
-      <td>NIL</td>
-    </tr>
-    <tr>
-      <td></td>
-      <td></td>
-      <td><b>Total(compulsory) <br> Balance due</b></td>
-      <td><b>185,000</b></td>
-    </tr>
+
     <tr>
       <td></td>
       <td></td>
@@ -144,8 +135,22 @@
       <td><b>40,000</b></td>
     </tr>
   </tbody>
+</table>
 
-
+<!-- for the second table -->
+<table class="table text-center">
+    <thead>
+        <tr>
+            <th scope="col"><b>ARREAR OUTSTANDING</b></th>
+            <th scope="col"><b>TOTAL(compulsory) <br>BALANCE DUE</b></th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><b>NIL</b></td>
+            <td><b>NIL</b></td>
+        </tr>
+    </tbody>
 </table>
 
 <!-- last card of the page -->
@@ -178,10 +183,17 @@
         </div>
        </div>
 
+    </div>
+  </div>
+  </div>
 
- </div>
+
 
 </template>
+
+
+
+
 
 <script>
 import Main from "@/AppLayouts/Wrappers/baseLayout";
@@ -276,39 +288,44 @@ export default {
 </script>
 
 <style scoped>
-.bodyColor{
-    background-color: #f2ebeb;
-    border-radius: 0% 0% 40% 0%;
+/* this will affect the first card that carry the school name and logo */
+ .bodyColor{
+    background-color: #a4acb442;
 }
 
 .potter{
-    font-size: 40px;
+    font-size: 25px;
     line-height: 1px;
+    word-spacing: 10px;
 }
 
 .plot, .gra{
     font-size: 18px;
 }
 
-.firstMargin{
-    margin-left: 12rem;
-}
-/*  */
-table, th, td {
+
+/* for the first table */
+table, thead, th, td {
   border: 2px solid black;
   border-collapse: collapse;
 }
 
 /* last card */
 .lastCard{
-    background-color: #f2ebeb;
+    background-color: #a4acb442;
 }
 
+
+/* this will affect the word or text on the left side of the table */
 .sideWord{
     font-size: 20px;
     align-content: center;
 }
 
-
+/* for the second table , and it also take effect on the first table*/
+table thead tr th{
+    border: 3px solid black;
+    border-collapse: collapse;
+}
 
 </style>

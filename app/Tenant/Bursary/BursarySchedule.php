@@ -25,7 +25,7 @@ class BursarySchedule extends Model
 
     public function sesterm()
     {
-        return $this->belongsTo(SessionTerm::class);
+        return $this->belongsTo(SessionTerm::class,'session_term_id');
     }
 
     public function paycategory()
