@@ -330,6 +330,10 @@ Route::middleware([
                 Route::get('/lesson_note_content', [LessonNoteController::class, 'Lesson_note_content'])->name('Lesson_note_content');
                 Route::get('/student_assessment', [LessonNoteController::class, 'student_assessment'])->name('student_assessment');
                 Route::get('/end_exam', [LessonNoteController::class, 'end_exam'])->name('end_exam');
+
+
+                Route::get('/student_lesson_note/lesson_note', [LessonNoteController::class, 'LessonNote'])->name('student_lesson_note.lesson_note');
+                Route::get('/student_lesson_note/weeks', [LessonNoteController::class, 'fetchWeek'])->name('student_lesson_note.weeks');
             });
             /*
             |--------------------------------------------------------------------------
