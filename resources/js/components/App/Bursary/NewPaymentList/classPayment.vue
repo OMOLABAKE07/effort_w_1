@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div class="card container-fluid">
         <!-- <div>
             <page-title :heading="heading" :subheading="subheading" :icon="icon"></page-title>
             <nav aria-label="breadcrumb">
@@ -10,15 +10,15 @@
                 </ol>
             </nav>
         </div> -->
-        <div class="card container-fluid">
+        <div>
             <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
             <div class="card-body">
                 <div class="row ">
                     <!-- Display Compulsory Fees -->
-                    <div class="col-md-4 col-sm-12 " v-if="filter.status == 'COMPULSORY'">
+                    <div class="col-md-4 col-sm-12 ">
                         <div class="title text-center d-flex align-items-left justify-content-center">
                             <i class="lnr-laptop-phone one text-warning opacity-8  small-icon"></i>
-                            <h4 class="text-success title-txt pr-5">Compulsory Fees</h4>
+                            <h5 class="text-success title-txt pr-5">Compulsory Fees</h5>
                         </div>
                         <div class="layout">
                             <div class="top">
@@ -26,9 +26,8 @@
                                     <div class="widget-chart-content text-white">
                                         <div class="widget-chart-flex justify-content-center">
                                             <div class="widget-title">
-                                                <span>Total Expected</span>
-                                                <span class="widget-numbers text-warning">{{ compulsoryTotal |
-                toCurrency }}</span>
+                                                <span>Total Expected</span> <br>
+                                                <span class="widget-numbers text-warning">{{ compulsoryTotal | toCurrency }}</span>
                                             </div>
                                         </div>
                                     </div>
@@ -54,7 +53,7 @@
                     <div class="col-md-4 col-sm-12 ">
                         <div class="title text-center d-flex align-items-center justify-content-center">
                             <i class="lnr-graduation-hat oneOpt1 text-danger"></i>
-                            <h4 class="text-success title-txt pr-5">Optional Fees</h4>
+                            <h5 class="text-success title-txt pr-5">Optional Fees</h5>
                         </div>
                         <div class="layout">
                             <div class="top">
@@ -62,7 +61,7 @@
                                     <div class="widget-chart-content text-white">
                                         <div class="widget-chart-flex justify-content-center">
                                             <div class="widget-title">
-                                                <span>Total Expected</span>
+                                                <span>Total Expected</span> <br>
                                                 <span class="widget-numbers text-warning">{{ optionalTotal | toCurrency
                                                     }}</span>
                                             </div>
@@ -89,12 +88,12 @@
                     <div class="col-md-4 col-sm-12 ">
                         <div class="title text-center d-flex align-items-center justify-content-center">
                             <i class="lnr-apartment one text-warning"></i>
-                            <h4 class="text-success title-txt2">Outstanding Fees</h4>
+                            <h5 class="text-success title-txt2">Outstanding Fees</h5>
                         </div>
                         <div class="widget-chart2 bg-vicious-stance">
                             <div class="widget-chart-content justify-content-center text-white widget-chart-flex">
                                 <div class="widget-title">
-                                    <span>Total Expected</span>
+                                    <span>Total Expected</span> <br>
                                     <div class="">
                                     <span class="widget-numbers text-warning">{{ totalOutstandingBalance | toCurrency
                                         }}</span>
@@ -105,8 +104,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="card-body mt-3">
-                    <div class=" card p-4">
+                <div class="mt-3">
+                    <div class="p-4">
                         <div class="row">
                             <div class="col-md-3 mb-3">
                                 <div class="input-group">
@@ -155,25 +154,24 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-12 col-md-3 mb-3">
-                                <div class="input-group">
-                                    <div class="input-group-prepend">
-                                        <span class="input-group-text">Payment Type</span>
-                                    </div>
-                                    <select class="form-control custom-select" v-model="filter.status">
-                                        <!-- <option value="">-- Select Payment --</option> -->
-                                        <option value="COMPULSORY"> COMPULSORY </option>
-                                        <option value="OPTIONAL"> OPTIONAL </option>
-                                    </select>
-                                </div>
-                                <has-error :form="form" field="payType"></has-error>
-                            </div>
-                            <div class="col-6 col-md-6 mb-3"
+                            <div class="col-md-3 mb-3"
                                 v-if="filter.sessionTermID && filter.classDescId && filter.progId">
                                 <button class="btn btn-alternate btn-sm" @click="newClassPayment()">
                                     <i class="fa fa-sync-alt"></i> Fetch Payment List
                                 </button>
                             </div>
+                            <!-- <div class="col-12 col-md-3 mb-3">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">Payment Type</span>
+                                    </div>
+                                    <select class="form-control custom-select" v-model="filter.status">
+                                        <option value="COMPULSORY"> COMPULSORY </option>
+                                        <option value="OPTIONAL"> OPTIONAL </option>
+                                    </select>
+                                </div>
+                                <has-error :form="form" field="payType"></has-error>
+                            </div> -->
                         </div>
                     </div>
                     <div class="card-body">
@@ -202,9 +200,11 @@
                                     <th>#</th>
                                     <th width="7%">Student Image</th>
                                     <th>Student Name</th>
-                                    <th v-if="filter.status == 'COMPULSORY'">Outstanding Fees</th>
-                                    <th v-if="filter.status == 'COMPULSORY'">Total Compulsory Bill</th>
-                                    <th v-if="filter.status == 'OPTIONAL'">Total Optional Bill</th>
+                                    <th>Outstanding</th>
+                                    <!-- <th>Outstanding Opt. Fees</th> -->
+                                    <th>Total Compulsory Bill</th>
+                                    <th>Total Optional Bill</th>
+                                    <th>Total Payable</th>
                                     <th>Total Paid</th>
                                     <th>Balance</th>
                                     <th width="8%">Action </th>
@@ -222,16 +222,16 @@
                                         <td> {{ payment.user.fname }} {{ payment.user.lname }} {{ payment.user.mname }}
                                             <br> <b class="text-muted">{{ payment.user.user_id }}</b>
                                         </td>
-                                        <td v-if="filter.status == 'COMPULSORY'">{{
-                payment.total_schedule_amount_expected - payment.total_transaction_amount }}
-                                        </td>
-                                        <td v-if="filter.status == 'COMPULSORY'">{{
-                payment.total_schedule_amount_expected }}</td>
-                                        <td v-if="filter.status == 'OPTIONAL'">{{ payment.total_schedule_amount_expected
-                                            }}</td>
+                                        <td>{{ payment.total_schedule_amount_expected - payment.total_transaction_amount }} </td>
+                                        <!-- <td>{{ payment.total_schedule_amount_expected - payment.total_transaction_amount }} </td> -->
+                                        <td>{{ payment.total_schedule_amount_expected }}</td>
+                                        <td>{{ payment.total_schedule_amount_expected }}</td>
+                                        <td>{{ payment.total_schedule_amount_expected - payment.total_transaction_amount + payment.total_transaction_amount }}</td>
                                         <td>{{ payment.total_transaction_amount }}</td>
-                                        <td>{{ payment.total_schedule_amount_expected - payment.total_transaction_amount
-                                            }}</td>
+                                        <td>{{ payment.total_schedule_amount_expected - payment.total_transaction_amount - 
+                                            payment.total_transaction_amount + payment.total_transaction_amount 
+                                            }}
+                                        </td>
                                         <td>
                                             <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
                                                 <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
@@ -241,7 +241,15 @@
                                                     <button type="button" tabindex="0" class="dropdown-item"
                                                         @click="$bvModal.show('setCurrent'); setCurrent(payment)">
                                                         <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
-                                                        <b>View Breakdown</b>
+                                                        <b>Student Ledger</b>
+                                                    </button>
+                                                    <button type="button" tabindex="0" class="dropdown-item">
+                                                        <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                                                        <b>Invoice</b>
+                                                    </button>
+                                                    <button type="button" tabindex="0" class="dropdown-item">
+                                                        <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                                                        <b>Wallet</b>
                                                     </button>
                                                 </b-dropdown>
                                             </div>
@@ -262,7 +270,7 @@
         <!-- change pay schedule modal  -->
         <b-modal id="setCurrent" size="xl" hide-footer title="Change Payment schedule">
             <!-- v-if="userHasPermission('bursary.payhistory.schedule')" -->
-            <StudentPay :my_modal="this.$bvModal" :current="current" />
+            <StudentPay :my_modal="this.$bvModal" :current="current"/>
         </b-modal>
     </div>
 </template>
@@ -599,24 +607,24 @@ export default {
 }
 
 .widget-chart2 .widget-chart-flex .widget-title {
-    font-size: 1rem !important;
+    font-size: 0.8rem !important;
 }
 
 .widget-chart2 .widget-chart-flex .widget-subtitle {
-    font-size: 1rem !important;
+    font-size: 0.8rem !important;
     line-height: 1.75;
 }
 
 .widget-chart .widget-numbers {
     font-weight: 300 !important;
-    font-size: 1.7rem !important;
+    font-size: 1.5rem !important;
     display: block;
     line-height: 0.2;
-    margin: 0.5rem auto;
+    margin: 0.2rem auto;
 }
 .widget-numbers{
     font-weight: 300 !important;
-    font-size: 1.7rem !important;
+    font-size: 1.5rem !important;
 }
 
 
@@ -659,9 +667,6 @@ export default {
     height: 25px;
     width: 25px;
 }
-
-.title-txt {
-}
 .title-txt {
     margin: 30px 60px 0 10px;
 }
@@ -673,7 +678,7 @@ export default {
 
 
 .title-txt2 {
-    margin: 30px 150px 0 10px;
+    margin: 30px 90px 0 10px;
 }
 
 .layout {
@@ -698,7 +703,7 @@ export default {
     align-items: center;
     justify-content: center;
     font-weight: 100 !important;
-    font-size: 1rem !important;
+    font-size: 1.3rem !important;
 }
 
 .card {
