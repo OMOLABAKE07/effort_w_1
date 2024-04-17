@@ -1035,7 +1035,8 @@ Route::middleware([
             |   Bursary Routes
             |----------------------------------------------------
             */
-            Route::group(['prefix' => '/bursary'], function () {
+            Route::group([
+                'prefix' => '/bursary'], function () {
                 //pay instalment route
                 Route::post('/instalment/create', 'App\Bursary\Setup\InstalmentController@createInstalment')->name('bursary.instalment.create')->middleware(['can:bursary.instalment.create']);
                 Route::get('/instalment/get', 'App\Bursary\Setup\InstalmentController@getInstalment')->name('bursary.instalment.get');
@@ -1074,13 +1075,6 @@ Route::middleware([
                 Route::get('/get/feecollect-setting', 'App\Bursary\PaySchedule@getBursaryFeeCollectSetting')->name('bursary.get.feecollect-setting');
                 Route::get('/payschedule/delete', 'App\Bursary\PaySchedule@deleteSchedule')->name('bursary.payschedule.delete');
                 Route::post('/payschedule/deactivate', 'App\Bursary\PaySchedule@deactivateSchedule')->name('bursary.payschedule.deactivate');
-<<<<<<< HEAD
-
-                Route::get('/invoice', 'App\BursaryController@school_invoice')->name('bursary.invoice');
-
-
-=======
->>>>>>> dbdfb7ca51eaea701b77ecbcbf8b44c86f6b51c8
                 //payment history route
                 Route::match(['get', 'post'], '/payment/transaction/{id}', 'App\Bursary\PayHistoryController@getPayTransaction')->name('bursary.get.paytransaction');
                 Route::get('/payment/name/get', 'App\Bursary\PayHistoryController@getPayName')->name('bursary.get.payname');
