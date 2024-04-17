@@ -75,7 +75,7 @@
                             <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
                             <thead>
                                 <tr class=text-center >
-                                    <th>Term</th>
+                                    <th>Session/Term</th>
                                     <!-- <th width="7%">Student Image</th> -->
                                     <th>Payment Items</th>
                                     <th>Amount</th>
@@ -87,21 +87,22 @@
                             </thead>
                             <tbody>
                                 <tr class="text-center font-weight-bolder" v-for="(trans, index) in (current && current.transactions)" :key="index">
-                                    <td rowspan="4" class="text-left">First Term</td>
+                                    <td rowspan="4" class="text-left">2020/2021 - First Term</td>
                                     <td class="text-left">{{ trans && trans.bursary_schedules && trans.bursary_schedules.paymentname && trans.bursary_schedules.paymentname.name }}</td>
                                     <td>{{ trans && trans.bursary_schedules  && trans.bursary_schedules.amount }}</td>
                                     <td>{{ trans && trans.amount_paid }}</td>
                                     <!-- <td>{{ trans && trans.trans_date }}</td> -->
                                     <td>{{trans && trans.bursary_schedules.amount - trans.amount_paid  }}</td>
-                                    <td></td>
+                                    <td>100,000</td>
                                 </tr>
                                 <tr class="text-center font-weight-bolder" >
+                                    <td rowspan="3" class="text-left">2020/2021 - First Term</td>
                                     <td class="text-left">Terminal Examinations</td>
                                     <td>50,000</td>
                                     <td>25,000</td>
                                     <!-- <td>{{ trans && trans.trans_date }}</td> -->
                                     <td>25,000</td>
-                                    <td></td>
+                                    <td>100,000</td>
                                 </tr>
                                 <tr class="text-center font-weight-bolder" >
                                     <td class="text-left">Medicals</td>
@@ -109,7 +110,7 @@
                                     <td>25,000</td>
                                     <!-- <td>{{ trans && trans.trans_date }}</td> -->
                                     <td>25,000</td>
-                                    <td></td>
+                                    <td>100,000</td>
                                 </tr>
                                 <tr class="text-center font-weight-bolder" >
                                     <td class="text-left">Peep & Utility</td>
@@ -117,11 +118,11 @@
                                     <td>25,000</td>
                                     <!-- <td>{{ trans && trans.trans_date }}</td> -->
                                     <td>25,000</td>
-                                    <td></td>
+                                    <td>100,000</td>
                                 </tr>
                                 
                                 <tr class="text-center font-weight-bolder" v-for="(trans, index) in (current && current.transactions)" :key="index">
-                                    <td rowspan="4" class="text-left">Second Term</td>
+                                    <td rowspan="4" class="text-left">2020/2021 - Second Term</td>
                                     <td class="text-left">{{ trans && trans.bursary_schedules && trans.bursary_schedules.paymentname && trans.bursary_schedules.paymentname.name }}</td>
                                     <td>{{ trans && trans.bursary_schedules  && trans.bursary_schedules.amount }}</td>
                                     <td>{{ trans && trans.amount_paid }}</td>
@@ -130,12 +131,13 @@
                                     <td></td>
                                 </tr>
                                 <tr class="text-center font-weight-bolder" >
+                                    <td rowspan="3" class="text-left">2020/2021 - Second Term</td>
                                     <td class="text-left">Terminal Examinations</td>
                                     <td>50,000</td>
                                     <td>25,000</td>
                                     <!-- <td>{{ trans && trans.trans_date }}</td> -->
                                     <td>25,000</td>
-                                    <td></td>
+                                    <td>100,000</td>
                                 </tr>
                                 <tr class="text-center font-weight-bolder" >
                                     <td class="text-left">Medicals</td>
@@ -143,7 +145,7 @@
                                     <td>25,000</td>
                                     <!-- <td>{{ trans && trans.trans_date }}</td> -->
                                     <td>25,000</td>
-                                    <td></td>
+                                    <td>100,000</td>
                                 </tr>
                                 <tr class="text-center font-weight-bolder" >
                                     <td class="text-left">Peep & Utility</td>
@@ -151,11 +153,11 @@
                                     <td>25,000</td>
                                     <!-- <td>{{ trans && trans.trans_date }}</td> -->
                                     <td>25,000</td>
-                                    <td></td>
+                                    <td>100,000</td>
                                 </tr>
                                 
                                 <tr class="text-center font-weight-bolder" v-for="(trans, index) in (current && current.transactions)" :key="index">
-                                    <td rowspan="4" class="text-left">Third Term</td>
+                                    <td rowspan="4" class="text-left">2020/2021 - Third Term</td>
                                     <td class="text-left">{{ trans && trans.bursary_schedules && trans.bursary_schedules.paymentname && trans.bursary_schedules.paymentname.name }}</td>
                                     <td>{{ trans && trans.bursary_schedules  && trans.bursary_schedules.amount }}</td>
                                     <td>{{ trans && trans.amount_paid }}</td>
@@ -164,6 +166,7 @@
                                     <td></td>
                                 </tr>
                                 <tr class="text-center font-weight-bolder" >
+                                    <td rowspan="3" class="text-left">2020/2021 - Third Term</td>
                                     <td class="text-left">Terminal Examinations</td>
                                     <td>50,000</td>
                                     <td>25,000</td>
@@ -177,7 +180,7 @@
                                     <td>25,000</td>
                                     <!-- <td>{{ trans && trans.trans_date }}</td> -->
                                     <td>25,000</td>
-                                    <td></td>
+                                    <td>100,000</td>
                                 </tr>
                                 <tr class="text-center font-weight-bolder" >
                                     <td class="text-left">Peep & Utility</td>
@@ -185,7 +188,7 @@
                                     <td>25,000</td>
                                     <!-- <td>{{ trans && trans.trans_date }}</td> -->
                                     <td>25,000</td>
-                                    <td></td>
+                                    <td>100,000</td>
                                 </tr>
                                 <tr  class="text-center font-weight-bolder">
                                     <td></td>
@@ -193,7 +196,7 @@
                                     <td>5,750,000</td>
                                     <td>4,800,000</td>
                                     <td>950,000</td>
-                                    <td></td>
+                                    <td>24,550,000</td>
                                 </tr>
                                
                               
