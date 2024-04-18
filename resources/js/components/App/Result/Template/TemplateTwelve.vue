@@ -259,8 +259,8 @@
                                         <td>
                                             <div>
                                                 <p class="font-weight-bold">No. of times school opened: {{ current.days == null ? 0 : current.days+' times'}} </p>
-                                                <p class="font-weight-bold">Total number of times present: {{ days_present == 0 ? 0 : current.days && (Number(days_present) > Number(current.days)) ? current.days : days_present+' times'}} </p>
-                                                <p class="font-weight-bold">Total number of times absent: {{ (current.days == null ? 0 : current.days) - (days_present == 0 ? 0 : current.days && (Number(days_present) > Number(current.days)) ? current.days : days_present)+' times'}} </p>
+                                                <p class="font-weight-bold">Total number of times present: {{ (days_present == 0) ? 0 : ((current.days > 0)  && (days_present > current.days)) ? current.days+' times' : days_present+' times'}} </p>
+                                                <p class="font-weight-bold">Total number of times absent: {{ (current.days == null ? 0 : current.days) - (days_present == 0 ? 0 : current.days && (days_present > current.days) ? current.days : days_present)+' times'}} </p>
                                             </div>
                                         </td>
                                     </tr>
@@ -573,8 +573,8 @@ export default {
             await axios.post(url, {registration_id: this.registration_id})
                 .then((res) => {
                     if(res.data.status){
-                        this.days_present = res.data.days_present;
-                        this.current.days = res.data.days_opened;
+                        this.days_present = Number(res.data.days_present);
+                        this.current.days = Number(res.data.days_opened);
                         this.result_data = res.data.reportsheet;
                         this.user = res.data.reportsheet.users;
                         this.report = res.data.reportsheet.subjects
