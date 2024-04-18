@@ -327,7 +327,6 @@ class SmsController extends Controller
     //  function to create transaction for SMS purchase
     public function create_transaction(Request $request)
     {
-        return $request->all();
         //function to get random string
         $random = Str::random(11);
         $amount = $request->amount;
