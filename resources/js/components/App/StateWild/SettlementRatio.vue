@@ -15,7 +15,7 @@
         </div> -->
         <div class="card-body">
             <!-- <DoughNut :labels="this.doughNutPrimary.labels" :datasets="this.doughNutPrimary.datasets" :key="chatComponentKey"/> -->
-            <BarChat  :chartdata="chartdata"  :options="chatoptions"/>
+            <BarChat height="170" :chartdata="chartdata"  :options="chatoptions"/>
         </div>
     </div>
   </div>
@@ -94,7 +94,7 @@ export default {
         maintainAspectRatio: true,
     },
     chartdata: {
-        labels: ['UBA', 'WEMA', 'FCMB', 'ECO'],
+        labels: ['UBA', 'FCMB', 'GTBANK', 'EcoBANK', 'First Bank', 'Union Bank', 'ZenithBank'],
         datasets: [
           {
             label: "Settlements",
@@ -104,7 +104,7 @@ export default {
             hoverBackgroundColor: "rgba(238, 152, 46, 0.8)",
             hoverBorderColor: "rgba(180, 117, 40, 0.8)",
             borderCapStyle: "round",
-            data: [50000, 75000, 100000, 20000],
+            data: [200, 1000, 800, 900, 100, 500, 190],
           },
         ],
       },
@@ -134,17 +134,17 @@ export default {
     //       this.chartdata.labels = res.data.label;
     //       this.chartdata.datasets[0].label = "Students";
     //       this.chartdata.datasets[0].data = res.data.total;
-          
+
     //     })
     //     .catch((err) => {
-          
+
     //     })
     //     .finally(() => {
     //       this.loading = false;
     //       this.chatComponentKey += 1;
     //     });
     // },
-    
+
   },
   mounted() {
     // this.getClassStudentRatio();
