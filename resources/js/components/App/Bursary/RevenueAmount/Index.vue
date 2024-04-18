@@ -22,6 +22,7 @@
                 <div class="col-md-8 ">
                             <div class="col-12 col-md-5 mb-3 btn-actions-pane-right mr-0 pr-0">
                                 <div class="input-group">
+                                    
                                     <div class="input-group-prepend">
                                         <span class="input-group-text">Duration</span>
                                     </div>
