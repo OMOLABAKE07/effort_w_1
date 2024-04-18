@@ -14,6 +14,7 @@ use App\Tenant\Staff;
 use App\Tenant\Student;
 use App\Tenant\SubSchool;
 use App\Tenant\User;
+use App\WhatsappPricing;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -235,7 +236,7 @@ class SmsController extends Controller
                     ]);
                 $api_response = json_decode($response);
 
-                if($api_response && $api_response->data->status == 'success') {
+                if ($api_response && $api_response->data->status == 'success') {
                     $new_unit = $existing_unit - $used_unit;
                     if ($new_unit < 0) {
                         $new_unit = 0;
@@ -308,6 +309,14 @@ class SmsController extends Controller
         return $pricing;
     }
 
+    // function to get sms pricing
+    public function get_whatapp_pricing()
+    {
+        $pricing =  WhatsappPricing::all();
+        return $pricing;
+    }
+
+
     //  function to get sms subscription for the subschool
     public function get_sms_subscription()
     {
@@ -318,6 +327,7 @@ class SmsController extends Controller
     //  function to create transaction for SMS purchase
     public function create_transaction(Request $request)
     {
+        return $request->all();
         //function to get random string
         $random = Str::random(11);
         $amount = $request->amount;
@@ -409,7 +419,7 @@ class SmsController extends Controller
         // $tenant = Tenant::all(); //get all schools under that agent
         $count = Tenant::count(); ///total number of agent school
 
-        Tenant::chunk(500, function($tenant) {
+        Tenant::chunk(500, function ($tenant) {
             foreach ($tenant as $key => $t) { ///loop through all the schoools
                 $tent = Tenant::find($t->id); // for each of the schoool create a new initialisation
                 tenancy()->initialize($tent); //set the database configuration to the initialized schoool

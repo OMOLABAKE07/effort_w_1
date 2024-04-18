@@ -67,6 +67,8 @@ class AppServiceProvider extends ServiceProvider
                 'bece_result_pay' => env('BECE_RESULT_PAY_AMOUNT'),
                 'subscription_charge' => config('subscriptioncharges.amount'),
                 'lang' => 'eng',
+                'WHATSAPP_UNIT_PRICE' => env('WHATSAPP_UNIT_PRICE'),
+                'SMS_UNIT_PRICE' => env('SMS_UNIT_PRICE'),
             ],
 
             // Lazily
@@ -99,10 +101,10 @@ class AppServiceProvider extends ServiceProvider
             'tenant' => function () {
                 // return tenant();
                 return Tenant::where('id', tenant('id'))
-                        ->with('domains')
-                        ->with(['agent' => function($q)  {
-                            $q->without('tenants');
-                        }])->first();
+                    ->with('domains')
+                    ->with(['agent' => function ($q) {
+                        $q->without('tenants');
+                    }])->first();
             },
             'gateway' => function () {
                 return TenantGateway::where('tenant_id', tenant('id'))->with('gateway')->first();
@@ -127,7 +129,7 @@ class AppServiceProvider extends ServiceProvider
     {
 
         $this->app->bind(LengthAwarePaginator::class, function ($app, $values) {
-            return new class (...array_values($values)) extends LengthAwarePaginator
+            return new class(...array_values($values)) extends LengthAwarePaginator
             {
                 public function only(...$attributes)
                 {
