@@ -1143,11 +1143,6 @@ Route::middleware([
                 //wallet route
                 Route::get('/wallet', 'App\Bursary\WalletController@index')->name('bursary.wallet.all');
                 Route::post('/myward/login_as/{id}', 'App\Bursary\WalletController@loginAs')->name('bursary.wallet.login-as');
-<<<<<<< HEAD
-                 
-           
-           
-=======
 
                 Route::group(['prefix' => '/generate_invoice'], function () {
                     Route::group(['prefix' => '/schedule'], function () {
@@ -1158,7 +1153,6 @@ Route::middleware([
 
                     });
                 });
->>>>>>> a2eb7f3e9bbaa8a732e99efda724b6838903eca3
             });
             //bursary module
             Route::get('/instalment/manage_status', 'App\Bursary\Setup\InstalmentController@manage_status')->name('instal.manage_status')->middleware(['can:bursary.instalment.status']);
