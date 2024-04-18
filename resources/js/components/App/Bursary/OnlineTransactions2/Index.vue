@@ -14,7 +14,7 @@
                         :placement="'right'"
                         title="Payment Schedule"
                         triggers="hover focus"
-                        :content="'Allows you to check all settlements made'">
+                        :content="'Allows you to check all Revenue made'">
               </b-popover>
             </div>
           </div>
@@ -31,7 +31,7 @@
                   box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);">
                   <div style="font-weight: 700; font-size: 12px;"><i>Today:</i></div>
                   <div  style="color: rgba(75, 79, 179, 0.8); font-weight: 700; font-size: 21px;">
-                    N 600, 000
+                    N 120, 000
                   </div>
                 </div>
                 <div class="mb-4 p-2" 
@@ -40,7 +40,7 @@
                   box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);">
                   <div style="font-weight: 700; font-size: 12px;"><i>This Week:</i></div>
                   <div  style="color: rgba(75, 79, 179, 0.8); font-weight: 700; font-size: 21px;">
-                    N 600, 000
+                    N 570, 000
                   </div>
                 </div>
                 <div class="mb-4 p-2" 
@@ -49,7 +49,7 @@
                   box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);">
                   <div style="font-weight: 700; font-size: 12px;"><i>This Month:</i></div>
                   <div  style="color: rgba(75, 79, 179, 0.8); font-weight: 700; font-size: 21px;">
-                    N 600, 000
+                    N 3,902, 000
                   </div>
                 </div>
                 <div class=" p-2" 
@@ -58,7 +58,7 @@
                   box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);">
                   <div style="font-weight: 700; font-size: 12px;"><i>This Year:</i></div>
                   <div  style="color: rgba(75, 79, 179, 0.8); font-weight: 700; font-size: 21px;">
-                    N 600, 000
+                    N 120, 080,000
                   </div>
                 </div>
               </div>

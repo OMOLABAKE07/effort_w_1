@@ -134,6 +134,12 @@ class BursaryController extends Controller
         return Inertia::render('App/Bursary/CashPay/Index');
     }
 
+     //function to render revenue amount page
+    public function RevenueAmount()
+    {
+        return Inertia::render('App/Bursary/RevenueAmount/Index');
+    }
+
     public function paymentType(Request $request){
         $paymentType = BursaryPaymentName::where([
             ['status', 'active']
@@ -211,17 +217,11 @@ class BursaryController extends Controller
             ->join('users', 'bursary_payment_transactions.user_id', '=', 'users.id')
             ->where([
                 'bursary_schedules.sub_school_id' => $subschool_id,
-<<<<<<< HEAD
                 'cd.id' => $classDescID,
                 // 'bursary_payment_transactions.session_term_id' => $ses_term
             ])   
             // 'bursary_payment_transactions.session_term_id' => $ses_term,
 
-=======
-                'bursary_payment_transactions.session_term_id' => $ses_term,
-                'cd.id' => $classDescID
-            ])
->>>>>>> develop
             // ->select('bursary_payment_transactions.*', 'bursary_payment_transactions.status as transaction_status')
             ->where(['bursary_payment_names.pay_option' => $status])
             ->where(['bursary_payment_transactions.status' => 'APPROVED'])
@@ -252,21 +252,6 @@ class BursaryController extends Controller
                         'total_schedule_amount_expected' => 0
                     ];
 
-<<<<<<< HEAD
-=======
-                // Push transaction to the user's transactions array if it doesn't already exist
-                if (!in_array($transaction, $groupedTransactions[$userId]['transactions'], true)) {
-                    $groupedTransactions[$userId]['transactions'][] = $transaction;
-                }
-
-                // Push associated bursary_schedule to the user's bursary_schedules array if it doesn't already exist
-                if (!in_array($transaction->bursary_schedules, $groupedTransactions[$userId]['bursary_schedules'], true)) {
-                    $groupedTransactions[$userId]['bursary_schedules'][] = $transaction->bursary_schedules;
-                }
-                foreach ($groupedTransactions[$userId]['bursary_schedules'] as $schedule) {
-                    // return $schedule;
-                    $groupedTransactions[$userId]['total_schedule_amount_expected'] += $schedule->amount;
->>>>>>> develop
                 }
             
                 // Push transaction to the user's transactions array under the session term
