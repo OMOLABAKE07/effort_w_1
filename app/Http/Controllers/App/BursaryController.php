@@ -203,29 +203,20 @@ class BursaryController extends Controller
             ->sum('amount_paid');
 
             $transactions = BursaryPaymentTransaction::with(['user', 'bursary_schedules'])
-            ->join('bursary_schedules', 'bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
-
-            ->join('session_terms', function (JoinClause $join) {
-                $join->on('session_terms.id', '=', 'bursary_schedules.session_term_id')
-                ->on('session_terms.id', '=', 'bursary_payment_transactions.session_term_id');
-        })
-            ->join('sessions', 'sessions.id', '=', 'session_terms.session_id')
-            ->join('terms', 'terms.id', '=', 'session_terms.term_id')
-            ->join('bursary_payment_names', 'bursary_payment_names.id', '=', 'bursary_schedules.bursary_payment_name_id')
-            ->join('program_class', 'program_class.class_id', '=', 'bursary_schedules.class_id')
-            ->join('class_descriptions as cd', 'cd.class_id', '=', 'program_class.class_id')
-            ->join('users', 'bursary_payment_transactions.user_id', '=', 'users.id')
-            ->where([
-                'bursary_schedules.sub_school_id' => $subschool_id,
-                'cd.id' => $classDescID,
-                // 'bursary_payment_transactions.session_term_id' => $ses_term
-            ])   
-            // 'bursary_payment_transactions.session_term_id' => $ses_term,
-
-            // ->select('bursary_payment_transactions.*', 'bursary_payment_transactions.status as transaction_status')
-            ->where(['bursary_payment_names.pay_option' => $status])
-            ->where(['bursary_payment_transactions.status' => 'APPROVED'])
-            ->paginate(10);
+        ->join('bursary_schedules', 'bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
+        ->join('session_terms', 'session_terms.id', '=', 'bursary_payment_transactions.session_term_id')
+        ->join('sessions', 'sessions.id', '=', 'session_terms.session_id')
+        ->join('terms', 'terms.id', '=', 'session_terms.term_id')
+        ->join('bursary_payment_names', 'bursary_payment_names.id', '=', 'bursary_schedules.bursary_payment_name_id')
+        ->join('program_class', 'program_class.class_id', '=', 'bursary_schedules.class_id')
+        ->join('class_descriptions as cd', 'cd.class_id', '=', 'program_class.class_id')
+        ->join('users', 'bursary_payment_transactions.user_id', '=', 'users.id')
+        ->where([
+            'bursary_schedules.sub_school_id' => $subschool_id,
+            'cd.id' => $classDescID,
+            'bursary_payment_transactions.status' => 'APPROVED'
+        ])
+        ->paginate(10);
 
             $groupedTransactions = [];
             $index = 0;
@@ -239,7 +230,6 @@ class BursaryController extends Controller
                         'total_schedule_amount_expected' => 0
                     ];
                 }
-            
                 $sessionTermId = $transaction->bursary_schedules->session_term_id;
             
                 if (!isset($groupedTransactions[$userId]['session_terms'][$sessionTermId])) {
@@ -253,6 +243,7 @@ class BursaryController extends Controller
                     ];
 
                 }
+                // return $groupedTransactions;
             
                 // Push transaction to the user's transactions array under the session term
                 $groupedTransactions[$userId]['session_terms'][$sessionTermId]['transactions'][] = $transaction;

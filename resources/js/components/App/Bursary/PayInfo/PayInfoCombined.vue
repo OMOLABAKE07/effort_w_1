@@ -153,9 +153,14 @@
             v-if="optionalSchedule.length > 0 || compulsorySchedule.length > 0">
             <center class="pt-4 pb-4">
               <h5>Total Payable Amount (NGN)<b> {{ totalAmount }} </b></h5>
-              <button class="btn btn-primary btn-lg mt-2" @click="payNow(payChannel)">
-                <h4>PAY NOW</h4>
-              </button>
+              <div>
+                <button class="btn btn-alternate btn-lg mt-2 mr-2">
+                  <h4>UPDATE INVOICE</h4>
+                </button>
+                <button class="btn btn-primary btn-lg mt-2" @click="payNow(payChannel)">
+                  <h4>PAY NOW</h4>
+                </button>
+              </div>
             </center>
           </div>
         </div>
