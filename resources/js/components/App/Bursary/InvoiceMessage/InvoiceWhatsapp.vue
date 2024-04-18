@@ -26,7 +26,7 @@
                <div class="widget-subheading px-auto">
                       <h6 class="text-secondary">
                         <strong
-                          >Total sent Invoice </strong> <br>
+                          >Total Sent Invoice </strong> <br>
                           (Active Term)
                           <h1>97</h1>
                       </h6>
