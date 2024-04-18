@@ -1128,6 +1128,15 @@ Route::middleware([
                 //wallet route
                 Route::get('/wallet', 'App\Bursary\WalletController@index')->name('bursary.wallet.all');
                 Route::post('/myward/login_as/{id}', 'App\Bursary\WalletController@loginAs')->name('bursary.wallet.login-as');
+          
+
+
+                // settlement Reconciliation route
+                Route::group(['prefix' => '/settlement'], function (){
+                    Route::get('/settlementReconciliation', 'App\BursaryController@SettlementReconciliation')->name('bursary.settlementReconciliation');
+                });
+                // end of settlementReconciliation
+
             });
             //bursary module
             Route::get('/instalment/manage_status', 'App\Bursary\Setup\InstalmentController@manage_status')->name('instal.manage_status')->middleware(['can:bursary.instalment.status']);

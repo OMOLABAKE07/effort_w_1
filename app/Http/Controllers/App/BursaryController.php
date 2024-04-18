@@ -127,6 +127,12 @@ class BursaryController extends Controller
         return Inertia::render('App/Bursary/CashPay/Index');
     }
 
+
+    //function to render settlement reconciliation page
+    public function SettlementReconciliation()
+    {
+        return Inertia::render('App/Bursary/SettlementReconciliation/Index');
+    }
     public function paymentType(Request $request){
         $paymentType = BursaryPaymentName::where([
             ['status', 'active']
