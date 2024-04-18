@@ -259,8 +259,8 @@
                                         <td>
                                             <div>
                                                 <p class="font-weight-bold">No. of times school opened: {{ current.days == null ? 0 : current.days+' times'}} </p>
-                                                <p class="font-weight-bold">Total number of times present: {{ days_present == 0 ? 0 : current.days && days_present > current.days ? current.days : days_present+' times'}} </p>
-                                                <p class="font-weight-bold">Total number of times absent: {{ (current.days == null ? 0 : current.days) - (days_present == 0 ? 0 : current.days && days_present > current.days ? current.days : days_present)+' times'}} </p>
+                                                <p class="font-weight-bold">Total number of times present: {{ days_present == 0 ? 0 : current.days && (Number(days_present) > Number(current.days)) ? current.days : days_present+' times'}} </p>
+                                                <p class="font-weight-bold">Total number of times absent: {{ (current.days == null ? 0 : current.days) - (days_present == 0 ? 0 : current.days && (Number(days_present) > Number(current.days)) ? current.days : days_present)+' times'}} </p>
                                             </div>
                                         </td>
                                     </tr>
