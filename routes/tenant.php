@@ -1150,10 +1150,15 @@ Route::middleware([
                         Route::post('/fetch', 'App\Bursary\BursaryInvoiceController@fetch_categories')->name('bursary.fetch_categories');
                         Route::post('/set_schedule', 'App\Bursary\BursaryInvoiceController@get_users')->name('bursary.set_schedule');
                         Route::get('/invoice', 'App\Bursary\BursaryInvoiceController@school_invoice')->name('bursary.invoice');
+<<<<<<< HEAD
                         Route::get('/settlementReconciliation', 'App\BursaryController@SettlementReconciliation')->name('bursary.settlementReconciliation');
 
                     });
                     
+=======
+
+                    });
+>>>>>>> develop
                 });
             });
             //bursary module
