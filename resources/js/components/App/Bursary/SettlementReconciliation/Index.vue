@@ -22,7 +22,7 @@
             <div class="card-body">
               <div class="row mt-3">
                 <div class="col-md-8 mb-4">
-                    <ReeconciliationGraph />
+                    <ReeconciliationGraph /> 
                 </div>
                 <div class="col-md-4 ">
                     <h3 class="mb-2 text-bolder">Settlement Reconciliation</h3>
@@ -53,15 +53,6 @@
                       N 200, 000
                     </div>
                   </div>
-                  <!-- <div class=" p-2" 
-                    style="border: 2px solid #d9d9d9; 
-                    border-radius:7px; 
-                    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);">
-                    <div style="font-weight: 700; font-size: 12px;"><i>This Year:</i></div>
-                    <div  style="color: rgba(75, 79, 179, 0.8); font-weight: 700; font-size: 21px;">
-                      N 600, 000
-                    </div>
-                  </div> -->
                 </div>
               </div>
   
@@ -208,9 +199,6 @@
   import Spinner from "vue-spinkit";
   import ReeconciliationGraph from './ReeconciliationGraph'
 
-  // import Pagination from "@/AppLayouts/Components/Pagination";
-//   import SettlementRatio from "../../StateWild/SettlementRatio";
-  
   export default {
     name: "Settlements",
     props: ["data"],
@@ -218,7 +206,6 @@
       PageTitle,
       VueElementLoading,
       Spinner,
-      // Pagination,
       ReeconciliationGraph,
     },
     layout: (h, page) => h(Main, [page]),
@@ -226,7 +213,6 @@
       return {
         loading: false,
         heading: "Settlement Reconciliation",
-        // subheading:"Manage Online Settlements",
         icon: "vsm-icon pe-7s-cash icon-gradient bg-tempting-azure",
         slickOptions2: {
           slidesToShow: 1,
@@ -244,7 +230,7 @@
   <style scoped>
     .form-control::placeholder {
     font-style: italic;
-    font-family: Arial, sans-serif; /* Change to your desired font */
+    font-family: Arial, sans-serif;
     font-size: 10px;
   }
   .settlement-input input{
@@ -257,7 +243,7 @@
     border-radius: 10px;
     height: 40px;
     font-style: italic;
-    font-family: Arial, sans-serif; /* Change to your desired font */
+    font-family: Arial, sans-serif;
     font-size: 10px;
   }
   </style>
