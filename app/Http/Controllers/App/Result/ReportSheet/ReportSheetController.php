@@ -188,7 +188,12 @@ class ReportSheetController extends Controller
         
       /***************************************** TOTAL NUMBER OF DAYS SCHOOL OPENED*********************************************/
         $total_days_school=ResumptionClosingDate::where(['session_term_id' => $registrations->session_term_id])->first();
-        $days_opened=  $total_days_school? $total_days_school->days_school_open:NULL;
+        $days_opened =  $total_days_school? $total_days_school->days_school_open : 0;
+
+        if($days_present > 0) {
+          $days_present = intval($days_present) > intval($days_opened) ? $days_opened : $days_present;
+        }
+        $days_absent = $days_opened - $days_present;
       /**************************************************************************************/
       
       //====== get the value of the current grade ====/
@@ -234,8 +239,8 @@ class ReportSheetController extends Controller
           'reportsheet' => $registrations , 'configuration' => $marks, 'grouped_subject_result' => $grp_subj['sample_array'],
           'grade' => $get_grade , 'class_population' => $class_population, 'affectives' => $affective_result , 'status' => true,
           'psychomotors' => $psychomotor_result , 'set_resumption' => $set, 'class_populationInDivision' => $class_div_population,
-          'weighted_average' => '', 'bmi_params' => $bmi, 'days_present'=>$days_present, 'days_opened' => $days_opened,
-          'nomenclature' => $nomenclature
+          'weighted_average' => '', 'bmi_params' => $bmi, 'days_present'=>$days_present, 'days_opened' => $days_opened, 
+          'nomenclature' => $nomenclature, 'days_absent' => $days_absent
       ]);
     }
 
