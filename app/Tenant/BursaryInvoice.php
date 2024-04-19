@@ -4,7 +4,7 @@ namespace App\Tenant;
 
 use Illuminate\Database\Eloquent\Model;
 
-class QuizTotalScore extends Model
+class BursaryInvoice extends Model
 {
     protected $guarded = [];
 }

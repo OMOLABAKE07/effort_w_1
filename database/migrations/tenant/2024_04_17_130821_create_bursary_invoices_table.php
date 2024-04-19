@@ -19,10 +19,10 @@ class CreateBursaryInvoicesTable extends Migration
             $table->uuid('user_id');
             $table->foreign('user_id')->references('id')->on('users');
             $table->foreignId('bursary_schedule_id')->references('id')->on('bursary_schedules');
+            $table->foreignId('session_term_id')->references('id')->on('session_terms');
             $table->string('schedule_amount');
             $table->integer('discount')->nullable();
             $table->string('discount_amount')->nullable();
-            $table->string('payable_amount');
             $table->string('paid_amount');
             $table->string('balance');
             $table->enum('status', ['pending', 'incomplete', 'complete'])->default('pending');

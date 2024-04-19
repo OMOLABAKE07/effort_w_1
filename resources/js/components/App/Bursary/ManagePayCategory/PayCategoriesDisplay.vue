@@ -1,11 +1,7 @@
 <template>
   <transition name="fade" mode="out-in">
     <div>
-      <page-title
-        :heading="heading"
-        :subheading="subheading"
-        :icon="icon"
-      ></page-title>
+      <page-title :heading="heading" :subheading="subheading" :icon="icon"></page-title>
       <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
@@ -22,33 +18,19 @@
 
       <div class="card-hover-shadow-2x mb-3 card">
         <div class="card-header-tab card-header">
-          <div
-            class="card-header-title font-size-lg text-capitalize font-weight-normal"
-          >
-            <i
-              class="header-icon pe-7s-cash icon-gradient bg-plum-plate mr-2"
-            ></i>
+          <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
+            <i class="header-icon pe-7s-cash icon-gradient bg-plum-plate mr-2"></i>
             View Payment Schedule &nbsp;
-            <b-badge href="#" variant="info" id="sche" pill
-              ><i class="fa fa-question" aria-hidden="true"></i
-            ></b-badge>
-            <b-popover
-              target="sche"
-              :placement="'right'"
-              title="Payment Schedule"
-              triggers="hover focus"
-              :content="'Here allows you to set amount for payment name in each category and also to choose installment plan for each payment name.'"
-            >
+            <b-badge href="#" variant="info" id="sche" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+            <b-popover target="sche" :placement="'right'" title="Payment Schedule" triggers="hover focus"
+              :content="'Here allows you to set amount for payment name in each category and also to choose installment plan for each payment name.'">
             </b-popover>
           </div>
         </div>
 
         <div>
           <!-- pay history -->
-          <div
-            class="main-card mb-3 card shadow"
-            v-if="userHasPermission('bursary.payschedule.view')"
-          >
+          <div class="main-card mb-3 card shadow" v-if="userHasPermission('bursary.payschedule.view')">
             <div class="row justify-content-around">
               <div class="col-sm-1 card mt-3 ml-1 widget-content">
                 <div class="widget-content-wrapper">
@@ -130,21 +112,14 @@
             </div>
 
             <div class="card-body mt-3">
-              <VueElementLoading
-                :active="Loading"
-                spinner="line-scale"
-                color="var(--primary)"
-              />
+              <VueElementLoading :active="Loading" spinner="line-scale" color="var(--primary)" />
               <div class="row">
                 <div class="col-12 col-md-5 mb-3">
                   <div class="input-group">
                     <div class="input-group-prepend">
                       <span class="input-group-text">Session Term</span>
                     </div>
-                    <select
-                      class="form-control custom-select"
-                      v-model="selectedSesTerm"
-                    >
+                    <select class="form-control custom-select" v-model="selectedSesTerm">
                       <option v-for="st in sesterm" :value="st.id" :key="st.id">
                         {{ st.session.sesname + " " + st.term.term_name }}
                       </option>
@@ -156,37 +131,24 @@
                     <div class="input-group-prepend">
                       <span class="input-group-text">Class</span>
                     </div>
-                    <select
-                      class="form-control custom-select"
-                      v-model="selectedClass"
-                    >
+                    <select class="form-control custom-select" v-model="selectedClass">
                       <option v-for="cl in classes" :key="cl.id" :value="cl.id">
                         {{ cl.class_name }}
                       </option>
                     </select>
                   </div>
                 </div>
-                <div
-                  v-if="selectedClass && selectedSesTerm"
-                  class="col-12 col-md-2 btn-large mb-3 d-flex justify-content-center"
-                >
-                  <button
-                    class="btn btn-lg btn-success"
-                    type="button"
-                    @click="fetchPayCategories(selectedSesTerm, selectedClass)"
-                  >
+                <div v-if="selectedClass && selectedSesTerm"
+                  class="col-12 col-md-2 btn-large mb-3 d-flex justify-content-center">
+                  <button class="btn btn-lg btn-success" type="button"
+                    @click="fetchPayCategories(selectedSesTerm, selectedClass)">
                     <i class="" aria-hidden="true"></i>
                     <span>Fetch</span>
                   </button>
                 </div>
               </div>
               <br />
-              <div
-                role="alert"
-                aria-live="polite"
-                aria-atomic="true"
-                class="alert alert-info"
-              >
+              <div role="alert" aria-live="polite" aria-atomic="true" class="alert alert-info">
                 <div class="col-sm-12">
                   <div class="text-center bg-body-light py-2 mb-2">
                     <h4>
@@ -198,32 +160,19 @@
 
               <div class="btn-actions-pane-right mr-2">
                 <!-- v-if="sch_length" -->
-                <button
-                  class="btn btn-lg btn-alternate float-right mb-3"
-                  type="button"
-                  @click="generateInvoice()"
-                >
-                  <i class="fa fa-sliders mr-2" aria-hidden="true"></i>
+                <button class="btn btn-lg btn-alternate float-right mb-3" type="button"
+                  @click="generateInvoice(selectedSesTerm, selectedClass)">
+                  <!-- <i class="fa fa-sliders mr-2" aria-hidden="true"></i> -->
                   <span>Generate Invoice</span>
                 </button>
               </div>
-              <VueElementLoading
-                :active="Loading"
-                spinner="line-scale"
-                color="var(--primary)"
-              />
+              <!-- <VueElementLoading :active="Loading" spinner="line-scale" color="var(--primary)" /> -->
 
-              <table
-                class="table table-lg table-striped table-bordered table-hover table-responsive-sm"
-              >
+              <table class="table table-lg table-striped table-bordered table-hover table-responsive-sm">
                 <thead>
                   <tr>
                     <th rowspan="2" width="1%">#</th>
-                    <th
-                      width="20%"
-                      rowspan="2"
-                      class="text-center align-middle"
-                    >
+                    <th width="20%" rowspan="2" class="text-center align-middle">
                       Payment Name
                     </th>
                     <th colspan="7" class="text-center">Payment Categories</th>
@@ -235,10 +184,7 @@
                       </td>
                     </template>
                   </tr>
-                  <tr
-                    v-for="(paymentName, index) in bursaryPaymentNames"
-                    :key="index"
-                  >
+                  <tr v-for="(paymentName, index) in bursaryPaymentNames" :key="index">
                     <td>{{ index + 1 }}</td>
                     <td>{{ paymentName.name }}</td>
                     <template v-for="paymentNameAmount in paymentName.category">
@@ -315,13 +261,8 @@
             <i class="fa fa-question" aria-hidden="true"></i>
           </b-badge>
         </template>
-        <b-popover
-          :target="'payname'"
-          :placement="'right'"
-          title="Create School"
-          triggers="hover focus"
-          :content="'Lorem ipsum, dolor sit amet consectetur adipisicing elit. Molestiae, esse. Minima labore doloribus quaerat aspernatur repudiandae quo laudantium veniam aperiam itaque delectus, ipsam excepturi vel saepe earum, voluptates aut error.'"
-        ></b-popover>
+        <b-popover :target="'payname'" :placement="'right'" title="Create School" triggers="hover focus"
+          :content="'Lorem ipsum, dolor sit amet consectetur adipisicing elit. Molestiae, esse. Minima labore doloribus quaerat aspernatur repudiandae quo laudantium veniam aperiam itaque delectus, ipsam excepturi vel saepe earum, voluptates aut error.'"></b-popover>
 
         <AddPayName :my_modal="this.$bvModal" />
       </b-modal>
@@ -379,17 +320,13 @@ export default {
       sesterm: [],
       selectedCat: "",
       payCategpries: [],
-      filter: {
-        selectedSesTerm: "",
-        // classDescID:"",
-        selectedSubject: "",
-        progId: "",
-      },
       selectedClass: "",
       class_descriptions: "",
       classes: [],
       bursaryPaymentNames: {},
+      bursaryPaymentArray: {},
       bursaryPaymentCategories: {},
+      categoryData: []
     };
   },
 
@@ -399,6 +336,7 @@ export default {
       axios
         .get(this.$route("bursary.get.all-ses-term"))
         .then((res) => {
+          res.data
           this.sesterm = res.data.sesterm;
           this.burActiveSesTerm = res.data.burActiveSesTerm;
           this.selectedSesTerm = res.data.burActiveSesTerm.value;
@@ -429,6 +367,28 @@ export default {
         });
     },
 
+    // fetchPayCategories(selectedSesTerm, selectedClass) {
+    //   this.Loading = true;
+
+    //   axios
+    //     .post("/bursary/generate_invoice/schedule/fetch", {
+    //       selectedSessterm: selectedSesTerm,
+    //       selectedClass: selectedClass,
+    //     })
+    //     .then((res) => {
+    //       this.bursaryPaymentNames = res.data.payment_names;
+    //       this.bursaryPaymentCategories = res.data.payment_categories;
+    //       this.bursaryPaymentNames.category =
+    //         res.data.payment_names.category.schedule_amount;
+    //       //   toastr["success"](this.getMessage("SuccessMessage"), "Success");
+    //     })
+    //     .catch((err) => {
+    //       //   this.$swal("Error", this.getMessage("failedMessage"), "error");
+    //       //   console.log(err.response.data.message);
+    //     })
+    //     .finally(() => (this.Loading = false));
+    // },
+
     fetchPayCategories(selectedSesTerm, selectedClass) {
       this.Loading = true;
 
@@ -439,9 +399,29 @@ export default {
         })
         .then((res) => {
           this.bursaryPaymentNames = res.data.payment_names;
+          this.bursaryPaymentArray = res.data.payment_names;
+
+          this.bursaryPaymentArray.forEach((paymentName) => {
+            if (paymentName.pay_option === "COMPULSORY") {
+              paymentName.category.forEach((category) => {
+                this.categoryData.push({
+                  paymentId: paymentName.id,
+                  // paymentName: paymentName.name,
+                  categoryId: category.category_id,
+                  schedule_id: category.schedule_id,
+                  scheduleAmount: category.schedule_amount,
+                });
+              });
+            }
+
+          });
+
+          // console.log(categoryData);
+
+          // this.categoryDataArray = categoryData;
+
           this.bursaryPaymentCategories = res.data.payment_categories;
-          this.bursaryPaymentNames.category =
-            res.data.payment_names.category.schedule_amount;
+          this.bursaryPaymentNames.category = res.data.payment_names.category.schedule_amount;
           //   toastr["success"](this.getMessage("SuccessMessage"), "Success");
         })
         .catch((err) => {
@@ -451,7 +431,8 @@ export default {
         .finally(() => (this.Loading = false));
     },
 
-    generateInvoice() {
+
+    generateInvoice(selectedSesTerm, selectedClass) {
       this.$swal({
         icon: "warning",
         title: "Generate Invoice",
@@ -465,18 +446,23 @@ export default {
         showLoaderOnConfirm: true,
       }).then((result) => {
         if (result.value) {
-          this.Loading = true;
+          // this.Loading = true;
+
           axios
-            .get
-            // "/learning/activate?id=" + ls.lsid + "&status=" + status
-            ()
+            .post("/bursary/generate_invoice/generate",
+              {
+                selectedSessterm: selectedSesTerm,
+                selectedClass: selectedClass,
+                categoryData: this.categoryData
+              })
+
             .then((data) => {
               toastr["success"](this.getMessage("SuccessMessage"), "Success");
               this.getLesson();
             })
             .catch((error) => {
               // this.$swal("Error", this.getMessage("failedMessage"), "error");
-              this.Loading = false;
+              // this.Loading = false;
             });
         } else {
           this.$swal("Cancelled", "Operation Cancelled", "info");
