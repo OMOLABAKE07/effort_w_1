@@ -24,8 +24,8 @@
         <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
         <div class="card-body">
           <div class="row mt-3 ">
-            <div class="col-md-7">
-              <div class="col-12 col-md-7 mb-3 btn-actions-pane-right mr-0 pr-0">
+            <div class="col-md-9">
+              <div class="col-12 col-md-5 mb-3 btn-actions-pane-right mr-0 pr-0">
                 <div class="input-group">
                   <div class="input-group-prepend">
                     <span class="input-group-text">Duration</span>
@@ -39,22 +39,22 @@
                 </div>
               </div>
 
-              <b-card title="Online Transactions" class="main-card  shadow-lg mb-2">
+              <b-card title="Online Transactions" class="main-card  shadow-md mb-2">
 
                 <ColumnExample />
               </b-card>
             </div>
 
-            <div class="col-md-5 ">
+            <div class="col-md-3 ">
               <div class="row text-center pl-5 pr-5">
-                <div class="col-md-12" style="font-weight:800;">
+                <div class="col-md-12 mb-3" style="font-weight:800;">
 
-                  <h1>Transaction Values</h1>
+                  <h4><b>Transaction Values</b></h4>
                 </div>
 
                 <div class=" col-md-12 mb-4  p-3" style="border: 2px solid #d9d9d9; 
                   border-radius:7px; 
-                  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);">
+                  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);">
                   <div style="font-weight: 700; font-size: 12px;"><i>Today:</i></div>
                   <div style="font-weight: 700; font-size: 21px;" class="text-success">
                     N 600, 000
@@ -62,7 +62,7 @@
                 </div>
                 <div class=" col-md-12 mb-4 p-4" style="border: 2px solid #d9d9d9; 
                   border-radius:7px; 
-                  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);">
+                  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);">
                   <div style="font-weight: 700; font-size: 12px;"><i>This Week:</i></div>
                   <div style="font-weight: 700; font-size: 21px;" class="text-success">
                     N 600, 000
@@ -70,7 +70,7 @@
                 </div>
                 <div class=" col-md-12 mb-4 p-4" style="border: 2px solid #d9d9d9; 
                   border-radius:7px; 
-                  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);">
+                  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);">
                   <div style="font-weight: 700; font-size: 12px;"><i>This Month:</i></div>
                   <div style="font-weight: 700; font-size: 21px;" class="text-success">
                     N 600, 000
@@ -78,7 +78,7 @@
                 </div>
                 <div class="col-md-12 p-4" style="border: 2px solid #d9d9d9; 
                   border-radius:7px; 
-                  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);">
+                  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);">
                   <div style="font-weight: 700; font-size: 12px;"><i>This Year:</i></div>
                   <div style="font-weight: 700; font-size: 21px;" class="text-success">
                     N 600, 000
@@ -91,7 +91,7 @@
 
           <div class="row mt-4 ">
             <div class="col-md-12">
-              <div class="row settlement-input mt-3">
+              <div class="row mt-3">
 
                 <div class=" col-md-4 d-flex flex-column mb-3">
                   <div style="position:absolute; top:-18px; font-weight: 700;"><i>From:</i></div>
@@ -101,12 +101,16 @@
                   <div style="position:absolute; top:-18px; font-weight: 700;"><i>To:</i></div>
                   <input type="date" class="form-control">
                 </div>
+                <div class=" col-md-2 d-flex flex-column mb-3">
+                  <!-- <div style="position:absolute; top:-18px; font-weight: 700;"></div> -->
+                  <input type="text" class="form-control" placeholder="Name or ID" />
 
-
-                <div class="col-md-2 mb-3 ">
-                  <input type="text" class="form-control" placeholder="Name or ID">
                 </div>
 
+
+                <!-- <div class="col-md-2">
+                  <input type="text" class="form-control" placeholder="Name or ID">
+                </div> -->
                 <div class="col-md-2 col-sm-12 btn-large mb-3 d-flex justify-content-center ">
                   <button class="btn btn-large btn-success " style=" font-size: 18px;">
                     Search
