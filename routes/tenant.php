@@ -724,7 +724,7 @@ Route::middleware([
                         Route::post('/email_message', 'App\Result\Upload\ResultMessagingController@email_message')->name('result.messaging.email_message');
                         Route::post('/fetch_email', 'App\Result\Upload\ResultMessagingController@fetch_email')->name('result.messaging.fetch_email');
                         Route::post('/edit_email', 'App\Result\Upload\ResultMessagingController@edit_email')->name('result.messaging.edit_email');
-                        Route::post('/delete_email','App\Result\Upload\ResultMessagingController@delete_email')->name('result.messaging.delete_email');
+                        Route::post('/delete_email', 'App\Result\Upload\ResultMessagingController@delete_email')->name('result.messaging.delete_email');
                         Route::post('/fetch_email_analytics', 'App\Result\Upload\ResultMessagingController@fetch_email_analytics')->name('result.messaging.fetch_email_analytics');
                         Route::post('/send_result_by_email', 'App\Result\Upload\ResultMessagingController@send_result_by_email')->name('result.messaging.send_result_by_email');
                     });
@@ -1146,11 +1146,10 @@ Route::middleware([
 
                 Route::group(['prefix' => '/generate_invoice'], function () {
                     Route::group(['prefix' => '/schedule'], function () {
-                        Route::get('/view', 'App\Bursary\BursaryInvoiceController@view_pay_category')->name('bursary.view_pay_categories');
-                        Route::post('/fetch', 'App\Bursary\BursaryInvoiceController@fetch_categories')->name('bursary.fetch_categories');
+                        Route::get('/view', 'App\Bursary\BursaryInvoiceController@view_pay_schedule')->name('bursary.view_pay_schedule');
+                        Route::post('/fetch', 'App\Bursary\BursaryInvoiceController@fetch_schedule')->name('bursary.fetch_schedule');
                         Route::post('/set_schedule', 'App\Bursary\BursaryInvoiceController@get_users')->name('bursary.set_schedule');
                         Route::get('/invoice', 'App\Bursary\BursaryInvoiceController@school_invoice')->name('bursary.invoice');
-
                     });
                 });
             });
