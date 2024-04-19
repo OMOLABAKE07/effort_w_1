@@ -3,11 +3,11 @@
         <div class="row">
             <div class="col-md-4"></div>
         </div>
-      <div class="card">
+     
         <div class="card-body">
         <apexchart height="350" type="bar" :options="chartOptions" :series="series"></apexchart>
-      </div>
-      </div>
+        </div>
+     
     </div>
   </template>
   
@@ -17,7 +17,7 @@
       name: 'ReconciliationGraph',
       components: {
         'apexchart': VueApexCharts,
-        "font-awesome-icon": FontAwesomeIcon,
+    
       },
       props:{
         
@@ -54,7 +54,7 @@
             },
             fill: {
               opacity: 1,
-              colors: ['#4B4FB3CC'], // Change the color of the bars here
+              colors: ['#19DB83'], // Change the color of the bars here
               // colors: ['#5A67D8'] // Change the color of the bars here
             },
             tooltip: {
