@@ -6,6 +6,7 @@ use App\Events\CreateStudentRegistration;
 use App\Tenant\Bursary\BursaryPaymentCategory;
 use App\Tenant\Attendance\Attendance;
 use App\Tenant\Attendance\AttendanceAffectivePsychomotor;
+use App\Tenant\Bursary\BursaryPaymentTransaction;
 use App\Tenant\Result\SubjectGroupResult;
 use Illuminate\Database\Eloquent\Model;
 
@@ -80,6 +81,11 @@ class StudentRegistration extends Model
     {
         return $this->belongsTo(User::class, 'user_id', 'id');
     }
+
+    // public function transactions()
+    // {
+    //     return $this->hasMany(BursaryPaymentTransaction::class, 'user_id', 'user_id');
+    // }
 
     public function attendanceAffectivePsychomotor()
     {

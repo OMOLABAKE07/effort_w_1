@@ -78,30 +78,31 @@
                             <thead>
                                 <tr class="text-center">
                                     <th width="3%">#</th>
-                                    <th width="10%">Session/Term</th>
-                                    <th width="23%">Payment Items</th>
+                                    <th width="15%">Session/Term</th>
+                                    <th width="20%">Payment Items</th>
                                     <th width="15%">Amount</th>
-                                    <th width="15%">Amount Paid (NGN)</th>
+                                    <th width="12%">Amount Paid (NGN)</th>
                                     <th width="20%">Balance</th>
-                                    <th width="14%">Cumulative</th>
+                                    <th width="15%">Cumulative</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr class="text-center font-weight-bolder" v-for="(trans, index) in  (current && current.session_terms)"
-                                    :key="index">
+                                <tr class="text-center font-weight-bolder"
+                                    v-for="(trans, index) in  (current && current.session_terms)" :key="index">
                                     <!-- <td>
                                         {{ trans}}
                                     </td> -->
                                     <td>
                                         {{ index + 1 }}
                                     </td>
-                                    
+
 
                                     <td rowspan="3" class="text-left">
-                                        {{ trans.session.sesname  +'/'+ trans.term.term_name }}
+                                        {{ trans.session.sesname + '/' + trans.term.term_name }}
                                     </td>
                                     <td>
-                                        <table style="width: 100% !important;" class="table table-striped table-bordered-none">
+                                        <table style="width: 100% !important;"
+                                            class="table table-striped table-bordered-none">
                                             <tbody>
                                                 <tr v-for="(transaction, idx) in trans.transactions" :key="idx">
                                                     <td>
@@ -112,7 +113,8 @@
                                         </table>
                                     </td>
                                     <td>
-                                        <table style="width: 100% !important;" class="table table-striped table-bordered-none">
+                                        <table style="width: 100% !important;"
+                                            class="table table-striped table-bordered-none">
                                             <tbody>
                                                 <tr v-for="(transaction, idx) in trans.transactions" :key="idx">
                                                     <td>
@@ -123,7 +125,8 @@
                                         </table>
                                     </td>
                                     <td>
-                                        <table style="width: 100% !important;" class="table table-striped table-bordered-none">
+                                        <table style="width: 100% !important;"
+                                            class="table table-striped table-bordered-none">
                                             <tbody>
                                                 <tr v-for="(transaction, idx) in trans.transactions" :key="idx">
                                                     <td>
@@ -134,7 +137,20 @@
                                         </table>
                                     </td>
                                     <td>
-                                        <table style="width: 100% !important;" class="table table-striped table-bordered-none">
+                                        <table style="width: 100% !important;"
+                                            class="table table-striped table-bordered-none">
+                                            <tbody>
+                                                <tr v-for="(transaction, idx) in trans.transactions" :key="idx">
+                                                    <td>
+                                                        {{ transaction.amount - transaction.amount_paid }}
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                    <td>
+                                        <table style="width: 100% !important;"
+                                            class="table table-striped table-bordered-none">
                                             <tbody>
                                                 <tr v-for="(transaction, idx) in trans.transactions" :key="idx">
                                                     <td>
@@ -163,25 +179,25 @@
                                                 </li>
                                             </ul>
                                         </template>
-                                    </td>
-                                    <td class="text-left">
-                                        <template>
+</td>
+<td class="text-left">
+    <template>
                                             <ul>
                                                 <li v-for="(transaction, idx) in trans.transactions" :key="idx">
                                                     {{ transaction.amount_paid }}
                                                 </li>
                                             </ul>
                                         </template>
-                                    </td>
-                                    <td class="text-left">
-                                        <template>
+</td>
+<td class="text-left">
+    <template>
                                             <ul>
                                                 <li v-for="(transaction, idx) in trans.transactions" :key="idx">
                                                     {{ transaction.amount - transaction.amount_paid }}
                                                 </li>
                                             </ul>
                                         </template>
-                                    </td> -->
+</td> -->
                                 </tr>
                             </tbody>
                         </table>
@@ -248,13 +264,14 @@ export default {
                 dots: true,
             },
             loading: false,
+          
 
         }
     },
     computed: {
         transactions() {
             if (!this.current || !this.current.transactions) return [];
-                const transactions = this.current.transactions.map(trans => ({
+            const transactions = this.current.transactions.map(trans => ({
                 sesTerm: `${trans.session.sesname} ${trans.term.term_name}`,
                 paymentName: trans.bursary_schedules.paymentname.name,
                 amount: trans.bursary_schedules.amount,
@@ -276,6 +293,7 @@ export default {
 .card-header.text-center {
     text-align: center;
 }
+
 ul {
     list-style-type: none;
 }

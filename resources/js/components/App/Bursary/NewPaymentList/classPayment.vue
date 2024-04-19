@@ -26,8 +26,10 @@
                                     <div class="widget-chart-content text-white">
                                         <div class="widget-chart-flex justify-content-center">
                                             <div class="widget-title">
-                                                <span>Total Expected</span> <br>
-                                                <span class="widget-numbers text-warning">{{ compulsoryTotal | toCurrency }}</span>
+                                                <h6>Total Expected</h6> <br>
+                                                <div class="">
+                                                    <span class="widget-numbers text-warning">{{ compulsoryTotal | toCurrency }}</span>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -37,13 +39,15 @@
                                 <div class="left">
                                     <div class="widget-title text-center text-white">
                                         <span>Total Paid:</span> <br>
-                                        <span style="color: #6dfcb2; " class="widget-numbers">{{ compulsoryPaid | toCurrency }}</span>
+                                        <span style="color: #6dfcb2; " class="widget-numbers">{{ compulsoryPaid |
+                toCurrency }}</span>
                                     </div>
                                 </div>
                                 <div class="right">
                                     <div class="widget-title text-center text-white">
                                         <span>Balance:</span> <br>
-                                        <span class="widget-numbers" style="color: #6dfcb2;" >{{ compulsoryBalance | toCurrency }}</span>
+                                        <span class="widget-numbers" style="color: #6dfcb2;">{{ compulsoryBalance |
+                toCurrency }}</span>
                                     </div>
                                 </div>
                             </div>
@@ -60,10 +64,9 @@
                                 <div class="card widget-chart widget-chart2 bg-vicious-stance">
                                     <div class="widget-chart-content text-white">
                                         <div class="widget-chart-flex justify-content-center">
-                                            <div class="widget-title">
-                                                <span>Total Expected</span> <br>
-                                                <span class="widget-numbers text-warning">{{ optionalTotal | toCurrency
-                                                    }}</span>
+                                            <div class="widget-title text-bold">
+                                                <h6>Total Expected</h6> <br>
+                                                <span class="widget-numbers text-warning">{{ optionalTotal | toCurrency }}</span>
                                             </div>
                                         </div>
                                     </div>
@@ -73,13 +76,15 @@
                                 <div class="left">
                                     <div class="widget-title text-center text-white">
                                         <span>Total Paid:</span> <br>
-                                        <span class="widget-numbers" style="color: #6dfcb2;" >{{ optionalPaid | toCurrency }}</span>
+                                        <span class="widget-numbers" style="color: #6dfcb2;">{{ optionalPaid |
+                toCurrency }}</span>
                                     </div>
                                 </div>
                                 <div class="right">
                                     <div class="widget-title text-center text-white">
                                         <span>Balance:</span> <br>
-                                        <span class="widget-numbers" style="color: #6dfcb2;">{{ optionalBalance | toCurrency }}</span>
+                                        <span class="widget-numbers" style="color: #6dfcb2;">{{ optionalBalance |
+                toCurrency }}</span>
                                     </div>
                                 </div>
                             </div>
@@ -90,13 +95,12 @@
                             <i class="lnr-apartment one text-warning"></i>
                             <h5 class="text-success title-txt2">Outstanding Fees</h5>
                         </div>
-                        <div class="widget-chart2 bg-vicious-stance">
+                        <div class="widget-chart2 bg-vicious-stance custom-widget">
                             <div class="widget-chart-content justify-content-center text-white widget-chart-flex">
                                 <div class="widget-title">
-                                    <span>Total Expected</span> <br>
+                                    <h6>Total Expected</h6> <br>
                                     <div class="">
-                                    <span class="widget-numbers text-warning">{{ totalOutstandingBalance | toCurrency
-                                        }}</span>
+                                        <span class="widget-numbers text-warning">{{ totalOutstandingBalance | toCurrency}}</span>
                                     </div>
                                 </div>
                             </div>
@@ -160,6 +164,15 @@
                                     <i class="fa fa-sync-alt"></i> Fetch Payment List
                                 </button>
                             </div>
+                            <div class="col-md-4 mb-2">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">Search Filter</span>
+                                    </div>
+                                    <input type="text" @keyup.enter="searchData" v-model="filter.search"
+                                        class="form-control" placeholder="Name, Student ID, email or Phone Number" />
+                                </div>
+                            </div>
                             <!-- <div class="col-12 col-md-3 mb-3">
                                 <div class="input-group">
                                     <div class="input-group-prepend">
@@ -222,14 +235,17 @@
                                         <td> {{ payment.user.fname }} {{ payment.user.lname }} {{ payment.user.mname }}
                                             <br> <b class="text-muted">{{ payment.user.user_id }}</b>
                                         </td>
-                                        <td>{{ payment.total_schedule_amount_expected - payment.total_transaction_amount }} </td>
+                                        <td>{{ payment.total_schedule_amount_expected - payment.total_transaction_amount
+                                            }} </td>
                                         <!-- <td>{{ payment.total_schedule_amount_expected - payment.total_transaction_amount }} </td> -->
                                         <td>{{ payment.total_schedule_amount_expected }}</td>
                                         <td>{{ payment.total_schedule_amount_expected }}</td>
-                                        <td>{{ payment.total_schedule_amount_expected - payment.total_transaction_amount + payment.total_transaction_amount }}</td>
+                                        <td>{{ payment.total_schedule_amount_expected - payment.total_transaction_amount
+                + payment.total_transaction_amount }}</td>
                                         <td>{{ payment.total_transaction_amount }}</td>
-                                        <td>{{ payment.total_schedule_amount_expected - payment.total_transaction_amount - 
-                                            payment.total_transaction_amount + payment.total_transaction_amount 
+                                        <td>{{ payment.total_schedule_amount_expected - payment.total_transaction_amount
+                -
+                                            payment.total_transaction_amount + payment.total_transaction_amount
                                             }}
                                         </td>
                                         <td>
@@ -278,7 +294,7 @@
         <!-- change pay schedule modal  -->
         <b-modal id="setCurrent" size="xl" hide-footer title="Change Payment schedule">
             <!-- v-if="userHasPermission('bursary.payhistory.schedule')" -->
-            <StudentPay :my_modal="this.$bvModal" :current="current"/>
+            <StudentPay :my_modal="this.$bvModal" :current="current" />
         </b-modal>
     </div>
 </template>
@@ -484,6 +500,9 @@ export default {
                     this.loading = false;
                 });
         },
+        // searchData() {
+        //     this.filter.search = this.search;
+        // },
         newClassPayment(filters = null) {
             this.loading = true;
             axios
@@ -630,7 +649,8 @@ export default {
     line-height: 0.2;
     margin: 0.2rem auto;
 }
-.widget-numbers{
+
+.widget-numbers {
     font-weight: 300 !important;
     font-size: 1.5rem !important;
 }
@@ -663,6 +683,7 @@ export default {
 .oneOpt {
     margin-top: 25px;
 }
+
 .oneOpt {
     margin-top: 25px;
 }
@@ -670,11 +691,13 @@ export default {
 .oneOpt1 {
     margin-top: 25px;
 }
+
 .oneOpt1 {
     margin-top: 25px;
     height: 25px;
     width: 25px;
 }
+
 .title-txt {
     margin: 30px 60px 0 10px;
 }
@@ -697,6 +720,8 @@ export default {
 
 .top {
     flex: 1;
+    font-weight: 60 !important;
+    font-size: 1rem !important;
 }
 
 .bottom {
@@ -710,8 +735,8 @@ export default {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: 100 !important;
-    font-size: 1.3rem !important;
+    font-weight: 20 !important;
+    font-size: 1rem !important;
 }
 
 .card {
@@ -721,6 +746,22 @@ export default {
 .widget-title {
     padding: 10px 0;
     text-align: center !important;
-   
+
+}
+
+.custom-widget {
+    height: 150px; /* Set your desired height */
+}
+
+.custom-widget .widget-chart-content {
+    height: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 20px;
+}
+
+.custom-widget .widget-title {
+    text-align: center;
 }
 </style>
