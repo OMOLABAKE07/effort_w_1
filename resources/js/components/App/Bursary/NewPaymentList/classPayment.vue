@@ -28,7 +28,8 @@
                                             <div class="widget-title">
                                                 <h6>Total Expected</h6> <br>
                                                 <div class="">
-                                                    <span class="widget-numbers text-warning">{{ compulsoryTotal | toCurrency }}</span>
+                                                    <span class="widget-numbers text-warning">{{ compulsoryTotal |
+                toCurrency }}</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -66,7 +67,8 @@
                                         <div class="widget-chart-flex justify-content-center">
                                             <div class="widget-title text-bold">
                                                 <h6>Total Expected</h6> <br>
-                                                <span class="widget-numbers text-warning">{{ optionalTotal | toCurrency }}</span>
+                                                <span class="widget-numbers text-warning">{{ optionalTotal | toCurrency
+                                                    }}</span>
                                             </div>
                                         </div>
                                     </div>
@@ -100,7 +102,8 @@
                                 <div class="widget-title">
                                     <h6>Total Expected</h6> <br>
                                     <div class="">
-                                        <span class="widget-numbers text-warning">{{ totalOutstandingBalance | toCurrency}}</span>
+                                        <span class="widget-numbers text-warning">{{ totalOutstandingBalance |
+                toCurrency }}</span>
                                     </div>
                                 </div>
                             </div>
@@ -213,7 +216,7 @@
                                     <th>#</th>
                                     <th width="7%">Student Image</th>
                                     <th>Student Name</th>
-                                    <th>Outstanding</th>
+                                    <!-- <th>Outstanding</th> -->
                                     <!-- <th>Outstanding Opt. Fees</th> -->
                                     <th>Total Compulsory Bill</th>
                                     <th>Total Optional Bill</th>
@@ -235,8 +238,8 @@
                                         <td> {{ payment.user.fname }} {{ payment.user.lname }} {{ payment.user.mname }}
                                             <br> <b class="text-muted">{{ payment.user.user_id }}</b>
                                         </td>
-                                        <td>{{ payment.total_schedule_amount_expected - payment.total_transaction_amount
-                                            }} </td>
+                                        <!-- <td>{{ payment.total_schedule_amount_expected - payment.total_transaction_amount
+                                            }} </td> -->
                                         <!-- <td>{{ payment.total_schedule_amount_expected - payment.total_transaction_amount }} </td> -->
                                         <td>{{ payment.total_schedule_amount_expected }}</td>
                                         <td>{{ payment.total_schedule_amount_expected }}</td>
@@ -245,7 +248,7 @@
                                         <td>{{ payment.total_transaction_amount }}</td>
                                         <td>{{ payment.total_schedule_amount_expected - payment.total_transaction_amount
                 -
-                                            payment.total_transaction_amount + payment.total_transaction_amount
+                payment.total_transaction_amount + payment.total_transaction_amount
                                             }}
                                         </td>
                                         <td>
@@ -259,7 +262,8 @@
                                                         <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                                                         <b>Student Ledger</b>
                                                     </button>
-                                                    <button type="button" tabindex="0" class="dropdown-item">
+                                                    <button type="button" tabindex="0" class="dropdown-item"
+                                                        @click="$bvModal.show('setCurrentInvoice'); setCurrentInvoice(invoice)">
                                                         <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                                                         <b>Invoice</b>
                                                     </button>
@@ -296,6 +300,13 @@
             <!-- v-if="userHasPermission('bursary.payhistory.schedule')" -->
             <StudentPay :my_modal="this.$bvModal" :current="current" />
         </b-modal>
+
+        <!-- Modal for the Invoice General -->
+        <b-modal id="setCurrentInvoice" size="xl" hide-footer title="Invoice General">
+            <!-- Content of the Invoice General modal -->
+            <InvoiceGeneral :my_modal="$bvModal" :current="current" />
+        </b-modal>
+
     </div>
 </template>
 
@@ -312,6 +323,7 @@ import Trend from "vuetrend";
 import { library } from "@fortawesome/fontawesome-svg-core";
 import Pagination from "@/AgentLayouts/Components/Pagination.vue";
 import StudentPay from "./StudentPayment.vue";
+import InvoiceGeneral from "../InvoiceGeneral/Index.vue";
 
 import {
     faTrashAlt,
@@ -339,7 +351,8 @@ export default {
         trend: Trend,
         Spinner,
         Pagination,
-        StudentPay
+        StudentPay,
+        InvoiceGeneral
 
     },
     // layout: (h, page) => h(Main, [page]),
@@ -383,7 +396,8 @@ export default {
             payment_type: "",
             compulsory: '',
             optional: "",
-            current: {}
+            current: {},
+            invoice: null
         }
     },
     filters: {
@@ -412,6 +426,9 @@ export default {
         //set current transaction
         setCurrent(trans) {
             this.current = trans;
+        },
+        setCurrentInvoice(invoice) {
+            this.current = invoice;
         },
         getAllSesterm() {
             this.Loading = true;
@@ -750,7 +767,8 @@ export default {
 }
 
 .custom-widget {
-    height: 150px; /* Set your desired height */
+    height: 150px;
+    /* Set your desired height */
 }
 
 .custom-widget .widget-chart-content {
