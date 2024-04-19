@@ -311,11 +311,13 @@ function checkPaid($user_id, $scheduleID)
 
 function UpdateInvoicePayment($user_id, $scheduleID, $amount)
 {
-    $invoice = BursaryInvoice::where(['user_id' => $user_id, 'bur.bursary_schedule_id' => $scheduleID])->first();
-
+    $invoice = BursaryInvoice::where(['user_id' => $user_id, 'bursary_schedule_id' => $scheduleID])->first();
+    
     if($invoice) {
-        $newPaidAmount = $invoice->paid_amount + $amount;
-        $invoice->balance = $invoice->schedule_amount - $newPaidAmount ;
+        $newPaidAmount = (is_null($invoice->paid_amount) ? 0 : intval($invoice->paid_amount)) + intval($amount);
+        $invoice->paid_amount = $newPaidAmount;
+        $invoice->balance = intval($invoice->schedule_amount) - intval($newPaidAmount);
+        $invoice->status = $invoice->balance > 0 ? 'incomplete' : 'complete';
         $invoice->save();
     }
 

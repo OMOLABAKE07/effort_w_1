@@ -1091,6 +1091,8 @@ Route::middleware([
                 Route::post('/register/cashpay', 'App\Bursary\PayInfo@registerCashpay')->name('bursary.register.cashpay')->middleware(['can:bursary.paycash.admin']);
                 Route::post('/register/cashpay-gross', 'App\Bursary\PayInfo@registerCashpayBulk')->name('bursary.register.cashpay-gross')->middleware(['can:bursary.paycash.admin']);
                 Route::post('/pending/payment', 'App\Bursary\PayInfo@pendingPayment')->name('bursary.pending.payment');
+                Route::post('/remove-invoice', 'App\Bursary\PayInfo@removeInvoice')->name('bursary.remove-invoice');
+                Route::post('/optional-invoice-payment', 'App\Bursary\PayInfo@BursaryInvoicePaymentForOptional')->name('bursary.optional-invoice-payment');
                 Route::get('/confirm/cardpay', 'App\Bursary\PayInfo@confirmCardPayment')->name('confirm.cardpay');
 
                 //Debtors List
@@ -1154,7 +1156,7 @@ Route::middleware([
                         Route::get('/view', 'App\Bursary\BursaryInvoiceController@view_pay_category')->name('bursary.view_pay_categories');
                         Route::post('/fetch', 'App\Bursary\BursaryInvoiceController@fetch_categories')->name('bursary.fetch_categories');
                         Route::post('/set_schedule', 'App\Bursary\BursaryInvoiceController@get_users')->name('bursary.set_schedule');
-                        Route::get('/invoice', 'App\Bursary\BursaryInvoiceController@school_invoice')->name('bursary.invoice');
+                        Route::get('/fetch_invoice/{user_id}/{sessTermId}', 'App\Bursary\BursaryInvoiceController@fetch_invoice')->name('bursary.invoice');
 
                     });
 

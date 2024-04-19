@@ -113,4 +113,10 @@ class BursaryInvoiceController extends Controller
 
         return response()->json(['message' => 'Data saved successfully']);
     }
+
+    public function fetch_invoice($user_id ,$sessTermId)
+    {
+        $getStudentBursaryInvoice = BursaryInvoice::where(['user_id'=>$user_id,'session_term_id'=>$sessTermId])->get();
+        return response()->json(['data'=>$getStudentBursaryInvoice, 'message' => 'Data saved successfully']);
+    }
 }

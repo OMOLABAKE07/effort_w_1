@@ -23,8 +23,8 @@ class CreateBursaryInvoicesTable extends Migration
             $table->string('schedule_amount');
             $table->integer('discount')->nullable();
             $table->string('discount_amount')->nullable();
-            $table->string('paid_amount');
-            $table->string('balance');
+            $table->string('paid_amount')->nullable();
+            $table->string('balance')->nullable();
             $table->enum('status', ['pending', 'incomplete', 'complete'])->default('pending');
             $table->timestamps();
         });
