@@ -26,7 +26,7 @@
                                     <div class="widget-chart-content text-white">
                                         <div class="widget-chart-flex justify-content-center">
                                             <div class="widget-title">
-                                                <h6>Total Expected</h6> <br>
+                                                <h6>Total Expected</h6>
                                                 <div class="">
                                                     <span class="widget-numbers text-warning">{{ compulsoryTotal |
                 toCurrency }}</span>
@@ -39,14 +39,14 @@
                             <div class="bottom bg-vicious-stance">
                                 <div class="left">
                                     <div class="widget-title text-center text-white">
-                                        <span>Total Paid:</span> <br>
+                                        <span><b>Total Paid:</b></span> <br>
                                         <span style="color: #6dfcb2; " class="widget-numbers">{{ compulsoryPaid |
                 toCurrency }}</span>
                                     </div>
                                 </div>
                                 <div class="right">
                                     <div class="widget-title text-center text-white">
-                                        <span>Balance:</span> <br>
+                                        <span><b>Balance:</b></span> <br>
                                         <span class="widget-numbers" style="color: #6dfcb2;">{{ compulsoryBalance |
                 toCurrency }}</span>
                                     </div>
@@ -66,7 +66,7 @@
                                     <div class="widget-chart-content text-white">
                                         <div class="widget-chart-flex justify-content-center">
                                             <div class="widget-title text-bold">
-                                                <h6>Total Expected</h6> <br>
+                                                <h6>Total Expected</h6>
                                                 <span class="widget-numbers text-warning">{{ optionalTotal | toCurrency
                                                     }}</span>
                                             </div>
@@ -77,14 +77,14 @@
                             <div class="bottom bg-vicious-stance">
                                 <div class="left">
                                     <div class="widget-title text-center text-white">
-                                        <span>Total Paid:</span> <br>
+                                        <span><b>Total Paid:</b></span> <br>
                                         <span class="widget-numbers" style="color: #6dfcb2;">{{ optionalPaid |
                 toCurrency }}</span>
                                     </div>
                                 </div>
                                 <div class="right">
                                     <div class="widget-title text-center text-white">
-                                        <span>Balance:</span> <br>
+                                        <span><b>Balance:</b></span> <br>
                                         <span class="widget-numbers" style="color: #6dfcb2;">{{ optionalBalance |
                 toCurrency }}</span>
                                     </div>
@@ -100,7 +100,7 @@
                         <div class="widget-chart2 bg-vicious-stance custom-widget">
                             <div class="widget-chart-content justify-content-center text-white widget-chart-flex">
                                 <div class="widget-title">
-                                    <h6>Total Expected</h6> <br>
+                                    <h6>Total Expected</h6>
                                     <div class="">
                                         <span class="widget-numbers text-warning">{{ totalOutstandingBalance |
                 toCurrency }}</span>
@@ -210,7 +210,7 @@
                                     </div>
                                 </div>
                             </div>
-                            .
+                            
                             <table class="table table-sm table-striped table-bordered table-hover table-responsive-sm">
                                 <thead>
                                     <th>#</th>
@@ -763,11 +763,12 @@ export default {
 .widget-title {
     padding: 10px 0;
     text-align: center !important;
+    font-size: smaller !important;
 
 }
 
 .custom-widget {
-    height: 150px;
+    height: 130px;
     /* Set your desired height */
 }
 
