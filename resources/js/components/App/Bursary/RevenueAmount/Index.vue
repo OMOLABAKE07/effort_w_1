@@ -117,7 +117,7 @@
                     </div>
 
                     <div class="row mt-3">
-                        <div class="col-md-4 d-flex flex-column mb-3">
+                        <div class="col-md-3 d-flex flex-column mb-3">
                             <div style="
                                     position: absolute;
                                     top: -18px;
@@ -127,7 +127,7 @@
                             </div>
                             <input type="date" class="form-control" />
                         </div>
-                        <div class="col-md-4 d-flex flex-column mb-3">
+                        <div class="col-md-3 d-flex flex-column mb-3">
                             <div style="
                                     position: absolute;
                                     top: -18px;
@@ -137,7 +137,7 @@
                             </div>
                             <input type="date" class="form-control" />
                         </div>
-                        <div class="col-md-2 d-flex flex-column mb-3">
+                        <div class="col-md-4 d-flex flex-column mb-3">
                             <!-- <div style="position:absolute; top:-18px; font-weight: 700;"></div> -->
                             <input type="text" class="form-control" placeholder="Revenue code" />
                         </div>
