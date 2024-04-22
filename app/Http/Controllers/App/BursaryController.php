@@ -101,7 +101,7 @@ class BursaryController extends Controller
 
     public function settlements()
     {
-        return Inertia::render('App/s');
+        return Inertia::render('App/Bursary/Settlements/Index');
     }
 
     public function settlements2()

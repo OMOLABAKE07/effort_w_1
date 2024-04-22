@@ -17,7 +17,7 @@
                 <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
                 <div class="card-body">
                     <div class="row mt-3">
-                        <div class="col-md-9">
+                        <div class="col-md-9 mb-4">
                             <div class="col-12 col-md-5 mb-3 btn-actions-pane-right mr-0 pr-0">
                                 <div class="input-group">
                                     <div class="input-group-prepend">
@@ -116,33 +116,6 @@
                         </div>
                     </div>
 
-                    <!-- <div class="row mt-4 ">
-                <div class="col-md-12">
-                  <div class="row revenue-input">
-                    <div class=" col-md-3 d-flex flex-column mb-3" style="position:relative">
-                      <div  style="position:absolute; top:-18px; font-weight: 700;"><i>From:</i></div>
-                      <input type="date" class="form-control">
-                    </div>
-                    <div class=" col-md-3 d-flex flex-column mb-3" style="position:relative">
-                      <div style="position:absolute; top:-18px; font-weight: 700;"><i>To:</i></div>
-                      <input type="date" class="form-control">
-                    </div>
-                    <div class="col-md-3 mb-3">
-                      <input class="form-control fs-3" type="text" placeholder="Revenue Code">
-                    </div>
-                    <div class="col-md-3 col-sm-12 mb-2">
-                      <button class="btn btn-primary px-5" style="border-radius:10px; font-size: 18px;
-                      background-color: rgba(75, 79, 179, 0.8);">
-                      <i>Search</i>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-1"></div>
-                <div class="col-md-2 d-flex justify-content-end mb-3" >
-                  <button class="btn btn-primary px-2" style="border-radius:10px; font-size: 18px;"><i>Export</i></button>
-                </div>
-              </div> -->
                     <div class="row mt-3">
                         <div class="col-md-4 d-flex flex-column mb-3">
                             <div style="
