@@ -6,7 +6,7 @@
         <div v-if="purpose !== 'admission'" class="card-header-title font-size-lg text-capitalize font-weight-normal">
           <i class="header-icon pe-7s-cash icon-gradient bg-plum-plate mr-2 "></i>
           Payment Information <b v-if="sessionTerm != ''"> ({{ sessionTerm.session.sesname + " " +
-            sessionTerm.term.term_name }}) </b>
+        sessionTerm.term.term_name }}) </b>
         </div>
 
         <div v-else class="card-header-title font-size-lg text-capitalize font-weight-normal">
@@ -21,7 +21,8 @@
               <span class="input-group-text">Session & Term</span>
             </div>
             <select class="form-control custom-select" v-model="selectedSesTerm" @change="getStudentSchedules()">
-              <option v-for="st in sesterm" :value="st.id" :key="st.id">{{ st.session.sesname + " " + st.term.term_name }}
+              <option v-for="st in sesterm" :value="st.id" :key="st.id">{{ st.session.sesname + " " + st.term.term_name
+                }}
               </option>
             </select>
           </div>
@@ -39,7 +40,8 @@
           <div class="main-card mb-1 card shadow-none" v-if="compulsorySchedule.length > 0">
             <div class="card-header">
               <i class="header-icon pe-7s-cash icon-gradient bg-plum-plate"></i>Compulsory Payment &nbsp;
-              <b-badge href="#" variant="info" id="comp" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+              <b-badge href="#" variant="info" id="comp" pill><i class="fa fa-question"
+                  aria-hidden="true"></i></b-badge>
               <b-popover target="comp" :placement="'right'" title="Compulsory Pay" triggers="hover focus"
                 :content="'Here show the lists of required fee you need to pay.'">
               </b-popover>
@@ -95,12 +97,14 @@
           <div class="main-card mb-1 card shadow-none" v-if="optionalSchedule.length > 0">
             <div class="card-header">
               <i class="header-icon pe-7s-cash icon-gradient bg-plum-plate"></i> Optional Payments &nbsp;
-              <b-badge href="#" variant="info" id="optn" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+              <b-badge href="#" variant="info" id="optn" pill><i class="fa fa-question"
+                  aria-hidden="true"></i></b-badge>
               <b-popover target="optn" :placement="'right'" title="Optional Pay" triggers="hover focus"
                 :content="'Here shows the list of elective fee you need to pay.'">
               </b-popover>
               <div class="btn-actions-pane-right text-capitalize actions-icon-btn mr-2">
-                <input type="checkbox" @click="selectAllOptional(optionalAll)" class="mr-2" v-model="optionalAll"> Select
+                <input type="checkbox" @click="selectAllOptional(optionalAll)" class="mr-2" v-model="optionalAll">
+                Select
                 all optional payments
               </div>
             </div>
@@ -153,9 +157,14 @@
             v-if="optionalSchedule.length > 0 || compulsorySchedule.length > 0">
             <center class="pt-4 pb-4">
               <h5>Total Payable Amount (NGN)<b> {{ totalAmount }} </b></h5>
-              <button class="btn btn-primary btn-lg mt-2" @click="payNow(payChannel)">
-                <h4>PAY NOW</h4>
-              </button>
+              <div>
+                <button class="btn btn-alternate btn-lg mt-2 mr-2" @click="updateInvoice">
+                  <h4>UPDATE INVOICE</h4>
+                </button>
+                <button class="btn btn-primary btn-lg mt-2" @click="payNow(payChannel)">
+                  <h4>PAY NOW</h4>
+                </button>
+              </div>
             </center>
           </div>
         </div>
@@ -335,6 +344,38 @@ export default {
       }
 
     },
+
+    updateInvoice() {
+      const checkedData = this.optionalSchedule.filter(sche => sche.checked);
+
+      // const checkedIds = checkedData.map(sche => [
+      //   console.log(sche, 22),
+      //   schedule_id:sche.id, amount:sche.payable, user_id:this.studentID
+      // ]);
+      const checkedIds = checkedData.map(sche => ({
+        schedule_id: sche.id,
+        amount: sche.payable,
+        user_id: this.studentID,
+        session_term_id: sche.session_term_id
+      }));
+
+
+      // Filter the optionalSchedule to get only the unchecked items
+      const uncheckedData = this.optionalSchedule.filter(sche => !sche.checked);
+
+      // Extract the IDs of the unchecked items
+      const uncheckedIds = uncheckedData.map(sche => ({schedule_id: sche.id, user_id: this.studentID}));
+
+      axios.post(this.$route("bursary.optional-invoice-payment",{ checkedPayload:checkedIds, uncheckedPayload:uncheckedIds }))
+        .then(response => {
+          console.log('Data updated successfully');
+        })
+        .catch(error => {
+          // Handle errors
+          console.error('Error updating data:', error);
+        });
+    },
+
     optionalCheckFunc(value, scheID) {
       this.optionalSchedule.forEach(sche => {
         if (sche.id == scheID) {

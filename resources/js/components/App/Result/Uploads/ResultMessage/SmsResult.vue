@@ -259,8 +259,16 @@
               <div class="card-hover-shadow mb-3 card" v-if="loader">
                 <div class="card-body">
                   <div class="scroll-area-lg">
+                    <button
+                      v-if="checkedData != null && checkedData.length > 0"
+                      type="button"
+                      class="mr-2 btn btn-alternate float-right mb-3"
+                      @click="ResendSms"
+                    >
+                      Resend Result
+                    </button>
                     <table
-                      class="table table-striped table-sm table-bordered table-hover table-responsive-sm"
+                      class="table table-striped table-sm table-bordered table-hover table-responsive-sm mt-2"
                     >
                       <VueElementLoading
                         :active="loading"
@@ -269,7 +277,19 @@
                       />
                       <thead>
                         <tr class="text-left">
-                          <th>#</th>
+                          <th
+                            class="d-flex justify-content-between"
+                            v-if="show"
+                          >
+                            <input
+                              type="checkbox"
+                              v-model="selectAll"
+                              ref="rolesSelected"
+                              @change="calcSelected"
+                            />
+                            <span class="ml-1">Resend</span>
+                          </th>
+                          <th width="5%">#</th>
                           <th>Student Name</th>
                           <th>Parent Line</th>
                           <th>status</th>
@@ -278,6 +298,20 @@
                       </thead>
                       <tbody>
                         <tr v-for="(user, index) in smsData" :key="index">
+                          <td v-if="user.res_msg_status == 'sent'">
+                            <input
+                              type="checkbox"
+                              v-model="selected"
+                              :value="user.res_msg_id"
+                              number
+                              :name="'check' + index"
+                              :checked="user.res_msg_id"
+                              @change="calcSelected"
+                            />
+                          </td>
+                          <td
+                            v-if="user.res_msg_status == 'pending' && show"
+                          ></td>
                           <td>{{ index + 1 }}</td>
                           <td>
                             <strong>{{
@@ -295,7 +329,7 @@
                             <span
                               class="badge"
                               :class="{
-                                'badge-danger':
+                                'badge-warning':
                                   user.res_msg_status == 'pending',
                                 'badge-success': user.res_msg_status == 'sent',
                               }"
@@ -304,13 +338,38 @@
                             </span>
                           </td>
                           <td class="text-center">
-                            <p
+                            <span
+                              @click="
+                                form.id = user.res_msg_id;
+                                form.phone = user.res_msg_phone_number;
+                                $bvModal.show('edit-phone');
+                              "
+                              style="cursor: pointer"
+                              class="text-success font-weight-bolder"
+                            >
+                              Edit
+                            </span>
+                            <span>|</span>
+                            <span
+                              @click="
+                                deleteStudent(
+                                  user.res_msg_id,
+                                  user.reg_id,
+                                  index
+                                )
+                              "
+                              style="cursor: pointer"
+                              class="text-danger font-weight-bolder"
+                            >
+                              Delete
+                            </span>
+                            <!-- <p
                               class="d-flex justify-content-kbetween remove-space"
                             >
                               <button
                                 type="button"
                                 tabindex="0"
-                                class="dropdown-item"
+                                class="btn btn-alternative btn-sm"
                                 title="Edit"
                                 @click="
                                   form.id = user.res_msg_id;
@@ -321,7 +380,6 @@
                                 <i
                                   class="pe-7s-note text-primary font-weight-bolder mr-2"
                                 ></i>
-                                <!-- <span>Edit </span> -->
                               </button>
                               <button
                                 type="button"
@@ -339,9 +397,8 @@
                                 <i
                                   class="pe-7s-trash text-danger font-weight-bolder mr-2"
                                 ></i>
-                                <!-- <span>Remove</span> -->
                               </button>
-                            </p>
+                            </p> -->
                           </td>
 
                           <!-- <td class="text-center">
@@ -398,6 +455,14 @@
                         </tr>
                       </tbody>
                     </table>
+                    <button
+                      v-if="checkedData != null && checkedData.length > 0"
+                      type="button"
+                      class="mr-2 btn btn-alternate float-right mt-2"
+                      @click="ResendSms"
+                    >
+                      Resend Result
+                    </button>
                   </div>
                 </div>
                 <div class="card-footer">
@@ -556,6 +621,9 @@ export default {
       total_active_sess_term_result_sms: 0,
       total_result_sms: 0,
       st_active: "",
+      selected: [],
+      checkedData: null,
+      show: false,
     };
   },
   props: {
@@ -573,7 +641,34 @@ export default {
     Pagination,
     "buy-unit": buyUnit,
   },
+  computed: {
+    selectAll: {
+      get() {
+        return (
+          this.selected.length === this.smsData.length &&
+          this.smsData.length > 0
+        );
+      },
+      set(value) {
+        if (value) {
+          this.selected = this.smsData.map((user) => user.res_msg_id);
+        } else {
+          this.selected = [];
+        }
+        this.calcSelected();
+      },
+    },
+  },
   methods: {
+    toggleSelectAll() {
+      this.selectAll = !this.selectAll;
+    },
+    calcSelected() {
+      this.checkedData = this.smsData.filter((user) =>
+        this.selected.includes(user.res_msg_id)
+      );
+    },
+
     deleteStudent(rec, stu_reg_id, idx) {
       this.$swal({
         icon: "warning",
@@ -751,6 +846,17 @@ export default {
         })
         .then((res) => {
           this.smsData = res.data.data;
+
+          let sentExists = res.data.data.some(
+            (ele) => ele.res_msg_status === "sent"
+          );
+
+          if (sentExists) {
+            this.show = true;
+          } else {
+            this.show = false;
+          }
+
           this.getAnalytic();
           this.smsDataload = true;
           if (res.data.data.length > 0) {
@@ -777,9 +883,64 @@ export default {
       let uri = this.$route("result.messaging.sms.send_sms");
       this.loading = true;
 
-      let data = this.smsData.filter((ele) => ele.res_msg_status == "pending");
+      let data =
+        this.smsData.filter((ele) => ele.res_msg_status == "pending") ||
+        this.checkedData;
       // .slice(0, 2);
 
+      axios
+        .post(uri, {
+          data: data,
+          filter: this.filter,
+          remain_unit_balance: this.unitBought,
+        })
+        .then((res) => {
+          this.loading = false;
+
+          if (res.status == 200) {
+            toastr["success"]("SMS Sent Successfully", "success");
+          }
+          this.FetchSmsData();
+          this.getSmsSubscription();
+        })
+        .catch((err) => {
+          this.loading = false;
+          if (err.response.status == 500) {
+            const swalWithBootstrapButtons = this.$swal.mixin({
+              customClass: {
+                confirmButton: "btn btn-alternate btn-lg mr-2 btn-md",
+              },
+              buttonsStyling: false,
+            });
+            swalWithBootstrapButtons
+              .fire({
+                title: `${err.response.data.message}`,
+                // text: "You won't be able to revert this!",
+                icon: "warning",
+                showCloseButton: false,
+                showCancelButton: false,
+                focusConfirm: false,
+                showConfirmButton: true,
+                confirmButtonText: "Buy More Units",
+              })
+              .then((result) => {
+                if (result.isConfirmed) {
+                  this.showModal();
+                }
+              });
+          }
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+      // }
+    },
+    ResendSms() {
+      this.loading = true;
+      let uri = this.$route("result.messaging.sms.send_sms");
+      this.loading = true;
+
+      let data = this.checkedData;
       axios
         .post(uri, {
           data: data,
