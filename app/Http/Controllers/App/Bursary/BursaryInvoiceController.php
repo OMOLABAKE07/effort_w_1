@@ -3,8 +3,12 @@
 namespace App\Http\Controllers\App\Bursary;
 
 use App\Http\Controllers\Controller;
+use App\Jobs\ProcessBursaryInvoices;
 use App\Tenant\Bursary\BursaryPaymentCategory;
 use App\Tenant\Bursary\BursaryPaymentName;
+use App\Tenant\Bursary\BursaryPaymentTransaction;
+use App\Tenant\BursaryInvoice;
+use App\Tenant\StudentRegistration;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
 use Inertia\Inertia;
@@ -61,6 +65,7 @@ class BursaryInvoiceController extends Controller
         foreach ($fetchPaymentName as $key => $payment_name) {
             $pay_name[$key]['id'] = $payment_name->id;
             $pay_name[$key]['name'] = $payment_name->name;
+            $pay_name[$key]['pay_option'] = $payment_name->pay_option;
 
             $category_array = [];
             foreach ($fetchPaymentCategory as $cat_key => $pay_category) {
@@ -73,6 +78,7 @@ class BursaryInvoiceController extends Controller
                 foreach ($payment_name->payschedules as $schedule) {
                     if ($pay_category->id == $schedule->bursary_payment_category_id) {
                         $category_array[$cat_key]['schedule_amount'] = $schedule->amount ? $schedule->amount : '-';
+                        $category_array[$cat_key]['schedule_id'] = $schedule->id ? $schedule->id : null;
                     }
                 }
             }
@@ -85,5 +91,32 @@ class BursaryInvoiceController extends Controller
         ];
 
         return $data;
+    }
+
+
+    public function generate(Request $request)
+    {
+        $selectedSessterm = $request->selectedSessterm;
+        $selectedClass = $request->selectedClass;
+        $categoryData = $request->categoryData;
+
+        $student_registration = StudentRegistration::join('class_descriptions as cd', 'student_registrations.class_description_id', 'cd.id')
+            ->join('program_class as pc', 'pc.program_id', 'student_registrations.programme_id')
+            ->where([
+                'student_registrations.session_term_id' => $selectedSessterm,
+                'pc.class_id' => $selectedClass
+            ])->select('student_registrations.bursary_payment_category_id', 'student_registrations.user_id as user_id')
+            ->get()->toArray();
+            
+        // Dispatch the job for bursary-invoiceee
+        ProcessBursaryInvoices::dispatch($student_registration, $categoryData, $selectedSessterm);
+
+        return response()->json(['message' => 'Data saved successfully']);
+    }
+
+    public function fetch_invoice($user_id ,$sessTermId)
+    {
+        $getStudentBursaryInvoice = BursaryInvoice::where(['user_id'=>$user_id,'session_term_id'=>$sessTermId])->get();
+        return response()->json(['data'=>$getStudentBursaryInvoice, 'message' => 'Data saved successfully']);
     }
 }

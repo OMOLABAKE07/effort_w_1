@@ -18,6 +18,7 @@ use App\Tenant\Bursary\BursarySettings;
 use App\SmsSubscription;
 use App\StudentNumberManager;
 use App\Tenant;
+use App\Tenant\BursaryInvoice;
 use App\Tenant\Classes;
 use App\Tenant\ClassTeacher;
 use App\Tenant\Division;
@@ -308,6 +309,38 @@ function checkPaid($user_id, $scheduleID)
 }
 
 
+function UpdateInvoicePayment($user_id, $scheduleID, $amount)
+{
+    $invoice = BursaryInvoice::where(['user_id' => $user_id, 'bursary_schedule_id' => $scheduleID])->first();
+    
+    if($invoice) {
+        $newPaidAmount = (is_null($invoice->paid_amount) ? 0 : intval($invoice->paid_amount)) + intval($amount);
+        $invoice->paid_amount = $newPaidAmount;
+        $invoice->balance = intval($invoice->schedule_amount) - intval($newPaidAmount);
+        $invoice->status = $invoice->balance > 0 ? 'incomplete' : 'complete';
+        $invoice->save();
+    }
+
+    // // Retrieve the current paid_amount from the database
+    // $currentPaidAmount = DB::table("bursary_invoices as bur")
+    //     ->where([
+    //         ['bur.user_id', $user_id],
+    //         ['bur.bursary_schedule_id', $scheduleID]
+    //     ])->first();
+
+    // // Add the existing paid_amount to the new amount
+    // $newPaidAmount = $currentPaidAmount->paid_amount + $amount;
+
+    // // Update the paid_amount column in the bursary_invoices table
+    // DB::table("bursary_invoices as bur")
+    //     ->where([
+    //         ['bur.user_id', $user_id],
+    //         ['bur.bursary_schedule_id', $scheduleID]
+    //     ])
+    //     ->update(['paid_amount' => $newPaidAmount]);
+}
+
+
 /******************************
  * function to get payment schedule
  */
@@ -470,7 +503,8 @@ function creatPendingTransaction($data)
     return $transaction;
 }
 
-function createPaymentEmail($user) {
+function createPaymentEmail($user)
+{
     $payment_email =  str_replace(['\\', '/', '-'], '', $user->user_id) . "_" . tenant('id') . "@edutams.net";
 
     $user->payment_email = $payment_email;
