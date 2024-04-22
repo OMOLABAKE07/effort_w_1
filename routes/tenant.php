@@ -345,6 +345,10 @@ Route::middleware([
                 Route::get('/lesson_note_content', [LessonNoteController::class, 'Lesson_note_content'])->name('Lesson_note_content');
                 Route::get('/student_assessment', [LessonNoteController::class, 'student_assessment'])->name('student_assessment');
                 Route::get('/end_exam', [LessonNoteController::class, 'end_exam'])->name('end_exam');
+
+
+                Route::get('/student_lesson_note/lesson_note', [LessonNoteController::class, 'LessonNote'])->name('student_lesson_note.lesson_note');
+                Route::get('/student_lesson_note/weeks', [LessonNoteController::class, 'fetchWeek'])->name('student_lesson_note.weeks');
             });
             /*
             |--------------------------------------------------------------------------
@@ -1088,6 +1092,8 @@ Route::middleware([
                 Route::post('/register/cashpay', 'App\Bursary\PayInfo@registerCashpay')->name('bursary.register.cashpay')->middleware(['can:bursary.paycash.admin']);
                 Route::post('/register/cashpay-gross', 'App\Bursary\PayInfo@registerCashpayBulk')->name('bursary.register.cashpay-gross')->middleware(['can:bursary.paycash.admin']);
                 Route::post('/pending/payment', 'App\Bursary\PayInfo@pendingPayment')->name('bursary.pending.payment');
+                Route::post('/remove-invoice', 'App\Bursary\PayInfo@removeInvoice')->name('bursary.remove-invoice');
+                Route::post('/optional-invoice-payment', 'App\Bursary\PayInfo@BursaryInvoicePaymentForOptional')->name('bursary.optional-invoice-payment');
                 Route::get('/confirm/cardpay', 'App\Bursary\PayInfo@confirmCardPayment')->name('confirm.cardpay');
 
                 //Debtors List
@@ -1146,12 +1152,16 @@ Route::middleware([
                 Route::post('/myward/login_as/{id}', 'App\Bursary\WalletController@loginAs')->name('bursary.wallet.login-as');
 
                 Route::group(['prefix' => '/generate_invoice'], function () {
+                    Route::post('/generate', 'App\Bursary\BursaryInvoiceController@generate')->name('bursary.set_schedule');
                     Route::group(['prefix' => '/schedule'], function () {
                         Route::get('/view', 'App\Bursary\BursaryInvoiceController@view_pay_schedule')->name('bursary.view_pay_schedule');
                         Route::post('/fetch', 'App\Bursary\BursaryInvoiceController@fetch_schedule')->name('bursary.fetch_schedule');
                         Route::post('/set_schedule', 'App\Bursary\BursaryInvoiceController@get_users')->name('bursary.set_schedule');
+                        Route::get('/fetch_invoice/{user_id}/{sessTermId}', 'App\Bursary\BursaryInvoiceController@fetch_invoice')->name('bursary.invoice');
+
                         Route::get('/invoice', 'App\Bursary\BursaryInvoiceController@school_invoice')->name('bursary.invoice');
                     });
+
                 });
             });
             //bursary module
