@@ -61,14 +61,33 @@
 
 
             <div class="col-12">
-                <div class="card-header-tab ">
-                    <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
-
-                        <div class="col-sm-12 pt-3 ">
-                            <h4>{{ (current && current.user && current.user.fname + ' ' + current.user.lname) }} Payment
-                                List</h4>
-                        </div>
-                    </div>
+                <vue-easy-print tableShow ref="easyPrint">
+                    <div class="card-header-tab ">
+                        <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
+                            
+                            <div class="col-sm-12 pt-3 ">
+                                <h4>{{ (current && current.user && current.user.fname + ' ' + current.user.lname) }} Payment
+                                    List</h4>
+                                </div>
+                            </div>
+                            <div role="alert" aria-live="polite" aria-atomic="true" class="alert alert-info">
+                                <div class="col-sm-12">
+                                    <div class="text-center bg-body-light py-2 mb-2">
+                                        <div class="dt-buttons">
+                                            <!-- <button class="btn btn-md btn-focus" type="button" @click="generateExcel()">
+                                                <i class="fa fa-file-excel-o mr-2" aria-hidden="true" />
+                                                <span>View In CSV Format</span>
+                                                <i class="fa fa-spinner fa-pulse fa-fw"
+                                                    v-if="showPrintExcelLoading == true"></i>
+                                            </button> -->
+                                            <button class="btn btn-md btn-focus ml-3" type="button" @click="printDemo">
+                                                <i class="fa fa-print mr-2" aria-hidden="true" />
+                                                <span>Print Payment List</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                 </div>
                 <div class="card-hover-shadow mb-3 card">
                     <div class="card-body">
@@ -211,6 +230,7 @@
                 <div class="col-md-12">
                     <button type="button" class="mr-2 btn btn-link btn-sm float-right">Close</button>
                 </div>
+                </vue-easy-print>
             </div>
         </div>
 
@@ -226,6 +246,7 @@ import Main from "@/AppLayouts/Wrappers/baseLayout";
 import PageTitle from "@/AppLayouts/Components/PageTitle";
 import VuePerfectScrollbar from "vue-perfect-scrollbar";
 import VueElementLoading from "vue-element-loading";
+import vueEasyPrint from "vue-easy-print";
 import Slick from "vue-slick";
 import Spinner from "vue-spinkit";
 import Trend from "vuetrend";
@@ -247,6 +268,7 @@ export default {
         PageTitle,
         VuePerfectScrollbar,
         VueElementLoading,
+        'vue-easy-print': vueEasyPrint,
         Slick,
         "font-awesome-icon": FontAwesomeIcon,
         trend: Trend,
@@ -266,6 +288,11 @@ export default {
             loading: false,
           
 
+        }
+    },
+    methods: {
+        printDemo() {
+            this.$refs.easyPrint.print();
         }
     },
     computed: {
