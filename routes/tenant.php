@@ -515,10 +515,8 @@ Route::middleware([
                 Route::post('/registration/update_pay_category', 'App\Bursary\PayCategoryController@updatePaymentCategory')->name('bursary.registration.update_pay_category');
                 Route::post('/import/pay_schedule', 'App\Bursary\PayCategoryController@importSchedule')->name('bursary.import.pay_schedule');
                 Route::get('/onlineTransaction', 'App\BursaryController@onlineTransaction')->name('bursary.onlineTransaction');
-                Route::get('/onlineTransaction2', 'App\BursaryController@onlineTransaction2')->name('bursary.onlineTransaction');
                 Route::get('/getAllTransaction', 'App\BursaryController@getAllOnlineTransactions')->name('bursary.get_all_online_transactions');
                 Route::get('/settlements', 'App\BursaryController@settlements')->name('bursary.settlements');
-                Route::get('/settlements2', 'App\BursaryController@settlements2')->name('bursary.settlements');
 
                 Route::get('/getAllSettlements', 'App\BursaryController@getAllSettlements')->name('bursary.get_all_settlements');
 
@@ -531,11 +529,10 @@ Route::middleware([
                 Route::get('/payment-type', 'App\BursaryController@paymentType')->name('bursary.payment_type');
 
                 Route::post('/studentPay', 'App\BursaryReportController@studentPay')->name('bursary.student_pay');
-         
             });
             // end Busary Routes
 
-            
+
 
 
             /*
@@ -1043,7 +1040,8 @@ Route::middleware([
             |----------------------------------------------------
             */
             Route::group([
-                'prefix' => '/bursary'], function () {
+                'prefix' => '/bursary'
+            ], function () {
                 //pay instalment route
                 Route::post('/instalment/create', 'App\Bursary\Setup\InstalmentController@createInstalment')->name('bursary.instalment.create')->middleware(['can:bursary.instalment.create']);
                 Route::get('/instalment/get', 'App\Bursary\Setup\InstalmentController@getInstalment')->name('bursary.instalment.get');
@@ -1164,10 +1162,10 @@ Route::middleware([
                         Route::get('/fetch_invoice/{user_id}/{sessTermId}', 'App\Bursary\BursaryInvoiceController@fetch_invoice')->name('bursary.invoice');
 
                         Route::get('/invoice', 'App\Bursary\BursaryInvoiceController@school_invoice')->name('bursary.invoice');
-                        Route::get('/revenueAmount', 'App\BursaryController@RevenueAmount')->name('bursary.revenueAmount');
-
                     });
-
+                    Route::get('/revenueAmount', 'App\BursaryController@RevenueAmount')->name('bursary.revenueAmount');
+                    Route::get('/settlements2', 'App\BursaryController@settlements2')->name('bursary.settlements');
+                    Route::get('/onlineTransaction2', 'App\BursaryController@onlineTransaction2')->name('bursary.onlineTransaction');
                 });
             });
             //bursary module
