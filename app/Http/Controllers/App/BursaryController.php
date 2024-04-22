@@ -128,8 +128,13 @@ class BursaryController extends Controller
         return Inertia::render('App/Bursary/CashPay/Index');
     }
 
-    public function paymentType(Request $request)
+     //function to render revenue amount page
+    public function RevenueAmount()
     {
+        return Inertia::render('App/Bursary/RevenueAmount/Index');
+    }
+
+    public function paymentType(Request $request){
         $paymentType = BursaryPaymentName::where([
             ['status', 'active']
         ])->select("bursary_payment_names.pay_option")->distinct()->get();
