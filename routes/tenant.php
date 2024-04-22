@@ -527,8 +527,12 @@ Route::middleware([
                 Route::get('/payment-type', 'App\BursaryController@paymentType')->name('bursary.payment_type');
 
                 Route::post('/studentPay', 'App\BursaryReportController@studentPay')->name('bursary.student_pay');
+         
             });
             // end Busary Routes
+
+            
+
 
             /*
             |--------------------------------------------------------------------------
@@ -1151,6 +1155,8 @@ Route::middleware([
                         Route::post('/fetch', 'App\Bursary\BursaryInvoiceController@fetch_schedule')->name('bursary.fetch_schedule');
                         Route::post('/set_schedule', 'App\Bursary\BursaryInvoiceController@get_users')->name('bursary.set_schedule');
                         Route::get('/invoice', 'App\Bursary\BursaryInvoiceController@school_invoice')->name('bursary.invoice');
+                        Route::get('/revenueAmount', 'App\BursaryController@RevenueAmount')->name('bursary.revenueAmount');
+
                     });
                 });
             });
