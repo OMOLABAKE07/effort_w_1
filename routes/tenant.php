@@ -529,6 +529,10 @@ Route::middleware([
                 Route::get('/payment-type', 'App\BursaryController@paymentType')->name('bursary.payment_type');
 
                 Route::post('/studentPay', 'App\BursaryReportController@studentPay')->name('bursary.student_pay');
+<<<<<<< HEAD
+=======
+
+>>>>>>> develop
             });
             // end Busary Routes
 
