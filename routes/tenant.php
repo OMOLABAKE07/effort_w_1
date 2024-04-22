@@ -1157,12 +1157,9 @@ Route::middleware([
                         Route::get('/view', 'App\Bursary\BursaryInvoiceController@view_pay_schedule')->name('bursary.view_pay_schedule');
                         Route::post('/fetch', 'App\Bursary\BursaryInvoiceController@fetch_schedule')->name('bursary.fetch_schedule');
                         Route::post('/set_schedule', 'App\Bursary\BursaryInvoiceController@get_users')->name('bursary.set_schedule');
-<<<<<<< .merge_file_mqaOzO
                         Route::get('/fetch_invoice/{user_id}/{sessTermId}', 'App\Bursary\BursaryInvoiceController@fetch_invoice')->name('bursary.invoice');
 
-=======
                         Route::get('/invoice', 'App\Bursary\BursaryInvoiceController@school_invoice')->name('bursary.invoice');
->>>>>>> .merge_file_HRKsk3
                     });
 
                 });
