@@ -42,129 +42,129 @@ class InvoiceMessagingController extends Controller
         return Inertia::render('App/Bursary/InvoiceMessage/InvoiceMail');
     }
 
-     //  function to get programme
+    //  function to get programme
     public function get_programme_invoice_message()
-        {
-         $user = Auth::user();
-         $sess_term = getActiveTerm($this->subschid);
-         $active_session_term_id = $sess_term->id;
- 
-         if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])) {
-             $programme = Programme::join('divisions as d', 'programmes.division_id', '=', 'd.id')
-                 ->select('programmes.*')
-                 ->where('d.sub_school_id', $this->subschid)->get();
-         } else if (($user->is_admin == null) && $user->hasRole('classteacher')) {
-             $teacher_id = $user->id;
-             $programme = DB::table('class_teachers as cls_teacher')
-                 ->join('class_descriptions as cd', 'cd.id', '=', 'cls_teacher.class_description_id')
-                 ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
-                 ->join('programmes as prog', 'prog.id', '=', 'pc.program_id')
-                 ->join('divisions as d', 'prog.division_id', '=', 'd.id')
-                 ->select('prog.*')
-                 ->where([
-                     'cls_teacher.user_id' => $teacher_id,
-                     'cls_teacher.session_term_id' => $active_session_term_id,
-                     'd.sub_school_id' => $this->subschid
-                 ])->distinct()->get();
-         }
-         return $programme;
+    {
+        $user = Auth::user();
+        $sess_term = getActiveTerm($this->subschid);
+        $active_session_term_id = $sess_term->id;
+
+        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])) {
+            $programme = Programme::join('divisions as d', 'programmes.division_id', '=', 'd.id')
+                ->select('programmes.*')
+                ->where('d.sub_school_id', $this->subschid)->get();
+        } else if (($user->is_admin == null) && $user->hasRole('classteacher')) {
+            $teacher_id = $user->id;
+            $programme = DB::table('class_teachers as cls_teacher')
+                ->join('class_descriptions as cd', 'cd.id', '=', 'cls_teacher.class_description_id')
+                ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
+                ->join('programmes as prog', 'prog.id', '=', 'pc.program_id')
+                ->join('divisions as d', 'prog.division_id', '=', 'd.id')
+                ->select('prog.*')
+                ->where([
+                    'cls_teacher.user_id' => $teacher_id,
+                    'cls_teacher.session_term_id' => $active_session_term_id,
+                    'd.sub_school_id' => $this->subschid
+                ])->distinct()->get();
         }
- 
-     //  function to get classes
+        return $programme;
+    }
+
+    //  function to get classes
     public function get_all_classes_invoice_message(Request $request)
-        {
-         $user = Auth::user();
-         $sess_term = getActiveTerm($this->subschid);
-         $active_session_term_id = $sess_term->id;
-         $prog_id = $request->progId;
- 
- 
-         if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])) {
-             $classes = DB::table('program_class as pc')
-                 ->join('class_descriptions as cd', 'cd.program_class_id', '=', 'pc.id')
-                 ->join('classes as c', 'c.id', '=', 'pc.class_id')
-                 ->join('divisions as d', 'c.division_id', '=', 'd.id')
-                 ->select('cd.id as class_description_id', 'c.class_name', 'cd.arm_name', 'c.id as cID')
-                 ->where(['pc.program_id' => $prog_id, 'd.sub_school_id' => $this->subschid])->orderBy('c.class_name')->get();
-         } else if (($user->is_admin == null) && $user->hasRole('classteacher')) {
- 
-             $teacher_id = $user->id;
- 
-             $classes = DB::table('class_teachers as ct')
-                 ->join('class_descriptions as cd', 'cd.id', '=', 'ct.class_description_id')
-                 ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
-                 ->join('programmes as prog', 'prog.id', '=', 'pc.program_id')
-                 ->join('classes as c', 'c.id', '=', 'pc.class_id')
-                 ->join('divisions as d', 'c.division_id', '=', 'd.id')
-                 ->select('ct.class_description_id', 'c.class_name', 'cd.arm_name')
-                 ->where([
-                     'ct.user_id' => $teacher_id,
-                     'd.sub_school_id' => $this->subschid,
-                     'ct.session_term_id' => $active_session_term_id,
-                     'pc.program_id' => $prog_id
-                 ])->distinct()->orderBy('c.class_name')->get();
-         }
-         return $classes;
+    {
+        $user = Auth::user();
+        $sess_term = getActiveTerm($this->subschid);
+        $active_session_term_id = $sess_term->id;
+        $prog_id = $request->progId;
+
+
+        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])) {
+            $classes = DB::table('program_class as pc')
+                ->join('class_descriptions as cd', 'cd.program_class_id', '=', 'pc.id')
+                ->join('classes as c', 'c.id', '=', 'pc.class_id')
+                ->join('divisions as d', 'c.division_id', '=', 'd.id')
+                ->select('cd.id as class_description_id', 'c.class_name', 'cd.arm_name', 'c.id as cID')
+                ->where(['pc.program_id' => $prog_id, 'd.sub_school_id' => $this->subschid])->orderBy('c.class_name')->get();
+        } else if (($user->is_admin == null) && $user->hasRole('classteacher')) {
+
+            $teacher_id = $user->id;
+
+            $classes = DB::table('class_teachers as ct')
+                ->join('class_descriptions as cd', 'cd.id', '=', 'ct.class_description_id')
+                ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
+                ->join('programmes as prog', 'prog.id', '=', 'pc.program_id')
+                ->join('classes as c', 'c.id', '=', 'pc.class_id')
+                ->join('divisions as d', 'c.division_id', '=', 'd.id')
+                ->select('ct.class_description_id', 'c.class_name', 'cd.arm_name')
+                ->where([
+                    'ct.user_id' => $teacher_id,
+                    'd.sub_school_id' => $this->subschid,
+                    'ct.session_term_id' => $active_session_term_id,
+                    'pc.program_id' => $prog_id
+                ])->distinct()->orderBy('c.class_name')->get();
         }
+        return $classes;
+    }
 
     public function fetch_sms_populate(Request $request)
-        {
-            $classDescId = $request->filter['classDescId'];
-            $sessTermId = $request->filter['sessTermId'];
-            $progId = $request->filter['progId'];
+    {
+        $classDescId = $request->filter['classDescId'];
+        $sessTermId = $request->filter['sessTermId'];
+        $progId = $request->filter['progId'];
 
-            $student_reg = StudentRegistration::with('users')
-                ->join('users as reg_users', 'student_registrations.user_id', '=', 'reg_users.id')
-                ->leftJoin('guardian_wards', 'student_registrations.user_id', '=', 'guardian_wards.ward_user_id')
-                ->leftJoin('users', 'guardian_wards.guardian_user_id', '=', 'users.id')
-                ->leftJoin('invoice_messagings as invoice_message', 'student_registrations.id', '=', 'invoice_message.student_reg_id')
-                ->where([
-                    'student_registrations.session_term_id' => $sessTermId,
-                    'programme_id' => $progId,
-                    'class_description_id' => $classDescId
-                ])
-                ->select(
-                    'invoice_message.id as res_msg_id',
-                    'invoice_message.session_term_id as res_msg_session_term_id',
-                    'invoice_message.parent_sms_phone_number as res_msg_phone_number ',
-                    'student_registrations.id as reg_id',
-                    'users.phone as parent_sms_phone_number',
-                    'reg_users.fname as fname',
-                    'reg_users.lname as lname',
-                    'reg_users.mname as mname',
-                    'reg_users.user_id as user_id'
+        $student_reg = StudentRegistration::with('users')
+            ->join('users as reg_users', 'student_registrations.user_id', '=', 'reg_users.id')
+            ->leftJoin('guardian_wards', 'student_registrations.user_id', '=', 'guardian_wards.ward_user_id')
+            ->leftJoin('users', 'guardian_wards.guardian_user_id', '=', 'users.id')
+            ->leftJoin('invoice_messagings as invoice_message', 'student_registrations.id', '=', 'invoice_message.student_reg_id')
+            ->where([
+                'student_registrations.session_term_id' => $sessTermId,
+                'programme_id' => $progId,
+                'class_description_id' => $classDescId
+            ])
+            ->select(
+                'invoice_message.id as res_msg_id',
+                'invoice_message.session_term_id as res_msg_session_term_id',
+                'invoice_message.parent_sms_phone_number as res_msg_phone_number ',
+                'student_registrations.id as reg_id',
+                'users.phone as parent_sms_phone_number',
+                'reg_users.fname as fname',
+                'reg_users.lname as lname',
+                'reg_users.mname as mname',
+                'reg_users.user_id as user_id'
+            );
+
+        $student_reg = $student_reg->get();
+        // dd($student_reg);
+
+        foreach ($student_reg as $key => $stu) {
+            $existing_reg = InvoiceMessaging::where([
+                'student_reg_id' => $stu->reg_id,
+                'type' => 'sms',
+                'sub_school_id' => $this->subschid
+            ])->first();
+            if (is_null($existing_reg)) {
+                InvoiceMessaging::create(
+                    [
+                        'student_reg_id' => $stu->reg_id,
+                        'type' => 'sms',
+                        'session_term_id' =>  $sessTermId,
+                        'parent_sms_phone_number' => $stu->parent_sms_phone_number,
+                        'status' => 'pending',
+                        'sub_school_id' => $this->subschid
+                    ]
                 );
-
-            $student_reg = $student_reg->get();
-            // dd($student_reg);
-
-            foreach ($student_reg as $key => $stu) {
-                $existing_reg = InvoiceMessaging::where([
-                    'student_reg_id' => $stu->reg_id,
-                    'type' => 'sms',
-                    'sub_school_id' => $this->subschid
-                ])->first();
-                if (is_null($existing_reg)) {
-                    InvoiceMessaging::create(
-                        [
-                            'student_reg_id' => $stu->reg_id,
-                            'type' => 'sms',
-                            'session_term_id' =>  $sessTermId,
-                            'parent_sms_phone_number' => $stu->parent_sms_phone_number,
-                            'status' => 'pending',
-                            'sub_school_id' => $this->subschid
-                        ]
-                    );
-                } else {
-                    $existing_reg->parent_sms_phone_number = $stu->parent_sms_phone_number;
-                    $existing_reg->save();
-                }
+            } else {
+                $existing_reg->parent_sms_phone_number = $stu->parent_sms_phone_number;
+                $existing_reg->save();
             }
-            return true;
         }
+        return true;
+    }
 
 
-    public function editPhone (Request $request)
+    public function editPhone(Request $request)
     {
         $update = InvoiceMessaging::where('id', $request->id)->update([
             'parent_sms_phone_number' => $request->phone
@@ -200,7 +200,7 @@ class InvoiceMessagingController extends Controller
                 'reg_users.id as userid'
             );
         $data =  $student_reg->get();
-            // dd($data);
+        // dd($data);
 
         $search = $request->filter['search'];
         if (!empty($search)) {
@@ -225,7 +225,7 @@ class InvoiceMessagingController extends Controller
             'sub_school_id' => $this->subschid
         ])->count();
 
-            // dd($total_invoice_sms);
+        // dd($total_invoice_sms);
         $total_active_sess_term_invoice_sms = InvoiceMessaging::where([
             'session_term_id' => $ses_term->id,
             'type' => 'sms',
@@ -438,8 +438,8 @@ class InvoiceMessagingController extends Controller
             foreach ($parent_details as $key => $value) {
                 if (!is_null($value['res_email'])) {
                     // dd($value['res_email']);
-                    // $value['result_url'] = env('APP_URL') . '/verifyresult/' . tenant('id') . '/' . $value['reg_id'];
-                    Mail::to($value['res_email'])->queue(new sendInvoiceByMail($value, $school_details));
+                    $value['result_url'] = env('APP_URL') . '/verifyresult/' . tenant('id') . '/' . $value['reg_id'];
+                    Mail::to($value['res_email'])->send(new sendInvoiceByMail($value, $school_details));
 
                     $email_update_status = InvoiceMessaging::where(['student_reg_id' => $value['reg_id'], 'id' => $value['res_msg_id']])->update(['status' => 'sent']);
                     // dd( $email_update_status);
@@ -609,7 +609,7 @@ class InvoiceMessagingController extends Controller
         ]);
         return $update;
     }
-    
+
     public function fetch_whatsapp_analytic(Request $request)
     {
 
