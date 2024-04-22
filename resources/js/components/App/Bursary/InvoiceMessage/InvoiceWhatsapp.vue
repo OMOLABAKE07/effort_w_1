@@ -28,7 +28,7 @@
                         <strong
                           >Total Sent Invoice </strong> <br>
                           (Active Term)
-                          <h1>97</h1>
+                          <h1>97</h1> 
                       </h6>
                     </div>
                   </div>
