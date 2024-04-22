@@ -15,7 +15,7 @@ use Inertia\Inertia;
 
 class BursaryInvoiceController extends Controller
 {
-    public function view_pay_category()
+    public function view_pay_schedule()
     {
         return Inertia::render('App/Bursary/ManagePayCategory/PayCategoriesDisplay');
     }
@@ -27,7 +27,7 @@ class BursaryInvoiceController extends Controller
     }
 
 
-    public function fetch_categories(Request $request)
+    public function fetch_schedule(Request $request)
     {
         // dd($request->all());
         $subschid = Cookie::get('current_sub_school');
