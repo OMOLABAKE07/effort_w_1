@@ -168,48 +168,111 @@
           <div class="card">
             <div class="card-body">
               <div class="row">
-                <div class="col-md-6 col-sm-12 col-xl-6 col-lg-6">
+                <div class="col-md-7 col-sm-12 col-xl-7 col-lg-7">
                   <div class="scroll-area-lg" v-if="loader">
-                    <table
-                      class="table table-sm table-striped table-bordered table-hover table-responsive-sm"
+                    <button
+                      v-if="checkedData != null && checkedData.length > 0"
+                      type="button"
+                      class="mr-2 btn btn-alternate float-right mb-3"
+                      @click="ResendMail"
                     >
-                      <thead>
-                        <tr class="text-left">
-                          <th>#</th>
-                          <th width="40%">Student name</th>
-                          <th width="30%">Parent Mail</th>
-                          <th width="10%">Status</th>
-                          <th width="20%">Action</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr v-for="(user, index) in emailData" :key="index">
-                          <td>{{ index + 1 }}</td>
-                          <td style="max-width: 100px; word-wrap: break-word">
-                            {{
-                              user.fname + " " + user.lname + " " + user.mname
-                            }}
-                            <br />
-
-                            {{ user.user_id }}
-                          </td>
-                          <td>
-                            {{ user.res_email }}
-                          </td>
-                          <td>
-                            <span
-                              class="badge 'text-center'"
-                              :class="{
-                                'badge-warning':
-                                  user.res_msg_status == 'pending',
-                                'badge-success': user.res_msg_status == 'sent',
-                              }"
+                      Resend Result
+                    </button>
+                    <div class="table-responsive-md">
+                      <table
+                        class="table table-sm table-striped table-bordered table-hover"
+                      >
+                        <thead>
+                          <tr class="text-left">
+                            <th
+                              class="d-flex justify-content-between"
+                              v-if="show"
                             >
-                              {{ user.res_msg_status }}
-                            </span>
-                          </td>
-                          <td class="text-center" width="50%">
-                            <p
+                              <input
+                                type="checkbox"
+                                v-model="selectAll"
+                                ref="rolesSelected"
+                                @change="calcSelected"
+                              />
+                              <span class="ml-1">Resend</span>
+                            </th>
+                            <th>#</th>
+                            <th width="40%">Student name</th>
+                            <th width="30%">Parent Mail</th>
+                            <th width="10%">Status</th>
+                            <th width="20%">Action</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr v-for="(user, index) in emailData" :key="index">
+                            <td v-if="user.res_msg_status == 'sent'">
+                              <input
+                                type="checkbox"
+                                v-model="selected"
+                                :value="user.res_msg_id"
+                                number
+                                :name="'check' + index"
+                                :checked="user.res_msg_id"
+                                @change="calcSelected"
+                              />
+                            </td>
+                            <td
+                              v-if="user.res_msg_status == 'pending' && show"
+                            ></td>
+
+                            <td>{{ index + 1 }}</td>
+                            <td style="max-width: 100px; word-wrap: break-word">
+                              {{
+                                user.fname + " " + user.lname + " " + user.mname
+                              }}
+                              <br />
+
+                              {{ user.user_id }}
+                            </td>
+                            <td>
+                              {{ user.res_email }}
+                            </td>
+                            <td>
+                              <span
+                                class="badge 'text-center'"
+                                :class="{
+                                  'badge-warning':
+                                    user.res_msg_status == 'pending',
+                                  'badge-success':
+                                    user.res_msg_status == 'sent',
+                                }"
+                              >
+                                {{ user.res_msg_status }}
+                              </span>
+                            </td>
+                            <td class="text-center" width="50%">
+                              <span
+                                @click="
+                                  form.id = user.res_msg_id;
+                                  form.email = user.res_email;
+                                  $bvModal.show('edit-email');
+                                "
+                                style="cursor: pointer"
+                                class="text-success font-weight-bolder"
+                              >
+                                Edit
+                              </span>
+                              <span>|</span>
+                              <span
+                                @click="
+                                  delete_email(
+                                    user.res_msg_id,
+                                    user.reg_id,
+                                    index
+                                  )
+                                "
+                                style="cursor: pointer"
+                                class="text-danger font-weight-bolder"
+                              >
+                                Delete
+                              </span>
+
+                              <!-- <p
                               class="d-flex justify-content-between remove-space"
                             >
                               <i
@@ -236,7 +299,7 @@
                                 class="fa fa-trash text-danger"
                                 aria-hidden="true"
                               ></i>
-                              <!-- <b-dropdown
+                              <b-dropdown
                           toggle-class="btn-icon btn-icon-only"
                           variant="link"
                           right
@@ -273,12 +336,21 @@
                               <span>Remove</span>
                             </button>
                           </div>
-                        </b-dropdown> -->
-                            </p>
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
+                        </b-dropdown>
+                            </p> -->
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <button
+                      v-if="checkedData != null && checkedData.length > 0"
+                      type="button"
+                      class="mr-2 btn btn-alternate float-right mt-2"
+                      @click="ResendMail"
+                    >
+                      Resend Result
+                    </button>
                   </div>
                   <div class="row" v-else>
                     <div class="col-md-12">
@@ -288,7 +360,7 @@
                     </div>
                   </div>
                 </div>
-                <div class="col-md-6 col-sm-12 col-xl-6 col-lg-6">
+                <div class="col-md-5 col-sm-12 col-xl-5 col-lg-5">
                   <div class="card parent p-5 text-bold">
                     <p><b>Dear Parent,</b> <br /></p>
                     <p>
@@ -435,6 +507,9 @@ export default {
       total_active_sess_term_result_email: 0,
       total_result_email: 0,
       send_result_by_email: {},
+      selected: [],
+      checkedData: null,
+      show: false,
       // subjects: {},
       // duplicates: {},
       // allocations: {},
@@ -445,7 +520,55 @@ export default {
       // allocation: {},
     };
   },
+  computed: {
+    selectAll: {
+      get() {
+        return (
+          this.selected.length === this.emailData.length &&
+          this.emailData.length > 0
+        );
+      },
+      set(value) {
+        if (value) {
+          this.selected = this.emailData.map((user) => user.res_msg_id);
+        } else {
+          this.selected = [];
+        }
+        this.calcSelected();
+      },
+    },
+  },
   methods: {
+    ResendMail() {
+      this.loading = true;
+      let data = this.checkedData;
+      axios
+        .post("/result/messaging/mail/send_result_by_email", data)
+        .then((res) => {
+          if (res.status == 200) {
+            toastr["success"]("Mail Sent Successfully", "success");
+          }
+
+          this.fetchMailData();
+        })
+        .catch((err) => {
+          // swal("Error", this.getMessage("failedMessage"), "error");
+        })
+        .finally(() => {
+          this.loading = false;
+          this.fetchMailData();
+          this.fetch_email_analytics();
+        });
+    },
+    toggleSelectAll() {
+      this.selectAll = !this.selectAll;
+    },
+    calcSelected() {
+      this.checkedData = this.emailData.filter((user) =>
+        this.selected.includes(user.res_msg_id)
+      );
+      // console.log(this.checkedData, 1222);
+    },
     fetchMail() {
       this.loading = true;
       axios
@@ -474,8 +597,18 @@ export default {
           filter: this.filter,
         })
         .then((res) => {
-          // console.log(res);
           this.emailData = res.data.data;
+
+          let sentExists = res.data.data.some(
+            (ele) => ele.res_msg_status === "sent"
+          );
+
+          if (sentExists) {
+            this.show = true;
+          } else {
+            this.show = false;
+          }
+
           if (res.data.data.length > 0) {
             this.loader = true;
           } else {

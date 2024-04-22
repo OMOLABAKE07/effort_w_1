@@ -1,12 +1,8 @@
 <template>
     <div class="example">
-        <div class="row">
-            <div class="col-md-4"></div>
-        </div>
 
-        <div class="card-body">
-        <apexchart height="350" type="bar" :options="chartOptions" :series="series"></apexchart>
-        </div>
+
+        <apexchart height="370" type="bar" :options="chartOptions" :series="series"></apexchart>
 
     </div>
   </template>
@@ -67,7 +63,7 @@
           },
           series: [{
 
-            data: [20000, 40000, 600000, 80000, 100000, 1200000,140000, 160000, 180000, 200000 ],
+            data: [20000, 40000, 600000, 80000, 100000, 1200000, 140000],
           }, {
 
           }],
