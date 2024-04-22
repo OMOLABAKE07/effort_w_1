@@ -514,7 +514,6 @@ Route::middleware([
                 Route::get('/onlineTransaction2', 'App\BursaryController@onlineTransaction2')->name('bursary.onlineTransaction');
                 Route::get('/getAllTransaction', 'App\BursaryController@getAllOnlineTransactions')->name('bursary.get_all_online_transactions');
                 Route::get('/settlements', 'App\BursaryController@settlements')->name('bursary.settlements');
-                Route::get('/settlements2', 'App\BursaryController@settlements2')->name('bursary.settlements');
 
                 Route::get('/getAllSettlements', 'App\BursaryController@getAllSettlements')->name('bursary.get_all_settlements');
 
@@ -1152,6 +1151,9 @@ Route::middleware([
                         Route::post('/set_schedule', 'App\Bursary\BursaryInvoiceController@get_users')->name('bursary.set_schedule');
                         Route::get('/invoice', 'App\Bursary\BursaryInvoiceController@school_invoice')->name('bursary.invoice');
                     });
+
+                Route::get('/settlements2', 'App\BursaryController@settlements2')->name('bursary.settlements');
+
                 });
             });
             //bursary module

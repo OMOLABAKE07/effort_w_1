@@ -409,7 +409,7 @@ import PageTitle from "@/AppLayouts/Components/PageTitle";
 import VueElementLoading from "vue-element-loading";
 import Spinner from "vue-spinkit";
 // import Pagination from "@/AppLayouts/Components/Pagination";
-import SettlementRatio from "../../StateWild/SettlementRatio";
+import SettlementRatio from "./SettlementRatio";
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 
 export default {
