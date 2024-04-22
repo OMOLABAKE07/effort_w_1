@@ -34,7 +34,7 @@
                 <p class="p-1 ">Download Result here:</p>
                 <a href="{{$parentEmail['result_url']}}">{{$parentEmail['result_url']}}</a>
                 <div class="p-1 mt-5 mb-4">
-                    <p>You can login to the School portal to download your ward's Result</p>
+                    <p>You can login to the School portal to download your ward's Invoice</p>
                 </div>
                 <div class="p-1">
                     <p>Regards, <br /></p>

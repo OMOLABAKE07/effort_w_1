@@ -616,7 +616,7 @@ export default {
       this.loading = true;
 
       axios
-        .post("/result/messaging/sms/update_phone", this.form)
+        .post(this.$route("invoice.messaging.sms.update_phone"), this.form)
         .then((res) => {
           this.loading = false;
           toastr.success("Parent Phone Changed");
@@ -640,8 +640,9 @@ export default {
       axios
         .get("/result/messaging/get_programme_result_message")
         .then((res) => {
-          this.programmes = res.data;
-          this.filter.progId = this.programmes[0].id;
+          console.log(res);
+          // this.programmes = res.data;
+          // this.filter.progId = this.programmes[0].id;
         })
         .catch((err) => {
           // swal("Error", this.getMessage("failedMessage"), "error");
