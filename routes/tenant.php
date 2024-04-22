@@ -1038,7 +1038,8 @@ Route::middleware([
             |   Bursary Routes
             |----------------------------------------------------
             */
-            Route::group(['prefix' => '/bursary'], function () {
+            Route::group([
+                'prefix' => '/bursary'], function () {
                 //pay instalment route
                 Route::post('/instalment/create', 'App\Bursary\Setup\InstalmentController@createInstalment')->name('bursary.instalment.create')->middleware(['can:bursary.instalment.create']);
                 Route::get('/instalment/get', 'App\Bursary\Setup\InstalmentController@getInstalment')->name('bursary.instalment.get');
