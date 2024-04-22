@@ -45,6 +45,10 @@
                    <button type="button" class="btn btn-primary btn-lg"><b>PROCEED TO PAY</b></button>
                    <button type="button" class="btn btn-secondary btn-lg"><b>PRINT INVOICE</b></button>
                </div>
+               <div class="col-md-6"></div>
+               <div class="col-md-2">
+                <button type="button" class="btn btn-primary btn-lg"><b>UPDATE INVOICE</b></button>
+               </div>
            </div>
           </div>
 
@@ -175,7 +179,10 @@
 
          <div class="container">
            <div class="row">
-               <div class="col-md-8"></div>
+               <div class="col-md-2">
+                <button type="button" class="btn btn-primary btn-lg"><b>UPDATE INVOICE</b></button>
+               </div>
+               <div class="col-md-6"></div>
                <div class="col-md-4">
                    <button type="button" class="btn btn-primary btn-lg"><b>PROCEED TO PAY</b></button>
                    <button type="button" class="btn btn-secondary btn-lg"><b>PRINT INVOICE</b></button>
