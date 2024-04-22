@@ -390,7 +390,7 @@ export default {
 
 <style scoped>
 .form-control::placeholder {
-    font-style: italic;
+    /* font-style: italic; */
     font-family: Arial, sans-serif;
     /* Change to your desired font */
     font-size: 10px;
