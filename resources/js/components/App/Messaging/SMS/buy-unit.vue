@@ -8,7 +8,8 @@
     <div class="card-body">
       <div class="alert alert-info">
         <i class="fa fa-info-circle mr-2"></i>
-        Single page SMS sent to a single number is charged at <b>&#8358;3</b>
+        Single page SMS sent to a single number is charged at
+        <b>&#8358;{{ this.$page.app.SMS_UNIT_PRICE }}</b>
       </div>
       <table
         class="table table-sm table-striped table-hover table-responsive-sm"

@@ -56,11 +56,26 @@
                 :content="'Here allow you to choose your own preference of result layout by clicking it.'"
               >
               </b-popover>
+              <div class="btn-actions-pane-right actions-icon-btn">
+                <button
+                  class="btn btn-alternate btn-lg mr-2"
+                  @click="$bvModal.show('buy-wht-unit')"
+                >
+                  <i class="fa fa-money mr-2"></i>Buy More Units
+                </button>
+                <!-- <button class="btn btn-alternate btn-lg">
+                  <span class="badge badge-light mr-2">{{ unitBought }}</span>
+                  Remaining Unit
+                </button> -->
+              </div>
             </div>
             <div class="card-body">
               <div class="row">
                 <div class="col-md-12">
-                  <ResultByWhatApp />
+                  <ResultByWhatApp
+                    :whatsappunitBought="whatsappunitBought"
+                    :getWhatsappSubscription="getWhatsappSubscription"
+                  />
                 </div>
               </div>
             </div>
@@ -224,6 +239,7 @@ export default {
       value: Boolean,
       setup: String,
       unitBought: 0,
+      whatsappunitBought: 0,
     };
   },
 
@@ -235,6 +251,22 @@ export default {
         .then((res) => {
           // this.subscription = res.data;
           this.unitBought = res.data.length > 0 ? res.data[0].sms_units : 0;
+        })
+        .catch((err) => {
+          swal("Error", "Unable to fetch SMS Subscription ", "error");
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
+    getWhatsappSubscription() {
+      this.loading = true;
+      axios
+        .get(this.$route("messaging.sms.subscription"))
+        .then((res) => {
+          // this.subscription = res.data;
+          this.whatsappunitBought =
+            res.data.length > 0 ? res.data[0].sms_units : 0;
         })
         .catch((err) => {
           swal("Error", "Unable to fetch SMS Subscription ", "error");
