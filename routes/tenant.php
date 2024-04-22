@@ -1038,7 +1038,8 @@ Route::middleware([
             |   Bursary Routes
             |----------------------------------------------------
             */
-            Route::group(['prefix' => '/bursary'], function () {
+            Route::group([
+                'prefix' => '/bursary'], function () {
                 //pay instalment route
                 Route::post('/instalment/create', 'App\Bursary\Setup\InstalmentController@createInstalment')->name('bursary.instalment.create')->middleware(['can:bursary.instalment.create']);
                 Route::get('/instalment/get', 'App\Bursary\Setup\InstalmentController@getInstalment')->name('bursary.instalment.get');
@@ -1226,6 +1227,7 @@ Route::middleware([
                     Route::get('/subscription', 'App\Messaging\SmsController@get_sms_subscription')->name('messaging.sms.subscription');
                     Route::post('/subscription_transaction/create', 'App\Messaging\SmsController@create_transaction')->name('messaging.sms.subscription_transaction.create')->middleware(['can:messaging.create_sms']);
                     Route::get('/subscription_transaction/response', 'App\Messaging\SmsController@transaction_response')->name('messaging.sms.subscription_transaction.response');
+                    Route::get('/get_whatapp_pricing', 'App\Messaging\SmsController@get_whatapp_pricing')->name('messaging.whatsapp.pricing');
                 });
             });
             // Messaging Route
