@@ -108,7 +108,7 @@ class BursaryInvoiceController extends Controller
             ])->select('student_registrations.bursary_payment_category_id', 'student_registrations.user_id as user_id')
             ->get()->toArray();
             
-        // Dispatch the job
+        // Dispatch the job for bursary-invoice
         ProcessBursaryInvoices::dispatch($student_registration, $categoryData, $selectedSessterm);
 
         return response()->json(['message' => 'Data saved successfully']);
