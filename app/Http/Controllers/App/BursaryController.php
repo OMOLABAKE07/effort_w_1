@@ -12,7 +12,6 @@ use App\Tenant\SubSchool;
 use App\Tenant\User;
 use App\TenantGateway;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Query\JoinClause;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
@@ -21,7 +20,7 @@ use Illuminate\Support\Facades\Http;
 use Inertia\Inertia;
 
 class BursaryController extends Controller
-    {
+{
     public function bursary()
     {
         return Inertia::render('App/Bursary/Index');
@@ -83,12 +82,6 @@ class BursaryController extends Controller
     public function newPaymentList()
     {
         return Inertia::render('App/Bursary/NewPaymentList/ClassPayment');
-    }
-
-    //function to render invoice mail
-    public function invoiceMail()
-    {
-        return Inertia::render('App/Bursary/InvoiceMessage/Index');
     }
 
     //function to render debtors list page
