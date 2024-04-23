@@ -631,7 +631,6 @@ class ELearningController extends Controller
                 ])->distinct()->get();
         }
 
-        // dd($subjects);
         return $subjects;
     }
 
