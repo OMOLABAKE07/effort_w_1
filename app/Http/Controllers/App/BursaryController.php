@@ -122,9 +122,9 @@ class BursaryController extends Controller
     }
 
     //function to render cash payment page
-    public function pay_cash()
+    public function pay_cash($studentId = null)
     {
-        return Inertia::render('App/Bursary/CashPay/Index');
+        return Inertia::render('App/Bursary/CashPay/Index', ['studentId' => $studentId]);
     }
 
     //function to render revenue amount page
