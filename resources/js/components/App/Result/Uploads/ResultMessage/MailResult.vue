@@ -697,8 +697,10 @@ export default {
         .then((res) => {
           // console.log(res, 1233);
           this.loading = false;
-          this.total_result_email = res.data.total_active_sess_term_result_sms;
-          this.total_active_sess_term_result_email = res.data.total_result_sms;
+          this.total_result_email =
+            res.data.total_active_sess_term_result_email;
+          this.total_active_sess_term_result_email =
+            res.data.total_result_email;
         })
 
         .finally(() => {

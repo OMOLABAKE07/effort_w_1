@@ -11,7 +11,7 @@
 
     <div class="shadow-sm p-2">
       <div class="row mb-0" style="border-bottom: 1px solid #dddddd !important">
-        <div class="col-md-4">
+        <div class="col-md-6">
           <div class="card mb-3 widget-content TotalBg" style="height: 80px">
             <div class="widget-content-wrapper">
               <div class="widget-content-left">
@@ -33,7 +33,7 @@
           </div>
         </div>
 
-        <div class="col-md-4">
+        <div class="col-md-6">
           <div class="card mb-3 widget-content TotalBg" style="height: 80px">
             <div class="widget-content-wrapper">
               <div class="widget-content-left">
@@ -43,22 +43,6 @@
               <div class="widget-content-right">
                 <div class="widget-numbers text-dark">
                   <strong> {{ total_result_whatsapp }} </strong>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-4">
-          <div class="card mb-3 widget-content TotalBg" style="height: 80px">
-            <div class="widget-content-wrapper">
-              <div class="widget-content-left">
-                <div class="widget-heading"><strong>Total</strong></div>
-                <div class="widget-subheading">Remaining Units</div>
-              </div>
-              <div class="widget-content-right">
-                <div class="widget-numbers text-dark">
-                  <strong> {{ whatsappunitBought || 0 }} </strong>
                 </div>
               </div>
             </div>
