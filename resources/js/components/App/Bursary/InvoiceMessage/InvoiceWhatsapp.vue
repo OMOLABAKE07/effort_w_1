@@ -173,6 +173,14 @@
             <!-- v-if="loader" -->
             <div class="card-body">
               <div class="scroll-area-lg">
+                <button
+                  v-if="checkedData != null && checkedData.length > 0"
+                  type="button"
+                  class="mr-2 btn btn-alternate float-right mb-3"
+                  @click="ResendResultByWhatsapp"
+                >
+                  Resend Result
+                </button>
                 <table
                   class="table table-striped table-sm table-bordered table-hover table-responsive-sm"
                 >
@@ -192,6 +200,18 @@
                   </thead>
                   <tbody>
                     <tr v-for="(user, index) in whatsappData" :key="index">
+                      <td v-if="user.res_msg_status == 'sent'">
+                        <input
+                          type="checkbox"
+                          v-model="selected"
+                          :value="user.res_msg_id"
+                          number
+                          :name="'check' + index"
+                          :checked="user.res_msg_id"
+                          @change="calcSelected"
+                        />
+                      </td>
+                      <td v-if="user.res_msg_status == 'pending' && show"></td>
                       <td>{{ index + 1 }}</td>
                       <td>
                         <strong>
@@ -210,7 +230,7 @@
                         <span
                           class="badge"
                           :class="{
-                            'badge-danger': user.res_msg_status == 'pending',
+                            'badge-warning': user.res_msg_status == 'pending',
                             'badge-success': user.res_msg_status == 'sent',
                           }"
                         >
@@ -218,38 +238,27 @@
                         </span>
                       </td>
                       <td class="text-center">
-                        <p class="d-flex justify-content-between remove-space">
-                          <button
-                            type="button"
-                            tabindex="0"
-                            class="dropdown-item"
-                            title="Edit"
-                            @click="
-                              form.id = user.res_msg_id;
-                              form.phone = user.res_whatsapp_phone_number;
-                              $bvModal.show('edit-phone');
-                            "
-                          >
-                            <i
-                              class="pe-7s-note text-primary font-weight-bolder mr-2"
-                            ></i>
-                            <span>Edit </span>
-                          </button>
-                          <button
-                            type="button"
-                            tabindex="0"
-                            class="dropdown-item"
-                            title="Remove"
-                            @click="
-                              deleteStudent(user.res_msg_id, user.reg_id, index)
-                            "
-                          >
-                            <i
-                              class="pe-7s-trash text-danger font-weight-bolder mr-2"
-                            ></i>
-                            <span>Remove</span>
-                          </button>
-                        </p>
+                        <span
+                          @click="
+                            form.id = user.res_msg_id;
+                            form.phone = user.res_whatsapp_phone_number;
+                            $bvModal.show('edit-phone');
+                          "
+                          style="cursor: pointer"
+                          class="text-success font-weight-bolder"
+                        >
+                          Edit
+                        </span>
+                        <span>|</span>
+                        <span
+                          @click="
+                            deleteStudent(user.res_msg_id, user.reg_id, index)
+                          "
+                          style="cursor: pointer"
+                          class="text-danger font-weight-bolder"
+                        >
+                          Delete
+                        </span>
                       </td>
                     </tr>
                   </tbody>
