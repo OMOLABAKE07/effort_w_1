@@ -118,7 +118,7 @@ export default {
         //       .then((res) => {
         //          this.settlement_data= res.data;
         //          console.log(this.settlement_data);
-                   
+
         //       })
         //       .catch((err) => {
         //       })
@@ -149,8 +149,8 @@ export default {
                  }
                  this.settlement_data.links = links
                  console.log(this.settlement_data)
-                 
-                   
+
+
               })
               .catch((err) => {
               })

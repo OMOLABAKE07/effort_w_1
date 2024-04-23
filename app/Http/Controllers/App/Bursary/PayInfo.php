@@ -5,6 +5,7 @@ namespace App\Http\Controllers\App\Bursary;
 use App\Http\Controllers\Controller;
 use App\Tenant\Bursary\BursaryPaymentTransaction;
 use App\Tenant\Bursary\BursarySchedule;
+use App\Tenant\BursaryInvoice;
 use App\Tenant\SessionTerm;
 use App\Tenant\StudentRegistration;
 use App\Tenant\User;
@@ -106,7 +107,7 @@ class PayInfo extends Controller
             })
                 // ->where('session_term_id', '!=', $owingST)
                 ->get();
-                
+
 
 
 
@@ -116,7 +117,7 @@ class PayInfo extends Controller
             /***************
              * //for each of the registration get the compulsory schedule and check if the student is owing.
              */
-             $test = [];
+            $test = [];
             foreach ($registrations as $key => $reg) {
                 /***********
                  * //////get the compulsory schedule
@@ -135,7 +136,7 @@ class PayInfo extends Controller
                         $query->where('status', 'active');
                     })
                     ->get();
-                    
+
 
                 /*******************
                  * ///for each of the schedule, check if the student is not owing
@@ -162,7 +163,7 @@ class PayInfo extends Controller
                     /********
                      * /////if the amount paid is less than the schedule amount, then the student is still owing. break the loop
                      */
-                     if ($scheTrans < $sche->amount ) {
+                    if ($scheTrans < $sche->amount) {
                         if ($owingSes->term_id > $regSes->term_id || $owingSes->session_id > $regSes->session_id) {
                             $owingStatus = 'owing';
                         }
@@ -176,7 +177,7 @@ class PayInfo extends Controller
                         $pay_cat =  $reg->bursary_payment_category_id;
                         //break;
                     }
-                    
+
                     // if (($owingSes->session_id != $regSes->session_id) && ($scheTrans < $sche->amount)) {
                     //     if ($owingSes->session_id > $regSes->session_id) {
                     //         $owingStatus = 'owing';
@@ -241,7 +242,6 @@ class PayInfo extends Controller
      */
     public function pendingPayment(Request $request)
     {
-
         $public_key = TenantGateway::where('tenant_id', tenant('id'))->with('gateway')->first()->gateway_public_key;
 
         $data = $request->all();
@@ -267,12 +267,11 @@ class PayInfo extends Controller
 
         $hash = hash('sha256', $public_key . $hashedPayload); #$hash = '';
 
-        if(is_null($data[0]['admin_email'])) {
+        if (is_null($data[0]['admin_email'])) {
             $user = User::where('id', $data[0]['user_id'])->first();
             $payment_email = createPaymentEmail($user);
             $data[0]['admin_email'] = $payment_email;
         }
-
         foreach ($request->all() as $key => $datas) {
             /////first check if user has made complete payment previously
             $scheTrans = checkPaid($datas['user_id'], $datas['id']);
@@ -281,13 +280,63 @@ class PayInfo extends Controller
                 if ($datas['instValue'] < 0) {
                     return response()->json(['message' => 'You can not pay less than 50 NGN'], 422);
                 }
+                
                 creatPendingTransaction($datas);
+                BursaryInvoice::updateOrCreate([
+                    'user_id' => $datas['user_id'],
+                    'bursary_schedule_id' => $datas['id'],
+                    'schedule_amount' => $datas['amount'],
+                    'session_term_id' => $datas['session_term_id'],
+    
+                ]);
             } else {
                 return response()->json(['message' => 'You do not owe'], 422);
             }
         }
 
         return response()->json(['data' => $data, 'xpress' => $hash]);
+    }
+
+    public function BursaryInvoicePaymentForOptional(Request $request)
+    {
+        // dd($request->all());
+        $checkedPayload = $request->input('checkedPayload');
+        $uncheckedPayload = $request->input('uncheckedPayload');
+
+        if (count($checkedPayload) > 0 && count($uncheckedPayload) == 0) {
+        }
+        // Save checked items
+        foreach ($checkedPayload as $item) {
+            // Create a new record
+            BursaryInvoice::updateOrCreate([
+                'user_id' => $item['user_id'],
+                'bursary_schedule_id' => $item['schedule_id'],
+                'schedule_amount' => $item['amount'],
+                'session_term_id' => $item['session_term_id'],
+
+            ]);
+        }
+
+
+        // Delete unchecked items
+        foreach ($uncheckedPayload as $item) {
+            // Delete the corresponding record if it exists
+            BursaryInvoice::where('user_id', $item['user_id'])
+                ->where('bursary_schedule_id', $item['schedule_id'])
+                ->delete();
+        }
+
+        return response()->json(['message' => 'Invoices saved successfully']);
+    }
+
+    public function removeInvoice(Request $request)
+    {
+        $schedule_Id = $request->schedule_Id;
+        $session_term_id = $request->session_Id;
+
+        BursaryInvoice::where('session_term_id', $session_term_id)
+        ->where('bursary_schedule_id',$schedule_Id)
+        ->delete();
     }
 
     /***********************
@@ -330,13 +379,24 @@ class PayInfo extends Controller
                 return response()->json(['message' => 'You can not pay less than 50 NGN'], 422);
             }
             $createdTransaction = creatPendingTransaction($request->all());
+            BursaryInvoice::updateOrCreate([
+                'user_id' => $createdTransaction['user_id'],
+                'bursary_schedule_id' => $createdTransaction['bursary_schedule_id'],
+                'schedule_amount' => $createdTransaction['amount_paid'],
+                'session_term_id' => $createdTransaction['session_term_id'],
+
+            ]);
         }
 
+
         $scheTrans = checkPaid($request->input('user_id'), $request->input('id'));
+        $transaction = BursaryPaymentTransaction::where('id', $createdTransaction->id)->first();
         if ($scheTrans < $request->input('amount')) {
-            $transaction = BursaryPaymentTransaction::where('id', $createdTransaction->id)->first();
             $transaction->status = 'APPROVED';
             $transaction->save();
+
+            UpdateInvoicePayment($transaction->user_id, $transaction->bursary_schedule_id, $transaction->amount_paid);
+
         }
 
         $user = User::where('id', $request->input('user_id'))->first();
@@ -356,6 +416,13 @@ class PayInfo extends Controller
                     return response()->json(['message' => 'You can not pay less than 50 NGN'], 422);
                 }
                 $createdTransaction = creatPendingTransaction($datas);
+                BursaryInvoice::updateOrCreate([
+                    'user_id' => $datas['user_id'],
+                    'bursary_schedule_id' => $datas['id'],
+                    'schedule_amount' => $datas['amount'],
+                    'session_term_id' => $datas['session_term_id'],
+    
+                ]);
             }
 
             $scheTrans = checkPaid($datas['user_id'], $datas['id']);
@@ -363,6 +430,7 @@ class PayInfo extends Controller
                 $transaction = BursaryPaymentTransaction::where('id', $createdTransaction->id)->first();
                 $transaction->status = 'APPROVED';
                 $transaction->save();
+                UpdateInvoicePayment($transaction->user_id, $transaction->bursary_schedule_id, $transaction->amount_paid);
             }
 
             $user = User::where('id', $datas['user_id'])->first();

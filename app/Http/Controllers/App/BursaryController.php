@@ -127,7 +127,20 @@ class BursaryController extends Controller
         return Inertia::render('App/Bursary/CashPay/Index');
     }
 
-    public function paymentType(Request $request){
+    //function to render revenue amount page
+    public function RevenueAmount()
+    {
+        return Inertia::render('App/Bursary/RevenueAmount/Index');
+    }
+
+
+    //function to render settlement reconciliation page
+    public function SettlementReconciliation()
+    {
+        return Inertia::render('App/Bursary/SettlementReconciliation/Index');
+    }
+    public function paymentType(Request $request)
+    {
         $paymentType = BursaryPaymentName::where([
             ['status', 'active']
         ])->select("bursary_payment_names.pay_option")->distinct()->get();
@@ -144,7 +157,7 @@ class BursaryController extends Controller
         $classDescID = $request->filters['classDescId'];
         $divisionID = $request->filters['progId'];
         $status = $request->filters['status'];
-    
+
         // Get the total amount of compulsory schedule
         $Compschedule = BursarySchedule::where([
             ['sub_school_id', $subschool_id],
@@ -152,9 +165,9 @@ class BursaryController extends Controller
             ['session_term_id', $ses_term],
             ['status', 'active']
         ])->whereHas('paymentname', function (Builder $query) {
-            $query->where(['pay_option' => 'COMPULSORY', 'status' => 'active']); 
+            $query->where(['pay_option' => 'COMPULSORY', 'status' => 'active']);
         })->sum('amount');
-    
+
         // Get the total amount of optional schedule
         $Optionschedule = BursarySchedule::where([
             ['sub_school_id', $subschool_id],
@@ -164,7 +177,7 @@ class BursaryController extends Controller
         ])->whereHas('paymentname', function (Builder $query) {
             $query->where(['pay_option' => 'OPTIONAL', 'status' => 'active']);
         })->sum('amount');
-    
+
         // Get the total amount paid for compulsory transactions
         $Comptransaction = DB::table('bursary_payment_transactions')
             ->join('bursary_schedules', 'bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
@@ -176,7 +189,7 @@ class BursaryController extends Controller
                 'bursary_payment_transactions.status' => 'APPROVED'
             ])
             ->sum('amount_paid');
-    
+
         // Get the total amount paid for optional transactions
         $Optransaction = DB::table('bursary_payment_transactions')
             ->join('bursary_schedules', 'bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
@@ -189,10 +202,11 @@ class BursaryController extends Controller
             ])
             ->sum('amount_paid');
 
-            $transactions = BursaryPaymentTransaction::with(['user', 'bursary_schedules'])
+        $transactions = BursaryPaymentTransaction::with(['user', 'bursary_schedules'])
             ->join('bursary_schedules', 'bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
             ->join('bursary_payment_names', 'bursary_payment_names.id', '=', 'bursary_schedules.bursary_payment_name_id')
-            ->join('class_descriptions as cd', 'cd.class_id', '=', 'bursary_schedules.class_id')
+            ->join('program_class', 'program_class.class_id', '=', 'bursary_schedules.class_id')
+            ->join('class_descriptions as cd', 'cd.class_id', '=', 'program_class.class_id')
             ->join('users', 'bursary_payment_transactions.user_id', '=', 'users.id')
             ->where([
                 'bursary_schedules.sub_school_id' => $subschool_id,
@@ -203,51 +217,50 @@ class BursaryController extends Controller
             ->where(['bursary_payment_names.pay_option' => $status])
             ->where(['bursary_payment_transactions.status' => 'APPROVED'])
             ->paginate(10);
-        
-            $groupedTransactions = [];
-            foreach ($transactions as $transaction) {
-                $userId = $transaction->user_id;
 
-                if (!isset($groupedTransactions[$userId])) {
-                    $groupedTransactions[$userId] = [
-                        'user' => $transaction->user,
-                        'transactions' => [],
-                        'bursary_schedules' => [],
-                        //  'total_amount' => 0,
+        $groupedTransactions = [];
+        foreach ($transactions as $transaction) {
+            $userId = $transaction->user_id;
+
+            if (!isset($groupedTransactions[$userId])) {
+                $groupedTransactions[$userId] = [
+                    'user' => $transaction->user,
+                    'transactions' => [],
+                    'bursary_schedules' => [],
+                    //  'total_amount' => 0,
                     'total_schedule_amount_expected' => 0
-                    ];
-                }
-
-                // Push transaction to the user's transactions array if it doesn't already exist
-                if (!in_array($transaction, $groupedTransactions[$userId]['transactions'], true)) {
-                    $groupedTransactions[$userId]['transactions'][] = $transaction;
-                }
-                
-                // Push associated bursary_schedule to the user's bursary_schedules array if it doesn't already exist
-                if (!in_array($transaction->bursary_schedules, $groupedTransactions[$userId]['bursary_schedules'], true)) {
-                    $groupedTransactions[$userId]['bursary_schedules'][] = $transaction->bursary_schedules;
-                }
-                foreach ($groupedTransactions[$userId]['bursary_schedules'] as $schedule) {
-                    // return $schedule;
-                    $groupedTransactions[$userId]['total_schedule_amount_expected'] += $schedule->amount;
-                }
-
-                $groupedTransactions[$userId]['total_transaction_amount'] = array_sum(array_column($groupedTransactions[$userId]['transactions'], 'amount_paid'));
-
+                ];
             }
 
-            // Convert the grouped data to array and paginate if needed
-            $paginatedGroupedTransactions = new \Illuminate\Pagination\LengthAwarePaginator(
-                array_values($groupedTransactions),
-                $transactions->total(),
-                3,
-                // $transactions->perPage(),
-                $transactions->currentPage(),
-                ['path' => \Illuminate\Pagination\Paginator::resolveCurrentPath()]
-            );
+            // Push transaction to the user's transactions array if it doesn't already exist
+            if (!in_array($transaction, $groupedTransactions[$userId]['transactions'], true)) {
+                $groupedTransactions[$userId]['transactions'][] = $transaction;
+            }
 
-    
-      // Calculate the outstanding balances
+            // Push associated bursary_schedule to the user's bursary_schedules array if it doesn't already exist
+            if (!in_array($transaction->bursary_schedules, $groupedTransactions[$userId]['bursary_schedules'], true)) {
+                $groupedTransactions[$userId]['bursary_schedules'][] = $transaction->bursary_schedules;
+            }
+            foreach ($groupedTransactions[$userId]['bursary_schedules'] as $schedule) {
+                // return $schedule;
+                $groupedTransactions[$userId]['total_schedule_amount_expected'] += $schedule->amount;
+            }
+
+            $groupedTransactions[$userId]['total_transaction_amount'] = array_sum(array_column($groupedTransactions[$userId]['transactions'], 'amount_paid'));
+        }
+
+        // Convert the grouped data to array and paginate if needed
+        $paginatedGroupedTransactions = new \Illuminate\Pagination\LengthAwarePaginator(
+            array_values($groupedTransactions),
+            $transactions->total(),
+            3,
+            // $transactions->perPage(),
+            $transactions->currentPage(),
+            ['path' => \Illuminate\Pagination\Paginator::resolveCurrentPath()]
+        );
+
+
+        // Calculate the outstanding balances
         $Compbalance = $Compschedule - $Comptransaction;
         $Optbalance = $Optionschedule - $Optransaction;
 
@@ -270,7 +283,7 @@ class BursaryController extends Controller
 
 
 
-    
+
 
     // return Inertia::render('App/Bursary/NewPaymentList/ClassPayment'); // This line seems unreachable
 

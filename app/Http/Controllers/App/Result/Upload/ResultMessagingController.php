@@ -610,6 +610,7 @@ class ResultMessagingController extends Controller
         ]);
         return $update;
     }
+    
     public function fetch_whatsapp_analytic(Request $request)
     {
 

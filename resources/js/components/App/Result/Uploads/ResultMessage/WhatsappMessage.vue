@@ -11,7 +11,7 @@
 
     <div class="shadow-sm p-2">
       <div class="row mb-0" style="border-bottom: 1px solid #dddddd !important">
-        <div class="col-md-6">
+        <div class="col-md-4">
           <div class="card mb-3 widget-content TotalBg" style="height: 80px">
             <div class="widget-content-wrapper">
               <div class="widget-content-left">
@@ -33,7 +33,7 @@
           </div>
         </div>
 
-        <div class="col-md-6">
+        <div class="col-md-4">
           <div class="card mb-3 widget-content TotalBg" style="height: 80px">
             <div class="widget-content-wrapper">
               <div class="widget-content-left">
@@ -43,6 +43,22 @@
               <div class="widget-content-right">
                 <div class="widget-numbers text-dark">
                   <strong> {{ total_result_whatsapp }} </strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card mb-3 widget-content TotalBg" style="height: 80px">
+            <div class="widget-content-wrapper">
+              <div class="widget-content-left">
+                <div class="widget-heading"><strong>Total</strong></div>
+                <div class="widget-subheading">Remaining Units</div>
+              </div>
+              <div class="widget-content-right">
+                <div class="widget-numbers text-dark">
+                  <strong> {{ whatsappunitBought || 0 }} </strong>
                 </div>
               </div>
             </div>
@@ -172,6 +188,14 @@
             <div class="col-md-7">
               <div class="card">
                 <div class="scroll-area-lg" v-if="loader">
+                  <button
+                    v-if="checkedData != null && checkedData.length > 0"
+                    type="button"
+                    class="mr-2 btn btn-alternate float-right mb-3"
+                    @click="ResendResultByWhatsapp"
+                  >
+                    Resend Result
+                  </button>
                   <table
                     class="table table-striped table-sm table-bordered table-hover table-responsive-sm text-left align-middle"
                   >
@@ -182,11 +206,20 @@
                     />
                     <thead>
                       <tr class="text-left">
-                        <th>#</th>
+                        <th class="d-flex justify-content-between" v-if="show">
+                          <input
+                            type="checkbox"
+                            v-model="selectAll"
+                            ref="rolesSelected"
+                            @change="calcSelected"
+                          />
+                          <span class="ml-1 mt-3">Resend</span>
+                        </th>
+                        <th width="5%">#</th>
                         <th>Student Name</th>
                         <th>Parent Line</th>
-                        <th>status</th>
-                        <th>Action</th>
+                        <th width="20%">status</th>
+                        <th width="15%">Action</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -195,6 +228,21 @@
                         v-for="(user, index) in whatsappData"
                         :key="index"
                       >
+                        <td v-if="user.res_msg_status == 'sent'">
+                          <input
+                            type="checkbox"
+                            v-model="selected"
+                            :value="user.res_msg_id"
+                            number
+                            :name="'check' + index"
+                            :checked="user.res_msg_id"
+                            @change="calcSelected"
+                          />
+                        </td>
+                        <td
+                          v-if="user.res_msg_status == 'pending' && show"
+                        ></td>
+
                         <td>{{ index + 1 }}</td>
                         <td>
                           <span class="font-weight-bold">{{
@@ -208,7 +256,7 @@
                           <span
                             class="badge"
                             :class="{
-                              'badge-danger': user.res_msg_status == 'pending',
+                              'badge-warning': user.res_msg_status == 'pending',
                               'badge-success': user.res_msg_status == 'sent',
                             }"
                           >
@@ -216,6 +264,66 @@
                           </span>
                         </td>
                         <td class="text-center">
+                          <span
+                            @click="
+                              form.id = user.res_msg_id;
+                              form.phone = user.res_whatsapp_phone_number;
+                              $bvModal.show('edit-phone');
+                            "
+                            style="cursor: pointer"
+                            class="text-success font-weight-bolder"
+                          >
+                            Edit
+                          </span>
+                          <span>|</span>
+                          <span
+                            @click="
+                              deleteStudent(user.res_msg_id, user.reg_id, index)
+                            "
+                            style="cursor: pointer"
+                            class="text-danger font-weight-bolder"
+                          >
+                            Delete
+                          </span>
+                          <!-- <p
+                              class="d-flex justify-content-kbetween remove-space"
+                            >
+                              <button
+                                type="button"
+                                tabindex="0"
+                                class="btn btn-alternative btn-sm"
+                                title="Edit"
+                                @click="
+                                  form.id = user.res_msg_id;
+                                  form.phone = user.res_msg_phone_number;
+                                  $bvModal.show('edit-phone');
+                                "
+                              >
+                                <i
+                                  class="pe-7s-note text-primary font-weight-bolder mr-2"
+                                ></i>
+                              </button>
+                              <button
+                                type="button"
+                                tabindex="0"
+                                class="dropdown-item"
+                                title="Remove"
+                                @click="
+                                  deleteStudent(
+                                    user.res_msg_id,
+                                    user.reg_id,
+                                    index
+                                  )
+                                "
+                              >
+                                <i
+                                  class="pe-7s-trash text-danger font-weight-bolder mr-2"
+                                ></i>
+                              </button>
+                            </p> -->
+                        </td>
+
+                        <!-- <td class="text-center">
                           <p
                             class="d-flex justify-content-kbetween remove-space"
                           >
@@ -233,7 +341,7 @@
                               <i
                                 class="pe-7s-note text-primary font-weight-bolder mr-2"
                               ></i>
-                              <!-- <span>Edit </span> -->
+                           
                             </button>
                             <button
                               type="button"
@@ -251,10 +359,10 @@
                               <i
                                 class="pe-7s-trash text-danger font-weight-bolder mr-2"
                               ></i>
-                              <!-- <span>Remove</span> -->
+                            
                             </button>
                           </p>
-                        </td>
+                        </td> -->
                         <!-- <td class="text-center">
                         <div
                           class="btn-actions-pane-right text-capitalize actions-icon-btn"
@@ -302,6 +410,14 @@
                       </tr>
                     </tbody>
                   </table>
+                  <button
+                    v-if="checkedData != null && checkedData.length > 0"
+                    type="button"
+                    class="mr-2 btn btn-alternate float-right mb-3"
+                    @click="ResendResultByWhatsapp"
+                  >
+                    Resend Result
+                  </button>
                 </div>
                 <div class="row text-center" v-else>
                   <div class="alert alert-warning col-md-12">
@@ -401,6 +517,14 @@
         </form>
       </div>
     </b-modal>
+    <b-modal
+      size="md"
+      id="buy-wht-unit"
+      hide-footer
+      :title="'Buy More WhatsApp Units'"
+    >
+      <buy-unit :my_modal="this.$bvModal" />
+    </b-modal>
   </div>
 </template>
 
@@ -414,6 +538,8 @@ import Spinner from "vue-spinkit";
 import Trend from "vuetrend";
 import toastr from "toastr";
 import { library } from "@fortawesome/fontawesome-svg-core";
+import buyUnit from "@/components/App/Messaging/SMS/whatsapp-buy-unit";
+
 import {
   faTrashAlt,
   faCheck,
@@ -426,7 +552,6 @@ import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 
 library.add(faTrashAlt, faCheck, faAngleDown, faAngleUp, faTh, faCalendarAlt);
 export default {
-  props: {},
   components: {
     PageTitle,
     VuePerfectScrollbar,
@@ -435,8 +560,13 @@ export default {
     "font-awesome-icon": FontAwesomeIcon,
     trend: Trend,
     Spinner,
+    "buy-unit": buyUnit,
   },
   layout: (h, page) => h(Main, [page]),
+  props: {
+    whatsappunitBought: Number,
+    getWhatsappSubscription: Function,
+  },
   data() {
     return {
       heading: "Payment List",
@@ -470,9 +600,86 @@ export default {
       total_result_whatsapp: 0,
       whatsappLoad: false,
       loader: false,
+      selected: [],
+      checkedData: null,
     };
   },
+  computed: {
+    selectAll: {
+      get() {
+        return (
+          this.selected.length === this.whatsappData.length &&
+          this.whatsappData.length > 0
+        );
+      },
+      set(value) {
+        if (value) {
+          this.selected = this.whatsappData.map((user) => user.res_msg_id);
+        } else {
+          this.selected = [];
+        }
+        this.calcSelected();
+      },
+    },
+  },
   methods: {
+    showModal() {
+      this.$bvModal.show("buy-wht-unit");
+    },
+    ResendResultByWhatsapp() {
+      this.loading = true;
+      let data = this.checkedData;
+      axios
+        .post("/result/messaging/whatsapp/send_result_by_whatsapp", data)
+        .then((res) => {
+          if (res.status == 200) {
+            toastr["success"]("Mail Sent Successfully", "success");
+          }
+
+          this.FetchSmsData();
+          this.getSmsSubscription();
+          this.getTotal();
+        })
+        .catch((err) => {
+          if (err.response.status == 500) {
+            const swalWithBootstrapButtons = this.$swal.mixin({
+              customClass: {
+                confirmButton: "btn btn-alternate btn-lg mr-2 btn-md",
+              },
+              buttonsStyling: false,
+            });
+            swalWithBootstrapButtons
+              .fire({
+                title: `${err.response.data.message}`,
+                // text: "You won't be able to revert this!",
+                icon: "warning",
+                showCloseButton: false,
+                showCancelButton: false,
+                focusConfirm: false,
+                showConfirmButton: true,
+                confirmButtonText: "Buy More Units",
+              })
+              .then((result) => {
+                if (result.isConfirmed) {
+                  this.showModal();
+                }
+              });
+          }
+        })
+        .finally(() => {
+          this.loading = false;
+          this.FetchSmsData();
+          this.getTotal();
+        });
+    },
+    toggleSelectAll() {
+      this.selectAll = !this.selectAll;
+    },
+    calcSelected() {
+      this.checkedData = this.whatsappData.filter((user) =>
+        this.selected.includes(user.res_msg_id)
+      );
+    },
     fetchData() {
       this.loading = true;
       axios
@@ -529,6 +736,15 @@ export default {
           this.whatsappData = res.data.data;
 
           this.whatsappLoad = true;
+          let sentExists = res.data.data.some(
+            (ele) => ele.res_msg_status === "sent"
+          );
+
+          if (sentExists) {
+            this.show = true;
+          } else {
+            this.show = false;
+          }
           if (res.data.data.length > 0) {
             this.loader = true;
           } else {
@@ -581,7 +797,7 @@ export default {
     deleteStudent(rec, stu_reg_id, idx) {
       this.$swal({
         icon: "warning",
-        title: "Delete Student For Email",
+        title: "Delete Student For WhatsApp",
         text: "Are you sure you want to perform this operation?",
         type: "warning",
         showCancelButton: true,
@@ -620,19 +836,45 @@ export default {
     sendResultByWhatsapp() {
       this.loading = true;
       axios
-        .post(
-          "/result/messaging/whatsapp/send_result_by_whatsapp",
-          this.whatsappData
-        )
+        .post("/result/messaging/whatsapp/send_result_by_whatsapp", {
+          data: this.whatsappData,
+          filter: this.filter,
+          remain_unit_balance: this.whatsappunitBought,
+        })
         .then((res) => {
           if (res.status == 200) {
             toastr["success"]("Mail Sent Successfully", "success");
           }
 
           this.FetchSmsData();
+          this.getSmsSubscription();
           this.getTotal();
         })
         .catch((err) => {
+          if (err.response.status == 500) {
+            const swalWithBootstrapButtons = this.$swal.mixin({
+              customClass: {
+                confirmButton: "btn btn-alternate btn-lg mr-2 btn-md",
+              },
+              buttonsStyling: false,
+            });
+            swalWithBootstrapButtons
+              .fire({
+                title: `${err.response.data.message}`,
+                // text: "You won't be able to revert this!",
+                icon: "warning",
+                showCloseButton: false,
+                showCancelButton: false,
+                focusConfirm: false,
+                showConfirmButton: true,
+                confirmButtonText: "Buy More Units",
+              })
+              .then((result) => {
+                if (result.isConfirmed) {
+                  this.showModal();
+                }
+              });
+          }
           // swal("Error", this.getMessage("failedMessage"), "error");
         })
         .finally(() => {
