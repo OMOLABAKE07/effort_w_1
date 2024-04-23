@@ -1129,13 +1129,13 @@ Route::middleware([
 
                 //Invoice  messaging routes
 
-                Route::group(['prefix'=> '/messaging'], function (){
-                    Route::get('/', 'App\Bursary\InvoiceMessagingController@invoice_message_index')->name('invoice.admin.messaging');
+                Route::group(['prefix' => '/messaging'], function () {
+                    Route::get('/', 'App\Bursary\InvoiceMessagingController@invoice_message_index')->name('bursary.invoice.admin.messaging');
                     Route::get('get_programme_invoice_message', 'App\Bursary\InvoiceMessagingController@get_programme_invoice_message')->name('invoice.messaging.get_programme_invoice_message');
                     Route::post('get_all_classes_invoice_message', 'App\Bursary\InvoiceMessagingController@get_all_classes_invoice_message')->name('invoice.messaging.get_all_classes_invoice_message');
 
-                    Route::group(['prefix'=> '/sms'], function () {
-                        Route::post('/', 'App\Bursary\InvoiceMessagingController@fetch_sms_populate')->name('invoice.messaging.sms.all'); 
+                    Route::group(['prefix' => '/sms'], function () {
+                        Route::post('/', 'App\Bursary\InvoiceMessagingController@fetch_sms_populate')->name('invoice.messaging.sms.all');
                         Route::post('/fetch_sms', 'App\Bursary\InvoiceMessagingController@fetch_sms')->name('invoice.messaging.sms.fetch_sms');
                         Route::post('/update_phone', 'App\Bursary\InvoiceMessagingController@editPhone')->name('invoice.messaging.sms.update_phone');
                         Route::post('/send_sms', 'App\Bursary\InvoiceMessagingController@send_sms')->name('invoice.messaging.sms.send_sms');
@@ -1143,7 +1143,7 @@ Route::middleware([
                         Route::get('/analytic', 'App\Bursary\InvoiceMessagingController@fetch_sms_analytic')->name('invoice.messaging.sms.analytic');
                     });
 
-                    Route::group(['prefix'=> '/whatsapp'], function () {
+                    Route::group(['prefix' => '/whatsapp'], function () {
                         Route::post('/fetch_whatsapp_populate', 'App\Bursary\InvoiceMessagingController@fetch_whatsapp_populate')->name('invoice.messaging.whatsapp.populate');
                         Route::post('/fetch_whatsapp', 'App\Bursary\InvoiceMessagingController@fetch_whatsapp')->name('invoice.messaging.whatsapp.fetch');
                         Route::post('/update_phone', 'App\Bursary\InvoiceMessagingController@editPhone_whatsapp')->name('invoice.messaging.whatsapp.update_phone');
@@ -1156,11 +1156,10 @@ Route::middleware([
                         Route::post('/email_message', 'App\Bursary\InvoiceMessagingController@email_message')->name('invoice.messaging.email_message');
                         Route::post('/fetch_email', 'App\Bursary\InvoiceMessagingController@fetch_email')->name('invoice.messaging.fetch_email');
                         Route::post('/edit_email', 'App\Bursary\InvoiceMessagingController@edit_email')->name('invoice.messaging.edit_email');
-                        Route::post('/delete_email','App\Bursary\InvoiceMessagingController@delete_email')->name('invoice.messaging.delete_email');
+                        Route::post('/delete_email', 'App\Bursary\InvoiceMessagingController@delete_email')->name('invoice.messaging.delete_email');
                         Route::post('/fetch_email_analytics', 'App\Bursary\InvoiceMessagingController@fetch_email_analytics')->name('invoice.messaging.fetch_email_analytics');
                         Route::post('/send_invoice_by_email', 'App\Bursary\InvoiceMessagingController@send_invoice_by_email')->name('invoice.messaging.send_invoice_by_email');
                     });
-
                 });
 
 
