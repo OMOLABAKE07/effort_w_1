@@ -1155,7 +1155,8 @@ Route::middleware([
                 Route::post('/save-changed-schedule', 'App\Bursary\BursaryReportController@saveChangedSchedule')->name('bursary.save.changed.schedule');
 
                 //wallet route
-                Route::get('/wallet', 'App\Bursary\WalletController@index')->name('bursary.wallet.all');
+                Route::get('/wallet', 'App\Bursary\WalletController@index')->name('bursary.student.wallet');
+                Route::get('/school/wallet', 'App\Bursary\WalletController@school_index')->name('bursary.school.wallet');
                 Route::post('/myward/login_as/{id}', 'App\Bursary\WalletController@loginAs')->name('bursary.wallet.login-as');
 
                 Route::group(['prefix' => '/generate_invoice'], function () {
@@ -1169,10 +1170,10 @@ Route::middleware([
 
                         Route::get('/invoice', 'App\Bursary\BursaryInvoiceController@school_invoice')->name('bursary.invoice');
                     });
-                    Route::get('/revenueAmount', 'App\BursaryController@RevenueAmount')->name('bursary.revenueAmount');
-                    Route::get('/settlements2', 'App\BursaryController@settlements2')->name('bursary.settlements');
-                    Route::get('/onlineTransaction2', 'App\BursaryController@onlineTransaction2')->name('bursary.onlineTransaction');
-                    Route::get('/settlementReconciliation', 'App\BursaryController@SettlementReconciliation')->name('bursary.settlementReconciliation');
+                    Route::get('/revenueAmount', 'App\BursaryController@RevenueAmount')->name('bursary.online_transaction.revenue');
+                    Route::get('/settlements2', 'App\BursaryController@settlements2')->name('bursary.online_transaction.settlement');
+                    Route::get('/onlineTransaction2', 'App\BursaryController@onlineTransaction2')->name('bursary.online_transaction.new');
+                    Route::get('/settlementReconciliation', 'App\BursaryController@SettlementReconciliation')->name('bursary.online_transaction.reconciliation');
                 });
             });
             //bursary module
