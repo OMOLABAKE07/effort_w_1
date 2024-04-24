@@ -122,7 +122,7 @@ class NewBursaryModuleSeeder extends Seeder
                         'mod_name' => 'Generate Invoice',
                         'mod_links' => json_encode(['link' => 'bursary.view_pay_schedule', 'permission' => 'bursary.payschedule.invoice.generate']),
                         'mod_description' => 'View set schedules for a class and generate invoice for the class',
-                        'is_sidebar' => 'NO',  
+                        'is_sidebar' => 'YES',  
                         'mod_icon' => 'pe-7s-voicemail',       
                     ],
                     [
