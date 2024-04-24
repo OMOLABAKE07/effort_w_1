@@ -1196,6 +1196,7 @@ Route::middleware([
 
                 Route::group(['prefix' => '/generate_invoice'], function () {
                     Route::post('/generate', 'App\Bursary\BursaryInvoiceController@generate')->name('bursary.set_schedule');
+                    Route::post('/analytics', 'App\Bursary\BursaryInvoiceController@analytics')->name('bursary.analytics');
                     Route::group(['prefix' => '/schedule'], function () {
                         Route::get('/view', 'App\Bursary\BursaryInvoiceController@view_pay_schedule')->name('bursary.view_pay_schedule');
                         Route::post('/fetch', 'App\Bursary\BursaryInvoiceController@fetch_schedule')->name('bursary.fetch_schedule');

@@ -32,83 +32,20 @@
           <!-- pay history -->
           <div class="main-card mb-3 card shadow" v-if="userHasPermission('bursary.payschedule.view')">
             <div class="row justify-content-around">
-              <div class="col-sm-1 card mt-3 ml-1 widget-content">
+              <div class="col-sm-1 card mt-3 ml-1 widget-content" v-for="st in classes" :key="st.id">
                 <div class="widget-content-wrapper">
                   <div class="widget-content-left">
-                    <div class="widget-heading">JSS 1</div>
+                    <div class="widget-heading">{{ st.class_name }}</div>
                   </div>
                   <div class="widget-content-right">
                     <div class="widget-numbers text-success">
-                      <span class="fa fa-check"></span>
+                      <span v-if="st && st.invoice_status == 'yes'" class="fa fa-check"></span>
+                      <span v-if="st && st.invoice_status == 'no'" class="fa fa-times text-danger"></span>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div class="col-sm-1 card mt-3 ml-1 widget-content">
-                <div class="widget-content-wrapper">
-                  <div class="widget-content-left">
-                    <div class="widget-heading">JSS 2</div>
-                  </div>
-                  <div class="widget-content-right">
-                    <div class="widget-numbers text-danger">
-                      <span class="fa fa-times"></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="col-sm-1 card mt-3 ml-1 widget-content">
-                <div class="widget-content-wrapper">
-                  <div class="widget-content-left">
-                    <div class="widget-heading">JSS 3</div>
-                  </div>
-                  <div class="widget-content-right">
-                    <div class="widget-numbers text-success">
-                      <span class="fa fa-check"></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="col-sm-1 card mt-3 ml-1 widget-content">
-                <div class="widget-content-wrapper">
-                  <div class="widget-content-left">
-                    <div class="widget-heading">SSS 1</div>
-                  </div>
-                  <div class="widget-content-right">
-                    <div class="widget-numbers text-success">
-                      <span class="fa fa-check"></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="col-sm-1 card mt-3 ml-1 widget-content">
-                <div class="widget-content-wrapper">
-                  <div class="widget-content-left">
-                    <div class="widget-heading">SSS 2</div>
-                  </div>
-                  <div class="widget-content-right">
-                    <div class="widget-numbers text-danger">
-                      <span class="fa fa-times"></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="col-sm-1 card mt-3 ml-1 widget-content">
-                <div class="widget-content-wrapper">
-                  <div class="widget-content-left">
-                    <div class="widget-heading">SSS 3</div>
-                  </div>
-                  <div class="widget-content-right">
-                    <div class="widget-numbers text-success">
-                      <span class="fa fa-check"></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
             </div>
 
             <div class="card-body mt-3">
@@ -141,7 +78,7 @@
                 <div v-if="selectedClass && selectedSesTerm"
                   class="col-12 col-md-2 btn-large mb-3 d-flex justify-content-center">
                   <button class="btn btn-lg btn-success" type="button"
-                    @click="fetchPayCategories(selectedSesTerm, selectedClass)">
+                    @click="fetchPayCategories(selectedSesTerm, selectedClass), fetchAnalytics(selectedSesTerm)">
                     <i class="" aria-hidden="true"></i>
                     <span>Fetch</span>
                   </button>
@@ -326,7 +263,9 @@ export default {
       bursaryPaymentNames: {},
       bursaryPaymentArray: {},
       bursaryPaymentCategories: {},
-      categoryData: []
+      categoryData: [],
+      analytics: [],
+      classes:''
     };
   },
 
@@ -446,7 +385,6 @@ export default {
         showLoaderOnConfirm: true,
       }).then((result) => {
         if (result.value) {
-          // this.Loading = true;
 
           axios
             .post("/bursary/generate_invoice/generate",
@@ -461,14 +399,36 @@ export default {
               this.getLesson();
             })
             .catch((error) => {
-              // this.$swal("Error", this.getMessage("failedMessage"), "error");
-              // this.Loading = false;
+
             });
         } else {
           this.$swal("Cancelled", "Operation Cancelled", "info");
         }
       });
     },
+    
+
+
+    fetchAnalytics(selectedSesTerm) {
+      this.Loading = true;
+
+      axios
+        .post("/bursary/generate_invoice/analytics", {
+          selectedSessterm: selectedSesTerm,
+        })
+        .then((res) => {
+          this.classes = res.data.data;
+          console.log(this.classes);
+        })
+        .catch((err) => {
+          //   this.$swal("Error", this.getMessage("failedMessage"), "error");
+          //   console.log(err.response.data.message);
+        })
+        .finally(() => (this.Loading = false));
+    },
+
+
+
   },
 
   computed: {
@@ -499,6 +459,7 @@ export default {
   },
 
   mounted() {
+    // console.log(this.selectedSesTerm, 333);
     this.getAllSesterm();
     this.getClasses();
   },

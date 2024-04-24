@@ -118,7 +118,49 @@ class BursaryInvoiceController extends Controller
         return response()->json(['message' => 'Data saved successfully']);
     }
 
-    public function fetch_invoice($user_id, $sessTermId)
+    public function analytics(Request $request)
+    {
+        $subschid = Cookie::get('current_sub_school');
+        $selectedSessterm = $request->selectedSessterm;
+
+        $classes = DB::table('classes as cl')
+        ->join('divisions as div', 'div.id', 'cl.division_id')
+        ->where('div.sub_school_id', $subschid)
+        ->select('cl.*')->get();
+
+        // $getStudentBursaryInvoice = BursaryInvoice::join('bursary_schedules as bs', 'bs.id', 'bursary_invoices.bursary_schedule_id')
+        // ->join('bursary_payment_categories as bpc', 'bpc.id', 'bs.bursary_payment_category_id')
+        // ->join('student_registrations as reg', 'reg.bursary_payment_category_id', 'bpc.id')
+        // // ->join('class_descriptions as cd', 'reg.class_description_id', 'cd.id')
+        // ->join('program_class as pc', 'pc.program_id', 'reg.programme_id')
+        // ->where([
+        //             'reg.session_term_id' => $selectedSessterm,
+        //             'bs.class_id' => $selectedClass
+        //         ])->get()->toArray();
+    
+
+        foreach ($classes as $key => $class) {
+            
+            # code...
+            $getStudentBursaryInvoice = BursaryInvoice::join('bursary_schedules as bs', 'bs.id', 'bursary_invoices.bursary_schedule_id')
+            ->where(['bs.class_id'=>$class->id,'bursary_invoices.session_term_id'=>$selectedSessterm])->first();
+
+            if(is_null($getStudentBursaryInvoice)) {
+                $class->invoice_status = 'no';
+            } else {
+                $class->invoice_status = 'yes';
+            }
+        };
+
+        // $getStudentBursaryInvoice = BursaryInvoice::where(['user_id'=>$user_id,'session_term_id'=>$sessTermId])->get();
+        return response()->json(['data'=>$classes, 'message' => 'Data saved successfully']);
+
+        
+    }
+
+
+
+    public function fetch_invoice($user_id ,$sessTermId)
     {
         $user = User::find($user_id);
         $learnerDetails = $user->lname . " " . $user->fname . " " . $user->mname;
