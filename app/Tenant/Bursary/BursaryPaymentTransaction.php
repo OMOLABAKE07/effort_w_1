@@ -18,7 +18,7 @@ class BursaryPaymentTransaction extends Model
 
     public function sesterm()
     {
-        return $this->belongsTo(SessionTerm::class);
+        return $this->belongsTo(SessionTerm::class,);
     }
 
     public function payschedule()

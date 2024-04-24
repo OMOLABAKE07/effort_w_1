@@ -530,9 +530,9 @@ Route::middleware([
 
                 Route::get('/newPaymentList', 'App\BursaryController@newPaymentList')->name('bursary.new_payment_list');
                 Route::get('/newStudentPay', 'App\BursaryController@studentPay')->name('bursary.student_pay');
+                Route::post('/fetchAnalytics', 'App\BursaryController@fetchAnalytics')->name('bursary.fetch_analytics');
 
                 Route::post('/newClassPayment', 'App\BursaryController@newClassPayment')->name('bursary.new_class_payment');
-                Route::post('/fetchClassAnalytics', 'App\BursaryController@fetchClassAnalytics')->name('bursary.fetch_class_analytics');
                 Route::get('/payment-type', 'App\BursaryController@paymentType')->name('bursary.payment_type');
 
                 Route::post('/studentPay', 'App\BursaryReportController@studentPay')->name('bursary.student_pay');
