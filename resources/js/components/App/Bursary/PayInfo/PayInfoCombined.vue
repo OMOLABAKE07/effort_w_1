@@ -96,7 +96,7 @@
           <!-- optional pay single -->
           <div class="main-card mb-1 card shadow-none" v-if="optionalSchedule.length > 0">
             <div class="card-header">
-              <i class="header-icon pe-7s-cash icon-gradient bg-plum-plate"></i> Optional Payments &nbsp;
+              <i class="header-icon pe-7s-cash icon-gradient bg-plum-plate"></i> Optional Paymentsddd &nbsp;
               <b-badge href="#" variant="info" id="optn" pill><i class="fa fa-question"
                   aria-hidden="true"></i></b-badge>
               <b-popover target="optn" :placement="'right'" title="Optional Pay" triggers="hover focus"
