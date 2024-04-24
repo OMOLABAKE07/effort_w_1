@@ -530,9 +530,9 @@ Route::middleware([
 
                 Route::get('/newPaymentList', 'App\BursaryController@newPaymentList')->name('bursary.new_payment_list');
                 Route::get('/newStudentPay', 'App\BursaryController@studentPay')->name('bursary.student_pay');
+                Route::post('/fetchAnalytics', 'App\BursaryController@fetchAnalytics')->name('bursary.fetch_analytics');
 
                 Route::post('/newClassPayment', 'App\BursaryController@newClassPayment')->name('bursary.new_class_payment');
-                Route::post('/fetchClassAnalytics', 'App\BursaryController@fetchClassAnalytics')->name('bursary.fetch_class_analytics');
                 Route::get('/payment-type', 'App\BursaryController@paymentType')->name('bursary.payment_type');
 
                 Route::post('/studentPay', 'App\BursaryReportController@studentPay')->name('bursary.student_pay');
@@ -1196,6 +1196,7 @@ Route::middleware([
 
                 Route::group(['prefix' => '/generate_invoice'], function () {
                     Route::post('/generate', 'App\Bursary\BursaryInvoiceController@generate')->name('bursary.set_schedule');
+                    Route::post('/analytics', 'App\Bursary\BursaryInvoiceController@analytics')->name('bursary.analytics');
                     Route::group(['prefix' => '/schedule'], function () {
                         Route::get('/view', 'App\Bursary\BursaryInvoiceController@view_pay_schedule')->name('bursary.view_pay_schedule');
                         Route::post('/fetch', 'App\Bursary\BursaryInvoiceController@fetch_schedule')->name('bursary.fetch_schedule');

@@ -7,10 +7,14 @@ use App\Jobs\ProcessBursaryInvoices;
 use App\Tenant\Bursary\BursaryPaymentCategory;
 use App\Tenant\Bursary\BursaryPaymentName;
 use App\Tenant\Bursary\BursaryPaymentTransaction;
+use App\Tenant\Bursary\BursarySchedule;
 use App\Tenant\BursaryInvoice;
+use App\Tenant\Classes;
 use App\Tenant\StudentRegistration;
+use App\Tenant\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
+use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 
 class BursaryInvoiceController extends Controller
@@ -107,16 +111,106 @@ class BursaryInvoiceController extends Controller
                 'pc.class_id' => $selectedClass
             ])->select('student_registrations.bursary_payment_category_id', 'student_registrations.user_id as user_id')
             ->get()->toArray();
-            
+
         // Dispatch the job for bursary-invoiceee
         ProcessBursaryInvoices::dispatch($student_registration, $categoryData, $selectedSessterm);
 
         return response()->json(['message' => 'Data saved successfully']);
     }
 
+    public function analytics(Request $request)
+    {
+        $subschid = Cookie::get('current_sub_school');
+        $selectedSessterm = $request->selectedSessterm;
+
+        $classes = DB::table('classes as cl')
+        ->join('divisions as div', 'div.id', 'cl.division_id')
+        ->where('div.sub_school_id', $subschid)
+        ->select('cl.*')->get();
+
+        // $getStudentBursaryInvoice = BursaryInvoice::join('bursary_schedules as bs', 'bs.id', 'bursary_invoices.bursary_schedule_id')
+        // ->join('bursary_payment_categories as bpc', 'bpc.id', 'bs.bursary_payment_category_id')
+        // ->join('student_registrations as reg', 'reg.bursary_payment_category_id', 'bpc.id')
+        // // ->join('class_descriptions as cd', 'reg.class_description_id', 'cd.id')
+        // ->join('program_class as pc', 'pc.program_id', 'reg.programme_id')
+        // ->where([
+        //             'reg.session_term_id' => $selectedSessterm,
+        //             'bs.class_id' => $selectedClass
+        //         ])->get()->toArray();
+    
+
+        foreach ($classes as $key => $class) {
+            
+            # code...
+            $getStudentBursaryInvoice = BursaryInvoice::join('bursary_schedules as bs', 'bs.id', 'bursary_invoices.bursary_schedule_id')
+            ->where(['bs.class_id'=>$class->id,'bursary_invoices.session_term_id'=>$selectedSessterm])->first();
+
+            if(is_null($getStudentBursaryInvoice)) {
+                $class->invoice_status = 'no';
+            } else {
+                $class->invoice_status = 'yes';
+            }
+        };
+
+        // $getStudentBursaryInvoice = BursaryInvoice::where(['user_id'=>$user_id,'session_term_id'=>$sessTermId])->get();
+        return response()->json(['data'=>$classes, 'message' => 'Data saved successfully']);
+
+        
+    }
+
+
+
     public function fetch_invoice($user_id ,$sessTermId)
     {
-        $getStudentBursaryInvoice = BursaryInvoice::where(['user_id'=>$user_id,'session_term_id'=>$sessTermId])->get();
-        return response()->json(['data'=>$getStudentBursaryInvoice, 'message' => 'Data saved successfully']);
+        $user = User::find($user_id);
+        $learnerDetails = $user->lname . " " . $user->fname . " " . $user->mname;
+        $compulsory_invoice = [];
+        $optional_invoice = [];
+        $compulsory_total = ['schedule_amount' => 0, 'paid_amount' => 0, 'balance' => 0];
+        $optional_total = ['schedule_amount' => 0, 'paid_amount' => 0, 'balance' => 0];
+        $total_balance = 0;
+
+        // Retrieve invoices
+        $invoices = BursaryInvoice::join('bursary_schedules as bs', 'bursary_invoices.bursary_schedule_id', 'bs.id')
+            ->join('bursary_payment_names as bpn', 'bpn.id', 'bs.bursary_payment_name_id')
+            ->join('classes', 'classes.id', 'bs.class_id') // Joining the classes table
+            ->select('bursary_invoices.*', 'classes.*')
+            ->where(['bursary_invoices.user_id' => $user_id, 'bursary_invoices.session_term_id' => $sessTermId])->get();
+
+        // return $invoices;
+
+        // Loop through invoices
+        foreach ($invoices as $invoice) {
+            // Check if schedule_info and paymentname are set and not null
+            if (isset($invoice->scheduleInfo) && isset($invoice->scheduleInfo['paymentname'])) {
+                // Check if pay_option is compulsory
+                $studentClass = $invoice->class_name;
+
+                $invoice_number = $invoice->bursary_schedule_id;
+                $total_balance += $invoice->balance;
+                if ($invoice->scheduleInfo['paymentname']['pay_option'] === 'COMPULSORY') {
+                    $compulsory_invoice[] = $invoice;
+                    $compulsory_total['schedule_amount'] += $invoice->schedule_amount;
+                    $compulsory_total['paid_amount'] += $invoice->paid_amount;
+                    $compulsory_total['balance'] += $invoice->balance;
+                } else {
+                    $optional_invoice[] = $invoice;
+                    $optional_total['schedule_amount'] += $invoice->schedule_amount;
+                    $optional_total['paid_amount'] += $invoice->paid_amount;
+                    $optional_total['balance'] += $invoice->balance;
+                }
+            }
+        }
+        return response()->json([
+            'compulsory_invoice' => $compulsory_invoice,
+            'optional_invoice' => $optional_invoice,
+            'compulsory_total' => $compulsory_total,
+            'optional_total' => $optional_total,
+            'total_balance' => $total_balance,
+            'learnerDetails' => $learnerDetails,
+            'invoice_number' => $invoice_number,
+            'studentClass' => $studentClass,
+            'message' => 'Data saved successfully'
+        ]);
     }
 }

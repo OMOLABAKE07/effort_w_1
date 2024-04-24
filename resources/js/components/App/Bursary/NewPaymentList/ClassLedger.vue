@@ -29,8 +29,7 @@
                                             <div class="widget-title">
                                                 <h6 style="margin-bottom: 1rem;">Total Expected</h6>
                                                 <div class="">
-                                                    <span class="widget-numbers text-warning">{{
-                compulsoryTotal | toCurrency }}</span>
+                                                    <span class="widget-numbers text-warning">{{compulsoryTotal | toCurrency }}</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -80,14 +79,14 @@
                                 <div class="left">
                                     <div class="widget-title text-center text-white">
                                         <span><b>Total Paid:</b></span> <br>
-                                        <span class="widget-numbers" style="color: #6dfcb2;">{{ totalPaid |
+                                        <span class="widget-numbers" style="color: #6dfcb2;">{{ optionalTotalPaid |
                 toCurrency }}</span>
                                     </div>
                                 </div>
                                 <div class="right">
                                     <div class="widget-title text-center text-white">
                                         <span><b>Balance:</b></span> <br>
-                                        <span class="widget-numbers" style="color: #6dfcb2;">{{ totalBalance |
+                                        <span class="widget-numbers" style="color: #6dfcb2;">{{ optionalTotalBalance |
                 toCurrency }}</span>
                                     </div>
                                 </div>
@@ -105,7 +104,7 @@
                                 <div class="widget-title">
                                     <h6 style="margin-bottom: 1rem;">Total Expected</h6>
                                     <div class="">
-                                        <span class="widget-numbers text-warning">{{ totalOutstandingBalance |
+                                        <span class="widget-numbers2 text-warning">{{ outstandingBalance |
                 toCurrency }}</span>
                                     </div>
                                 </div>
@@ -158,7 +157,7 @@
                                 </div>
                             </div>
                             <div class="col-md-2 mb-3" v-if="filter.classDescId && filter.progId">
-                                <button class="btn btn-alternate btn-sm" @click="newClassPayment()">
+                                <button class="btn btn-alternate btn-sm" @click="newClassPayment(), fetchAnalytics()">
                                     <i class="fa fa-sync-alt"></i> Fetch Payment List
                                 </button>
                             </div>
@@ -216,11 +215,11 @@
                                         <!-- <td>{{ student.total_schedule_amount_expected - student.total_transaction_amount
                                             }} </td> -->
                                         <!-- <td>{{ student.total_schedule_amount_expected - student.total_transaction_amount }} </td> -->
-                                        <td>{{ student.total_compulsory }}</td>
-                                        <td>{{ student.total_optional }}</td>
-                                        <td>{{ student.total_payable }}</td>
-                                        <td>{{ student.total_paid }}</td>
-                                        <td>{{ student.total_balance }}</td>
+                                        <td>{{ Number(student.total_compulsory).toLocaleString() }}</td>
+                                        <td>{{ Number(student.total_optional).toLocaleString() }}</td>
+                                        <td>{{ Number(student.total_payable).toLocaleString() }}</td>
+                                        <td>{{ Number(student.total_paid ).toLocaleString()}}</td>
+                                        <td>{{ Number(student.total_balance).toLocaleString() }}</td>
                                         <td>
                                             <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
                                                 <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
@@ -370,12 +369,16 @@ export default {
             optionalTotal: 0,
             totalPaid: 0,
             totalBalance: 0,
-            totalOutstandingBalance: 0,
+            outstandingBalance: "",
             compulsory: '',
             student_registration: [],
             optional: "",
             current: {},
-            invoice: null
+            class_id: '',
+            invoice: null,
+            analytics_data:"",
+            optionalTotalPaid:"",
+            optionalTotalBalance:"",
         }
     },
     filters: {
@@ -491,28 +494,29 @@ export default {
                     this.loading = false;
                 });
         },
-
-        fetchClassAnalytics() {
-            const classDescId = this.filter.classDescId;
-            const progId = this.filter.progId;
-
-            axios.post('/fetchClassAnalytics', { filters: { classDescId, progId } })
+        fetchAnalytics() {
+            axios.post('/bursary/fetchAnalytics',{ filters: this.filter })
                 .then(response => {
-                    // Handle the response data here
-                    const classAnalytics = response.data;
+                    this.analytics_data = response.data;
+                    console.log(this.analytics_data, 777);
 
-                    // Now you can use classAnalytics in your frontend code
-                    console.log(classAnalytics);
 
-                    // For example, you can update component data properties
-                    this.compulsoryTotal = classAnalytics.totalCompulsory;
-                    this.optionalTotal = classAnalytics.totalOptional;
-                    this.totalPaid = classAnalytics.totalPaid;
-                    this.totalBalance = classAnalytics.totalBalance;
-                    this.outstandingBalance = classAnalytics.outstandingBalance;
+                    // Update the Vue data properties with the received data
+                    //Compulsory Schedule
+                    this.compulsoryTotal = response.data.totalCompschedule;
+                    this.totalPaid = response.data.totalComptransaction;
+                    this.totalBalance = response.data.totalCompschedule - response.data.totalComptransaction;
+                    
+                    //Optinal Schedule
+                    this.optionalTotal = response.data.totalOptionschedule;
+                    this.optionalTotalPaid = response.data.totalOptransaction 
+                    this.optionalTotalBalance = response.data.totalOptionschedule - response.data.totalOptransaction 
+
+                    //Outsatanding Total
+                    this.outstandingBalance = response.data.outstandingBalance;
                 })
                 .catch(error => {
-                    console.error('Error fetching class analytics:', error);
+                    console.error('Error fetching analytics:', error);
                 });
         },
         printDemo() {
@@ -565,18 +569,21 @@ export default {
     },
     mounted() {
         this.getProgramme();
-        this.fetchClassAnalytics();
+        // this.fetchAnalytics();
     },
     watch: {
         "filter.progId": function () {
             this.getClasses();
         },
-        "filter.classDescId": function () {
-            // this.newClassPayment(this.filter);
+        "filter.progId": function () {
+            this.fetchAnalytics(this.filter.progId);
         },
 
         "filter.sessionTermID": function () {
-            // this.newClassPayment(this.filter);
+            this.fetchAnalytics(this.filter.sessionTermID);
+        },
+        "filter.classDescId": function () {
+            this.fetchAnalytics(this.filter.classDescId);
         },
     }
 }
