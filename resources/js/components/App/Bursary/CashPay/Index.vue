@@ -28,7 +28,7 @@
           </div>
         </div>
         <div class="card-body">
-          <cashpay :FeeSetting="FeeSetting"/>
+          <cashpay :FeeSetting="FeeSetting" :studentID = "studentId"/>
         </div>
       </div>
   </div>
@@ -61,6 +61,7 @@ import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 library.add(faTrashAlt, faCheck, faAngleDown, faAngleUp, faTh, faCalendarAlt);
 export default {
   props: {
+    studentId: String
   },
   components: {
     PageTitle,
@@ -75,7 +76,7 @@ export default {
   layout: (h, page) => h(Main, [page]),
   data () {
     return {
-    heading: "Cash Payment",
+    heading: "Cash Payments",
     subheading:"Manage Cash Payment",
     icon: "header-icon pe-7s-piggy icon-gradient bg-tempting-azure",
     slickOptions2: {

@@ -213,7 +213,7 @@ export default {
   data() {
     return {
       heading: "Invoice Message  ",
-      subheading: "Manage I nvoice Message",
+      subheading: "Manage Invoice Message",
       icon: "vsm-icon pe-7s-tools",
       currentTab: "tab1",
       loading: false,
@@ -233,7 +233,7 @@ export default {
         .get(this.$route("messaging.sms.subscription"))
         .then((res) => {
           // this.subscription = res.data;
-          this.unitBought = res.data.length > 0 ? res.data[0].sms_units : 0;
+          this.unitBought = res.data.length > 0 ? Number(res.data[0].sms_units) : 0;
         })
         .catch((err) => {
           swal("Error", "Unable to fetch SMS Subscription ", "error");

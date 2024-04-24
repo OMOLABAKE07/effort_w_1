@@ -6,10 +6,10 @@
             <div class="row justify-content-center">
                 <div class="col-md-12 mb-3">
                     <AdminNameFilter :componentType="'bursary'"  @payPurpose="getPurpose($event)"
-                                        @batchId="getBatchId($event)"  @studentID="getData($event)"/>
+                                        @batchId="getBatchId($event)"  :studentID="studentID"/>
                 </div>                               
             </div>
-            <div class="card-body" v-if="studentID != '' && studentID != undefined">
+            <div class="card-body" v-if="(purpose == 'admission' && batchId > 0) || (purpose == 'registered')">
                 <div v-if="FeeSetting == 'single'">
                     <payinfosingle :studentID="studentID" :payChannel="'cash'" :key="studentID" :purpose="purpose" :batchId="batchId"/>
                 </div>
@@ -26,7 +26,7 @@
 <script>
 import payinfosingle from "../PayInfo/PayInfoSingle";
 import payinfocombined from "../PayInfo/PayInfoCombined";
-import AdminNameFilter from "../AdminFilter"
+import AdminNameFilter from "../AdminFilter2"
 import { library } from "@fortawesome/fontawesome-svg-core";
 import {
   faTrashAlt,
@@ -48,10 +48,11 @@ export default {
     },
     props:{
         FeeSetting: String,
+        studentID: String
     },
     data(){
         return {
-            studentID: '',
+            // studentID: '',
             batchId:'',
             purpose:'',
         }

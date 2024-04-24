@@ -79,7 +79,7 @@ class LoanApplicationController extends Controller
 
 
     if ($detailData) {
-        Mail::to('Ahmed.Abdulkareem@Wemabank.com')
+        Mail::to('precious.akpan@wemabank.com')
                 ->cc('DigitalSolutions@Wemabank.com')
                 ->bcc('smehelpdesk@wemabank.com')
                 ->bcc('admin@edutams.net')

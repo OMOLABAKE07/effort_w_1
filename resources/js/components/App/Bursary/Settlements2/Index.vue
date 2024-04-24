@@ -62,119 +62,113 @@
                   </select>
                 </div>
               </div>
-              <SettlementRatio />
+
+              <b-card class="main-card shadow-md mb-4">
+
+                  <SettlementRatio />
+
+            </b-card>
+
             </div>
 
-            <div class="col-md-3 text text-center">
-              <div class="text-body mb-5">
-                <h2><b>Bank Settlements</b></h2>
-              </div>
-              <div
-                class="col-md-12 mb-4 p-3"
-                style="
-                  border: 2px solid #d9d9d9;
-                  border-radius: 7px;
-                  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-                "
-              >
-                <div style="font-weight: 700; font-size: 12px">
-                  <i>Today:</i>
-                </div>
-                <div
-                  style="
 
-                    font-weight: 700;
-                    font-size: 21px;
-                  "
-                  class="text-success"
-                >
-                  N 600, 000
-                </div>
-              </div>
-              <div
-                class="col-md-12 mb-4 p-3"
-                style="
-                  border: 2px solid #d9d9d9;
-                  border-radius: 7px;
-                  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-                "
-              >
-                <div style="font-weight: 700; font-size: 12px">
-                  <i>This Week:</i>
-                </div>
-                <div
-                  style="
+            <div class="col-md-3">
+                            <div class="row text-center pl-5 pr-5">
+                                <div class="col-md-12 mb-3" style="font-weight: 800">
+                                    <h4><b>Bank Settlements</b></h4>
+                                </div>
 
-                    font-weight: 700;
-                    font-size: 21px;
-                  "
-                   class="text-success"
-                >
-                  N 600, 000
-                </div>
-              </div>
-              <div
-                class="col-md-12 mb-4 p-3"
-                style="
-                  border: 2px solid #d9d9d9;
-                  border-radius: 7px;
-                  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-                "
-              >
-                <div style="font-weight: 700; font-size: 12px">
-                  <i>This Month:</i>
-                </div>
-                <div
-                  style="
-
-                    font-weight: 700;
-                    font-size: 21px;
-                  "
-                   class="text-success"
-                >
-                  N 600, 000
-                </div>
-              </div>
-              <div
-                class="col-md-12 mb-5 p-3"
-                style="
-                  border: 2px solid #d9d9d9;
-                  border-radius: 7px;
-                  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-                "
-              >
-                <div style="font-weight: 700; font-size: 12px">
-                  <i>This Year:</i>
-                </div>
-                <div
-                  style="
-
-                    font-weight: 700;
-                    font-size: 21px;
-                  "
-                   class="text-success"
-                >
-                  N 600, 000
-                </div>
-              </div>
-            </div>
+                                <div class="col-md-12 mb-4 p-3" style="
+                                        border: 2px solid #d9d9d9;
+                                        border-radius: 7px;
+                                        box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);
+                                    ">
+                                    <div style="
+                                            font-weight: 700;
+                                            font-size: 12px;
+                                        ">
+                                        <i>Today:</i>
+                                    </div>
+                                    <div style="
+                                            font-weight: 700;
+                                            font-size: 21px;
+                                        " class="text-success">
+                                        N 600, 000
+                                    </div>
+                                </div>
+                                <div class="col-md-12 mb-4 p-4" style="
+                                        border: 2px solid #d9d9d9;
+                                        border-radius: 7px;
+                                        box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);
+                                    ">
+                                    <div style="
+                                            font-weight: 700;
+                                            font-size: 12px;
+                                        ">
+                                        <i>This Week:</i>
+                                    </div>
+                                    <div style="
+                                            font-weight: 700;
+                                            font-size: 21px;
+                                        " class="text-success">
+                                        N 600, 000
+                                    </div>
+                                </div>
+                                <div class="col-md-12 mb-4 p-4" style="
+                                        border: 2px solid #d9d9d9;
+                                        border-radius: 7px;
+                                        box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);
+                                    ">
+                                    <div style="
+                                            font-weight: 700;
+                                            font-size: 12px;
+                                        ">
+                                        <i>This Month:</i>
+                                    </div>
+                                    <div style="
+                                            font-weight: 700;
+                                            font-size: 21px;
+                                        " class="text-success">
+                                        N 600, 000
+                                    </div>
+                                </div>
+                                <div class="col-md-12 p-4" style="
+                                        border: 2px solid #d9d9d9;
+                                        border-radius: 7px;
+                                        box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);
+                                    ">
+                                    <div style="
+                                            font-weight: 700;
+                                            font-size: 12px;
+                                        ">
+                                        <i>This Year:</i>
+                                    </div>
+                                    <div style="
+                                            font-weight: 700;
+                                            font-size: 21px;
+                                        " class="text-success">
+                                        N 600, 000
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
           </div>
 
 
-          <div class="row mt-3">
-            <div class="col-md-4 d-flex flex-column mb-3">
+          <div class="row mt-5">
+            <div class="col-md-3 d-flex flex-column mb-3">
               <div style="position: absolute; top: -18px; font-weight: 700">
                 <i>From:</i>
               </div>
               <input type="date" class="form-control" />
             </div>
-          <div class="col-md-4 d-flex flex-column mb-3">
+          <div class="col-md-3 d-flex flex-column mb-3">
               <div style="position: absolute; top: -18px; font-weight: 700">
                 <i>To:</i>
               </div>
               <input type="date" class="form-control" />
             </div>
-            <div class="col-md-2 d-flex flex-column mb-3">
+            <div class="col-md-4 d-flex flex-column mb-3">
 
               <input
                 type="text"
@@ -415,7 +409,7 @@ import PageTitle from "@/AppLayouts/Components/PageTitle";
 import VueElementLoading from "vue-element-loading";
 import Spinner from "vue-spinkit";
 // import Pagination from "@/AppLayouts/Components/Pagination";
-import SettlementRatio from "../../StateWild/SettlementRatio";
+import SettlementRatio from "./SettlementRatio";
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 
 export default {
