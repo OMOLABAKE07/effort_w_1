@@ -197,7 +197,6 @@ class BursaryController extends Controller
         $classAnalytics['totalBalance'] = $totalBalance;
         $classAnalytics['outstandingBalance'] = max(0, $totalBalance);
 
-        dd($classAnalytics);
         return $classAnalytics;
     }
 
