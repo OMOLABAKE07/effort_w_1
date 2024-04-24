@@ -64,11 +64,7 @@
     7 => 'Illuminate\\Pagination\\PaginationServiceProvider',
     8 => 'Illuminate\\Session\\SessionServiceProvider',
     9 => 'Illuminate\\View\\ViewServiceProvider',
-<<<<<<< HEAD
-    10 => 'Meneses\\LaravelMpdf\\LaravelMpdfServiceProvider',
-=======
     10 => 'Mccarlosen\\LaravelMpdf\\LaravelMpdfServiceProvider',
->>>>>>> develop
     11 => 'Facade\\Ignition\\IgnitionServiceProvider',
     12 => 'Felixkiss\\UniqueWithValidator\\ServiceProvider',
     13 => 'Fideloper\\Proxy\\TrustedProxyServiceProvider',
