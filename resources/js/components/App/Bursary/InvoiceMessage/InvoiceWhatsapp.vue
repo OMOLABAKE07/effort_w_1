@@ -191,6 +191,15 @@
                   />
                   <thead>
                     <tr class="text-left">
+                      <th class="d-flex justify-content-between" v-if="show">
+                        <input
+                          type="checkbox"
+                          v-model="selectAll"
+                          ref="rolesSelected"
+                          @change="calcSelected"
+                        />
+                        <span class="ml-1 mt-3">Resend</span>
+                      </th>
                       <th>#</th>
                       <th>Student Name</th>
                       <th>Parent Line</th>
@@ -199,7 +208,11 @@
                     </tr>
                   </thead>
                   <tbody>
-                    <tr v-for="(user, index) in whatsappData" :key="index">
+                    <tr
+                      class="text-left"
+                      v-for="(user, index) in whatsappData"
+                      :key="index"
+                    >
                       <td v-if="user.res_msg_status == 'sent'">
                         <input
                           type="checkbox"
@@ -211,18 +224,19 @@
                           @change="calcSelected"
                         />
                       </td>
+
                       <td v-if="user.res_msg_status == 'pending' && show"></td>
+
                       <td>{{ index + 1 }}</td>
+
                       <td>
-                        <strong>
-                          {{
-                            user.lname + " " + user.fname + " " + user.mname
-                          }} </strong
-                        ><br />
-                        <span>
-                          {{ user.user_id }}
-                        </span>
+                        <span class="font-weight-bold">{{
+                          user.fname + " " + user.lname + " " + user.mname
+                        }}</span>
+                        <br />
+                        {{ user.user_id }}
                       </td>
+
                       <td class="text-center">
                         {{ user.res_whatsapp_phone_number }}
                       </td>
@@ -263,6 +277,14 @@
                     </tr>
                   </tbody>
                 </table>
+                <button
+                  v-if="checkedData != null && checkedData.length > 0"
+                  type="button"
+                  class="mr-2 btn btn-alternate float-right mb-3"
+                  @click="ResendResultByWhatsapp"
+                >
+                  Resend Result
+                </button>
               </div>
             </div>
           </div>
@@ -432,9 +454,88 @@ export default {
       total_result_whatsapp: 0,
       whatsappLoad: false,
       loader: false,
+      selected: [],
+      checkedData: null,
     };
   },
+  computed: {
+    selectAll: {
+      get() {
+        return (
+          this.selected.length === this.whatsappData.length &&
+          this.whatsappData.length > 0
+        );
+      },
+      set(value) {
+        if (value) {
+          this.selected = this.whatsappData.map((user) => user.res_msg_id);
+        } else {
+          this.selected = [];
+        }
+        this.calcSelected();
+      },
+    },
+  },
   methods: {
+    showModal() {
+      this.$bvModal.show("buy-wht-unit");
+    },
+
+    ResendResultByWhatsapp() {
+      this.loading = true;
+      let data = this.checkedData;
+      axios
+        .post("/result/messaging/whatsapp/send_result_by_whatsapp", data)
+        .then((res) => {
+          if (res.status == 200) {
+            toastr["success"]("Mail Sent Successfully", "success");
+          }
+
+          this.FetchSmsData();
+          this.getSmsSubscription();
+          this.getTotal();
+        })
+        .catch((err) => {
+          if (err.response.status == 500) {
+            const swalWithBootstrapButtons = this.$swal.mixin({
+              customClass: {
+                confirmButton: "btn btn-alternate btn-lg mr-2 btn-md",
+              },
+              buttonsStyling: false,
+            });
+            swalWithBootstrapButtons
+              .fire({
+                title: `${err.response.data.message}`,
+                // text: "You won't be able to revert this!",
+                icon: "warning",
+                showCloseButton: false,
+                showCancelButton: false,
+                focusConfirm: false,
+                showConfirmButton: true,
+                confirmButtonText: "Buy More Units",
+              })
+              .then((result) => {
+                if (result.isConfirmed) {
+                  this.showModal();
+                }
+              });
+          }
+        })
+        .finally(() => {
+          this.loading = false;
+          this.FetchSmsData();
+          this.getTotal();
+        });
+    },
+    toggleSelectAll() {
+      this.selectAll = !this.selectAll;
+    },
+    calcSelected() {
+      this.checkedData = this.whatsappData.filter((user) =>
+        this.selected.includes(user.res_msg_id)
+      );
+    },
+
     fetchData() {
       this.loading = true;
       axios
