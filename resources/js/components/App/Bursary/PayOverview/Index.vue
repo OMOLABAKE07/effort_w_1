@@ -27,7 +27,7 @@
       <!-- <div class="col-md-12" v-if="currentTab === 'tab2'">
         <paylist v-if="userHasPermission('bursary.paylist.view')"/>
       </div> -->
-      <div class="col-md-12" v-if="currentTab === 'tab2'">
+      <!-- <div class="col-md-12" v-if="currentTab === 'tab2'">
         <ClassPayment v-if="userHasPermission('bursary.paylist.view')"/>
       </div>
       <div class="col-md-12" v-if="currentTab === 'tab3'">
@@ -35,7 +35,7 @@
       </div>
       <div class="col-md-12" v-if="currentTab === 'tab4'">
         <studentLedger v-if="userHasPermission('bursary.debtorlist.view')"/>
-      </div>
+      </div> -->
   </div>
   </transition>
 </template>
