@@ -1201,10 +1201,8 @@ Route::middleware([
                         Route::get('/view', 'App\Bursary\BursaryInvoiceController@view_pay_schedule')->name('bursary.view_pay_schedule');
                         Route::post('/fetch', 'App\Bursary\BursaryInvoiceController@fetch_schedule')->name('bursary.fetch_schedule');
                         Route::post('/set_schedule', 'App\Bursary\BursaryInvoiceController@get_users')->name('bursary.set_schedule');
-                        Route::get('/fetch_invoice/{user_id}/{sessTermId}', 'App\Bursary\BursaryInvoiceController@fetch_invoice')->name('bursary.invoice');
-                        Route::get('/invoice', 'App\Bursary\BursaryInvoiceController@school_invoice')->name('bursary.invoice');
-
-                        Route::get('/invoice', 'App\Bursary\BursaryInvoiceController@school_invoice')->name('bursary.invoice');
+                        // Route::get('/fetch_invoice/{user_id}/{sessTermId}', 'App\Bursary\BursaryInvoiceController@fetch_invoice')->name('bursary.invoice');
+                        // Route::get('/invoice', 'App\Bursary\BursaryInvoiceController@school_invoice')->name('bursary.invoice');
                     });
                     Route::get('/revenueAmount', 'App\BursaryController@RevenueAmount')->name('bursary.online_transaction.revenue');
                     Route::get('/settlements2', 'App\BursaryController@settlements2')->name('bursary.online_transaction.settlement');

@@ -8,15 +8,15 @@
           <div class="container">
             <div class="row">
               <div class="col-md-3">
-                <img :src="subschool.image" alt="image" width="30%" />
+                <img :src="student.school_image" alt="image" width="30%" />
               </div>
               <div class="col-md-9">
                 <p>
                   <b
-                    ><span class="potter">{{ subschool.sub_sch_name }}</span>
+                    ><span class="potter">{{ student.sub_sch_name }}</span>
                     <br />
                     <span class="plot text-center">{{
-                      subschool.sub_sch_address
+                      student.sub_sch_address
                     }}</span>
                   </b>
                 </p>
@@ -25,24 +25,30 @@
           </div>
         </div>
         <div class="text-center mt-3">
-          <h1><b>2023/2024 First Term Invoice</b></h1>
+          <h1>
+            <b>{{ student.sesname }} {{ student.term_name }} Invoice</b>
+          </h1>
         </div>
 
         <!-- learner details, info and invoice number -->
         <div class="container">
           <div class="row">
-            <div class="col-md-4">
+            <div class="col-md-6">
               <h3><b>Learner Details</b></h3>
-              <h4>{{ learnerDetails }}</h4>
-              <h4>Class: {{ studentClass }}</h4>
+              <h4>
+                {{ student.lname }} {{ student.fname }} {{ student.mname }}
+              </h4>
+              <h4>Class: {{ student.class_name }} {{ student.arm_name }}</h4>
             </div>
 
-            <div class="col-md-4"></div>
+            <div class="col-md-2"></div>
             <div class="col-md-4">
               <h3><b>Invoice Number:</b> {{ invoice_number }}</h3>
               <!-- <h4><b>Issue Date:</b> {{ currentDate }}</h4>
               <h4><b>Due Date: </b> May 2 2023</h4> -->
-              <h4><b>Balance Due:</b> {{ total_balance }}</h4>
+              <h4>
+                <b>Balance Due:</b> {{ Number(total_balance).toLocaleString() }}
+              </h4>
             </div>
           </div>
         </div>
@@ -94,51 +100,104 @@
 
             <!-- for the compulsory payment rows and colums and first total -->
 
-            <tr v-for="compulsory in compulsory_invoice" :key="compulsory.id">
-              <th scope="row" class="sideWord">COMPULSORY</th>
-              <td>{{ compulsory.schedule_info.paymentname.name }}</td>
-              <td>{{ compulsory.schedule_amount }}</td>
-              <td>{{ compulsory.paid_amount }}</td>
-              <td>{{ compulsory.balance }}</td>
-            </tr>
+            <template v-for="(compulsory, i) in compulsory_invoice">
+              <tr
+                v-if="
+                  i == 0 ||
+                  compulsory.schedule_info.paymentname.pay_option !==
+                    compulsory_invoice[i - 1].schedule_info.paymentname
+                      .pay_option
+                "
+                :key="compulsory.id"
+              >
+                <th
+                  scope="row"
+                  class="sideWord"
+                  :rowspan="compulsory_invoice.length"
+                >
+                  COMPULSORY
+                </th>
+                <td>{{ compulsory.schedule_info.paymentname.name }}</td>
+                <td>
+                  {{ Number(compulsory.schedule_amount).toLocaleString() }}
+                </td>
+                <td>{{ Number(compulsory.paid_amount).toLocaleString() }}</td>
+                <td>{{ Number(compulsory.balance).toLocaleString() }}</td>
+              </tr>
+              <tr v-else :key="`schedule-${compulsory.id}`">
+                <!-- <th scope="row" class="sideWord"></th> -->
+                <td>{{ compulsory.schedule_info.paymentname.name }}</td>
+                <td>
+                  {{ Number(compulsory.schedule_amount).toLocaleString() }}
+                </td>
+                <td>{{ Number(compulsory.paid_amount).toLocaleString() }}</td>
+                <td>{{ Number(compulsory.balance).toLocaleString() }}</td>
+              </tr>
+            </template>
             <tr>
               <td></td>
               <td><b>TOTAL</b></td>
               <td>
-                <b>{{ compulsory_total.schedule_amount }}</b>
+                <b>{{
+                  Number(compulsory_total.schedule_amount).toLocaleString()
+                }}</b>
               </td>
               <td>
-                <b>{{ compulsory_total.paid_amount }}</b>
+                <b>{{
+                  Number(compulsory_total.paid_amount).toLocaleString()
+                }}</b>
               </td>
               <td>
-                <b>{{ compulsory_total.balance }}</b>
+                <b>{{ Number(compulsory_total.balance).toLocaleString() }}</b>
               </td>
             </tr>
             <!--  -->
-            <tr v-for="optional in optional_invoice" :key="optional.id">
-              <th rowspan="6" scope="row" class="sideWord">
-                OPTIONAL <br />
-                PAYMENTS
-              </th>
-              <td>{{ optional.schedule_info.paymentname.name }}</td>
-              <td>{{ optional.schedule_amount }}</td>
-              <td>{{ optional.paid_amount }}</td>
-              <td>{{ optional.balance }}</td>
-            </tr>
-            <template v-if="optional_invoice.length > 0">
-              <tr v-if="optional_invoice !== ''">
-                <td><b>TOTAL</b></td>
-                <td>
-                  <b> {{ optional_total.schedule_amount }}</b>
-                </td>
-                <td>
-                  <b>{{ optional_total.paid_amount }}</b>
-                </td>
-                <td>
-                  <b>{{ optional_total.balance }}</b>
-                </td>
+            <template v-for="(optional, i) in optional_invoice">
+              <tr
+                v-if="
+                  i == 0 ||
+                  optional.schedule_info.paymentname.pay_option !==
+                    optional_invoice[i - 1].schedule_info.paymentname.pay_option
+                "
+                :key="optional.id"
+              >
+                <th
+                  scope="row"
+                  class="sideWord"
+                  :rowspan="optional_invoice.length"
+                >
+                  OPTIONAL
+                </th>
+                <td>{{ optional.schedule_info.paymentname.name }}</td>
+                <td>{{ Number(optional.schedule_amount).toLocaleString() }}</td>
+                <td>{{ Number(optional.paid_amount).toLocaleString() }}</td>
+                <td>{{ Number(optional.balance).toLocaleString() }}</td>
+              </tr>
+              <tr v-else :key="`schedule-${optional.id}`">
+                <!-- <th scope="row" class="sideWord"></th> -->
+                <td>{{ optional.schedule_info.paymentname.name }}</td>
+                <td>{{ Number(optional.schedule_amount).toLocaleString() }}</td>
+                <td>{{ Number(optional.paid_amount).toLocaleString() }}</td>
+                <td>{{ Number(optional.balance).toLocaleString() }}</td>
               </tr>
             </template>
+            <tr v-if="optional_invoice.length > 0">
+              <td></td>
+              <td><b>TOTAL</b></td>
+              <td>
+                <b>
+                  {{
+                    Number(optional_total.schedule_amount).toLocaleString()
+                  }}</b
+                >
+              </td>
+              <td>
+                <b>{{ Number(optional_total.paid_amount).toLocaleString() }}</b>
+              </td>
+              <td>
+                <b>{{ Number(optional_total.balance).toLocaleString() }}</b>
+              </td>
+            </tr>
           </tbody>
         </table>
 
@@ -146,9 +205,9 @@
         <table class="table text-center">
           <thead>
             <tr>
-              <th scope="col"><b>OUTSTANDING BALANCE</b></th>
+              <th scope="col"><b>TOTAL BALANCE</b></th>
               <th scope="col">
-                <b>120,000</b>
+                <b>{{ Number(total_balance).toLocaleString() }}</b>
               </th>
             </tr>
           </thead>
@@ -167,16 +226,51 @@
         <div class="card lastCard">
           <div class="card-body">
             <div class="row">
-              <div class="col-md-4">
+              <!-- <div class="col-md-4">
                 <h3><b>ISSUED BY:</b></h3>
                 <h4>{{ subschool.sub_sch_name }}</h4>
+                <img
+                  style="
+                    position: absolute;
+                    bottom: 0;
+                    left: 50%;
+                    transform: translateX(-50%);
+                  "
+                  :src="nomenclature.signature"
+                  class="img-fluid"
+                  alt="Head of School's Signature"
+                  height="70"
+                  width="70"
+                />
+              </div> -->
+
+              <div class="col-md-4" style="position: relative">
+                <img
+                  style="
+                    position: absolute;
+                    bottom: 0;
+                    left: 50%;
+                    transform: translateX(-50%);
+                  "
+                  :src="nomenclature.signature"
+                  class="img-fluid"
+                  alt="Head of School's Signature"
+                  height="100"
+                  width="100"
+                />
+                <h3 style="position: relative; z-index: 1">
+                  <b>ISSUED BY:</b>
+                </h3>
+                <h4 style="position: relative; z-index: 1">
+                  <b>{{ this.student.sub_sch_name }}</b>
+                </h4>
               </div>
 
-              <div
+              <!-- <div
                 class="col-md-8 d-flex justify-content-center align-items-center"
               >
                 <h2><b>Make Payment Via School Portal</b></h2>
-              </div>
+              </div> -->
             </div>
           </div>
         </div>
@@ -250,6 +344,7 @@ library.add(
 );
 
 export default {
+  props: ["tenantId", "student"],
   components: {
     PageTitle,
     VuePerfectScrollbar,
@@ -264,7 +359,7 @@ export default {
     };
   },
 
-  layout: (h, page) => h(Main, [page]),
+  // layout: (h, page) => h(Main, [page]),
 
   data: function () {
     return {
@@ -295,13 +390,20 @@ export default {
       subschool: {},
       invoice_number: {},
       studentClass: {},
+      nomenclature: {},
+      sessname: {},
+      termname: {},
     };
   },
   methods: {
     fetchInvoiceData(user_id, sessTermId) {
       axios
-        .get(
-          `/bursary/generate_invoice/schedule/fetch_invoice/${user_id}/${sessTermId}`
+        .post(
+          `/bursary/invoice/${this.tenantId}/${this.student.sub_school_id}`,
+          {
+            user_id: this.student.user_id,
+            session_term_id: this.student.session_term_id,
+          }
         )
         .then((response) => {
           this.compulsory_invoice = response.data.compulsory_invoice;
@@ -312,7 +414,10 @@ export default {
           this.learnerDetails = response.data.learnerDetails;
           this.invoice_number = response.data.invoice_number;
           this.studentClass = response.data.studentClass;
-          console.log(this.compulsory_invoice, this.optional_invoice, 456789);
+          this.nomenclature = response.data.nomenclature;
+          this.sessname = response.data.sessname;
+          this.termname = response.data.termname;
+          console.log(this.nomenclature, 456789);
         })
         .catch((error) => {
           console.error("Error fetching invoice data:", error);
@@ -321,41 +426,9 @@ export default {
           this.loading = false;
         });
     },
-    // getTotal(compulsory_invoice, field) {
-    //   let total = 0;
-    //   for (let item of compulsory_invoice) {
-    //     total += parseFloat(item[field]);
-    //   }
-    //   return total;
-    // },
-
-    getSubSch() {
-      axios
-        .get(this.$route("app.current.sub-school"))
-        .then((res) => {
-          this.subschool = res.data;
-          console.log(this.subschool);
-        })
-        .catch((err) => {
-          // swal("Error", "Unable to fetch Local Govt Data ", "error");
-        })
-        .finally(() => {
-          // this.getLgaLoading = false;
-        });
-    },
-
-    getCurrentDate() {
-      const today = new Date();
-      const options = { month: "long", day: "numeric", year: "numeric" };
-      this.currentDate = today.toLocaleDateString("en-US", options);
-    },
   },
   mounted() {
-    const user_id = "ab38fe67-3839-431e-9eb7-0952e431d346 ";
-    const sessTermId = "6";
-    this.fetchInvoiceData(user_id, sessTermId);
-    this.getCurrentDate();
-    this.getSubSch();
+    this.fetchInvoiceData();
   },
 };
 //Pusher.logToConsole=true;
