@@ -422,11 +422,6 @@ export default {
         }
     },
     methods: {
-        // openPaymentWithUserId(userId) {
-        //     var url = '/payment/cash?user_id' + userId;
-        //     window.open(url, '_blank');
-        // },
-        //set current transaction
         setCurrent(trans) {
             this.current = trans;
         },
@@ -494,17 +489,6 @@ export default {
                     this.getClassesLoading = false;
                 });
         },
-        // setClassName(id) {
-        //     this.class_descriptions.forEach((class_desc) => {
-        //         if (id == "") {
-        //             this.classDescName = "";
-        //         }
-        //         if (class_desc.class_description_id == id) {
-        //             this.classDescName = class_desc.className;
-        //         }
-        //     });
-        // },
-
         getProgramme() {
             this.loading = true;
             axios
