@@ -301,10 +301,10 @@ class PayInfo extends Controller
     {
         // dd($request->all());
         $checkedPayload = $request->input('checkedPayload');
-        $uncheckedPayload = $request->input('uncheckedPayload');
+        $uncheckedPayload = $request->input('uncheckedPayload') ? $request->input('uncheckedPayload') : [];
 
-        if (count($checkedPayload) > 0 && count($uncheckedPayload) == 0) {
-        }
+        // if (count($checkedPayload) > 0 && count($uncheckedPayload) == 0) {
+        // }
         // Save checked items
         foreach ($checkedPayload as $item) {
             // Create a new record
@@ -313,7 +313,7 @@ class PayInfo extends Controller
                 'bursary_schedule_id' => $item['schedule_id'],
                 'schedule_amount' => $item['amount'],
                 'session_term_id' => $item['session_term_id'],
-
+                'balance' => $item['amount']
             ]);
         }
 

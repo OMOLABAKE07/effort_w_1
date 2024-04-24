@@ -1,6 +1,6 @@
 <template>
     <div class="card container-fluid">
-        <!-- <div>
+        <div>
             <page-title :heading="heading" :subheading="subheading" :icon="icon"></page-title>
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb">
@@ -9,16 +9,17 @@
                     <li class="breadcrumb-item active" aria-current="page">Payment List</li>
                 </ol>
             </nav>
-        </div> -->
+        </div>
         <div>
             <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
             <div class="card-body">
                 <div class="row ">
                     <!-- Display Compulsory Fees -->
                     <div class="col-md-4 col-sm-12 ">
-                        <div class="title text-center d-flex align-items-left justify-content-center">
-                            <i class="lnr-laptop-phone one text-warning opacity-8  small-icon"></i>
-                            <h5 class="text-success title-txt pr-5">Compulsory Fees</h5>
+                        <div class="title text-center d-flex align-items-center justify-content-center">
+                            <h5 class="text-dark">
+                                <i class="lnr-laptop-phone text-warning opacity-8  small-icon"></i> Compulsory Fees
+                            </h5>
                         </div>
                         <div class="layout">
                             <div class="top">
@@ -26,8 +27,11 @@
                                     <div class="widget-chart-content text-white">
                                         <div class="widget-chart-flex justify-content-center">
                                             <div class="widget-title">
-                                                <span>Total Expected</span> <br>
-                                                <span class="widget-numbers text-warning">{{ compulsoryTotal | toCurrency }}</span>
+                                                <h6 style="margin-bottom: 1rem;">Total Expected</h6>
+                                                <div class="">
+                                                    <span class="widget-numbers text-warning">{{
+                compulsoryTotal | toCurrency }}</span>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -36,14 +40,16 @@
                             <div class="bottom bg-vicious-stance">
                                 <div class="left">
                                     <div class="widget-title text-center text-white">
-                                        <span>Total Paid:</span> <br>
-                                        <span style="color: #6dfcb2; " class="widget-numbers">{{ compulsoryPaid | toCurrency }}</span>
+                                        <span><b>Total Paid:</b></span> <br>
+                                        <span style="color: #6dfcb2; " class="widget-numbers">{{ totalPaid |
+                toCurrency }}</span>
                                     </div>
                                 </div>
                                 <div class="right">
                                     <div class="widget-title text-center text-white">
-                                        <span>Balance:</span> <br>
-                                        <span class="widget-numbers" style="color: #6dfcb2;" >{{ compulsoryBalance | toCurrency }}</span>
+                                        <span><b>Balance:</b></span> <br>
+                                        <span class="widget-numbers" style="color: #6dfcb2;">{{ totalBalance |
+                toCurrency }}</span>
                                     </div>
                                 </div>
                             </div>
@@ -52,16 +58,17 @@
                     <!-- Display Optional Fees -->
                     <div class="col-md-4 col-sm-12 ">
                         <div class="title text-center d-flex align-items-center justify-content-center">
-                            <i class="lnr-graduation-hat oneOpt1 text-danger"></i>
-                            <h5 class="text-success title-txt pr-5">Optional Fees</h5>
+                            <h5 class="text-dark">
+                                <i class="lnr-graduation-hat text-danger opacity-8  small-icon"></i> Optional Fees
+                            </h5>
                         </div>
                         <div class="layout">
                             <div class="top">
                                 <div class="card widget-chart widget-chart2 bg-vicious-stance">
                                     <div class="widget-chart-content text-white">
                                         <div class="widget-chart-flex justify-content-center">
-                                            <div class="widget-title">
-                                                <span>Total Expected</span> <br>
+                                            <div class="widget-title text-bold">
+                                                <h6 style="margin-bottom: 1rem;">Total Expected</h6>
                                                 <span class="widget-numbers text-warning">{{ optionalTotal | toCurrency
                                                     }}</span>
                                             </div>
@@ -72,14 +79,16 @@
                             <div class="bottom bg-vicious-stance">
                                 <div class="left">
                                     <div class="widget-title text-center text-white">
-                                        <span>Total Paid:</span> <br>
-                                        <span class="widget-numbers" style="color: #6dfcb2;" >{{ optionalPaid | toCurrency }}</span>
+                                        <span><b>Total Paid:</b></span> <br>
+                                        <span class="widget-numbers" style="color: #6dfcb2;">{{ totalPaid |
+                toCurrency }}</span>
                                     </div>
                                 </div>
                                 <div class="right">
                                     <div class="widget-title text-center text-white">
-                                        <span>Balance:</span> <br>
-                                        <span class="widget-numbers" style="color: #6dfcb2;">{{ optionalBalance | toCurrency }}</span>
+                                        <span><b>Balance:</b></span> <br>
+                                        <span class="widget-numbers" style="color: #6dfcb2;">{{ totalBalance |
+                toCurrency }}</span>
                                     </div>
                                 </div>
                             </div>
@@ -87,16 +96,17 @@
                     </div>
                     <div class="col-md-4 col-sm-12 ">
                         <div class="title text-center d-flex align-items-center justify-content-center">
-                            <i class="lnr-apartment one text-warning"></i>
-                            <h5 class="text-success title-txt2">Outstanding Fees</h5>
+                            <h5 class="text-dark">
+                                <i class="lnr-apartment text-warning opacity-8  small-icon"></i> Outstanding Fees
+                            </h5>
                         </div>
-                        <div class="widget-chart2 bg-vicious-stance">
+                        <div class="widget-chart2 bg-vicious-stance custom-widget">
                             <div class="widget-chart-content justify-content-center text-white widget-chart-flex">
                                 <div class="widget-title">
-                                    <span>Total Expected</span> <br>
+                                    <h6 style="margin-bottom: 1rem;">Total Expected</h6>
                                     <div class="">
-                                    <span class="widget-numbers text-warning">{{ totalOutstandingBalance | toCurrency
-                                        }}</span>
+                                        <span class="widget-numbers text-warning">{{ totalOutstandingBalance |
+                toCurrency }}</span>
                                     </div>
                                 </div>
                             </div>
@@ -107,21 +117,6 @@
                 <div class="mt-3">
                     <div class="p-4">
                         <div class="row">
-                            <div class="col-md-3 mb-3">
-                                <div class="input-group">
-                                    <div class="input-group-prepend">
-                                        <span class="input-group-text">Session-Term</span>
-                                    </div>
-                                    <select class="form-control custom-select" v-model="filter.sessionTermID">
-                                        <option value="">-- Select Term --</option>
-                                        <option v-for="ses_term in sesTermAll" :key="ses_term.id" :value="ses_term.id">
-                                            {{
-                ses_term.session.sesname + " - " + ses_term.term.term_name
-            }}
-                                        </option>
-                                    </select>
-                                </div>
-                            </div>
                             <div class="col-md-3 mb-3">
                                 <div class="input-group">
                                     <div class="input-group-prepend">
@@ -154,29 +149,24 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-md-3 mb-3"
-                                v-if="filter.sessionTermID && filter.classDescId && filter.progId">
+                            <div class="col-md-4 mb-2">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                    </div>
+                                    <input type="text" v-model="filter.searchData" class="form-control"
+                                        placeholder="Name, Student ID, email or Phone Number" />
+                                </div>
+                            </div>
+                            <div class="col-md-2 mb-3" v-if="filter.classDescId && filter.progId">
                                 <button class="btn btn-alternate btn-sm" @click="newClassPayment()">
                                     <i class="fa fa-sync-alt"></i> Fetch Payment List
                                 </button>
                             </div>
-                            <!-- <div class="col-12 col-md-3 mb-3">
-                                <div class="input-group">
-                                    <div class="input-group-prepend">
-                                        <span class="input-group-text">Payment Type</span>
-                                    </div>
-                                    <select class="form-control custom-select" v-model="filter.status">
-                                        <option value="COMPULSORY"> COMPULSORY </option>
-                                        <option value="OPTIONAL"> OPTIONAL </option>
-                                    </select>
-                                </div>
-                                <has-error :form="form" field="payType"></has-error>
-                            </div> -->
                         </div>
                     </div>
                     <div class="card-body">
                         <vue-easy-print tableShow ref="easyPrint">
-                            <div role="alert" aria-live="polite" aria-atomic="true" class="alert alert-info">
+                            <div role="alert" aria-live="polite" aria-atomic="true" class="alert alert-warning">
                                 <div class="col-sm-12">
                                     <div class="text-center bg-body-light py-2 mb-2">
                                         <div class="dt-buttons">
@@ -194,13 +184,13 @@
                                     </div>
                                 </div>
                             </div>
-                            .
-                            <table class="table table-sm table-striped table-bordered table-hover table-responsive-sm">
+
+                            <table v-if="paymentList.length" class="table table-sm table-striped table-bordered table-hover table-responsive-sm">
                                 <thead>
                                     <th>#</th>
                                     <th width="7%">Student Image</th>
                                     <th>Student Name</th>
-                                    <th>Outstanding</th>
+                                    <!-- <th>Outstanding</th> -->
                                     <!-- <th>Outstanding Opt. Fees</th> -->
                                     <th>Total Compulsory Bill</th>
                                     <th>Total Optional Bill</th>
@@ -210,28 +200,27 @@
                                     <th width="8%">Action </th>
                                 </thead>
                                 <tbody>
-                                    <tr v-for="(payment, index) in paymentList.data" :key="index">
+                                    <tr v-for="(student, index) in paymentList" :key="student.user_id">
                                         <td> {{ index + 1 }}</td>
                                         <td>
                                             <div class="img float-left mr-3">
-                                                <a :href="payment.user.image" target="_blank">
-                                                    <img class="img-fluid rounded-circle" :src="payment.image">
+                                                <a :href="student.users.image" target="_blank">
+                                                    <img class="img-fluid rounded-circle" :src="student.image">
                                                 </a>
                                             </div>
                                         </td>
-                                        <td> {{ payment.user.fname }} {{ payment.user.lname }} {{ payment.user.mname }}
-                                            <br> <b class="text-muted">{{ payment.user.user_id }}</b>
-                                        </td>
-                                        <td>{{ payment.total_schedule_amount_expected - payment.total_transaction_amount }} </td>
-                                        <!-- <td>{{ payment.total_schedule_amount_expected - payment.total_transaction_amount }} </td> -->
-                                        <td>{{ payment.total_schedule_amount_expected }}</td>
-                                        <td>{{ payment.total_schedule_amount_expected }}</td>
-                                        <td>{{ payment.total_schedule_amount_expected - payment.total_transaction_amount + payment.total_transaction_amount }}</td>
-                                        <td>{{ payment.total_transaction_amount }}</td>
-                                        <td>{{ payment.total_schedule_amount_expected - payment.total_transaction_amount - 
-                                            payment.total_transaction_amount + payment.total_transaction_amount 
+                                        <td> {{ student.users.fname }} {{ student.users.lname }} {{ student.users.mname
                                             }}
+                                            <br> <b class="text-muted">{{ student.users.user_id }}</b>
                                         </td>
+                                        <!-- <td>{{ student.total_schedule_amount_expected - student.total_transaction_amount
+                                            }} </td> -->
+                                        <!-- <td>{{ student.total_schedule_amount_expected - student.total_transaction_amount }} </td> -->
+                                        <td>{{ student.total_compulsory }}</td>
+                                        <td>{{ student.total_optional }}</td>
+                                        <td>{{ student.total_payable }}</td>
+                                        <td>{{ student.total_paid }}</td>
+                                        <td>{{ student.total_balance }}</td>
                                         <td>
                                             <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
                                                 <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
@@ -239,32 +228,43 @@
                                                         <font-awesome-icon icon="th" />
                                                     </span>
                                                     <button type="button" tabindex="0" class="dropdown-item"
-                                                        @click="$bvModal.show('setCurrent'); setCurrent(payment)">
+                                                        @click="$bvModal.show('setCurrent'); setCurrent(student)">
                                                         <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                                                         <b>Student Ledger</b>
                                                     </button>
-                                                    <button type="button" tabindex="0" class="dropdown-item">
+                                                    <button type="button" tabindex="0" class="dropdown-item"
+                                                        @click="$bvModal.show('setCurrentInvoice'); setCurrentInvoice(student)">
                                                         <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                                                         <b>Invoice</b>
                                                     </button>
-                                                    <button type="button" tabindex="0" class="dropdown-item">
+                                                    <a :href="`/bursary/payment/cash/${student.user_id}`"
+                                                        target="_blank" type="button" tabindex="0"
+                                                        class="dropdown-item">
                                                         <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                                                         <b>Update Invoice</b>
-                                                    </button>
-                                                    <button type="button" tabindex="0" class="dropdown-item">
+                                                    </a>
+                                                    <a :href="`/bursary/wallet`" target="_blank"
+                                                        type="button" tabindex="0" class="dropdown-item">
                                                         <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                                                         <b>Wallet</b>
-                                                    </button>
-                                                    <button type="button" tabindex="0" class="dropdown-item">
+                                                    </a>
+
+
+                                                    <a :href="`/bursary/generate_invoice/onlineTransaction2`" type="button" 
+                                                        target="_blank"
+                                                        tabindex="0" class="dropdown-item">
                                                         <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                                                         <b>Online Transaction</b>
-                                                    </button>
+                                                    </a>
                                                 </b-dropdown>
                                             </div>
                                         </td>
                                     </tr>
                                 </tbody>
                             </table>
+                            <div v-else class="alert alert-info text-center">
+                                <h4>No record</h4>
+                            </div>
                         </vue-easy-print>
 
                     </div>
@@ -278,8 +278,15 @@
         <!-- change pay schedule modal  -->
         <b-modal id="setCurrent" size="xl" hide-footer title="Change Payment schedule">
             <!-- v-if="userHasPermission('bursary.payhistory.schedule')" -->
-            <StudentPay :my_modal="this.$bvModal" :current="current"/>
+            <StudentPay :my_modal="this.$bvModal" :current="current" />
         </b-modal>
+
+        <!-- Modal for the Invoice General -->
+        <b-modal id="setCurrentInvoice" size="xl" hide-footer title="Invoice General">
+            <!-- Content of the Invoice General modal -->
+            <InvoiceGeneral :my_modal="$bvModal" :current="current" />
+        </b-modal>
+
     </div>
 </template>
 
@@ -296,6 +303,7 @@ import Trend from "vuetrend";
 import { library } from "@fortawesome/fontawesome-svg-core";
 import Pagination from "@/AgentLayouts/Components/Pagination.vue";
 import StudentPay from "./StudentPayment.vue";
+import InvoiceGeneral from "../InvoiceGeneral/Index.vue";
 
 import {
     faTrashAlt,
@@ -323,18 +331,18 @@ export default {
         trend: Trend,
         Spinner,
         Pagination,
-        StudentPay
+        StudentPay,
+        InvoiceGeneral
 
     },
-    // layout: (h, page) => h(Main, [page]),
+    layout: (h, page) => h(Main, [page]),
     data() {
         return {
             filter: {
-                search: "",
+                searchData: '',
                 sessionTermID: "",
                 classDescId: "",
                 progId: '',
-                // progId: "",
                 paymentType: "",
                 status: "COMPULSORY",
             },
@@ -342,32 +350,32 @@ export default {
             pagination: {},
             classDescName: "",
             getClassesLoading: false,
-            paymentList: {},
+            paymentList: [],
             loading: false,
+            classAnalytics: '',
             sesterm: {},
             class_descriptions: {},
             programmes: {},
             sesTermAll: "",
             Loading: false,
-            heading: "Payment List",
-            subheading: "Manage Payment List",
+            heading: "Class Ledger",
+            subheading: "Manage Class Ledger",
             icon: "header-icon pe-7s-piggy icon-gradient bg-tempting-azure",
             slickOptions2: {
                 slidesToShow: 1,
                 dots: true,
             },
             showPrintExcelLoading: false,
-            compulsoryTotal: '',
-            compulsoryPaid: '',
-            compulsoryBalance: '',
-            optionalTotal: '',
-            optionalPaid: '',
-            optionalBalance: '',
-            totalOutstandingBalance: '',
-            payment_type: "",
+            compulsoryTotal: 0,
+            optionalTotal: 0,
+            totalPaid: 0,
+            totalBalance: 0,
+            totalOutstandingBalance: 0,
             compulsory: '',
+            student_registration: [],
             optional: "",
-            current: {}
+            current: {},
+            invoice: null
         }
     },
     filters: {
@@ -392,10 +400,11 @@ export default {
         }
     },
     methods: {
-
-        //set current transaction
         setCurrent(trans) {
             this.current = trans;
+        },
+        setCurrentInvoice(invoice) {
+            this.current = invoice;
         },
         getAllSesterm() {
             this.Loading = true;
@@ -425,11 +434,6 @@ export default {
                     console.error("Error fetching payment names:", err);
                 })
         },
-        // method to get the next page of items
-        getNextPage(page) {
-            // this.filter.page = page;
-            this.newClassPayment(this.filter, page);
-        },
         getClasses() {
             this.filter.classDescId = "";
             this.getClassesLoading = true;
@@ -452,23 +456,12 @@ export default {
 
                 })
                 .catch((err) => {
-                    // swal("Error", this.getMessage("failedMessage"), "error");
+                    swal("Error", this.getMessage("failedMessage"), "error");
                 })
                 .finally(() => {
                     this.getClassesLoading = false;
                 });
         },
-        // setClassName(id) {
-        //     this.class_descriptions.forEach((class_desc) => {
-        //         if (id == "") {
-        //             this.classDescName = "";
-        //         }
-        //         if (class_desc.class_description_id == id) {
-        //             this.classDescName = class_desc.className;
-        //         }
-        //     });
-        // },
-
         getProgramme() {
             this.loading = true;
             axios
@@ -478,57 +471,50 @@ export default {
                     this.filter.progId = this.programmes[0].id
                 })
                 .catch((err) => {
-                    // swal("Error", this.getMessage("failedMessage"), "error");
+                    swal("Error", this.getMessage("failedMessage"), "error");
                 })
                 .finally(() => {
                     this.loading = false;
                 });
         },
-        newClassPayment(filters = null) {
+        newClassPayment() {
             this.loading = true;
             axios
                 .post("/bursary/newClassPayment", { filters: this.filter })
-                .then((res) => {
-                    this.compulsoryTotal = res.data.Comptransaction;
-                    this.compulsoryPaid = res.data.Compschedule;
-                    this.compulsoryBalance = res.data.Compbalance;
-                    this.optionalTotal = res.data.Optransaction;
-                    this.optionalPaid = res.data.Optionschedule;
-                    this.optionalBalance = res.data.Optbalance;
-                    this.totalOutstandingBalance = res.data.totalOutstandingBalance;
-                    this.paymentList = res.data.student_details;
+                .then((response) => {
+                    this.paymentList = response.data;
                 })
                 .catch((err) => {
-                    this.loading = false;
-                    toastr.error('Error fetching new class payment data:', err);
-                })
-                .finally(() => {
-                    this.loading = false;
-                });
-        },
-        paymentTypes() {
-            this.loading = true;
-            axios.get("/bursary/payment-type")
-                .then((res) => {
-                    this.payment_type = res.data;
-                    this.paymentOptions = this.payment_type.map(item => item.pay_option);
-                    this.filter.paymentType = this.paymentOptions[0];
-                    // this.compulsory = this.paymentOptions[0]
-                    // this.optional = this.paymentOptions[1]
-
-
-                })
-                .catch((error) => {
                     // Handle error
-                    console.error('Error fetching payment data:', error);
-                    toastr.error("Error fetching payment data");
                 })
                 .finally(() => {
                     this.loading = false;
                 });
         },
 
+        fetchClassAnalytics() {
+            const classDescId = this.filter.classDescId;
+            const progId = this.filter.progId;
 
+            axios.post('/fetchClassAnalytics', { filters: { classDescId, progId } })
+                .then(response => {
+                    // Handle the response data here
+                    const classAnalytics = response.data;
+
+                    // Now you can use classAnalytics in your frontend code
+                    console.log(classAnalytics);
+
+                    // For example, you can update component data properties
+                    this.compulsoryTotal = classAnalytics.totalCompulsory;
+                    this.optionalTotal = classAnalytics.totalOptional;
+                    this.totalPaid = classAnalytics.totalPaid;
+                    this.totalBalance = classAnalytics.totalBalance;
+                    this.outstandingBalance = classAnalytics.outstandingBalance;
+                })
+                .catch(error => {
+                    console.error('Error fetching class analytics:', error);
+                });
+        },
         printDemo() {
             this.$refs.easyPrint.print();
         },
@@ -578,14 +564,11 @@ export default {
             });
     },
     mounted() {
-        this.getAllSesterm();
         this.getProgramme();
-        this.newClassPayment();
-        this.paymentTypes();
+        this.fetchClassAnalytics();
     },
     watch: {
         "filter.progId": function () {
-            // this.newClassPayment(this.filter);
             this.getClasses();
         },
         "filter.classDescId": function () {
@@ -630,7 +613,8 @@ export default {
     line-height: 0.2;
     margin: 0.2rem auto;
 }
-.widget-numbers{
+
+.widget-numbers {
     font-weight: 300 !important;
     font-size: 1.5rem !important;
 }
@@ -663,6 +647,7 @@ export default {
 .oneOpt {
     margin-top: 25px;
 }
+
 .oneOpt {
     margin-top: 25px;
 }
@@ -670,11 +655,13 @@ export default {
 .oneOpt1 {
     margin-top: 25px;
 }
+
 .oneOpt1 {
     margin-top: 25px;
     height: 25px;
     width: 25px;
 }
+
 .title-txt {
     margin: 30px 60px 0 10px;
 }
@@ -697,6 +684,8 @@ export default {
 
 .top {
     flex: 1;
+    font-weight: 60 !important;
+    font-size: 1rem !important;
 }
 
 .bottom {
@@ -710,8 +699,8 @@ export default {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: 100 !important;
-    font-size: 1.3rem !important;
+    font-weight: 20 !important;
+    font-size: 1rem !important;
 }
 
 .card {
@@ -721,6 +710,24 @@ export default {
 .widget-title {
     padding: 10px 0;
     text-align: center !important;
-   
+    font-size: smaller !important;
+
+}
+
+.custom-widget {
+    height: 130px;
+    /* Set your desired height */
+}
+
+.custom-widget .widget-chart-content {
+    height: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 20px;
+}
+
+.custom-widget .widget-title {
+    text-align: center;
 }
 </style>

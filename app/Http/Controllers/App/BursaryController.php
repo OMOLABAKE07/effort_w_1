@@ -6,11 +6,13 @@ use App\Http\Controllers\Controller;
 use App\Tenant\Bursary\BursaryPaymentName;
 use App\Tenant\Bursary\BursaryPaymentTransaction;
 use App\Tenant\Bursary\BursarySchedule;
+use App\Tenant\BursaryInvoice;
 use App\Tenant\StudentRegistration;
 use App\Tenant\SubSchool;
 use App\Tenant\User;
 use App\TenantGateway;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Query\JoinClause;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
@@ -39,6 +41,11 @@ class BursaryController extends Controller
     public function config()
     {
         return Inertia::render('App/Bursary/BursarySetup/BursarySettings/Index');
+    }
+
+    public function class_ledger()
+    {
+        return Inertia::render('App/Bursary/NewPaymentList/ClassLedger');
     }
 
     //function to render pay history page
@@ -150,146 +157,48 @@ class BursaryController extends Controller
 
     public function newClassPayment(Request $request)
     {
-        $subschool_id = Cookie::get('current_sub_school');
-        $user_id = Auth::user()->id;
-        $ses_term = $request->filters['sessionTermID'];
-        $paymentType = $request->filters['paymentType'];
         $classDescID = $request->filters['classDescId'];
-        $divisionID = $request->filters['progId'];
-        $status = $request->filters['status'];
 
-        // Get the total amount of compulsory schedule
-        $Compschedule = BursarySchedule::where([
-            ['sub_school_id', $subschool_id],
-            // ['class_id', $classDescID],
-            ['session_term_id', $ses_term],
-            ['status', 'active']
-        ])->whereHas('paymentname', function (Builder $query) {
-            $query->where(['pay_option' => 'COMPULSORY', 'status' => 'active']);
-        })->sum('amount');
+        $progId = $request->filters['progId'];
+        $searchData = $request->input('filters.searchData');
 
-        // Get the total amount of optional schedule
-        $Optionschedule = BursarySchedule::where([
-            ['sub_school_id', $subschool_id],
-            // ['class_id', $classDescID],
-            ['session_term_id', $ses_term],
-            ['status', 'active']
-        ])->whereHas('paymentname', function (Builder $query) {
-            $query->where(['pay_option' => 'OPTIONAL', 'status' => 'active']);
-        })->sum('amount');
+        $query = StudentRegistration::with('user')
+            ->join('users', 'users.id', 'student_registrations.user_id')
+            ->select('student_registrations.user_id')
+            ->groupBy('student_registrations.user_id')
+            ->where('programme_id', $progId)
+            ->where('class_description_id', $classDescID);
 
-        // Get the total amount paid for compulsory transactions
-        $Comptransaction = DB::table('bursary_payment_transactions')
-            ->join('bursary_schedules', 'bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
-            ->join('bursary_payment_names', 'bursary_payment_names.id', '=', 'bursary_schedules.bursary_payment_name_id')
-            ->where([
-                'bursary_schedules.sub_school_id' => $subschool_id,
-                'bursary_payment_names.pay_option' => 'COMPULSORY',
-                'bursary_payment_transactions.session_term_id' => $ses_term,
-                'bursary_payment_transactions.status' => 'APPROVED'
-            ])
-            ->sum('amount_paid');
-
-        // Get the total amount paid for optional transactions
-        $Optransaction = DB::table('bursary_payment_transactions')
-            ->join('bursary_schedules', 'bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
-            ->join('bursary_payment_names', 'bursary_payment_names.id', '=', 'bursary_schedules.bursary_payment_name_id')
-            ->where([
-                'bursary_schedules.sub_school_id' => $subschool_id,
-                'bursary_payment_names.pay_option' => 'OPTIONAL',
-                'bursary_payment_transactions.session_term_id' => $ses_term,
-                'bursary_payment_transactions.status' => 'APPROVED'
-            ])
-            ->sum('amount_paid');
-
-        $transactions = BursaryPaymentTransaction::with(['user', 'bursary_schedules'])
-            ->join('bursary_schedules', 'bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
-            ->join('bursary_payment_names', 'bursary_payment_names.id', '=', 'bursary_schedules.bursary_payment_name_id')
-            ->join('program_class', 'program_class.class_id', '=', 'bursary_schedules.class_id')
-            ->join('class_descriptions as cd', 'cd.class_id', '=', 'program_class.class_id')
-            ->join('users', 'bursary_payment_transactions.user_id', '=', 'users.id')
-            ->where([
-                'bursary_schedules.sub_school_id' => $subschool_id,
-                'bursary_payment_transactions.session_term_id' => $ses_term,
-                'cd.id' => $classDescID
-            ])
-            // ->select('bursary_payment_transactions.*', 'bursary_payment_transactions.status as transaction_status')
-            ->where(['bursary_payment_names.pay_option' => $status])
-            ->where(['bursary_payment_transactions.status' => 'APPROVED'])
-            ->paginate(10);
-
-        $groupedTransactions = [];
-        foreach ($transactions as $transaction) {
-            $userId = $transaction->user_id;
-
-            if (!isset($groupedTransactions[$userId])) {
-                $groupedTransactions[$userId] = [
-                    'user' => $transaction->user,
-                    'transactions' => [],
-                    'bursary_schedules' => [],
-                    //  'total_amount' => 0,
-                    'total_schedule_amount_expected' => 0
-                ];
-            }
-
-            // Push transaction to the user's transactions array if it doesn't already exist
-            if (!in_array($transaction, $groupedTransactions[$userId]['transactions'], true)) {
-                $groupedTransactions[$userId]['transactions'][] = $transaction;
-            }
-
-            // Push associated bursary_schedule to the user's bursary_schedules array if it doesn't already exist
-            if (!in_array($transaction->bursary_schedules, $groupedTransactions[$userId]['bursary_schedules'], true)) {
-                $groupedTransactions[$userId]['bursary_schedules'][] = $transaction->bursary_schedules;
-            }
-            foreach ($groupedTransactions[$userId]['bursary_schedules'] as $schedule) {
-                // return $schedule;
-                $groupedTransactions[$userId]['total_schedule_amount_expected'] += $schedule->amount;
-            }
-
-            $groupedTransactions[$userId]['total_transaction_amount'] = array_sum(array_column($groupedTransactions[$userId]['transactions'], 'amount_paid'));
+        if (!is_null($searchData)) {
+            $query->where('fname', 'like', "%{$searchData}%")
+                ->orWhere('lname', 'like', "%{$searchData}%")
+                ->orWhere('mname', 'like', "%{$searchData}%")
+                ->orWhere('users.user_id', 'like', "%{$searchData}%")
+                ->orWhere('email', 'like', "%{$searchData}%");
         }
 
-        // Convert the grouped data to array and paginate if needed
-        $paginatedGroupedTransactions = new \Illuminate\Pagination\LengthAwarePaginator(
-            array_values($groupedTransactions),
-            $transactions->total(),
-            3,
-            // $transactions->perPage(),
-            $transactions->currentPage(),
-            ['path' => \Illuminate\Pagination\Paginator::resolveCurrentPath()]
-        );
+        // Execute the query and retrieve results
+        $student_registration = $query->get();
 
-            dd($paginatedGroupedTransactions );
-
-
-        // Calculate the outstanding balances
-        $Compbalance = $Compschedule - $Comptransaction;
-        $Optbalance = $Optionschedule - $Optransaction;
-
-        // Calculate the total outstanding balance
-        $totalOutstandingBalance = $Compbalance + $Optbalance;
-        // Return JSON response with all relevant data
-        return response()->json([
-            'Compschedule' => $Compschedule,
-            'Optionschedule' => $Optionschedule,
-            'Comptransaction' => $Comptransaction,
-            'Optransaction' => $Optransaction,
-            'Compbalance' => $Compbalance,
-            'Optbalance' => $Optbalance,
-            'totalOutstandingBalance' => $totalOutstandingBalance,
-            'sesTermID' => $ses_term,
-            'classDescID' => $classDescID,
-            'student_details' =>  $paginatedGroupedTransactions
-        ]);
+        foreach ($student_registration as $key => $stu_reg) {
+            // dd($stu_reg);
+            $compulsory_invoice = BursaryInvoice::whereHas('scheduleInfo.paymentname', function ($q) {
+                $q->where('pay_option', 'COMPULSORY');
+            })
+                ->where('user_id', $stu_reg['user_id']);
+            $optional_invoice = BursaryInvoice::whereHas('scheduleInfo.paymentname', function ($q) {
+                $q->where('pay_option', 'OPTIONAL');
+            })
+                ->where('user_id', $stu_reg['user_id']);
+            $student_registration[$key]['total_compulsory'] = $compulsory_invoice->sum('schedule_amount');
+            $student_registration[$key]['total_optional'] = $optional_invoice->sum('schedule_amount');
+            $student_registration[$key]['total_payable'] = $optional_invoice->sum('balance') + $compulsory_invoice->sum('balance');
+            $student_registration[$key]['total_balance'] = $optional_invoice->sum('balance') + $compulsory_invoice->sum('balance');
+            $student_registration[$key]['total_paid'] = $optional_invoice->sum('paid_amount') + $compulsory_invoice->sum('paid_amount');
+        }
+        $student = $student_registration->toArray();
+        return $student;
     }
-
-
-
-
-
-    // return Inertia::render('App/Bursary/NewPaymentList/ClassPayment'); // This line seems unreachable
-
-
 
     ///function to print receipt
     public function printReceipt(Request $request)
