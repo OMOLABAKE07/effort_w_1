@@ -247,6 +247,8 @@ class BursaryController extends Controller
                 ['path' => \Illuminate\Pagination\Paginator::resolveCurrentPath()]
             );
 
+            dd($paginatedGroupedTransactions );
+
 
       // Calculate the outstanding balances
         $Compbalance = $Compschedule - $Comptransaction;
