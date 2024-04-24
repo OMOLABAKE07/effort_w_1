@@ -16,9 +16,10 @@
                 <div class="row ">
                     <!-- Display Compulsory Fees -->
                     <div class="col-md-4 col-sm-12 ">
-                        <div class="title text-center d-flex align-items-left justify-content-center">
-                            <i class="lnr-laptop-phone one text-warning opacity-8  small-icon"></i>
-                            <h5 class="text-success title-txt pr-5">Compulsory Fees</h5>
+                        <div class="title text-center d-flex align-items-center justify-content-center">
+                            <h5 class="text-dark">
+                                <i class="lnr-laptop-phone text-warning opacity-8  small-icon"></i> Compulsory Fees
+                            </h5>
                         </div>
                         <div class="layout">
                             <div class="top">
@@ -26,7 +27,7 @@
                                     <div class="widget-chart-content text-white">
                                         <div class="widget-chart-flex justify-content-center">
                                             <div class="widget-title">
-                                                <h6>Total Expected</h6>
+                                                <h6 style="margin-bottom: 1rem;">Total Expected</h6>
                                                 <div class="">
                                                     <span class="widget-numbers text-warning">{{
                 compulsoryTotal | toCurrency }}</span>
@@ -57,8 +58,9 @@
                     <!-- Display Optional Fees -->
                     <div class="col-md-4 col-sm-12 ">
                         <div class="title text-center d-flex align-items-center justify-content-center">
-                            <i class="lnr-graduation-hat oneOpt1 text-danger"></i>
-                            <h5 class="text-success title-txt pr-5">Optional Fees</h5>
+                            <h5 class="text-dark">
+                                <i class="lnr-graduation-hat text-danger opacity-8  small-icon"></i> Optional Fees
+                            </h5>
                         </div>
                         <div class="layout">
                             <div class="top">
@@ -66,7 +68,7 @@
                                     <div class="widget-chart-content text-white">
                                         <div class="widget-chart-flex justify-content-center">
                                             <div class="widget-title text-bold">
-                                                <h6>Total Expected</h6>
+                                                <h6 style="margin-bottom: 1rem;">Total Expected</h6>
                                                 <span class="widget-numbers text-warning">{{ optionalTotal | toCurrency
                                                     }}</span>
                                             </div>
@@ -94,13 +96,14 @@
                     </div>
                     <div class="col-md-4 col-sm-12 ">
                         <div class="title text-center d-flex align-items-center justify-content-center">
-                            <i class="lnr-apartment one text-warning"></i>
-                            <h5 class="text-success title-txt2">Outstanding Fees</h5>
+                            <h5 class="text-dark">
+                                <i class="lnr-apartment text-warning opacity-8  small-icon"></i> Outstanding Fees
+                            </h5>
                         </div>
                         <div class="widget-chart2 bg-vicious-stance custom-widget">
                             <div class="widget-chart-content justify-content-center text-white widget-chart-flex">
                                 <div class="widget-title">
-                                    <h6>Total Expected</h6>
+                                    <h6 style="margin-bottom: 1rem;">Total Expected</h6>
                                     <div class="">
                                         <span class="widget-numbers text-warning">{{ totalOutstandingBalance |
                 toCurrency }}</span>
@@ -163,7 +166,7 @@
                     </div>
                     <div class="card-body">
                         <vue-easy-print tableShow ref="easyPrint">
-                            <div role="alert" aria-live="polite" aria-atomic="true" class="alert alert-info">
+                            <div role="alert" aria-live="polite" aria-atomic="true" class="alert alert-warning">
                                 <div class="col-sm-12">
                                     <div class="text-center bg-body-light py-2 mb-2">
                                         <div class="dt-buttons">
@@ -182,7 +185,7 @@
                                 </div>
                             </div>
 
-                            <table class="table table-sm table-striped table-bordered table-hover table-responsive-sm">
+                            <table v-if="paymentList.length" class="table table-sm table-striped table-bordered table-hover table-responsive-sm">
                                 <thead>
                                     <th>#</th>
                                     <th width="7%">Student Image</th>
@@ -234,29 +237,34 @@
                                                         <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                                                         <b>Invoice</b>
                                                     </button>
-                                                    <inertia-link :href="`/bursary/payment/cash/${student.user_id}`"
+                                                    <a :href="`/bursary/payment/cash/${student.user_id}`"
                                                         target="_blank" type="button" tabindex="0"
                                                         class="dropdown-item">
                                                         <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                                                         <b>Update Invoice</b>
-                                                    </inertia-link>
-                                                    <inertia-link :href="`/bursary/wallet`" target="_blank"
+                                                    </a>
+                                                    <a :href="`/bursary/wallet`" target="_blank"
                                                         type="button" tabindex="0" class="dropdown-item">
                                                         <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                                                         <b>Wallet</b>
-                                                    </inertia-link>
+                                                    </a>
 
 
-                                                    <button type="button" tabindex="0" class="dropdown-item">
+                                                    <a :href="`/bursary/generate_invoice/onlineTransaction2`" type="button" 
+                                                        target="_blank"
+                                                        tabindex="0" class="dropdown-item">
                                                         <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                                                         <b>Online Transaction</b>
-                                                    </button>
+                                                    </a>
                                                 </b-dropdown>
                                             </div>
                                         </td>
                                     </tr>
                                 </tbody>
                             </table>
+                            <div v-else class="alert alert-info text-center">
+                                <h4>No record</h4>
+                            </div>
                         </vue-easy-print>
 
                     </div>
