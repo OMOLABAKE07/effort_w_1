@@ -65,7 +65,7 @@
                   box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);">
                   <div style="font-weight: 700; font-size: 12px;"><i>This Week:</i></div>
                   <div style="font-weight: 700; font-size: 21px;" class="text-success">
-                    N 600, 000
+                    N 500, 000
                   </div>
                 </div>
                 <div class=" col-md-12 mb-4 p-4" style="border: 2px solid #d9d9d9; 
@@ -89,20 +89,20 @@
             </div>
           </div>
 
+
           <div class="row mt-4 ">
             <div class="col-md-12">
               <div class="row mt-3">
 
-                <div class=" col-md-4 d-flex flex-column mb-3">
+                <div class=" col-md-3 d-flex flex-column mb-3">
                   <div style="position:absolute; top:-18px; font-weight: 700;"><i>From:</i></div>
                   <input type="date" class="form-control">
                 </div>
-                <div class=" col-md-4 d-flex flex-column mb-3">
+                <div class=" col-md-3 d-flex flex-column mb-3">
                   <div style="position:absolute; top:-18px; font-weight: 700;"><i>To:</i></div>
                   <input type="date" class="form-control">
                 </div>
-                <div class=" col-md-2 d-flex flex-column mb-3">
-                  <!-- <div style="position:absolute; top:-18px; font-weight: 700;"></div> -->
+                <div class=" col-md-4 d-flex flex-column mb-3">
                   <input type="text" class="form-control" placeholder="Name or ID" />
 
                 </div>
@@ -274,7 +274,6 @@
                   <td class="text-center">50000</td>
                   <td class="text-center">50000</td>
                   <td class="text-center">
-
                     <div class="mb-2 mr-2 badge badge-pill badge-success">
                       Active
                     </div>
