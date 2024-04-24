@@ -160,11 +160,25 @@ class BursaryController extends Controller
         $classDescID = $request->filters['classDescId'];
 
         $progId = $request->filters['progId'];
+        $searchData = $request->input('filters.searchData');
 
-        $student_registration = StudentRegistration::with('user')
-            ->select('user_id')
-            ->groupBy('user_id')
-            ->where(['programme_id' => $progId, 'class_description_id' => $classDescID])->get();
+        $query = StudentRegistration::with('user')
+            ->join('users', 'users.id', 'student_registrations.user_id')
+            ->select('student_registrations.user_id')
+            ->groupBy('student_registrations.user_id')
+            ->where('programme_id', $progId)
+            ->where('class_description_id', $classDescID);
+
+        if (!is_null($searchData)) {
+            $query->where('fname', 'like', "%{$searchData}%")
+                ->orWhere('lname', 'like', "%{$searchData}%")
+                ->orWhere('mname', 'like', "%{$searchData}%")
+                ->orWhere('users.user_id', 'like', "%{$searchData}%")
+                ->orWhere('email', 'like', "%{$searchData}%");
+        }
+
+        // Execute the query and retrieve results
+        $student_registration = $query->get();
 
         foreach ($student_registration as $key => $stu_reg) {
             // dd($stu_reg);
@@ -184,41 +198,7 @@ class BursaryController extends Controller
         }
         $student = $student_registration->toArray();
         return $student;
-        
     }
-    public function fetchClassAnalytics(Request $request)
-    {
-        $classDescId = $request->filters['classDescId'];
-        $progId = $request->filters['progId'];
-
-        // Fetch aggregate analytics data for the class
-        $classAnalytics = BursarySchedule::selectRaw('
-            SUM(CASE WHEN paymentname.pay_option = "COMPULSORY" THEN bursary_invoices.schedule_amount ELSE 0 END) AS totalCompulsory,
-            SUM(CASE WHEN paymentname.pay_option = "OPTIONAL" THEN bursary_invoices.schedule_amount ELSE 0 END) AS totalOptional,
-            SUM(bursary_invoices.paid_amount) AS totalPaid
-        ')
-            ->join('schedule_info', 'bursary_invoices.schedule_info_id', '=', 'schedule_info.id')
-            ->join('paymentname', 'schedule_info.paymentname_id', '=', 'paymentname.id')
-            ->join('student_registration', 'bursary_invoices.user_id', '=', 'student_registration.user_id')
-            ->where('student_registration.programme_id', $progId)
-            ->where('student_registration.class_description_id', $classDescId)
-            ->first();
-
-        // Calculate total balance and outstanding balance
-        $totalBalance = $classAnalytics['totalCompulsory'] + $classAnalytics['totalOptional'] - $classAnalytics['totalPaid'];
-        $classAnalytics['totalBalance'] = $totalBalance;
-        $classAnalytics['outstandingBalance'] = max(0, $totalBalance);
-
-        return $classAnalytics;
-    }
-
-
-
-
-
-    // return Inertia::render('App/Bursary/NewPaymentList/ClassPayment'); // This line seems unreachable
-
-
 
     ///function to print receipt
     public function printReceipt(Request $request)

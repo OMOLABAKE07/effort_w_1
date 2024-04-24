@@ -506,7 +506,7 @@ Route::middleware([
                 Route::get('/payment/history/{id?}', 'App\BursaryController@payment_history')->name('bursary.payment.history')->middleware('is_school_subscribed');
                 // ->middleware(['can:bursary.payhistory.view', 'setup.stage'])
                 Route::get('/overview', 'App\BursaryController@payment_overview')->name('bursary.payment.overview')->middleware(['can:bursary.report.view', 'setup.stage', 'is_school_subscribed']);
-                Route::get('/class_ledger', 'App\BursaryController@class_ledger')->name('bursary.class.ledger');
+                Route::get('/class_ledger', 'App\BursaryController@class_ledger')->name('bursary.class_ledger');
                 Route::get('/payment/list', 'App\BursaryController@payment_list')->name('bursary.payment.list')->middleware(['can:bursary.paylist.view', 'setup.stage']);
                 Route::get('/debtor/list', 'App\BursaryController@debtor_list')->name('bursary.debtor.list')->middleware(['can:bursary.debtorlist.view', 'setup.stage']);
                 Route::get('/payment/schedule', 'App\BursaryController@pay_schedule')->name('bursary.payment.schedule')->middleware(['can:bursary.payschedule.view', 'setup.stage', 'is_school_subscribed']);

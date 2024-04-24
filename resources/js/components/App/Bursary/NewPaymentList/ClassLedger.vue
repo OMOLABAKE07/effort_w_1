@@ -114,21 +114,6 @@
                 <div class="mt-3">
                     <div class="p-4">
                         <div class="row">
-                            <!-- <div class="col-md-3 mb-3">
-                                <div class="input-group">
-                                    <div class="input-group-prepend">
-                                        <span class="input-group-text">Session-Term</span>
-                                    </div>
-                                    <select class="form-control custom-select" v-model="filter.sessionTermID">
-                                        <option value="">-- Select Term --</option>
-                                        <option v-for="ses_term in sesTermAll" :key="ses_term.id" :value="ses_term.id">
-                                            {{
-                                                ses_term.session.sesname + " - " + ses_term.term.term_name
-                                            }}
-                                        </option>
-                                    </select>
-                                </div>
-                            </div> -->
                             <div class="col-md-3 mb-3">
                                 <div class="input-group">
                                     <div class="input-group-prepend">
@@ -161,32 +146,19 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-md-3 mb-3" v-if="filter.classDescId && filter.progId">
+                            <div class="col-md-4 mb-2">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                    </div>
+                                    <input type="text" v-model="filter.searchData" class="form-control"
+                                        placeholder="Name, Student ID, email or Phone Number" />
+                                </div>
+                            </div>
+                            <div class="col-md-2 mb-3" v-if="filter.classDescId && filter.progId">
                                 <button class="btn btn-alternate btn-sm" @click="newClassPayment()">
                                     <i class="fa fa-sync-alt"></i> Fetch Payment List
                                 </button>
                             </div>
-                            <!-- <div class="col-md-4 mb-2">
-                                <div class="input-group">
-                                    <div class="input-group-prepend">
-                                        <span class="input-group-text">Search Filter</span>
-                                    </div>
-                                    <input type="text" @keyup.enter="searchData" v-model="filter.search"
-                                        class="form-control" placeholder="Name, Student ID, email or Phone Number" />
-                                </div>
-                            </div> -->
-                            <!-- <div class="col-12 col-md-3 mb-3">
-                                <div class="input-group">
-                                    <div class="input-group-prepend">
-                                        <span class="input-group-text">Payment Type</span>
-                                    </div>
-                                    <select class="form-control custom-select" v-model="filter.status">
-                                        <option value="COMPULSORY"> COMPULSORY </option>
-                                        <option value="OPTIONAL"> OPTIONAL </option>
-                                    </select>
-                                </div>
-                                <has-error :form="form" field="payType"></has-error>
-                            </div> -->
                         </div>
                     </div>
                     <div class="card-body">
@@ -359,11 +331,10 @@ export default {
     data() {
         return {
             filter: {
-                search: "",
+                searchData: '',
                 sessionTermID: "",
                 classDescId: "",
                 progId: '',
-                // progId: "",
                 paymentType: "",
                 status: "COMPULSORY",
             },
@@ -371,7 +342,7 @@ export default {
             pagination: {},
             classDescName: "",
             getClassesLoading: false,
-            paymentList: {},
+            paymentList: [],
             loading: false,
             classAnalytics: '',
             sesterm: {},
@@ -392,7 +363,6 @@ export default {
             totalPaid: 0,
             totalBalance: 0,
             totalOutstandingBalance: 0,
-            // payment_type: "",
             compulsory: '',
             student_registration: [],
             optional: "",
@@ -456,11 +426,6 @@ export default {
                     console.error("Error fetching payment names:", err);
                 })
         },
-        // method to get the next page of items
-        // getNextPage(page) {
-        //     // this.filter.page = page;
-        //     this.newClassPayment(this.filter, page);
-        // },
         getClasses() {
             this.filter.classDescId = "";
             this.getClassesLoading = true;
@@ -483,7 +448,7 @@ export default {
 
                 })
                 .catch((err) => {
-                    // swal("Error", this.getMessage("failedMessage"), "error");
+                    swal("Error", this.getMessage("failedMessage"), "error");
                 })
                 .finally(() => {
                     this.getClassesLoading = false;
@@ -498,31 +463,21 @@ export default {
                     this.filter.progId = this.programmes[0].id
                 })
                 .catch((err) => {
-                    // swal("Error", this.getMessage("failedMessage"), "error");
+                    swal("Error", this.getMessage("failedMessage"), "error");
                 })
                 .finally(() => {
                     this.loading = false;
                 });
         },
-        // searchData() {
-        //     this.filter.search = this.search;
-        // },
-        newClassPayment(filters = null) {
+        newClassPayment() {
             this.loading = true;
             axios
                 .post("/bursary/newClassPayment", { filters: this.filter })
                 .then((response) => {
-                    // Update data properties with response data
                     this.paymentList = response.data;
-                    // this.total_optional_bill = response.data.total_optional;
-                    // this.total_compulsory_bill = response.data.total_compulsory;
-                    // this.total_payable = response.data.total_payable;
-                    // this.total_paid = response.data.total_paid;
-                    // this.balance = response.data.total_balance;
                 })
                 .catch((err) => {
-                    this.loading = false;
-                    // toastr.error('Error fetching new class payment data:', err);
+                    // Handle error
                 })
                 .finally(() => {
                     this.loading = false;
@@ -552,52 +507,6 @@ export default {
                     console.error('Error fetching class analytics:', error);
                 });
         },
-
-        // newClassPayment(filters = null) {
-        //     this.loading = true;
-        //     axios
-        //         .post("/bursary/newClassPayment", { filters: this.filter })
-        //         .then((res) => {
-        //             this.compulsoryTotal = res.data.Comptransaction;
-        //             this.compulsoryPaid = res.data.Compschedule;
-        //             this.compulsoryBalance = res.data.Compbalance;
-        //             this.optionalTotal = res.data.Optransaction;
-        //             this.optionalPaid = res.data.Optionschedule;
-        //             this.optionalBalance = res.data.Optbalance;
-        //             this.totalOutstandingBalance = res.data.totalOutstandingBalance;
-        //             this.paymentList = res.data.student_details;
-        //         })
-        //         .catch((err) => {
-        //             this.loading = false;
-        //             toastr.error('Error fetching new class payment data:', err);
-        //         })
-        //         .finally(() => {
-        //             this.loading = false;
-        //         });
-        // },
-        // paymentTypes() {
-        //     this.loading = true;
-        //     axios.get("/bursary/payment-type")
-        //         .then((res) => {
-        //             this.payment_type = res.data;
-        //             this.paymentOptions = this.payment_type.map(item => item.pay_option);
-        //             this.filter.paymentType = this.paymentOptions[0];
-        //             // this.compulsory = this.paymentOptions[0]
-        //             // this.optional = this.paymentOptions[1]
-
-
-        //         })
-        //         .catch((error) => {
-        //             // Handle error
-        //             console.error('Error fetching payment data:', error);
-        //             // toastr.error("Error fetching payment data");
-        //         })
-        //         .finally(() => {
-        //             this.loading = false;
-        //         });
-        // },
-
-
         printDemo() {
             this.$refs.easyPrint.print();
         },
@@ -647,16 +556,11 @@ export default {
             });
     },
     mounted() {
-        // this.getAllSesterm();
         this.getProgramme();
         this.fetchClassAnalytics();
-        // this.paymentTypes();
-        // this.newClassPayment();
-        // this.student_registration = [
     },
     watch: {
         "filter.progId": function () {
-            // this.newClassPayment(this.filter);
             this.getClasses();
         },
         "filter.classDescId": function () {
