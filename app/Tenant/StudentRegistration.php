@@ -16,7 +16,7 @@ class StudentRegistration extends Model
         'user_id', 'study_mod_id', 'session_term_id', 'curriculum_id', 'programme_id',
         'class_description_id', 'bursary_payment_category_id', 'promotion_recommendation',
         'overall_class_position', 'overall_arm_position', 'subjects_taken', 'obtained_point',
-        'obtainable_point', 'sync_status', 'total_attendance'
+        'obtainable_point', 'sync_status', 'total_attendance', 'invoice_generated'
     ];
     protected $with = ['users', 'session_term'];
 

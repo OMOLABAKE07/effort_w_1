@@ -38,6 +38,9 @@ Route::post('/reportsheet/verify/next-class/{school_id}/{sub_school_id}', 'App\R
 //  fill grade settings for schools with already created terms
 Route::get('/result/grade/import/{url?}', 'CurruptDatabaseController@import_grade_from_previous_terms');
 
+//  populate invoices for students
+Route::get('/invoice/populate/{tenant_id}', 'CurruptDatabaseController@populate_student_invoice');
+
 
 Route::get('/perm_clear', 'App\ALC\RoleController@clearPermissionCache');
 
