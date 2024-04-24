@@ -614,14 +614,10 @@ export default {
 }
 
 .widget-numbers {
-    font-weight: 200 !important;
-    font-size: 1.1rem !important;
-}
-
-.widget-numbers2 {
     font-weight: 300 !important;
     font-size: 1.5rem !important;
 }
+
 
 .small-icon-wrapper {
     width: 30px;
@@ -704,7 +700,6 @@ export default {
     justify-content: center;
     font-weight: 20 !important;
     font-size: 1rem !important;
-    /* height: 130px; */
 }
 
 .card {
