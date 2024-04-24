@@ -500,7 +500,7 @@ Route::middleware([
             Route::group(['prefix' => '/bursary'], function () {
 
                 Route::get('/', 'App\BursaryController@bursary')->name('bursary')->middleware(['setup.stage']);
-                Route::get('/payment/info', 'App\BursaryController@payment_info')->name('bursary.payment.info')->middleware(['can:bursary.payfees.client', 'setup.stage', 'is_school_subscribed']);
+                Route::get('/payment/info', 'App\BursaryController@payment_info')->name('bursary.payment.info')->middleware(['can:bursary.payfees.client.new', 'setup.stage', 'is_school_subscribed']);
                 Route::get('/setup', 'App\BursaryController@showSetup')->name('bursary.setup')->middleware(['can:bursary.setup', 'setup.stage', 'is_school_subscribed']);
                 Route::get('/setup/config', 'App\BursaryController@config')->name('bursary.setup.config')->middleware(['can:bursary.setup', 'setup.stage']);
                 Route::get('/payment/history/{id?}', 'App\BursaryController@payment_history')->name('bursary.payment.history')->middleware('is_school_subscribed');
@@ -510,7 +510,7 @@ Route::middleware([
                 Route::get('/payment/list', 'App\BursaryController@payment_list')->name('bursary.payment.list')->middleware(['can:bursary.paylist.view', 'setup.stage']);
                 Route::get('/debtor/list', 'App\BursaryController@debtor_list')->name('bursary.debtor.list')->middleware(['can:bursary.debtorlist.view', 'setup.stage']);
                 Route::get('/payment/schedule', 'App\BursaryController@pay_schedule')->name('bursary.payment.schedule')->middleware(['can:bursary.payschedule.view', 'setup.stage', 'is_school_subscribed']);
-                Route::get('/payment/cash/{studentId?}', 'App\BursaryController@pay_cash')->name('bursary.payment.cash')->middleware(['can:bursary.paycash.admin', 'setup.stage', 'is_school_subscribed']);
+                Route::get('/payment/cash/{studentId?}', 'App\BursaryController@pay_cash')->name('bursary.payment.cash')->middleware(['can:bursary.paycash.admin.new', 'setup.stage', 'is_school_subscribed']);
                 Route::get('/print/receipt', 'App\BursaryController@printReceipt')->name('bursary.print.receipt')->middleware(['can:bursary.payhistory.view', 'setup.stage']);
                 Route::get('/print/bulk/receipt', 'App\BursaryController@printBulkReceipt')->name('bursary.print.bulk.receipt')->middleware(['can:bursary.payhistory.view', 'setup.stage']);
                 Route::get('/registration/payCategory', 'App\BursaryController@bursary_pay_category')->name('bursary.registration.payCategory');

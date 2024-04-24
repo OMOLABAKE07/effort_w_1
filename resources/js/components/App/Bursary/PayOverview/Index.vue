@@ -70,19 +70,21 @@ const TABS = [{
     title: '<i class="badge badge-pill badge-primary">1</i>  Payment Overview.',
     value: 'tab1',
     disabled: false,
-  }, {
-    title: '<i class="badge badge-pill badge-primary">2</i>  Payment List.',
-    value: 'tab2',
-    disabled: false,
-  }, {
-    title: '<i class="badge badge-pill badge-primary">3</i>  Debtors List.',
-    value: 'tab3',
-    disabled: false,
-  }, {
-    title: '<i class="badge badge-pill badge-primary">4</i>  Student Ledger.',
-    value: 'tab4',
-    disabled: false,
-  }];
+  }, 
+  // {
+  //   title: '<i class="badge badge-pill badge-primary">2</i>  Payment List.',
+  //   value: 'tab2',
+  //   disabled: false,
+  // }, {
+  //   title: '<i class="badge badge-pill badge-primary">3</i>  Debtors List.',
+  //   value: 'tab3',
+  //   disabled: false,
+  // }, {
+  //   title: '<i class="badge badge-pill badge-primary">4</i>  Student Ledger.',
+  //   value: 'tab4',
+  //   disabled: false,
+  // }
+];
 export default {
   props: {
   },
