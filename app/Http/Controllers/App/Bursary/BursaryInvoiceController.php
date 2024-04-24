@@ -10,6 +10,7 @@ use App\Tenant\Bursary\BursaryPaymentTransaction;
 use App\Tenant\Bursary\BursarySchedule;
 use App\Tenant\BursaryInvoice;
 use App\Tenant\Classes;
+use App\Tenant\Result\ResultCommentNomenclature;
 use App\Tenant\StudentRegistration;
 use App\Tenant\User;
 use Illuminate\Http\Request;
@@ -25,9 +26,45 @@ class BursaryInvoiceController extends Controller
     }
 
     //function to render invoice page created on 04/15/2024
-    public function school_invoice()
+    public function index($tenant_id, $user_id, $session_term_id)
     {
-        return Inertia::render('App/Bursary/InvoiceGeneral/Index');
+        tenancy()->initialize($tenant_id);
+
+        $student_info =  DB::table('student_registrations as sr')
+            ->join('session_terms as st', 'st.id', 'sr.session_term_id')
+            ->join('sessions as sess', 'sess.id', 'st.session_id')
+            ->join('terms as t', 't.id', 'st.term_id')
+            ->join('class_descriptions as cd', 'cd.id', 'sr.class_description_id')
+            ->join('program_class as pc', 'pc.id', 'cd.program_class_id')
+            ->join('classes as cls', 'cls.id', 'pc.class_id')
+            ->join('programmes as prog', 'prog.id', 'pc.program_id')
+            ->join('sub_schools as sub_sch', 'sub_sch.id', 'st.sub_school_id')
+            ->join('users as u', 'u.id', 'sr.user_id')
+            ->select(
+                'u.lname',
+                'u.fname',
+                'u.mname',
+                'u.image',
+                'cls.class_name',
+                'cd.arm_name',
+                'prog.prog_name',
+                'st.sub_school_id',
+                'sess.sesname',
+                't.term_name',
+                'sub_sch.sub_sch_name',
+                'sub_sch.sub_sch_email',
+                'sub_sch.sub_sch_phone',
+                'sub_sch.image as school_image',
+                'sub_sch.sub_sch_address',
+                'sr.session_term_id',
+                'sr.user_id'
+            )
+            ->where(['sr.user_id' => $user_id, 'sr.session_term_id' => $session_term_id])
+            ->first();
+
+        return Inertia::render('App/Bursary/InvoiceGeneral/Index', [
+            'tenantId' => $tenant_id, 'student' => $student_info
+        ]);
     }
 
 
@@ -118,31 +155,39 @@ class BursaryInvoiceController extends Controller
         return response()->json(['message' => 'Data saved successfully']);
     }
 
-    public function fetch_invoice($user_id, $sessTermId)
+    public function fetch_invoice(Request $request, $tenant_id, $sub_school_id)
     {
-        $user = User::find($user_id);
-        $learnerDetails = $user->lname . " " . $user->fname . " " . $user->mname;
+        tenancy()->initialize($tenant_id);
+        // $user = User::find($user_id);
+        // $subschid = Cookie::get('current_sub_school');
+        // $learnerDetails = $user->lname . " " . $user->fname . " " . $user->mname;
         $compulsory_invoice = [];
         $optional_invoice = [];
         $compulsory_total = ['schedule_amount' => 0, 'paid_amount' => 0, 'balance' => 0];
         $optional_total = ['schedule_amount' => 0, 'paid_amount' => 0, 'balance' => 0];
         $total_balance = 0;
 
+        $nomenclature = ResultCommentNomenclature::where(['sub_school_id' => $sub_school_id, 'position_name' => 'Principal'])->first();
+
         // Retrieve invoices
         $invoices = BursaryInvoice::join('bursary_schedules as bs', 'bursary_invoices.bursary_schedule_id', 'bs.id')
             ->join('bursary_payment_names as bpn', 'bpn.id', 'bs.bursary_payment_name_id')
-            ->join('classes', 'classes.id', 'bs.class_id') // Joining the classes table
-            ->select('bursary_invoices.*', 'classes.*')
-            ->where(['bursary_invoices.user_id' => $user_id, 'bursary_invoices.session_term_id' => $sessTermId])->get();
+            ->select('bursary_invoices.*')
+            ->where(['bursary_invoices.user_id' => $request->user_id, 'bursary_invoices.session_term_id' => $request->session_term_id])->get();
+
+        // Retrieve invoices
+        $outstanding_invoices = BursaryInvoice::where('bursary_invoices.user_id', $request->user_id)
+            ->where('bursary_invoices.session_term_id', '!=', $request->session_term_id)
+            ->sum('balance');
 
         // return $invoices;
+        // return $invoices[0]->sesname;
 
         // Loop through invoices
         foreach ($invoices as $invoice) {
             // Check if schedule_info and paymentname are set and not null
             if (isset($invoice->scheduleInfo) && isset($invoice->scheduleInfo['paymentname'])) {
                 // Check if pay_option is compulsory
-                $studentClass = $invoice->class_name;
 
                 $invoice_number = $invoice->bursary_schedule_id;
                 $total_balance += $invoice->balance;
@@ -165,9 +210,9 @@ class BursaryInvoiceController extends Controller
             'compulsory_total' => $compulsory_total,
             'optional_total' => $optional_total,
             'total_balance' => $total_balance,
-            'learnerDetails' => $learnerDetails,
             'invoice_number' => $invoice_number,
-            'studentClass' => $studentClass,
+            'nomenclature' => $nomenclature,
+            'outstanding_balance' => $outstanding_invoices,
             'message' => 'Data saved successfully'
         ]);
     }
