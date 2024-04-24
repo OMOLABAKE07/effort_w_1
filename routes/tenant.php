@@ -506,6 +506,7 @@ Route::middleware([
                 Route::get('/payment/history/{id?}', 'App\BursaryController@payment_history')->name('bursary.payment.history')->middleware('is_school_subscribed');
                 // ->middleware(['can:bursary.payhistory.view', 'setup.stage'])
                 Route::get('/overview', 'App\BursaryController@payment_overview')->name('bursary.payment.overview')->middleware(['can:bursary.report.view', 'setup.stage', 'is_school_subscribed']);
+                Route::get('/class_ledger', 'App\BursaryController@class_ledger')->name('bursary.class_ledger');
                 Route::get('/payment/list', 'App\BursaryController@payment_list')->name('bursary.payment.list')->middleware(['can:bursary.paylist.view', 'setup.stage']);
                 Route::get('/debtor/list', 'App\BursaryController@debtor_list')->name('bursary.debtor.list')->middleware(['can:bursary.debtorlist.view', 'setup.stage']);
                 Route::get('/payment/schedule', 'App\BursaryController@pay_schedule')->name('bursary.payment.schedule')->middleware(['can:bursary.payschedule.view', 'setup.stage', 'is_school_subscribed']);
@@ -531,6 +532,7 @@ Route::middleware([
                 Route::get('/newStudentPay', 'App\BursaryController@studentPay')->name('bursary.student_pay');
 
                 Route::post('/newClassPayment', 'App\BursaryController@newClassPayment')->name('bursary.new_class_payment');
+                Route::post('/fetchClassAnalytics', 'App\BursaryController@fetchClassAnalytics')->name('bursary.fetch_class_analytics');
                 Route::get('/payment-type', 'App\BursaryController@paymentType')->name('bursary.payment_type');
 
                 Route::post('/studentPay', 'App\BursaryReportController@studentPay')->name('bursary.student_pay');
