@@ -212,11 +212,11 @@
                                         <!-- <td>{{ student.total_schedule_amount_expected - student.total_transaction_amount
                                             }} </td> -->
                                         <!-- <td>{{ student.total_schedule_amount_expected - student.total_transaction_amount }} </td> -->
-                                        <td>{{ student.total_compulsory }}</td>
-                                        <td>{{ student.total_optional }}</td>
-                                        <td>{{ student.total_payable }}</td>
-                                        <td>{{ student.total_paid }}</td>
-                                        <td>{{ student.total_balance }}</td>
+                                        <td>{{ Number(student.total_compulsory).toLocaleString() }}</td>
+                                        <td>{{ Number(student.total_optional).toLocaleString() }}</td>
+                                        <td>{{ Number(student.total_payable).toLocaleString() }}</td>
+                                        <td>{{ Number(student.total_paid ).toLocaleString()}}</td>
+                                        <td>{{ Number(student.total_balance).toLocaleString() }}</td>
                                         <td>
                                             <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
                                                 <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
