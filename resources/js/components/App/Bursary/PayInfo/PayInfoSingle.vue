@@ -68,7 +68,6 @@
                     </td>
                     <td :key="dataChange"> {{ sche.instValue | toCurrency }} </td>
                     <td>
-                      <button class="btn btn-alternate mr-2 btn-sm">Update Invoice</button>
                       <button class="btn btn-primary btn-sm" @click="payNow(sche, payChannel)">Pay Now</button>
                     </td>
                   </tr>
@@ -335,9 +334,9 @@ export default {
       // console.log(sche, 222);
       console.log(sche.id, sche.session_term_id, 222);
 
-     
 
-      axios.post(this.$route("bursary.remove-invoice", { schedule_Id:sche.id, session_Id:sche.session_term_id }))
+
+      axios.post(this.$route("bursary.remove-invoice", { schedule_Id: sche.id, session_Id: sche.session_term_id }))
         .then(response => {
           console.log('Data updated successfully');
         })
