@@ -217,7 +217,8 @@ class BursaryController extends Controller
                 'bur.paid_amount as amount_paid', 
                 'bur.balance as balance_amount',
                 'sess.sesname as session_name', 
-                'terms.term_name as term_name'
+                'terms.term_name as term_name',
+                'bur.session_term_id'
             )
             ->where('bur.user_id', $user_id)
             ->where('bsc.sub_school_id', $subschid )

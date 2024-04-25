@@ -82,11 +82,10 @@
                         </div>
                         <div class="card-body">
                             <!-- <h4><b>{{pageData.sesTerm}} {{pageData.Class}} {{pageData.Payname}}</b></h4> -->
-                            <table class="table table-striped table-sm table-bordered table-hover table-responsive-sm">
+                            <table class="table table-sm table-bordered table-hover table-responsive-sm">
                                 <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
                                 <thead>
                                     <tr class="text-center">
-                                        <th width="3%">#</th>
                                         <th width="15%">Session/Term</th>
                                         <th width="23%">Payment Items</th>
                                         <th width="15%">Amount</th>
@@ -96,22 +95,38 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr class="text-left font-weight-bolder"
-                                        v-for="(student, index) in  class_ledger " :key="index">
-                                        <td>
-                                            {{ index + 1 }}
-                                        </td>
-                                        <td>{{ student.session_name + '/' + student.term_name }}</td>
-                                        <td>{{ student.payment_item }}</td>
-                                        <td>{{ Number(student.sched_amount).toLocaleString() }}</td>
-                                        <td>{{ Number(student.amount_paid).toLocaleString() }}</td>
-                                        <td>{{ Number(student.balance_amount).toLocaleString() }}</td>
-                                        <td>{{ getCumulative(index) }}</td>
-                                        <!-- <td>{{ }}</td> -->
-                                    </tr>
+                                    <template v-for="(student, index) in  class_ledger">
+                                        <tr 
+                                            v-if="index == 0 || 
+                                            student.session_term_id !== class_ledger[index-1].session_term_id"
+                                            class="text-left font-weight-bolder" 
+                                            :key="index"
+                                        >
+                                            <td>{{ student.session_name + '/' + student.term_name }}</td>
+                                            <td>{{ student.payment_item }}</td>
+                                            <td>{{ Number(student.sched_amount).toLocaleString() }}</td>
+                                            <td>{{ Number(student.amount_paid).toLocaleString() }}</td>
+                                            <td>{{ Number(student.balance_amount).toLocaleString() }}</td>
+                                            <td>{{ getCumulative(index) }}</td>
+                                            <!-- <td>{{ }}</td> -->
+                                        </tr>
+                                        <tr 
+                                            v-else
+                                            class="text-left font-weight-bolder" 
+                                            :key="`data-${index}`"
+                                        >
+                                            <td></td>
+                                            <td>{{ student.payment_item }}</td>
+                                            <td>{{ Number(student.sched_amount).toLocaleString() }}</td>
+                                            <td>{{ Number(student.amount_paid).toLocaleString() }}</td>
+                                            <td>{{ Number(student.balance_amount).toLocaleString() }}</td>
+                                            <td>{{ getCumulative(index) }}</td>
+                                            <!-- <td>{{ }}</td> -->
+                                        </tr>
+                                    </template>
                                     <!-- Total Row -->
                                     <tr class="text-left font-weight-bolder">
-                                        <td colspan="3">Total</td>
+                                        <td colspan="2">Total</td>
                                         <td>{{ getTotal('sched_amount') }}</td>
                                         <td>{{ getTotal('amount_paid') }}</td>
                                         <td>{{ getTotal('balance_amount') }}</td>
