@@ -199,6 +199,32 @@ class BursaryController extends Controller
         return $student;
     }
 
+    public function fetchModalData(Request $request){
+        // dd($request->all());
+        $user_id = $request->user_id;
+        $subschid = Cookie::get('current_sub_school');
+        $burActiveSesTerm = getActiveBursarySesTerm($subschid);
+        $sesterm = getAllSesTerm($subschid);
+
+        $class_ledger = DB::table('bursary_invoices as bur')
+            ->join('bursary_schedules as bsc', 'bur.bursary_schedule_id', 'bsc.id')
+            ->join('bursary_payment_names as bpn', 'bsc.bursary_payment_name_id', 'bpn.id')
+            ->join('session_terms as sest', 'sest.id', "bur.session_term_id")
+            ->join('sessions as sess', 'sess.id', 'sest.session_id')
+            ->join('terms', 'terms.id', 'sest.term_id')
+            ->select('bpn.name as payment_item', 
+                'bur.schedule_amount as sched_amount', 
+                'bur.paid_amount as amount_paid', 
+                'bur.balance as balance_amount',
+                'sess.sesname as session_name', 
+                'terms.term_name as term_name'
+            )
+            ->where('bur.user_id', $user_id)
+            ->where('bsc.sub_school_id', $subschid )
+            ->get();
+
+            return $class_ledger;
+    }
     public function fetchAnalytics(Request $request)
     {
         $ses_term = $request->filters['sessionTermID'];
