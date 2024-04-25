@@ -234,7 +234,7 @@
                                             <span style="
                                                 font-weight: 800 !important;
                                                 font-size: 12px;">
-                                                : <span style="font-weight: 400;">Outline</span>
+                                                Week 1: <span style="font-weight: 400;">Outline</span>
                                             </span>
                                             <span class="fa fa-angle-down ml-3 mt-1" style="
                                                 font-weight: 800 !important;
@@ -361,7 +361,7 @@ import Slick from "vue-slick";
 import Spinner from "vue-spinkit";
 import toastr from "toastr";
 import moment from 'moment';
-import Analytics from "./Analytics.vue";
+// import Analytics from "./Analytics.vue";
 
 import Trend from "vuetrend";
 import rate from "vue-rate";
@@ -397,7 +397,7 @@ export default {
         VuePerfectScrollbar,
         VueElementLoading,
         VueCircle,
-        Analytics,
+        // Analytics,
         Slick,
         "font-awesome-icon": FontAwesomeIcon,
         trend: Trend,

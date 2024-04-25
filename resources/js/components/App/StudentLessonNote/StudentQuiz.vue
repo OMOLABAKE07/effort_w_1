@@ -43,7 +43,7 @@
                                                 font-size: 10px;">
                                                 Week 1: <span style="font-weight: 400;">Outline</span>
                                             </span>
-                                            <span class="fa fa-angle-down ml-3 mt-1" style="
+                                            <span class="fa fa-angle-down ml-3 mt-1" v-if="activeIndex !== index" style="
                                                 font-weight: 800 !important;
                                                 font-size: 17px;
                                             ">
@@ -67,7 +67,7 @@
                                             </div> -->
                                         </div>
                                         <transition name="slide-fade">
-                                            <div class="lesson-notes pl-5">
+                                            <div class="lesson-notes pl-5" v-if="activeIndex === index">
                                                 <div>
                                                     <div class="topic-heading text-sm ml-2">
                                                         <span class="week-heading">
@@ -172,6 +172,18 @@
                                                 @visitNext="nextQuestion" @visitPrevious="previousQuestion"
                                                 :question="q" :quiz="quiz" :index="initialPage" :key="randomNum" />
                                         </div> -->
+
+                                        <multipleChoiceTiles question="{
+                questionText: 'What is the capital of France?',
+                options: ['Paris', 'London', 'Berlin', 'Rome'],
+                correctAnswer: 'Paris'
+            }" />
+
+                                        <multipleChoiceList question="{
+                questionText: 'Which of the following is the largest planet in our solar system?',
+                options: ['Jupiter', 'Mars', 'Earth', 'Venus'],
+                correctAnswer: 'Jupiter'
+            }" />
                                         <div class="col-md-12 mt-4">
                                             <div class="progress" style=" height: 10px">
                                                 <div class="progress-bar" role="progressbar" aria-valuenow="30"
@@ -229,12 +241,72 @@
                             <div class="card scroll-area-lg">
                                 <div class="p-3 mt-2">
                                     <div class="mb-4">
-                                        <div class="week-heading text-sm ml-2">
+                                        <div class="week-heading text-sm ml-2" @click="toggleLessonNotes(index)">
                                             <img src="/images/Vector_icon.png" class="w-5" alt="">
                                             <span style="
                                                 font-weight: 800 !important;
                                                 font-size: 12px;">
-                                                : <span style="font-weight: 400;">Outline</span>
+                                                Week 1: <span style="font-weight: 400;">Outline</span>
+                                            </span>
+                                            <span class="fa fa-angle-down ml-3 mt-1" v-if="activeIndex !== index" style="
+                                                font-weight: 800 !important;
+                                                font-size: 17px;
+                                            ">
+                                            </span>
+                                            <!-- <span v-else class="fa fa-angle-up ml-3 mt-1" style="
+                                            font-weight: 800 !important;
+                                            font-size: 13px;
+                                            ">
+                                            </span> -->
+                                        </div>
+                                        <transition name="slide-fade">
+                                            <div class="lesson-notes pl-5" v-if="activeIndex === index" style="">
+                                                <div>
+                                                    <div class="topic-heading text-sm ml-2">
+                                                        <span class="week-heading">
+                                                            Topic:
+                                                        </span>
+                                                        <div class="lesson_note_subtopic" style="border: 1px solid black; cursor: pointer; display: flex; 
+                                                            justify-content: space-between; margin-bottom: 10px; padding: 0 10px;
+                                                            padding-top: 10px !important;">
+                                                            <div style="flex: 1;">
+                                                                <span class="mb-2"
+                                                                    style="font-size: 13px; font-weight: 800; color: #000000;">
+                                                                    Lesson :
+                                                                </span>
+                                                                <div>
+                                                                    <p class="lesson"></p>
+                                                                </div>
+                                                            </div>
+                                                            <div class="mt-2" style="flex-shrink: 0;">
+                                                                <span class="btn btn-alternate text-white mr-1"
+                                                                    style="font-size: 11px; color: black; padding: 4px;">
+                                                                    <span>View Note </span>
+                                                                </span>
+                                                                <span class="btn btn-primary" style="padding: 2px;">
+                                                                    <inertia-link
+                                                                        :href="'/digital_class/student_lesson_note/student_assessment/'"
+                                                                        style="text-decoration: none;">
+                                                                        <span
+                                                                            style="font-size: 11px; color: black;">Take
+                                                                            Quiz</span>
+                                                                    </inertia-link>
+                                                                </span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </transition>
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <div class="week-heading text-sm ml-2" @click="toggleLessonNotes(index)">
+                                            <img src="/images/Vector_icon.png" class="w-5" alt="">
+                                            <span style="
+                                                font-weight: 800 !important;
+                                                font-size: 12px;">
+                                                Week 2: <span style="font-weight: 400;">Outline</span>
                                             </span>
                                             <span class="fa fa-angle-down ml-3 mt-1" style="
                                                 font-weight: 800 !important;
@@ -287,7 +359,6 @@
                                             </div>
                                         </transition>
                                     </div>
-
                                 </div>
                             </div>
                         </div>
@@ -381,10 +452,10 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 
 library.add(faTrashAlt, faCheck, faAngleDown, faAngleUp, faTh, faCalendarAlt);
-// import multipleChoiceTiles from "../../Quiz/Attempt/MultipleChoiceTiles.vue";
-// import multipleChoiceList from "../../Quiz/Attempt/MultipleChoiceList.vue";
-// import multipleChoiceShapes from "../../Quiz/Attempt/MultipleChoiceShapes.vue";
-// import multipleChoiceTrueFalse from "../../Quiz/Attempt/MultipleChoiceTrueFalse.vue";
+import multipleChoiceTiles from "../Quiz/Attempt/MultipleChoiceTiles.vue";
+import multipleChoiceList from "../Quiz/Attempt/MultipleChoiceList.vue";
+import multipleChoiceShapes from "../Quiz/Attempt/MultipleChoiceShapes.vue";
+import multipleChoiceTrueFalse from "../Quiz/Attempt/MultipleChoiceTrueFalse.vue";
 import JwPagination from 'jw-vue-pagination';
 Vue.component('jw-pagination', JwPagination);
 
@@ -402,10 +473,10 @@ export default {
         "font-awesome-icon": FontAwesomeIcon,
         trend: Trend,
         Spinner,
-        // multipleChoiceList,
-        // multipleChoiceShapes,
-        // multipleChoiceTrueFalse,
-        // multipleChoiceTiles
+        multipleChoiceList,
+        multipleChoiceShapes,
+        multipleChoiceTrueFalse,
+        multipleChoiceTiles
     },
     layout: (h, page) => h(Main, [page]),
     data() {
