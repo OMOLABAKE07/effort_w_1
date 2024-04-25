@@ -209,28 +209,28 @@ class BursaryInvoiceController extends Controller
 
         $nomenclature = ResultCommentNomenclature::where(['sub_school_id' => $sub_school_id, 'position_name' => 'Principal'])->first();
 
-        // Retrieve invoices
+
         $invoices = BursaryInvoice::join('bursary_schedules as bs', 'bursary_invoices.bursary_schedule_id', 'bs.id')
             ->join('bursary_payment_names as bpn', 'bpn.id', 'bs.bursary_payment_name_id')
             ->select('bursary_invoices.*')
             ->where(['bursary_invoices.user_id' => $request->user_id, 'bursary_invoices.session_term_id' => $request->session_term_id])->get();
 
-        // Retrieve invoices
+
         $outstanding_invoices = BursaryInvoice::where('bursary_invoices.user_id', $request->user_id)
             ->where('bursary_invoices.session_term_id', '!=', $request->session_term_id)
             ->sum('balance');
 
         // return $invoices;
-        // return $invoices[0]->sesname;
 
-        // Loop through invoices
+
+
         foreach ($invoices as $invoice) {
-            // Check if schedule_info and paymentname are set and not null
-            if (isset($invoice->scheduleInfo) && isset($invoice->scheduleInfo['paymentname'])) {
-                // Check if pay_option is compulsory
 
+            if (isset($invoice->scheduleInfo) && isset($invoice->scheduleInfo['paymentname'])) {
                 $invoice_number = $invoice->bursary_schedule_id;
                 $total_balance += $invoice->balance;
+                $due_balance =   $total_balance + $outstanding_invoices;
+                // Check if pay_option is compulsory
                 if ($invoice->scheduleInfo['paymentname']['pay_option'] === 'COMPULSORY') {
                     $compulsory_invoice[] = $invoice;
                     $compulsory_total['schedule_amount'] += $invoice->schedule_amount;
@@ -253,6 +253,7 @@ class BursaryInvoiceController extends Controller
             'invoice_number' => $invoice_number,
             'nomenclature' => $nomenclature,
             'outstanding_balance' => $outstanding_invoices,
+            'due_balance' => $due_balance,
             'message' => 'Data saved successfully'
         ]);
     }
