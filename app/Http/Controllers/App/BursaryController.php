@@ -386,4 +386,31 @@ class BursaryController extends Controller
 
         return $data;
     }
+
+    public function onlineTransactionAnalytics(Request $request)
+    {
+        $from_date = $request->input('filters.from');
+        $to_date = $request->input('filters.to');
+        $search = $request->input('filters.search');
+
+        $onlineTransactionAnalytics = DB::table('bursary_payment_transactions as bpt')
+        ->join('bursary_schedules as bs', 'bpt.bursary_schedule_id', '=', 'bs.id')
+        ->join('bursary_payment_names as bpn', 'bs.bursary_payment_name_id', '=', 'bpn.name')
+        ->select('bpt.bulk_orderid','bpn.name','bpt.description', 'bpt.amount_paid','bpt.payment_type', 'bpt.trans_date','bpt.status', 'bpt.id', 'bpt.session_term_id', 'bpt.user_id', 'bpt.orderid')
+        ->where('bpt.payment_type', 'CARD');
+
+        if($request->has('filters')) {
+            if(!is_null($from_date) && !is_null($to_date)) {
+                $onlineTransactionAnalytics->whereBetween('bpt.trans_date', [$from_date, $to_date]);
+            }
+
+            if(!is_null($search)) {
+                $onlineTransactionAnalytics->where('bpn.name', 'LIKE', "%{$search}%")
+                                            ->orWhere('bpt.bulk_orderid', 'LIKE', "%{$search}%");
+            }
+        }
+
+        return $onlineTransactionAnalytics->paginate(40);
+    }
 }
+
