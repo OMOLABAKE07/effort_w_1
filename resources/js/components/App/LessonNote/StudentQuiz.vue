@@ -35,24 +35,24 @@
                             </div>
                             <div class="card">
                                 <div class="p-3 mt-2">
-                                    <div v-for="(week, index) in uniqueWeeks" :key="index" class="mb-4">
-                                        <div class="week-heading text-sm ml-2" @click="toggleLessonNotes(index)">
+                                    <div class="mb-4">
+                                        <div class="week-heading text-sm ml-2" @click="toggleLessonNotes()">
                                             <img src="/images/Vector_icon.png" class="w-5" alt="">
                                             <span style="
                                                 font-weight: 800 !important;
                                                 font-size: 10px;">
-                                                {{ (week.week_name) }}: <span style="font-weight: 400;">Outline</span>
+                                                Week 1: <span style="font-weight: 400;">Outline</span>
                                             </span>
-                                            <span class="fa fa-angle-down ml-3 mt-1" v-if="activeIndex !== index" style="
+                                            <span class="fa fa-angle-down ml-3 mt-1" style="
                                                 font-weight: 800 !important;
                                                 font-size: 17px;
                                             ">
                                             </span>
-                                            <span v-else class="fa fa-angle-up ml-3 mt-1" style="
+                                            <!-- <span v-else class="fa fa-angle-up ml-3 mt-1" style="
                                             font-weight: 800 !important;
                                             font-size: 13px;
                                             ">
-                                            </span>
+                                            </span> -->
                                             <!-- <div class="float-right mr-2">
 
                                                 <span class="fa fa-angle-down ml-auto float-right mr-2 mt-2"
@@ -67,41 +67,35 @@
                                             </div> -->
                                         </div>
                                         <transition name="slide-fade">
-                                            <div class="lesson-notes pl-5" v-if="activeIndex === index">
-                                                <div v-for="(topic, topicIndex) in week.subtopics" :key="topicIndex">
+                                            <div class="lesson-notes pl-5">
+                                                <div>
                                                     <div class="topic-heading text-sm ml-2">
                                                         <span class="week-heading">
-                                                            Topic: {{ (topic.topic) }}
+                                                            Topic:
                                                         </span>
-                                                        <div v-for="(sub, subIndex) in topic.subtopics" :key="subIndex"
-                                                            :class="{ 'active-lesson': subIndex === activeLessonIndex, 'active-bg-color': sub.scheme_of_work_id === quizProp.scheme_of_work_id }"
+                                                        <div
                                                             style="border: 1px solid black; cursor: pointer; display: flex; 
                                                             justify-content: space-between; margin-bottom: 10px; padding: 0 10px;
                                                             padding-top: 10px !important; background-color: honeydew !important ">
                                                             <div style="flex: 1;">
                                                                 <span class="mb-2"
                                                                     style="font-size: 13px; font-weight: 800; color: #000000;">
-                                                                    Lesson {{ subIndex + 1 }}:
+                                                                    Lesson :
                                                                 </span>
                                                                 <div>
-                                                                    <p class="lesson">{{ (sub.subtopic) }}</p>
+                                                                    <p class="lesson"></p>
                                                                 </div>
                                                             </div>
 
                                                             <div class="mt-2" style="flex-shrink: 0;">
                                                                 <span class="btn btn-secondary mr-1"
-                                                                    v-if="sub.lesson_id != null"
-                                                                    @click="showLessonModal(sub.scheme_of_work_id, topicIndex, subIndex)"
                                                                     style="font-size: 11px; color: black; padding: 4px;">
                                                                     <span>View Note
                                                                     </span>
                                                                 </span>
-                                                                <span class="btn btn-primary"
-                                                                    v-if="sub.qz_scheme_of_work_id != null"
-                                                                    style="padding: 2px;"
-                                                                    @click="$event.stopPropagation()">
+                                                                <span class="btn btn-primary" style="padding: 2px;">
                                                                     <inertia-link
-                                                                        :href="'/digital_class/student_lesson_note/student_assessment/' + sub.scheme_of_work_id"
+                                                                        :href="'/digital_class/student_lesson_note/student_assessment/'"
                                                                         style="text-decoration: none;">
                                                                         <span class=""
                                                                             style="font-size: 11px; color: black;">
@@ -125,7 +119,7 @@
                         <div class=" py-0 px-2" style="background-color: #038700; display: flex;">
                             <!-- <div class="actions-pane-left"> -->
                             <center>
-                                <vue-countdown-timer @start_callback="startCallBack('event started')"
+                                <!-- <vue-countdown-timer @start_callback="startCallBack('event started')"
                                     @end_callback="endCallBack('event ended')" :start-time="startTime"
                                     :end-time="endTime" :interval="1000" :start-label="''" :end-label="''"
                                     label-position="begin" :end-text="'Event ended!'" :day-txt="'days'"
@@ -137,7 +131,7 @@
                                                     {{ scope.props.seconds }}</strong> </span>
                                         </button>
                                     </template>
-                                </vue-countdown-timer>
+</vue-countdown-timer> -->
                             </center>
                             <!-- </div> -->
                             <div class="my-auto btn-actions-pane-right text-capitalize actions-icon-btn">
@@ -164,7 +158,7 @@
 
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <div>
+                                        <!-- <div>
                                             <multipleChoiceTiles @sendAnswer="saveAnswer($event)"
                                                 @visitNext="nextQuestion" @visitPrevious="previousQuestion"
                                                 :question="q" :quiz="quiz" :index="initialPage" :key="randomNum" />
@@ -177,7 +171,7 @@
                                             <multipleChoiceTrueFalse @sendAnswer="saveAnswer($event)"
                                                 @visitNext="nextQuestion" @visitPrevious="previousQuestion"
                                                 :question="q" :quiz="quiz" :index="initialPage" :key="randomNum" />
-                                        </div>
+                                        </div> -->
                                         <div class="col-md-12 mt-4">
                                             <div class="progress" style=" height: 10px">
                                                 <div class="progress-bar" role="progressbar" aria-valuenow="30"
@@ -186,9 +180,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <center class="mt-4"> <jw-pagination :items="questionData"
-                                                @changePage="onChangePage" :pageSize="1" :initialPage="initialPage"
-                                                :key="initialPage" class="mb-4"></jw-pagination> </center>
+                                        <center class="mt-4"> <jw-pagination class="mb-4"></jw-pagination> </center>
                                         <!-- <div class="row mt-3">
                                                 <div class="col-md-12">
                                                     <div class="d-flex justify-content-between">
@@ -236,61 +228,52 @@
                             </div>
                             <div class="card scroll-area-lg">
                                 <div class="p-3 mt-2">
-                                    <div v-for="(week, index) in uniqueWeeks" :key="index" class="mb-4">
-                                        <div class="week-heading text-sm ml-2" @click="toggleLessonNotes(index)">
+                                    <div class="mb-4">
+                                        <div class="week-heading text-sm ml-2">
                                             <img src="/images/Vector_icon.png" class="w-5" alt="">
                                             <span style="
                                                 font-weight: 800 !important;
                                                 font-size: 12px;">
-                                                {{ (week.week_name) }}: <span style="font-weight: 400;">Outline</span>
+                                                : <span style="font-weight: 400;">Outline</span>
                                             </span>
-                                            <span class="fa fa-angle-down ml-3 mt-1" v-if="activeIndex !== index" style="
+                                            <span class="fa fa-angle-down ml-3 mt-1" style="
                                                 font-weight: 800 !important;
                                                 font-size: 17px;
                                             ">
                                             </span>
-                                            <span v-else class="fa fa-angle-up ml-3 mt-1" style="
+                                            <!-- <span v-else class="fa fa-angle-up ml-3 mt-1" style="
                                             font-weight: 800 !important;
                                             font-size: 13px;
                                             ">
-                                            </span>
+                                            </span> -->
                                         </div>
                                         <transition name="slide-fade">
-                                            <div class="lesson-notes pl-5" v-if="activeIndex === index" style="">
-                                                <div v-for="(topic, topicIndex) in week.subtopics" :key="topicIndex">
+                                            <div class="lesson-notes pl-5" style="">
+                                                <div>
                                                     <div class="topic-heading text-sm ml-2">
                                                         <span class="week-heading">
-                                                            Topic: {{ (topic.topic) }}
+                                                            Topic:
                                                         </span>
-                                                        <div v-for="(sub, subIndex) in topic.subtopics" :key="subIndex"
-                                                            class="lesson_note_subtopic"
-                                                            :class="{ 'active-lesson': subIndex === activeLessonIndex, 'active-bg-color': sub.scheme_of_work_id === quizProp.scheme_of_work_id }"
-                                                            style="border: 1px solid black; cursor: pointer; display: flex; 
+                                                        <div class="lesson_note_subtopic" style="border: 1px solid black; cursor: pointer; display: flex; 
                                                             justify-content: space-between; margin-bottom: 10px; padding: 0 10px;
                                                             padding-top: 10px !important;">
                                                             <div style="flex: 1;">
                                                                 <span class="mb-2"
                                                                     style="font-size: 13px; font-weight: 800; color: #000000;">
-                                                                    Lesson {{ subIndex + 1 }}:
+                                                                    Lesson :
                                                                 </span>
                                                                 <div>
-                                                                    <p class="lesson">{{ (sub.subtopic)
-                                                                        }}</p>
+                                                                    <p class="lesson"></p>
                                                                 </div>
                                                             </div>
                                                             <div class="mt-2" style="flex-shrink: 0;">
                                                                 <span class="btn btn-alternate text-white mr-1"
-                                                                    v-if="sub.lesson_id != null"
-                                                                    @click="showLessonModal(sub.scheme_of_work_id, topicIndex, subIndex)"
                                                                     style="font-size: 11px; color: black; padding: 4px;">
                                                                     <span>View Note </span>
                                                                 </span>
-                                                                <span class="btn btn-primary"
-                                                                    v-if="sub.qz_scheme_of_work_id != null"
-                                                                    style="padding: 2px;"
-                                                                    @click="$event.stopPropagation()">
+                                                                <span class="btn btn-primary" style="padding: 2px;">
                                                                     <inertia-link
-                                                                        :href="'/digital_class/student_lesson_note/student_assessment/' + sub.scheme_of_work_id"
+                                                                        :href="'/digital_class/student_lesson_note/student_assessment/'"
                                                                         style="text-decoration: none;">
                                                                         <span
                                                                             style="font-size: 11px; color: black;">Take
@@ -330,7 +313,7 @@
                                             </div>
                                             <h3
                                                 style="font-size: 20px; top: 38px; left: 94px; font-weight: 700; position: absolute;">
-                                                {{ userName }} ...</h3>
+                                                ...</h3>
                                         </div>
                                         <div style="margin-left: 50px;">
                                             <p class="mt-3" style="font-size: 15px; font-weight: 700px;">By the end of
@@ -369,6 +352,7 @@
 // import Main from "@/Layout/Wrappers/baseLayout";
 // import PageTitle from "@/Layout/Components/PageTitle";
 import Main from "@/AppLayouts/Wrappers/baseLayout";
+import PageTitle from "@/AppLayouts/Components/PageTitle";
 
 import VuePerfectScrollbar from "vue-perfect-scrollbar";
 import VueElementLoading from "vue-element-loading";
@@ -409,7 +393,7 @@ export default {
         quizProp: Object,
     },
     components: {
-        // PageTitle,
+        PageTitle,
         VuePerfectScrollbar,
         VueElementLoading,
         VueCircle,
@@ -759,7 +743,7 @@ export default {
 
         this.fetchSubjectTopic(this.subId)
         this.toggleLessonNotes(0)
-        this.handleShuffle("YES")
+        // this.handleShuffle("YES")
 
     },
 
