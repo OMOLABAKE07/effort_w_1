@@ -33,23 +33,23 @@
                         <div class="col-md-1"></div>
                         <div class="col-md-12 col-lg-6 order-2 order-sm-1 mb-4">
                             <div class="mb-4">
-                                <div class="week-heading text-sm ml-2">
+                                <div class="week-heading text-sm ml-2" @click="toggleLessonNotes(index)">
                                     <img src="/images/Vector_icon.png" class="mr-3 w-5" alt="">
                                     <span> Week 1:<span style="font-weight: 400;">Outline</span></span>
                                     <!-- <div class="float-right mr-2"> -->
 
-                                    <span class="fa fa-angle-down ml-3 mt-1" style="
+                                    <span class="fa fa-angle-down ml-3 mt-1" v-if="activeIndex !== index" style="
                                       font-weight: 800 !important;
                                       font-size: 17px;
                                     "></span>
-                                    <span class="fa fa-angle-up ml-3 mt-1" style="
+                                    <span v-else class="fa fa-angle-up ml-3 mt-1" style="
                                       font-weight: 800 !important;
                                       font-size: 13px;
                                     "></span>
                                     <!-- </div> -->
                                 </div>
                                 <transition name="slide-fade">
-                                    <div class="lesson-notes pl-5">
+                                    <div class="lesson-notes pl-5" v-if="activeIndex === index">
                                         <div>
                                             <div class="topic-heading text-sm ml-2">
                                                 <span class="week-heading"> Topic:</span>
@@ -120,7 +120,277 @@
                                 </transition>
 
                             </div>
+
+                            <div class="mb-4">
+                                <div class="week-heading text-sm ml-2" @click="toggleLessonNotes(index)">
+                                    <img src="/images/Vector_icon.png" class="mr-3 w-5" alt="">
+                                    <span> Week 2:<span style="font-weight: 400;">Outline</span></span>
+                                    <!-- <div class="float-right mr-2"> -->
+
+                                    <span class="fa fa-angle-down ml-3 mt-1" v-if="activeIndex !== index" style="
+                                      font-weight: 800 !important;
+                                      font-size: 17px;
+                                    "></span>
+                                    <span v-else class="fa fa-angle-up ml-3 mt-1" style="
+                                      font-weight: 800 !important;
+                                      font-size: 13px;
+                                    "></span>
+                                    <!-- </div> -->
+                                </div>
+                                <transition name="slide-fade">
+                                    <div class="lesson-notes pl-5" v-if="activeIndex === index">
+                                        <div>
+                                            <div class="topic-heading text-sm ml-2">
+                                                <span class="week-heading"> Topic:</span>
+                                                <span class="week-heading text-uppercase">
+
+                                                </span>
+                                                <div class="lesson_note_subtopic"
+                                                    style="border: 1px solid black; cursor: pointer; display: flex; 
+                                                    padding-top: 10px !important; background-color: honeydew !important;
+                                                    justify-content: space-between; margin-bottom: 10px; padding: 0 10px;">
+                                                    <div style="flex: 1;">
+                                                        <span class="mb-2"
+                                                            style="font-size: 14px; font-weight: 800; color: #000000;">
+                                                            Lesson 1
+                                                        </span>
+                                                        <div>
+                                                            <p class="lesson"></p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-2" style="flex-shrink: 0;">
+                                                        <span class="btn btn-alternate text-white py-2 px-2 mr-1"
+                                                            @click="showLessonModal()"
+                                                            style="font-size: 11px; color: black;">
+                                                            <span>View Note</span>
+                                                        </span>
+                                                        <span class="btn btn-primary">
+                                                            <inertia-link style="text-decoration: none;"
+                                                                :href="'/student_lesson_note/student_assessment/'">
+                                                                <span class="py-0 px-1"
+                                                                    style="font-size: 11px; color: black;">Take
+                                                                    Quiz</span>
+                                                            </inertia-link>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                                <div class="lesson_note_subtopic"
+                                                    style="border: 1px solid black; cursor: pointer; display: flex; 
+                                                    padding-top: 10px !important; background-color: honeydew !important;
+                                                    justify-content: space-between; margin-bottom: 10px; padding: 0 10px;">
+                                                    <div style="flex: 1;">
+                                                        <span class="mb-2"
+                                                            style="font-size: 14px; font-weight: 800; color: #000000;">
+                                                            Lesson 2
+                                                        </span>
+                                                        <div>
+                                                            <p class="lesson"></p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-2" style="flex-shrink: 0;">
+                                                        <span class="btn btn-alternate text-white py-2 px-2 mr-1"
+                                                            @click="showLessonModal()"
+                                                            style="font-size: 11px; color: black;">
+                                                            <span>View Note</span>
+                                                        </span>
+                                                        <span class="btn btn-primary">
+                                                            <inertia-link style="text-decoration: none;"
+                                                                :href="'/student_lesson_note/student_assessment/'">
+                                                                <span class="py-0 px-1"
+                                                                    style="font-size: 11px; color: black;">Take
+                                                                    Quiz</span>
+                                                            </inertia-link>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </transition>
+
+                            </div>
+
+                            <div class="mb-4">
+                                <div class="week-heading text-sm ml-2" @click="toggleLessonNotes(index)">
+                                    <img src="/images/Vector_icon.png" class="mr-3 w-5" alt="">
+                                    <span> Week 3:<span style="font-weight: 400;">Outline</span></span>
+                                    <!-- <div class="float-right mr-2"> -->
+
+                                    <span class="fa fa-angle-down ml-3 mt-1" v-if="activeIndex !== index" style="
+                                      font-weight: 800 !important;
+                                      font-size: 17px;
+                                    "></span>
+                                    <span v-else class="fa fa-angle-up ml-3 mt-1" style="
+                                      font-weight: 800 !important;
+                                      font-size: 13px;
+                                    "></span>
+                                    <!-- </div> -->
+                                </div>
+                                <transition name="slide-fade">
+                                    <div class="lesson-notes pl-5" v-if="activeIndex === index">
+                                        <div>
+                                            <div class="topic-heading text-sm ml-2">
+                                                <span class="week-heading"> Topic:</span>
+                                                <span class="week-heading text-uppercase">
+
+                                                </span>
+                                                <div class="lesson_note_subtopic"
+                                                    style="border: 1px solid black; cursor: pointer; display: flex; 
+                                                    padding-top: 10px !important; background-color: honeydew !important;
+                                                    justify-content: space-between; margin-bottom: 10px; padding: 0 10px;">
+                                                    <div style="flex: 1;">
+                                                        <span class="mb-2"
+                                                            style="font-size: 14px; font-weight: 800; color: #000000;">
+                                                            Lesson 1
+                                                        </span>
+                                                        <div>
+                                                            <p class="lesson"></p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-2" style="flex-shrink: 0;">
+                                                        <span class="btn btn-alternate text-white py-2 px-2 mr-1"
+                                                            @click="showLessonModal()"
+                                                            style="font-size: 11px; color: black;">
+                                                            <span>View Note</span>
+                                                        </span>
+                                                        <span class="btn btn-primary">
+                                                            <inertia-link style="text-decoration: none;"
+                                                                :href="'/student_lesson_note/student_assessment/'">
+                                                                <span class="py-0 px-1"
+                                                                    style="font-size: 11px; color: black;">Take
+                                                                    Quiz</span>
+                                                            </inertia-link>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                                <div class="lesson_note_subtopic"
+                                                    style="border: 1px solid black; cursor: pointer; display: flex; 
+                                                    padding-top: 10px !important; background-color: honeydew !important;
+                                                    justify-content: space-between; margin-bottom: 10px; padding: 0 10px;">
+                                                    <div style="flex: 1;">
+                                                        <span class="mb-2"
+                                                            style="font-size: 14px; font-weight: 800; color: #000000;">
+                                                            Lesson 2
+                                                        </span>
+                                                        <div>
+                                                            <p class="lesson"></p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-2" style="flex-shrink: 0;">
+                                                        <span class="btn btn-alternate text-white py-2 px-2 mr-1"
+                                                            @click="showLessonModal()"
+                                                            style="font-size: 11px; color: black;">
+                                                            <span>View Note</span>
+                                                        </span>
+                                                        <span class="btn btn-primary">
+                                                            <inertia-link style="text-decoration: none;"
+                                                                :href="'/student_lesson_note/student_assessment/'">
+                                                                <span class="py-0 px-1"
+                                                                    style="font-size: 11px; color: black;">Take
+                                                                    Quiz</span>
+                                                            </inertia-link>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </transition>
+
+                            </div>
+
+                            <div class="mb-4">
+                                <div class="week-heading text-sm ml-2" @click="toggleLessonNotes(index)">
+                                    <img src="/images/Vector_icon.png" class="mr-3 w-5" alt="">
+                                    <span> Week 4:<span style="font-weight: 400;">Outline</span></span>
+                                    <!-- <div class="float-right mr-2"> -->
+
+                                    <span class="fa fa-angle-down ml-3 mt-1" v-if="activeIndex !== index" style="
+                                      font-weight: 800 !important;
+                                      font-size: 17px;
+                                    "></span>
+                                    <span v-else class="fa fa-angle-up ml-3 mt-1" style="
+                                      font-weight: 800 !important;
+                                      font-size: 13px;
+                                    "></span>
+                                    <!-- </div> -->
+                                </div>
+                                <transition name="slide-fade">
+                                    <div class="lesson-notes pl-5" v-if="activeIndex === index">
+                                        <div>
+                                            <div class="topic-heading text-sm ml-2">
+                                                <span class="week-heading"> Topic:</span>
+                                                <span class="week-heading text-uppercase">
+
+                                                </span>
+                                                <div class="lesson_note_subtopic"
+                                                    style="border: 1px solid black; cursor: pointer; display: flex; 
+                                                    padding-top: 10px !important; background-color: honeydew !important;
+                                                    justify-content: space-between; margin-bottom: 10px; padding: 0 10px;">
+                                                    <div style="flex: 1;">
+                                                        <span class="mb-2"
+                                                            style="font-size: 14px; font-weight: 800; color: #000000;">
+                                                            Lesson 1
+                                                        </span>
+                                                        <div>
+                                                            <p class="lesson"></p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-2" style="flex-shrink: 0;">
+                                                        <span class="btn btn-alternate text-white py-2 px-2 mr-1"
+                                                            @click="showLessonModal()"
+                                                            style="font-size: 11px; color: black;">
+                                                            <span>View Note</span>
+                                                        </span>
+                                                        <span class="btn btn-primary">
+                                                            <inertia-link style="text-decoration: none;"
+                                                                :href="'/student_lesson_note/student_assessment/'">
+                                                                <span class="py-0 px-1"
+                                                                    style="font-size: 11px; color: black;">Take
+                                                                    Quiz</span>
+                                                            </inertia-link>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                                <div class="lesson_note_subtopic"
+                                                    style="border: 1px solid black; cursor: pointer; display: flex; 
+                                                    padding-top: 10px !important; background-color: honeydew !important;
+                                                    justify-content: space-between; margin-bottom: 10px; padding: 0 10px;">
+                                                    <div style="flex: 1;">
+                                                        <span class="mb-2"
+                                                            style="font-size: 14px; font-weight: 800; color: #000000;">
+                                                            Lesson 2
+                                                        </span>
+                                                        <div>
+                                                            <p class="lesson"></p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-2" style="flex-shrink: 0;">
+                                                        <span class="btn btn-alternate text-white py-2 px-2 mr-1"
+                                                            @click="showLessonModal()"
+                                                            style="font-size: 11px; color: black;">
+                                                            <span>View Note</span>
+                                                        </span>
+                                                        <span class="btn btn-primary">
+                                                            <inertia-link style="text-decoration: none;"
+                                                                :href="'/student_lesson_note/student_assessment/'">
+                                                                <span class="py-0 px-1"
+                                                                    style="font-size: 11px; color: black;">Take
+                                                                    Quiz</span>
+                                                            </inertia-link>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </transition>
+
+                            </div>
+
+
                         </div>
+
 
                         <div class="col-md-12 col-lg-4 order-1 order-lg-2 mb-4 m-2">
                             <div style="border: 2px dotted black;">
@@ -251,6 +521,8 @@ export default {
             weeks: [],
             selectedWeekId: null,
             showModal: false,
+            activeIndex: null,
+
         };
     },
     metaInfo() {
@@ -305,8 +577,18 @@ export default {
             this.showModal = false
         },
 
+
+        toggleLessonNotes(index) {
+            if (this.activeIndex === index) {
+                this.activeIndex = null;
+            } else {
+                this.activeIndex = index;
+            }
+        },
+
     },
     mounted() {
+        this.toggleLessonNotes(0)
 
     },
 

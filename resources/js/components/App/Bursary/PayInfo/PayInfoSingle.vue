@@ -335,9 +335,9 @@ export default {
       // console.log(sche, 222);
       console.log(sche.id, sche.session_term_id, 222);
 
-     
 
-      axios.post(this.$route("bursary.remove-invoice", { schedule_Id:sche.id, session_Id:sche.session_term_id }))
+
+      axios.post(this.$route("bursary.remove-invoice", { schedule_Id: sche.id, session_Id: sche.session_term_id }))
         .then(response => {
           console.log('Data updated successfully');
         })

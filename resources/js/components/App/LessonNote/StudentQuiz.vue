@@ -126,9 +126,10 @@
                             <!-- <div class="actions-pane-left"> -->
                             <center>
                                 <vue-countdown-timer @start_callback="startCallBack('event started')"
-                                    @end_callback="endCallBack('event ended')" :start-time="startTime" :interval="1000"
-                                    :start-label="''" :end-label="''" label-position="begin" :end-text="'Event ended!'"
-                                    :day-txt="'days'" :hour-txt="'hours'" :minutes-txt="' :'" :seconds-txt="''">
+                                    @end_callback="endCallBack('event ended')" :start-time="startTime"
+                                    :end-time="endTime" :interval="1000" :start-label="''" :end-label="''"
+                                    label-position="begin" :end-text="'Event ended!'" :day-txt="'days'"
+                                    :hour-txt="'hours'" :minutes-txt="' :'" :seconds-txt="''">
                                     <template slot="countdown" slot-scope="scope">
                                         <button class="mb-2 mr-2 mt-2 btn btn-info btn-xl">Time
                                             <span class="badge badge-pill badge-light badge-xl"
@@ -140,12 +141,8 @@
                             </center>
                             <!-- </div> -->
                             <div class="my-auto btn-actions-pane-right text-capitalize actions-icon-btn">
-                                <button class="mr-2 btn btn-danger">
+                                <button class="mr-2 btn btn-danger" @click="endExamButton()">Submit
                                     <span class="badge badge-focus badge-dot badge-dot-lg"></span>
-                                    <inertia-link :href="`/student_lesson_note/end_exam/`">
-                                        <span class="btn btn-primary mr-2" style="font-weight: 800;">Submit</span>
-                                    </inertia-link>
-                                    <!-- <i class="fa fa-question-circle"></i> Ask Question -->
                                 </button>
                             </div>
                         </div>
@@ -167,23 +164,19 @@
 
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <div v-for="(q, index) in questionItems" :key="index">
-                                            <multipleChoiceTiles v-if="q.style.name == 'Multiple Choice (Tiles)'"
-                                                @sendAnswer="saveAnswer($event)" @visitNext="nextQuestion"
-                                                @visitPrevious="previousQuestion" :question="q" :quiz="quiz"
-                                                :index="initialPage" :key="randomNum" />
-                                            <multipleChoiceList v-if="q.style.name == 'Multiple Choice (List)'"
-                                                @sendAnswer="saveAnswer($event)" @visitNext="nextQuestion"
-                                                @visitPrevious="previousQuestion" :question="q" :quiz="quiz"
-                                                :index="initialPage" :key="randomNum" />
-                                            <multipleChoiceShapes v-if="q.style.name == 'Multiple Choice (Shapes)'"
-                                                @sendAnswer="saveAnswer($event)" @visitNext="nextQuestion"
-                                                @visitPrevious="previousQuestion" :question="q" :quiz="quiz"
-                                                :index="initialPage" :key="randomNum" />
-                                            <multipleChoiceTrueFalse v-if="q.style.name == 'True or False'"
-                                                @sendAnswer="saveAnswer($event)" @visitNext="nextQuestion"
-                                                @visitPrevious="previousQuestion" :question="q" :quiz="quiz"
-                                                :index="initialPage" :key="randomNum" />
+                                        <div>
+                                            <multipleChoiceTiles @sendAnswer="saveAnswer($event)"
+                                                @visitNext="nextQuestion" @visitPrevious="previousQuestion"
+                                                :question="q" :quiz="quiz" :index="initialPage" :key="randomNum" />
+                                            <multipleChoiceList @sendAnswer="saveAnswer($event)"
+                                                @visitNext="nextQuestion" @visitPrevious="previousQuestion"
+                                                :question="q" :quiz="quiz" :index="initialPage" :key="randomNum" />
+                                            <multipleChoiceShapes @sendAnswer="saveAnswer($event)"
+                                                @visitNext="nextQuestion" @visitPrevious="previousQuestion"
+                                                :question="q" :quiz="quiz" :index="initialPage" :key="randomNum" />
+                                            <multipleChoiceTrueFalse @sendAnswer="saveAnswer($event)"
+                                                @visitNext="nextQuestion" @visitPrevious="previousQuestion"
+                                                :question="q" :quiz="quiz" :index="initialPage" :key="randomNum" />
                                         </div>
                                         <div class="col-md-12 mt-4">
                                             <div class="progress" style=" height: 10px">
@@ -384,7 +377,7 @@ import Slick from "vue-slick";
 import Spinner from "vue-spinkit";
 import toastr from "toastr";
 import moment from 'moment';
-// import Analytics from "./Analytics.vue";
+import Analytics from "./Analytics.vue";
 
 import Trend from "vuetrend";
 import rate from "vue-rate";
@@ -420,7 +413,7 @@ export default {
         VuePerfectScrollbar,
         VueElementLoading,
         VueCircle,
-        // Analytics,
+        Analytics,
         Slick,
         "font-awesome-icon": FontAwesomeIcon,
         trend: Trend,
