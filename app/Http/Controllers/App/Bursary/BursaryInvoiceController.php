@@ -198,9 +198,6 @@ class BursaryInvoiceController extends Controller
     public function fetch_invoice(Request $request, $tenant_id, $sub_school_id)
     {
         tenancy()->initialize($tenant_id);
-        // $user = User::find($user_id);
-        // $subschid = Cookie::get('current_sub_school');
-        // $learnerDetails = $user->lname . " " . $user->fname . " " . $user->mname;
         $compulsory_invoice = [];
         $optional_invoice = [];
         $compulsory_total = ['schedule_amount' => 0, 'paid_amount' => 0, 'balance' => 0];
