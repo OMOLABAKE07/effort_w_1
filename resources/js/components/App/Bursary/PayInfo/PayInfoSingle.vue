@@ -332,7 +332,6 @@ export default {
     removeInvoice(sche) {
       // const checkedData = this.optionalSchedule.filter(sche => sche.checked);
       // console.log(sche, 222);
-      console.log(sche.id, sche.session_term_id, 222);
 
      
 
