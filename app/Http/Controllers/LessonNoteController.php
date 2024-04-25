@@ -20,7 +20,7 @@ class LessonNoteController extends Controller
 
     public function Index()
     {
-        return Inertia::render('App/LessonNote/Index');
+        return Inertia::render('App/StudentLessonNote/Index');
     }
 
     public function subjectAssessment()
@@ -28,7 +28,7 @@ class LessonNoteController extends Controller
         // $user = Auth::user(); // Get the authenticated user
 
         return Inertia::render(
-            'App/LessonNote/SubjectAssessment'
+            'App/StudentLessonNote/SubjectAssessment'
             // 'DigitalClass/StudentLessonNote/SubjectsAssessment', [
             //     'userName' => $user->lname,
             //     'subId' => $subId,
@@ -42,7 +42,7 @@ class LessonNoteController extends Controller
         // $user = Auth::user(); // Get the authenticated user
 
         return Inertia::render(
-            'App/LessonNote/LessonNoteContent'
+            'App/StudentLessonNote/LessonNoteContent'
             // 'DigitalClass/StudentLessonNote/SubjectsAssessment', [
             //     'userName' => $user->lname,
             //     'subId' => $subId,
@@ -56,7 +56,7 @@ class LessonNoteController extends Controller
         // $user = Auth::user(); // Get the authenticated user
 
         return Inertia::render(
-            'App/LessonNote/StudentQuiz'
+            'App/StudentLessonNote/StudentQuiz'
             // 'DigitalClass/StudentLessonNote/SubjectsAssessment', [
             //     'userName' => $user->lname,
             //     'subId' => $subId,
@@ -91,7 +91,7 @@ class LessonNoteController extends Controller
         // $user = Auth::user(); // Get the authenticated user
 
         return Inertia::render(
-            'App/LessonNote/CompletedExam'
+            'App/StudentLessonNote/CompletedExam'
             // 'DigitalClass/StudentLessonNote/SubjectsAssessment', [
             //     'userName' => $user->lname,
             //     'subId' => $subId,
@@ -572,7 +572,7 @@ class LessonNoteController extends Controller
         return $genericStringNumber + 0;
     }
 
-    
+
     public function saveAnswer(Request $request)
     {
         $week_id = $request->input('week_id');

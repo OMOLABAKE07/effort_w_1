@@ -359,7 +359,7 @@
                                                     <div style="flex: 1;">
                                                         <span class="mb-2"
                                                             style="font-size: 14px; font-weight: 800; color: #000000;">
-                                                            Lesson 2
+                                                            LessoN 2
                                                         </span>
                                                         <div>
                                                             <p class="lesson"></p>
