@@ -65,7 +65,7 @@
                     <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
 
                         <div class="col-sm-12 pt-3 ">
-                            <h4>{{ (current && current.user && current.user.fname + ' ' + current.user.lname) }} Payment
+                            <h4>{{ (current && current.users && current.users.fname + ' ' + current.users.lname) }} Payment
                                 List</h4>
                         </div>
                     </div>
@@ -87,7 +87,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr class="text-center font-weight-bolder" v-for="(trans, index) in  (current && current.session_terms)"
+                                <tr class="text-center font-weight-bolder" v-for="(student, index) in  (current && current.session_terms)"
                                     :key="index">
                                     <!-- <td>
                                         {{ trans}}
@@ -98,12 +98,12 @@
                                     
 
                                     <td rowspan="3" class="text-left">
-                                        {{ trans.session.sesname  +'/'+ trans.term.term_name }}
+                                        {{ student.session.sesname  +'/'+ student.term.term_name }}
                                     </td>
                                     <td>
                                         <table style="width: 100% !important;" class="table table-striped table-bordered-none">
                                             <tbody>
-                                                <tr v-for="(transaction, idx) in trans.transactions" :key="idx">
+                                                <tr v-for="(transaction, idx) in student.transactions" :key="idx">
                                                     <td>
                                                         {{ transaction.name }}
                                                     </td>
@@ -114,7 +114,7 @@
                                     <td>
                                         <table style="width: 100% !important;" class="table table-striped table-bordered-none">
                                             <tbody>
-                                                <tr v-for="(transaction, idx) in trans.transactions" :key="idx">
+                                                <tr v-for="(transaction, idx) in student.transactions" :key="idx">
                                                     <td>
                                                         {{ transaction.amount }}
                                                     </td>
@@ -125,7 +125,7 @@
                                     <td>
                                         <table style="width: 100% !important;" class="table table-striped table-bordered-none">
                                             <tbody>
-                                                <tr v-for="(transaction, idx) in trans.transactions" :key="idx">
+                                                <tr v-for="(transaction, idx) in student.transactions" :key="idx">
                                                     <td>
                                                         {{ transaction.amount_paid }}
                                                     </td>
@@ -136,7 +136,7 @@
                                     <td>
                                         <table style="width: 100% !important;" class="table table-striped table-bordered-none">
                                             <tbody>
-                                                <tr v-for="(transaction, idx) in trans.transactions" :key="idx">
+                                                <tr v-for="(transaction, idx) in student.transactions" :key="idx">
                                                     <td>
                                                         {{ transaction.amount - transaction.amount_paid }}
                                                     </td>
@@ -223,6 +223,7 @@ import {
     faTh,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
+import Student from "../../UsersManager/Student.vue";
 
 library.add(faTrashAlt, faCheck, faAngleDown, faAngleUp, faTh, faCalendarAlt);
 export default {
@@ -251,21 +252,21 @@ export default {
 
         }
     },
-    computed: {
-        transactions() {
-            if (!this.current || !this.current.transactions) return [];
-                const transactions = this.current.transactions.map(trans => ({
-                sesTerm: `${trans.session.sesname} ${trans.term.term_name}`,
-                paymentName: trans.bursary_schedules.paymentname.name,
-                amount: trans.bursary_schedules.amount,
-                amountPaid: trans.amount_paid,
-                balance: trans.bursary_schedules.amount - trans.amount_paid,
-                cumulative: trans.bursary_schedules.amount - trans.amount_paid // Assuming cumulative is the same as balance
-            }));
-            console.log(transactions); // Add this line to check the content of transactions
-            return transactions;
-        }
-    },
+    // computed: {
+    //     transactions() {
+    //         if (!this.current || !this.current.transactions) return [];
+    //             const transactions = this.current.transactions.map(trans => ({
+    //             sesTerm: `${student.session.sesname} ${student.term.term_name}`,
+    //             paymentName: student.bursary_schedules.paymentname.name,
+    //             amount: student.bursary_schedules.amount,
+    //             amountPaid: student.amount_paid,
+    //             balance: student.bursary_schedules.amount - student.amount_paid,
+    //             cumulative: student.bursary_schedules.amount - student.amount_paid // Assuming cumulative is the same as balance
+    //         }));
+    //         console.log(transactions); // Add this line to check the content of transactions
+    //         return transactions;
+    //     }
+    // },
     mounted() {
         // console.log(this.current,1223);
     }

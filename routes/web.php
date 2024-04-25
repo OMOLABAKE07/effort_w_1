@@ -35,8 +35,15 @@ Route::post('/result/client/dossier/verify/student_result/{school_id}/{subschool
 Route::get('/verify/sub-school/{school_id}/{sub_school_id}', 'App\Result\ReportSheet\VerifyResultController@getVerifySubSchoolbyId')->name('app.current.verify.sub-school');
 Route::post('/reportsheet/verify/next-class/{school_id}/{sub_school_id}', 'App\Result\ReportSheet\VerifyResultController@verify_next_class')->name('result.reportsheet.verify.next_class');
 
+//View student invoice
+Route::get('/bursary/invoice/{tenant_id}/{user_id}/{session_term_id}', 'App\Bursary\BursaryInvoiceController@index')->name('bursary.student_invoice');
+Route::post('/bursary/invoice/{tenant_id}/{sub_school_id}', 'App\Bursary\BursaryInvoiceController@fetch_invoice')->name('bursary.student_invoice.fetch');
+
 //  fill grade settings for schools with already created terms
 Route::get('/result/grade/import/{url?}', 'CurruptDatabaseController@import_grade_from_previous_terms');
+
+//  populate invoices for students
+Route::get('/invoice/populate/{tenant_id}', 'CurruptDatabaseController@populate_student_invoice');
 
 
 Route::get('/perm_clear', 'App\ALC\RoleController@clearPermissionCache');

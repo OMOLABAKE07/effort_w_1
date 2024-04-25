@@ -45,7 +45,7 @@ class BursarySchedule extends Model
 
     public function paytransactions()
     {
-        return $this->hasMany(BursarySchedule::class);
+        return $this->hasMany(BursaryPaymentTransaction::class, 'bursary_schedule_id', 'id');
     }
 
 }

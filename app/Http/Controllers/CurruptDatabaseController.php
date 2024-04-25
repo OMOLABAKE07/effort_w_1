@@ -6,10 +6,14 @@ use App\Tenant;
 use App\Tenant\User;
 use App\Session;
 use App\Subscription;
+use App\Tenant\Bursary\BursaryPaymentTransaction;
+use App\Tenant\Bursary\BursarySchedule;
+use App\Tenant\BursaryInvoice;
 use App\Tenant\Result\ResultGrade;
 use App\Tenant\School;
 use App\Tenant\SessionTerm;
 use App\Tenant\Stage;
+use App\Tenant\StudentRegistration;
 use App\Tenant\SubSchool;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Schema;
@@ -113,7 +117,7 @@ class CurruptDatabaseController extends Controller
 
         return response()->json(['success'=>"Student Registrations Table Renamed Successfully=={$tot}"]);
     }
-    
+
     public function get_tenant_login_email($url) {
         $tenant = Tenant::where('id', $url)->first();
         $tenant->run(function () {
@@ -222,6 +226,81 @@ class CurruptDatabaseController extends Controller
                 ]);
             }
             
+        }
+    }
+
+    public function populate_student_invoice($tenant_id)
+    {
+        try {
+            $tenant = Tenant::where('id', $tenant_id)->first();
+            if(!$tenant) {
+                dd("School with the id ". $tenant_id ." not found");
+            }
+
+            tenancy()->initialize($tenant_id);
+            DB::beginTransaction();
+
+            StudentRegistration::join('class_descriptions as cd', 'cd.id', 'student_registrations.class_description_id')
+                ->join('program_class as pc', 'pc.id', 'cd.program_class_id')
+                ->select('user_id', 'programme_id', 'class_description_id', 
+                'session_term_id', 'bursary_payment_category_id', 'pc.class_id')
+                ->where('invoice_generated', 'no')
+                ->chunk(100, function($students) {
+                    foreach($students as $student) {
+                        $compulsory_schedules = BursarySchedule::where(['session_term_id' => $student->session_term_id, 
+                                                'class_id' => $student->class_id, 'bursary_payment_category_id' => $student->bursary_payment_category_id])
+                                                ->whereHas('paymentname', function ($q) {
+                                                    $q->where('pay_option' , 'COMPULSORY');
+                                                })
+                                                ->withCount(['paytransactions' => function ($transaction) use ($student) {
+                                                    $transaction->where([
+                                                        'session_term_id' => $student->session_term_id, 'user_id' => $student->user_id,
+                                                        'status' =>  'APPROVED'
+                                                    ])->select(DB::raw('sum(amount_paid)'));
+                                                }])->get()->toArray();
+
+                        $optional_schedules = BursarySchedule::where(['session_term_id' => $student->session_term_id, 
+                                                'class_id' => $student->class_id, 'bursary_payment_category_id' => $student->bursary_payment_category_id])
+                                                ->whereHas('paymentname', function ($q) {
+                                                    $q->where('pay_option' , 'OPTIONAL');
+                                                })
+                                                ->whereHas('paytransactions',function ($transaction) use ($student) {
+                                                    $transaction->where([
+                                                        'session_term_id' => $student->session_term_id, 'user_id' => $student->user_id,
+                                                        // 'status' =>  'APPROVED'
+                                                    ]);
+                                                })
+                                            ->withCount(['paytransactions' => function ($transaction) use ($student) {
+                                                $transaction->where([
+                                                    'session_term_id' => $student->session_term_id, 'user_id' => $student->user_id,
+                                                    'status' =>  'APPROVED'
+                                                ])->select(DB::raw('sum(amount_paid)'));
+                                            }])->get()->toArray();
+                        $schedules = array_merge($compulsory_schedules,  $optional_schedules);
+
+                        foreach ($schedules as $schedule) {
+                            $bursaryInvoice = BursaryInvoice::firstOrNew([
+                                'user_id' => $student->user_id,
+                                'session_term_id' => $student->session_term_id,
+                                'bursary_schedule_id' => $schedule['id']
+                            ]);
+                            $bursaryInvoice->schedule_amount = $schedule['amount'];
+                            $bursaryInvoice->paid_amount = $schedule['paytransactions_count'];
+                            $bursaryInvoice->balance = $schedule['amount'] - ($schedule['paytransactions_count'] > $schedule['amount'] ? $schedule['amount'] : $schedule['paytransactions_count']);
+                            $bursaryInvoice->status = $bursaryInvoice->balance == 0 ? 'complete' : 'incomplete';
+
+                            // Save the bursary invoice
+                            $bursaryInvoice->save();
+                        }
+                        StudentRegistration::where(['user_id' => $student->user_id, 'session_term_id' => $student->session_term_id])
+                            ->update(['invoice_generated' => 'yes']);
+                    }
+                });
+            DB::commit();
+
+            dd("Invoice generated successfully");
+        } catch (\Throwable $th) {
+            dd($th->getMessage());
         }
     }
 

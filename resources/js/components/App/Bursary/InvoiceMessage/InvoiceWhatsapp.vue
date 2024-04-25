@@ -1,406 +1,312 @@
 <template>
   <div>
- <!-- first card body -->
+    <!-- first card body -->
     <div class="card-body">
-        <div class="mb-3 p-3">
-          <div class="row" style="justify-content: space-around;">
-            <div class="col-sm-6 col-md-6 col-lg-5">
-              <div
-                class="card widget-content bg-pink justify-content-center"
-                style="height: 130px"
-              >
-                    <div class="widget-subheading px-auto">
-                      <h6 class="text-secondary">
-                        <strong
-                          >Total sent Invoice </strong>
-                          <h1>197</h1>
-                      </h6>
-                    </div>
+      <div class="mb-3 p-3">
+        <div
+          class="row mb-4"
+          style="border-bottom: 1px solid #dddddd !important"
+        >
+          <div class="col-md-6">
+            <div class="card mb-3 widget-content bg-pink" style="height: 80px">
+              <div class="widget-content-wrapper">
+                <div class="widget-content-left">
+                  <div class="widget-heading">
+                    <strong>Total</strong>
                   </div>
-            </div>
-            <div class="col-sm-6 col-md-6 col-lg-5 ml-2">
-              <div
-                class="card widget-content bg-pink justify-content-center"
-                style="height: 130px"
-              >
-               <div class="widget-subheading px-auto">
-                      <h6 class="text-secondary">
-                        <strong
-                          >Total Sent Invoice </strong> <br>
-                          (Active Term)
-                          <h1>97</h1> 
-                      </h6>
-                    </div>
-                  </div>
-            </div>
-          </div>
-        </div>
-        <div class="card mb-3">
-          <div class="card-body">
-            <div class="row mb-3">
-              <div class="col-md-4 mb-3">
-                <div class="input-group">
-                  <div class="input-group-prepend">
-                    <span class="input-group-text">Session-Term</span>
-                  </div>
-                  <select
-                    class="form-control custom-select"
-                    v-model="filter.sessTermId"
-                  >
-                    <option value="">-- Select Term --</option>
-                    <option
-                      v-for="ses_term in sesTermAll"
-                      :key="ses_term.id"
-                      :value="ses_term.id"
-                    >
-                      {{
-                        ses_term.session.sesname +
-                        " - " +
-                        ses_term.term.term_name
-                      }}
-                    </option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="col-md-4 mb-3">
-                <div class="input-group">
-                  <div class="input-group-prepend">
-                    <span class="input-group-text">Division</span>
-                  </div>
-                  <select
-                    class="form-control custom-select"
-                    v-model="filter.progId"
-                    @change="getClasses()"
-                  >
-                    <option value="">-- Select Division --</option>
-                    <option
-                      v-for="prog in programmes"
-                      :key="prog.id"
-                      :value="prog.id"
-                    >
-                      {{ prog.prog_name }}
-                    </option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="col-md-4 mb-2">
-                <div class="input-group">
-                  <div class="input-group-prepend">
-                    <span
-                      class="input-group-text"
-                      v-if="getClassesLoading == true"
-                    >
-                      <i class="fa fa-spinner fa-pulse fa-1x"></i>
-                    </span>
-                    <span class="input-group-text" v-else>Class</span>
-                  </div>
-                  <select
-                    class="form-control custom-select"
-                    v-model="filter.classDescId"
-                  >
-                    <option value="">-- Select Class --</option>
-                    <option
-                      v-for="class_desc in class_descriptions"
-                      :key="class_desc.class_description_id"
-                      :value="class_desc.class_description_id"
-                    >
-                      {{ class_desc.className }}
-                    </option>
-                  </select>
-                </div>
-              </div>
-            </div>
-
-            <div class="row">
-              <div class="col-md-6 mb-3">
-                <div class="input-group mb-3">
-                  <div class="input-group-prepend">
-                    <span class="input-group-text">Student</span>
-                  </div>
-                  <input
-                    class="form-control"
-                    v-model="filter.search"
-                    type="text"
-                    placeholder="Search By lastName,firstName or User ID"
-                    :disabled="!smsDataload"
-                  />
-                  <div class="input-group-append">
-                    <button
-                      type="button"
-                      class="input-group-text"
-                      @click="FetchSmsData()"
-                    >
-                      Search
-                    </button>
+                  <div class="widget-subheading text-dark">
+                    Result sent by whatsapp
                   </div>
                 </div>
-              </div>
-              <div
-                class="col-md-6 text-center">
-                <button
-                  class="btn btn-alternate"
-                  type="button"
-                  @click="populate()"
-                >
-                  Fetch Parent Phone Number
-                </button>
-              </div>
-              <div
-                class="col-md-6 text-center"
-                v-if="filter.classDescId && filter.progId && filter.sessTermId"
-              >
-                <button
-                  class="btn btn-success "
-                  type="button"
-                  @click="populate()"
-                >
-                  Fetch Parent Number
-                </button>
+                <div class="widget-content-right">
+                  <div class="widget-numbers text-dark">
+                    <h1 class="font-weight-bold">
+                      {{ total_result_whatsapp }}
+                    </h1>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-        <div class="card px-3">
-          <div
-            class="row p-3 d-flex justify-content-between"
-          >
-          <!-- v-if="smsDataload" -->
-            <div class="col-sm-12 col-md-6 col-xl-6 col-lg-6">
-                <!-- v-if="loader" -->
-                <div class="card-body">
-                  <div class="scroll-area-lg">
-
-                    <table
-                      class="table table-striped table-sm table-bordered table-hover table-responsive-sm"
-                    >
-                      <VueElementLoading
-                        :active="loading"
-                        spinner="line-scale"
-                        color="var(--primary)"
-                      />
-                      <thead>
-                        <tr class="text-left">
-                          <th>#</th>
-                          <th>Student Name</th>
-                          <th>Parent Line</th>
-                          <th>Action</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <td>1</td>
-                          <td>Akidehin Isiaka <h6>FUNMC/212</h6></td>
-                          <td>oladele@gmail.com</td>
-                          <td><i class="fa fa-th" aria-hidden="true"></i></td>
-                        </tr>
-                        <tr>
-                          <td>2</td>
-                          <td>Badmus Kenny<h6>FUNMC/213</h6></td>
-                          <td>badmus@gmail.com</td>
-                          <td><i class="fa fa-th" aria-hidden="true"></i></td>
-                        </tr>
-                        <tr>
-                          <td>3</td>
-                          <td>Ishola Kenny <h6>FUNMC/214</h6></td>
-                          <td class="text-success text-center"><b>Add</b></td>
-                          <td><i class="fa fa-th" aria-hidden="true"></i></td>
-                        </tr>
-                        <tr>
-                          <td>4</td>
-                          <td>Folas Kenny <h6>FUNMC/216</h6></td>
-                          <td>badmus@gmail.com</td>
-                          <td><i class="fa fa-th" aria-hidden="true"></i></td>
-                        </tr>
-                      </tbody>
-                    </table>
+          <div class="col-md-6">
+            <div class="card mb-3 widget-content bg-pink" style="height: 80px">
+              <div class="widget-content-wrapper">
+                <div class="widget-content-left">
+                  <div class="widget-heading">
+                    <strong>Total</strong>
+                  </div>
+                  <div class="widget-subheading text-dark">
+                    Result sent in Active Term
                   </div>
                 </div>
-                      <!-- <tbody>
-                        <tr v-for="(user, index) in smsData" :key="index">
-                          <td>{{ index + 1 }}</td>
-                          <td>
-                            <strong>{{
-                              user.lname + " " + user.fname + " " + user.mname
-                            }}</strong
-                            ><br />
-                            <span>
-                              {{ user.user_id }}
-                            </span>
-                          </td>
-                          <td class="text-center">
-                            {{ user.res_msg_phone_number }}
-                          </td>
-                          <td>
-                            <span
-                              class="badge"
-                              :class="{
-                                'badge-danger':
-                                  user.res_msg_status == 'pending',
-                                'badge-success': user.res_msg_status == 'sent',
-                              }"
-                            >
-                              {{ user.res_msg_status }}
-                            </span>
-                          </td>
-                          <td class="text-center">
-                            <p
-                              class="d-flex justify-content-kbetween remove-space"
-                            >
-                              <button
-                                type="button"
-                                tabindex="0"
-                                class="dropdown-item"
-                                title="Edit"
-                                @click="
-                                  form.id = user.res_msg_id;
-                                  form.phone = user.res_msg_phone_number;
-                                  $bvModal.show('edit-phone');
-                                "
-                              >
-                                <i
-                                  class="pe-7s-note text-primary font-weight-bolder mr-2"
-                                ></i>
-                                 <span>Edit </span> 
-                              </button>
-                              <button
-                                type="button"
-                                tabindex="0"
-                                class="dropdown-item"
-                                title="Remove"
-                                @click="
-                                  deleteStudent(
-                                    user.res_msg_id,
-                                    user.reg_id,
-                                    index
-                                  )
-                                "
-                              >
-                                <i
-                                  class="pe-7s-trash text-danger font-weight-bolder mr-2"
-                                ></i> 
-                                <span>Remove</span>
-                              </button>
-                            </p>
-                          </td> 
-
-                           <td class="text-center">
-                            <div
-                              class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                            >
-                              <b-dropdown
-                                toggle-class="btn-icon btn-icon-only"
-                                variant="link"
-                                right
-                              >
-                                <span slot="button-content">
-                                  <font-awesome-icon icon="th" />
-                                </span>
-                                <div>
-                                  <button
-                                    type="button"
-                                    tabindex="0"
-                                    class="dropdown-item"
-                                    @click="
-                                      form.id = user.res_msg_id;
-                                      form.phone = user.res_msg_phone_number;
-                                      $bvModal.show('edit-phone');
-                                    "
-                                  >
-                                    <i
-                                      class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                                    ></i>
-                                    <span>Edit </span>
-                                  </button>
-                                </div>
-                                <div>
-                                  <button
-                                    type="button"
-                                    tabindex="0"
-                                    class="dropdown-item"
-                                    @click="
-                                      deleteStudent(
-                                        user.res_msg_id,
-                                        user.reg_id,
-                                        index
-                                      )
-                                    "
-                                  >
-                                    <i
-                                      class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                                    ></i>
-                                    <span>Remove</span>
-                                  </button>
-                                </div>
-                              </b-dropdown>
-                            </div>
-                          </td>
-                       </tr>
-                      </tbody>   -->
-                   
-      
-              <!-- v-else -->
-              <!-- <div class="row">
-                <div class="col-md-12">
-                  <div class="alert alert-warning text-center p-3 my-5">
-                    <h4>No Student For the class Select</h4>
+                <div class="widget-content-right">
+                  <div class="widget-numbers text-dark">
+                    <h1 class="font-weight-bold">
+                      {{ total_active_sess_term_result_whatsapp }}
+                    </h1>
                   </div>
                 </div>
-              </div> -->
-            </div>
-            <div class="col-sm-12 col-md-6 col-xl-6 col-lg-6 pb-5">
-              <h5 class="mt-2"><strong>Sample WhatsApp</strong></h5>
-
-              <div class="card p-5 fw-bold card-border">
-                <h6><b>Dear Parent,</b></h6>
-                <p class="mt-3">
-                  <b>Invoice for 1st Term 2023/2024 Session is ready.</b>
-                </p>
-                <p class="mt-3 font-weight-bold">
-                  <b><strong>View Here:</strong></b>
-                </p>
-                <a class="text-success text-decoration-underline">
-                  https//ademolabadmus-invoice-jss2.potters-college.net</a
-                >
-                <p>
-                    <b> You can login to the School portal to download your child
-                      Invoice</b>
-                    </p>
-                    <p><b>Regards,</b></p>
-                    <p><b>Potter's Model College</b></p>
-              </div>
-              <div class="mt-3">
-                <div class="d-flex">
-                <button
-                class="btn btn-alternate mt-2 mr-5 ml-4"
-                @click="sendResultByWhatsapp()"
-              >
-                <b>Edit Sample Mail </b>
-              </button>
-              <button
-                class="btn btn-success mt-2 float-right"
-                style="background-color: #157324"
-                @click="sendResultByWhatsapp()"
-              >
-              <i class="fa-regular fa-file text-white"></i>
-                <b>Send invoice</b>
-              </button>
-              </div>
-              </div>
-            </div>
-          </div>
-          <div class="row">
-            <!-- v-else -->
-            <div class="col-md-12">
-              <div class="alert alert-warning text-center p-3 my-5">
-                <h4>Select The Filters to Fetch Student</h4>
               </div>
             </div>
           </div>
         </div>
       </div>
+      <div class="card mb-3">
+        <div class="card-body">
+          <div class="row mb-3">
+            <div class="col-md-4 mb-3">
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text">Session-Term</span>
+                </div>
+                <select
+                  class="form-control custom-select"
+                  v-model="filter.sessTermId"
+                >
+                  <option value="">-- Select Term --</option>
+                  <option
+                    v-for="ses_term in sesTermAll"
+                    :key="ses_term.id"
+                    :value="ses_term.id"
+                  >
+                    {{
+                      ses_term.session.sesname + " - " + ses_term.term.term_name
+                    }}
+                  </option>
+                </select>
+              </div>
+            </div>
 
+            <div class="col-md-4 mb-3">
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text">Division</span>
+                </div>
+                <select
+                  class="form-control custom-select"
+                  v-model="filter.progId"
+                  @change="getClasses()"
+                >
+                  <option value="">-- Select Division --</option>
+                  <option
+                    v-for="prog in programmes"
+                    :key="prog.id"
+                    :value="prog.id"
+                  >
+                    {{ prog.prog_name }}
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-md-4 mb-2">
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span
+                    class="input-group-text"
+                    v-if="getClassesLoading == true"
+                  >
+                    <i class="fa fa-spinner fa-pulse fa-1x"></i>
+                  </span>
+                  <span class="input-group-text" v-else>Class</span>
+                </div>
+                <select
+                  class="form-control custom-select"
+                  v-model="filter.classDescId"
+                >
+                  <option value="">-- Select Class --</option>
+                  <option
+                    v-for="class_desc in class_descriptions"
+                    :key="class_desc.class_description_id"
+                    :value="class_desc.class_description_id"
+                  >
+                    {{ class_desc.className }}
+                  </option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <div class="input-group mb-3">
+                <div class="input-group-prepend">
+                  <span class="input-group-text">Student</span>
+                </div>
+                <input
+                  class="form-control"
+                  v-model="filter.search"
+                  type="text"
+                  placeholder="Search By lastName,firstName or User ID"
+                  :disabled="!whatsappLoad"
+                />
+                <div class="input-group-append">
+                  <button
+                    type="button"
+                    class="input-group-text"
+                    @click="fetchWhatsappData()"
+                  >
+                    Search
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-md-6 text-center"
+              v-if="filter.classDescId && filter.progId && filter.sessTermId"
+            >
+              <button
+                class="btn btn-success"
+                type="button"
+                @click="fetchData()"
+              >
+                Fetch Parent Number
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card px-3">
+        <div v-if="whatsappLoad" class="row p-3 d-flex justify-content-between">
+          <!-- v-if="whatsappLoad" -->
+          <div class="col-sm-12 col-md-6 col-xl-6 col-lg-6">
+            <!-- v-if="loader" -->
+            <div class="card-body">
+              <div class="scroll-area-lg">
+                <table
+                  class="table table-striped table-sm table-bordered table-hover table-responsive-sm"
+                >
+                  <VueElementLoading
+                    :active="loading"
+                    spinner="line-scale"
+                    color="var(--primary)"
+                  />
+                  <thead>
+                    <tr class="text-left">
+                      <th>#</th>
+                      <th>Student Name</th>
+                      <th>Parent Line</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="(user, index) in whatsappData" :key="index">
+                      <td>{{ index + 1 }}</td>
+                      <td>
+                        <strong>
+                          {{
+                            user.lname + " " + user.fname + " " + user.mname
+                          }} </strong
+                        ><br />
+                        <span>
+                          {{ user.user_id }}
+                        </span>
+                      </td>
+                      <td class="text-center">
+                        {{ user.res_whatsapp_phone_number }}
+                      </td>
+                      <td>
+                        <span
+                          class="badge"
+                          :class="{
+                            'badge-danger': user.res_msg_status == 'pending',
+                            'badge-success': user.res_msg_status == 'sent',
+                          }"
+                        >
+                          {{ user.res_msg_status }}
+                        </span>
+                      </td>
+                      <td class="text-center">
+                        <p class="d-flex justify-content-between remove-space">
+                          <button
+                            type="button"
+                            tabindex="0"
+                            class="dropdown-item"
+                            title="Edit"
+                            @click="
+                              form.id = user.res_msg_id;
+                              form.phone = user.res_whatsapp_phone_number;
+                              $bvModal.show('edit-phone');
+                            "
+                          >
+                            <i
+                              class="pe-7s-note text-primary font-weight-bolder mr-2"
+                            ></i>
+                            <span>Edit </span>
+                          </button>
+                          <button
+                            type="button"
+                            tabindex="0"
+                            class="dropdown-item"
+                            title="Remove"
+                            @click="
+                              deleteStudent(user.res_msg_id, user.reg_id, index)
+                            "
+                          >
+                            <i
+                              class="pe-7s-trash text-danger font-weight-bolder mr-2"
+                            ></i>
+                            <span>Remove</span>
+                          </button>
+                        </p>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-12 col-md-6 col-xl-6 col-lg-6 pb-5">
+            <h5 class="mt-2"><strong>Sample WhatsApp</strong></h5>
+
+            <div class="card p-5 fw-bold card-border">
+              <h6><b>Dear Parent,</b></h6>
+              <p class="mt-3">
+                <b>Invoice for 1st Term 2023/2024 Session is ready.</b>
+              </p>
+              <p class="mt-3 font-weight-bold">
+                <b><strong>View Here:</strong></b>
+              </p>
+              <a class="text-success text-decoration-underline">
+                https//ademolabadmus-invoice-jss2.potters-college.net</a
+              >
+              <p>
+                <b>
+                  You can login to the School portal to download your child
+                  Invoice</b
+                >
+              </p>
+              <p><b>Regards,</b></p>
+              <p><b>Potter's Model College</b></p>
+            </div>
+            <div class="mt-3">
+              <div class="d-flex">
+                <button class="btn btn-alternate mt-2 mr-5 ml-4">
+                  <b>Edit Sample Mail </b>
+                </button>
+                <button
+                  class="btn btn-success mt-2 float-right"
+                  style="background-color: #157324"
+                  @click="sendResultByWhatsapp()"
+                >
+                  <i class="fa-regular fa-file text-white"></i>
+                  <b>Send invoice</b>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row" v-else>
+          <!-- v-else -->
+          <div class="col-md-12">
+            <div class="alert alert-warning text-center p-3 my-5">
+              <h4>Select The Filters to Fetch Student</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- Create Multiple Entry  -->
     <b-modal size="md" id="edit-phone" hide-footer>
@@ -523,12 +429,12 @@ export default {
     fetchData() {
       this.loading = true;
       axios
-        .post("/result/messaging/whatsapp/fetch_whatsapp_populate", {
+        .post(this.$route("invoice.messaging.whatsapp.populate"), {
           filter: this.filter,
         })
         .then((res) => {
           this.loading = false;
-          this.FetchSmsData();
+          this.fetchWhatsappData();
         })
         .catch((err) => {
           this.loading = false;
@@ -543,15 +449,18 @@ export default {
     getTotal() {
       this.loading = true;
       axios
-        .post("/result/messaging/whatsapp/fetch_whatsapp_analytic", {
-          filter: this.filter,
-        })
+        .post(
+          this.$route("invoice.messaging.whatsapp.fetch_whatsapp_analytic"),
+          {
+            filter: this.filter,
+          }
+        )
         .then((res) => {
           this.loading = false;
           this.total_active_sess_term_result_whatsapp =
             res.data.total_active_sess_term_result_whatsapp;
           this.total_result_whatsapp = res.data.total_result_whatsapp;
-          // this.fetchData();
+          this.fetchData();
         })
         .catch((err) => {
           this.loading = false;
@@ -560,12 +469,11 @@ export default {
         .finally(() => {
           this.loading = false;
         });
-      // }
     },
 
-    FetchSmsData(filters = null, url = false) {
+    fetchWhatsappData(filters = null, url = false) {
       this.loading = true;
-      let uri = url ? url : this.$route("result.messaging.whatsapp.fetch");
+      let uri = url ? url : this.$route("invoice.messaging.whatsapp.fetch");
       this.loading = true;
       axios
         .post(uri, {
@@ -582,11 +490,7 @@ export default {
             this.loader = false;
           }
           this.loading = false;
-          // this.getTotal();
-          // this.smsDataload = true;
-          // if (res.data.data.length > 0) {
-          //   this.loader = true;
-          // }
+
           this.loading = false;
         })
         .catch((err) => {
@@ -603,12 +507,12 @@ export default {
       this.loading = true;
 
       axios
-        .post("/result/messaging/whatsapp/update_phone", this.form)
+        .post("/bursary/messaging/whatsapp/update_phone", this.form)
         .then((res) => {
           this.loading = false;
           toastr.success("Parent Phone Changed");
           this.closeMe();
-          this.FetchSmsData();
+          this.fetchWhatsappData();
         })
         .catch((err) => {
           this.loading = false;
@@ -616,7 +520,7 @@ export default {
         })
         .finally(() => {
           this.loading = false;
-          this.FetchSmsData();
+          this.fetchWhatsappData();
           this.closeMe();
         });
     },
@@ -644,7 +548,7 @@ export default {
           this.whatsappData.splice(idx, 1);
 
           axios
-            .post(this.$route("result.messaging.whatsapp.delete_whatsapp"), {
+            .post(this.$route("invoice.messaging.whatsapp.delete_whatsapp"), {
               id: rec,
               reg_id: stu_reg_id,
             })
@@ -668,7 +572,7 @@ export default {
       this.loading = true;
       axios
         .post(
-          "/result/messaging/whatsapp/send_result_by_whatsapp",
+          this.$route("invoice.messaging.whatsapp.send_result_by_whatsapp"),
           this.whatsappData
         )
         .then((res) => {
@@ -676,7 +580,7 @@ export default {
             toastr["success"]("Mail Sent Successfully", "success");
           }
 
-          this.FetchSmsData();
+          this.fetchWhatsappData();
           this.getTotal();
         })
         .catch((err) => {
@@ -684,7 +588,7 @@ export default {
         })
         .finally(() => {
           this.loading = false;
-          this.FetchSmsData();
+          this.fetchWhatsappData();
           this.getTotal();
         });
     },
@@ -692,7 +596,7 @@ export default {
     getProgramme() {
       this.loading = true;
       axios
-        .get("/result/messaging/get_programme_result_message")
+        .get(this.$route("invoice.messaging.get_programme_invoice_message"))
         .then((res) => {
           this.programmes = res.data;
           this.filter.progId = this.programmes[0].id;
@@ -708,9 +612,12 @@ export default {
       this.filter.classDescId = "";
       this.getClassesLoading = true;
       axios
-        .post(this.$route("result.messaging.get_all_classes_result_message"), {
-          progId: this.filter.progId,
-        })
+        .post(
+          this.$route("invoice.messaging.get_all_classes_invoice_message"),
+          {
+            progId: this.filter.progId,
+          }
+        )
         .then((res) => {
           this.class_descriptions = res.data;
           this.class_descriptions.forEach((class_description) => {
@@ -783,6 +690,7 @@ export default {
     this.getAllTerm();
     this.getProgramme();
     this.getTotal();
+    // whatsappLoad: false;
   },
 };
 </script>
