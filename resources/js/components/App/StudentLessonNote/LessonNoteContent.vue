@@ -214,9 +214,7 @@
                                                                                             style="font-size: 10px; color: black;">
 
                                                                                             <span>Take Quiz
-                                                                                                <!-- <span
-                                                                                            class="badge badge-focus badge-dot badge-dot-lg">
-                                                                                        </span> -->
+
                                                                                             </span>
                                                                                         </button>
                                                                                     </inertia-link>
