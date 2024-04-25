@@ -247,6 +247,7 @@ class CurruptDatabaseController extends Controller
                 ->where('invoice_generated', 'no')
                 ->chunk(100, function($students) {
                     foreach($students as $student) {
+                        $randomInvoiceNumber = rand(10000000, 99999999);
                         $compulsory_schedules = BursarySchedule::where(['session_term_id' => $student->session_term_id, 
                                                 'class_id' => $student->class_id, 'bursary_payment_category_id' => $student->bursary_payment_category_id])
                                                 ->whereHas('paymentname', function ($q) {
@@ -282,7 +283,8 @@ class CurruptDatabaseController extends Controller
                             $bursaryInvoice = BursaryInvoice::firstOrNew([
                                 'user_id' => $student->user_id,
                                 'session_term_id' => $student->session_term_id,
-                                'bursary_schedule_id' => $schedule['id']
+                                'bursary_schedule_id' => $schedule['id'],
+                                'invoice_number' =>  $randomInvoiceNumber
                             ]);
                             $bursaryInvoice->schedule_amount = $schedule['amount'];
                             $bursaryInvoice->paid_amount = $schedule['paytransactions_count'];
