@@ -103,14 +103,14 @@
                   <input type="date" class="form-control" v-model="filter.to">
                 </div>
                 <div class=" col-md-4 d-flex flex-column mb-3">
-                  <input type="text" class="form-control" placeholder="Name or ID" v-model="filter.search"/>
+                  <input type="text" class="form-control" placeholder="Name or ID" v-model="filter.search" />
                 </div>
 
 
                 <!-- <div class="col-md-2">
                   <input type="text" class="form-control" placeholder="Name or ID">
                 </div> -->
-                <div class="col-md-2 col-sm-12 btn-large mb-3 d-flex justify-content-center" >
+                <div class="col-md-2 col-sm-12 btn-large mb-3 d-flex justify-content-center">
                   <button class="btn btn-large btn-success" @click="searchAnalytics" style=" font-size: 18px;">
                     Search
                   </button>
@@ -158,24 +158,22 @@
 
 
                 <tr v-for="(data, index) in onlineTransactionData.data" :key="index">
-                  <td>{{index + 1}}</td>
-                  <td>{{data.bulk_orderid}} </td>
-                  <td class="text-center">{{data.name}}</td>
-                  <td class="text-center">{{data.description}}</td>
-                  <td class="text-center">{{data.amount_paid}}</td>
-                  <td class="text-center">{{data.payment_type}}</td>
-                  <td class="text-center">{{data.trans_date}}</td>
+                  <td>{{ index + 1 }}</td>
+                  <td>{{ data.bulk_orderid }} </td>
+                  <td class="text-center">{{ data.name }}</td>
+                  <td class="text-center">{{ data.description }}</td>
+                  <td class="text-center">{{ data.amount_paid }}</td>
+                  <td class="text-center">{{ data.payment_type }}</td>
+                  <td class="text-center">{{ data.trans_date }}</td>
                   <td class="text-center">
-                    <div class="badge"
-                      :class="{
-                                'badge-warning': data.status == 'PENDING',
-                                  'badge-danger': data.status == 'DECLINED',
-                                'badge-success': data.status == 'APPROVED',
-                              }"
-                    >
-                      {{data.status}}
+                    <div class="badge" :class="{
+                      'badge-warning': data.status == 'PENDING',
+                      'badge-danger': data.status == 'DECLINED',
+                      'badge-success': data.status == 'APPROVED',
+                    }">
+                      {{ data.status }}
                     </div>
-                    
+
                   </td>
                   <td class="text-center">
                     <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
@@ -183,16 +181,17 @@
                         <span slot="button-content">
                           <font-awesome-icon icon="th" />
                         </span>
-                        <inertia-link type="button" tabindex="0" class="dropdown-item">
-                          <!-- .split(', ')[1] -->
-                          <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
-                          Print Receipt
-                        </inertia-link>
-                        <inertia-link type="button" tabindex="0" class="dropdown-item">
-                          <!-- .split(', ')[1] -->
+                        <a target="_blank"
+                          :href="'/bursary/print/receipt?id=' + data.orderid + '&user_id=' + data.user_id + '&stid=' + data.session_term_id"
+                          tabindex="0" class="dropdown-item" v-if="data.status == 'APPROVED'">
+                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                          <span>View Reciept</span>
+                        </a>
+                        <button type="button" tabindex="0" class="dropdown-item" @click="updateStatus(data.id);"
+                          v-if="data.status != 'APPROVED'">
                           <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
                           Check Status
-                        </inertia-link>
+                        </button>
 
 
                       </b-dropdown>
@@ -205,8 +204,8 @@
               </tbody>
             </table>
             <div v-if="onlineTransactionData.data != ''" class="card-footer">
-                  <pagination :links="onlineTransactionData.links" v-on:fetchDataFrom="getNextPage($event)"></pagination>
-                </div>
+              <pagination :links="onlineTransactionData.links" v-on:fetchDataFrom="getNextPage($event)"></pagination>
+            </div>
           </div>
 
         </div>
@@ -277,15 +276,29 @@ export default {
     getAnalytic(filters = null, url = false) {
       // this.loading = true;
       let uri = url ? url : this.$route("bursary.online_transactions2.index")
-      this.loading = true; 
+      this.loading = true;
       axios
-        .post(uri, {filters: filters})
+        .post(uri, { filters: filters })
         .then((res) => {
-         this.onlineTransactionData = res.data;
-         console.log(this.onlineTransactionData);
+          this.onlineTransactionData = res.data;
+          console.log(this.onlineTransactionData);
         })
         .catch((err) => {
-          
+
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
+    updateStatus(id) {
+      this.loading = true;
+      axios
+        .get("/bursary/check/status?id=" + id)
+        .then((res) => {
+          this.getAnalytic(this.filter);
+        })
+        .catch((err) => {
+          swal("Error", err.response.data.message, "error");
         })
         .finally(() => {
           this.loading = false;
@@ -293,7 +306,7 @@ export default {
     },
   },
 
-  mounted() { 
+  mounted() {
     this.getAnalytic()
   },
 };
