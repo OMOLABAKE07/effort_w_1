@@ -224,7 +224,8 @@ class BursaryInvoiceController extends Controller
         foreach ($invoices as $invoice) {
 
             if (isset($invoice->scheduleInfo) && isset($invoice->scheduleInfo['paymentname'])) {
-                $invoice_number = $invoice->bursary_schedule_id;
+                $invoice_number = $invoice->invoice_number;
+
                 $total_balance += $invoice->balance;
                 $due_balance =   $total_balance + $outstanding_invoices;
                 // Check if pay_option is compulsory
@@ -264,9 +265,9 @@ class BursaryInvoiceController extends Controller
             ->join('bursary_payment_names as bpn', 'bsc.bursary_payment_name_id', 'bpn.id')
             ->join('bursary_payment_transactions as bpt', 'bpt.bursary_schedule_id', 'bsc.id')
             ->select(
-                'bur.id as bursary_invoice_Id', 
-                'bpt.amount_paid as amount', 
-                'bpn.name as revenue_name', 
+                'bur.id as bursary_invoice_Id',
+                'bpt.amount_paid as amount',
+                'bpn.name as revenue_name',
                 'bpn.rev_code as revenue_code',
                 DB::raw('COUNT(CASE WHEN bpt.status = "APPROVED" THEN bpt.id ELSE NULL END) as transaction_count'),
             )
@@ -276,6 +277,6 @@ class BursaryInvoiceController extends Controller
             ->paginate(10);
 
 
-            return response()->json(['data'=>$revenue_amount, 'message' => 'Data saved successfully']);
+        return response()->json(['data' => $revenue_amount, 'message' => 'Data saved successfully']);
     }
 }
