@@ -213,4 +213,28 @@ class BursaryInvoiceController extends Controller
             'message' => 'Data saved successfully'
         ]);
     }
+
+    public function revenue_amount(Request $request)
+    {
+        $subschid = Cookie::get('current_sub_school');
+
+        $revenue_amount = DB::table('bursary_invoices as bur')
+            ->join('bursary_schedules as bsc', 'bur.bursary_schedule_id', 'bsc.id')
+            ->join('bursary_payment_names as bpn', 'bsc.bursary_payment_name_id', 'bpn.id')
+            ->join('bursary_payment_transactions as bpt', 'bpt.bursary_schedule_id', 'bsc.id')
+            ->select(
+                'bur.id as bursary_invoice_Id', 
+                'bpt.amount_paid as amount', 
+                'bpn.name as revenue_name', 
+                'bpn.rev_code as revenue_code',
+                DB::raw('COUNT(CASE WHEN bpt.status = "APPROVED" THEN bpt.id ELSE NULL END) as transaction_count'),
+            )
+            ->where('bsc.sub_school_id', $subschid)->distinct()
+            ->groupBy('bur.id', 'bpt.amount_paid', 'bpn.name', 'bpn.rev_code')
+            ->orderBy('bsc.id')
+            ->paginate(10);
+
+
+            return response()->json(['data'=>$revenue_amount, 'message' => 'Data saved successfully']);
+    }
 }

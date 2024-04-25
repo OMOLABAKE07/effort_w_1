@@ -1197,6 +1197,12 @@ Route::middleware([
                 Route::group(['prefix' => '/generate_invoice'], function () {
                     Route::post('/generate', 'App\Bursary\BursaryInvoiceController@generate')->name('bursary.set_schedule');
                     Route::post('/analytics', 'App\Bursary\BursaryInvoiceController@analytics')->name('bursary.analytics');
+
+                    Route::group(['prefix' => '/revenue'], function () {
+                       
+                        Route::get('/revenue-amount', 'App\Bursary\BursaryInvoiceController@revenue_amount')->name('bursary.revenue.revenue-amount');
+                    });
+
                     Route::group(['prefix' => '/schedule'], function () {
                         Route::get('/view', 'App\Bursary\BursaryInvoiceController@view_pay_schedule')->name('bursary.view_pay_schedule');
                         Route::post('/fetch', 'App\Bursary\BursaryInvoiceController@fetch_schedule')->name('bursary.fetch_schedule');
@@ -1206,7 +1212,7 @@ Route::middleware([
 
                         Route::get('/invoice', 'App\Bursary\BursaryInvoiceController@school_invoice')->name('bursary.invoice');
                     });
-                    Route::get('/revenueAmount', 'App\BursaryController@RevenueAmount')->name('bursary.online_transaction.revenue');
+                    Route::get('/revenue_amount', 'App\BursaryController@RevenueAmount')->name('bursary.online_transaction.revenue');
                     Route::get('/settlements2', 'App\BursaryController@settlements2')->name('bursary.online_transaction.settlement');
                     Route::get('/onlineTransaction2', 'App\BursaryController@onlineTransaction2')->name('bursary.online_transaction.new');
                     Route::get('/settlementReconciliation', 'App\BursaryController@SettlementReconciliation')->name('bursary.online_transaction.reconciliation');
