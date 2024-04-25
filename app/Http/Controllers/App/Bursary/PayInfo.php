@@ -275,6 +275,7 @@ class PayInfo extends Controller
         foreach ($request->all() as $key => $datas) {
             /////first check if user has made complete payment previously
             $scheTrans = checkPaid($datas['user_id'], $datas['id']);
+            $checkExistingCompulsoryInvoiceNumber = BursaryInvoice::where(['user_id' => $datas['user_id'], 'session_term_id' => $datas['session_term_id']])->first();
 
             if ($scheTrans < $datas['amount']) {
                 if ($datas['instValue'] < 0) {
@@ -287,6 +288,7 @@ class PayInfo extends Controller
                     'bursary_schedule_id' => $datas['id'],
                     'schedule_amount' => $datas['amount'],
                     'session_term_id' => $datas['session_term_id'],
+                    'invoice_number' => is_null($checkExistingCompulsoryInvoiceNumber) ? 0 : $checkExistingCompulsoryInvoiceNumber->invoice_number,
     
                 ]);
             } else {
@@ -308,12 +310,15 @@ class PayInfo extends Controller
         // Save checked items
         foreach ($checkedPayload as $item) {
             // Create a new record
+            $checkExistingCompulsoryInvoiceNumber = BursaryInvoice::where(['user_id' => $item['user_id'], 'session_term_id' => $item['session_term_id']])->first();
+            
             BursaryInvoice::updateOrCreate([
                 'user_id' => $item['user_id'],
                 'bursary_schedule_id' => $item['schedule_id'],
                 'schedule_amount' => $item['amount'],
                 'session_term_id' => $item['session_term_id'],
-                'balance' => $item['amount']
+                'balance' => $item['amount'],
+                'invoice_number' => is_null($checkExistingCompulsoryInvoiceNumber) ? 0 : $checkExistingCompulsoryInvoiceNumber->invoice_number,
             ]);
         }
 
@@ -374,16 +379,20 @@ class PayInfo extends Controller
         /////first check if user has made complete payment previously
         $scheTrans = checkPaid($request->input('user_id'), $request->input('id'));
 
+
         if ($scheTrans < $request->input('amount')) {
             if ($request->input('instValue') < 0) {
                 return response()->json(['message' => 'You can not pay less than 50 NGN'], 422);
             }
             $createdTransaction = creatPendingTransaction($request->all());
+            $checkExistingCompulsoryInvoiceNumber = BursaryInvoice::where(['user_id' => $createdTransaction['user_id'], 'session_term_id' => $createdTransaction['session_term_id']])->first();
+
             BursaryInvoice::updateOrCreate([
                 'user_id' => $createdTransaction['user_id'],
                 'bursary_schedule_id' => $createdTransaction['bursary_schedule_id'],
                 'schedule_amount' => $createdTransaction['amount_paid'],
                 'session_term_id' => $createdTransaction['session_term_id'],
+                'invoice_number' => is_null($checkExistingCompulsoryInvoiceNumber) ? 0 : $checkExistingCompulsoryInvoiceNumber->invoice_number,
 
             ]);
         }
@@ -410,6 +419,7 @@ class PayInfo extends Controller
 
             /////first check if user has made complete payment previously
             $scheTrans = checkPaid($datas['user_id'], $datas['id']);
+            $checkExistingCompulsoryInvoiceNumber = BursaryInvoice::where(['user_id' => $datas['user_id'], 'session_term_id' => $datas['session_term_id']])->first();
 
             if ($scheTrans < $datas['amount']) {
                 if ($datas['instValue'] < 0) {
@@ -421,6 +431,7 @@ class PayInfo extends Controller
                     'bursary_schedule_id' => $datas['id'],
                     'schedule_amount' => $datas['amount'],
                     'session_term_id' => $datas['session_term_id'],
+                    'invoice_number' => is_null($checkExistingCompulsoryInvoiceNumber) ? 0 : $checkExistingCompulsoryInvoiceNumber->invoice_number,
     
                 ]);
             }
