@@ -261,6 +261,9 @@ class BursaryInvoiceController extends Controller
     public function revenue_amount(Request $request)
     {
         $subschid = Cookie::get('current_sub_school');
+        $from_date = $request->input('filters.from');
+        $to_date = $request->input('filters.to');
+        $search = $request->input('filters.search');
 
         $revenue_amount = DB::table('bursary_invoices as bur')
             ->join('bursary_schedules as bsc', 'bur.bursary_schedule_id', 'bsc.id')
@@ -271,14 +274,26 @@ class BursaryInvoiceController extends Controller
                 'bpt.amount_paid as amount', 
                 'bpn.name as revenue_name', 
                 'bpn.rev_code as revenue_code',
+                'bpt.trans_date',
                 DB::raw('COUNT(CASE WHEN bpt.status = "APPROVED" THEN bpt.id ELSE NULL END) as transaction_count'),
             )
             ->where('bsc.sub_school_id', $subschid)->distinct()
             ->groupBy('bur.id', 'bpt.amount_paid', 'bpn.name', 'bpn.rev_code')
-            ->orderBy('bsc.id')
-            ->paginate(10);
+            ->orderBy('bsc.id');
+
+            if($request->has('filters')) {
+                if(!is_null($from_date) && !is_null($to_date)) {
+                    $revenue_amount->whereBetween('bpt.trans_date', [$from_date, $to_date]);
+                }
+    
+                if(!is_null($search)) {
+                    $revenue_amount->where('bpn.name', 'LIKE', "%{$search}%")
+                                                ->orWhere('bpn.rev_code', 'LIKE', "%{$search}%");
+                }
+            }
+           
 
 
-            return response()->json(['data'=>$revenue_amount, 'message' => 'Data saved successfully']);
+            return $revenue_amount->paginate(10);
     }
 }

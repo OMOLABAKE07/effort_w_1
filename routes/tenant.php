@@ -1200,7 +1200,7 @@ Route::middleware([
 
                     Route::group(['prefix' => '/revenue'], function () {
                        
-                        Route::get('/revenue-amount', 'App\Bursary\BursaryInvoiceController@revenue_amount')->name('bursary.revenue.revenue-amount');
+                        Route::post('/revenue-amount', 'App\Bursary\BursaryInvoiceController@revenue_amount')->name('bursary.revenue.revenue-amount');
                     });
 
                     Route::group(['prefix' => '/schedule'], function () {

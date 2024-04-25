@@ -117,33 +117,22 @@
                     </div>
 
                     <div class="row mt-3">
-                        <div class="col-md-3 d-flex flex-column mb-3">
-                            <div style="
-                                    position: absolute;
-                                    top: -18px;
-                                    font-weight: 700;
-                                ">
-                                <i>From:</i>
-                            </div>
-                            <input type="date" class="form-control" />
+
+                        <div class=" col-md-3 d-flex flex-column mb-3">
+                            <div style="position:absolute; top:-18px; font-weight: 700;"><i>From:</i></div>
+                            <input type="date" class="form-control" v-model="filter.from">
                         </div>
-                        <div class="col-md-3 d-flex flex-column mb-3">
-                            <div style="
-                                    position: absolute;
-                                    top: -18px;
-                                    font-weight: 700;
-                                ">
-                                <i>To:</i>
-                            </div>
-                            <input type="date" class="form-control" />
+                        <div class=" col-md-3 d-flex flex-column mb-3">
+                            <div style="position:absolute; top:-18px; font-weight: 700;"><i>To:</i></div>
+                            <input type="date" class="form-control" v-model="filter.to">
                         </div>
-                        <div class="col-md-4 d-flex flex-column mb-3">
-                            <!-- <div style="position:absolute; top:-18px; font-weight: 700;"></div> -->
-                            <input type="text" class="form-control" placeholder="Revenue code" />
+                        <div class=" col-md-4 d-flex flex-column mb-3">
+                            <input type="text" class="form-control" placeholder="Name or ID" v-model="filter.search" />
                         </div>
 
                         <div class="col-md-2 col-sm-12 btn-large mb-3 d-flex justify-content-center">
-                            <button class="btn btn-large btn-success" style="font-size: 18px">
+                            <button class="btn btn-large btn-success" @click="searchAnalytics"
+                                style=" font-size: 18px;">
                                 Search
                             </button>
                         </div>
@@ -212,7 +201,8 @@
                             </tbody>
                         </table>
                         <div v-if="Revenue_data.data != ''" class="card-footer">
-                            <pagination :links="Revenue_data.links" v-on:fetchDataFrom="getNextPage($event)"></pagination>
+                            <pagination :links="Revenue_data.links" v-on:fetchDataFrom="getNextPage($event)">
+                            </pagination>
                         </div>
                     </div>
                 </div>
@@ -252,21 +242,28 @@ export default {
                 slidesToShow: 1,
                 dots: true,
             },
+            filter: {
+                from: '',
+                to: '',
+                search: ''
+            },
             Revenue_data: {},
         };
     },
     methods: {
-        getNextPage(k) {
-            this.fetchRevenueAmount(k);
+        searchAnalytics() {
+            this.fetchRevenueAmount(this.filter)
         },
-        fetchRevenueAmount(url = false) {
+        getNextPage(k) {
+            this.fetchRevenueAmount(this.filter, k);
+        },
+        fetchRevenueAmount(filters = null, url = false) {
             this.Loading = true;
             let uri = url ? url : this.$route("bursary.revenue.revenue-amount");
             axios
-                .get(uri)
+                .post(uri, { filters: filters })
                 .then(res => {
-                    this.Revenue_data = res.data.data;
-                    console.log(this.Revenue_data, 333);
+                    this.Revenue_data = res.data;
 
                 })
                 .catch(err => {
