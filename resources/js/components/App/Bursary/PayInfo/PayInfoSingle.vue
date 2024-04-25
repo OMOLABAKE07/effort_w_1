@@ -68,7 +68,6 @@
                     </td>
                     <td :key="dataChange"> {{ sche.instValue | toCurrency }} </td>
                     <td>
-                      <button class="btn btn-alternate mr-2 btn-sm">Update Invoice</button>
                       <button class="btn btn-primary btn-sm" @click="payNow(sche, payChannel)">Pay Now</button>
                     </td>
                   </tr>

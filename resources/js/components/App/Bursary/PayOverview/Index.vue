@@ -27,7 +27,7 @@
       <!-- <div class="col-md-12" v-if="currentTab === 'tab2'">
         <paylist v-if="userHasPermission('bursary.paylist.view')"/>
       </div> -->
-      <div class="col-md-12" v-if="currentTab === 'tab2'">
+      <!-- <div class="col-md-12" v-if="currentTab === 'tab2'">
         <ClassPayment v-if="userHasPermission('bursary.paylist.view')"/>
       </div>
       <div class="col-md-12" v-if="currentTab === 'tab3'">
@@ -35,7 +35,7 @@
       </div>
       <div class="col-md-12" v-if="currentTab === 'tab4'">
         <studentLedger v-if="userHasPermission('bursary.debtorlist.view')"/>
-      </div>
+      </div> -->
   </div>
   </transition>
 </template>
@@ -63,26 +63,28 @@ import {
   faTh,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
-import ClassPayment from "../NewPaymentList/classPayment.vue";
+// import ClassPayment from "../NewPaymentList/classPayment.vue";
 
 library.add(faTrashAlt, faCheck, faAngleDown, faAngleUp, faTh, faCalendarAlt);
 const TABS = [{
     title: '<i class="badge badge-pill badge-primary">1</i>  Payment Overview.',
     value: 'tab1',
     disabled: false,
-  }, {
-    title: '<i class="badge badge-pill badge-primary">2</i>  Payment List.',
-    value: 'tab2',
-    disabled: false,
-  }, {
-    title: '<i class="badge badge-pill badge-primary">3</i>  Debtors List.',
-    value: 'tab3',
-    disabled: false,
-  }, {
-    title: '<i class="badge badge-pill badge-primary">4</i>  Student Ledger.',
-    value: 'tab4',
-    disabled: false,
-  }];
+  }, 
+  // {
+  //   title: '<i class="badge badge-pill badge-primary">2</i>  Payment List.',
+  //   value: 'tab2',
+  //   disabled: false,
+  // }, {
+  //   title: '<i class="badge badge-pill badge-primary">3</i>  Debtors List.',
+  //   value: 'tab3',
+  //   disabled: false,
+  // }, {
+  //   title: '<i class="badge badge-pill badge-primary">4</i>  Student Ledger.',
+  //   value: 'tab4',
+  //   disabled: false,
+  // }
+];
 export default {
   props: {
   },
@@ -98,8 +100,8 @@ export default {
     Tabs,
     paylist,
     debtlist,
-    ClassPayment,
-    studentLedger
+    // ClassPayment,
+    // studentLedger
   },
   layout: (h, page) => h(Main, [page]),
   data () {
