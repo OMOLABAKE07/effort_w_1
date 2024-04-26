@@ -122,94 +122,7 @@
 
           </div>
 
-          <div class="mt-2 settlement">
-
-
-            <div>
-
-              <table class="table table-lg table-striped table-bordered table-hover table-responsive-sm">
-                <thead>
-                  <tr class="sticky-top bg-white">
-                    <th width="1%">#</th>
-                    <th w class="text-center align-middle">
-                      Transaction ID
-                    </th>
-                    <th w class="text-center align-middle">
-                      Name
-                    </th>
-                    <th w class="text-center align-middle">
-                      Payment Description
-                    </th>
-                    <th w class="text-center align-middle">
-                      Amount
-                    </th>
-                    <th w class="text-center align-middle">
-                      Payment Type
-                    </th>
-                    <th w class="text-center align-middle">
-                      Transaction Date
-                    </th>
-                    <th w class="text-center align-middle">
-                      Status
-                    </th>
-                    <th w class="text-center align-middle">
-                      Action
-                    </th>
-
-
-                  </tr>
-
-
-
-                  <tr v-for="(data, index) in onlineTransactionData.data" :key="index">
-                    <td>{{ index + 1 }}</td>
-                    <td>{{ data.bulk_orderid }} </td>
-                    <td class="text-center">{{ data.name }}</td>
-                    <td class="text-center">{{ data.description }}</td>
-                    <td class="text-center">{{ data.amount_paid }}</td>
-                    <td class="text-center">{{ data.payment_type }}</td>
-                    <td class="text-center">{{ data.trans_date }}</td>
-                    <td class="text-center">
-                      <div class="badge" :class="{
-        'badge-warning': data.status == 'PENDING',
-        'badge-danger': data.status == 'DECLINED',
-        'badge-success': data.status == 'APPROVED',
-      }">
-                        {{ data.status }}
-                      </div>
-
-                    </td>
-                    <td class="text-center">
-                      <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
-                        <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
-                          <span slot="button-content">
-                            <font-awesome-icon icon="th" />
-                          </span>
-                          <inertia-link type="button" tabindex="0" class="dropdown-item">
-                            <!-- .split(', ')[1] -->
-                            <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
-                            Print Receipt
-                          </inertia-link>
-                          <inertia-link type="button" tabindex="0" class="dropdown-item">
-                            <!-- .split(', ')[1] -->
-                            <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
-                            Check Status
-                          </inertia-link>
-
-
-                        </b-dropdown>
-                      </div>
-                    </td>
-                  </tr>
-                </thead>
-                <tbody>
-                  <!-- Add your table rows here -->
-                </tbody>
-              </table>
-              <div v-if="onlineTransactionData.data != ''" class="card-footer">
-                <pagination :links="onlineTransactionData.links" v-on:fetchDataFrom="getNextPage($event)"></pagination>
-              </div>
-            </div>
+          <!--  -->
 
 
             <div class="mt-5 settlement" v-if="onlineTransactionData.data != ''">
@@ -297,12 +210,10 @@
                 <pagination :links="onlineTransactionData.links" v-on:fetchDataFrom="getNextPage($event)"></pagination>
               </div>
             </div>
-            <div>
-              <div class="alert alert-info text-center">
+              <div v-else class="alert alert-info text-center">
                 <h4>No record found</h4>
               </div>
-            </div>
-          </div>
+          <!-- </div> -->
         </div>
 
       </div>
@@ -384,7 +295,7 @@ export default {
 
     searchAnalytics(from, to) {
 
-      if (from == "" || to == "") {
+      if ((from != "" && to == '') || (to != "" && from == "")) {
         toastr["warning"]("Kindly select the From and To filters", "Warning");
         return
       }
