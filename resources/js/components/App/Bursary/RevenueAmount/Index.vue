@@ -289,6 +289,23 @@ export default {
                 });
         },
 
+        fetchRevenueChartData() {
+            this.Loading = true;
+            
+            axios
+                .post(this.$route("bursary.generate.renevue.chart_data"), {duration: this.duration})
+                .then(res => {
+                    this.transactionsChart = res.data;
+                })
+                .catch(err => {
+                    // swal("Error", "Unable to fetch Data ", "error");
+                })
+                .finally(er => {
+                    this.Loading = false;
+                });
+        },
+
+
 
     },
 
