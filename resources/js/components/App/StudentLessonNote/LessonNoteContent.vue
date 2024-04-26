@@ -7,7 +7,7 @@
             <div class="row">
                 <div class="col-md-8">
                     <div class="card mb-3 py-lg-2 px-lg-2 d-lg-flex">
-                        <!-- <Analytics /> -->
+                        <Analytics />
                     </div>
                     <div class="">
                         <div style="position: relative;" class="">
@@ -15,7 +15,8 @@
                             <div class="pl-2"
                                 style="background-color: #0B6914; display: flex; justify-content: space-between; align-items: center;">
                                 <span class="mobile-toggle-button "
-                                    style="font-size: 20px; font-weight: 700; cursor: pointer; color: white;">
+                                    style="font-size: 20px; font-weight: 700; cursor: pointer; color: white;"
+                                    @click="toggleContent">
 
                                     <span class="btn btn-success" style="font-size: 13px; font-weight: 800;">
                                         <i class="fa fa-bars" style="font-size: 18px"></i> Lesson Outline
@@ -84,6 +85,7 @@
                                                                             <div class="d-flex">
                                                                                 <button
                                                                                     class="btn btn-alternate text-white p-0 mr-1"
+                                                                                    @click="showLessonModal()"
                                                                                     style="font-size: 10px; color: black;">
                                                                                     <!-- <img src="/images/quiz_icon.png" style="width: 13px;" alt=""> -->
                                                                                     <span>View Note
@@ -96,7 +98,7 @@
                                                                                 <template>
 
                                                                                     <inertia-link
-                                                                                        :href="`/digital_class/student_lesson_note/student_assessment/`"
+                                                                                        :href="`/student_lesson_note/student_assessment/`"
                                                                                         style="text-decoration: none;">
                                                                                         <button
                                                                                             class="btn btn-primary form-control p-0"
@@ -106,6 +108,115 @@
                                                                                                 <!-- <span
                                                                                             class="badge badge-focus badge-dot badge-dot-lg">
                                                                                         </span> -->
+                                                                                            </span>
+                                                                                        </button>
+                                                                                    </inertia-link>
+                                                                                </template>
+                                                                            </div>
+                                                                        </div>
+                                                                        <!-- <div style="margin-top: -10px;" v-else>
+                                                                            <div class="d-flex">
+                                                                                <button v-if="sub.lesson_id != null"
+                                                                                    class="btn  btn-alternate text-white p-0 mr-1"
+                                                                                    @click="showLessonModal(sub.scheme_of_work_id, topicIndex, subIndex)"
+                                                                                    style="font-size: 10px; color: black;">
+                                                                                    <span>View Note</span>
+                                                                                </button>
+
+                                                                                <template
+                                                                                    v-if="sub.qz_scheme_of_work_id != null">
+
+                                                                                    <inertia-link
+                                                                                        :href="`/digital_class/student_lesson_note/student_assessment/` + sub.scheme_of_work_id">
+                                                                                        <button
+                                                                                            class="btn btn-primary form-control p-0"
+                                                                                            @click="$event.stopPropagation()"
+                                                                                            style="font-size: 10px; color: black;">
+
+                                                                                            <span>Take Quiz</span>
+                                                                                        </button>
+                                                                                    </inertia-link>
+                                                                                </template>
+                                                                            </div>
+                                                                        </div> -->
+                                                                    </div>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </transition>
+
+                                        </div>
+
+                                        <div class="mb-4">
+                                            <span class="week-heading" style="font-size: 11px;">
+                                                <img src="/images/Vector_icon.png" class="mr-3 w-5" alt="">
+                                                <span style="font-weight: 400;">Outline</span>
+                                                <div class="float-right mr-2">
+
+                                                    <span class="fa fa-angle-down ml-auto float-right mr-2 mt-1" style="
+                                                            font-weight: 800 !important;
+                                                            font-size: 17px;
+                                                            "></span>
+                                                    <!-- <span v-else class="fa fa-angle-up ml-auto float-right mr-2 mt-1"
+                                                        style="
+                                                            font-weight: 800 !important;
+                                                            font-size: 13px;
+                                                            ">
+                                                    </span> -->
+                                                </div>
+                                            </span>
+                                            <transition name="slide-fade">
+                                                <div class="lesson-notes pl-5">
+                                                    <div>
+                                                        <div class="topic-heading text-sm ml-2">
+                                                            <span class="week-heading" style="font-size: 12;">
+                                                                Topic:</span>
+                                                            <span class="week-heading text-uppercase"
+                                                                style="font-size: 11;">
+
+                                                            </span>
+                                                            <ul>
+                                                                <li class="mb-2 px-2" style="border: 1px solid black; cursor: pointer;
+                                                                    padding-top: 10px !important; ">
+                                                                    <span class="mb-2" style="
+                                                                        font-size: 11px;
+                                                                        font-weight: 900;
+                                                                        color: #000000;">
+                                                                        Lesson :
+                                                                    </span>
+                                                                    <div class="d-flex">
+                                                                        <div class="w-70">
+                                                                            <p class="lesson">
+                                                                            </p>
+                                                                        </div>
+
+                                                                        <div style="margin-top: -10px;">
+                                                                            <div class="d-flex">
+                                                                                <button
+                                                                                    class="btn btn-alternate text-white p-0 mr-1"
+                                                                                    @click="showLessonModal()" style=" font-size: 10px; color:
+                                                                                    black;">
+                                                                                    <!-- <img src="/images/quiz_icon.png" style="width: 13px;" alt=""> -->
+                                                                                    <span>View Note
+                                                                                        <!-- <span
+                                                                                    class="badge badge-focus badge-dot badge-dot-lg">
+                                                                                </span> -->
+                                                                                    </span>
+                                                                                </button>
+
+                                                                                <template>
+
+                                                                                    <inertia-link
+                                                                                        :href="`/student_lesson_note/student_assessment/`"
+                                                                                        style="text-decoration: none;">
+                                                                                        <button
+                                                                                            class="btn btn-primary form-control p-0"
+                                                                                            style="font-size: 10px; color: black;">
+
+                                                                                            <span>Take Quiz
+
                                                                                             </span>
                                                                                         </button>
                                                                                     </inertia-link>
@@ -192,7 +303,7 @@
                             </div>
                             <div class="d-flex justify-content-end">
                                 <button class="btn" style="font-size: 15px; color: white;">
-                                    <inertia-link :href="`/digital_class/student_lesson_note/student_assessment/`">
+                                    <inertia-link :href="`/student_lesson_note/student_assessment/`">
                                         <span class="btn btn-primary mr-2" style="font-weight: 800;">Take
                                             Assessment</span>
                                     </inertia-link>
@@ -213,8 +324,8 @@
                         </div>
                     </div>
 
-                    <div class="">
-                        <div class="card mb-3">
+                    <div class="" style="background-color: white;">
+                        <div class="card mb-3" v-if="this.user_type === 1">
                             <div class="card-body">
                                 <div class="row">
                                     <div class="col-md-12 mb-3">
@@ -246,7 +357,7 @@
                                 </div>
                             </div>
                         </div>
-                        <!-- <Forum :modelID="lesson.lesson_id" :model="'lessonNote'" :sendChat="false"></Forum> -->
+                        <Forum></Forum>
                     </div>
 
                 </div>
@@ -258,7 +369,7 @@
                     <div class="popup">
                         <div class="alert show " role="alert" id="alert">
                             <div class=" mt-4">
-                                <i class="fa fa-times-circle-o" aria-hidden="true"></i>
+                                <i class="fa fa-times-circle-o" aria-hidden="true" @click="dismiss"></i>
                                 <div class="px-md-5 pt-md-3">
                                     <h3 class="text-center" style="font-size: 25px; font-weight: 800;">Learning Outcome:
                                     </h3>
@@ -279,8 +390,7 @@
                                         <p>Let's get started</p>
                                     </div>
                                     <div class="text-center">
-                                        <inertia-link
-                                            :href="'/digital_class/student_lesson_note/lesson_content/' + schemeOfWorkId"
+                                        <inertia-link :href="'/student_lesson_note/lesson_content/' + schemeOfWorkId"
                                             class="btn btn-success text-white">Let's Get Started
                                             Now</inertia-link>
 
@@ -405,6 +515,7 @@
 
 <script>
 import Main from "@/AppLayouts/Wrappers/baseLayout";
+import PageTitle from "@/AppLayouts/Components/PageTitle";
 
 import VuePerfectScrollbar from "vue-perfect-scrollbar";
 import VueCircle from "vue2-circle-progress";
@@ -413,10 +524,10 @@ import VueDocPreview from 'vue-doc-preview'
 import Slick from "vue-slick";
 import Spinner from "vue-spinkit";
 import toastr from "toastr";
-// import Forum from "./StudentForum/Index.vue";
+import Forum from "./StudentForum/Index.vue";
 import rate from "vue-rate";
 import "vue-rate/dist/vue-rate.css";
-// import Analytics from "./Analytics.vue";
+import Analytics from "./Analytics.vue";
 
 import Trend from "vuetrend";
 import Tabs from 'vue-tabs-with-active-line';
@@ -452,21 +563,21 @@ export default {
         user_id: String,
         userName: String,
         lesson: Object,
-        // analytics: Array
+        analytics: Array
     },
     components: {
-        // PageTitle,
+        PageTitle,
         VuePerfectScrollbar,
         VueElementLoading,
         VueCircle,
         VueDocPreview,
-        // Analytics,
+        Analytics,
         Slick,
         "font-awesome-icon": FontAwesomeIcon,
         trend: Trend,
         Spinner,
         Tabs,
-        // Forum,
+        Forum,
         'v-select': vSelect,
     },
     layout: (h, page) => h(Main, [page]),
@@ -520,7 +631,7 @@ export default {
             // subId: this.$page.props.subject_id,
             schemeOfWorkId: '',
             subIndexs: '',
-            // user_type: this.$page.props.auth.user.user_type_id,
+            user_type: 2,
             showModalDisplay: false,
             // currentLessonIndex: 0,
         }
@@ -532,8 +643,41 @@ export default {
     },
     methods: {
 
+        dismiss() {
+            this.showPopup = false;
+            this.showModal = false
+        },
+
         closeMe(param) {
             this.$bvModal.hide(param);
+        },
+
+        showLessonModal(schemeOfWorkId, topicIndex, subIndex) {
+            // Store the learning_objective of the selected subtopic
+
+            // this.selectedLearningObjective = this.uniqueWeeks[this.activeIndex].subtopics[topicIndex].subtopics[subIndex].learning_objective;
+            // this.subIndexs = subIndex + 1;
+            // Set the scheme_of_work_id to be used in the link
+
+            // this.schemeOfWorkId = schemeOfWorkId;
+
+
+            // Show the modal
+            this.showModal = true;
+            this.activeLessonIndex = subIndex;
+        },
+
+        toggleContent() {
+            const content = document.querySelector(".mobile-dropdown-content");
+            const overlay = document.querySelector(".mobile-overlay");
+
+            if (content.style.display === "none" || content.style.display === "") {
+                content.style.display = "block";
+                overlay.classList.add("active-overlay");
+            } else {
+                content.style.display = "none";
+                overlay.classList.remove("active-overlay");
+            }
         },
     },
     created() {

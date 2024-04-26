@@ -207,11 +207,14 @@ export default {
         },
         getTotal(property) {
             // Calculate the total of a specific property in class_ledger data
-            // return this.class_ledger.reduce((total, student) => total + parseFloat(student[property]), 0);
-            return this.class_ledger.reduce((total, student) => {
+            const totalSum = this.class_ledger.reduce((total, student) => {
                 const value = parseFloat(student[property]);
                 return isNaN(value) ? total : total + value;
             }, 0);
+
+            // Return the formatted total sum
+            return Number(totalSum).toLocaleString();
+
         },
         fetchClassLedger() {
             this.loading = true;
