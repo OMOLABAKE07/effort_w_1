@@ -102,18 +102,18 @@
                 <div class=" col-md-4 d-flex flex-column mb-3">
                   <input type="text" class="form-control" placeholder="Name or ID" v-model="filter.search" />
                 </div>
-                <div class=" col-md-2 d-flex flex-column mb-3">
-                  <button class="btn btn-sm btn-alternate" style=" cursor: pointer;" @click="clearAll">Clear
-                    Fields</button>
+                <div v-if="Selectedfilters" class=" col-md-2 d-flex flex-column mb-3">
+                  <button class="btn btn-sm btn-danger" style=" cursor: pointer;" @click="clearAll">Clear
+                  </button>
                 </div>
 
 
                 <!-- <div class="col-md-2">
                   <input type="text" class="form-control" placeholder="Name or ID">
                 </div> -->
-                <div class="col-md-2 col-sm-12 btn-large mb-3 d-flex justify-content-center">
-                  <button v-if="Selectedfilters" class="btn btn-large btn-success"
-                    @click="searchAnalytics(filter.from, filter.to)" style=" font-size: 18px;">
+                <div class="col-md-2 col-sm-12 btn-large mb-3 justify-content-center">
+                  <button class="btn btn-large btn-success btn-block" @click="searchAnalytics(filter.from, filter.to)"
+                    style=" font-size: 18px;">
                     Search
                   </button>
                 </div>
@@ -124,14 +124,8 @@
 
           <div class="mt-2 settlement">
 
-            <div class="alert alert-warning text-center" v-if="!filter.from ||
-        !filter.to
-        ">
-              <i class=""></i>
-              <b>Select the "From" and "To" filters to search your desired transaction.</b>
-            </div>
 
-            <div v-else>
+            <div>
 
               <table class="table table-lg table-striped table-bordered table-hover table-responsive-sm">
                 <thead>
