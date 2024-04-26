@@ -23,9 +23,9 @@
                                     <div class="input-group-prepend">
                                         <span class="input-group-text">Duration</span>
                                     </div>
-                                    <select class="form-control custom-select">
-                                        <option value="">This Week</option>
-                                        <option value="">This Month</option>
+                                    <select class="form-control custom-select" v-model="duration" @change="fetchRevenueChartData">
+                                        <option value="week">This Week</option>
+                                        <option value="month">This Month</option>
                                     </select>
                                 </div>
                             </div>
@@ -248,7 +248,9 @@ export default {
                 search: ''
             },
             Revenue_data: {},
-            revenue_result:{}
+            revenue_result:{},
+            transactionsChart:{},
+            duration:"week"
         };
     },
     methods: {
