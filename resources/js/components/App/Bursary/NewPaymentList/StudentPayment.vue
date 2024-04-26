@@ -14,7 +14,7 @@
                                 <div class="widget-chart-content">
                                     <div class="widget-subheading"><strong> Total Bill</strong></div>
                                     <div class="widget-numbers text-success">
-                                        <h6>NGN {{ current && current.total_schedule_amount_expected }}</h6>
+                                        <h6>NGN {{ current && Number(current.total_payable).toLocaleString() }}</h6>
                                     </div>
                                 </div>
                             </div>
@@ -29,7 +29,7 @@
                                 <div class="widget-chart-content">
                                     <div class="widget-subheading"><strong>Amount Paid</strong></div>
                                     <div class="widget-numbers">
-                                        <h6>NGN {{ current && current.total_transaction_amount }}</h6>
+                                        <h6>NGN {{ current && Number(current.total_paid).toLocaleString() }}</h6>
                                     </div>
                                 </div>
                             </div>
@@ -44,8 +44,7 @@
                                 <div class="widget-chart-content">
                                     <div class="widget-subheading"><strong>Balance</strong></div>
                                     <div class="widget-numbers text-danger">
-                                        <h6>NGN {{ current && current.total_schedule_amount_expected -
-                current.total_transaction_amount }}</h6>
+                                        <h6>NGN {{ current && Number(current.total_balance).toLocaleString() }}</h6>
                                     </div>
                                 </div>
                             </div>
@@ -61,137 +60,83 @@
 
 
             <div class="col-12">
-                <div class="card-header-tab ">
-                    <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
+                <vue-easy-print tableShow ref="easyPrint">
+                    <div class="card-header-tab ">
+                        <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
 
-                        <div class="col-sm-12 pt-3 ">
-                            <h4>{{ (current && current.users && current.users.fname + ' ' + current.users.lname) }} Payment
-                                List</h4>
+                            <div class="col-sm-6 pt-3 ">
+                                <h4>{{ (current && current.users && current.users.fname + ' ' + current.users.lname) }}
+                                    Payment
+                                    List</h4>
+                            </div>
+                            <div class="col-sm-6 pt-3">
+                                <button class="btn btn-md btn-focus ml-3 hide-on-print" type="button"
+                                    @click="printDemo">
+                                    <i class="fa fa-print mr-2" aria-hidden="true" />
+                                    <span>Print Payment List</span>
+                                </button>
+                            </div>
+
+                        </div>
+                        <div class="card-hover-shadow mb-3 card">
+                        </div>
+                        <div class="card-body">
+                            <!-- <h4><b>{{pageData.sesTerm}} {{pageData.Class}} {{pageData.Payname}}</b></h4> -->
+                            <table class="table table-sm table-bordered table-hover table-responsive-sm">
+                                <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
+                                <thead>
+                                    <tr class="text-center">
+                                        <th width="15%">Session/Term</th>
+                                        <th width="23%">Payment Items</th>
+                                        <th width="15%">Amount</th>
+                                        <th width="15%">Amount Paid (NGN)</th>
+                                        <th width="15%">Balance</th>
+                                        <th width="14%">Cumulative</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template v-for="(student, index) in  class_ledger">
+                                        <tr 
+                                            v-if="index == 0 || 
+                                            student.session_term_id !== class_ledger[index-1].session_term_id"
+                                            class="text-left font-weight-bolder" 
+                                            :key="index"
+                                        >
+                                            <td>{{ student.session_name + '/' + student.term_name }}</td>
+                                            <td>{{ student.payment_item }}</td>
+                                            <td>{{ Number(student.sched_amount).toLocaleString() }}</td>
+                                            <td>{{ Number(student.amount_paid).toLocaleString() }}</td>
+                                            <td>{{ Number(student.balance_amount).toLocaleString() }}</td>
+                                            <td>{{ getCumulative(index) }}</td>
+                                            <!-- <td>{{ }}</td> -->
+                                        </tr>
+                                        <tr 
+                                            v-else
+                                            class="text-left font-weight-bolder" 
+                                            :key="`data-${index}`"
+                                        >
+                                            <td></td>
+                                            <td>{{ student.payment_item }}</td>
+                                            <td>{{ Number(student.sched_amount).toLocaleString() }}</td>
+                                            <td>{{ Number(student.amount_paid).toLocaleString() }}</td>
+                                            <td>{{ Number(student.balance_amount).toLocaleString() }}</td>
+                                            <td>{{ getCumulative(index) }}</td>
+                                            <!-- <td>{{ }}</td> -->
+                                        </tr>
+                                    </template>
+                                    <!-- Total Row -->
+                                    <tr class="text-left font-weight-bolder">
+                                        <td colspan="2">Total</td>
+                                        <td>{{ getTotal('sched_amount') }}</td>
+                                        <td>{{ getTotal('amount_paid') }}</td>
+                                        <td>{{ getTotal('balance_amount') }}</td>
+                                        <td>{{ getCumulative(class_ledger.length - 1) }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
                         </div>
                     </div>
-                </div>
-                <div class="card-hover-shadow mb-3 card">
-                    <div class="card-body">
-                        <!-- <h4><b>{{pageData.sesTerm}} {{pageData.Class}} {{pageData.Payname}}</b></h4> -->
-                        <table class="table table-striped table-sm table-bordered table-hover table-responsive-sm">
-                            <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
-                            <thead>
-                                <tr class="text-center">
-                                    <th width="3%">#</th>
-                                    <th width="10%">Session/Term</th>
-                                    <th width="23%">Payment Items</th>
-                                    <th width="15%">Amount</th>
-                                    <th width="15%">Amount Paid (NGN)</th>
-                                    <th width="20%">Balance</th>
-                                    <th width="14%">Cumulative</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr class="text-center font-weight-bolder" v-for="(student, index) in  (current && current.session_terms)"
-                                    :key="index">
-                                    <!-- <td>
-                                        {{ trans}}
-                                    </td> -->
-                                    <td>
-                                        {{ index + 1 }}
-                                    </td>
-                                    
-
-                                    <td rowspan="3" class="text-left">
-                                        {{ student.session.sesname  +'/'+ student.term.term_name }}
-                                    </td>
-                                    <td>
-                                        <table style="width: 100% !important;" class="table table-striped table-bordered-none">
-                                            <tbody>
-                                                <tr v-for="(transaction, idx) in student.transactions" :key="idx">
-                                                    <td>
-                                                        {{ transaction.name }}
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </td>
-                                    <td>
-                                        <table style="width: 100% !important;" class="table table-striped table-bordered-none">
-                                            <tbody>
-                                                <tr v-for="(transaction, idx) in student.transactions" :key="idx">
-                                                    <td>
-                                                        {{ transaction.amount }}
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </td>
-                                    <td>
-                                        <table style="width: 100% !important;" class="table table-striped table-bordered-none">
-                                            <tbody>
-                                                <tr v-for="(transaction, idx) in student.transactions" :key="idx">
-                                                    <td>
-                                                        {{ transaction.amount_paid }}
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </td>
-                                    <td>
-                                        <table style="width: 100% !important;" class="table table-striped table-bordered-none">
-                                            <tbody>
-                                                <tr v-for="(transaction, idx) in student.transactions" :key="idx">
-                                                    <td>
-                                                        {{ transaction.amount - transaction.amount_paid }}
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </td>
-
-                                    <!-- <td class="text-left">
-                                        <table>
-                                            <td></td>
-                                            <ul>
-                                                <li v-for="(transaction, idx) in trans.transactions" :key="idx">
-                                                    {{ transaction.name }}
-                                                </li>
-                                            </ul>
-                                        </table>
-                                    </td>
-                                    <td class="text-left">
-                                        <template>
-                                            <ul>
-                                                <li v-for="(transaction, idx) in trans.transactions" :key="idx">
-                                                    {{ transaction.amount }}
-                                                </li>
-                                            </ul>
-                                        </template>
-                                    </td>
-                                    <td class="text-left">
-                                        <template>
-                                            <ul>
-                                                <li v-for="(transaction, idx) in trans.transactions" :key="idx">
-                                                    {{ transaction.amount_paid }}
-                                                </li>
-                                            </ul>
-                                        </template>
-                                    </td>
-                                    <td class="text-left">
-                                        <template>
-                                            <ul>
-                                                <li v-for="(transaction, idx) in trans.transactions" :key="idx">
-                                                    {{ transaction.amount - transaction.amount_paid }}
-                                                </li>
-                                            </ul>
-                                        </template>
-                                    </td> -->
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                <!-- <div class="card mb-3">
-                <div class="alert alert-info text-center"> 
-                    <h3>No Record </h3>
-                </div>
-            </div> -->
+                </vue-easy-print>
                 <div class="col-md-12">
                     <button type="button" class="mr-2 btn btn-link btn-sm float-right">Close</button>
                 </div>
@@ -210,6 +155,7 @@ import Main from "@/AppLayouts/Wrappers/baseLayout";
 import PageTitle from "@/AppLayouts/Components/PageTitle";
 import VuePerfectScrollbar from "vue-perfect-scrollbar";
 import VueElementLoading from "vue-element-loading";
+import vueEasyPrint from "vue-easy-print";
 import Slick from "vue-slick";
 import Spinner from "vue-spinkit";
 import Trend from "vuetrend";
@@ -235,6 +181,7 @@ export default {
         Slick,
         "font-awesome-icon": FontAwesomeIcon,
         trend: Trend,
+        'vue-easy-print': vueEasyPrint,
         Spinner,
 
     },
@@ -250,25 +197,49 @@ export default {
             },
             loading: false,
 
+            class_ledger: [],
+
         }
     },
-    // computed: {
-    //     transactions() {
-    //         if (!this.current || !this.current.transactions) return [];
-    //             const transactions = this.current.transactions.map(trans => ({
-    //             sesTerm: `${student.session.sesname} ${student.term.term_name}`,
-    //             paymentName: student.bursary_schedules.paymentname.name,
-    //             amount: student.bursary_schedules.amount,
-    //             amountPaid: student.amount_paid,
-    //             balance: student.bursary_schedules.amount - student.amount_paid,
-    //             cumulative: student.bursary_schedules.amount - student.amount_paid // Assuming cumulative is the same as balance
-    //         }));
-    //         console.log(transactions); // Add this line to check the content of transactions
-    //         return transactions;
-    //     }
-    // },
+    methods: {
+        getCumulative(index) {
+            // Calculate cumulative sum up to the current row
+            let cumulativeSum = 0;
+            for (let i = 0; i <= index; i++) {
+                cumulativeSum += parseFloat(this.class_ledger[i].sched_amount);
+            }
+            // Return the cumulative sum
+            return Number(cumulativeSum).toLocaleString();
+        },
+        getTotal(property) {
+            // Calculate the total of a specific property in class_ledger data
+            return this.class_ledger.reduce((total, student) => total + parseFloat(student[property]), 0);
+        },
+        fetchClassLedger() {
+            this.loading = true;
+            axios
+                .post("/bursary/fetch_modal_data", { user_id: this.user_id })
+                .then((response) => {
+                    this.class_ledger = response.data;
+                })
+                .catch((err) => {
+                    // Handle error
+                })
+                .finally(() => {
+                    this.loading = false;
+                });
+        },
+        printDemo() {
+            const btn = document.querySelectorAll('.hide-on-print');
+            btn.forEach((btn) => {
+                btn.style.display = 'none';
+            });
+            this.$refs.easyPrint.print();
+        },
+    },
     mounted() {
-        // console.log(this.current,1223);
+        this.user_id = this.current.user_id;
+        this.fetchClassLedger()
     }
 
 }
@@ -277,6 +248,7 @@ export default {
 .card-header.text-center {
     text-align: center;
 }
+
 ul {
     list-style-type: none;
 }
