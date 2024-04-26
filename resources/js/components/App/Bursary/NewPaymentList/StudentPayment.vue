@@ -65,7 +65,8 @@
                         <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
 
                             <div class="col-sm-6 pt-3 ">
-                                <h4>{{ (current && current.users && current.users.fname + ' ' + current.users.lname) }}'s &nbsp;&nbsp;
+                                <h4>{{ (current && current.users && current.users.fname + ' ' + current.users.lname)
+                                    }}'s &nbsp;&nbsp;
                                     Payment
                                     Ledger</h4>
                             </div>
@@ -199,18 +200,21 @@ export default {
             // Calculate cumulative sum up to the current row
             let cumulativeSum = 0;
             for (let i = 0; i <= index; i++) {
-                cumulativeSum += parseFloat(this.class_ledger[i].sched_amount);
+                cumulativeSum += parseFloat(this.class_ledger[i].balance_amount);
             }
             // Return the cumulative sum
             return Number(cumulativeSum).toLocaleString();
         },
         getTotal(property) {
             // Calculate the total of a specific property in class_ledger data
-            // return this.class_ledger.reduce((total, student) => total + parseFloat(student[property]), 0);
-            return this.class_ledger.reduce((total, student) => {
+            const totalSum = this.class_ledger.reduce((total, student) => {
                 const value = parseFloat(student[property]);
                 return isNaN(value) ? total : total + value;
             }, 0);
+
+            // Return the formatted total sum
+            return Number(totalSum).toLocaleString();
+
         },
         fetchClassLedger() {
             this.loading = true;
