@@ -101,9 +101,9 @@ class BursaryController extends Controller
     {
         return Inertia::render('App/Bursary/OnlineTransactions/Index');
     }
-    public function onlineTransaction2()
+    public function onlineTransaction2($user_id = null)
     {
-        return Inertia::render('App/Bursary/OnlineTransactions2/Index');
+        return Inertia::render('App/Bursary/OnlineTransactions2/Index', ['userId' => $user_id]);
     }
 
     public function settlements()
@@ -392,6 +392,7 @@ class BursaryController extends Controller
         $from_date = $request->input('filters.from');
         $to_date = $request->input('filters.to');
         $search = $request->input('filters.search');
+        $user_id = $request->input('filters.userId');
 
         $onlineTransactionAnalytics = DB::table('bursary_payment_transactions as bpt')
         ->join('bursary_schedules as bs', 'bpt.bursary_schedule_id', '=', 'bs.id')
@@ -404,6 +405,10 @@ class BursaryController extends Controller
                 $onlineTransactionAnalytics->whereBetween('bpt.trans_date', [$from_date, $to_date]);
             }
 
+            if(!is_null($user_id)){
+                $onlineTransactionAnalytics->where('bpt.user_id', $user_id);
+            }
+
             if(!is_null($search)) {
                 $onlineTransactionAnalytics->where('bpn.name', 'LIKE', "%{$search}%")
                                             ->orWhere('bpt.bulk_orderid', 'LIKE', "%{$search}%");
@@ -411,6 +416,95 @@ class BursaryController extends Controller
         }
 
         return $onlineTransactionAnalytics->paginate(40);
+    }
+
+    public function onlineTransactionValues()
+    {
+        $result = BursaryPaymentTransaction::select(
+            DB::raw('SUM(CASE WHEN DATE(trans_date) = CURDATE() THEN amount_paid ELSE 0 END) AS today_total'),
+            DB::raw('SUM(CASE WHEN YEARWEEK(trans_date) = YEARWEEK(NOW()) THEN amount_paid ELSE 0 END) AS this_week_total'),
+            DB::raw('SUM(CASE WHEN YEAR(trans_date) = YEAR(NOW()) AND MONTH(trans_date) = MONTH(NOW()) THEN amount_paid ELSE 0 END) AS this_month_total'),
+            DB::raw('SUM(CASE WHEN YEAR(trans_date) = YEAR(NOW()) THEN amount_paid ELSE 0 END) AS this_year_total')
+        )
+        ->where(['status' => 'APPROVED', 'payment_type' => 'CARD'])
+        ->first();
+
+       return $result;
+    }
+
+    public function onlineTransactionsChartData(Request $request)
+    {
+        $response = [];
+        $days = [];
+        $days_value = [];
+    
+
+
+        if($request->duration == 'week') {
+            $startOfWeek = now()->startOfWeek()->format('Y-m-d');
+            $endOfWeek = now()->endOfWeek()->format('Y-m-d');
+    
+            // Initialize an array to store the select expressions for each day
+            $selectExpressions = [];
+    
+            // Loop through each day of the week
+            for ($i = 0; $i <= 6; $i++) {
+                $day = now()->startOfWeek()->addDays($i -1)->format('Y-m-d');
+                $days[] = 'Day '.($i + 1);
+                $selectExpressions[] = DB::raw("SUM(CASE WHEN DATE(trans_date) = '$day' THEN amount_paid ELSE 0 END) AS day{$i}_total");
+            }
+    
+            // Construct the query
+            $result = BursaryPaymentTransaction::select($selectExpressions)
+                ->where(['payment_type' => 'CARD', 'status' => 'APPROVED'])
+                ->whereBetween('trans_date', [$startOfWeek, $endOfWeek])
+            ->first();
+
+            foreach ($selectExpressions as $key => $value) {
+                $day_total = $result->{"day{$key}_total"};
+                $days_value[] = $day_total ? intval($day_total) : 0;
+            }
+
+            $response['days_title'] = $days;
+            $response['total_amount'] = $days_value;
+
+            return $response;
+        }
+
+        if($request->duration == 'month') {
+            // Get the start and end dates of the current month
+            $startOfMonth = now()->startOfMonth()->format('Y-m-d');
+            $endOfMonth = now()->endOfMonth()->format('Y-m-d');
+
+            // Initialize an array to store the select expressions for each day
+            $selectExpressions = [];
+
+            // Get the total number of days in the current month
+            $totalDaysInMonth = now()->daysInMonth;
+
+            // Loop through each day of the month
+            for ($i = 1; $i <= $totalDaysInMonth; $i++) {
+                $day = now()->startOfMonth()->addDays($i)->format('Y-m-d');
+                $days[] = 'Day '.$i;
+                $selectExpressions[] = DB::raw("SUM(CASE WHEN DATE(trans_date) = '$day' THEN amount_paid ELSE 0 END) AS day{$i}_total");
+            }
+
+            // Construct the query
+            $result = BursaryPaymentTransaction::select($selectExpressions)
+                ->whereBetween('trans_date', [$startOfMonth, $endOfMonth])
+            ->first();
+            
+            foreach ($selectExpressions as $key => $value) {
+                $day_total = $result->{"day{$key}_total"};
+                $days_value[] = $day_total ? intval($day_total) : 0;
+            }
+
+            $response['days_title'] = $days;
+            $response['total_amount'] = $days_value;
+
+            return $response;
+        }
+                    
     }
 }
 

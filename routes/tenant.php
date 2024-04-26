@@ -1212,10 +1212,12 @@ Route::middleware([
                     });
                     Route::get('/revenue_amount', 'App\BursaryController@RevenueAmount')->name('bursary.online_transaction.revenue');
                     Route::get('/settlements2', 'App\BursaryController@settlements2')->name('bursary.online_transaction.settlement');
-                    Route::get('/onlineTransaction2', 'App\BursaryController@onlineTransaction2')->name('bursary.online_transaction.new');
+                    Route::get('/onlineTransaction2/{user_id?}', 'App\BursaryController@onlineTransaction2')->name('bursary.online_transaction.new');
                     Route::get('/settlementReconciliation', 'App\BursaryController@SettlementReconciliation')->name('bursary.online_transaction.reconciliation');
 
-                    Route::post('/onlineTransactionAnalytics', 'App\BursaryController@onlineTransactionAnalytics')->name('bursary.online_transactions2.index');
+                    Route::post('/onlineTransactionAnalytics', 'App\BursaryController@onlineTransactionAnalytics')->name('bursary.online_transactions2.analytics.fetch');
+                    Route::get('/transactionValues', 'App\BursaryController@onlineTransactionValues')->name('bursary.online_transactions2.transaction_values.fetch');
+                    Route::post('/onlinetransactions/chart', 'App\BursaryController@onlineTransactionsChartData')->name('bursary.online_transactions2.transaction_transactions.fetch');
                     
                 });
             });
