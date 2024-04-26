@@ -5,7 +5,7 @@
         </div>
      
         <div class="card-body">
-        <apexchart height="350" type="bar" :options="chartOptions" :series="series"></apexchart>
+          <apexchart height="350" type="bar" :options="chartOptions" :series="series"></apexchart>
         </div>
      
     </div>
@@ -20,7 +20,7 @@
     
       },
       props:{
-        
+        chartData: Object
       },
       data: function () {
         return {
@@ -45,7 +45,7 @@
               colors: ['transparent']
             },
             xaxis: {
-              categories: ['School Fees', 'Acceptance Fee', 'App Fee', 'Transport Fee', 'PTA Fee', 'Hostel Fee', 'Library Fee'],
+              categories: this.chartData.payment_names,
             },
             yaxis: {
               title: {
@@ -66,8 +66,7 @@
             }
           },
           series: [{
-           
-            data: [50000, 75000, 100000, 20000, 40000,160000, 70000, ],
+            data: this.chartData.revenue_total
           }, {
            
           }],

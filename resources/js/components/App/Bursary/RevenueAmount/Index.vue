@@ -30,11 +30,12 @@
                                 </div>
                             </div>
                             <b-card title="Revenue Amount" class="main-card shadow-md mb-4">
-                                <RevenueRatio />
+                                <RevenueRatio v-if="revenueChart != ''" :chartData="revenueChart" :key="revenueChart"/>
                             </b-card>
                         </div>
 
                         <div class="col-md-3">
+                            <VueElementLoading :active="revenueDataLoading" spinner="line-scale" color="var(--primary)" />
                             <div class="row text-center pl-5 pr-5">
                                 <div class="col-md-12 mb-3" style="font-weight: 800">
                                     <h4><b>Revenue Amount</b></h4>
@@ -55,7 +56,7 @@
                                             font-weight: 700;
                                             font-size: 21px;
                                         " class="text-success">
-                                        N {{  revenue_result && revenue_result.total_day }}
+                                        &#8358; {{  revenue_result && revenue_result.today_total }}
                                     </div>
                                 </div>
                                 <div class="col-md-12 mb-4 p-4" style="
@@ -73,7 +74,7 @@
                                             font-weight: 700;
                                             font-size: 21px;
                                         " class="text-success">
-                                        N {{  revenue_result && revenue_result.this_week_total }}
+                                        &#8358; {{  revenue_result && revenue_result.this_week_total }}
                                     </div>
                                 </div>
                                 <div class="col-md-12 mb-4 p-4" style="
@@ -91,7 +92,7 @@
                                             font-weight: 700;
                                             font-size: 21px;
                                         " class="text-success">
-                                        N {{  revenue_result && revenue_result.this_month_total }}
+                                        &#8358; {{  revenue_result && revenue_result.this_month_total }}
                                     </div>
                                 </div>
                                 <div class="col-md-12 p-4" style="
@@ -109,7 +110,7 @@
                                             font-weight: 700;
                                             font-size: 21px;
                                         " class="text-success">
-                                        N {{  revenue_result && revenue_result.this_year_total }}
+                                        &#8358; {{  revenue_result && revenue_result.this_year_total }}
                                     </div>
                                 </div>
                             </div>
@@ -149,7 +150,7 @@
                                     <th class="px-4">Revenue Code</th>
                                     <th class="px-4">Revenue name</th>
                                     <th class="px-4">No of Transaction</th>
-                                    <th class="px-4">Amount</th>
+                                    <th class="px-4">Amount (&#8358;)</th>
                                     <th class="px-4">Action</th>
                                 </tr>
                             </thead>
@@ -170,11 +171,11 @@
                                     </td>
                                     <td
                                         style="line-height: 20px; color: #000000; font-weight: 600; font-size: 12px;vertical-align: middle;">
-                                        {{ revenue.transaction_count }}
+                                        {{ Number(revenue.transaction_count).toLocaleString() }}
                                     </td>
                                     <td
                                         style="line-height: 20px; color: #000000; font-weight: 600; font-size: 12px;vertical-align: middle;">
-                                        {{ revenue.amount }}
+                                        {{ Number(revenue.amount).toLocaleString() }}
                                     </td>
 
                                     <td class="text-center">
@@ -249,8 +250,9 @@ export default {
             },
             Revenue_data: {},
             revenue_result:{},
-            transactionsChart:{},
-            duration:"week"
+            revenueChart:{},
+            duration:"week",
+            revenueDataLoading: true
         };
     },
     methods: {
@@ -276,7 +278,7 @@ export default {
                 });
         },
         revenueSummary() {
-            this.Loading = true;
+            this.revenueDataLoading = true;
             
             axios
                 .get(this.$route("bursary.generate.revenue_summary"))
@@ -287,7 +289,7 @@ export default {
                     // swal("Error", "Unable to fetch Data ", "error");
                 })
                 .finally(er => {
-                    this.Loading = false;
+                    this.revenueDataLoading = false;
                 });
         },
 
@@ -297,7 +299,7 @@ export default {
             axios
                 .post(this.$route("bursary.generate.renevue.chart_data"), {duration: this.duration})
                 .then(res => {
-                    this.transactionsChart = res.data;
+                    this.revenueChart = res.data;
                 })
                 .catch(err => {
                     // swal("Error", "Unable to fetch Data ", "error");
@@ -312,8 +314,9 @@ export default {
     },
 
     mounted: function () {
-        this.fetchRevenueAmount();
+        this.fetchRevenueChartData();
         this.revenueSummary()
+        this.fetchRevenueAmount()
     },
 };
 </script>
