@@ -11,6 +11,7 @@ use App\Tenant\StudentRegistration;
 use App\Tenant\SubSchool;
 use App\Tenant\User;
 use App\TenantGateway;
+use Facade\Ignition\QueryRecorder\Query;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Http\Request;
@@ -168,7 +169,10 @@ class BursaryController extends Controller
             ->select('student_registrations.user_id')
             ->groupBy('student_registrations.user_id')
             ->where('programme_id', $progId)
-            ->where('class_description_id', $classDescID);
+            ->where('class_description_id', $classDescID)
+            ->orderBy('users.lname', 'ASC')
+            ->orderBy('users.fname', 'ASC')
+            ->orderBy('users.mname', 'ASC');
 
         if (!is_null($searchData)) {
             $query->where('fname', 'like', "%{$searchData}%")
@@ -198,6 +202,7 @@ class BursaryController extends Controller
             $student_registration[$key]['total_paid'] = $optional_invoice->sum('paid_amount') + $compulsory_invoice->sum('paid_amount');
         }
         $student = $student_registration->toArray();
+        
         return $student;
     }
 
@@ -234,11 +239,15 @@ class BursaryController extends Controller
         $classDescID = $request->filters['classDescId'];
         $subschool_id = Cookie::get('current_sub_school');
 
+        $class_details = DB::table('class_descriptions as cd')
+        ->join('program_class as pc', 'pc.id', 'cd.program_class_id')
+        ->where('cd.id', $classDescID)->first();
+
         // Fetching payments for compulsory schedule
         $totalCompschedule = BursarySchedule::where([
             ['sub_school_id', $subschool_id],
             ['session_term_id', $ses_term],
-            ['class_id', $classDescID],
+            ['class_id', $class_details->class_id],
             ['status', 'active']
         ])->whereHas('paymentname', function ($query) {
             $query->where(['pay_option' => 'COMPULSORY', 'status' => 'active']);
@@ -248,31 +257,43 @@ class BursaryController extends Controller
         $totalOptionschedule = BursarySchedule::where([
             ['sub_school_id', $subschool_id],
             ['session_term_id', $ses_term],
-            ['class_id', $classDescID],
+            ['class_id', $class_details->class_id],
             ['status', 'active']
         ])->whereHas('paymentname', function ($query) {
             $query->where(['pay_option' => 'OPTIONAL', 'status' => 'active']);
         })->sum('amount');
 
         // Fetching compulsory transactions
-        $totalComptransaction = BursaryPaymentTransaction::join('bursary_schedules', 'bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
-            ->join('bursary_payment_names', 'bursary_payment_names.id', '=', 'bursary_schedules.bursary_payment_name_id')
+        $totalComptransaction = BursaryPaymentTransaction::join('bursary_schedules', function($query) {
+                $query->on('bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
+                        ->where('bursary_schedules.status', 'active');
+            })
+            ->join('bursary_payment_names', function ($q) {
+                $q->on('bursary_payment_names.id', '=', 'bursary_schedules.bursary_payment_name_id')
+                    ->where('bursary_payment_names.status', 'active');
+            })
             ->where('bursary_schedules.sub_school_id', $subschool_id)
-            ->where('bursary_schedules.class_id', $classDescID)
+            ->where('bursary_schedules.class_id', $class_details->class_id)
             ->where('bursary_payment_names.pay_option', 'COMPULSORY')
             ->where('bursary_payment_transactions.session_term_id', $ses_term)
             ->where('bursary_payment_transactions.status', 'APPROVED')
             ->sum('amount_paid');
 
         // Fetching optional transactions
-        $totalOptransaction = BursaryPaymentTransaction::join('bursary_schedules', 'bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
-            ->join('bursary_payment_names', 'bursary_payment_names.id', '=', 'bursary_schedules.bursary_payment_name_id')
-            ->where('bursary_schedules.sub_school_id', $subschool_id)
-            ->where('bursary_schedules.class_id', $classDescID)
-            ->where('bursary_payment_names.pay_option', 'OPTIONAL')
-            ->where('bursary_payment_transactions.session_term_id', $ses_term)
-            ->where('bursary_payment_transactions.status', 'APPROVED')
-            ->sum('amount_paid');
+        $totalOptransaction = BursaryPaymentTransaction::join('bursary_schedules', function($query) {
+            $query->on('bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
+                    ->where('bursary_schedules.status', 'active');
+        })
+        ->join('bursary_payment_names', function ($q) {
+            $q->on('bursary_payment_names.id', '=', 'bursary_schedules.bursary_payment_name_id')
+                ->where('bursary_payment_names.status', 'active');
+        })
+        ->where('bursary_schedules.sub_school_id', $subschool_id)
+        ->where('bursary_schedules.class_id', $class_details->class_id)
+        ->where('bursary_payment_names.pay_option', 'OPTIONAL')
+        ->where('bursary_payment_transactions.session_term_id', $ses_term)
+        ->where('bursary_payment_transactions.status', 'APPROVED')
+        ->sum('amount_paid');
 
         // Calculate totals
         $totalCompbalance = $totalCompschedule - $totalComptransaction;
@@ -289,7 +310,7 @@ class BursaryController extends Controller
             'totalOptbalance' => $totalOptbalance,
             'outstandingBalance' => $outstandingBalance,
             'subschool_id' => $subschool_id,
-            'class_id' => $classDescID,
+            'class_id' => $class_details->class_id,
             'ses_term' => $ses_term
         ]);
 
