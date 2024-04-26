@@ -157,6 +157,8 @@ class BursaryController extends Controller
 
     public function newClassPayment(Request $request)
     {
+        // tenancy()->initialize($tenant_id);
+        // return $tenant_id;
         $classDescID = $request->filters['classDescId'];
         $progId = $request->filters['progId'];
         $searchData = $request->input('filters.searchData');
@@ -191,7 +193,7 @@ class BursaryController extends Controller
                 ->where('user_id', $stu_reg['user_id']);
             $student_registration[$key]['total_compulsory'] = $compulsory_invoice->sum('schedule_amount');
             $student_registration[$key]['total_optional'] = $optional_invoice->sum('schedule_amount');
-            $student_registration[$key]['total_payable'] = $optional_invoice->sum('balance') + $compulsory_invoice->sum('balance');
+            $student_registration[$key]['total_payable'] = $optional_invoice->sum('schedule_amount') + $compulsory_invoice->sum('schedule_amount');
             $student_registration[$key]['total_balance'] = $optional_invoice->sum('balance') + $compulsory_invoice->sum('balance');
             $student_registration[$key]['total_paid'] = $optional_invoice->sum('paid_amount') + $compulsory_invoice->sum('paid_amount');
         }

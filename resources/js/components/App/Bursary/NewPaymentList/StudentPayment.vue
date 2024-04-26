@@ -65,9 +65,9 @@
                         <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
 
                             <div class="col-sm-6 pt-3 ">
-                                <h4>{{ (current && current.users && current.users.fname + ' ' + current.users.lname) }}
+                                <h4>{{ (current && current.users && current.users.fname + ' ' + current.users.lname) }}'s &nbsp;&nbsp;
                                     Payment
-                                    List</h4>
+                                    Ledger</h4>
                             </div>
                             <div class="col-sm-6 pt-3">
                                 <button class="btn btn-md btn-focus ml-3 hide-on-print" type="button"
@@ -85,7 +85,7 @@
                             <table class="table table-sm table-bordered table-hover table-responsive-sm">
                                 <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
                                 <thead>
-                                    <tr class="text-center">
+                                    <tr class="text-left">
                                         <th width="15%">Session/Term</th>
                                         <th width="23%">Payment Items</th>
                                         <th width="15%">Amount</th>
@@ -96,12 +96,9 @@
                                 </thead>
                                 <tbody>
                                     <template v-for="(student, index) in  class_ledger">
-                                        <tr 
-                                            v-if="index == 0 || 
-                                            student.session_term_id !== class_ledger[index-1].session_term_id"
-                                            class="text-left font-weight-bolder" 
-                                            :key="index"
-                                        >
+                                        <tr v-if="index == 0 ||
+                student.session_term_id !== class_ledger[index - 1].session_term_id"
+                                            class="text-left font-weight-bolder" :key="index">
                                             <td>{{ student.session_name + '/' + student.term_name }}</td>
                                             <td>{{ student.payment_item }}</td>
                                             <td>{{ Number(student.sched_amount).toLocaleString() }}</td>
@@ -110,11 +107,7 @@
                                             <td>{{ getCumulative(index) }}</td>
                                             <!-- <td>{{ }}</td> -->
                                         </tr>
-                                        <tr 
-                                            v-else
-                                            class="text-left font-weight-bolder" 
-                                            :key="`data-${index}`"
-                                        >
+                                        <tr v-else class="text-left font-weight-bolder" :key="`data-${index}`">
                                             <td></td>
                                             <td>{{ student.payment_item }}</td>
                                             <td>{{ Number(student.sched_amount).toLocaleString() }}</td>
@@ -125,7 +118,7 @@
                                         </tr>
                                     </template>
                                     <!-- Total Row -->
-                                    <tr class="text-left font-weight-bolder">
+                                    <tr class="text-left font-weight-bolder total">
                                         <td colspan="2">Total</td>
                                         <td>{{ getTotal('sched_amount') }}</td>
                                         <td>{{ getTotal('amount_paid') }}</td>
@@ -213,7 +206,11 @@ export default {
         },
         getTotal(property) {
             // Calculate the total of a specific property in class_ledger data
-            return this.class_ledger.reduce((total, student) => total + parseFloat(student[property]), 0);
+            // return this.class_ledger.reduce((total, student) => total + parseFloat(student[property]), 0);
+            return this.class_ledger.reduce((total, student) => {
+                const value = parseFloat(student[property]);
+                return isNaN(value) ? total : total + value;
+            }, 0);
         },
         fetchClassLedger() {
             this.loading = true;
@@ -251,5 +248,9 @@ export default {
 
 ul {
     list-style-type: none;
+}
+
+.total {
+    font-size: 18px;
 }
 </style>
