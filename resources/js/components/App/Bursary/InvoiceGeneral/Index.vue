@@ -268,38 +268,32 @@
               </div>
             </div>
           </div>
+        </vue-easy-print>
 
-          <!-- button after the last card -->
+        <!-- button after the last card -->
 
-          <div class="container">
-            <div class="row">
-              <div class="col-md-2 col-sm-4">
-                <button
-                  type="button"
-                  class="btn btn-primary btn-lg hide-on-print"
-                >
-                  <b>UPDATE INVOICE</b>
-                </button>
-              </div>
-              <div class="col-md-4 col-sm-1"></div>
-              <div class="col-md-6 text-md-right col-sm-7">
-                <button
-                  type="button"
-                  class="btn btn-primary btn-lg hide-on-print"
-                >
-                  <b>PROCEED TO PAY</b>
-                </button>
-                <button
-                  type="button"
-                  class="btn btn-secondary btn-lg hide-on-print"
-                  @click="printDemo()"
-                >
-                  <b>PRINT INVOICE</b>
-                </button>
-              </div>
+        <div class="container">
+          <div class="row">
+            <div class="col-md-2 col-sm-4">
+              <button type="button" class="btn btn-primary btn-lg">
+                <b>UPDATE INVOICE</b>
+              </button>
+            </div>
+            <div class="col-md-4 col-sm-1"></div>
+            <div class="col-md-6 text-md-right col-sm-7">
+              <button type="button" class="btn btn-primary btn-lg">
+                <b>PROCEED TO PAY</b>
+              </button>
+              <button
+                type="button"
+                class="btn btn-secondary btn-lg"
+                @click="printDemo()"
+              >
+                <b>PRINT INVOICE</b>
+              </button>
             </div>
           </div>
-        </vue-easy-print>
+        </div>
       </div>
     </div>
   </div>
