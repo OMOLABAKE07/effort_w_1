@@ -30,34 +30,31 @@
                   <div class="input-group-prepend">
                     <span class="input-group-text">Duration</span>
                   </div>
-                  <select class="form-control custom-select">
-
-                    <option value="">This Week</option>
-                    <option value="">This Month</option>
-
+                  <select class="form-control custom-select" v-model="duration" @change="fetchTransactionsChartData">
+                    <option value="week">This Week</option>
+                    <option value="month">This Month</option>
                   </select>
                 </div>
               </div>
 
               <b-card title="Online Transactions" class="main-card  shadow-md mb-2">
 
-                <ColumnExample />
+                <ColumnExample v-if="transactionsChart != ''" :chartData="transactionsChart" :key="transactionsChart" />
               </b-card>
             </div>
 
             <div class="col-md-3 ">
               <div class="row text-center pl-5 pr-5">
                 <div class="col-md-12 mb-3" style="font-weight:800;">
-
                   <h4><b>Transaction Values</b></h4>
                 </div>
-
+                <VueElementLoading :active="transactionValueLoading" spinner="line-scale" color="var(--primary)" />
                 <div class=" col-md-12 mb-4  p-3" style="border: 2px solid #d9d9d9; 
                   border-radius:7px; 
                   box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);">
                   <div style="font-weight: 700; font-size: 12px;"><i>Today:</i></div>
                   <div style="font-weight: 700; font-size: 21px;" class="text-success">
-                    N 600, 000
+                    &#8358; {{ Number(transactionValueData.today_total).toLocaleString() }}
                   </div>
                 </div>
                 <div class=" col-md-12 mb-4 p-4" style="border: 2px solid #d9d9d9; 
@@ -65,7 +62,7 @@
                   box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);">
                   <div style="font-weight: 700; font-size: 12px;"><i>This Week:</i></div>
                   <div style="font-weight: 700; font-size: 21px;" class="text-success">
-                    N 500, 000
+                    &#8358; {{ Number(transactionValueData.this_week_total).toLocaleString() }}
                   </div>
                 </div>
                 <div class=" col-md-12 mb-4 p-4" style="border: 2px solid #d9d9d9; 
@@ -73,7 +70,7 @@
                   box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);">
                   <div style="font-weight: 700; font-size: 12px;"><i>This Month:</i></div>
                   <div style="font-weight: 700; font-size: 21px;" class="text-success">
-                    N 600, 000
+                    &#8358; {{ Number(transactionValueData.this_month_total).toLocaleString() }}
                   </div>
                 </div>
                 <div class="col-md-12 p-4" style="border: 2px solid #d9d9d9; 
@@ -81,7 +78,7 @@
                   box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);">
                   <div style="font-weight: 700; font-size: 12px;"><i>This Year:</i></div>
                   <div style="font-weight: 700; font-size: 21px;" class="text-success">
-                    N 600, 000
+                    &#8358; {{ Number(transactionValueData.this_year_total).toLocaleString() }}
                   </div>
                 </div>
               </div>
@@ -221,9 +218,99 @@
             </div>
 
 
-          </div>
+            <div class="mt-5 settlement" v-if="onlineTransactionData.data != ''">
+              <table class="table table-lg table-striped table-bordered table-hover table-responsive-sm">
+                <thead>
+                  <tr class="sticky-top bg-white">
+                    <th width="1%">#</th>
+                    <th w class="text-center align-middle">
+                      Transaction ID
+                    </th>
+                    <th w class="text-center align-middle">
+                      Name
+                    </th>
+                    <th w class="text-center align-middle">
+                      Payment Description
+                    </th>
+                    <th w class="text-center align-middle">
+                      Amount
+                    </th>
+                    <th w class="text-center align-middle">
+                      Payment Type
+                    </th>
+                    <th w class="text-center align-middle">
+                      Transaction Date
+                    </th>
+                    <th w class="text-center align-middle">
+                      Status
+                    </th>
+                    <th w class="text-center align-middle">
+                      Action
+                    </th>
 
+
+                  </tr>
+
+
+
+                  <tr v-for="(data, index) in onlineTransactionData.data" :key="index">
+                    <td>{{ index + 1 }}</td>
+                    <td>{{ data.bulk_orderid }} </td>
+                    <td class="text-center">{{ data.name }}</td>
+                    <td class="text-center">{{ data.description }}</td>
+                    <td class="text-center">{{ data.amount_paid }}</td>
+                    <td class="text-center">{{ data.payment_type }}</td>
+                    <td class="text-center">{{ data.trans_date }}</td>
+                    <td class="text-center">
+                      <div class="badge" :class="{
+        'badge-warning': data.status == 'PENDING',
+        'badge-danger': data.status == 'DECLINED',
+        'badge-success': data.status == 'APPROVED',
+      }">
+                        {{ data.status }}
+                      </div>
+
+                    </td>
+                    <td class="text-center">
+                      <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
+                        <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
+                          <span slot="button-content">
+                            <font-awesome-icon icon="th" />
+                          </span>
+                          <a target="_blank"
+                            :href="'/bursary/print/receipt?id=' + data.orderid + '&user_id=' + data.user_id + '&stid=' + data.session_term_id"
+                            tabindex="0" class="dropdown-item" v-if="data.status == 'APPROVED'">
+                            <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                            <span>View Reciept</span>
+                          </a>
+                          <button type="button" tabindex="0" class="dropdown-item" @click="updateStatus(data.id);"
+                            v-if="data.status != 'APPROVED'">
+                            <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
+                            Check Status
+                          </button>
+
+
+                        </b-dropdown>
+                      </div>
+                    </td>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Add your table rows here -->
+                </tbody>
+              </table>
+              <div class="card-footer">
+                <pagination :links="onlineTransactionData.links" v-on:fetchDataFrom="getNextPage($event)"></pagination>
+              </div>
+            </div>
+            <div>
+              <div class="alert alert-info text-center">
+                <h4>No record found</h4>
+              </div>
+            </div>
+          </div>
         </div>
+
       </div>
 
     </div>
@@ -242,12 +329,13 @@ import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 import Pagination from "@/AppLayouts/Components/Pagination.vue";
 import toastr from "toastr";
 
+import axios from "axios";
 
 
 
 export default {
   name: "OnlineTransactions",
-  props: ["data"],
+  props: ["data", 'userId'],
   components: {
     PageTitle,
     VueElementLoading,
@@ -274,8 +362,13 @@ export default {
       filter: {
         from: '',
         to: '',
-        search: ''
-      }
+        search: '',
+        userId: ''
+      },
+      transactionValueData: {},
+      duration: 'week',
+      transactionsChart: {},
+      transactionValueLoading: true,
     };
   },
   metaInfo() {
@@ -305,21 +398,60 @@ export default {
         this.getAnalytic(this.filter)
       }
     },
+    fetchTransactionsChartData() {
+      this.loading = true;
+      axios
+        .post(this.$route("bursary.online_transactions2.transaction_transactions.fetch"), { duration: this.duration })
+        .then((res) => {
+          this.transactionsChart = res.data;
+        })
+        .finally(() => this.loading = false)
+    },
     getNextPage(k) {
       this.getAnalytic(this.filter, k);
     },
     getAnalytic(filters = null, url = false) {
-      // this.loading = true;
-      let uri = url ? url : this.$route("bursary.online_transactions2.index")
+      this.loading = true;
+      let uri = url ? url : this.$route("bursary.online_transactions2.analytics.fetch")
       this.loading = true;
       axios
         .post(uri, { filters: filters })
         .then((res) => {
           this.onlineTransactionData = res.data;
-          console.log(this.onlineTransactionData);
         })
         .catch((err) => {
 
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
+
+    transactionValues(url = false) {
+      let uri = url ? url : this.$route("bursary.online_transactions2.transaction_values.fetch")
+      this.transactionValueLoading = true;
+      axios
+        .get(uri,)
+        .then((res) => {
+          this.transactionValueData = res.data;
+        })
+        .catch((err) => {
+
+        })
+        .finally(() => {
+          this.transactionValueLoading = false;
+        });
+    },
+
+    updateStatus(id) {
+      this.loading = true;
+      axios
+        .get("/bursary/check/status?id=" + id)
+        .then((res) => {
+          this.getAnalytic(this.filter);
+        })
+        .catch((err) => {
+          swal("Error", err.response.data.message, "error");
         })
         .finally(() => {
           this.loading = false;
@@ -336,9 +468,16 @@ export default {
     },
   },
 
+
   mounted() {
-    this.getAnalytic()
+    this.filter.userId = this.userId
+    this.getAnalytic(this.filter),
+      this.transactionValues()
   },
+
+  created() {
+    this.fetchTransactionsChartData();
+  }
 };
 </script>
 

@@ -23,6 +23,11 @@ class LessonNoteController extends Controller
         return Inertia::render('App/StudentLessonNote/Index');
     }
 
+    public function teacher_index()
+    {
+        return Inertia::render('App/LessonNote/Teacher/Index');
+    }
+
     public function subjectAssessment()
     {
         // $user = Auth::user(); // Get the authenticated user
