@@ -1,12 +1,12 @@
 <template>
-    <div class="card container-fluid">
+    <div class="card container">
         <div>
             <page-title :heading="heading" :subheading="subheading" :icon="icon"></page-title>
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb">
                     <li class="breadcrumb-item"><inertia-link :href="$route('home')">Dashboard</inertia-link></li>
                     <li class="breadcrumb-item"><inertia-link :href="$route('bursary')">Bursary</inertia-link></li>
-                    <li class="breadcrumb-item active" aria-current="page">Payment List</li>
+                    <li class="breadcrumb-item active" aria-current="page">Class Ledger</li>
                 </ol>
             </nav>
         </div>
@@ -153,7 +153,7 @@
                                         placeholder="Name, Student ID, email or Phone Number" />
                                 </div>
                             </div>
-                            <div class="col-md-2 mb-3" v-if="filter.classDescId && filter.progId">
+                            <div class="col-md-2" v-if="filter.classDescId && filter.progId">
                                 <button class="btn btn-alternate btn-sm" @click="newClassPayment(), fetchAnalytics()">
                                     <i class="fa fa-sync-alt"></i> Fetch Payment List
                                 </button>
@@ -267,7 +267,7 @@
 
         </div>
         <!-- change pay schedule modal  -->
-        <b-modal id="setCurrent" size="xl" hide-footer title="Change Payment schedule">
+        <b-modal id="setCurrent" size="xl" hide-footer title="Payment Transactions Ledger">
             <!-- v-if="userHasPermission('bursary.payhistory.schedule')" -->
             <StudentPay :my_modal="this.$bvModal" :current="current" />
         </b-modal>
