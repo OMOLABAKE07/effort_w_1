@@ -5,23 +5,31 @@
         <!--  -->
         <vue-easy-print tableShow ref="easyPrint">
           <!-- creating page for generating invoice 04/15/2024 -->
-          <div class="container card bodyColor">
+          <div class="container-fluid card bodyColor">
             <div class="container">
               <div class="row">
                 <div class="col-md-2 col-sm-3">
                   <img
                     :src="student.school_image"
                     alt="image"
-                    width="100%"
-                    style="border-radius: 20px; top: 10px"
+                    width="75%"
+                    style="border-radius: 10px"
                   />
                 </div>
-                <div class="col-md-10 col-sm-9">
+                <div class="col-md-10 col-sm-9 media">
                   <div>
                     <b
                       ><p class="potter">{{ student.sub_sch_name }}</p>
-                      <p class="plot">
+                      <p class="plot text-center">
                         {{ student.sub_sch_address }}
+                      </p>
+                      <p class="plot">
+                        <i
+                          class="lnr-envelope text-dark opacity-8 small-icon"
+                        ></i>
+                        <span class="mr-4"> {{ student.sub_sch_email }}</span>
+                        <i class="lnr-phone text-dark opacity-8 small-icon"></i>
+                        <span>{{ student.sub_sch_phone }} </span>
                       </p>
                     </b>
                   </div>
@@ -29,14 +37,14 @@
               </div>
             </div>
           </div>
-          <div class="text-center mt-3">
+          <div class="text-center mt-3 mediaTerm">
             <h1>
               <b>{{ student.sesname }} {{ student.term_name }} Invoice</b>
             </h1>
           </div>
 
           <!-- learner details, info and invoice number -->
-          <div class="container">
+          <div class="container mediaLearner">
             <div class="row">
               <div class="col-md-6">
                 <h3><b>Learner Details</b></h3>
@@ -64,12 +72,13 @@
           <div class="container">
             <div class="row">
               <div class="col-md-6 col-sm-7">
-                <button
-                  type="button"
+                <a
+                  :href="`https://${tenantId}.edutams.net/bursary/payment/info`"
+                  target="_blank"
                   class="btn btn-primary btn-lg hide-on-print"
                 >
                   <b>PROCEED TO PAY</b>
-                </button>
+                </a>
 
                 <button
                   type="button"
@@ -81,18 +90,19 @@
               </div>
               <div class="col-md-4 col-sm-1"></div>
               <div class="col-md-2 col-sm-4">
-                <button
-                  type="button"
+                <a
+                  :href="`https://${tenantId}.edutams.net/bursary/payment/info`"
+                  target="_blank"
                   class="btn btn-primary btn-lg hide-on-print"
                 >
                   <b>UPDATE INVOICE</b>
-                </button>
+                </a>
               </div>
             </div>
           </div>
 
           <!-- the table  -->
-          <table class="table text-center">
+          <table class="table text-center mediaTable">
             <thead>
               <tr>
                 <th scope="col"><b>PAYMENT TYPE</b></th>
@@ -235,7 +245,7 @@
 
           <!-- last card of the page -->
 
-          <div class="card lastCard">
+          <div class="card lastCard mediaLastCard">
             <div class="card-body">
               <div class="row">
                 <div class="col-md-4" style="position: relative">
@@ -268,38 +278,40 @@
               </div>
             </div>
           </div>
+        </vue-easy-print>
 
-          <!-- button after the last card -->
+        <!-- button after the last card -->
 
-          <div class="container">
-            <div class="row">
-              <div class="col-md-2 col-sm-4">
-                <button
-                  type="button"
-                  class="btn btn-primary btn-lg hide-on-print"
-                >
-                  <b>UPDATE INVOICE</b>
-                </button>
-              </div>
-              <div class="col-md-4 col-sm-1"></div>
-              <div class="col-md-6 text-md-right col-sm-7">
-                <button
-                  type="button"
-                  class="btn btn-primary btn-lg hide-on-print"
-                >
-                  <b>PROCEED TO PAY</b>
-                </button>
-                <button
-                  type="button"
-                  class="btn btn-secondary btn-lg hide-on-print"
-                  @click="printDemo()"
-                >
-                  <b>PRINT INVOICE</b>
-                </button>
-              </div>
+        <div class="container">
+          <div class="row">
+            <div class="col-md-2 col-sm-4">
+              <a
+                :href="`https://${tenantId}.edutams.net/bursary/payment/info`"
+                target="_blank"
+                class="btn btn-primary btn-lg"
+              >
+                <b>UPDATE INVOICE</b>
+              </a>
+            </div>
+            <div class="col-md-4 col-sm-1"></div>
+            <div class="col-md-6 text-md-right col-sm-7">
+              <a
+                :href="`https://${tenantId}.edutams.net/bursary/payment/info`"
+                target="_blank"
+                class="btn btn-primary btn-lg"
+              >
+                <b>PROCEED TO PAY</b>
+              </a>
+              <button
+                type="button"
+                class="btn btn-secondary btn-lg"
+                @click="printDemo()"
+              >
+                <b>PRINT INVOICE</b>
+              </button>
             </div>
           </div>
-        </vue-easy-print>
+        </div>
       </div>
     </div>
   </div>
@@ -492,5 +504,38 @@ td {
 table thead tr th {
   border: 2px solid black;
   border-collapse: collapse;
+}
+
+@media print {
+  .mediaLearner {
+    float: left;
+  }
+
+  .mediaTerm h1 {
+    font-size: 20px;
+  }
+
+  .mediaLearner h3,
+  .mediaLearner h4 {
+    display: block;
+    font-size: 15px !important;
+  }
+
+  .mediaLastCard {
+    padding-top: 0px;
+    float: left;
+    width: 100%;
+    clear: both;
+  }
+  .media p,
+  span {
+    font-size: 12px;
+  }
+  .col-md-2 img {
+    width: 75%;
+  }
+  .container .row {
+    width: 100%;
+  }
 }
 </style>
