@@ -449,11 +449,7 @@ export default {
       this.$refs.easyPrint.print();
     },
   },
-  computed: {
-    totalBalanceDue() {
-      return this.total_balance + this.outstanding_balance;
-    },
-  },
+  computed: {},
   mounted() {
     this.fetchInvoiceData();
   },
