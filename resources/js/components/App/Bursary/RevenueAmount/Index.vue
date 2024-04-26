@@ -165,28 +165,28 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr class="text-center">
-                                    <!-- v-for="(revenue, index) in Revenue_data.data" :key="revenue.id" -->
+                                <tr class="text-center" v-for="(revenue, index) in Revenue_data.data" :key="revenue.id">
+
                                     <td style=" line-height: 20px; color: rgba(0, 0, 0, 0.53); font-weight: 600;
                                             font-size: 12px;
                                         ">
-                                        <!-- {{ index + 1 }} -->ddewd
+                                        {{ index + 1 }}
                                     </td>
                                     <td
                                         style="line-height: 20px; color: #000000; font-weight: 600; font-size: 12px;vertical-align: middle;">
-                                        <!-- {{ revenue.revenue_code }} -->qdqdqd
+                                        {{ revenue.revenue_code }}
                                     </td>
                                     <td
                                         style="line-height: 20px; color: #000000; font-weight: 600; font-size: 12px;vertical-align: middle;">
-                                        <!-- {{ revenue.revenue_name }} -->fdew
+                                        {{ revenue.revenue_name }}
                                     </td>
                                     <td
                                         style="line-height: 20px; color: #000000; font-weight: 600; font-size: 12px;vertical-align: middle;">
-                                        <!-- {{ revenue.transaction_count }} -->wfef
+                                        {{ revenue.transaction_count }}
                                     </td>
                                     <td
                                         style="line-height: 20px; color: #000000; font-weight: 600; font-size: 12px;vertical-align: middle;">
-                                        <!-- {{ revenue.amount }} -->wfdewf
+                                        {{ revenue.amount }}
                                     </td>
 
                                     <td class="text-center">
