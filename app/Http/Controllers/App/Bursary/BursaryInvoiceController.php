@@ -265,20 +265,19 @@ class BursaryInvoiceController extends Controller
         $to_date = $request->input('filters.to');
         $search = $request->input('filters.search');
 
-        $revenue_amount = DB::table('bursary_invoices as bur')
-            ->join('bursary_schedules as bsc', 'bur.bursary_schedule_id', 'bsc.id')
-            ->join('bursary_payment_names as bpn', 'bsc.bursary_payment_name_id', 'bpn.id')
-            ->join('bursary_payment_transactions as bpt', 'bpt.bursary_schedule_id', 'bsc.id')
+        $revenue_amount = DB::table('bursary_payment_names as bpn')
+            ->join('bursary_schedules as bs', 'bs.bursary_payment_name_id', 'bpn.id')
+            ->join('bursary_payment_transactions as bpt', 'bpt.bursary_schedule_id', 'bs.id')
             ->select(
-                'bur.id as bursary_invoice_Id',
-                'bpt.amount_paid as amount',
+                'bpn.id as bursary_payment_id',
                 'bpn.name as revenue_name',
                 'bpn.rev_code as revenue_code',
                 'bpt.trans_date',
-                DB::raw('COUNT(CASE WHEN bpt.status = "APPROVED" THEN bpt.id ELSE NULL END) as transaction_count'),
+                DB::raw('COUNT(bpt.id) as transaction_count'),
+                DB::raw('SUM(bpt.amount_paid) as amount'),
             )
-            ->where('bsc.sub_school_id', $subschid)->distinct()
-            ->groupBy('bur.id', 'bpt.amount_paid', 'bpn.name', 'bpn.rev_code')
+            ->where(['bs.sub_school_id' => $subschid, 'bpt.status' => 'APPROVED'])
+            ->groupBy('bpn.name')
             ->orderBy('bpn.rev_code');
 
         if ($request->has('filters')) {
@@ -306,5 +305,44 @@ class BursaryInvoiceController extends Controller
         ->where('status', "APPROVED")->first();
 
         return $result;
+    }
+
+    public function RevenueChartData(Request $request)
+    {
+        $payment_names = BursaryPaymentName::where('status', 'active')->get()->toArray();
+        $duration_check = '';
+        $revenue_amount_array = [];
+        $payment_names_array = [];
+
+        if($request->duration == 'week'){
+            // Get the start and end dates of the current week
+            $startOfWeek = now()->startOfWeek()->format('Y-m-d');
+            $endOfWeek = now()->endOfWeek()->format('Y-m-d');
+            $duration_check = " AND  bpt.trans_date BETWEEN '$startOfWeek'  AND '$endOfWeek'";
+        }
+
+        if($request->duration == 'month') {
+            // Get the start and end dates of the current month
+            $startOfMonth = now()->startOfMonth()->format('Y-m-d');
+            $endOfMonth = now()->endOfMonth()->format('Y-m-d');
+            $duration_check = " AND  bpt.trans_date BETWEEN '$startOfMonth'  AND '$endOfMonth'";
+        }
+
+        $revenue_details = DB::select("
+            SELECT SUM(bpt.amount_paid) as total_amount, bpn.name, bpn.id as payment_name_id
+            FROM bursary_payment_transactions bpt
+            JOIN bursary_schedules bs ON bs.id = bpt.bursary_schedule_id
+            JOIN bursary_payment_names bpn ON bpn.id = bs.bursary_payment_name_id
+            WHERE bpt.status = 'APPROVED' $duration_check
+            GROUP BY bpn.id 
+        ");
+        
+        foreach($payment_names as $key => $payment) {
+            $record = array_search($payment['id'], array_column($revenue_details, 'payment_name_id'));
+            $revenue_amount_array[$key] = is_int($record) ? intval($revenue_details[$record]->total_amount) : 0;
+            $payment_names_array[$key] = $payment['name'];
+        }
+
+        return response()->json(['payment_names' => $payment_names_array, 'revenue_total' => $revenue_amount_array]);
     }
 }
