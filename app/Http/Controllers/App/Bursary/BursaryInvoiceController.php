@@ -205,6 +205,8 @@ class BursaryInvoiceController extends Controller
         $compulsory_total = ['schedule_amount' => 0, 'paid_amount' => 0, 'balance' => 0];
         $optional_total = ['schedule_amount' => 0, 'paid_amount' => 0, 'balance' => 0];
         $total_balance = 0;
+        $invoice_number = '';
+        $due_balance = 0;
 
         $nomenclature = ResultCommentNomenclature::where(['sub_school_id' => $sub_school_id, 'position_name' => 'Principal'])->first();
 

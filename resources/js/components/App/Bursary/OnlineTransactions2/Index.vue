@@ -122,98 +122,94 @@
 
           </div>
 
-          <!--  -->
+          <div class="mt-5 settlement" v-if="onlineTransactionData.data != ''">
+            <table class="table table-lg table-striped table-bordered table-hover table-responsive-sm">
+              <thead>
+                <tr class="sticky-top bg-white">
+                  <th width="1%">#</th>
+                  <th w class="text-center align-middle">
+                    Transaction ID
+                  </th>
+                  <th w class="text-center align-middle">
+                    Name
+                  </th>
+                  <th w class="text-center align-middle">
+                    Payment Description
+                  </th>
+                  <th w class="text-center align-middle">
+                    Amount
+                  </th>
+                  <th w class="text-center align-middle">
+                    Payment Type
+                  </th>
+                  <th w class="text-center align-middle">
+                    Transaction Date
+                  </th>
+                  <th w class="text-center align-middle">
+                    Status
+                  </th>
+                  <th w class="text-center align-middle">
+                    Action
+                  </th>
 
 
-            <div class="mt-5 settlement" v-if="onlineTransactionData.data != ''">
-              <table class="table table-lg table-striped table-bordered table-hover table-responsive-sm">
-                <thead>
-                  <tr class="sticky-top bg-white">
-                    <th width="1%">#</th>
-                    <th w class="text-center align-middle">
-                      Transaction ID
-                    </th>
-                    <th w class="text-center align-middle">
-                      Name
-                    </th>
-                    <th w class="text-center align-middle">
-                      Payment Description
-                    </th>
-                    <th w class="text-center align-middle">
-                      Amount
-                    </th>
-                    <th w class="text-center align-middle">
-                      Payment Type
-                    </th>
-                    <th w class="text-center align-middle">
-                      Transaction Date
-                    </th>
-                    <th w class="text-center align-middle">
-                      Status
-                    </th>
-                    <th w class="text-center align-middle">
-                      Action
-                    </th>
-
-
-                  </tr>
+                </tr>
 
 
 
-                  <tr v-for="(data, index) in onlineTransactionData.data" :key="index">
-                    <td>{{ index + 1 }}</td>
-                    <td>{{ data.bulk_orderid }} </td>
-                    <td class="text-center">{{ data.name }}</td>
-                    <td class="text-center">{{ data.description }}</td>
-                    <td class="text-center">{{ data.amount_paid }}</td>
-                    <td class="text-center">{{ data.payment_type }}</td>
-                    <td class="text-center">{{ data.trans_date }}</td>
-                    <td class="text-center">
-                      <div class="badge" :class="{
+                <tr v-for="(data, index) in onlineTransactionData.data" :key="index">
+                  <td>{{ index + 1 }}</td>
+                  <td>{{ data.bulk_orderid }} </td>
+                  <td class="text-center">{{ data.name }}</td>
+                  <td class="text-center">{{ data.description }}</td>
+                  <td class="text-center">{{ data.amount_paid }}</td>
+                  <td class="text-center">{{ data.payment_type }}</td>
+                  <td class="text-center">{{ data.trans_date }}</td>
+                  <td class="text-center">
+                    <div class="badge" :class="{
         'badge-warning': data.status == 'PENDING',
         'badge-danger': data.status == 'DECLINED',
         'badge-success': data.status == 'APPROVED',
       }">
-                        {{ data.status }}
-                      </div>
+                      {{ data.status }}
+                    </div>
 
-                    </td>
-                    <td class="text-center">
-                      <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
-                        <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
-                          <span slot="button-content">
-                            <font-awesome-icon icon="th" />
-                          </span>
-                          <a target="_blank"
-                            :href="'/bursary/print/receipt?id=' + data.orderid + '&user_id=' + data.user_id + '&stid=' + data.session_term_id"
-                            tabindex="0" class="dropdown-item" v-if="data.status == 'APPROVED'">
-                            <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
-                            <span>View Reciept</span>
-                          </a>
-                          <button type="button" tabindex="0" class="dropdown-item" @click="updateStatus(data.id);"
-                            v-if="data.status != 'APPROVED'">
-                            <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
-                            Check Status
-                          </button>
+                  </td>
+                  <td class="text-center">
+                    <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
+                      <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
+                        <span slot="button-content">
+                          <font-awesome-icon icon="th" />
+                        </span>
+                        <a target="_blank"
+                          :href="'/bursary/print/receipt?id=' + data.orderid + '&user_id=' + data.user_id + '&stid=' + data.session_term_id"
+                          tabindex="0" class="dropdown-item" v-if="data.status == 'APPROVED'">
+                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                          <span>View Reciept</span>
+                        </a>
+                        <button type="button" tabindex="0" class="dropdown-item" @click="updateStatus(data.id);"
+                          v-if="data.status != 'APPROVED'">
+                          <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
+                          Check Status
+                        </button>
 
 
-                        </b-dropdown>
-                      </div>
-                    </td>
-                  </tr>
-                </thead>
-                <tbody>
-                  <!-- Add your table rows here -->
-                </tbody>
-              </table>
-              <div class="card-footer">
-                <pagination :links="onlineTransactionData.links" v-on:fetchDataFrom="getNextPage($event)"></pagination>
-              </div>
+                      </b-dropdown>
+                    </div>
+                  </td>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Add your table rows here -->
+              </tbody>
+            </table>
+            <div class="card-footer">
+              <pagination :links="onlineTransactionData.links" v-on:fetchDataFrom="getNextPage($event)"></pagination>
             </div>
-              <div v-else class="alert alert-info text-center">
-                <h4>No record found</h4>
-              </div>
-          <!-- </div> -->
+          </div>
+          <div v-else class="alert alert-info text-center">
+            <h4>No record found</h4>
+          </div>
         </div>
 
       </div>

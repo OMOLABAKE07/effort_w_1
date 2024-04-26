@@ -234,31 +234,31 @@
                                                         <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                                                         <b>Invoice</b>
                                                     </button> -->
-                                                    <a :href="`https://edutams.net/bursary/invoice/${$page.tenant.id}/${student.user_id}/${st_active}`"
+                                                    <a :href="`http://mysaas.test/bursary/invoice/${$page.tenant.id}/${student.user_id}/${st_active}`"
                                                         target="_blank" type="button" tabindex="0"
                                                         class="dropdown-item">
                                                         <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                                                         <b>Invoice</b>
                                                     </a>
-                                                    <inertia-link :href="`/bursary/payment/cash/${student.user_id}`"
+                                                    <a :href="`/bursary/payment/cash/${student.user_id}`"
                                                         target="_blank" type="button" tabindex="0"
                                                         class="dropdown-item">
                                                         <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                                                         <b>Update Invoice</b>
-                                                    </inertia-link>
-                                                    <inertia-link :href="`/bursary/wallet`" target="_blank"
+                                                    </a>
+                                                    <a :href="`/bursary/wallet`" target="_blank"
                                                         type="button" tabindex="0" class="dropdown-item">
                                                         <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                                                         <b>Wallet</b>
-                                                    </inertia-link>
+                                                    </a>
 
 
-                                                    <inertia-link :href="`/bursary/generate_invoice/onlineTransaction2/${student.user_id}`"
+                                                    <a :href="`/bursary/generate_invoice/onlineTransaction2/${student.user_id}`"
                                                         target="_blank" type="button" tabindex="0"
                                                         class="dropdown-item">
                                                         <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                                                         <b>Online Transaction</b>
-                                                    </inertia-link>
+                                                    </a>
                                                 </b-dropdown>
                                             </div>
                                         </td>
