@@ -56,7 +56,7 @@
                                             font-weight: 700;
                                             font-size: 21px;
                                         " class="text-success">
-                                        &#8358; {{  revenue_result && revenue_result.today_total }}
+                                        &#8358; {{  revenue_result && Number(revenue_result.today_total).toLocaleString() }}
                                     </div>
                                 </div>
                                 <div class="col-md-12 mb-4 p-4" style="
@@ -74,7 +74,7 @@
                                             font-weight: 700;
                                             font-size: 21px;
                                         " class="text-success">
-                                        &#8358; {{  revenue_result && revenue_result.this_week_total }}
+                                        &#8358; {{  revenue_result && Number(revenue_result.this_week_total).toLocaleString() }}
                                     </div>
                                 </div>
                                 <div class="col-md-12 mb-4 p-4" style="
@@ -92,7 +92,7 @@
                                             font-weight: 700;
                                             font-size: 21px;
                                         " class="text-success">
-                                        &#8358; {{  revenue_result && revenue_result.this_month_total }}
+                                        &#8358; {{  revenue_result && Number(revenue_result.this_month_total).toLocaleString() }}
                                     </div>
                                 </div>
                                 <div class="col-md-12 p-4" style="
@@ -110,7 +110,7 @@
                                             font-weight: 700;
                                             font-size: 21px;
                                         " class="text-success">
-                                        &#8358; {{  revenue_result && revenue_result.this_year_total }}
+                                        &#8358; {{  revenue_result && Number(revenue_result.this_year_total).toLocaleString() }}
                                     </div>
                                 </div>
                             </div>
@@ -118,7 +118,6 @@
                     </div>
 
                     <div class="row mt-3">
-
                         <div class=" col-md-3 d-flex flex-column mb-3">
                             <div style="position:absolute; top:-18px; font-weight: 700;"><i>From:</i></div>
                             <input type="date" class="form-control" v-model="filter.from">
@@ -138,7 +137,7 @@
                             </button>
                         </div>
                     </div>
-                    <div class="mt-5 revenue">
+                    <div class="mt-5 revenue" v-if="Revenue_data.data.length">
                         <table class="table table-sm table-striped table-bordered table-hover table-responsive-sm">
                             <thead>
                                 <tr class="text-center" style="
@@ -203,6 +202,9 @@
                             <pagination :links="Revenue_data.links" v-on:fetchDataFrom="getNextPage($event)">
                             </pagination>
                         </div>
+                    </div>
+                    <div v-else class="alert alert-info text-center">
+                        <h4>No record found</h4>
                     </div>
                 </div>
             </div>
@@ -270,7 +272,7 @@ export default {
             this.fetchRevenueAmount(this.filter, k);
         },
         fetchRevenueAmount(filters = null, url = false) {
-            this.Loading = true;
+            this.loading = true;
             let uri = url ? url : this.$route("bursary.revenue.revenue-amount");
             axios
                 .post(uri, { filters: filters })
@@ -281,12 +283,11 @@ export default {
                     // swal("Error", "Unable to fetch Data ", "error");
                 })
                 .finally(er => {
-                    this.Loading = false;
+                    this.loading = false;
                 });
         },
         revenueSummary() {
             this.revenueDataLoading = true;
-            
             axios
                 .get(this.$route("bursary.generate.revenue_summary"))
                 .then(res => {

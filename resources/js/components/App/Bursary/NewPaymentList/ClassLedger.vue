@@ -253,7 +253,7 @@
                                                     </inertia-link>
 
 
-                                                    <inertia-link :href="`/bursary/generate_invoice/onlineTransaction2${student.user_id}`"
+                                                    <inertia-link :href="`/bursary/generate_invoice/onlineTransaction2/${student.user_id}`"
                                                         target="_blank" type="button" tabindex="0"
                                                         class="dropdown-item">
                                                         <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
