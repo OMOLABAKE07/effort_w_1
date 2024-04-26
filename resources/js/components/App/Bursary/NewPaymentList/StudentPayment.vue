@@ -65,7 +65,8 @@
                         <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
 
                             <div class="col-sm-6 pt-3 ">
-                                <h4>{{ (current && current.users && current.users.fname + ' ' + current.users.lname) }}'s &nbsp;&nbsp;
+                                <h4>{{ (current && current.users && current.users.fname + ' ' + current.users.lname)
+                                    }}'s &nbsp;&nbsp;
                                     Payment
                                     Ledger</h4>
                             </div>
@@ -199,7 +200,7 @@ export default {
             // Calculate cumulative sum up to the current row
             let cumulativeSum = 0;
             for (let i = 0; i <= index; i++) {
-                cumulativeSum += parseFloat(this.class_ledger[i].sched_amount);
+                cumulativeSum += parseFloat(this.class_ledger[i].balance_amount);
             }
             // Return the cumulative sum
             return Number(cumulativeSum).toLocaleString();
