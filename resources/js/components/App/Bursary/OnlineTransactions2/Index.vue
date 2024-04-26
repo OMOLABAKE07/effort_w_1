@@ -94,24 +94,29 @@
             <div class="col-md-12">
               <div class="row mt-3">
 
-                <div class=" col-md-3 d-flex flex-column mb-3">
+                <div class=" col-md-2 d-flex flex-column mb-3">
                   <div style="position:absolute; top:-18px; font-weight: 700;"><i>From:</i></div>
                   <input type="date" class="form-control" v-model="filter.from">
                 </div>
-                <div class=" col-md-3 d-flex flex-column mb-3">
+                <div class=" col-md-2 d-flex flex-column mb-3">
                   <div style="position:absolute; top:-18px; font-weight: 700;"><i>To:</i></div>
                   <input type="date" class="form-control" v-model="filter.to">
                 </div>
                 <div class=" col-md-4 d-flex flex-column mb-3">
-                  <input type="text" class="form-control" placeholder="Name or ID" v-model="filter.search"/>
+                  <input type="text" class="form-control" placeholder="Name or ID" v-model="filter.search" />
+                </div>
+                <div class=" col-md-2 d-flex flex-column mb-3">
+                  <button class="btn btn-sm btn-alternate" style=" cursor: pointer;" @click="clearAll">Clear
+                    Fields</button>
                 </div>
 
 
                 <!-- <div class="col-md-2">
                   <input type="text" class="form-control" placeholder="Name or ID">
                 </div> -->
-                <div class="col-md-2 col-sm-12 btn-large mb-3 d-flex justify-content-center" >
-                  <button class="btn btn-large btn-success" @click="searchAnalytics" style=" font-size: 18px;">
+                <div class="col-md-2 col-sm-12 btn-large mb-3 d-flex justify-content-center">
+                  <button v-if="Selectedfilters" class="btn btn-large btn-success"
+                    @click="searchAnalytics(filter.from, filter.to)" style=" font-size: 18px;">
                     Search
                   </button>
                 </div>
@@ -120,93 +125,102 @@
 
           </div>
 
-          <div class="mt-5 settlement">
+          <div class="mt-2 settlement">
+
+            <div class="alert alert-warning text-center" v-if="!filter.from ||
+        !filter.to
+        ">
+              <i class=""></i>
+              <b>Select the "From" and "To" filters to search your desired transaction.</b>
+            </div>
+
+            <div v-else>
+
+              <table class="table table-lg table-striped table-bordered table-hover table-responsive-sm">
+                <thead>
+                  <tr class="sticky-top bg-white">
+                    <th width="1%">#</th>
+                    <th w class="text-center align-middle">
+                      Transaction ID
+                    </th>
+                    <th w class="text-center align-middle">
+                      Name
+                    </th>
+                    <th w class="text-center align-middle">
+                      Payment Description
+                    </th>
+                    <th w class="text-center align-middle">
+                      Amount
+                    </th>
+                    <th w class="text-center align-middle">
+                      Payment Type
+                    </th>
+                    <th w class="text-center align-middle">
+                      Transaction Date
+                    </th>
+                    <th w class="text-center align-middle">
+                      Status
+                    </th>
+                    <th w class="text-center align-middle">
+                      Action
+                    </th>
 
 
-            <table class="table table-lg table-striped table-bordered table-hover table-responsive-sm">
-              <thead>
-                <tr class="sticky-top bg-white">
-                  <th width="1%">#</th>
-                  <th w class="text-center align-middle">
-                    Transaction ID
-                  </th>
-                  <th w class="text-center align-middle">
-                    Name
-                  </th>
-                  <th w class="text-center align-middle">
-                    Payment Description
-                  </th>
-                  <th w class="text-center align-middle">
-                    Amount
-                  </th>
-                  <th w class="text-center align-middle">
-                    Payment Type
-                  </th>
-                  <th w class="text-center align-middle">
-                    Transaction Date
-                  </th>
-                  <th w class="text-center align-middle">
-                    Status
-                  </th>
-                  <th w class="text-center align-middle">
-                    Action
-                  </th>
-
-
-                </tr>
+                  </tr>
 
 
 
-                <tr v-for="(data, index) in onlineTransactionData.data" :key="index">
-                  <td>{{index + 1}}</td>
-                  <td>{{data.bulk_orderid}} </td>
-                  <td class="text-center">{{data.name}}</td>
-                  <td class="text-center">{{data.description}}</td>
-                  <td class="text-center">{{data.amount_paid}}</td>
-                  <td class="text-center">{{data.payment_type}}</td>
-                  <td class="text-center">{{data.trans_date}}</td>
-                  <td class="text-center">
-                    <div class="badge"
-                      :class="{
-                                'badge-warning': data.status == 'PENDING',
-                                  'badge-danger': data.status == 'DECLINED',
-                                'badge-success': data.status == 'APPROVED',
-                              }"
-                    >
-                      {{data.status}}
-                    </div>
-                    
-                  </td>
-                  <td class="text-center">
-                    <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
-                      <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
-                        <span slot="button-content">
-                          <font-awesome-icon icon="th" />
-                        </span>
-                        <inertia-link type="button" tabindex="0" class="dropdown-item">
-                          <!-- .split(', ')[1] -->
-                          <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
-                          Print Receipt
-                        </inertia-link>
-                        <inertia-link type="button" tabindex="0" class="dropdown-item">
-                          <!-- .split(', ')[1] -->
-                          <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
-                          Check Status
-                        </inertia-link>
+                  <tr v-for="(data, index) in onlineTransactionData.data" :key="index">
+                    <td>{{ index + 1 }}</td>
+                    <td>{{ data.bulk_orderid }} </td>
+                    <td class="text-center">{{ data.name }}</td>
+                    <td class="text-center">{{ data.description }}</td>
+                    <td class="text-center">{{ data.amount_paid }}</td>
+                    <td class="text-center">{{ data.payment_type }}</td>
+                    <td class="text-center">{{ data.trans_date }}</td>
+                    <td class="text-center">
+                      <div class="badge" :class="{
+        'badge-warning': data.status == 'PENDING',
+        'badge-danger': data.status == 'DECLINED',
+        'badge-success': data.status == 'APPROVED',
+      }">
+                        {{ data.status }}
+                      </div>
+
+                    </td>
+                    <td class="text-center">
+                      <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
+                        <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
+                          <span slot="button-content">
+                            <font-awesome-icon icon="th" />
+                          </span>
+                          <inertia-link type="button" tabindex="0" class="dropdown-item">
+                            <!-- .split(', ')[1] -->
+                            <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
+                            Print Receipt
+                          </inertia-link>
+                          <inertia-link type="button" tabindex="0" class="dropdown-item">
+                            <!-- .split(', ')[1] -->
+                            <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
+                            Check Status
+                          </inertia-link>
 
 
-                      </b-dropdown>
-                    </div>
-                  </td>
-                </tr>
-              </thead>
-              <tbody>
-                <!-- Add your table rows here -->
-              </tbody>
-            </table>
-            <div v-if="onlineTransactionData.data != ''" class="card-footer">
-                  <pagination :links="onlineTransactionData.links" v-on:fetchDataFrom="getNextPage($event)"></pagination>
-                </div>
+                        </b-dropdown>
+                      </div>
+                    </td>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Add your table rows here -->
+                </tbody>
+              </table>
+              <div v-if="onlineTransactionData.data != ''" class="card-footer">
+                <pagination :links="onlineTransactionData.links" v-on:fetchDataFrom="getNextPage($event)"></pagination>
+              </div>
+            </div>
+
+
           </div>
 
         </div>
@@ -226,6 +240,8 @@ import Spinner from "vue-spinkit";
 import ColumnExample from './ColumnExample'
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 import Pagination from "@/AppLayouts/Components/Pagination.vue";
+import toastr from "toastr";
+
 
 
 
@@ -268,8 +284,26 @@ export default {
     };
   },
   methods: {
-    searchAnalytics() {
-      this.getAnalytic(this.filter)
+
+    clearFrom() {
+      this.filter.from = '';
+    },
+    clearAll() {
+      this.filter.to = '';
+      this.filter.from = '';
+      this.filter.search = '';
+    },
+
+
+    searchAnalytics(from, to) {
+
+      if (from == "" || to == "") {
+        toastr["warning"]("Kindly select the From and To filters", "Warning");
+        return
+      }
+      else {
+        this.getAnalytic(this.filter)
+      }
     },
     getNextPage(k) {
       this.getAnalytic(this.filter, k);
@@ -277,15 +311,15 @@ export default {
     getAnalytic(filters = null, url = false) {
       // this.loading = true;
       let uri = url ? url : this.$route("bursary.online_transactions2.index")
-      this.loading = true; 
+      this.loading = true;
       axios
-        .post(uri, {filters: filters})
+        .post(uri, { filters: filters })
         .then((res) => {
-         this.onlineTransactionData = res.data;
-         console.log(this.onlineTransactionData);
+          this.onlineTransactionData = res.data;
+          console.log(this.onlineTransactionData);
         })
         .catch((err) => {
-          
+
         })
         .finally(() => {
           this.loading = false;
@@ -293,7 +327,16 @@ export default {
     },
   },
 
-  mounted() { 
+  computed: {
+    Selectedfilters() {
+      return (
+        this.filter.from ||
+        this.filter.to
+      );
+    },
+  },
+
+  mounted() {
     this.getAnalytic()
   },
 };

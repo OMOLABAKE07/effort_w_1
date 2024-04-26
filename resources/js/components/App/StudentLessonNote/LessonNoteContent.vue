@@ -85,6 +85,7 @@
                                                                             <div class="d-flex">
                                                                                 <button
                                                                                     class="btn btn-alternate text-white p-0 mr-1"
+                                                                                    @click="showLessonModal()"
                                                                                     style="font-size: 10px; color: black;">
                                                                                     <!-- <img src="/images/quiz_icon.png" style="width: 13px;" alt=""> -->
                                                                                     <span>View Note
@@ -97,7 +98,7 @@
                                                                                 <template>
 
                                                                                     <inertia-link
-                                                                                        :href="`/digital_class/student_lesson_note/student_assessment/`"
+                                                                                        :href="`/student_lesson_note/student_assessment/`"
                                                                                         style="text-decoration: none;">
                                                                                         <button
                                                                                             class="btn btn-primary form-control p-0"
@@ -195,7 +196,8 @@
                                                                             <div class="d-flex">
                                                                                 <button
                                                                                     class="btn btn-alternate text-white p-0 mr-1"
-                                                                                    style="font-size: 10px; color: black;">
+                                                                                    @click="showLessonModal()" style=" font-size: 10px; color:
+                                                                                    black;">
                                                                                     <!-- <img src="/images/quiz_icon.png" style="width: 13px;" alt=""> -->
                                                                                     <span>View Note
                                                                                         <!-- <span
@@ -207,7 +209,7 @@
                                                                                 <template>
 
                                                                                     <inertia-link
-                                                                                        :href="`/digital_class/student_lesson_note/student_assessment/`"
+                                                                                        :href="`/student_lesson_note/student_assessment/`"
                                                                                         style="text-decoration: none;">
                                                                                         <button
                                                                                             class="btn btn-primary form-control p-0"
@@ -301,7 +303,7 @@
                             </div>
                             <div class="d-flex justify-content-end">
                                 <button class="btn" style="font-size: 15px; color: white;">
-                                    <inertia-link :href="`/digital_class/student_lesson_note/student_assessment/`">
+                                    <inertia-link :href="`/student_lesson_note/student_assessment/`">
                                         <span class="btn btn-primary mr-2" style="font-weight: 800;">Take
                                             Assessment</span>
                                     </inertia-link>
@@ -367,7 +369,7 @@
                     <div class="popup">
                         <div class="alert show " role="alert" id="alert">
                             <div class=" mt-4">
-                                <i class="fa fa-times-circle-o" aria-hidden="true"></i>
+                                <i class="fa fa-times-circle-o" aria-hidden="true" @click="dismiss"></i>
                                 <div class="px-md-5 pt-md-3">
                                     <h3 class="text-center" style="font-size: 25px; font-weight: 800;">Learning Outcome:
                                     </h3>
@@ -388,8 +390,7 @@
                                         <p>Let's get started</p>
                                     </div>
                                     <div class="text-center">
-                                        <inertia-link
-                                            :href="'/digital_class/student_lesson_note/lesson_content/' + schemeOfWorkId"
+                                        <inertia-link :href="'/student_lesson_note/lesson_content/' + schemeOfWorkId"
                                             class="btn btn-success text-white">Let's Get Started
                                             Now</inertia-link>
 
@@ -642,10 +643,29 @@ export default {
     },
     methods: {
 
+        dismiss() {
+            this.showPopup = false;
+            this.showModal = false
+        },
+
         closeMe(param) {
             this.$bvModal.hide(param);
         },
 
+        showLessonModal(schemeOfWorkId, topicIndex, subIndex) {
+            // Store the learning_objective of the selected subtopic
+
+            // this.selectedLearningObjective = this.uniqueWeeks[this.activeIndex].subtopics[topicIndex].subtopics[subIndex].learning_objective;
+            // this.subIndexs = subIndex + 1;
+            // Set the scheme_of_work_id to be used in the link
+
+            // this.schemeOfWorkId = schemeOfWorkId;
+
+
+            // Show the modal
+            this.showModal = true;
+            this.activeLessonIndex = subIndex;
+        },
 
         toggleContent() {
             const content = document.querySelector(".mobile-dropdown-content");

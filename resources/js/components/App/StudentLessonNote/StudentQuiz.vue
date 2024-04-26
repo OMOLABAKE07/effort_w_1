@@ -280,12 +280,13 @@
                                                             </div>
                                                             <div class="mt-2" style="flex-shrink: 0;">
                                                                 <span class="btn btn-alternate text-white mr-1"
+                                                                    @click="showLessonModal()"
                                                                     style="font-size: 11px; color: black; padding: 4px;">
                                                                     <span>View Note </span>
                                                                 </span>
                                                                 <span class="btn btn-primary" style="padding: 2px;">
                                                                     <inertia-link
-                                                                        :href="'/digital_class/student_lesson_note/student_assessment/'"
+                                                                        :href="'/student_lesson_note/student_assessment/'"
                                                                         style="text-decoration: none;">
                                                                         <span
                                                                             style="font-size: 11px; color: black;">Take
@@ -340,12 +341,13 @@
                                                             </div>
                                                             <div class="mt-2" style="flex-shrink: 0;">
                                                                 <span class="btn btn-alternate text-white mr-1"
+                                                                    @click="showLessonModal()"
                                                                     style="font-size: 11px; color: black; padding: 4px;">
                                                                     <span>View Note </span>
                                                                 </span>
                                                                 <span class="btn btn-primary" style="padding: 2px;">
                                                                     <inertia-link
-                                                                        :href="'/digital_class/student_lesson_note/student_assessment/'"
+                                                                        :href="'/student_lesson_note/student_assessment/'"
                                                                         style="text-decoration: none;">
                                                                         <span
                                                                             style="font-size: 11px; color: black;">Take
@@ -396,8 +398,7 @@
                                             <p>Let's get started</p>
                                         </div>
                                         <div class="text-center">
-                                            <inertia-link
-                                                :href="'/digital_class/student_lesson_note/lesson_content/' + schemeOfWorkId"
+                                            <inertia-link :href="'/student_lesson_note/lesson_note_content/'"
                                                 @click="handleInertiaLink" class="btn btn-success text-white">Let's Get
                                                 Started
                                                 Now</inertia-link>
@@ -588,10 +589,12 @@ export default {
         },
         showLessonModal(schemeOfWorkId, topicIndex, subIndex) {
             // Store the learning_objective of the selected subtopic
-            this.selectedLearningObjective = this.uniqueWeeks[this.activeIndex].subtopics[topicIndex].subtopics[subIndex].learning_objective;
-            this.subIndexs = subIndex + 1;
+
+            // this.selectedLearningObjective = this.uniqueWeeks[this.activeIndex].subtopics[topicIndex].subtopics[subIndex].learning_objective;
+            // this.subIndexs = subIndex + 1;
             // Set the scheme_of_work_id to be used in the link
-            this.schemeOfWorkId = schemeOfWorkId;
+
+            // this.schemeOfWorkId = schemeOfWorkId;
 
 
             // Show the modal
@@ -645,14 +648,16 @@ export default {
         },
         endExam() {
             // this.saveTime()
-            var formData = new Form({
-                id: this.quiz.id,
-            })
+            this.$inertia.visit("/student_lesson_note/end_exam");
+
+            // var formData = new Form({
+            //     id: this.quiz.id,
+            // })
             formData.post('/lesson_note/end_exam')
                 .then((res) => {
                     toastr["success"]("Success", "Success");
                     eventBus.$emit('exam-ended', res.data);
-                    this.$inertia.visit("/lesson_note/end_exam");
+                    // this.$inertia.visit("/lesson_note/end_exam");
                 })
                 .catch((err) => {
                     // this.$swal("Error", "Errorrrrr", "error");
