@@ -162,7 +162,7 @@
                     </div>
                     <div class="card-body">
                         <vue-easy-print tableShow ref="easyPrint">
-                            <div role="alert" aria-live="polite" aria-atomic="true" class="alert alert-info">
+                            <div v-if="paymentList.length > 0" role="alert" aria-live="polite" aria-atomic="true" class="print-alert alert alert-info">
                                 <div class="col-sm-12">
                                     <div class="text-center bg-body-light py-2 mb-2">
                                         <div class="dt-buttons">
@@ -181,7 +181,8 @@
                                 </div>
                             </div>
 
-                            <table class="table table-sm table-striped table-bordered table-hover table-responsive-sm">
+                            <table v-if="paymentList.length > 0"
+                                class="table table-sm table-striped table-bordered table-hover table-responsive-sm">
                                 <thead>
                                     <th>#</th>
                                     <th width="7%">Student Image</th>
@@ -205,7 +206,7 @@
                                                 </a>
                                             </div>
                                         </td>
-                                        <td> {{ student.users.fname }} {{ student.users.lname }} {{ student.users.mname
+                                        <td> {{ student.users.lname }} {{ student.users.fname }}  {{ student.users.mname
                                             }}
                                             <br> <b class="text-muted">{{ student.users.user_id }}</b>
                                         </td>
@@ -233,7 +234,7 @@
                                                         <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                                                         <b>Invoice</b>
                                                     </button> -->
-                                                    <a :href="`http://tams.test/bursary/invoice/${$page.tenant.id}/${student.user_id}/${st_active}`"
+                                                    <a :href="`https://edutams.net/bursary/invoice/${$page.tenant.id}/${student.user_id}/${st_active}`"
                                                         target="_blank" type="button" tabindex="0"
                                                         class="dropdown-item">
                                                         <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
@@ -264,6 +265,9 @@
                                     </tr>
                                 </tbody>
                             </table>
+                            <div v-else class="alert alert-info text-center">
+                                <h4>No record found</h4>
+                            </div>
                         </vue-easy-print>
 
                     </div>
@@ -341,7 +345,7 @@ export default {
             pagination: {},
             classDescName: "",
             getClassesLoading: false,
-            paymentList: [],
+            paymentList: {},
             loading: false,
             classAnalytics: '',
             sesterm: {},
@@ -513,6 +517,13 @@ export default {
         printDemo() {
             this.$refs.easyPrint.print();
         },
+        printDemo() {
+            const btn = document.querySelectorAll('.print-alert');
+            btn.forEach((btn) => {
+                btn.style.display = 'none';
+            });
+            this.$refs.easyPrint.print();
+        },
         generateExcel() {
             this.showPrintExcelLoading = true;
             let uri = '/bursary/get/payment-list/excel';
@@ -626,6 +637,10 @@ export default {
 }
 
 .widget-numbers {
+    font-weight: 300 !important;
+    font-size: 1.5rem !important;
+}
+.widget-numbers2 {
     font-weight: 300 !important;
     font-size: 1.5rem !important;
 }
