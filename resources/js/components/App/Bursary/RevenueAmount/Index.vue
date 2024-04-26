@@ -55,7 +55,7 @@
                                             font-weight: 700;
                                             font-size: 21px;
                                         " class="text-success">
-                                        N 600, 000
+                                        N {{  revenue_result && revenue_result.total_day }}
                                     </div>
                                 </div>
                                 <div class="col-md-12 mb-4 p-4" style="
@@ -73,7 +73,7 @@
                                             font-weight: 700;
                                             font-size: 21px;
                                         " class="text-success">
-                                        N 600, 000
+                                        N {{  revenue_result && revenue_result.this_week_total }}
                                     </div>
                                 </div>
                                 <div class="col-md-12 mb-4 p-4" style="
@@ -91,7 +91,7 @@
                                             font-weight: 700;
                                             font-size: 21px;
                                         " class="text-success">
-                                        N 600, 000
+                                        N {{  revenue_result && revenue_result.this_month_total }}
                                     </div>
                                 </div>
                                 <div class="col-md-12 p-4" style="
@@ -109,7 +109,7 @@
                                             font-weight: 700;
                                             font-size: 21px;
                                         " class="text-success">
-                                        N 600, 000
+                                        N {{  revenue_result && revenue_result.this_year_total }}
                                     </div>
                                 </div>
                             </div>
@@ -248,6 +248,7 @@ export default {
                 search: ''
             },
             Revenue_data: {},
+            revenue_result:{}
         };
     },
     methods: {
@@ -263,7 +264,8 @@ export default {
             axios
                 .post(uri, { filters: filters })
                 .then(res => {
-                    this.Revenue_data = res.data;
+                    this.Revenue_data = res.data.revenue_amount;
+                    this.revenue_result = res.data.summary
 
                 })
                 .catch(err => {

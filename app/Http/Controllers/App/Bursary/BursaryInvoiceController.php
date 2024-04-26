@@ -277,21 +277,32 @@ class BursaryInvoiceController extends Controller
             )
             ->where('bsc.sub_school_id', $subschid)->distinct()
             ->groupBy('bur.id', 'bpt.amount_paid', 'bpn.name', 'bpn.rev_code')
-            ->orderBy('bsc.id');
+            ->orderBy('bpn.rev_code');
 
-            if($request->has('filters')) {
-                if(!is_null($from_date) && !is_null($to_date)) {
-                    $revenue_amount->whereBetween('bpt.trans_date', [$from_date, $to_date]);
-                }
-    
-                if(!is_null($search)) {
-                    $revenue_amount->where('bpn.name', 'LIKE', "%{$search}%")
-                                                ->orWhere('bpn.rev_code', 'LIKE', "%{$search}%");
-                }
+        if ($request->has('filters')) {
+            if (!is_null($from_date) && !is_null($to_date)) {
+                $revenue_amount->whereBetween('bpt.trans_date', [$from_date, $to_date]);
             }
-           
+
+            if (!is_null($search)) {
+                $revenue_amount->where('bpn.name', 'LIKE', "%{$search}%")
+                    ->orWhere('bpn.rev_code', 'LIKE', "%{$search}%");
+            }
+        }
+
+        $result = BursaryPaymentTransaction::select(
+                DB::raw('SUM(CASE WHEN DATE(trans_date) = CURDATE() THEN amount_paid ELSE 0 END) AS today_total'),
+                DB::raw('SUM(CASE WHEN YEARWEEK(trans_date) = YEARWEEK(NOW()) THEN amount_paid ELSE 0 END) AS this_week_total'),
+                DB::raw('SUM(CASE WHEN YEAR(trans_date) = YEAR(NOW()) AND MONTH(trans_date) = MONTH(NOW()) THEN amount_paid ELSE 0 END) AS this_month_total'),
+                DB::raw('SUM(CASE WHEN YEAR(trans_date) = YEAR(NOW()) THEN amount_paid ELSE 0 END) AS this_year_total')
+            )
+            ->where('status', "APPROVED")->first();
 
 
-            return $revenue_amount->paginate(10);
+            return [
+                'revenue_amount' => $revenue_amount->paginate(10),
+                'summary' => $result
+            ];
+
     }
 }
