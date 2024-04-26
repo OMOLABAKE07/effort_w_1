@@ -264,9 +264,22 @@ export default {
             axios
                 .post(uri, { filters: filters })
                 .then(res => {
-                    this.Revenue_data = res.data.revenue_amount;
-                    this.revenue_result = res.data.summary
-
+                    this.Revenue_data = res.data;
+                })
+                .catch(err => {
+                    // swal("Error", "Unable to fetch Data ", "error");
+                })
+                .finally(er => {
+                    this.Loading = false;
+                });
+        },
+        revenueSummary() {
+            this.Loading = true;
+            
+            axios
+                .get(this.$route("bursary.generate.revenue_summary"))
+                .then(res => {
+                    this.revenue_result = res.data;
                 })
                 .catch(err => {
                     // swal("Error", "Unable to fetch Data ", "error");
@@ -281,6 +294,7 @@ export default {
 
     mounted: function () {
         this.fetchRevenueAmount();
+        this.revenueSummary()
     },
 };
 </script>

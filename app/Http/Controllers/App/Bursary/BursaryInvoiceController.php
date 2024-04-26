@@ -289,20 +289,20 @@ class BursaryInvoiceController extends Controller
                     ->orWhere('bpn.rev_code', 'LIKE', "%{$search}%");
             }
         }
+        return $revenue_amount->paginate(10);
 
+    }
+
+    public function revenue_summary()
+    {
         $result = BursaryPaymentTransaction::select(
-                DB::raw('SUM(CASE WHEN DATE(trans_date) = CURDATE() THEN amount_paid ELSE 0 END) AS today_total'),
-                DB::raw('SUM(CASE WHEN YEARWEEK(trans_date) = YEARWEEK(NOW()) THEN amount_paid ELSE 0 END) AS this_week_total'),
-                DB::raw('SUM(CASE WHEN YEAR(trans_date) = YEAR(NOW()) AND MONTH(trans_date) = MONTH(NOW()) THEN amount_paid ELSE 0 END) AS this_month_total'),
-                DB::raw('SUM(CASE WHEN YEAR(trans_date) = YEAR(NOW()) THEN amount_paid ELSE 0 END) AS this_year_total')
-            )
-            ->where('status', "APPROVED")->first();
+            DB::raw('SUM(CASE WHEN DATE(trans_date) = CURDATE() THEN amount_paid ELSE 0 END) AS today_total'),
+            DB::raw('SUM(CASE WHEN YEARWEEK(trans_date) = YEARWEEK(NOW()) THEN amount_paid ELSE 0 END) AS this_week_total'),
+            DB::raw('SUM(CASE WHEN YEAR(trans_date) = YEAR(NOW()) AND MONTH(trans_date) = MONTH(NOW()) THEN amount_paid ELSE 0 END) AS this_month_total'),
+            DB::raw('SUM(CASE WHEN YEAR(trans_date) = YEAR(NOW()) THEN amount_paid ELSE 0 END) AS this_year_total')
+        )
+        ->where('status', "APPROVED")->first();
 
-
-            return [
-                'revenue_amount' => $revenue_amount->paginate(10),
-                'summary' => $result
-            ];
-
+        return $result;
     }
 }
