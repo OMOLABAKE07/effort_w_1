@@ -56,6 +56,8 @@ class BursaryInvoiceController extends Controller
                 'sub_sch.sub_sch_phone',
                 'sub_sch.image as school_image',
                 'sub_sch.sub_sch_address',
+                'sub_sch.sub_sch_email',
+                'sub_sch.sub_sch_phone',
                 'sr.session_term_id',
                 'sr.user_id'
             )
