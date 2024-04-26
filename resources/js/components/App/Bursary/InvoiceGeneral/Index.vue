@@ -43,7 +43,9 @@
                 <h4>
                   {{ student.lname }} {{ student.fname }} {{ student.mname }}
                 </h4>
-                <h4>Class: {{ student.class_name }} {{ student.arm_name }}</h4>
+                <h4>
+                  <b>Class:</b> {{ student.class_name }} {{ student.arm_name }}
+                </h4>
               </div>
 
               <div class="col-md-2"></div>
