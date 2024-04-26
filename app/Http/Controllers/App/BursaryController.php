@@ -157,6 +157,8 @@ class BursaryController extends Controller
 
     public function newClassPayment(Request $request)
     {
+        // tenancy()->initialize($tenant_id);
+        // return $tenant_id;
         $classDescID = $request->filters['classDescId'];
         $progId = $request->filters['progId'];
         $searchData = $request->input('filters.searchData');
