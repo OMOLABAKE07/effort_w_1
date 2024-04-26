@@ -531,10 +531,7 @@ class DashboardController extends Controller
         $user = Auth::user();
 
         return $sess_term;
-                                
-                                
         // return response()->json(['active_term' => $sess_term, 'user'=> $user]);
-
 
     }
         

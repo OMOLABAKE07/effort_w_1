@@ -199,6 +199,33 @@ class BursaryController extends Controller
         return $student;
     }
 
+    public function fetchModalData(Request $request){
+        // dd($request->all());
+        $user_id = $request->user_id;
+        $subschid = Cookie::get('current_sub_school');
+        $burActiveSesTerm = getActiveBursarySesTerm($subschid);
+        $sesterm = getAllSesTerm($subschid);
+
+        $class_ledger = DB::table('bursary_invoices as bur')
+            ->join('bursary_schedules as bsc', 'bur.bursary_schedule_id', 'bsc.id')
+            ->join('bursary_payment_names as bpn', 'bsc.bursary_payment_name_id', 'bpn.id')
+            ->join('session_terms as sest', 'sest.id', "bur.session_term_id")
+            ->join('sessions as sess', 'sess.id', 'sest.session_id')
+            ->join('terms', 'terms.id', 'sest.term_id')
+            ->select('bpn.name as payment_item', 
+                'bur.schedule_amount as sched_amount', 
+                'bur.paid_amount as amount_paid', 
+                'bur.balance as balance_amount',
+                'sess.sesname as session_name', 
+                'terms.term_name as term_name',
+                'bur.session_term_id'
+            )
+            ->where('bur.user_id', $user_id)
+            ->where('bsc.sub_school_id', $subschid )
+            ->get();
+
+            return $class_ledger;
+    }
     public function fetchAnalytics(Request $request)
     {
         $ses_term = $request->filters['sessionTermID'];
@@ -386,4 +413,31 @@ class BursaryController extends Controller
 
         return $data;
     }
+
+    public function onlineTransactionAnalytics(Request $request)
+    {
+        $from_date = $request->input('filters.from');
+        $to_date = $request->input('filters.to');
+        $search = $request->input('filters.search');
+
+        $onlineTransactionAnalytics = DB::table('bursary_payment_transactions as bpt')
+        ->join('bursary_schedules as bs', 'bpt.bursary_schedule_id', '=', 'bs.id')
+        ->join('bursary_payment_names as bpn', 'bs.bursary_payment_name_id', '=', 'bpn.name')
+        ->select('bpt.bulk_orderid','bpn.name','bpt.description', 'bpt.amount_paid','bpt.payment_type', 'bpt.trans_date','bpt.status', 'bpt.id', 'bpt.session_term_id', 'bpt.user_id', 'bpt.orderid')
+        ->where('bpt.payment_type', 'CARD');
+
+        if($request->has('filters')) {
+            if(!is_null($from_date) && !is_null($to_date)) {
+                $onlineTransactionAnalytics->whereBetween('bpt.trans_date', [$from_date, $to_date]);
+            }
+
+            if(!is_null($search)) {
+                $onlineTransactionAnalytics->where('bpn.name', 'LIKE', "%{$search}%")
+                                            ->orWhere('bpt.bulk_orderid', 'LIKE', "%{$search}%");
+            }
+        }
+
+        return $onlineTransactionAnalytics->paginate(40);
+    }
 }
+
