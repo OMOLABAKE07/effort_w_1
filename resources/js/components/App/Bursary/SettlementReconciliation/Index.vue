@@ -39,7 +39,9 @@
             <div class="col-md-3">
               <div class="row text-center pl-5 pr-5">
                 <div class="col-md-12 mb-3" style="font-weight: 800">
-                  <h4><b>Settlement Reconciliation</b></h4>
+                  <span style="font-size: 15px;">Settlement</span>
+                  <span style="font-size: 15px;">Reconciliation</span>
+                  <!-- <p style="font-size: 15px;"><b>Settlement Reconciliation</b></p> -->
                 </div>
 
                 <div class="col-md-12 mb-4 p-3" style="

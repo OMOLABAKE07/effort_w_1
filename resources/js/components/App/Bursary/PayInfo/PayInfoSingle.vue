@@ -333,9 +333,9 @@ export default {
       // const checkedData = this.optionalSchedule.filter(sche => sche.checked);
       // console.log(sche, 222);
 
-     
 
-      axios.post(this.$route("bursary.remove-invoice", { schedule_Id:sche.id, session_Id:sche.session_term_id }))
+
+      axios.post(this.$route("bursary.remove-invoice", { schedule_Id: sche.id, session_Id: sche.session_term_id }))
         .then(response => {
           console.log('Data updated successfully');
         })

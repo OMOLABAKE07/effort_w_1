@@ -156,6 +156,7 @@
                             </thead>
                             <tbody>
                                 <tr class="text-center" v-for="(revenue, index) in Revenue_data.data" :key="revenue.id">
+
                                     <td style=" line-height: 20px; color: rgba(0, 0, 0, 0.53); font-weight: 600;
                                             font-size: 12px;
                                         ">
@@ -184,16 +185,13 @@
                                                 <span slot="button-content">
                                                     <font-awesome-icon icon="th" />
                                                 </span>
-                                                <inertia-link type="button" tabindex="0" class="dropdown-item">
+                                                <inertia-link type="button" tabindex="0" class="dropdown-item"
+                                                    @click="$bvModal.show('revenue_list');">
                                                     <!-- .split(', ')[1] -->
                                                     <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
-                                                    Print Receipt
+                                                    View Transactions
                                                 </inertia-link>
-                                                <inertia-link type="button" tabindex="0" class="dropdown-item">
-                                                    <!-- .split(', ')[1] -->
-                                                    <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
-                                                    Check Status
-                                                </inertia-link>
+
                                             </b-dropdown>
                                         </div>
                                     </td>
@@ -209,9 +207,14 @@
                 </div>
             </div>
         </div>
-    </div>
-</template>
 
+        <b-modal size="lg" id="revenue_list" hide-footer>
+            <Revenue :my_modal="this.$bvModal" />
+
+        </b-modal>
+    </div>
+
+</template>
 <script>
 import Main from "@/AppLayouts/Wrappers/baseLayout";
 import PageTitle from "@/AppLayouts/Components/PageTitle";
@@ -220,6 +223,8 @@ import Spinner from "vue-spinkit";
 import Pagination from "@/AppLayouts/Components/Pagination.vue";
 import RevenueRatio from "./RevenueRatio";
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
+import RevenueList from "./revenue";
+
 
 export default {
     name: "Revenue Ratio",
@@ -231,6 +236,8 @@ export default {
         Pagination,
         RevenueRatio,
         "font-awesome-icon": FontAwesomeIcon,
+        "Revenue": RevenueList,
+
     },
     layout: (h, page) => h(Main, [page]),
     data() {
