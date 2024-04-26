@@ -30,34 +30,34 @@
                   <div class="input-group-prepend">
                     <span class="input-group-text">Duration</span>
                   </div>
-                  <select class="form-control custom-select">
-
-                    <option value="">This Week</option>
-                    <option value="">This Month</option>
-
+                  <select class="form-control custom-select"
+                     v-model="duration"
+                     @change="fetchTransactionsChartData"
+                     >
+                    <option value="week">This Week</option>
+                    <option value="month">This Month</option>
                   </select>
                 </div>
               </div>
 
               <b-card title="Online Transactions" class="main-card  shadow-md mb-2">
 
-                <ColumnExample />
+                <ColumnExample v-if="transactionsChart != ''" :chartData="transactionsChart" :key="transactionsChart" />
               </b-card>
             </div>
 
             <div class="col-md-3 ">
               <div class="row text-center pl-5 pr-5">
                 <div class="col-md-12 mb-3" style="font-weight:800;">
-
                   <h4><b>Transaction Values</b></h4>
                 </div>
-
+                <VueElementLoading :active="transactionValueLoading" spinner="line-scale" color="var(--primary)" />
                 <div class=" col-md-12 mb-4  p-3" style="border: 2px solid #d9d9d9; 
                   border-radius:7px; 
                   box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);">
                   <div style="font-weight: 700; font-size: 12px;"><i>Today:</i></div>
                   <div style="font-weight: 700; font-size: 21px;" class="text-success">
-                    N 600, 000
+                    N {{  Number(transactionValueData.today_total).toLocaleString() }}
                   </div>
                 </div>
                 <div class=" col-md-12 mb-4 p-4" style="border: 2px solid #d9d9d9; 
@@ -65,7 +65,7 @@
                   box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);">
                   <div style="font-weight: 700; font-size: 12px;"><i>This Week:</i></div>
                   <div style="font-weight: 700; font-size: 21px;" class="text-success">
-                    N 500, 000
+                    N {{ Number(transactionValueData.this_week_total).toLocaleString()}}
                   </div>
                 </div>
                 <div class=" col-md-12 mb-4 p-4" style="border: 2px solid #d9d9d9; 
@@ -73,7 +73,7 @@
                   box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);">
                   <div style="font-weight: 700; font-size: 12px;"><i>This Month:</i></div>
                   <div style="font-weight: 700; font-size: 21px;" class="text-success">
-                    N 600, 000
+                    N {{Number(transactionValueData.this_month_total).toLocaleString()}}
                   </div>
                 </div>
                 <div class="col-md-12 p-4" style="border: 2px solid #d9d9d9; 
@@ -81,7 +81,7 @@
                   box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);">
                   <div style="font-weight: 700; font-size: 12px;"><i>This Year:</i></div>
                   <div style="font-weight: 700; font-size: 21px;" class="text-success">
-                    N 600, 000
+                    N {{ Number(transactionValueData.this_year_total).toLocaleString()}}
                   </div>
                 </div>
               </div>
@@ -96,23 +96,22 @@
 
                 <div class=" col-md-3 d-flex flex-column mb-3">
                   <div style="position:absolute; top:-18px; font-weight: 700;"><i>From:</i></div>
-                  <input type="date" class="form-control">
+                  <input type="date" class="form-control" v-model="filter.from">
                 </div>
                 <div class=" col-md-3 d-flex flex-column mb-3">
                   <div style="position:absolute; top:-18px; font-weight: 700;"><i>To:</i></div>
-                  <input type="date" class="form-control">
+                  <input type="date" class="form-control" v-model="filter.to">
                 </div>
                 <div class=" col-md-4 d-flex flex-column mb-3">
-                  <input type="text" class="form-control" placeholder="Name or ID" />
-
+                  <input type="text" class="form-control" placeholder="Name or ID" v-model="filter.search" />
                 </div>
 
 
                 <!-- <div class="col-md-2">
                   <input type="text" class="form-control" placeholder="Name or ID">
                 </div> -->
-                <div class="col-md-2 col-sm-12 btn-large mb-3 d-flex justify-content-center ">
-                  <button class="btn btn-large btn-success " style=" font-size: 18px;">
+                <div class="col-md-2 col-sm-12 btn-large mb-3 d-flex justify-content-center">
+                  <button class="btn btn-large btn-success" @click="searchAnalytics" style=" font-size: 18px;">
                     Search
                   </button>
                 </div>
@@ -121,9 +120,7 @@
 
           </div>
 
-          <div class="mt-5 settlement">
-
-
+          <div class="mt-5 settlement" v-if="onlineTransactionData.data != ''">
             <table class="table table-lg table-striped table-bordered table-hover table-responsive-sm">
               <thead>
                 <tr class="sticky-top bg-white">
@@ -141,7 +138,7 @@
                     Amount
                   </th>
                   <th w class="text-center align-middle">
-                    Contact Info
+                    Payment Type
                   </th>
                   <th w class="text-center align-middle">
                     Transaction Date
@@ -158,18 +155,23 @@
 
 
 
-                <tr>
-                  <td>1</td>
-                  <td>6YHU872BBN </td>
-                  <td class="text-center">50000</td>
-                  <td class="text-center">50000</td>
-                  <td class="text-center">50000</td>
-                  <td class="text-center">50000</td>
-                  <td class="text-center">50000</td>
+                <tr v-for="(data, index) in onlineTransactionData.data" :key="index">
+                  <td>{{ index + 1 }}</td>
+                  <td>{{ data.bulk_orderid }} </td>
+                  <td class="text-center">{{ data.name }}</td>
+                  <td class="text-center">{{ data.description }}</td>
+                  <td class="text-center">{{ data.amount_paid }}</td>
+                  <td class="text-center">{{ data.payment_type }}</td>
+                  <td class="text-center">{{ data.trans_date }}</td>
                   <td class="text-center">
-                    <div class="mb-2 mr-2 badge badge-pill badge-success">
-                      Active
+                    <div class="badge" :class="{
+                      'badge-warning': data.status == 'PENDING',
+                      'badge-danger': data.status == 'DECLINED',
+                      'badge-success': data.status == 'APPROVED',
+                    }">
+                      {{ data.status }}
                     </div>
+
                   </td>
                   <td class="text-center">
                     <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
@@ -177,123 +179,17 @@
                         <span slot="button-content">
                           <font-awesome-icon icon="th" />
                         </span>
-                        <inertia-link type="button" tabindex="0" class="dropdown-item">
-                          <!-- .split(', ')[1] -->
-                          <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
-                          Print Receipt
-                        </inertia-link>
-                        <inertia-link type="button" tabindex="0" class="dropdown-item">
-                          <!-- .split(', ')[1] -->
-                          <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
-                          Check Status
-                        </inertia-link>
-
-
-                      </b-dropdown>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <td>2</td>
-                  <td>IJNB279JHS</td>
-                  <td class="text-center">50000</td>
-                  <td class="text-center">50000</td>
-                  <td class="text-center">50000</td>
-                  <td class="text-center">50000</td>
-                  <td class="text-center">50000</td>
-                  <td class="text-center">
-                    <div class="mb-2 mr-2 badge badge-pill badge-success">
-                      Active
-                    </div>
-                  </td>
-                  <td class="text-center">
-                    <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
-                      <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
-                        <span slot="button-content">
-                          <font-awesome-icon icon="th" />
-                        </span>
-                        <inertia-link type="button" tabindex="0" class="dropdown-item">
-                          <!-- .split(', ')[1] -->
-                          <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
-                          Print Receipt
-                        </inertia-link>
-                        <inertia-link type="button" tabindex="0" class="dropdown-item">
-                          <!-- .split(', ')[1] -->
+                        <a target="_blank"
+                          :href="'/bursary/print/receipt?id=' + data.orderid + '&user_id=' + data.user_id + '&stid=' + data.session_term_id"
+                          tabindex="0" class="dropdown-item" v-if="data.status == 'APPROVED'">
+                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                          <span>View Reciept</span>
+                        </a>
+                        <button type="button" tabindex="0" class="dropdown-item" @click="updateStatus(data.id);"
+                          v-if="data.status != 'APPROVED'">
                           <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
                           Check Status
-                        </inertia-link>
-
-
-                      </b-dropdown>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <td>3</td>
-                  <td>GHAL4678JAG</td>
-                  <td class="text-center">50000</td>
-                  <td class="text-center">50000</td>
-                  <td class="text-center">50000</td>
-                  <td class="text-center">50000</td>
-                  <td class="text-center">
-                    50000
-                  </td>
-                  <td class="text-center">
-                    <div class="mb-2 mr-2 badge badge-pill badge-danger">
-                      Inactive
-                    </div>
-                  </td>
-                  <td class="text-center">
-                    <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
-                      <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
-                        <span slot="button-content">
-                          <font-awesome-icon icon="th" />
-                        </span>
-                        <inertia-link type="button" tabindex="0" class="dropdown-item">
-                          <!-- .split(', ')[1] -->
-                          <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
-                          Print Receipt
-                        </inertia-link>
-                        <inertia-link type="button" tabindex="0" class="dropdown-item">
-                          <!-- .split(', ')[1] -->
-                          <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
-                          Check Status
-                        </inertia-link>
-
-
-                      </b-dropdown>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <td>4</td>
-                  <td>T33EHW66B8</td>
-                  <td class="text-center">50000</td>
-                  <td class="text-center">50000</td>
-                  <td class="text-center">50000</td>
-                  <td class="text-center">50000</td>
-                  <td class="text-center">50000</td>
-                  <td class="text-center">
-                    <div class="mb-2 mr-2 badge badge-pill badge-success">
-                      Active
-                    </div>
-                  </td>
-                  <td class="text-center">
-                    <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
-                      <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
-                        <span slot="button-content">
-                          <font-awesome-icon icon="th" />
-                        </span>
-                        <inertia-link type="button" tabindex="0" class="dropdown-item">
-                          <!-- .split(', ')[1] -->
-                          <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
-                          Print Receipt
-                        </inertia-link>
-                        <inertia-link type="button" tabindex="0" class="dropdown-item">
-                          <!-- .split(', ')[1] -->
-                          <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
-                          Check Status
-                        </inertia-link>
+                        </button>
 
 
                       </b-dropdown>
@@ -305,8 +201,15 @@
                 <!-- Add your table rows here -->
               </tbody>
             </table>
+            <div class="card-footer">
+              <pagination :links="onlineTransactionData.links" v-on:fetchDataFrom="getNextPage($event)"></pagination>
+            </div>
           </div>
-
+          <div>
+            <div class="alert alert-info text-center">
+              <h4>No record found</h4>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -323,17 +226,19 @@ import Spinner from "vue-spinkit";
 // import Pagination from "@/AppLayouts/Components/Pagination";
 import ColumnExample from './ColumnExample'
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
+import Pagination from "@/AppLayouts/Components/Pagination.vue";
+import axios from "axios";
 
 
 
 export default {
-  name: "Online Transactions",
-  props: ["data"],
+  name: "OnlineTransactions",
+  props: ["data", 'userId'],
   components: {
     PageTitle,
     VueElementLoading,
     Spinner,
-    // Pagination,
+    Pagination,
     ColumnExample,
     "font-awesome-icon": FontAwesomeIcon,
 
@@ -351,6 +256,17 @@ export default {
       },
       settlement_data: {},
       subheading: "",
+      onlineTransactionData: {},
+      filter: {
+        from: '',
+        to: '',
+        search: '',
+        userId: ''
+      },
+      transactionValueData: {},
+      duration: 'week',
+      transactionsChart: {},
+      transactionValueLoading: true,
     };
   },
   metaInfo() {
@@ -358,9 +274,80 @@ export default {
       title: "Online Transactions - EDUTAMS"
     };
   },
-  methods: {},
+  methods: {
+    searchAnalytics() {
+      this.getAnalytic(this.filter)
+    },
+    fetchTransactionsChartData() {
+      this.loading = true;
+      axios
+      .post(this.$route("bursary.online_transactions2.transaction_transactions.fetch"), {duration: this.duration})
+      .then((res) => {
+        this.transactionsChart = res.data;
+      })
+      .finally(() => this.loading = false)
+    },
+    getNextPage(k) {
+      this.getAnalytic(this.filter, k);
+    },
+    getAnalytic(filters = null, url = false) {
+      this.loading = true;
+      let uri = url ? url : this.$route("bursary.online_transactions2.analytics.fetch")
+      this.loading = true;
+      axios
+        .post(uri, { filters: filters })
+        .then((res) => {
+          this.onlineTransactionData = res.data;
+        })
+        .catch((err) => {
 
-  mounted: function () { },
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
+
+    transactionValues(url = false) {
+      let uri = url ? url : this.$route("bursary.online_transactions2.transaction_values.fetch")
+      this.transactionValueLoading = true;
+      axios
+        .get(uri, )
+        .then((res) => {
+          this.transactionValueData = res.data;
+        })
+        .catch((err) => {
+
+        })
+        .finally(() => {
+          this.transactionValueLoading = false;
+        });
+    },
+
+    updateStatus(id) {
+      this.loading = true;
+      axios
+        .get("/bursary/check/status?id=" + id)
+        .then((res) => {
+          this.getAnalytic(this.filter);
+        })
+        .catch((err) => {
+          swal("Error", err.response.data.message, "error");
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
+  },
+
+  mounted() {
+    this.filter.userId = this.userId
+    this.getAnalytic(this.filter),
+    this.transactionValues()
+  },
+  
+  created() {
+    this.fetchTransactionsChartData();
+  }
 };
 </script>
 

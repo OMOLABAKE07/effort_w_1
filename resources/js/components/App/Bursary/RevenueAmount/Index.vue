@@ -55,7 +55,7 @@
                                             font-weight: 700;
                                             font-size: 21px;
                                         " class="text-success">
-                                        N 600, 000
+                                        N {{  revenue_result && revenue_result.total_day }}
                                     </div>
                                 </div>
                                 <div class="col-md-12 mb-4 p-4" style="
@@ -73,7 +73,7 @@
                                             font-weight: 700;
                                             font-size: 21px;
                                         " class="text-success">
-                                        N 600, 000
+                                        N {{  revenue_result && revenue_result.this_week_total }}
                                     </div>
                                 </div>
                                 <div class="col-md-12 mb-4 p-4" style="
@@ -91,7 +91,7 @@
                                             font-weight: 700;
                                             font-size: 21px;
                                         " class="text-success">
-                                        N 600, 000
+                                        N {{  revenue_result && revenue_result.this_month_total }}
                                     </div>
                                 </div>
                                 <div class="col-md-12 p-4" style="
@@ -109,7 +109,7 @@
                                             font-weight: 700;
                                             font-size: 21px;
                                         " class="text-success">
-                                        N 600, 000
+                                        N {{  revenue_result && revenue_result.this_year_total }}
                                     </div>
                                 </div>
                             </div>
@@ -117,36 +117,22 @@
                     </div>
 
                     <div class="row mt-3">
-                        <div class="col-md-3 d-flex flex-column mb-3">
-                            <div style="
-                                    position: absolute;
-                                    top: -18px;
-                                    font-weight: 700;
-                                ">
-                                <i>From:</i>
-                            </div>
-                            <input type="date" class="form-control" />
+
+                        <div class=" col-md-3 d-flex flex-column mb-3">
+                            <div style="position:absolute; top:-18px; font-weight: 700;"><i>From:</i></div>
+                            <input type="date" class="form-control" v-model="filter.from">
                         </div>
-                        <div class="col-md-3 d-flex flex-column mb-3">
-                            <div style="
-                                    position: absolute;
-                                    top: -18px;
-                                    font-weight: 700;
-                                ">
-                                <i>To:</i>
-                            </div>
-                            <input type="date" class="form-control" />
+                        <div class=" col-md-3 d-flex flex-column mb-3">
+                            <div style="position:absolute; top:-18px; font-weight: 700;"><i>To:</i></div>
+                            <input type="date" class="form-control" v-model="filter.to">
                         </div>
-                        <div class="col-md-4 d-flex flex-column mb-3">
-                            <!-- <div style="position:absolute; top:-18px; font-weight: 700;"></div> -->
-                            <input type="text" class="form-control" placeholder="Revenue code" />
+                        <div class=" col-md-4 d-flex flex-column mb-3">
+                            <input type="text" class="form-control" placeholder="Name or ID" v-model="filter.search" />
                         </div>
 
-                        <!-- <div class="col-md-2">
-  <input type="text" class="form-control" placeholder="Name or ID">
-</div> -->
                         <div class="col-md-2 col-sm-12 btn-large mb-3 d-flex justify-content-center">
-                            <button class="btn btn-large btn-success" style="font-size: 18px">
+                            <button class="btn btn-large btn-success" @click="searchAnalytics"
+                                style=" font-size: 18px;">
                                 Search
                             </button>
                         </div>
@@ -168,41 +154,29 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr class="text-center">
+                                <tr class="text-center" v-for="(revenue, index) in Revenue_data.data" :key="revenue.id">
                                     <td style=" line-height: 20px; color: rgba(0, 0, 0, 0.53); font-weight: 600;
                                             font-size: 12px;
                                         ">
-                                        1
+                                        {{ index + 1 }}
                                     </td>
-                                    <td style="
-                                            line-height: 20px;
-                                            color: #000000;
-                                            font-weight: 600;
-                                            font-size: 12px;
-                                            vertical-align: middle;
-                                        ">
-                                        0002
+                                    <td
+                                        style="line-height: 20px; color: #000000; font-weight: 600; font-size: 12px;vertical-align: middle;">
+                                        {{ revenue.revenue_code }}
                                     </td>
-                                    <td style=" line-height: 20px; color: rgba(0, 0, 0, 0.53); font-weight: 600;
-                                            font-size: 12px;
-                                        ">
-                                        PTA Fee
+                                    <td
+                                        style="line-height: 20px; color: #000000; font-weight: 600; font-size: 12px;vertical-align: middle;">
+                                        {{ revenue.revenue_name }}
                                     </td>
-                                    <td style="
-                                            line-height: 20px;
-                                            font-weight: 600;
-                                            font-size: 12px;
-                                        ">
-                                        10
+                                    <td
+                                        style="line-height: 20px; color: #000000; font-weight: 600; font-size: 12px;vertical-align: middle;">
+                                        {{ revenue.transaction_count }}
                                     </td>
-                                    <td style="
-                                            line-height: 20px;
-                                            color: rgba(0, 0, 0, 0.53);
-                                            font-weight: 600;
-                                            font-size: 12px;
-                                        ">
-                                        50000
+                                    <td
+                                        style="line-height: 20px; color: #000000; font-weight: 600; font-size: 12px;vertical-align: middle;">
+                                        {{ revenue.amount }}
                                     </td>
+
                                     <td class="text-center">
                                         <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
                                             <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
@@ -223,124 +197,13 @@
                                         </div>
                                     </td>
                                 </tr>
-                                <tr class="text-center" style="height: 30px">
-                                    <td style=" line-height: 20px; color: rgba(0, 0, 0, 0.53); font-weight: 600;
-                                            font-size: 12px;
-                                        ">
-                                        2
-                                    </td>
-                                    <td style="
-                                            line-height: 20px;
-                                            color: #000000;
-                                            font-weight: 600;
-                                            font-size: 12px;
-                                            vertical-align: middle;
-                                        ">
-                                        0006
-                                    </td>
-                                    <td style="
-                                            line-height: 20px;
-                                            color: rgba(0, 0, 0, 0.53);
-                                            font-weight: 600;
-                                            font-size: 12px;
-                                        ">
-                                        School Fee
-                                    </td>
-                                    <td style="
-                                            line-height: 20px;
-                                            font-weight: 600;
-                                            font-size: 12px;
-                                        ">
-                                        15
-                                    </td>
-                                    <td style="
-                                            line-height: 20px;
-                                            color: rgba(0, 0, 0, 0.53);
-                                            font-weight: 600;
-                                            font-size: 12px;
-                                        ">
-                                        70000
-                                    </td>
-                                    <td class="text-center">
-                                        <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
-                                            <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
-                                                <span slot="button-content">
-                                                    <font-awesome-icon icon="th" />
-                                                </span>
-                                                <inertia-link type="button" tabindex="0" class="dropdown-item">
-                                                    <!-- .split(', ')[1] -->
-                                                    <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
-                                                    Print Receipt
-                                                </inertia-link>
-                                                <inertia-link type="button" tabindex="0" class="dropdown-item">
-                                                    <!-- .split(', ')[1] -->
-                                                    <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
-                                                    Check Status
-                                                </inertia-link>
-                                            </b-dropdown>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr class="text-center" style="height: 30px">
-                                    <td style=" line-height: 20px; color: rgba(0, 0, 0, 0.53); font-weight: 600;
-                                            font-size: 12px;
-                                        ">
-                                        3
-                                    </td>
-                                    <td style="
-                                            line-height: 20px;
-                                            color: #000000;
-                                            font-weight: 600;
-                                            font-size: 12px;
-                                            vertical-align: middle;
-                                        ">
-                                        0010
-                                    </td>
-                                    <td style="
-                                            line-height: 20px;
-                                            color: rgba(0, 0, 0, 0.53);
-                                            font-weight: 600;
-                                            font-size: 12px;
-                                        ">
-                                        Hostel Fee
-                                    </td>
-                                    <td style="
-                                            line-height: 20px;
-                                            font-weight: 600;
-                                            font-size: 12px;
-                                        ">
-                                        20
-                                    </td>
-                                    <td style="
-                                            line-height: 20px;
-                                            color: rgba(0, 0, 0, 0.53);
-                                            font-weight: 600;
-                                            font-size: 12px;
-                                        ">
-                                        25000
-                                    </td>
-                                    <td class="text-center">
-                                        <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
-                                            <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
-                                                <span slot="button-content">
-                                                    <font-awesome-icon icon="th" />
-                                                </span>
-                                                <inertia-link type="button" tabindex="0" class="dropdown-item">
-                                                    <!-- .split(', ')[1] -->
-                                                    <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
-                                                    Print Receipt
-                                                </inertia-link>
-                                                <inertia-link type="button" tabindex="0" class="dropdown-item">
-                                                    <!-- .split(', ')[1] -->
-                                                    <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
-                                                    Check Status
-                                                </inertia-link>
-                                            </b-dropdown>
-                                        </div>
-                                    </td>
-                                </tr>
+
                             </tbody>
                         </table>
+                        <div v-if="Revenue_data.data != ''" class="card-footer">
+                            <pagination :links="Revenue_data.links" v-on:fetchDataFrom="getNextPage($event)">
+                            </pagination>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -353,7 +216,7 @@ import Main from "@/AppLayouts/Wrappers/baseLayout";
 import PageTitle from "@/AppLayouts/Components/PageTitle";
 import VueElementLoading from "vue-element-loading";
 import Spinner from "vue-spinkit";
-// import Pagination from "@/AppLayouts/Components/Pagination";
+import Pagination from "@/AppLayouts/Components/Pagination.vue";
 import RevenueRatio from "./RevenueRatio";
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 
@@ -364,7 +227,7 @@ export default {
         PageTitle,
         VueElementLoading,
         Spinner,
-        // Pagination,
+        Pagination,
         RevenueRatio,
         "font-awesome-icon": FontAwesomeIcon,
     },
@@ -379,12 +242,60 @@ export default {
                 slidesToShow: 1,
                 dots: true,
             },
+            filter: {
+                from: '',
+                to: '',
+                search: ''
+            },
             Revenue_data: {},
+            revenue_result:{}
         };
     },
-    methods: {},
+    methods: {
+        searchAnalytics() {
+            this.fetchRevenueAmount(this.filter)
+        },
+        getNextPage(k) {
+            this.fetchRevenueAmount(this.filter, k);
+        },
+        fetchRevenueAmount(filters = null, url = false) {
+            this.Loading = true;
+            let uri = url ? url : this.$route("bursary.revenue.revenue-amount");
+            axios
+                .post(uri, { filters: filters })
+                .then(res => {
+                    this.Revenue_data = res.data;
+                })
+                .catch(err => {
+                    // swal("Error", "Unable to fetch Data ", "error");
+                })
+                .finally(er => {
+                    this.Loading = false;
+                });
+        },
+        revenueSummary() {
+            this.Loading = true;
+            
+            axios
+                .get(this.$route("bursary.generate.revenue_summary"))
+                .then(res => {
+                    this.revenue_result = res.data;
+                })
+                .catch(err => {
+                    // swal("Error", "Unable to fetch Data ", "error");
+                })
+                .finally(er => {
+                    this.Loading = false;
+                });
+        },
 
-    mounted: function () { },
+
+    },
+
+    mounted: function () {
+        this.fetchRevenueAmount();
+        this.revenueSummary()
+    },
 };
 </script>
 

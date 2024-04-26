@@ -17,17 +17,11 @@ export default {
 
     },
     props: {
-        // admClassCountAll: Object,
+        chartData: Object
     },
     data: function () {
         return {
-
-            series: [{
-                name: "Online Transactions",
-                data: [10, 41, 35, 51, 49, 62, 69, 91, 148]
-            }],
             chartOptions: {
-
                 chart: {
                     height: 350,
                     type: 'line',
@@ -55,11 +49,19 @@ export default {
                 },
 
                 xaxis: {
-                    categories: ['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5', 'Day 6', 'Day 7', 'Day 8', 'Day 9'],
+                    categories: this.chartData.days_title,
+                },
+                yaxis: {
+                    title: {
+                        text: 'Total Amount'
+                    }
                 },
 
             },
-
+            series: [{
+                name: "Total Transactions",
+                data: this.chartData.total_amount
+            }],
         }
     },
     methods: {
@@ -97,6 +99,7 @@ export default {
         // },
     },
     mounted() {
+        console.log(this.chartData)
     }
 }
 </script>

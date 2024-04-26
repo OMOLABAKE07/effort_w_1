@@ -198,9 +198,6 @@ class BursaryInvoiceController extends Controller
     public function fetch_invoice(Request $request, $tenant_id, $sub_school_id)
     {
         tenancy()->initialize($tenant_id);
-        // $user = User::find($user_id);
-        // $subschid = Cookie::get('current_sub_school');
-        // $learnerDetails = $user->lname . " " . $user->fname . " " . $user->mname;
         $compulsory_invoice = [];
         $optional_invoice = [];
         $compulsory_total = ['schedule_amount' => 0, 'paid_amount' => 0, 'balance' => 0];
@@ -209,28 +206,29 @@ class BursaryInvoiceController extends Controller
 
         $nomenclature = ResultCommentNomenclature::where(['sub_school_id' => $sub_school_id, 'position_name' => 'Principal'])->first();
 
-        // Retrieve invoices
+
         $invoices = BursaryInvoice::join('bursary_schedules as bs', 'bursary_invoices.bursary_schedule_id', 'bs.id')
             ->join('bursary_payment_names as bpn', 'bpn.id', 'bs.bursary_payment_name_id')
             ->select('bursary_invoices.*')
             ->where(['bursary_invoices.user_id' => $request->user_id, 'bursary_invoices.session_term_id' => $request->session_term_id])->get();
 
-        // Retrieve invoices
+
         $outstanding_invoices = BursaryInvoice::where('bursary_invoices.user_id', $request->user_id)
             ->where('bursary_invoices.session_term_id', '!=', $request->session_term_id)
             ->sum('balance');
 
         // return $invoices;
-        // return $invoices[0]->sesname;
 
-        // Loop through invoices
+
+
         foreach ($invoices as $invoice) {
-            // Check if schedule_info and paymentname are set and not null
-            if (isset($invoice->scheduleInfo) && isset($invoice->scheduleInfo['paymentname'])) {
-                // Check if pay_option is compulsory
 
-                $invoice_number = $invoice->bursary_schedule_id;
+            if (isset($invoice->scheduleInfo) && isset($invoice->scheduleInfo['paymentname'])) {
+                $invoice_number = $invoice->invoice_number;
+
                 $total_balance += $invoice->balance;
+                $due_balance =   $total_balance + $outstanding_invoices;
+                // Check if pay_option is compulsory
                 if ($invoice->scheduleInfo['paymentname']['pay_option'] === 'COMPULSORY') {
                     $compulsory_invoice[] = $invoice;
                     $compulsory_total['schedule_amount'] += $invoice->schedule_amount;
@@ -253,7 +251,58 @@ class BursaryInvoiceController extends Controller
             'invoice_number' => $invoice_number,
             'nomenclature' => $nomenclature,
             'outstanding_balance' => $outstanding_invoices,
+            'due_balance' => $due_balance,
             'message' => 'Data saved successfully'
         ]);
+    }
+
+    public function revenue_amount(Request $request)
+    {
+        $subschid = Cookie::get('current_sub_school');
+        $from_date = $request->input('filters.from');
+        $to_date = $request->input('filters.to');
+        $search = $request->input('filters.search');
+
+        $revenue_amount = DB::table('bursary_invoices as bur')
+            ->join('bursary_schedules as bsc', 'bur.bursary_schedule_id', 'bsc.id')
+            ->join('bursary_payment_names as bpn', 'bsc.bursary_payment_name_id', 'bpn.id')
+            ->join('bursary_payment_transactions as bpt', 'bpt.bursary_schedule_id', 'bsc.id')
+            ->select(
+                'bur.id as bursary_invoice_Id',
+                'bpt.amount_paid as amount',
+                'bpn.name as revenue_name',
+                'bpn.rev_code as revenue_code',
+                'bpt.trans_date',
+                DB::raw('COUNT(CASE WHEN bpt.status = "APPROVED" THEN bpt.id ELSE NULL END) as transaction_count'),
+            )
+            ->where('bsc.sub_school_id', $subschid)->distinct()
+            ->groupBy('bur.id', 'bpt.amount_paid', 'bpn.name', 'bpn.rev_code')
+            ->orderBy('bpn.rev_code');
+
+        if ($request->has('filters')) {
+            if (!is_null($from_date) && !is_null($to_date)) {
+                $revenue_amount->whereBetween('bpt.trans_date', [$from_date, $to_date]);
+            }
+
+            if (!is_null($search)) {
+                $revenue_amount->where('bpn.name', 'LIKE', "%{$search}%")
+                    ->orWhere('bpn.rev_code', 'LIKE', "%{$search}%");
+            }
+        }
+        return $revenue_amount->paginate(10);
+
+    }
+
+    public function revenue_summary()
+    {
+        $result = BursaryPaymentTransaction::select(
+            DB::raw('SUM(CASE WHEN DATE(trans_date) = CURDATE() THEN amount_paid ELSE 0 END) AS today_total'),
+            DB::raw('SUM(CASE WHEN YEARWEEK(trans_date) = YEARWEEK(NOW()) THEN amount_paid ELSE 0 END) AS this_week_total'),
+            DB::raw('SUM(CASE WHEN YEAR(trans_date) = YEAR(NOW()) AND MONTH(trans_date) = MONTH(NOW()) THEN amount_paid ELSE 0 END) AS this_month_total'),
+            DB::raw('SUM(CASE WHEN YEAR(trans_date) = YEAR(NOW()) THEN amount_paid ELSE 0 END) AS this_year_total')
+        )
+        ->where('status', "APPROVED")->first();
+
+        return $result;
     }
 }
