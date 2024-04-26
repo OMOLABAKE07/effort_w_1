@@ -199,13 +199,9 @@
                                                     @click="$bvModal.show('revenue_list');">
                                                     <!-- .split(', ')[1] -->
                                                     <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
-                                                    Print Receipt
+                                                    View Transactions
                                                 </inertia-link>
-                                                <inertia-link type="button" tabindex="0" class="dropdown-item">
-                                                    <!-- .split(', ')[1] -->
-                                                    <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
-                                                    Check Status
-                                                </inertia-link>
+
                                             </b-dropdown>
                                         </div>
                                     </td>
