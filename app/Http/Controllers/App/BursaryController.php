@@ -118,9 +118,9 @@ class BursaryController extends Controller
     }
 
     //function to render pay schedule page
-    public function pay_schedule()
+    public function pay_schedule($sessTerm = null, $payCatId = null)
     {
-        return Inertia::render('App/Bursary/PaySchedule/Index');
+        return Inertia::render('App/Bursary/PaySchedule/Index', ['sessTerm' => $sessTerm, 'payCategoryId' => $payCatId]);
     }
 
     //function to render edit payment page
@@ -447,7 +447,13 @@ class BursaryController extends Controller
         $onlineTransactionAnalytics = DB::table('bursary_payment_transactions as bpt')
         ->join('bursary_schedules as bs', 'bpt.bursary_schedule_id', '=', 'bs.id')
         ->join('bursary_payment_names as bpn', 'bs.bursary_payment_name_id', '=', 'bpn.name')
-        ->select('bpt.bulk_orderid','bpn.name','bpt.description', 'bpt.amount_paid','bpt.payment_type', 'bpt.trans_date','bpt.status', 'bpt.id', 'bpt.session_term_id', 'bpt.user_id', 'bpt.orderid')
+        ->join('classes as cls', 'cls.id', 'bs.class_id')
+        ->join('program_class as pc', 'pc.class_id', 'cls.id')
+        ->join('class_descriptions as cd', 'cd.program_class_id', 'pc.id')
+        ->join('users as u', 'u.id', 'bpt.user_id')
+        ->select('bpt.bulk_orderid', 'bpt.description', 'bpt.amount_paid', 'bpt.trans_date',
+                'bpt.status', 'bpt.id', 'bpt.session_term_id', 'bpt.user_id', 'bpt.orderid',
+                'u.lname', 'u.fname', 'u.mname', 'cls.class_name', 'cd.arm_name')
         ->where('bpt.payment_type', 'CARD');
 
         if($request->has('filters')) {
@@ -555,6 +561,18 @@ class BursaryController extends Controller
             return $response;
         }
                     
+    }
+
+    //login as
+    public function bursarPayforStudentOnline(Request $request)
+    {
+        $admin = Auth::user();
+        session(['previous_user' => $admin]);
+        Auth::loginUsingId($request->user_id, true);
+
+        activity()
+            ->log('Account was Logged In to by ' . $admin->lname . ' ' . $admin->fname);
+        return true;
     }
 }
 

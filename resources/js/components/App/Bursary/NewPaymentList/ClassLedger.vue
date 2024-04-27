@@ -229,12 +229,12 @@
                                                         <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                                                         <b>Student Ledger</b>
                                                     </button>
-                                                    <!-- <button type="button" tabindex="0" class="dropdown-item"
-                                                        @click="$bvModal.show('setCurrentInvoice'); setCurrentInvoice(student)">
+                                                    <button type="button" tabindex="0" class="dropdown-item"
+                                                        @click="busarPayForStudent(student)">
                                                         <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
-                                                        <b>Invoice</b>
-                                                    </button> -->
-                                                    <a :href="`http://mysaas.test/bursary/invoice/${$page.tenant.id}/${student.user_id}/${st_active}`"
+                                                        <b>Pay for Student</b>
+                                                    </button>
+                                                    <a :href="`${$page.app.web_url}/bursary/invoice/${$page.tenant.id}/${student.user_id}/${st_active}`"
                                                         target="_blank" type="button" tabindex="0"
                                                         class="dropdown-item">
                                                         <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
@@ -484,6 +484,20 @@ export default {
                 .post("/bursary/newClassPayment", { filters: this.filter })
                 .then((response) => {
                     this.paymentList = response.data;
+                })
+                .catch((err) => {
+                    // Handle error
+                })
+                .finally(() => {
+                    this.loading = false;
+                });
+        },
+        busarPayForStudent(student) {
+            this.loading = true
+            axios
+                .post("/bursary/class_ledger/pay_online", student)
+                .then((response) => {
+                    location.assign(this.$route("bursary.payment.info"));
                 })
                 .catch((err) => {
                     // Handle error

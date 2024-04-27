@@ -289,7 +289,7 @@ export default {
         // this.getAllSesterm();
         // this.getClasses();
         this.getAllAdmBatches();
-        // this.setCurrStudent()
+        this.setCurrStudent()
     },
     watch: {
         'payPurpose': function () {

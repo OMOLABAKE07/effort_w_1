@@ -46,7 +46,7 @@
             <div class="col-md-3 ">
               <div class="row text-center pl-5 pr-5">
                 <div class="col-md-12 mb-3" style="font-weight:800;">
-                  <h4><b>Transaction Values</b></h4>
+                  <h4><b>Transaction</b></h4>
                 </div>
                 <VueElementLoading :active="transactionValueLoading" spinner="line-scale" color="var(--primary)" />
                 <div class=" col-md-12 mb-4  p-3" style="border: 2px solid #d9d9d9; 
@@ -123,26 +123,23 @@
           </div>
 
           <div class="mt-5 settlement" v-if="onlineTransactionData.data != ''">
-            <table class="table table-lg table-striped table-bordered table-hover table-responsive-sm">
+            <table class="table table-striped table-bordered table-hover table-responsive-sm">
               <thead>
                 <tr class="sticky-top bg-white">
                   <th width="1%">#</th>
-                  <th w class="text-center align-middle">
+                  <th>
                     Transaction ID
                   </th>
-                  <th w class="text-center align-middle">
-                    Name
+                  <th>
+                    Paid By
                   </th>
-                  <th w class="text-center align-middle">
+                  <th>
                     Payment Description
                   </th>
-                  <th w class="text-center align-middle">
-                    Amount
+                  <th>
+                    Amount (&#8358;)
                   </th>
-                  <th w class="text-center align-middle">
-                    Payment Type
-                  </th>
-                  <th w class="text-center align-middle">
+                  <th>
                     Transaction Date
                   </th>
                   <th w class="text-center align-middle">
@@ -160,17 +157,19 @@
                 <tr v-for="(data, index) in onlineTransactionData.data" :key="index">
                   <td>{{ index + 1 }}</td>
                   <td>{{ data.bulk_orderid }} </td>
-                  <td class="text-center">{{ data.name }}</td>
-                  <td class="text-center">{{ data.description }}</td>
-                  <td class="text-center">{{ data.amount_paid }}</td>
-                  <td class="text-center">{{ data.payment_type }}</td>
-                  <td class="text-center">{{ data.trans_date }}</td>
+                  <td>
+                    <p class="mb-0"><b>{{ data.lname }} {{ data.fname }} {{ data.mname }}</b></p>
+                    <p class="mb-0">{{ data.class_name }} {{ data.arm_name }}</p>
+                  </td>
+                  <td>{{ data.description }}</td>
+                  <td>{{ Number(data.amount_paid).toLocaleString() }}</td>
+                  <td>{{ data.trans_date }}</td>
                   <td class="text-center">
                     <div class="badge" :class="{
-        'badge-warning': data.status == 'PENDING',
-        'badge-danger': data.status == 'DECLINED',
-        'badge-success': data.status == 'APPROVED',
-      }">
+                      'badge-warning': data.status == 'PENDING',
+                      'badge-danger': data.status == 'DECLINED',
+                      'badge-success': data.status == 'APPROVED',
+                    }">
                       {{ data.status }}
                     </div>
 

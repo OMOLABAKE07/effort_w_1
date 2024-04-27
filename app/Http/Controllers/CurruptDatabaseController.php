@@ -239,6 +239,7 @@ class CurruptDatabaseController extends Controller
 
             tenancy()->initialize($tenant_id);
             DB::beginTransaction();
+            
 
             StudentRegistration::join('class_descriptions as cd', 'cd.id', 'student_registrations.class_description_id')
                 ->join('program_class as pc', 'pc.id', 'cd.program_class_id')

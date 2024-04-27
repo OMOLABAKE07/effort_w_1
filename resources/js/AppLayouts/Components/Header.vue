@@ -8,9 +8,9 @@
       </div>
       <div class="app-header-right">
         <div class="text-success" v-if="previousUser">
-          <span class="sch-name sch-name-hide">You are currently in {{$page.auth.user.lname}} {{$page.auth.user.fname}}'s profile </span>
+          <span class="sch-name sch-name-hide">You are currently in to {{$page.auth.user.lname}} {{$page.auth.user.fname}}'s profile </span>
           <button class="btn btn-warning btn-sm p-0 px-1"  @click="doLogin(previousUser)">
-            Return to my parent account
+            Return to my Account
           </button>
         </div>
         <HeaderDots />
@@ -111,7 +111,7 @@ export default {
     doLogin(rec){
       this.$swal({
         icon: "info",
-        title: "You want to login to your parent account " + rec.lname,
+        title: "Return to my account " + rec.lname,
         text: "Are you sure you want to perform this operation?",
         showCancelButton: true,
         confirmButtonText: "Yes Continue!",

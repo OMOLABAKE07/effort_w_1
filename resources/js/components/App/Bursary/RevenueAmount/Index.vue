@@ -38,7 +38,7 @@
                             <VueElementLoading :active="revenueDataLoading" spinner="line-scale" color="var(--primary)" />
                             <div class="row text-center pl-5 pr-5">
                                 <div class="col-md-12 mb-3" style="font-weight: 800">
-                                    <h4><b>Revenue Amount</b></h4>
+                                    <h4><b>Revenue</b></h4>
                                 </div>
 
                                 <div class="col-md-12 mb-4 p-3" style="

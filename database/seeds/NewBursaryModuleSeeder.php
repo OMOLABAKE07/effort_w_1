@@ -83,19 +83,43 @@ class NewBursaryModuleSeeder extends Seeder
             ], 
 
             [
-                'mod_name' => 'Student Account',
+                'mod_name' => 'Payment Schedule',
                 'permissions' => [
                     ['name' => 'bursary.payschedule.view.new', 'description' => 'view payment schedule', 'roles' => ['admin', 'bursar']],  
                     ['name' => 'bursary.payschedule.set', 'description' => 'set payment schedule', 'roles' => ['admin', 'bursar']],
                     ['name' => 'bursary.payschedule.edit.new', 'description' => 'edit payment schedule', 'roles' => ['admin', 'bursar']],
                     ['name' => 'bursary.payschedule.invoice.generate', 'description' => 'generate student invoices', 'roles' => ['admin', 'bursar']],
+                ],
+                'mod_links' => NULL,
+                'mod_description' => 'Manage school payment schedules',
+                'is_sidebar' => 'YES', 
+                'mod_icon' => 'pe-7s-ribbon', 
+                'children' => [
+                    [
+                        'mod_name' => 'Set Schedule',
+                        'mod_links' => json_encode(['link' => 'bursary.payment.schedule', 'permission' => 'bursary.payschedule.set']),
+                        'mod_description' => 'Set payment schedules for students per class',
+                        'is_sidebar' => 'YES',  
+                        'mod_icon' => 'pe-7s-settings',      
+                    ],
+                    [
+                        'mod_name' => 'Generate Invoice',
+                        'mod_links' => json_encode(['link' => 'bursary.view_pay_schedule', 'permission' => 'bursary.payschedule.invoice.generate']),
+                        'mod_description' => 'View set schedules for a class and generate invoice for the class',
+                        'is_sidebar' => 'YES',  
+                        'mod_icon' => 'pe-7s-voicemail',       
+                    ],
+                ],                           
+            ],
+
+            [
+                'mod_name' => 'Student Account',
+                'permissions' => [
                     ['name' => 'bursary.payschedule.invoice.send', 'description' => 'send student invoices to parents', 'roles' => ['admin', 'bursar']], 
-                    ['name' => 'bursary.payschedule.invoice.generate', 'description' => 'generate student invoices', 'roles' => ['admin', 'bursar']],
-                    ['name' => 'bursary.payschedule.invoice.send', 'description' => 'send student invoices to parents', 'roles' => ['admin', 'bursar']],
                     ['name' => 'bursary.class_ledger.view', 'description' => 'view class ledger', 'roles' => ['admin', 'bursar']],  
                     ['name' => 'bursary.student_ledger.view', 'description' => 'view student ledger', 'roles' => ['admin', 'bursar']],
                     ['name' => 'bursary.invoice', 'description' => 'view student invoice', 'roles' => ['admin', 'bursar', 'student', 'parent']], 
-                    ['name' => 'bursary.payfees.client.new', 'description' => 'this allows a client to pay fees', 'roles' => ['student']],
+                    ['name' => 'bursary.payfees.client.new', 'description' => 'this allows a client to pay fees', 'roles' => ['bursar', 'admin', 'student']],
                     ['name' => 'bursary.paycash.admin.new', 'description' => 'this allows an admin to pay cash', 'roles' => ['admin', 'bursar']],
                     ['name' => 'bursary.report.view.new', 'description' => 'view bursary report page', 'roles' => ['admin', 'bursar']],
                 ],
@@ -110,20 +134,6 @@ class NewBursaryModuleSeeder extends Seeder
                         'mod_description' => 'View class ledger and individual student ledger',
                         'is_sidebar' => 'YES', 
                         'mod_icon' => 'pe-7s-notebook',                           
-                    ],
-                    [
-                        'mod_name' => 'Set Schedule',
-                        'mod_links' => json_encode(['link' => 'bursary.payment.schedule', 'permission' => 'bursary.payschedule.set']),
-                        'mod_description' => 'Set payment schedules for students per class',
-                        'is_sidebar' => 'YES',  
-                        'mod_icon' => 'pe-7s-settings',      
-                    ],
-                    [
-                        'mod_name' => 'Generate Invoice',
-                        'mod_links' => json_encode(['link' => 'bursary.view_pay_schedule', 'permission' => 'bursary.payschedule.invoice.generate']),
-                        'mod_description' => 'View set schedules for a class and generate invoice for the class',
-                        'is_sidebar' => 'YES',  
-                        'mod_icon' => 'pe-7s-voicemail',       
                     ],
                     [
                         'mod_name' => 'Send Invoice',
@@ -298,12 +308,13 @@ class NewBursaryModuleSeeder extends Seeder
              */
 
             foreach ($module['permissions'] as $key => $perm) {
-                Permission::updateOrCreate([
+                $permission = Permission::firstOrNew([
                     'name' => $perm['name'],
-                    'description' => $perm['description'],
-                    'roles' => json_encode($perm['roles']),
                     'module_id' => $moduleCreated->id,
-                ]);              
+                ]);
+                $permission->description = $perm['description'];
+                $permission->roles = json_encode($perm['roles']);
+                $permission->save();             
             }
         } 
     }

@@ -13,7 +13,7 @@
             <inertia-link :href="$route('home')">Dashboard</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="$route('bursary.invoice')">Invoice</inertia-link>
+            <inertia-link :href="$route('bursary.invoice.admin.messaging')">Invoice</inertia-link>
           </li>
           <li class="breadcrumb-item active" aria-current="page">
             Invoice Message Setup

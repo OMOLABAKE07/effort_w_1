@@ -150,6 +150,7 @@ import VueElementLoading from "vue-element-loading";
 
 library.add(faTrashAlt, faCheck, faAngleDown, faAngleUp, faTh, faCalendarAlt);
 export default {
+    props: ['sessTerm', 'payCategoryId'],
     components: {
         "font-awesome-icon": FontAwesomeIcon,
         attach,
@@ -180,7 +181,7 @@ export default {
                 .then(res => {
                     this.sesterm = res.data.sesterm;
                     this.burActiveSesTerm = res.data.burActiveSesTerm;
-                    this.selectedSesTerm = res.data.burActiveSesTerm.value
+                    this.selectedSesTerm = this.sessTerm ? this.sessTerm : res.data.burActiveSesTerm.value
                 })
                 .catch(err => {
                     swal("Error", "Unable to fetch Data ", "error");
@@ -195,7 +196,7 @@ export default {
                 .get(this.$route("bursary.get.all-pay-category"))
                 .then(res => {
                     this.payCategpries = res.data;
-                    this.selectedCat = res.data[0].id
+                    this.selectedCat = this.payCategoryId ? this.payCategoryId : res.data[0].id
                 })
                 .catch(err => {
                     swal("Error", "Unable to fetch Data", "error");

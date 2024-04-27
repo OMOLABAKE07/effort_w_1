@@ -43,7 +43,7 @@
           </div>
           <div class="btn-actions-pane-right text-capitalize">
             <button
-              class="btn btn-alternate mr-5 text-light"
+              class="btn btn-alternate mr-3 text-light"
               @click="generateInvoice(selectedSesTerm, selectedClass)"
             >
               Generate Invoice
@@ -52,7 +52,7 @@
               class="btn btn-primary mr-3 text-light"
               @click="printInvoice(selectedSesTerm, selectedClass)"
             >
-              Print Invoice
+              Print Schedule
             </button>
           </div>
         </div>
@@ -189,6 +189,12 @@
                     <template v-for="categoryName in bursaryPaymentCategories">
                       <td :key="categoryName.id" class="slant align-middle">
                         {{ categoryName.name }}
+                        <p>
+                          <a target="_blank" :href="`/bursary/payment/schedule/${selectedSesTerm}/${categoryName.id}`"
+                            class="btn btn-sm btn-alternate" style="padding:0.3rem 0rem; font-size: .8rem;">
+                            Update
+                          </a>
+                        </p>
                       </td>
                     </template>
                   </tr>
@@ -420,7 +426,6 @@ export default {
         })
         .then((res) => {
           this.classes = res.data.data;
-          console.log(this.classes);
         })
         .catch((err) => {
           //   this.$swal("Error", this.getMessage("failedMessage"), "error");
@@ -454,6 +459,7 @@ export default {
   watch: {
     selectedClass: function () {
       this.fetchPayCategories(this.selectedSesTerm, this.selectedClass);
+      this.fetchAnalytics(this.selectedSesTerm)
     },
   },
 
@@ -468,7 +474,7 @@ export default {
 <style scoped>
 .slant {
   writing-mode: vertical-rl;
-  transform: rotate(180deg);
+  transform: rotate(190deg);
   margin-left: 30px;
 
   /* text-transform: uppercase; */
