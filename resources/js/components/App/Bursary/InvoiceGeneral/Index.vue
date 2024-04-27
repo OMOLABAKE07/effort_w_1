@@ -73,7 +73,7 @@
             <div class="row">
               <div class="col-md-6 col-sm-7">
                 <a
-                  :href="`http://${tenantId}.mysaas.test/bursary/payment/info`"
+                  :href="`https://${tenantId}.edutams.net/bursary/payment/info`"
                   target="_blank"
                   class="btn btn-primary btn-lg hide-on-print"
                 >
@@ -91,7 +91,7 @@
               <div class="col-md-4 col-sm-1"></div>
               <div class="col-md-2 col-sm-4">
                 <a
-                  :href="`http://${tenantId}.mysaas.test/bursary/payment/info`"
+                  :href="`https://${tenantId}.edutams.net/bursary/payment/info`"
                   target="_blank"
                   class="btn btn-primary btn-lg hide-on-print"
                 >
@@ -286,7 +286,7 @@
           <div class="row">
             <div class="col-md-2 col-sm-4">
               <a
-                :href="`http://${tenantId}.mysaas.test/bursary/payment/info`"
+                :href="`https://${tenantId}.edutams.net/bursary/payment/info`"
                 target="_blank"
                 class="btn btn-primary btn-lg"
               >
@@ -296,7 +296,7 @@
             <div class="col-md-4 col-sm-1"></div>
             <div class="col-md-6 text-md-right col-sm-7">
               <a
-                :href="`http://${tenantId}.mysaas.test/bursary/payment/info`"
+                :href="`https://${tenantId}.edutams.net/bursary/payment/info`"
                 target="_blank"
                 class="btn btn-primary btn-lg"
               >
