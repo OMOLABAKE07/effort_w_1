@@ -166,18 +166,7 @@ class BursaryInvoiceController extends Controller
             ->join('divisions as div', 'div.id', 'cl.division_id')
             ->where('div.sub_school_id', $subschid)
             ->select('cl.*')->get();
-
-        // $getStudentBursaryInvoice = BursaryInvoice::join('bursary_schedules as bs', 'bs.id', 'bursary_invoices.bursary_schedule_id')
-        // ->join('bursary_payment_categories as bpc', 'bpc.id', 'bs.bursary_payment_category_id')
-        // ->join('student_registrations as reg', 'reg.bursary_payment_category_id', 'bpc.id')
-        // // ->join('class_descriptions as cd', 'reg.class_description_id', 'cd.id')
-        // ->join('program_class as pc', 'pc.program_id', 'reg.programme_id')
-        // ->where([
-        //             'reg.session_term_id' => $selectedSessterm,
-        //             'bs.class_id' => $selectedClass
-        //         ])->get()->toArray();
-
-
+            
         foreach ($classes as $key => $class) {
 
             # code...
