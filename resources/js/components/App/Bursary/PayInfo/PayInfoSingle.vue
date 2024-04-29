@@ -12,6 +12,13 @@
           <i class="header-icon pe-7s-cash icon-gradient bg-plum-plate mr-2 "></i>
           Payment Information for admission
         </div>
+        <div class="btn-actions-pane-right actions-icon-btn">
+          <a :href="`${$page.app.web_url}/bursary/invoice/${$page.tenant.id}/${studentID}/${burActiveSesTerm.value}`"
+              target="_blank" type="button" tabindex="0" class="btn btn-alternate btn-lg">
+              <i class="pe-7s-print mr-2"></i>
+              <b>Print  Invoice</b>
+          </a>
+        </div>
       </div>
       <div class="card-body">
         <div v-if="purpose !== 'admission'" class="col-md-4 col-12 mt-3 mb-3">
@@ -333,9 +340,9 @@ export default {
       // const checkedData = this.optionalSchedule.filter(sche => sche.checked);
       // console.log(sche, 222);
 
-     
 
-      axios.post(this.$route("bursary.remove-invoice", { schedule_Id:sche.id, session_Id:sche.session_term_id }))
+
+      axios.post(this.$route("bursary.remove-invoice", { schedule_Id: sche.id, session_Id: sche.session_term_id }))
         .then(response => {
           console.log('Data updated successfully');
         })

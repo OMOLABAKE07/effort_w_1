@@ -13,6 +13,13 @@
           <i class="header-icon pe-7s-cash icon-gradient bg-plum-plate mr-2 "></i>
           Payment Information for admission
         </div>
+        <div class="btn-actions-pane-right actions-icon-btn">
+          <a :href="`${$page.app.web_url}/bursary/invoice/${$page.tenant.id}/${studentID}/${burActiveSesTerm.value}`"
+              target="_blank" type="button" tabindex="0" class="btn btn-alternate btn-lg">
+              <i class="pe-7s-print mr-2"></i>
+              <b>Print  Invoice</b>
+          </a>
+        </div>
       </div>
       <div class="card-body">
         <div v-if="purpose !== 'admission'" class="col-md-4 col-12 mt-3 mb-3">
@@ -96,7 +103,7 @@
           <!-- optional pay single -->
           <div class="main-card mb-1 card shadow-none" v-if="optionalSchedule.length > 0">
             <div class="card-header">
-              <i class="header-icon pe-7s-cash icon-gradient bg-plum-plate"></i> Optional Paymentsddd &nbsp;
+              <i class="header-icon pe-7s-cash icon-gradient bg-plum-plate"></i> Optional Payments &nbsp;
               <b-badge href="#" variant="info" id="optn" pill><i class="fa fa-question"
                   aria-hidden="true"></i></b-badge>
               <b-popover target="optn" :placement="'right'" title="Optional Pay" triggers="hover focus"

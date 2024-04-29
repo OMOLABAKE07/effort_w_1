@@ -124,7 +124,6 @@ export default {
             classDescID: '',
             sesTermID: '',
             appBatchID: '',
-            studentID: '',
             payPurpose: 'registered',
             allBatches: {},
             applicants: {},
@@ -198,7 +197,6 @@ export default {
         },
         getProspectives(url = false) {
             this.loading = true;
-            this.studentID = '';
             let uri = url ? url : this.$route("bursary.admission.applicants");
             axios
                 .post(uri, { batchId: this.appBatchID })
@@ -221,7 +219,6 @@ export default {
         },
         getStudents() {
             if (this.sesTermID != '' && this.classDescID != '') {
-                this.studentID = '';
                 this.filter.sessTermId = this.sesTermID
                 this.filter.classDescId = this.classDescID
                 this.showRegStudents(this.filter)
@@ -289,8 +286,8 @@ export default {
         },
     },
     mounted() {
-        this.getAllSesterm();
-        this.getClasses();
+        // this.getAllSesterm();
+        // this.getClasses();
         this.getAllAdmBatches();
         this.setCurrStudent()
     },

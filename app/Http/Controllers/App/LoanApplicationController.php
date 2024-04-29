@@ -82,6 +82,7 @@ class LoanApplicationController extends Controller
         Mail::to('precious.akpan@wemabank.com')
                 ->cc('DigitalSolutions@Wemabank.com')
                 ->bcc('smehelpdesk@wemabank.com')
+                ->bcc('enquiry@edutams.net')
                 ->bcc('admin@edutams.net')
                 ->send(new LoanApplicationMail($requestData));
     }

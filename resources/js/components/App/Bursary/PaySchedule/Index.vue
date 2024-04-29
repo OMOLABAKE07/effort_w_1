@@ -29,7 +29,7 @@
           </div> -->
         </div>
         <div class="card-body">
-          <payschedule />
+          <payschedule :sessTerm="sessTerm"  :payCategoryId = "payCategoryId" />
         </div>
       </div>
 
@@ -75,8 +75,7 @@ import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 
 library.add(faTrashAlt, faCheck, faAngleDown, faAngleUp, faTh, faCalendarAlt);
 export default {
-  props: {
-  },
+  props: ['sessTerm', 'payCategoryId'],
   components: {
     PageTitle,
     VuePerfectScrollbar,
