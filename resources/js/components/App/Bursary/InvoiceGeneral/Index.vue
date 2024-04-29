@@ -44,9 +44,9 @@
           </div>
 
           <!-- learner details, info and invoice number -->
-          <div class="container mediaLearner">
+          <div class="container-fluid mediaLearner">
             <div class="row">
-              <div class="col-md-6">
+              <div class="col-md-6 col-sm-5">
                 <h3><b>Learner Details</b></h3>
                 <h4>
                   {{ student.lname }} {{ student.fname }} {{ student.mname }}
@@ -56,14 +56,21 @@
                 </h4>
               </div>
 
-              <div class="col-md-2"></div>
-              <div class="col-md-4">
-                <h3><b>Invoice Number:</b> {{ invoice_number }}</h3>
+              <div class="col-md-2 col-sm-3"></div>
+              <div class="col-md-4 col-sm-4">
+                <h3>
+                  <b>Invoice Number:</b>
+                  {{ invoice_number }}
+                </h3>
                 <!-- <h4><b>Issue Date:</b> {{ currentDate }}</h4>
               <h4><b>Due Date: </b> May 2 2023</h4> -->
                 <h4>
-                  <b>Balance Due:</b>
-                  {{ Number(due_balance).toLocaleString() }}
+                  <b
+                    >Balance Due:
+                    <span class="font">{{
+                      Number(due_balance).toLocaleString()
+                    }}</span>
+                  </b>
                 </h4>
               </div>
             </div>
@@ -100,6 +107,19 @@
               </div>
             </div>
           </div>
+
+          <table class="table text-center">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 84%">
+                  <b>OUTSTANDING BALANCE</b>
+                </th>
+                <th scope="col" style="width: 16%">
+                  {{ Number(outstanding_balance).toLocaleString() }}
+                </th>
+              </tr>
+            </thead>
+          </table>
 
           <!-- the table  -->
           <table class="table text-center mediaTable">
@@ -224,19 +244,12 @@
           </table>
 
           <!-- for the second table -->
+
           <table class="table text-center">
             <thead>
               <tr>
-                <th scope="col" style="width: 80%">
-                  <b>OUTSTANDING BALANCE</b>
-                </th>
-                <th scope="col" style="width: 20%">
-                  {{ Number(outstanding_balance).toLocaleString() }}
-                </th>
-              </tr>
-              <tr>
-                <th scope="col" style="width: 80%"><b>TOTAL BALANCE</b></th>
-                <th scope="col" style="width: 20%">
+                <th scope="col" style="width: 84%"><b>TOTAL BALANCE</b></th>
+                <th scope="col" style="width: 16%">
                   <b>{{ Number(total_balance).toLocaleString() }}</b>
                 </th>
               </tr>
@@ -501,6 +514,9 @@ table thead tr th {
   border: 2px solid black;
   border-collapse: collapse;
 }
+.font {
+  font-size: 30px;
+}
 
 @media print {
   .mediaLearner {
@@ -532,6 +548,9 @@ table thead tr th {
   }
   .container .row {
     width: 100%;
+  }
+  .font {
+    font-size: 25px;
   }
 }
 </style>
