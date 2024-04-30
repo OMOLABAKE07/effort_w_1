@@ -178,17 +178,17 @@ import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 library.add(faTrashAlt, faCheck, faAngleDown, faAngleUp, faTh, faCalendarAlt);
 const TABS = [
   {
-    title: '<i class="badge badge-pill badge-primary">1</i>Invoice by WhatApp  ',
+    title: '<i class="badge badge-pill badge-primary mr-1">1</i>Invoice by WhatApp  ',
     value: "tab1",
     disabled: false,
   },
   {
-    title: '<i class="badge badge-pill badge-primary">2</i>Invoice by SMS ',
+    title: '<i class="badge badge-pill badge-primary mr-1">2</i>Invoice by SMS ',
     value: "tab2",
     disabled: false,
   },
   {
-    title: '<i class="badge badge-pill badge-primary">3</i>Invoice by Mail',
+    title: '<i class="badge badge-pill badge-primary mr-1">3</i>Invoice by Mail',
     value: "tab3",
     disabled: false,
   },
