@@ -14,7 +14,7 @@
                     <strong>Total</strong>
                   </div>
                   <div class="widget-subheading text-dark">
-                    Result sent by mail
+                    Invoice sent by mail
                   </div>
                 </div>
                 <div class="widget-content-right">
@@ -33,7 +33,7 @@
                     <strong>Total</strong>
                   </div>
                   <div class="widget-subheading text-dark">
-                    Result sent in Active Term
+                 Invoice sent in Active Term
                   </div>
                 </div>
                 <div class="widget-content-right">
@@ -177,7 +177,7 @@
                   class="mr-2 btn btn-alternate float-right mb-3"
                   @click="ResendMail"
                 >
-                  Resend Result
+                  Resend Invoice
                 </button>
                 <table
                   class="table table-striped table-md table-bordered table-hover table-responsive-sm"
@@ -366,7 +366,7 @@
               <button
                 class="btn btn-success mt-2 float-right"
                 style="background-color: #157324"
-                @click="sendResultByEmail()"
+                @click="sendInvoiceByEmail()"
               >
                 <i class="fa-regular fa-file text-white"></i>
                 <b>Send invoice</b>
@@ -536,7 +536,7 @@ export default {
       this.loading = true;
       let data = this.checkedData;
       axios
-        .post("/result/messaging/mail/send_result_by_email", data)
+        .post("/invoice/messaging/mail/send_invoice_by_email", data)
         .then((res) => {
           if (res.status == 200) {
             toastr["success"]("Mail Sent Successfully", "success");
