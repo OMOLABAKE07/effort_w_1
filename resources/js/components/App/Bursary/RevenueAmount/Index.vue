@@ -23,19 +23,21 @@
                                     <div class="input-group-prepend">
                                         <span class="input-group-text">Duration</span>
                                     </div>
-                                    <select class="form-control custom-select" v-model="duration" @change="fetchRevenueChartData">
+                                    <select class="form-control custom-select" v-model="duration"
+                                        @change="fetchRevenueChartData">
                                         <option value="week">This Week</option>
                                         <option value="month">This Month</option>
                                     </select>
                                 </div>
                             </div>
                             <b-card title="Revenue Amount" class="main-card shadow-md mb-4">
-                                <RevenueRatio v-if="revenueChart != ''" :chartData="revenueChart" :key="revenueChart"/>
+                                <RevenueRatio v-if="revenueChart != ''" :chartData="revenueChart" :key="revenueChart" />
                             </b-card>
                         </div>
 
                         <div class="col-md-3">
-                            <VueElementLoading :active="revenueDataLoading" spinner="line-scale" color="var(--primary)" />
+                            <VueElementLoading :active="revenueDataLoading" spinner="line-scale"
+                                color="var(--primary)" />
                             <div class="row text-center pl-5 pr-5">
                                 <div class="col-md-12 mb-3" style="font-weight: 800">
                                     <h4><b>Revenue</b></h4>
@@ -56,7 +58,8 @@
                                             font-weight: 700;
                                             font-size: 21px;
                                         " class="text-success">
-                                        &#8358; {{  revenue_result && Number(revenue_result.today_total).toLocaleString() }}
+                                        &#8358; {{ revenue_result && Number(revenue_result.today_total).toLocaleString()
+                                        }}
                                     </div>
                                 </div>
                                 <div class="col-md-12 mb-4 p-4" style="
@@ -74,7 +77,8 @@
                                             font-weight: 700;
                                             font-size: 21px;
                                         " class="text-success">
-                                        &#8358; {{  revenue_result && Number(revenue_result.this_week_total).toLocaleString() }}
+                                        &#8358; {{ revenue_result &&
+                Number(revenue_result.this_week_total).toLocaleString() }}
                                     </div>
                                 </div>
                                 <div class="col-md-12 mb-4 p-4" style="
@@ -92,7 +96,8 @@
                                             font-weight: 700;
                                             font-size: 21px;
                                         " class="text-success">
-                                        &#8358; {{  revenue_result && Number(revenue_result.this_month_total).toLocaleString() }}
+                                        &#8358; {{ revenue_result &&
+                Number(revenue_result.this_month_total).toLocaleString() }}
                                     </div>
                                 </div>
                                 <div class="col-md-12 p-4" style="
@@ -110,7 +115,8 @@
                                             font-weight: 700;
                                             font-size: 21px;
                                         " class="text-success">
-                                        &#8358; {{  revenue_result && Number(revenue_result.this_year_total).toLocaleString() }}
+                                        &#8358; {{ revenue_result &&
+                Number(revenue_result.this_year_total).toLocaleString() }}
                                     </div>
                                 </div>
                             </div>
@@ -184,12 +190,18 @@
                                                 <span slot="button-content">
                                                     <font-awesome-icon icon="th" />
                                                 </span>
-                                                <inertia-link type="button" tabindex="0" class="dropdown-item"
+                                                <div>
+                                                    <button type="button" tabindex="0" class="dropdown-item"
+                                                        @click="$bvModal.show('revenue_list'); setCurrent(revenue);">
+                                                        <i class="pe-7s-look icon-gradient bg-happy-itmeo mr-2"></i>
+                                                        <span>View Transactions</span>
+                                                    </button>
+                                                </div>
+                                                <!-- <inertia-link type="button" tabindex="0" class="dropdown-item"
                                                     @click="$bvModal.show('revenue_list');">
-                                                    <!-- .split(', ')[1] -->
                                                     <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
                                                     View Transactions
-                                                </inertia-link>
+                                                </inertia-link> -->
 
                                             </b-dropdown>
                                         </div>
@@ -210,8 +222,8 @@
             </div>
         </div>
 
-        <b-modal size="lg" id="revenue_list" hide-footer>
-            <Revenue :my_modal="this.$bvModal" />
+        <b-modal size="xl" id="revenue_list" hide-footer>
+            <Revenue :my_modal="this.$bvModal" :revenue="revenue" />
 
         </b-modal>
     </div>
@@ -230,7 +242,7 @@ import RevenueList from "./revenue";
 
 export default {
     name: "Revenue Ratio",
-    props: ["data"],
+    // props: ["data"],
     components: {
         PageTitle,
         VueElementLoading,
@@ -258,13 +270,17 @@ export default {
                 search: ''
             },
             Revenue_data: {},
-            revenue_result:{},
-            revenueChart:{},
-            duration:"week",
-            revenueDataLoading: true
+            revenue_result: {},
+            revenueChart: {},
+            duration: "week",
+            revenueDataLoading: true,
+            revenue:""
         };
     },
     methods: {
+        setCurrent(data) {
+            this.revenue = data;
+        },
         searchAnalytics() {
             this.fetchRevenueAmount(this.filter)
         },
@@ -303,9 +319,9 @@ export default {
 
         fetchRevenueChartData() {
             this.Loading = true;
-            
+
             axios
-                .post(this.$route("bursary.generate.renevue.chart_data"), {duration: this.duration})
+                .post(this.$route("bursary.generate.renevue.chart_data"), { duration: this.duration })
                 .then(res => {
                     this.revenueChart = res.data;
                 })
