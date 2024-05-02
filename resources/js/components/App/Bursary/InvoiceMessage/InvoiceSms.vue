@@ -14,7 +14,7 @@
                   </div>
                   <div class="widget-subheading">
                     <h6 class="text-dark">
-                      <strong class="text-dark">Result sent by SMS</strong>
+                      <strong class="text-dark">Invoice sent by SMS</strong>
                     </h6>
                   </div>
                 </div>
@@ -40,7 +40,7 @@
                   <div class="widget-subheading">
                     <h6 class="text-dark">
                       <strong class="text-dark"
-                        >Result sent in active term</strong
+                        >Invoice sent in active term</strong
                       >
                     </h6>
                   </div>
@@ -205,7 +205,7 @@
                     class="mr-2 btn btn-alternate float-right mt-2"
                     @click="ResendSms"
                   >
-                    Resend Result
+                    Resend Invoice
                   </button>
                   <table
                     class="table table-striped table-sm table-bordered table-hover table-responsive-sm"
@@ -357,7 +357,7 @@
                     class="mr-2 btn btn-alternate float-right mt-2"
                     @click="ResendSms"
                   >
-                    Resend Result
+                    Resend Invoice
                   </button>
                 </div>
               </div>

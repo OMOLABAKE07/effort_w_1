@@ -166,18 +166,7 @@ class BursaryInvoiceController extends Controller
             ->join('divisions as div', 'div.id', 'cl.division_id')
             ->where('div.sub_school_id', $subschid)
             ->select('cl.*')->get();
-
-        // $getStudentBursaryInvoice = BursaryInvoice::join('bursary_schedules as bs', 'bs.id', 'bursary_invoices.bursary_schedule_id')
-        // ->join('bursary_payment_categories as bpc', 'bpc.id', 'bs.bursary_payment_category_id')
-        // ->join('student_registrations as reg', 'reg.bursary_payment_category_id', 'bpc.id')
-        // // ->join('class_descriptions as cd', 'reg.class_description_id', 'cd.id')
-        // ->join('program_class as pc', 'pc.program_id', 'reg.programme_id')
-        // ->where([
-        //             'reg.session_term_id' => $selectedSessterm,
-        //             'bs.class_id' => $selectedClass
-        //         ])->get()->toArray();
-
-
+            
         foreach ($classes as $key => $class) {
 
             # code...
@@ -293,6 +282,31 @@ class BursaryInvoiceController extends Controller
             }
         }
         return $revenue_amount->paginate(10);
+
+    }
+
+    public function bursaryTransDetails(Request $request)
+    {
+        // dd($request->payment_id);
+        $subschid = Cookie::get('current_sub_school');
+        $revenue_amount = DB::table('bursary_payment_transactions as bpt')
+        ->join('bursary_schedules as bs', 'bpt.bursary_schedule_id', 'bs.id')
+        ->join('bursary_payment_names as bpn', 'bs.bursary_payment_name_id', 'bpn.id')
+        ->join('program_class as pc', 'pc.class_id', 'bs.class_id')
+        ->join('classes as cls', 'cls.id', 'pc.class_id')
+        ->join('class_descriptions as cd', 'cd.program_class_id', 'pc.id')
+        ->join('users as u', 'u.id', 'bpt.user_id')
+        ->select('bpt.bulk_orderid', 'bpt.description', 'bpt.amount_paid', 'bpt.trans_date', 'bpn.name',
+                'bpt.id', 'bpt.orderid', 'u.lname', 'u.fname', 'u.mname', 'cls.class_name', 'cd.arm_name', 'bs.id as schedule_id')
+        ->where([
+            'bpt.status' => 'APPROVED',
+            'bs.sub_school_id' => $subschid,
+            'bpn.id' => $request->payment_id
+            ])
+            ->groupBy('bpt.orderid')
+        ->paginate(40);
+
+       return $revenue_amount;
 
     }
 
