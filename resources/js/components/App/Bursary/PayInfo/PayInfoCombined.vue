@@ -15,9 +15,9 @@
         </div>
         <div class="btn-actions-pane-right actions-icon-btn">
           <a :href="`${$page.app.web_url}/bursary/invoice/${$page.tenant.id}/${studentID}/${burActiveSesTerm.value}`"
-              target="_blank" type="button" tabindex="0" class="btn btn-alternate btn-lg">
-              <i class="pe-7s-print mr-2"></i>
-              <b>Print  Invoice</b>
+            target="_blank" type="button" tabindex="0" class="btn btn-alternate btn-lg">
+            <i class="pe-7s-print mr-2"></i>
+            <b>Print Invoice</b>
           </a>
         </div>
       </div>
@@ -165,11 +165,11 @@
             <center class="pt-4 pb-4">
               <h5>Total Payable Amount (NGN)<b> {{ totalAmount }} </b></h5>
               <div>
-                <button class="btn btn-alternate btn-lg mt-2 mr-2" @click="updateInvoice">
+                <!-- <button class="btn btn-alternate btn-lg mt-2 mr-2" @click="updateInvoice">
                   <h4>UPDATE INVOICE</h4>
-                </button>
+                </button> -->
                 <button class="btn btn-primary btn-lg mt-2" @click="payNow(payChannel)">
-                  <h4>PAY NOW</h4>
+                  <h4>{{ payChannel == 'cash' ? 'POST CASH' : 'PAY NOW' }}</h4>
                 </button>
               </div>
             </center>
@@ -353,6 +353,7 @@ export default {
     },
 
     updateInvoice() {
+      this.Loading = true;
       const checkedData = this.optionalSchedule.filter(sche => sche.checked);
 
       // const checkedIds = checkedData.map(sche => [
@@ -371,11 +372,12 @@ export default {
       const uncheckedData = this.optionalSchedule.filter(sche => !sche.checked);
 
       // Extract the IDs of the unchecked items
-      const uncheckedIds = uncheckedData.map(sche => ({schedule_id: sche.id, user_id: this.studentID}));
+      const uncheckedIds = uncheckedData.map(sche => ({ schedule_id: sche.id, user_id: this.studentID }));
 
-      axios.post(this.$route("bursary.optional-invoice-payment",{ checkedPayload:checkedIds, uncheckedPayload:uncheckedIds }))
+      axios.post(this.$route("bursary.optional-invoice-payment", { checkedPayload: checkedIds, uncheckedPayload: uncheckedIds }))
         .then(response => {
-          console.log('Data updated successfully');
+          this.Loading = false;
+          toastr["success"]("Invoice Updated Successfully", "Success");
         })
         .catch(error => {
           // Handle errors

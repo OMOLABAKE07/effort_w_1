@@ -12,6 +12,7 @@ use App\Tenant\BursaryInvoice;
 use App\Tenant\Classes;
 use App\Tenant\Result\ResultCommentNomenclature;
 use App\Tenant\StudentRegistration;
+use App\Tenant\SubSchool;
 use App\Tenant\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
@@ -137,7 +138,7 @@ class BursaryInvoiceController extends Controller
     }
 
 
-    public function generate(Request $request)
+    public function generateInvoice(Request $request)
     {
         $selectedSessterm = $request->selectedSessterm;
         $selectedClass = $request->selectedClass;
@@ -282,7 +283,6 @@ class BursaryInvoiceController extends Controller
             }
         }
         return $revenue_amount->paginate(10);
-
     }
 
     public function bursaryTransDetails(Request $request)
@@ -318,7 +318,7 @@ class BursaryInvoiceController extends Controller
             DB::raw('SUM(CASE WHEN YEAR(trans_date) = YEAR(NOW()) AND MONTH(trans_date) = MONTH(NOW()) THEN amount_paid ELSE 0 END) AS this_month_total'),
             DB::raw('SUM(CASE WHEN YEAR(trans_date) = YEAR(NOW()) THEN amount_paid ELSE 0 END) AS this_year_total')
         )
-        ->where('status', "APPROVED")->first();
+            ->where('status', "APPROVED")->first();
 
         return $result;
     }
@@ -330,14 +330,14 @@ class BursaryInvoiceController extends Controller
         $revenue_amount_array = [];
         $payment_names_array = [];
 
-        if($request->duration == 'week'){
+        if ($request->duration == 'week') {
             // Get the start and end dates of the current week
             $startOfWeek = now()->startOfWeek()->format('Y-m-d');
             $endOfWeek = now()->endOfWeek()->format('Y-m-d');
             $duration_check = " AND  bpt.trans_date BETWEEN '$startOfWeek'  AND '$endOfWeek'";
         }
 
-        if($request->duration == 'month') {
+        if ($request->duration == 'month') {
             // Get the start and end dates of the current month
             $startOfMonth = now()->startOfMonth()->format('Y-m-d');
             $endOfMonth = now()->endOfMonth()->format('Y-m-d');
@@ -352,13 +352,117 @@ class BursaryInvoiceController extends Controller
             WHERE bpt.status = 'APPROVED' $duration_check
             GROUP BY bpn.id 
         ");
-        
-        foreach($payment_names as $key => $payment) {
+
+        foreach ($payment_names as $key => $payment) {
             $record = array_search($payment['id'], array_column($revenue_details, 'payment_name_id'));
             $revenue_amount_array[$key] = is_int($record) ? intval($revenue_details[$record]->total_amount) : 0;
             $payment_names_array[$key] = $payment['name'];
         }
 
         return response()->json(['payment_names' => $payment_names_array, 'revenue_total' => $revenue_amount_array]);
+    }
+
+    public function viewClassInvoice($classId, $sessTermId)
+    {
+        return Inertia::render('App/Bursary/InvoiceGeneral/classInvoice', ['classId' => $classId, 'sessTermId' => $sessTermId]);
+    }
+
+    public function generateClassInvoice(Request $request)
+    {
+        $sub_school_id = Cookie::get('current_sub_school');
+        $subschool_info = SubSchool::where('id', $sub_school_id)->first();
+
+        $nomenclature = ResultCommentNomenclature::where(['sub_school_id' => $sub_school_id, 'position_name' => 'Principal'])->first();
+
+        $student_info =  StudentRegistration::with(['class_description' => function ($class) {
+            $class->with('myClass.myClass')
+                ->with('myClass.myProgramme');
+        }])
+            ->whereHas('bursaryInvoice', function ($q) use ($request) {
+                $q->where('session_term_id', $request->session_term_id);
+            })
+            ->with(['bursaryInvoice' => function ($q) use ($request) {
+                $q->where('session_term_id', $request->session_term_id);
+            }])
+            ->withCount(['bursaryInvoice' => function ($q) use ($request) {
+                $q->where('session_term_id', '!=', $request->session_term_id)
+                    ->select(DB::raw('SUM(balance)'));
+            }])
+            ->join('class_descriptions as cd', 'cd.id', 'student_registrations.class_description_id')
+            ->join('program_class as pc', 'pc.id', 'cd.program_class_id')
+            ->join('users as u', 'u.id', 'student_registrations.user_id')
+            ->where(['pc.class_id' => $request->classId, 'student_registrations.session_term_id' => $request->session_term_id])
+            ->orderBy('u.lname', 'ASC')
+            ->orderBy('u.fname', 'ASC')
+            ->orderBy('u.mname', 'ASC')
+            ->get();
+
+        foreach ($student_info as $key => $student) {
+            // dd($student->class_description->myClass->myClass->class_name);
+            $compulsory_invoice = [];
+            $optional_invoice = [];
+            $compulsory_total = ['schedule_amount' => 0, 'paid_amount' => 0, 'balance' => 0];
+            $optional_total = ['schedule_amount' => 0, 'paid_amount' => 0, 'balance' => 0];
+            $total_balance = 0;
+            $invoice_number = '';
+            $due_balance = 0;
+            $outstanding_invoices = $student->bursary_invoice_count ? $student->bursary_invoice_count : 0;
+
+
+            foreach ($student->bursaryInvoice as $invoice) {
+
+                if (isset($invoice->scheduleInfo) && isset($invoice->scheduleInfo['paymentname'])) {
+                    $invoice_number = $invoice->invoice_number;
+
+                    $total_balance += $invoice->balance;
+                    $due_balance =   $total_balance + $outstanding_invoices;
+                    // Check if pay_option is compulsory
+                    if ($invoice->scheduleInfo['paymentname']['pay_option'] === 'COMPULSORY') {
+                        $compulsory_invoice[] = $invoice;
+                        $compulsory_total['schedule_amount'] += $invoice->schedule_amount;
+                        $compulsory_total['paid_amount'] += $invoice->paid_amount;
+                        $compulsory_total['balance'] += $invoice->balance;
+                    } else {
+                        $optional_invoice[] = $invoice;
+                        $optional_total['schedule_amount'] += $invoice->schedule_amount;
+                        $optional_total['paid_amount'] += $invoice->paid_amount;
+                        $optional_total['balance'] += $invoice->balance;
+                    }
+                }
+            }
+
+            $student_info[$key] = [
+                'compulsory_invoice' => $compulsory_invoice,
+                'optional_invoice' => $optional_invoice,
+                'compulsory_total' => $compulsory_total,
+                'optional_total' => $optional_total,
+                'total_balance' => $total_balance,
+                'invoice_number' => $invoice_number,
+                'nomenclature' => $nomenclature,
+                'outstanding_balance' => $outstanding_invoices,
+                'due_balance' => $due_balance,
+                'student' => [
+                    'lname' =>  $student->users->lname,
+                    'fname' => $student->users->fname,
+                    'mname' => $student->users->mname,
+                    'image' => $student->users->image,
+                    'class_name' => $student->class_description->myClass->myClass->class_name,
+                    'arm_name' => $student->class_description->arm_name,
+                    'prog_name' => $student->class_description->myClass->myProgramme->prog_name,
+                    'sub_school_id' => $sub_school_id,
+                    'sesname' => $student->session_term->session->sesname,
+                    'term_name' => $student->session_term->term->term_name,
+                    'sub_sch_name' => $subschool_info->sub_sch_name,
+                    'sub_sch_email' => $subschool_info->sub_sch_email,
+                    'sub_sch_phone' => $subschool_info->sub_sch_phone,
+                    'school_image' => $subschool_info->image,
+                    'sub_sch_address' => $subschool_info->sub_sch_address,
+                    'session_term_id' => $student->session_term_id,
+                    'user_id' => $student->user_id
+                ]
+            ];
+        }
+
+        return $student_info;
     }
 }
