@@ -1,13 +1,12 @@
 <template>
   <div>
-
     <div>
       <page-title :heading="heading" :subheading="subheading" :icon="icon"></page-title>
 
       <div class="card-hover-shadow-2x mb-3 card">
         <div class="card-header-tab card-header">
           <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
-            <i class="header-icon pe-7s-cash icon-gradient bg-plum-plate mr-2 "></i>
+            <i class="header-icon pe-7s-cash icon-gradient bg-plum-plate mr-2"></i>
             Settlement Reconciliation &nbsp;
             <b-badge href="#" variant="info" id="sche" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
             <b-popover target="sche" :placement="'right'" title="Settlement Reconciliation" triggers="hover focus"
@@ -31,7 +30,6 @@
                 </div>
               </div>
               <b-card title="Revenue Amount" class="main-card shadow-md mb-4">
-
                 <ReeconciliationGraph />
               </b-card>
             </div>
@@ -39,76 +37,40 @@
             <div class="col-md-3">
               <div class="row text-center pl-5 pr-5">
                 <div class="col-md-12 mb-3" style="font-weight: 800">
-                  <span style="font-size: 15px;">Settlement</span>
-                  <span style="font-size: 15px;">Reconciliation</span>
+                  <span style="font-size: 15px">Settlement</span>
+                  <span style="font-size: 15px">Reconciliation</span>
                   <!-- <p style="font-size: 15px;"><b>Settlement Reconciliation</b></p> -->
                 </div>
 
-                <div class="col-md-12 mb-4 shadom-md p-3" style="
-                                        border: 2px solid #d9d9d9;
-                                        border-radius: 7px;
-                                    ">
-                  <div style="
-                                            font-weight: 700;
-                                            font-size: 12px;
-                                        ">
+                <div class="col-md-12 mb-4 shadom-md p-3" style="border: 2px solid #d9d9d9; border-radius: 7px">
+                  <div style="font-weight: 700; font-size: 12px">
                     <i>Today:</i>
                   </div>
-                  <div style="
-                                            font-weight: 700;
-                                            font-size: 21px;
-                                        " class="text-success">
+                  <div style="font-weight: 700; font-size: 21px" class="text-success">
                     N 600, 000
                   </div>
                 </div>
-                <div class="col-md-12 shadom-md mb-4 p-4" style="
-                                        border: 2px solid #d9d9d9;
-                                        border-radius: 7px;
-                                    ">
-                  <div style="
-                                            font-weight: 700;
-                                            font-size: 12px;
-                                        ">
+                <div class="col-md-12 shadom-md mb-4 p-4" style="border: 2px solid #d9d9d9; border-radius: 7px">
+                  <div style="font-weight: 700; font-size: 12px">
                     <i>This Week:</i>
                   </div>
-                  <div style="
-                                            font-weight: 700;
-                                            font-size: 21px;
-                                        " class="text-success">
+                  <div style="font-weight: 700; font-size: 21px" class="text-success">
                     N 600, 000
                   </div>
                 </div>
-                <div class="col-md-12 mb-4 shadom-md p-4" style="
-                                        border: 2px solid #d9d9d9;
-                                        border-radius: 7px;
-                                    ">
-                  <div style="
-                                            font-weight: 700;
-                                            font-size: 12px;
-                                        ">
+                <div class="col-md-12 mb-4 shadom-md p-4" style="border: 2px solid #d9d9d9; border-radius: 7px">
+                  <div style="font-weight: 700; font-size: 12px">
                     <i>This Month:</i>
                   </div>
-                  <div style="
-                                            font-weight: 700;
-                                            font-size: 21px;
-                                        " class="text-success">
+                  <div style="font-weight: 700; font-size: 21px" class="text-success">
                     N 600, 000
                   </div>
                 </div>
-                <div class="col-md-12 p-4 shadom-md" style="
-                                        border: 2px solid #d9d9d9;
-                                        border-radius: 7px;
-                                    ">
-                  <div style="
-                                            font-weight: 700;
-                                            font-size: 12px;
-                                        ">
+                <div class="col-md-12 p-4 shadom-md" style="border: 2px solid #d9d9d9; border-radius: 7px">
+                  <div style="font-weight: 700; font-size: 12px">
                     <i>This Year:</i>
                   </div>
-                  <div style="
-                                            font-weight: 700;
-                                            font-size: 21px;
-                                        " class="text-success">
+                  <div style="font-weight: 700; font-size: 21px" class="text-success">
                     N 600, 000
                   </div>
                 </div>
@@ -118,21 +80,13 @@
 
           <div class="row mt-3">
             <div class="col-md-3 d-flex flex-column mb-3">
-              <div style="
-                                    position: absolute;
-                                    top: -18px;
-                                    font-weight: 700;
-                                ">
+              <div style="position: absolute; top: -18px; font-weight: 700">
                 <i>From:</i>
               </div>
               <input type="date" class="form-control" />
             </div>
             <div class="col-md-3 d-flex flex-column mb-3">
-              <div style="
-                                    position: absolute;
-                                    top: -18px;
-                                    font-weight: 700;
-                                ">
+              <div style="position: absolute; top: -18px; font-weight: 700">
                 <i>To:</i>
               </div>
               <input type="date" class="form-control" />
@@ -155,7 +109,7 @@
           <div class="mt-5">
             <table class="table table-sm table-striped table-bordered table-hover table-responsive-sm">
               <thead>
-                <tr class="text-center" style=" color:#000000; font-weight: 600; font-size: 12px;">
+                <tr class="text-center" style="color: #000000; font-weight: 600; font-size: 12px">
                   <th class="px-4">#</th>
                   <th class="px-4">Revenue Code</th>
                   <th class="px-4">Revenue Name</th>
@@ -165,112 +119,216 @@
                   <th class="px-4">Outstanding Balance</th>
                   <th class="px-4">Outstanding Transactions</th>
                 </tr>
-
               </thead>
               <tbody>
                 <tr class="text-center">
-                  <td class="" style=" color:#000000; font-weight: 600; font-size: 12px; vertical-align: middle; ">
+                  <td class="" style="
+                      color: #000000;
+                      font-weight: 600;
+                      font-size: 12px;
+                      vertical-align: middle;
+                    ">
                     1
                   </td>
-                  <td class="" style=" color:#000000; font-weight: 600; font-size: 12px; vertical-align: middle; ">
+                  <td class="" style="
+                      color: #000000;
+                      font-weight: 600;
+                      font-size: 12px;
+                      vertical-align: middle;
+                    ">
                     56796
                   </td>
-                  <td style="line-height: 20px; color: rgba(0,0,0,0.53); font-weight: 600; font-size: 12px;">
+                  <td style="
+                      line-height: 20px;
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                    ">
                     <div>School Fee</div>
                   </td>
-                  <td style=" color: rgba(0,0,0,0.53); font-weight: 600; font-size: 12px; vertical-align: middle;">
+                  <td style="
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                      vertical-align: middle;
+                    ">
                     <div>5</div>
                   </td>
 
-                  <td style=" color: RGBA(0,0,0,0.53); font-weight: 600; font-size: 12px; vertical-align: middle;">
-
+                  <td style="
+                      color: RGBA(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                      vertical-align: middle;
+                    ">
                     <div>500,000</div>
                   </td>
-                  <td style=" color: rgba(0,0,0,0.53); font-weight: 600; font-size: 12px; vertical-align: middle;">
+                  <td style="
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                      vertical-align: middle;
+                    ">
                     <div>350,000</div>
-
                   </td>
-                  <td style=" color: rgba(0,0,0,0.53); font-weight: 600; font-size: 12px; vertical-align: middle;">
+                  <td style="
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                      vertical-align: middle;
+                    ">
                     <div>150,000</div>
-
                   </td>
-                  <td style=" color: rgba(0,0,0,0.53); font-weight: 600; font-size: 12px; vertical-align: middle;">
+                  <td style="
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                      vertical-align: middle;
+                    ">
                     <div>3</div>
-
                   </td>
                 </tr>
 
                 <tr class="text-center">
-                  <td class="" style=" color:#000000; font-weight: 600; font-size: 12px; vertical-align: middle; ">
+                  <td class="" style="
+                      color: #000000;
+                      font-weight: 600;
+                      font-size: 12px;
+                      vertical-align: middle;
+                    ">
                     2
                   </td>
-                  <td class="" style=" color:#000000; font-weight: 600; font-size: 12px; vertical-align: middle; ">
+                  <td class="" style="
+                      color: #000000;
+                      font-weight: 600;
+                      font-size: 12px;
+                      vertical-align: middle;
+                    ">
                     99566
                   </td>
-                  <td style="line-height: 20px; color: rgba(0,0,0,0.53); font-weight: 600; font-size: 12px;">
+                  <td style="
+                      line-height: 20px;
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                    ">
                     <div>PTA Fee</div>
                   </td>
-                  <td style=" color: rgba(0,0,0,0.53); font-weight: 600; font-size: 12px; vertical-align: middle;">
+                  <td style="
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                      vertical-align: middle;
+                    ">
                     <div>3</div>
                   </td>
 
-                  <td style=" color: RGBA(0,0,0,0.53); font-weight: 600; font-size: 12px; vertical-align: middle;">
-
+                  <td style="
+                      color: RGBA(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                      vertical-align: middle;
+                    ">
                     <div>400,000</div>
                   </td>
-                  <td style=" color: rgba(0,0,0,0.53); font-weight: 600; font-size: 12px; vertical-align: middle;">
+                  <td style="
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                      vertical-align: middle;
+                    ">
                     <div>370,000</div>
-
                   </td>
-                  <td style=" color: rgba(0,0,0,0.53); font-weight: 600; font-size: 12px; vertical-align: middle;">
+                  <td style="
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                      vertical-align: middle;
+                    ">
                     <div>30,000</div>
-
                   </td>
-                  <td style=" color: rgba(0,0,0,0.53); font-weight: 600; font-size: 12px; vertical-align: middle;">
+                  <td style="
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                      vertical-align: middle;
+                    ">
                     <div>1</div>
-
                   </td>
                 </tr>
                 <tr class="text-center">
-                  <td class="" style=" color:#000000; font-weight: 600; font-size: 12px; vertical-align: middle; ">
+                  <td class="" style="
+                      color: #000000;
+                      font-weight: 600;
+                      font-size: 12px;
+                      vertical-align: middle;
+                    ">
                     3
                   </td>
-                  <td class="" style=" color:#000000; font-weight: 600; font-size: 12px; vertical-align: middle; ">
+                  <td class="" style="
+                      color: #000000;
+                      font-weight: 600;
+                      font-size: 12px;
+                      vertical-align: middle;
+                    ">
                     334567
                   </td>
-                  <td style="line-height: 20px; color: rgba(0,0,0,0.53); font-weight: 600; font-size: 12px;">
+                  <td style="
+                      line-height: 20px;
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                    ">
                     <div>Admission Fee</div>
                   </td>
-                  <td style=" color: rgba(0,0,0,0.53); font-weight: 600; font-size: 12px; vertical-align: middle;">
+                  <td style="
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                      vertical-align: middle;
+                    ">
                     <div>2</div>
                   </td>
 
-                  <td style=" color: RGBA(0,0,0,0.53); font-weight: 600; font-size: 12px; vertical-align: middle;">
-
+                  <td style="
+                      color: RGBA(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                      vertical-align: middle;
+                    ">
                     <div>20,000</div>
                   </td>
-                  <td style=" color: rgba(0,0,0,0.53); font-weight: 600; font-size: 12px; vertical-align: middle;">
+                  <td style="
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                      vertical-align: middle;
+                    ">
                     <div>18,000</div>
-
                   </td>
-                  <td style=" color: rgba(0,0,0,0.53); font-weight: 600; font-size: 12px; vertical-align: middle;">
+                  <td style="
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                      vertical-align: middle;
+                    ">
                     <div>2,000</div>
-
                   </td>
-                  <td style=" color: rgba(0,0,0,0.53); font-weight: 600; font-size: 12px; vertical-align: middle;">
+                  <td style="
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                      vertical-align: middle;
+                    ">
                     <div>1</div>
-
                   </td>
                 </tr>
               </tbody>
             </table>
           </div>
-
         </div>
       </div>
-
     </div>
-
   </div>
 </template>
 
@@ -279,7 +337,7 @@ import Main from "@/AppLayouts/Wrappers/baseLayout";
 import PageTitle from "@/AppLayouts/Components/PageTitle";
 import VueElementLoading from "vue-element-loading";
 import Spinner from "vue-spinkit";
-import ReeconciliationGraph from './ReeconciliationGraph'
+import ReeconciliationGraph from "./ReeconciliationGraph";
 
 export default {
   name: "Settlements",
