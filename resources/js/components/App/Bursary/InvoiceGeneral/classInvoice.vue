@@ -1,6 +1,6 @@
 <template>
   <div class="container">
-    <div>
+    <div class="mb-5">
       <button
         type="button"
         class="btn btn-secondary btn-lg"
@@ -21,13 +21,20 @@
       </template>
     </vue-easy-print>
     <div>
-      <button
-        type="button"
-        class="btn btn-secondary btn-lg"
-        @click="printDemo()"
-      >
-        <b>PRINT INVOICE</b>
-      </button>
+      <div class="row">
+        <div class="col-sm-3"></div>
+        <div class="col-sm-3"></div>
+        <div class="col-sm-4"></div>
+        <div class="col-sm-2">
+          <button
+            type="button"
+            class="btn btn-secondary btn-lg"
+            @click="printDemo()"
+          >
+            <b>PRINT INVOICE</b>
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 </template>
