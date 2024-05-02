@@ -250,7 +250,8 @@ class CurruptDatabaseController extends Controller
                     foreach($students as $student) {
                         $randomInvoiceNumber = rand(10000000, 99999999);
                         $compulsory_schedules = BursarySchedule::where(['session_term_id' => $student->session_term_id, 
-                                                'class_id' => $student->class_id, 'bursary_payment_category_id' => $student->bursary_payment_category_id])
+                                                'class_id' => $student->class_id, 'bursary_payment_category_id' => $student->bursary_payment_category_id,
+                                                'status' => 'active'])
                                                 ->whereHas('paymentname', function ($q) {
                                                     $q->where('pay_option' , 'COMPULSORY');
                                                 })
@@ -262,7 +263,8 @@ class CurruptDatabaseController extends Controller
                                                 }])->get()->toArray();
 
                         $optional_schedules = BursarySchedule::where(['session_term_id' => $student->session_term_id, 
-                                                'class_id' => $student->class_id, 'bursary_payment_category_id' => $student->bursary_payment_category_id])
+                                                'class_id' => $student->class_id, 'bursary_payment_category_id' => $student->bursary_payment_category_id,
+                                                'status' => 'active'])
                                                 ->whereHas('paymentname', function ($q) {
                                                     $q->where('pay_option' , 'OPTIONAL');
                                                 })
