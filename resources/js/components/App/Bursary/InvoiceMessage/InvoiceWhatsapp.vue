@@ -15,7 +15,7 @@
                     <strong>Total</strong>
                   </div>
                   <div class="widget-subheading text-dark">
-                    Result sent by whatsapp
+                  Invoice sent by whatsapp
                   </div>
                 </div>
                 <div class="widget-content-right">
@@ -36,7 +36,7 @@
                     <strong>Total</strong>
                   </div>
                   <div class="widget-subheading text-dark">
-                    Result sent in Active Term
+                 Invoice sent in Active Term
                   </div>
                 </div>
                 <div class="widget-content-right">
@@ -177,9 +177,9 @@
                   v-if="checkedData != null && checkedData.length > 0"
                   type="button"
                   class="mr-2 btn btn-alternate float-right mb-3"
-                  @click="ResendResultByWhatsapp"
+                  @click="ResendInvoiceByWhatsapp"
                 >
-                  Resend Result
+                  Resend Invoice
                 </button>
                 <table
                   class="table table-striped table-sm table-bordered table-hover table-responsive-sm"
@@ -281,7 +281,7 @@
                   v-if="checkedData != null && checkedData.length > 0"
                   type="button"
                   class="mr-2 btn btn-alternate float-right mb-3"
-                  @click="ResendResultByWhatsapp"
+                  @click="ResendInvoiceByWhatsapp"
                 >
                   Resend Result
                 </button>
@@ -319,7 +319,7 @@
                 <button
                   class="btn btn-success mt-2 float-right"
                   style="background-color: #157324"
-                  @click="sendResultByWhatsapp()"
+                  @click="sendInvoiceByWhatsapp()"
                 >
                   <i class="fa-regular fa-file text-white"></i>
                   <b>Send invoice</b>
@@ -450,8 +450,8 @@ export default {
         phone: "",
         id: "",
       },
-      total_active_sess_term_result_whatsapp: 0,
-      total_result_whatsapp: 0,
+      total_active_sess_term_invoice_whatsapp: 0,
+      total_invoice_whatsapp: 0,
       whatsappLoad: false,
       loader: false,
       selected: [],
@@ -485,7 +485,7 @@ export default {
       this.loading = true;
       let data = this.checkedData;
       axios
-        .post("/result/messaging/whatsapp/send_result_by_whatsapp", data)
+        .post("/invoice/messaging/whatsapp/send_invoice_by_whatsapp", data)
         .then((res) => {
           if (res.status == 200) {
             toastr["success"]("Mail Sent Successfully", "success");
@@ -514,8 +514,8 @@ export default {
                 showConfirmButton: true,
                 confirmButtonText: "Buy More Units",
               })
-              .then((result) => {
-                if (result.isConfirmed) {
+              .then((invoice) => {
+                if (invoice.isConfirmed) {
                   this.showModal();
                 }
               });
@@ -567,9 +567,9 @@ export default {
         )
         .then((res) => {
           this.loading = false;
-          this.total_active_sess_term_result_whatsapp =
-            res.data.total_active_sess_term_result_whatsapp;
-          this.total_result_whatsapp = res.data.total_result_whatsapp;
+          this.total_active_sess_term_invoice_whatsapp =
+            res.data.total_active_sess_term_invoice_whatsapp;
+          this.total_invoice_whatsapp = res.data.total_invoice_whatsapp;
           this.fetchData();
         })
         .catch((err) => {
@@ -678,11 +678,11 @@ export default {
       });
     },
 
-    sendResultByWhatsapp() {
+    sendInvoiceByWhatsapp() {
       this.loading = true;
       axios
         .post(
-          this.$route("invoice.messaging.whatsapp.send_result_by_whatsapp"),
+          this.$route("invoice.messaging.whatsapp.send_invoice_by_whatsapp"),
           this.whatsappData
         )
         .then((res) => {
