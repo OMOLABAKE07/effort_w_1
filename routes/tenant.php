@@ -1204,7 +1204,8 @@ Route::middleware([
                     Route::post('/analytics', 'App\Bursary\BursaryInvoiceController@analytics')->name('bursary.analytics');
 
                     Route::group(['prefix' => '/revenue'], function () {
-                    
+                        
+                        Route::post('/revenue-amount-details', 'App\Bursary\BursaryInvoiceController@bursaryTransDetails')->name('bursary.revenue.revenue.revenue-amount-details');
                         Route::post('/revenue-amount', 'App\Bursary\BursaryInvoiceController@revenue_amount')->name('bursary.revenue.revenue-amount');
                         Route::get('/revenue_summary', 'App\Bursary\BursaryInvoiceController@revenue_summary')->name('bursary.generate.revenue_summary');
                         Route::post('/chart_data', 'App\Bursary\BursaryInvoiceController@RevenueChartData')->name('bursary.generate.renevue.chart_data');
