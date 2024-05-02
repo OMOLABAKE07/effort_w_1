@@ -48,12 +48,13 @@
             >
               Generate Invoice
             </button>
-            <button
-              class="btn btn-primary mr-3 text-light"
-              @click="printInvoice(selectedSesTerm, selectedClass)"
+            <a
+              class="btn btn-dark mr-3 text-light"
+              :href="`/bursary/generate_invoice/class_invoice/${selectedClass}/${selectedSesTerm}`"
+              target="_blank"
             >
-              Print Schedule
-            </button>
+              Print Class Invoice
+            </a>
           </div>
         </div>
 
@@ -190,8 +191,12 @@
                       <td :key="categoryName.id" class="slant align-middle">
                         {{ categoryName.name }}
                         <p>
-                          <a target="_blank" :href="`/bursary/payment/schedule/${selectedSesTerm}/${categoryName.id}`"
-                            class="btn btn-sm btn-alternate" style="padding:0.3rem 0rem; font-size: .8rem;">
+                          <a
+                            target="_blank"
+                            :href="`/bursary/payment/schedule/${selectedSesTerm}/${categoryName.id}`"
+                            class="btn btn-sm btn-alternate"
+                            style="padding: 0.3rem 0rem; font-size: 0.8rem"
+                          >
                             Update
                           </a>
                         </p>
@@ -459,7 +464,7 @@ export default {
   watch: {
     selectedClass: function () {
       this.fetchPayCategories(this.selectedSesTerm, this.selectedClass);
-      this.fetchAnalytics(this.selectedSesTerm)
+      this.fetchAnalytics(this.selectedSesTerm);
     },
   },
 
