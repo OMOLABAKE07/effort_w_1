@@ -44,10 +44,9 @@
                   <!-- <p style="font-size: 15px;"><b>Settlement Reconciliation</b></p> -->
                 </div>
 
-                <div class="col-md-12 mb-4 p-3" style="
+                <div class="col-md-12 mb-4 shadom-md p-3" style="
                                         border: 2px solid #d9d9d9;
                                         border-radius: 7px;
-                                        box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);
                                     ">
                   <div style="
                                             font-weight: 700;
@@ -62,10 +61,9 @@
                     N 600, 000
                   </div>
                 </div>
-                <div class="col-md-12 mb-4 p-4" style="
+                <div class="col-md-12 shadom-md mb-4 p-4" style="
                                         border: 2px solid #d9d9d9;
                                         border-radius: 7px;
-                                        box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);
                                     ">
                   <div style="
                                             font-weight: 700;
@@ -80,10 +78,9 @@
                     N 600, 000
                   </div>
                 </div>
-                <div class="col-md-12 mb-4 p-4" style="
+                <div class="col-md-12 mb-4 shadom-md p-4" style="
                                         border: 2px solid #d9d9d9;
                                         border-radius: 7px;
-                                        box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);
                                     ">
                   <div style="
                                             font-weight: 700;
@@ -98,10 +95,9 @@
                     N 600, 000
                   </div>
                 </div>
-                <div class="col-md-12 p-4" style="
+                <div class="col-md-12 p-4 shadom-md" style="
                                         border: 2px solid #d9d9d9;
                                         border-radius: 7px;
-                                        box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);
                                     ">
                   <div style="
                                             font-weight: 700;

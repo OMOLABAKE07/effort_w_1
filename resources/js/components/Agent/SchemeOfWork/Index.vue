@@ -222,9 +222,9 @@
                                                         <font-awesome-icon icon="th" />
                                                     </span>
                                                     <div>
-                                                        <button type="button" tabindex="0" class="dropdown-item">
-                                                            <!-- @click="
-                                                            viewMoreModal();
+                                                        <button type="button" tabindex="0" class="dropdown-item"
+                                                            @click="viewMoreModal();">
+                                                            <!-- 
                                                             setCurrent(week);
                                                             " v-if="userHasPermission(
                                                             'digital_class.scheme_of_work.edit'
@@ -238,29 +238,27 @@
                                                         </button>
                                                     </div>
                                                     <div>
-                                                        <button type="button" tabindex="0" class="dropdown-item">
-                                                            <!-- @click="
-                                                            editModal();
-                                                            setCurrent(week);
-                                                            " v-if="userHasPermission(
-                                                            'digital_class.scheme_of_work.edit'
-                                                            )
-                                                            " -->
-                                                            <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                                                        <button type="button" tabindex="0" class="dropdown-item"
+                                                            @click="editModal();">
+                                                            <!-- setCurrent(week); " v-if="
+                                                            userHasPermission( 'digital_class.scheme_of_work.edit' ) " -->
+                                                            <i class=" pe-7s-note icon-gradient bg-happy-itmeo
+                                                            mr-2"></i>
                                                             <span>Edit Content</span>
                                                         </button>
                                                     </div>
                                                     <div>
-                                                        <button type="button" tabindex="0" class="dropdown-item">
-                                                            <!-- @click="addMoreSubtopic(), setCurrent(week)" -->
+                                                        <button type="button" tabindex="0" class="dropdown-item"
+                                                            @click="addMoreSubtopic();">
+                                                            <!-- setCurrent(week)" -->
                                                             <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                                                             <span>Add Subtopic</span>
                                                         </button>
                                                     </div>
                                                     <div>
-                                                        <button type="button" tabindex="0" class="dropdown-item">
-                                                            <!-- @click="
-                                                            deleteContent(week.id, week);
+                                                        <button type="button" tabindex="0" class="dropdown-item"
+                                                            @click="deleteContent();">
+                                                            <!-- 
                                                             setCurrent(week);
                                                             " v-if="userHasPermission(
                                                             'digital_class.scheme_of_work.edit'
@@ -272,10 +270,10 @@
                                                     </div>
 
                                                     <div>
-                                                        <button type="button" tabindex="0" class="dropdown-item">
+                                                        <button type="button" tabindex="0" class="dropdown-item"
+                                                            @click="deleteTopic();">
 
-                                                            <!-- @click="
-                                                            deleteTopic(week.id, week);
+                                                            <!-- 
                                                             setCurrent(week);
                                                             " v-if="userHasPermission(
                                                             'digital_class.scheme_of_work.edit'
@@ -286,9 +284,9 @@
                                                         </button>
                                                     </div>
                                                     <div>
-                                                        <button type="button" tabindex="0" class="dropdown-item">
-                                                            <!-- @click="
-                                                            $bvModal.show('add-content');
+                                                        <button type="button" tabindex="0" class="dropdown-item" @click="
+            $bvModal.show('add-content');">
+                                                            <!-- 
                                                             setCurrent(week);
                                                             " -->
                                                             <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
@@ -296,9 +294,9 @@
                                                         </button>
                                                     </div>
                                                     <div>
-                                                        <button type="button" tabindex="0" class="dropdown-item">
-                                                            <!-- v-if="week.lesson_note_upload == 'true'" @click="
-                                                            deleteLessonNote(week.id);
+                                                        <button type="button" tabindex="0" class="dropdown-item"
+                                                            @click="deleteLessonNote();">
+                                                            <!-- v-if=" week.lesson_note_upload=='true'" 
                                                             " -->
                                                             <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                                                             <span>Delete Lesson Note</span>
@@ -328,19 +326,22 @@
                                     </tr>
                                     <tr>
                                         <!-- v-else :key="'week' + i" -->
-                                        <td></td>
-                                        <td></td>
+                                        <td>Week 2</td>
+                                        <td>Fundamental Analysis</td>
 
 
                                         <td>
                                             <!-- {{ week.subtopic }} -->
+                                            Geo-political News
                                         </td>
                                         <td>
                                             <!-- {{ week.learning_objective }} -->
+                                            Extracting Vital Information From News Event Reports
                                         </td>
 
                                         <td>
                                             <!-- {{ week.resource_links }} -->
+                                            www.hhhl.com
                                         </td>
                                         <td>
                                             <span class="ml-2">
@@ -468,13 +469,15 @@
         </div>
 
         <!-- Update scheme of work modal  here -->
-        <!-- <b-modal id="edit-scheme" size="xl" hide-footer>
+        <b-modal id="edit-scheme" size="xl" hide-footer>
             <template v-slot:modal-title>
-                Edit for {{ selectedTerm[0].term_name }} - {{ selectedClass[0].name }}
-                {{ selectedProg[0].name }} - {{ selectedSubj[0].subject_name }}
+                Edit for
+                <!-- {{ selectedTerm[0].term_name }} - {{ selectedClass[0].name }}
+                {{ selectedProg[0].name }} - {{ selectedSubj[0].subject_name }} -->
             </template>
-            <EditScheme :scheme="currentScheme" :filter="filter" @scheme-edited="getScheme(filter)" />
-        </b-modal> -->
+            <EditScheme />
+            <!-- :scheme="currentScheme" :filter="filter" @scheme-edited="getScheme(filter)" -->
+        </b-modal>
 
         <b-modal id="edit-scheme-topic" hide-footer>
             <template v-slot:modal-title>
@@ -501,29 +504,37 @@
             <!-- :scheme="currentScheme" :filter="filter" @scheme-added="getScheme(filter)" -->
         </b-modal>
 
-        <!-- <b-modal id="view-more-scheme" size="xl" hide-footer>
+        <b-modal id="view-more-scheme" size="xl" hide-footer>
             <template v-slot:modal-title>
-                View more for {{ selectedTerm[0].term_name }} -
+                View more for
+                <!-- {{ selectedTerm[0].term_name }} -
                 {{ selectedClass[0].name }} {{ selectedProg[0].name }} -
-                {{ selectedSubj[0].subject_name }}
+                {{ selectedSubj[0].subject_name }} -->
             </template>
-            <ViewMoreScheme :scheme="currentScheme" :filter="filter" @scheme-edited="getScheme(filter)" />
-        </b-modal> -->
+            <ViewMoreScheme />
+            <!-- :scheme="currentScheme" :filter="filter" @scheme-edited="getScheme(filter)" -->
+        </b-modal>
 
-        <!-- <b-modal id="add-content" hide-footer>
+        <b-modal id="add-content" hide-footer>
             <template v-slot:modal-title> Add Content </template>
 
-            <addContent :my_modal="this.$bvModal" :currentScheme="currentScheme" :filter="filter" />
-        </b-modal> -->
+            <addContent />
+            <!-- :my_modal="this.$bvModal" :currentScheme="currentScheme" :filter="filter" -->
+        </b-modal>
 
-        <!-- <b-modal id="add-more-subtopic-scheme" size="xl" hide-footer>
+        <b-modal id="add-more-subtopic-scheme" size="xl" hide-footer>
             <template v-slot:modal-title>
-                Add More SubTopic for {{ selectedSubj[0].subject_name }} -
+                Add More SubTopic for
+
+                <!-- {{ selectedSubj[0].subject_name }} -
                 {{ selectedClass[0].name }} - {{ selectedProg[0].name }} -
-                {{ selectedTerm[0].term_name }}
+                {{ selectedTerm[0].term_name }} -->
             </template>
-            <AddSubTopic :scheme="currentScheme" :filter="filter" @scheme-added="getScheme(filter)" />
-        </b-modal> -->
+            <AddSubTopic />
+            <!-- :scheme="currentScheme" :filter="filter" @scheme-added="getScheme(filter)" -->
+        </b-modal>
+
+
         <!-- <b-modal id="set-topic" size="xl" hide-footer>
             <template v-slot:modal-title>
                 Set Topic for {{ selectedSubj[0].subject_name }} -
@@ -549,6 +560,15 @@ import VuePerfectScrollbar from "vue-perfect-scrollbar";
 import Spinner from "vue-spinkit";
 import AddScheme from "./Add-Scheme.vue";
 import EditSchemeTopic from "./Edit-Scheme-Topic.vue";
+import ViewMoreScheme from "./View-More-Scheme.vue";
+import EditScheme from "./Edit-Scheme.vue";
+import AddSubTopic from "./AddSubTopic.vue";
+import addContent from "./AddContent";
+
+
+
+
+
 
 
 import {
@@ -585,7 +605,10 @@ export default {
         VueElementLoading,
         AddScheme,
         EditSchemeTopic,
-
+        ViewMoreScheme,
+        EditScheme,
+        AddSubTopic,
+        addContent
 
     },
     metaInfo() {
@@ -647,7 +670,128 @@ export default {
             this.$bvModal.show("edit-scheme-topic");
         },
 
+        viewMoreModal() {
+            this.$bvModal.show("view-more-scheme");
+        },
 
+        editModal() {
+            this.$bvModal.show("edit-scheme");
+        },
+
+        addMoreSubtopic() {
+            this.$bvModal.show("add-more-subtopic-scheme");
+        },
+
+        deleteContent() {
+            this.$swal({
+                icon: "warning",
+                title: `Delete Subtopic:`,
+                text: "Are you sure you want to Perform this operation ? ",
+                type: "warning",
+                // position: "top-end",
+                showCancelButton: true,
+                confirmButtonText: "Yes Continue!",
+                cancelButtonText: "No, Exit!",
+                cancelButtonColor: "#d92550",
+                showCloseButton: true,
+                showLoaderOnConfirm: true,
+            }).then((result) => {
+                if (result.value) {
+                    axios
+                        .post(route("digital_class.scheme_of_work.delete_subtopic"), {
+                            id: id,
+                            topic_ref_id: data.topic_reference_id,
+                        })
+                        .then((res) => {
+                            toastr.success("Subtopic Deleted Successfully");
+                            this.fetchScheme();
+                        })
+                        .catch((err) => {
+                            // this.$swal("Error", "Network Issue.Pls try again ", "error");
+                        })
+                        .finally(() => {
+                            this.loading = false;
+                        });
+                } else {
+                    this.$swal("Cancelled", "Operation Cancelled", "info");
+                    this.loading = false;
+                }
+            });
+        },
+
+        deleteTopic() {
+            this.$swal({
+                icon: "warning",
+                title: `Delete Topic:`,
+                text: "Are you sure you want to Perform this operation ? ",
+                type: "warning",
+                // position: "top-end",
+                showCancelButton: true,
+                confirmButtonText: "Yes Continue!",
+                cancelButtonText: "No, Exit!",
+                cancelButtonColor: "#d92550",
+                showCloseButton: true,
+                showLoaderOnConfirm: true,
+            }).then((result) => {
+                if (result.value) {
+                    axios
+                        .post(route("digital_class.scheme_of_work.delete_topic"), {
+                            id: id,
+                            topic_ref_id: data.topic_reference_id,
+                        })
+                        .then((res) => {
+                            toastr.success("Topic Deleted Successfully");
+                            this.fetchScheme();
+                        })
+                        .catch((err) => {
+                            // this.$swal("Error", "Network Issue.Pls try again ", "error");
+                        })
+                        .finally(() => {
+                            this.loading = false;
+                        });
+                } else {
+                    this.$swal("Cancelled", "Operation Cancelled", "info");
+                    this.loading = false;
+                }
+            });
+        },
+
+        deleteLessonNote() {
+            this.$swal({
+                icon: "warning",
+                title: `Delete Lesson Note`,
+                text: "Are you sure you want to Perform this operation ? ",
+                type: "warning",
+                // position: "top-end",
+                showCancelButton: true,
+                confirmButtonText: "Yes Continue!",
+                cancelButtonText: "No, Exit!",
+                cancelButtonColor: "#d92550",
+                showCloseButton: true,
+                showLoaderOnConfirm: true,
+            }).then((result) => {
+                if (result.value) {
+                    this.schemeLoading = true
+                    axios
+                        .post(route("digital_class.scheme_of_work.delete_lessonnote"), {
+                            scheme_of_work_id: id,
+                        })
+                        .then((res) => {
+                            toastr.success("Topic Deleted Successfully");
+                            this.fetchScheme();
+                        })
+                        .catch((err) => {
+                            // this.$swal("Error", "Network Issue.Pls try again ", "error");
+                        })
+                        .finally(() => {
+                            this.schemeLoading = false;
+                        });
+                } else {
+                    this.$swal("Cancelled", "Operation Cancelled", "info");
+                    this.schemeLoading = false;
+                }
+            });
+        },
 
     },
 

@@ -49,33 +49,30 @@
                   <h4><b>Transaction</b></h4>
                 </div>
                 <VueElementLoading :active="transactionValueLoading" spinner="line-scale" color="var(--primary)" />
-                <div class=" col-md-12 mb-4  p-3" style="border: 2px solid #d9d9d9; 
+                <div class=" col-md-12 mb-4 shadow-md p-3" style="border: 2px solid #d9d9d9; 
                   border-radius:7px; 
-                  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);">
+                  ">
                   <div style="font-weight: 700; font-size: 12px;"><i>Today:</i></div>
                   <div style="font-weight: 700; font-size: 21px;" class="text-success">
                     &#8358; {{ Number(transactionValueData.today_total).toLocaleString() }}
                   </div>
                 </div>
-                <div class=" col-md-12 mb-4 p-4" style="border: 2px solid #d9d9d9; 
-                  border-radius:7px; 
-                  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);">
+                <div class=" col-md-12 mb-4 shadow-md p-4" style="border: 2px solid #d9d9d9; 
+                  border-radius:7px;">
                   <div style="font-weight: 700; font-size: 12px;"><i>This Week:</i></div>
                   <div style="font-weight: 700; font-size: 21px;" class="text-success">
                     &#8358; {{ Number(transactionValueData.this_week_total).toLocaleString() }}
                   </div>
                 </div>
-                <div class=" col-md-12 mb-4 p-4" style="border: 2px solid #d9d9d9; 
-                  border-radius:7px; 
-                  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);">
+                <div class=" col-md-12 shadow-md mb-4 p-4" style="border: 2px solid #d9d9d9; 
+                  border-radius:7px; ">
                   <div style="font-weight: 700; font-size: 12px;"><i>This Month:</i></div>
                   <div style="font-weight: 700; font-size: 21px;" class="text-success">
                     &#8358; {{ Number(transactionValueData.this_month_total).toLocaleString() }}
                   </div>
                 </div>
-                <div class="col-md-12 p-4" style="border: 2px solid #d9d9d9; 
-                  border-radius:7px; 
-                  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);">
+                <div class="col-md-12 shadow-md p-4" style="border: 2px solid #d9d9d9; 
+                  border-radius:7px;">
                   <div style="font-weight: 700; font-size: 12px;"><i>This Year:</i></div>
                   <div style="font-weight: 700; font-size: 21px;" class="text-success">
                     &#8358; {{ Number(transactionValueData.this_year_total).toLocaleString() }}
@@ -166,10 +163,10 @@
                   <td>{{ data.trans_date }}</td>
                   <td class="text-center">
                     <div class="badge" :class="{
-                      'badge-warning': data.status == 'PENDING',
-                      'badge-danger': data.status == 'DECLINED',
-                      'badge-success': data.status == 'APPROVED',
-                    }">
+        'badge-warning': data.status == 'PENDING',
+        'badge-danger': data.status == 'DECLINED',
+        'badge-success': data.status == 'APPROVED',
+      }">
                       {{ data.status }}
                     </div>
 
