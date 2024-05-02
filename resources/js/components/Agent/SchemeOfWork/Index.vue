@@ -181,9 +181,9 @@
                                                     )
                                                     " -->
                                                     <i class="pe-7s-note icon-gradient bg-happy-itmeo"
-                                                        style="cursor: pointer; font-size: 20px">
-                                                        <!-- @click="
-                                                        editModal2();
+                                                        style="cursor: pointer; font-size: 20px;"
+                                                        @click="editModal2();">
+                                                        <!-- 
                                                         setCurrent(week);
                                                         setCurrentEditTopic(filter);
                                                         " -->
@@ -476,17 +476,19 @@
             <EditScheme :scheme="currentScheme" :filter="filter" @scheme-edited="getScheme(filter)" />
         </b-modal> -->
 
-        <!-- <b-modal id="edit-scheme-topic" hide-footer>
+        <b-modal id="edit-scheme-topic" hide-footer>
             <template v-slot:modal-title>
-                Edit for {{ selectedTerm[0].term_name }} - {{ selectedClass[0].name }}
-                {{ selectedProg[0].name }} - {{ selectedSubj[0].subject_name }}
+                Edit for
+                <!-- {{ selectedTerm[0].term_name }} - {{ selectedClass[0].name }}
+                {{ selectedProg[0].name }} - {{ selectedSubj[0].subject_name }} -->
             </template>
-            <EditSchemeTopic :scheme="currentScheme" :filter="filter" :scheme_term_all="sesTermAll"
-                :scheme_prog_all="school_programmes" @get_scheme_class="getClasses()"
-                :scheme_class_desc="class_descriptions" @scheme-edited="getScheme(filter)"
-                :getClassesLoading="getClassesLoading" :class_descriptions="class_descriptions"
-                :schemeWeeks="schemeWeeks" />
-        </b-modal> -->
+            <EditSchemeTopic />
+            <!-- :scheme="currentScheme" :filter="filter" :scheme_term_all="sesTermAll"
+            :scheme_prog_all="school_programmes" @get_scheme_class="getClasses()"
+            :scheme_class_desc="class_descriptions" @scheme-edited="getScheme(filter)"
+            :getClassesLoading="getClassesLoading" :class_descriptions="class_descriptions"
+            :schemeWeeks="schemeWeeks" -->
+        </b-modal>
 
         <b-modal id="add-multiple-scheme" size="xl" hide-footer>
             <template v-slot:modal-title>
@@ -546,6 +548,8 @@ import { library } from "@fortawesome/fontawesome-svg-core";
 import VuePerfectScrollbar from "vue-perfect-scrollbar";
 import Spinner from "vue-spinkit";
 import AddScheme from "./Add-Scheme.vue";
+import EditSchemeTopic from "./Edit-Scheme-Topic.vue";
+
 
 import {
     faTrashAlt,
@@ -580,6 +584,8 @@ export default {
         Spinner,
         VueElementLoading,
         AddScheme,
+        EditSchemeTopic,
+
 
     },
     metaInfo() {
@@ -635,6 +641,10 @@ export default {
             } else {
                 this.allDropdownsFilled = false;
             }
+        },
+
+        editModal2() {
+            this.$bvModal.show("edit-scheme-topic");
         },
 
 
