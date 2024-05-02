@@ -23,6 +23,8 @@ use Inertia\Inertia;
 
 class BursaryController extends Controller
 {
+
+   
     public function bursary()
     {
         return Inertia::render('App/Bursary/Index');
@@ -159,10 +161,32 @@ class BursaryController extends Controller
     public function newClassPayment(Request $request)
     {
         // tenancy()->initialize($tenant_id);
-        // return $tenant_id;
+        // return $request-> filters;
+        $subschool_id = Cookie::get('current_sub_school');
+        // return $subschool_details->sub_sch_name;
+        
+        $burActiveSesTerm = getActiveBursarySesTerm($subschool_id)->value;
+        
+        // 'sub_school_name' => $subschool_details->sub_sch_name,
         $classDescID = $request->filters['classDescId'];
         $progId = $request->filters['progId'];
+        $subschool_details = $request->get('sub_sch_name');
+        // $subschool_details = $subschool_details->sub_sch_name'sub_school_name';
         $searchData = $request->input('filters.searchData');
+        $activesessionTermID = $request['filters']['activesessionTermID'];
+        // dd($subschool_details);
+        
+
+
+        $classes = DB::table('class_descriptions as cd')
+                // ->join('classes as c', 'c.id', '=', 'cd.class_id')
+                ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
+                ->join('classes as c', 'c.id', '=', 'pc.class_id')
+                ->join('divisions as d', 'c.division_id', '=', 'd.id')
+                ->select('cd.id as class_description_id', 'c.class_name', 'cd.arm_name')
+                ->where(['d.sub_school_id' => $subschool_id,'cd.id' => $classDescID])->orderBy('c.class_name')->first();
+
+
 
         $query = StudentRegistration::with('user')
             ->join('users', 'users.id', 'student_registrations.user_id')
@@ -173,7 +197,8 @@ class BursaryController extends Controller
             ->orderBy('users.lname', 'ASC')
             ->orderBy('users.fname', 'ASC')
             ->orderBy('users.mname', 'ASC');
-            
+
+           
 
         if (!is_null($searchData)) {
             $query->where('fname', 'like', "%{$searchData}%")
@@ -192,19 +217,31 @@ class BursaryController extends Controller
                 $q->where('pay_option', 'COMPULSORY');
             })
                 ->where('user_id', $stu_reg['user_id']);
+
+                if (!empty($activesessionTermID)) {
+                    $compulsory_invoice->where('session_term_id',$burActiveSesTerm);
+                }
+
             $optional_invoice = BursaryInvoice::whereHas('scheduleInfo.paymentname', function ($q) {
                 $q->where('pay_option', 'OPTIONAL');
             })
                 ->where('user_id', $stu_reg['user_id']);
+
+                if (!empty($activesessionTermID)) {
+                    $optional_invoice->where('session_term_id',$burActiveSesTerm);
+                }
             $student_registration[$key]['total_compulsory'] = $compulsory_invoice->sum('schedule_amount');
             $student_registration[$key]['total_optional'] = $optional_invoice->sum('schedule_amount');
             $student_registration[$key]['total_payable'] = $optional_invoice->sum('schedule_amount') + $compulsory_invoice->sum('schedule_amount');
             $student_registration[$key]['total_balance'] = $optional_invoice->sum('balance') + $compulsory_invoice->sum('balance');
             $student_registration[$key]['total_paid'] = $optional_invoice->sum('paid_amount') + $compulsory_invoice->sum('paid_amount');
         }
+        $subschool_details = SubSchool::where('id', $subschool_id)->first();
+
         $student = $student_registration->toArray();
+        return response()->json(['students' => $student,'subschool_details' => $subschool_details->sub_sch_name,'class_name' =>  $classes->class_name, 'arm_name' => $classes->arm_name]);
         
-        return $student;
+        // return $student;
     }
 
     public function fetchModalData(Request $request){

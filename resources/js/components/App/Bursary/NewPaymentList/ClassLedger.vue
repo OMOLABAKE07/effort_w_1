@@ -23,6 +23,7 @@
                             :content="'Here allows you to view amount paid by each student for each payment name.'">
                         </b-popover>
                     </div>
+
                 </div>
                 <div class="container">
                     <div class="row justify-content-center">
@@ -41,7 +42,7 @@
                                                     <h6>Total Expected</h6>
                                                     <div class="">
                                                         <span class="widget-numbers text-warning">{{ compulsoryTotal |
-                    toCurrency }}</span>
+                toCurrency }}</span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -53,14 +54,14 @@
                                         <div class="widget-title text-center text-white">
                                             <span><b>Total Paid:</b></span> <br>
                                             <span style="color: #6dfcb2; " class="widget-numbers">{{ totalPaid |
-                    toCurrency }}</span>
+                toCurrency }}</span>
                                         </div>
                                     </div>
                                     <div class="right">
                                         <div class="widget-title text-center text-white">
                                             <span><b>Balance:</b></span> <br>
                                             <span class="widget-numbers" style="color: #6dfcb2;">{{ totalBalance |
-                    toCurrency }}</span>
+                toCurrency }}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -79,7 +80,8 @@
                                             <div class="widget-chart-flex justify-content-center">
                                                 <div class="widget-title text-bold">
                                                     <h6>Total Expected</h6>
-                                                    <span class="widget-numbers text-warning">{{ optionalTotal | toCurrency
+                                                    <span class="widget-numbers text-warning">{{ optionalTotal |
+                toCurrency
                                                         }}</span>
                                                 </div>
                                             </div>
@@ -91,14 +93,15 @@
                                         <div class="widget-title text-center text-white">
                                             <span><b>Total Paid:</b></span> <br>
                                             <span class="widget-numbers" style="color: #6dfcb2;">{{ optionalTotalPaid |
-                    toCurrency }}</span>
+                toCurrency }}</span>
                                         </div>
                                     </div>
                                     <div class="right">
                                         <div class="widget-title text-center text-white">
                                             <span><b>Balance:</b></span> <br>
-                                            <span class="widget-numbers" style="color: #6dfcb2;">{{ optionalTotalBalance |
-                    toCurrency }}</span>
+                                            <span class="widget-numbers" style="color: #6dfcb2;">{{ optionalTotalBalance
+                |
+                toCurrency }}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -116,11 +119,11 @@
                                         <h6>Total Expected</h6>
                                         <div class="">
                                             <span class="widget-numbers2 text-warning">{{ outstandingBalance |
-                    toCurrency }}</span>
+                toCurrency }}</span>
                                         </div>
                                     </div>
                                 </div>
-    
+
                             </div>
                         </div>
                     </div>
@@ -177,7 +180,7 @@
                     </div>
                     <div class="card-body">
                         <vue-easy-print tableShow ref="easyPrint">
-                            <div v-if="paymentList && paymentList.data && paymentList.data.length > 0" role="alert"
+                            <div v-if="paymentList && paymentList.students && paymentList.students.data && paymentList.students.data.length > 0" role="alert"
                                 aria-live="polite" aria-atomic="true" class="print-alert alert alert-info">
                                 <div class="col-sm-12">
                                     <div class="text-center bg-body-light py-2 mb-2">
@@ -196,8 +199,17 @@
                                     </div>
                                 </div>
                             </div>
-
-                            <table v-if="paymentList && paymentList.data && paymentList.data.length > 0"
+                            <div class="btn-actions-pane-left text-capitalize print-hide">
+                                <b>View Payment by Session</b>
+                                <toggle-button :color="'var(--info)'" :labels="{ checked: 'YES', unchecked: 'NO' }"
+                                    @change="toggleSession($event)" />
+                            </div>
+                         
+                            <div class="school_name text-center print-only mb-5" v-if="paymentList && paymentList.students && paymentList.students.data && paymentList.students.data.length > 0">
+                                <h3><b>{{ paymentList.subschool_details }}  </b></h3>
+                                <h4><b>Class Ledger for: {{ paymentList.class_name + " " + paymentList.arm_name }}</b></h4>
+                            </div>
+                            <table v-if="paymentList && paymentList.students && paymentList.students.data && paymentList.students.data.length > 0"
                                 class="table table-sm table-striped table-bordered table-hover table-responsive-sm">
                                 <thead>
                                     <th>#</th>
@@ -213,7 +225,7 @@
                                     <th width="8%">Action </th>
                                 </thead>
                                 <tbody>
-                                    <tr v-for="(student, index) in paymentList && paymentList.data"
+                                    <tr v-for="(student, index) in paymentList && paymentList.students && paymentList.students.data"
                                         :key="student.user_id">
                                         <td> {{ index + 1 }}</td>
                                         <td>
@@ -290,7 +302,7 @@
                     </div>
                 </div>
                 <div class="d-block text-right card-footer">
-                    <pagination :links="paymentList && paymentList.data && paymentList.links"
+                    <pagination :links="paymentList &&  paymentList.students && paymentList.students.data && paymentList.students.data.links"
                         v-on:fetchDataFrom="getNextPage($event)"></pagination>
                 </div>
             </div>
@@ -313,6 +325,7 @@ import VueElementLoading from "vue-element-loading";
 import vueEasyPrint from "vue-easy-print";
 import Slick from "vue-slick";
 import Spinner from "vue-spinkit";
+import { ToggleButton } from 'vue-js-toggle-button';
 import Trend from "vuetrend";
 import { library } from "@fortawesome/fontawesome-svg-core";
 import Pagination from "@/AgentLayouts/Components/Pagination.vue";
@@ -345,6 +358,7 @@ export default {
         Spinner,
         Pagination,
         StudentPay,
+        ToggleButton,
         InvoiceGeneral
 
     },
@@ -358,6 +372,7 @@ export default {
                 progId: '',
                 paymentType: "",
                 status: "COMPULSORY",
+                activesessionTermID: ""
             },
             form: {},
             pagination: {},
@@ -393,7 +408,10 @@ export default {
             analytics_data: "",
             optionalTotalPaid: "",
             optionalTotalBalance: "",
-            student_id: ''
+            student_id: '',
+            showPrintHeader: false,
+            schoolName: "Tai Solanrin University of Education Secondary School",
+            selectedClass: "Selected Class",
         }
     },
     filters: {
@@ -418,6 +436,18 @@ export default {
         }
     },
     methods: {
+        toggleSession(value) {
+            // return console.log(value.value, 1313131); 
+            if (value.value == true) {
+                // Fetch data by session term
+                this.filter.activesessionTermID = "active"; // Set your session term ID
+                this.newClassPayment();
+            } else {
+                // Fetch data normally
+                this.filter.activesessionTermID = ""; // Reset session term ID
+                this.newClassPayment();
+            }
+        },
         setCurrent(trans, student_id) {
             this.current = trans;
         },
@@ -507,6 +537,8 @@ export default {
                 .post(uri, { filters: this.filter })
                 .then((response) => {
                     this.paymentList = response.data;
+
+                    console.log(this.paymentList);
                 })
                 .catch((err) => {
                     // Handle error
@@ -555,11 +587,23 @@ export default {
             this.$refs.easyPrint.print();
         },
         printDemo() {
-            const btn = document.querySelectorAll('.print-alert');
+            const schoolNameDiv = document.querySelector('.school_name');
+    if (schoolNameDiv) {
+        schoolNameDiv.style.display = 'none';
+    }
+
+            const btn = document.querySelectorAll('.print-alert, .print-hide' );
             btn.forEach((btn) => {
                 btn.style.display = 'none';
             });
             this.$refs.easyPrint.print();
+
+            // Show the hidden button after printing
+            setTimeout(() => {
+                btn.forEach((btn) => {
+                    btn.style.display = 'block';
+                });
+            }, 1000);
         },
         generateExcel() {
             this.showPrintExcelLoading = true;
@@ -793,7 +837,7 @@ export default {
 
 .custom-widget .widget-title {
     text-align: center;
-    
+
 }
 
 .big-icon {
@@ -806,5 +850,13 @@ export default {
 .title {
     margin-bottom: 4px;
     /* Adjust the space between title and content */
+}
+@media print {
+    .print-only {
+        display: block !important;
+    }
+}
+.print-only {
+    display: none;
 }
 </style>
