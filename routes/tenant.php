@@ -6,6 +6,7 @@ use App\Http\Controllers\App\BursaryController;
 use App\Http\Controllers\App\SchemeOfWorkController;
 use App\Http\Controllers\App\SessionTermController;
 use App\Http\Controllers\LessonNoteController;
+use App\Http\Controllers\StudentLessonNoteController;
 use Carbon\Carbon;
 use App\Tenant\User;
 use Illuminate\Support\Facades\Auth;
@@ -339,6 +340,7 @@ Route::middleware([
             |--------------------------------------------------------------------------
             |
             */
+
             Route::group(['prefix' => '/student_lesson_note'], function () {
                 Route::get('/', [LessonNoteController::class, 'Index'])->name('lesson_note.index');
                 Route::get('/subject_assessment', [LessonNoteController::class, 'subjectAssessment'])->name('subject_assessment');
@@ -347,14 +349,17 @@ Route::middleware([
                 Route::get('/end_exam', [LessonNoteController::class, 'end_exam'])->name('end_exam');
 
 
-                Route::get('/student_lesson_note/lesson_note', [LessonNoteController::class, 'LessonNote'])->name('student_lesson_note.lesson_note');
-                Route::get('/student_lesson_note/weeks', [LessonNoteController::class, 'fetchWeek'])->name('student_lesson_note.weeks');
+                
+                Route::group(['prefix' => '/teacher_lesson_note'], function () {
+                    Route::get('/', [LessonNoteController::class, 'teacher_index'])->name('lesson_note.index');
+    
+                });
             });
-
-            Route::group(['prefix' => '/teacher_lesson_note'], function () {
-                Route::get('/', [LessonNoteController::class, 'teacher_index'])->name('lesson_note.index');
-
-            });
+            Route::group(['prefix' => '/lesson_note'], function () {
+                Route::get('/student_lesson_note/lesson_note', [StudentLessonNoteController::class, 'LessonNote'])->name('student_lesson_note.lesson_note');
+                Route::get('/student_lesson_note/weeks', [StudentLessonNoteController::class, 'fetchWeek'])->name('student_lesson_note.weeks');
+    
+        });
 
 
             /*
