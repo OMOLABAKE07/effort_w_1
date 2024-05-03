@@ -534,17 +534,18 @@ Route::middleware([
                 Route::get('/newStudentPay', 'App\BursaryController@studentPay')->name('bursary.student_pay');
                 Route::post('/fetchAnalytics', 'App\BursaryController@fetchAnalytics')->name('bursary.fetch_analytics');
                 Route::post('/fetch_modal_data', 'App\BursaryController@fetchModalData')->name('bursary.fetch_modal_data');
+                Route::get('/getProgrammesForClassLedger', 'App\BursaryController@getProgrammesForClassLedger')->name('bursary.get_programmes_for_class_ledger');
+                Route::get('/getClassesForClassLedger', 'App\BursaryController@getClassesForClassLedger')->name('bursary.getClassesForClassLedger');
 
 
                 Route::post('/newClassPayment', 'App\BursaryController@newClassPayment')->name('bursary.new_class_payment');
                 Route::get('/payment-type', 'App\BursaryController@paymentType')->name('bursary.payment_type');
-
                 Route::post('/studentPay', 'App\BursaryReportController@studentPay')->name('bursary.student_pay');
             });
             // end Busary Routes
 
 
-
+            
 
             /*
             |--------------------------------------------------------------------------
