@@ -5,6 +5,7 @@ use App\Http\Controllers\Agent\HomeController;
 use App\Http\Controllers\App\Messaging\SmsController;
 use App\Http\Controllers\FrequentlyAskedQuestionsController;
 use App\Http\Controllers\PayCashSubscriptionController;
+use App\Http\Controllers\SchemeOfWorkForLessonNoteController;
 use App\Http\Controllers\Web\WebController;
 use App\Permission;
 use App\State;
@@ -452,7 +453,16 @@ Route::prefix('/agent')->name('agent.')->namespace('Agent')->group(function () {
         Route::post('/get_pay_cash_transaction', [PayCashSubscriptionController::class, 'get_pay_cash_transaction'])->name('get_pay_cash_transaction');
         Route::post('/pay_cash_subscription/edit', [PayCashSubscriptionController::class, 'edit_pay_cash_transaction'])->name('edit_pay_cash_subscription');
         Route::post('/pay_cash_subscription/delete', [PayCashSubscriptionController::class, 'delete_pay_cash_transaction'])->name('delete_pay_cash_subscription');
+
+
+        // Scheme Of Work Route
+
+        Route::group(['prefix' => '/scheme_of_work'], function () {
+            Route::get('/', [SchemeOfWorkForLessonNoteController::class, 'index'])->name('scheme_of_work_for_lesson_note');
+        });
     });
+
+
     Route::get('/sms_subscription', [SmsController::class, 'create_subschool_sms_entry'])->name('agent.sms_subscription');
 
     Route::get('/assign_perm_to_role', 'HomeController@perm_to_role');

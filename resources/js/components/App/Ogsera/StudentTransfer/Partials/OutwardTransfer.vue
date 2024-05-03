@@ -180,7 +180,7 @@
                                             <td>
                                                 {{
                                     user.session_term &&
-                                                user.session_term.session.session_name
+                                    user.session_term.session.session_name
                                                 }}({{
                                                 user.session_term && user.session_term.term.term_name
                                                 }})
@@ -333,20 +333,32 @@ export default {
             });
         },
 
-        getTransferHistory(filters = null) {
+        getTransferHistory(filters = null, url = false) {
 
             this.loading = true;
-            axios
-                .post("/ogsera/get_outward_transfer_history",
-                    {
-                        school_code: this.$page.tenant.school_code,
-                        filters: this.filters
-                    }, {
-                    headers: {
-                        "Content-Type": "application/json",
-                        "Accept": "application/json",
-                    }
-                })
+
+            let endpoint = url ? url : "/ogsera/get_outward_transfer_history"
+            // axios
+            //     .post("/ogsera/get_outward_transfer_history",
+            //         {
+            //             school_code: this.$page.tenant.school_code,
+            //             filters: this.filters
+            //         }, {
+            //         headers: {
+            //             "Content-Type": "application/json",
+            //             "Accept": "application/json",
+            //         }
+            //     })
+
+            axios.post(endpoint, {
+                school_code: this.$page.tenant.school_code,
+                filters: filters
+            }, {
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json",
+                }
+            })
                 .then((res) => {
                     this.quickTransfer = res.data.data;
                     this.loading = false;

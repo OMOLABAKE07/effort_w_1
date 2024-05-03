@@ -82,6 +82,11 @@ class StudentRegistration extends Model
         return $this->belongsTo(User::class, 'user_id', 'id');
     }
 
+    public function bursaryInvoice()
+    {
+        return $this->hasMany(BursaryInvoice::class, 'user_id', 'user_id');
+    }
+
     // public function transactions()
     // {
     //     return $this->hasMany(BursaryPaymentTransaction::class, 'user_id', 'user_id');

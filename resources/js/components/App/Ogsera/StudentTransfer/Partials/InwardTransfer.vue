@@ -351,20 +351,34 @@ export default {
             this.user_info = data;
         },
 
-        getTransferHistory(filters = null) {
+        getTransferHistory(filters = null, url = false) {
             this.loading = true;
-            axios
-                .post("/ogsera/get_inward_transfer_history",
-                    {
-                        school_code: this.$page.tenant.school_code,
-                        filters: this.filters
-                    }, {
-                    headers: {
-                        "Content-Type": "application/json",
-                        "Accept": "application/json",
-                    }
-                })
+
+            let endpoint = url ? url : "/ogsera/get_inward_transfer_history";
+
+            // axios
+            //     .post("/ogsera/get_inward_transfer_history",
+            //         {
+            //             school_code: this.$page.tenant.school_code,
+            //             filters: this.filters
+            //         }, {
+            //         headers: {
+            //             "Content-Type": "application/json",
+            //             "Accept": "application/json",
+            //         }
+            //     })
+
+            axios.post(endpoint, {
+                school_code: this.$page.tenant.school_code,
+                filters: filters
+            }, {
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json",
+                }
+            })
                 .then((res) => {
+                    console.log(this.quickTransfer, 11);
                     this.quickTransfer = res.data.data;
                     this.loading = false;
                 })

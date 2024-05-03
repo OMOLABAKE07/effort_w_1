@@ -1,7 +1,8 @@
 <template>
-    <div class="card container">
+    <transition name="fade" mode="out-in">
         <div>
-            <page-title :heading="heading" :subheading="subheading" :icon="icon"></page-title>
+            <page-title :heading="heading" :subheading="subheading" :icon="icon">
+            </page-title>
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb">
                     <li class="breadcrumb-item"><inertia-link :href="$route('home')">Dashboard</inertia-link></li>
@@ -9,104 +10,121 @@
                     <li class="breadcrumb-item active" aria-current="page">Class Ledger</li>
                 </ol>
             </nav>
-        </div>
-        <div>
+
             <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
-            <div class="card-body">
-                <div class="row ">
-                    <!-- Display Compulsory Fees -->
-                    <div class="col-md-4 col-sm-12 ">
-                        <div class="title text-center d-flex align-items-left justify-content-center">
-                            <i class="lnr-laptop-phone one text-warning opacity-8  small-icon"></i>
-                            <h5 class="text-success title-txt pr-5">Compulsory Fees</h5>
-                        </div>
-                        <div class="layout">
-                            <div class="top">
-                                <div class="card widget-chart widget-chart2 bg-vicious-stance">
-                                    <div class="widget-chart-content text-white">
-                                        <div class="widget-chart-flex justify-content-center">
-                                            <div class="widget-title">
-                                                <h6>Total Expected</h6>
-                                                <div class="">
-                                                    <span class="widget-numbers text-warning">{{compulsoryTotal | toCurrency }}</span>
+            <div class="card-hover-shadow-2x mb-3 card">
+                <div class="card-header-tab card-header">
+                    <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
+                        <i class="header-icon pe-7s-cash icon-gradient bg-plum-plate mr-2"></i>
+                        View Class Ledger &nbsp;
+                        <b-badge href="#" variant="info" id="sche" pill><i class="fa fa-question"
+                                aria-hidden="true"></i></b-badge>
+                        <b-popover target="sche" :placement="'right'" title="Class Ledger" triggers="hover focus"
+                            :content="'Here allows you to view amount paid by each student for each payment name.'">
+                        </b-popover>
+                    </div>
+
+                </div>
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <!-- Display Compulsory Fees -->
+                        <div class="col-md-4 col-sm-12 ">
+                            <div class="title text-center d-flex align-items-left justify-content-center">
+                                <i class="lnr-laptop-phone oneOpt1 text-info big-icon"></i>
+                                <h3 class="text-dark title-txt">Compulsory Fees</h3>
+                            </div>
+                            <div class="layout">
+                                <div class="top">
+                                    <div class="card widget-chart widget-chart2 bg-vicious-stance">
+                                        <div class="widget-chart-content text-white">
+                                            <div class="widget-chart-flex justify-content-center">
+                                                <div class="widget-title">
+                                                    <h6>Total Expected</h6>
+                                                    <div class="">
+                                                        <span class="widget-numbers text-warning">{{ compulsoryTotal |
+                toCurrency }}</span>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="bottom bg-vicious-stance">
-                                <div class="left">
-                                    <div class="widget-title text-center text-white">
-                                        <span><b>Total Paid:</b></span> <br>
-                                        <span style="color: #6dfcb2; " class="widget-numbers">{{ totalPaid |
+                                <div class="bottom bg-vicious-stance">
+                                    <div class="left">
+                                        <div class="widget-title text-center text-white">
+                                            <span><b>Total Paid:</b></span> <br>
+                                            <span style="color: #6dfcb2; " class="widget-numbers">{{ totalPaid |
                 toCurrency }}</span>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="right">
-                                    <div class="widget-title text-center text-white">
-                                        <span><b>Balance:</b></span> <br>
-                                        <span class="widget-numbers" style="color: #6dfcb2;">{{ totalBalance |
+                                    <div class="right">
+                                        <div class="widget-title text-center text-white">
+                                            <span><b>Balance:</b></span> <br>
+                                            <span class="widget-numbers" style="color: #6dfcb2;">{{ totalBalance |
                 toCurrency }}</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Display Optional Fees -->
-                    <div class="col-md-4 col-sm-12 ">
-                        <div class="title text-center d-flex align-items-center justify-content-center">
-                            <i class="lnr-graduation-hat oneOpt1 text-danger"></i>
-                            <h5 class="text-success title-txt pr-5">Optional Fees</h5>
-                        </div>
-                        <div class="layout">
-                            <div class="top">
-                                <div class="card widget-chart widget-chart2 bg-vicious-stance">
-                                    <div class="widget-chart-content text-white">
-                                        <div class="widget-chart-flex justify-content-center">
-                                            <div class="widget-title text-bold">
-                                                <h6>Total Expected</h6>
-                                                <span class="widget-numbers text-warning">{{ optionalTotal | toCurrency
-                                                    }}</span>
-                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="bottom bg-vicious-stance">
-                                <div class="left">
-                                    <div class="widget-title text-center text-white">
-                                        <span><b>Total Paid:</b></span> <br>
-                                        <span class="widget-numbers" style="color: #6dfcb2;">{{ optionalTotalPaid |
-                toCurrency }}</span>
+                        </div>
+                        <!-- Display Optional Fees -->
+                        <div class="col-md-4 col-sm-12 ">
+                            <div class="title text-center d-flex align-items-center justify-content-center">
+                                <i class="lnr-graduation-hat oneOpt text-danger big-icon"></i>
+                                <h3 class="text-dark title-txt">Optional Fees</h3>
+                            </div>
+                            <div class="layout">
+                                <div class="top">
+                                    <div class="card widget-chart widget-chart2 bg-vicious-stance">
+                                        <div class="widget-chart-content text-white">
+                                            <div class="widget-chart-flex justify-content-center">
+                                                <div class="widget-title text-bold">
+                                                    <h6>Total Expected</h6>
+                                                    <span class="widget-numbers text-warning">{{ optionalTotal |
+                toCurrency
+                                                        }}</span>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="right">
-                                    <div class="widget-title text-center text-white">
-                                        <span><b>Balance:</b></span> <br>
-                                        <span class="widget-numbers" style="color: #6dfcb2;">{{ optionalTotalBalance |
+                                <div class="bottom bg-vicious-stance">
+                                    <div class="left">
+                                        <div class="widget-title text-center text-white">
+                                            <span><b>Total Paid:</b></span> <br>
+                                            <span class="widget-numbers" style="color: #6dfcb2;">{{ optionalTotalPaid |
                 toCurrency }}</span>
+                                        </div>
+                                    </div>
+                                    <div class="right">
+                                        <div class="widget-title text-center text-white">
+                                            <span><b>Balance:</b></span> <br>
+                                            <span class="widget-numbers" style="color: #6dfcb2;">{{ optionalTotalBalance
+                |
+                toCurrency }}</span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="col-md-4 col-sm-12 ">
-                        <div class="title text-center d-flex align-items-center justify-content-center">
-                            <i class="lnr-apartment one text-warning"></i>
-                            <h5 class="text-success title-txt2">Outstanding Fees</h5>
-                        </div>
-                        <div class="widget-chart2 bg-vicious-stance custom-widget">
-                            <div class="widget-chart-content justify-content-center text-white widget-chart-flex">
-                                <div class="widget-title">
-                                    <h6>Total Expected</h6>
-                                    <div class="">
-                                        <span class="widget-numbers2 text-warning">{{ outstandingBalance |
+                        <!-- Display Outstanding Fees -->
+                        <div class="col-md-4 col-sm-12">
+                            <div class="title text-center d-flex align-items-center justify-content-center">
+                                <i class="lnr-apartment one text-warning big-icon"></i>
+                                <h3 class="text-dark title-txt2">Outstanding Fees</h3>
+                            </div>
+                            <div class="widget-chart2 bg-vicious-stance custom-widget">
+                                <div class="widget-chart-content justify-content-center text-white widget-chart-flex">
+                                    <div class="widget-title">
+                                        <h6>Total Expected</h6>
+                                        <div class="">
+                                            <span class="widget-numbers2 text-warning">{{ outstandingBalance |
                 toCurrency }}</span>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
 
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -162,7 +180,8 @@
                     </div>
                     <div class="card-body">
                         <vue-easy-print tableShow ref="easyPrint">
-                            <div v-if="paymentList.length > 0" role="alert" aria-live="polite" aria-atomic="true" class="print-alert alert alert-info">
+                            <div v-if="paymentList && paymentList.students && paymentList.students.data && paymentList.students.data.length > 0" role="alert"
+                                aria-live="polite" aria-atomic="true" class="print-alert alert alert-info">
                                 <div class="col-sm-12">
                                     <div class="text-center bg-body-light py-2 mb-2">
                                         <div class="dt-buttons">
@@ -180,8 +199,17 @@
                                     </div>
                                 </div>
                             </div>
-
-                            <table v-if="paymentList.length > 0"
+                            <div class="btn-actions-pane-left text-capitalize print-hide">
+                                <b>View Payment by Session</b>
+                                <toggle-button :color="'var(--info)'" :labels="{ checked: 'YES', unchecked: 'NO' }"
+                                    @change="toggleSession($event)" />
+                            </div>
+                         
+                            <div class="school_name text-center print-only mb-5" v-if="paymentList && paymentList.students && paymentList.students.data && paymentList.students.data.length > 0">
+                                <h3><b>{{ paymentList.subschool_details }}  </b></h3>
+                                <h4><b>Class Ledger for: {{ paymentList.class_name + " " + paymentList.arm_name }}</b></h4>
+                            </div>
+                            <table v-if="paymentList && paymentList.students && paymentList.students.data && paymentList.students.data.length > 0"
                                 class="table table-sm table-striped table-bordered table-hover table-responsive-sm">
                                 <thead>
                                     <th>#</th>
@@ -197,7 +225,8 @@
                                     <th width="8%">Action </th>
                                 </thead>
                                 <tbody>
-                                    <tr v-for="(student, index) in paymentList" :key="student.user_id">
+                                    <tr v-for="(student, index) in paymentList && paymentList.students && paymentList.students.data"
+                                        :key="student.user_id">
                                         <td> {{ index + 1 }}</td>
                                         <td>
                                             <div class="img float-left mr-3">
@@ -206,7 +235,7 @@
                                                 </a>
                                             </div>
                                         </td>
-                                        <td> {{ student.users.lname }} {{ student.users.fname }}  {{ student.users.mname
+                                        <td> {{ student.users.lname }} {{ student.users.fname }} {{ student.users.mname
                                             }}
                                             <br> <b class="text-muted">{{ student.users.user_id }}</b>
                                         </td>
@@ -216,7 +245,7 @@
                                         <td>{{ Number(student.total_compulsory).toLocaleString() }}</td>
                                         <td>{{ Number(student.total_optional).toLocaleString() }}</td>
                                         <td>{{ Number(student.total_payable).toLocaleString() }}</td>
-                                        <td>{{ Number(student.total_paid ).toLocaleString()}}</td>
+                                        <td>{{ Number(student.total_paid).toLocaleString() }}</td>
                                         <td>{{ Number(student.total_balance).toLocaleString() }}</td>
                                         <td>
                                             <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
@@ -246,8 +275,8 @@
                                                         <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                                                         <b>Update Invoice</b>
                                                     </a>
-                                                    <a :href="`/bursary/wallet`" target="_blank"
-                                                        type="button" tabindex="0" class="dropdown-item">
+                                                    <a :href="`/bursary/wallet`" target="_blank" type="button"
+                                                        tabindex="0" class="dropdown-item">
                                                         <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                                                         <b>Wallet</b>
                                                     </a>
@@ -273,17 +302,18 @@
                     </div>
                 </div>
                 <div class="d-block text-right card-footer">
-                    <pagination :links="paymentList.links" v-on:fetchDataFrom="getNextPage($event)"></pagination>
+                    <pagination :links="paymentList &&  paymentList.students && paymentList.students.data && paymentList.students.data.links"
+                        v-on:fetchDataFrom="getNextPage($event)"></pagination>
                 </div>
             </div>
 
+            <!-- change pay schedule modal  -->
+            <b-modal id="setCurrent" size="xl" hide-footer title="Payment Transactions Ledger">
+                <!-- v-if="userHasPermission('bursary.payhistory.schedule')" -->
+                <StudentPay :my_modal="this.$bvModal" :current="current" />
+            </b-modal>
         </div>
-        <!-- change pay schedule modal  -->
-        <b-modal id="setCurrent" size="xl" hide-footer title="Payment Transactions Ledger">
-            <!-- v-if="userHasPermission('bursary.payhistory.schedule')" -->
-            <StudentPay :my_modal="this.$bvModal" :current="current" />
-        </b-modal>
-    </div>
+    </transition>
 </template>
 
 <script>
@@ -295,6 +325,7 @@ import VueElementLoading from "vue-element-loading";
 import vueEasyPrint from "vue-easy-print";
 import Slick from "vue-slick";
 import Spinner from "vue-spinkit";
+import { ToggleButton } from 'vue-js-toggle-button';
 import Trend from "vuetrend";
 import { library } from "@fortawesome/fontawesome-svg-core";
 import Pagination from "@/AgentLayouts/Components/Pagination.vue";
@@ -327,6 +358,7 @@ export default {
         Spinner,
         Pagination,
         StudentPay,
+        ToggleButton,
         InvoiceGeneral
 
     },
@@ -340,6 +372,7 @@ export default {
                 progId: '',
                 paymentType: "",
                 status: "COMPULSORY",
+                activesessionTermID: ""
             },
             form: {},
             pagination: {},
@@ -372,10 +405,13 @@ export default {
             current: {},
             class_id: '',
             invoice: null,
-            analytics_data:"",
-            optionalTotalPaid:"",
-            optionalTotalBalance:"",
-            student_id:''
+            analytics_data: "",
+            optionalTotalPaid: "",
+            optionalTotalBalance: "",
+            student_id: '',
+            showPrintHeader: false,
+            schoolName: "Tai Solanrin University of Education Secondary School",
+            selectedClass: "Selected Class",
         }
     },
     filters: {
@@ -400,8 +436,24 @@ export default {
         }
     },
     methods: {
+        toggleSession(value) {
+            // return console.log(value.value, 1313131); 
+            if (value.value == true) {
+                // Fetch data by session term
+                this.filter.activesessionTermID = "active"; // Set your session term ID
+                this.newClassPayment();
+            } else {
+                // Fetch data normally
+                this.filter.activesessionTermID = ""; // Reset session term ID
+                this.newClassPayment();
+            }
+        },
         setCurrent(trans, student_id) {
             this.current = trans;
+        },
+        // method to get the next page of items
+        getNextPage(k) {
+            this.newClassPayment(this.filter, k);
         },
         setCurrentInvoice(invoice) {
             this.current = invoice;
@@ -478,12 +530,15 @@ export default {
                     this.loading = false;
                 });
         },
-        newClassPayment() {
+        newClassPayment(filters = null, url = false) {
+            let uri = url ? url : "/bursary/newClassPayment";
             this.loading = true;
             axios
-                .post("/bursary/newClassPayment", { filters: this.filter })
+                .post(uri, { filters: this.filter })
                 .then((response) => {
                     this.paymentList = response.data;
+
+                    console.log(this.paymentList);
                 })
                 .catch((err) => {
                     // Handle error
@@ -507,7 +562,7 @@ export default {
                 });
         },
         fetchAnalytics() {
-            axios.post('/bursary/fetchAnalytics',{ filters: this.filter })
+            axios.post('/bursary/fetchAnalytics', { filters: this.filter })
                 .then(response => {
                     this.analytics_data = response.data;
                     // Update the Vue data properties with the received data
@@ -515,11 +570,11 @@ export default {
                     this.compulsoryTotal = response.data.totalCompschedule;
                     this.totalPaid = response.data.totalComptransaction;
                     this.totalBalance = response.data.totalCompschedule - response.data.totalComptransaction;
-                    
+
                     //Optinal Schedule
                     this.optionalTotal = response.data.totalOptionschedule;
-                    this.optionalTotalPaid = response.data.totalOptransaction 
-                    this.optionalTotalBalance = response.data.totalOptionschedule - response.data.totalOptransaction 
+                    this.optionalTotalPaid = response.data.totalOptransaction
+                    this.optionalTotalBalance = response.data.totalOptionschedule - response.data.totalOptransaction
 
                     //Outsatanding Total
                     this.outstandingBalance = response.data.outstandingBalance;
@@ -532,11 +587,23 @@ export default {
             this.$refs.easyPrint.print();
         },
         printDemo() {
-            const btn = document.querySelectorAll('.print-alert');
+            const schoolNameDiv = document.querySelector('.school_name');
+    if (schoolNameDiv) {
+        schoolNameDiv.style.display = 'none';
+    }
+
+            const btn = document.querySelectorAll('.print-alert, .print-hide' );
             btn.forEach((btn) => {
                 btn.style.display = 'none';
             });
             this.$refs.easyPrint.print();
+
+            // Show the hidden button after printing
+            setTimeout(() => {
+                btn.forEach((btn) => {
+                    btn.style.display = 'block';
+                });
+            }, 1000);
         },
         generateExcel() {
             this.showPrintExcelLoading = true;
@@ -583,22 +650,22 @@ export default {
                 this.loading = false;
             });
     },
-//     beforeCreate(){
-//         axios
-//         .get(this.$route("app.activeterm"))
-//         .then(res => {
-//             if (res.data.session) {
-//                 this.show = true
+    //     beforeCreate(){
+    //         axios
+    //         .get(this.$route("app.activeterm"))
+    //         .then(res => {
+    //             if (res.data.session) {
+    //                 this.show = true
 
-//                 this.session = res.data.session
-//                 this.term = res.data.term
-//             }                                       
-//         })
-//   },
+    //                 this.session = res.data.session
+    //                 this.term = res.data.term
+    //             }                                       
+    //         })
+    //   },
     mounted() {
         this.getProgramme();
         // this.fetchAnalytics();
-        
+
     },
     watch: {
         "filter.progId": function () {
@@ -654,13 +721,14 @@ export default {
     font-weight: 300 !important;
     font-size: 1.5rem !important;
 }
+
 .widget-numbers2 {
     font-weight: 300 !important;
     font-size: 1.5rem !important;
 }
 
 
-.small-icon-wrapper {
+/* .small-icon-wrapper {
     width: 30px;
     height: 30px;
     width: 30px;
@@ -674,7 +742,7 @@ export default {
     font-size: 25px;
     line-height: 30px;
     text-align: center;
-}
+} */
 
 .one {
     margin-top: 20px;
@@ -685,7 +753,7 @@ export default {
 }
 
 .oneOpt {
-    margin-top: 25px;
+    margin-top: 20px;
 }
 
 .oneOpt {
@@ -769,5 +837,26 @@ export default {
 
 .custom-widget .widget-title {
     text-align: center;
+
+}
+
+.big-icon {
+    font-size: 2rem;
+    /* Adjust the size of the icons */
+    margin-right: 2px;
+    /* Adjust the space between icon and text */
+}
+
+.title {
+    margin-bottom: 4px;
+    /* Adjust the space between title and content */
+}
+@media print {
+    .print-only {
+        display: block !important;
+    }
+}
+.print-only {
+    display: none;
 }
 </style>
