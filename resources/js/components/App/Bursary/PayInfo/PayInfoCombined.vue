@@ -165,10 +165,10 @@
             <center class="pt-4 pb-4">
               <h5>Total Payable Amount (NGN)<b> {{ totalAmount }} </b></h5>
               <div>
-                <button v-if="payChannel == 'cash'" class="btn btn-alternate btn-lg mt-2 mr-2" @click="updateInvoice">
+                <button v-if="payChannel == 'cash'" class="btn btn-alternate mt-2 mr-2" @click="updateInvoice">
                   <h4>Update Invoice</h4>
                 </button>
-                <button class="btn btn-primary btn-lg mt-2" @click="payNow(payChannel)">
+                <button class="btn btn-primary mt-2" @click="payNow(payChannel)">
                   <h4>{{ payChannel == 'cash' ? 'Post Cash' : 'Pay Now' }}</h4>
                 </button>
               </div>
@@ -353,36 +353,49 @@ export default {
     },
 
     updateInvoice() {
-      this.Loading = true;
-      const checkedData = this.optionalSchedule.filter(sche => sche.checked);
+      this.$swal({
+        icon: "warning",
+        title: "Update student invoice with selected payments",
+        text: "Are you sure you want to perform this operation?",
+        type: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Yes Continue!",
+        cancelButtonText: "No, Exit!",
+        cancelButtonColor: "#d92550",
+        showCloseButton: true,
+        showLoaderOnConfirm: true,
+      }).then((result) => {
+        if (result.value) {
+          this.Loading = true;
+          const checkedData = this.optionalSchedule.filter(sche => sche.checked);
 
-      // const checkedIds = checkedData.map(sche => [
-      //   console.log(sche, 22),
-      //   schedule_id:sche.id, amount:sche.payable, user_id:this.studentID
-      // ]);
-      const checkedIds = checkedData.map(sche => ({
-        schedule_id: sche.id,
-        amount: sche.payable,
-        user_id: this.studentID,
-        session_term_id: sche.session_term_id
-      }));
+          const checkedIds = checkedData.map(sche => ({
+            schedule_id: sche.id,
+            amount: sche.payable,
+            user_id: this.studentID,
+            session_term_id: sche.session_term_id
+          }));
 
 
-      // Filter the optionalSchedule to get only the unchecked items
-      const uncheckedData = this.optionalSchedule.filter(sche => !sche.checked);
+          // Filter the optionalSchedule to get only the unchecked items
+          const uncheckedData = this.optionalSchedule.filter(sche => !sche.checked);
 
-      // Extract the IDs of the unchecked items
-      const uncheckedIds = uncheckedData.map(sche => ({ schedule_id: sche.id, user_id: this.studentID }));
+          // Extract the IDs of the unchecked items
+          const uncheckedIds = uncheckedData.map(sche => ({ schedule_id: sche.id, user_id: this.studentID }));
 
-      axios.post(this.$route("bursary.optional-invoice-payment", { checkedPayload: checkedIds, uncheckedPayload: uncheckedIds }))
-        .then(response => {
-          this.Loading = false;
-          toastr["success"]("Invoice Updated Successfully", "Success");
-        })
-        .catch(error => {
-          // Handle errors
-          console.error('Error updating data:', error);
-        });
+          axios.post(this.$route("bursary.optional-invoice-payment", { checkedPayload: checkedIds, uncheckedPayload: uncheckedIds }))
+            .then(response => {
+              toastr["success"]("Invoice Updated Successfully", "Success");
+            })
+            .catch(error => {
+              // Handle errors
+              console.error('Error updating data:', error);
+            })
+            .finally(() => this.Loading = false);
+        } else {
+          this.$swal("Cancelled", "Operation Cancelled", "info");
+        }
+      });
     },
 
     optionalCheckFunc(value, scheID) {
