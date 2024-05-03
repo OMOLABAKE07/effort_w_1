@@ -165,11 +165,11 @@
             <center class="pt-4 pb-4">
               <h5>Total Payable Amount (NGN)<b> {{ totalAmount }} </b></h5>
               <div>
-                <!-- <button class="btn btn-alternate btn-lg mt-2 mr-2" @click="updateInvoice">
+                <button v-if="payChannel == 'cash'" class="btn btn-alternate btn-lg mt-2 mr-2" @click="updateInvoice">
                   <h4>UPDATE INVOICE</h4>
-                </button> -->
+                </button>
                 <button class="btn btn-primary btn-lg mt-2" @click="payNow(payChannel)">
-                  <h4>{{ payChannel == 'cash' ? 'POST CASH' : 'PAY NOW' }}</h4>
+                  <h4>{{ payChannel == 'cash' ? 'Post Cash' : 'Pay Now' }}</h4>
                 </button>
               </div>
             </center>
