@@ -4,6 +4,12 @@
       <!--  -->
       <vue-easy-print tableShow ref="easyPrint">
         <!-- creating page for generating invoice 04/15/2024 -->
+
+        <VueElementLoading
+          :active="loading"
+          spinner="line-scale"
+          color="var(--primary)"
+        />
         <div class="container-fluid card bodyColor">
           <div class="container">
             <div class="row">
@@ -394,6 +400,7 @@ export default {
       nomenclature: {},
       outstanding_balance: {},
       due_balance: {},
+      loading: false,
     };
   },
   methods: {
@@ -407,6 +414,7 @@ export default {
   },
   computed: {},
   created() {
+    this.loading = true;
     console.log(this.invoiceData);
     this.compulsory_invoice = this.invoiceData.compulsory_invoice;
     this.optional_invoice = this.invoiceData.optional_invoice;
@@ -417,6 +425,7 @@ export default {
     this.nomenclature = this.invoiceData.nomenclature;
     this.outstanding_balance = this.invoiceData.outstanding_balance;
     this.due_balance = this.invoiceData.due_balance;
+    this.loading = false;
   },
 };
 </script>
