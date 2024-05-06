@@ -29,7 +29,9 @@
                 <button v-if="extractedContentsPerStudent.length != ''" type="button" tabindex="0" class="dropdown-item"
                   @click="get_attendance_report_excel_download">
                   <i class="fa fa-print mr-2"></i>
-                  <span>Download CSV </span>
+                  <span>Download CSV
+
+                  </span>
                 </button>
                 <button type="button" tabindex="0" class="dropdown-item" @click="get_attendance_report_download">
                   <i class="fa fa-print mr-2"></i>
@@ -59,10 +61,10 @@
                         <option value="">-- Select Term --</option>
                         <option v-for="ses_term in sesTermAll" :key="ses_term.id" :value="ses_term.id">
                           {{
-                            ses_term.session.sesname +
-                            " - " +
-                            ses_term.term.term_name
-                          }}
+          ses_term.session.sesname +
+          " - " +
+          ses_term.term.term_name
+        }}
                         </option>
                       </select>
                     </div>
@@ -167,10 +169,10 @@
                           <span class="ml-auto text-right">
                             <h1 class="text-success font-weight-bold">
                               {{
-                                this.attendance_report.opened
-                                ? Number(this.attendance_report.opened)
-                                : "-"
-                              }}
+          this.attendance_report.opened
+            ? Number(this.attendance_report.opened)
+            : "-"
+        }}
                             </h1>
                           </span>
                         </div>
@@ -202,8 +204,8 @@
                                 <div class="progress-bar bg-alternate" role="progressbar"
                                   :aria-valuenow="totalMarkedPercentage + '%'" aria-valuemin="0" aria-valuemax="100"
                                   :style="{
-                                    width: totalMarkedPercentage + '%',
-                                  }"></div>
+          width: totalMarkedPercentage + '%',
+        }"></div>
                               </div>
                             </div>
                           </div>
@@ -221,7 +223,7 @@
                 </div>
 
                 <div class="alert alert-warning text-center" v-if="!filter.sessTermId || !filter.progId || !filter.classDescId
-                  ">
+          ">
                   <i class="fas fa-info-circle"></i>
                   <b>Select all filters to fetch Attendance Report</b>
                 </div>
@@ -240,8 +242,8 @@
                               Student
                             </th>
                             <th width="1%" rowspan="2">Gender</th>
-                            <th width="1%" colspan="5" class="text-center" v-for="(wk, index) in attendance_report.weeks"
-                              :key="index">
+                            <th width="1%" colspan="5" class="text-center"
+                              v-for="(wk, index) in attendance_report.weeks" :key="index">
                               {{ wk.week_name }}
                             </th>
                             <th width="3%" rowspan="2">Total</th>
@@ -257,25 +259,26 @@
                         <tbody v-for="(wk, index) in extractedContentsPerStudent" :key="index">
                           <td width="3%" class="fixed-column">
                             {{
-                              wk.student.lname +
-                              " " +
-                              wk.student.fname +
-                              " " +
-                              wk.student.mname
-                            }}
+          wk.student.lname +
+          " " +
+          wk.student.fname +
+          " " +
+          wk.student.mname
+        }}
                           </td>
                           <td width="3%">
                             {{ wk.student.sex }}
                           </td>
                           <td width="5%" v-for="(wk, index) in extractedContentsPerStudent[
-                            index
-                          ].contents" :key="index">
+          index
+        ].contents" :key="index">
                             <tr class="d-flex justify-content-center align-items-center">
                               <td>
                                 <p style="font-size: 15px" class="text-center" v-if="wk.morning.is_present == true">
                                   <i class="fa fa-check text-success"></i>
                                 </p>
-                                <p style="font-size: 15px" class="text-center" v-else-if="wk.morning.is_present == false">
+                                <p style="font-size: 15px" class="text-center"
+                                  v-else-if="wk.morning.is_present == false">
                                   <i class="fa fa-times font-weight-bold text-success"></i>
                                 </p>
 
