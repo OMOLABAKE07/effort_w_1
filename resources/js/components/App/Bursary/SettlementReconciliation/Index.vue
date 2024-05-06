@@ -325,15 +325,13 @@
                     <div>3</div>
                   </td>
                 </tr>
-
                 <tr class="text-center">
                   <td class="" style="
                       color: #000000;
                       font-weight: 600;
                       font-size: 12px;
                       vertical-align: middle;
-                    ">
-                    4
+                    ">4
                   </td>
                   <td class="" style="
                       color: #000000;
