@@ -43,80 +43,56 @@
                                     <h4><b>Revenue</b></h4>
                                 </div>
 
-                                <div class="col-md-12 mb-4 p-3" style="
-                                        border: 2px solid #d9d9d9;
-                                        border-radius: 7px;
-                                        box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);
-                                    ">
-                                    <div style="
-                                            font-weight: 700;
-                                            font-size: 12px;
-                                        ">
+                                <div class="col-md-12 mb-4 shadow-md p-3"
+                                    style="border: 2px solid #d9d9d9; border-radius: 7px">
+                                    <div style="font-weight: 700; font-size: 12px">
                                         <i>Today:</i>
                                     </div>
-                                    <div style="
-                                            font-weight: 700;
-                                            font-size: 21px;
-                                        " class="text-success">
-                                        &#8358; {{ revenue_result && Number(revenue_result.today_total).toLocaleString()
-                                        }}
+                                    <div style="font-weight: 700; font-size: 21px" class="text-success">
+                                        &#8358;
+                                        {{
+                revenue_result &&
+                Number(revenue_result.today_total).toLocaleString()
+            }}
                                     </div>
                                 </div>
-                                <div class="col-md-12 mb-4 p-4" style="
-                                        border: 2px solid #d9d9d9;
-                                        border-radius: 7px;
-                                        box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);
-                                    ">
-                                    <div style="
-                                            font-weight: 700;
-                                            font-size: 12px;
-                                        ">
+                                <div class="col-md-12 shadow-md mb-4 p-4"
+                                    style="border: 2px solid #d9d9d9; border-radius: 7px">
+                                    <div style="font-weight: 700; font-size: 12px">
                                         <i>This Week:</i>
                                     </div>
-                                    <div style="
-                                            font-weight: 700;
-                                            font-size: 21px;
-                                        " class="text-success">
-                                        &#8358; {{ revenue_result &&
-                Number(revenue_result.this_week_total).toLocaleString() }}
+                                    <div style="font-weight: 700; font-size: 21px" class="text-success">
+                                        &#8358;
+                                        {{
+                    revenue_result &&
+                    Number(revenue_result.this_week_total).toLocaleString()
+                }}
                                     </div>
                                 </div>
-                                <div class="col-md-12 mb-4 p-4" style="
-                                        border: 2px solid #d9d9d9;
-                                        border-radius: 7px;
-                                        box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);
-                                    ">
-                                    <div style="
-                                            font-weight: 700;
-                                            font-size: 12px;
-                                        ">
+                                <div class="col-md-12 shadow-md mb-4 p-4"
+                                    style="border: 2px solid #d9d9d9; border-radius: 7px">
+                                    <div style="font-weight: 700; font-size: 12px">
                                         <i>This Month:</i>
                                     </div>
-                                    <div style="
-                                            font-weight: 700;
-                                            font-size: 21px;
-                                        " class="text-success">
-                                        &#8358; {{ revenue_result &&
-                Number(revenue_result.this_month_total).toLocaleString() }}
+                                    <div style="font-weight: 700; font-size: 21px" class="text-success">
+                                        &#8358;
+                                        {{
+                    revenue_result &&
+                    Number(revenue_result.this_month_total).toLocaleString()
+                }}
                                     </div>
                                 </div>
-                                <div class="col-md-12 p-4" style="
-                                        border: 2px solid #d9d9d9;
-                                        border-radius: 7px;
-                                        box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);
-                                    ">
-                                    <div style="
-                                            font-weight: 700;
-                                            font-size: 12px;
-                                        ">
+                                <div class="col-md-12 shadow-md p-4"
+                                    style="border: 2px solid #d9d9d9; border-radius: 7px">
+                                    <div style="font-weight: 700; font-size: 12px">
                                         <i>This Year:</i>
                                     </div>
-                                    <div style="
-                                            font-weight: 700;
-                                            font-size: 21px;
-                                        " class="text-success">
-                                        &#8358; {{ revenue_result &&
-                Number(revenue_result.this_year_total).toLocaleString() }}
+                                    <div style="font-weight: 700; font-size: 21px" class="text-success">
+                                        &#8358;
+                                        {{
+                    revenue_result &&
+                    Number(revenue_result.this_year_total).toLocaleString()
+                }}
                                     </div>
                                 </div>
                             </div>
@@ -124,21 +100,24 @@
                     </div>
 
                     <div class="row mt-3">
-                        <div class=" col-md-3 d-flex flex-column mb-3">
-                            <div style="position:absolute; top:-18px; font-weight: 700;"><i>From:</i></div>
-                            <input type="date" class="form-control" v-model="filter.from">
+                        <div class="col-md-3 d-flex flex-column mb-3">
+                            <div style="position: absolute; top: -18px; font-weight: 700">
+                                <i>From:</i>
+                            </div>
+                            <input type="date" class="form-control" v-model="filter.from" />
                         </div>
-                        <div class=" col-md-3 d-flex flex-column mb-3">
-                            <div style="position:absolute; top:-18px; font-weight: 700;"><i>To:</i></div>
-                            <input type="date" class="form-control" v-model="filter.to">
+                        <div class="col-md-3 d-flex flex-column mb-3">
+                            <div style="position: absolute; top: -18px; font-weight: 700">
+                                <i>To:</i>
+                            </div>
+                            <input type="date" class="form-control" v-model="filter.to" />
                         </div>
-                        <div class=" col-md-4 d-flex flex-column mb-3">
+                        <div class="col-md-4 d-flex flex-column mb-3">
                             <input type="text" class="form-control" placeholder="Name or ID" v-model="filter.search" />
                         </div>
 
                         <div class="col-md-2 col-sm-12 btn-large mb-3 d-flex justify-content-center">
-                            <button class="btn btn-large btn-success" @click="searchAnalytics"
-                                style=" font-size: 18px;">
+                            <button class="btn btn-large btn-success" @click="searchAnalytics" style="font-size: 18px">
                                 Search
                             </button>
                         </div>
@@ -146,11 +125,7 @@
                     <div class="mt-5 revenue" v-if="Revenue_data.data.length">
                         <table class="table table-sm table-striped table-bordered table-hover table-responsive-sm">
                             <thead>
-                                <tr class="text-center" style="
-                                        color: #000000;
-                                        font-weight: 600;
-                                        font-size: 12px;
-                                    ">
+                                <tr class="text-center" style="color: #000000; font-weight: 600; font-size: 12px">
                                     <th class="px-4">#</th>
                                     <th class="px-4">Revenue Code</th>
                                     <th class="px-4">Revenue name</th>
@@ -161,26 +136,48 @@
                             </thead>
                             <tbody>
                                 <tr class="text-center" v-for="(revenue, index) in Revenue_data.data" :key="revenue.id">
-
-                                    <td style=" line-height: 20px; color: rgba(0, 0, 0, 0.53); font-weight: 600;
-                                            font-size: 12px;
-                                        ">
+                                    <td style="
+                      line-height: 20px;
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                    ">
                                         {{ index + 1 }}
                                     </td>
-                                    <td
-                                        style="line-height: 20px; color: #000000; font-weight: 600; font-size: 12px;vertical-align: middle;">
+                                    <td style="
+                      line-height: 20px;
+                      color: #000000;
+                      font-weight: 600;
+                      font-size: 12px;
+                      vertical-align: middle;
+                    ">
                                         {{ revenue.revenue_code }}
                                     </td>
-                                    <td
-                                        style="line-height: 20px; color: #000000; font-weight: 600; font-size: 12px;vertical-align: middle;">
+                                    <td style="
+                      line-height: 20px;
+                      color: #000000;
+                      font-weight: 600;
+                      font-size: 12px;
+                      vertical-align: middle;
+                    ">
                                         {{ revenue.revenue_name }}
                                     </td>
-                                    <td
-                                        style="line-height: 20px; color: #000000; font-weight: 600; font-size: 12px;vertical-align: middle;">
+                                    <td style="
+                      line-height: 20px;
+                      color: #000000;
+                      font-weight: 600;
+                      font-size: 12px;
+                      vertical-align: middle;
+                    ">
                                         {{ Number(revenue.transaction_count).toLocaleString() }}
                                     </td>
-                                    <td
-                                        style="line-height: 20px; color: #000000; font-weight: 600; font-size: 12px;vertical-align: middle;">
+                                    <td style="
+                      line-height: 20px;
+                      color: #000000;
+                      font-weight: 600;
+                      font-size: 12px;
+                      vertical-align: middle;
+                    ">
                                         {{ Number(revenue.amount).toLocaleString() }}
                                     </td>
 
@@ -191,8 +188,10 @@
                                                     <font-awesome-icon icon="th" />
                                                 </span>
                                                 <div>
-                                                    <button type="button" tabindex="0" class="dropdown-item"
-                                                        @click="$bvModal.show('revenue_list'); setCurrent(revenue);">
+                                                    <button type="button" tabindex="0" class="dropdown-item" @click="
+                $bvModal.show('revenue_list');
+                              setCurrent(revenue);
+                            ">
                                                         <i class="pe-7s-look icon-gradient bg-happy-itmeo mr-2"></i>
                                                         <span>View Transactions</span>
                                                     </button>
@@ -202,12 +201,10 @@
                                                     <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
                                                     View Transactions
                                                 </inertia-link> -->
-
                                             </b-dropdown>
                                         </div>
                                     </td>
                                 </tr>
-
                             </tbody>
                         </table>
                         <div v-if="Revenue_data.data != ''" class="card-footer">
@@ -224,10 +221,8 @@
 
         <b-modal size="xl" id="revenue_list" hide-footer>
             <Revenue :my_modal="this.$bvModal" :revenue="revenue" />
-
         </b-modal>
     </div>
-
 </template>
 <script>
 import Main from "@/AppLayouts/Wrappers/baseLayout";
@@ -239,7 +234,6 @@ import RevenueRatio from "./RevenueRatio";
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 import RevenueList from "./revenue";
 
-
 export default {
     name: "Revenue Ratio",
     // props: ["data"],
@@ -250,8 +244,7 @@ export default {
         Pagination,
         RevenueRatio,
         "font-awesome-icon": FontAwesomeIcon,
-        "Revenue": RevenueList,
-
+        Revenue: RevenueList,
     },
     layout: (h, page) => h(Main, [page]),
     data() {
@@ -265,16 +258,16 @@ export default {
                 dots: true,
             },
             filter: {
-                from: '',
-                to: '',
-                search: ''
+                from: "",
+                to: "",
+                search: "",
             },
             Revenue_data: {},
             revenue_result: {},
             revenueChart: {},
             duration: "week",
             revenueDataLoading: true,
-            revenue:""
+            revenue: "",
         };
     },
     methods: {
@@ -282,7 +275,7 @@ export default {
             this.revenue = data;
         },
         searchAnalytics() {
-            this.fetchRevenueAmount(this.filter)
+            this.fetchRevenueAmount(this.filter);
         },
         getNextPage(k) {
             this.fetchRevenueAmount(this.filter, k);
@@ -292,13 +285,13 @@ export default {
             let uri = url ? url : this.$route("bursary.revenue.revenue-amount");
             axios
                 .post(uri, { filters: filters })
-                .then(res => {
+                .then((res) => {
                     this.Revenue_data = res.data;
                 })
-                .catch(err => {
+                .catch((err) => {
                     // swal("Error", "Unable to fetch Data ", "error");
                 })
-                .finally(er => {
+                .finally((er) => {
                     this.loading = false;
                 });
         },
@@ -306,13 +299,13 @@ export default {
             this.revenueDataLoading = true;
             axios
                 .get(this.$route("bursary.generate.revenue_summary"))
-                .then(res => {
+                .then((res) => {
                     this.revenue_result = res.data;
                 })
-                .catch(err => {
+                .catch((err) => {
                     // swal("Error", "Unable to fetch Data ", "error");
                 })
-                .finally(er => {
+                .finally((er) => {
                     this.revenueDataLoading = false;
                 });
         },
@@ -321,26 +314,25 @@ export default {
             this.Loading = true;
 
             axios
-                .post(this.$route("bursary.generate.renevue.chart_data"), { duration: this.duration })
-                .then(res => {
+                .post(this.$route("bursary.generate.renevue.chart_data"), {
+                    duration: this.duration,
+                })
+                .then((res) => {
                     this.revenueChart = res.data;
                 })
-                .catch(err => {
+                .catch((err) => {
                     // swal("Error", "Unable to fetch Data ", "error");
                 })
-                .finally(er => {
+                .finally((er) => {
                     this.Loading = false;
                 });
         },
-
-
-
     },
 
     mounted: function () {
         this.fetchRevenueChartData();
-        this.revenueSummary()
-        this.fetchRevenueAmount()
+        this.revenueSummary();
+        this.fetchRevenueAmount();
     },
 };
 </script>

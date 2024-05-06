@@ -32,7 +32,7 @@
         <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
 
           <a target="_blank" class="btn btn-success mr-2 btn-actions-pane-right" v-if="userHasPermission('setup.registration.student_registration.create')
-            ">
+    ">
 
             <inertia-link style="width: 100% !important" target="_blank" :href="'/academics/manage-courses'"
               class="profile2 text-white text-capitalize">Manage Student courses</inertia-link>
@@ -62,20 +62,21 @@
                 <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
                 <span>Register subjects for all students</span>
               </button> -->
-              <button type="button" tabindex="0" class="dropdown-item" @click="$bvModal.show('show-class-distribution')">
+              <button type="button" tabindex="0" class="dropdown-item"
+                @click="$bvModal.show('show-class-distribution')">
                 <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
                 <span>View Class Distribution</span>
               </button>
 
               <button type="button" tabindex="0" class="dropdown-item" v-if="userHasPermission('setup.registration.student_registration.create')
-                ">
+    ">
                 <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
                 <inertia-link style="width: 100% !important" :href="'/academics/manage-courses'" class="profile">Manage
                   Student courses</inertia-link>
               </button>
 
               <button type="button" tabindex="0" class="dropdown-item" v-if="userHasPermission('setup.registration.student_registration.create')
-                ">
+    ">
                 <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
                 <inertia-link style="width: 100% !important" :href="'/academics/manage-registration'"
                   class="profile">Manage Student registration</inertia-link>
@@ -96,8 +97,8 @@
                 <option value="">-- Select Term --</option>
                 <option v-for="ses_term in sesTermAll" :key="ses_term.id" :value="ses_term.id">
                   {{
-                    ses_term.session.sesname + " - " + ses_term.term.term_name
-                  }}
+    ses_term.session.sesname + " - " + ses_term.term.term_name
+  }}
                 </option>
               </select>
             </div>
@@ -217,9 +218,9 @@
 
 
                   <span class="font-weight-bold"><a href="#" @click="
-                    $bvModal.show('registered-courses');
-                  setCurrentStudent(reg_std);
-                  "> {{ reg_std.subjects.length }} </a></span>
+    $bvModal.show('registered-courses');
+  setCurrentStudent(reg_std);
+  "> {{ reg_std.subjects.length }} </a></span>
                 </td>
                 <td>
                   <div class="img float-left mr-3" v-if="reg_std.parent_pic != null">
@@ -240,19 +241,20 @@
                         <font-awesome-icon icon="th" />
                       </span>
                       <div v-if="userHasPermission(
-                        'setup.registration.student_registration.view_details'
-                      )
-                        ">
+    'setup.registration.student_registration.view_details'
+  )
+    ">
                         <button type="button" tabindex="0" class="dropdown-item">
                           <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
-                          <inertia-link style="width: 100% !important" :href="$route('app.profile', { id: reg_std.uuid })"
-                            class="profile">View Details</inertia-link>
+                          <inertia-link style="width: 100% !important"
+                            :href="$route('app.profile', { id: reg_std.uuid })" class="profile">View
+                            Details</inertia-link>
                         </button>
                       </div>
                       <div v-if="userHasPermission(
-                        'setup.registration.student_registration.delete'
-                      )
-                        ">
+    'setup.registration.student_registration.delete'
+  )
+    ">
                         <button type="button" tabindex="0" class="dropdown-item"
                           @click="$bvModal.show('edit-class'); setCurrentStudent(reg_std)">
                           <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
@@ -260,21 +262,21 @@
                         </button>
                       </div>
                       <div v-if="userHasPermission(
-                        'setup.registration.student_registration.view'
-                      ) && reg_std.parent_lname == null
-                        ">
+    'setup.registration.student_registration.view'
+  ) && reg_std.parent_lname == null
+    ">
                         <button type="button" tabindex="0" class="dropdown-item" @click="
-                          $bvModal.show('attach-parent');
-                        setCurrentStudent(reg_std);
-                        ">
+    $bvModal.show('attach-parent');
+  setCurrentStudent(reg_std);
+  ">
                           <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>Attach Parent</span>
                         </button>
                       </div>
                       <div v-if="userHasPermission(
-                        'setup.registration.student_registration.view'
-                      ) && reg_std.parent_lname != null
-                        ">
+    'setup.registration.student_registration.view'
+  ) && reg_std.parent_lname != null
+    ">
                         <button type="button" tabindex="0" class="dropdown-item"
                           @click="removeParent(reg_std.uuid, reg_std.parent_id)">
                           <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
@@ -303,21 +305,21 @@
                         </button>
                       </div> -->
                       <div v-if="userHasPermission(
-                        'setup.registration.student_registration.register_course'
-                      )
-                        ">
+    'setup.registration.student_registration.register_course'
+  )
+    ">
                         <button type="button" tabindex="0" class="dropdown-item" @click="
-                          $bvModal.show('registered-courses');
-                        setCurrentStudent(reg_std);
-                        ">
+    $bvModal.show('registered-courses');
+  setCurrentStudent(reg_std);
+  ">
                           <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>Manage Reg. Course</span>
                         </button>
                       </div>
                       <div v-if="userHasPermission(
-                        'setup.registration.student_registration.picture.upload'
-                      )
-                        ">
+    'setup.registration.student_registration.picture.upload'
+  )
+    ">
                         <button type="button" tabindex="0" class="dropdown-item"
                           @click="$bvModal.show('change-student-image'); setCurrentStudent(reg_std)">
                           <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
@@ -326,13 +328,13 @@
                       </div>
 
                       <div v-if="userHasPermission(
-                        'setup.registration.student_registration.delete'
-                      )
-                        ">
+    'setup.registration.student_registration.delete'
+  )
+    ">
                         <button type="button" tabindex="0" class="dropdown-item" @click="
-                          $bvModal.show('change-pay-cat');
-                        setCurrentStudent(reg_std);
-                        ">
+    $bvModal.show('change-pay-cat');
+  setCurrentStudent(reg_std);
+  ">
                           <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>Edit Pay Category</span>
                         </button>
@@ -346,9 +348,9 @@
                         </button>
                       </div>
                       <div v-if="userHasPermission(
-                        'setup.registration.student_registration.delete'
-                      )
-                        ">
+    'setup.registration.student_registration.delete'
+  )
+    ">
                         <button type="button" tabindex="0" class="dropdown-item" @click="deleteStudent(reg_std.uuid)">
                           <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>Remove From Class</span>
@@ -409,8 +411,8 @@
                     </td>
                     <td>
                       {{ stu.class_name }}-{{ stu.class_desc_name }} ({{
-                        stu.prog_name
-                      }})
+    stu.prog_name
+  }})
                     </td>
 
                     <td>
@@ -436,23 +438,23 @@
 
     <!-- Attach Parent to Student Modal  -->
     <b-modal size="lg" id="attach-parent" hide-footer :title="'Attach Parent to ' +
-      currentStudent.fullname +
-      ' ' +
-      '(' +
-      currentStudent.user_id +
-      ')'
-      ">
+    currentStudent.fullname +
+    ' ' +
+    '(' +
+    currentStudent.user_id +
+    ')'
+    ">
       <attach-parent :student="currentStudent" @parent-attached="showAdded" :my_modal="this.$bvModal" />
     </b-modal>
 
     <!-- view Registered Courses -->
     <b-modal size="lg" id="registered-courses" hide-footer :title="'Courses Registered For ' +
-      currentStudent.fullname +
-      ' ' +
-      '(' +
-      currentStudent.user_id +
-      ')'
-      ">
+    currentStudent.fullname +
+    ' ' +
+    '(' +
+    currentStudent.user_id +
+    ')'
+    ">
       <registered-courses @courses-updated="showAdded" :student="currentStudent" :my_modal="this.$bvModal" />
     </b-modal>
 
@@ -477,23 +479,23 @@
 
     <!-- Change Student Pay Category -->
     <b-modal size="lg" id="change-pay-cat" hide-footer :title="'Change Payment Category for ' +
-      currentStudent.fullname +
-      ' ' +
-      '(' +
-      currentStudent.user_id +
-      ')'
-      ">
+    currentStudent.fullname +
+    ' ' +
+    '(' +
+    currentStudent.user_id +
+    ')'
+    ">
       <change-pay-cat @category-updated="showAdded" :student="currentStudent" :my_modal="this.$bvModal" />
     </b-modal>
 
     <!-- Edit Student Class -->
     <b-modal size="md" id="edit-class" hide-footer :title="'Edit Class for ' +
-      currentStudent.fullname +
-      ' ' +
-      '(' +
-      currentStudent.user_id +
-      ')'
-      ">
+    currentStudent.fullname +
+    ' ' +
+    '(' +
+    currentStudent.user_id +
+    ')'
+    ">
       <edit-class @class-updated="showAdded" :student="currentStudent" :my_modal="this.$bvModal" />
     </b-modal>
 
