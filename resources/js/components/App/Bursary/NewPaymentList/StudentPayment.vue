@@ -74,7 +74,7 @@
                                 <button class="btn btn-md btn-focus ml-3 hide-on-print" type="button"
                                     @click="printDemo">
                                     <i class="fa fa-print mr-2" aria-hidden="true" />
-                                    <span>Print Payment List</span>
+                                    <span>Print Payment Ledger</span>
                                 </button>
                             </div>
 
@@ -213,7 +213,7 @@ export default {
             }, 0);
 
             // Return the formatted total sum
-            return Number(totalSum).toLocaleString();
+            return Number(totalSum).toLocaleString() || 0;
 
         },
         fetchClassLedger() {
