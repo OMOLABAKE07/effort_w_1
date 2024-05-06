@@ -53,7 +53,7 @@
               :href="`/bursary/generate_invoice/class_invoice/${selectedClass}/${selectedSesTerm}`"
               target="_blank"
             >
-              Print Class Invoice
+              View Class Invoice
             </a>
           </div>
         </div>
@@ -423,46 +423,42 @@ export default {
     // },
 
     generateInvoice(selectedSesTerm, selectedClass) {
-  this.$swal({
-    icon: "warning",
-    title: "Generate Invoice",
-    text: "Are you sure you want to perform this operation?",
-    type: "warning",
-    showCancelButton: true,
-    confirmButtonText: "Yes, Continue!",
-    cancelButtonText: "No, Exit!",
-    cancelButtonColor: "#d92550",
-    showCloseButton: true,
-    showLoaderOnConfirm: true,
-  }).then((result) => {
-    if (result.value) {
-    
-      axios
-        .post("/bursary/generate_invoice/generate", {
-          selectedSessterm: selectedSesTerm,
-          selectedClass: selectedClass,
-          categoryData: this.categoryData,
-        })
-        .then((data) => {
-          this.$swal({
-            icon: "success",
-            title: "Processing...",
-            text: "This may take 2-3 minutes. You can continue with other tasks.",
-            timer: 30000, 
-            timerProgressBar: true,
-            showConfirmButton: false,
-          });
-          this.getLesson();
-        })
-        .catch((error) => {
-        
-        });
-    } else {
-      this.$swal("Cancelled", "Operation Cancelled", "info");
-    }
-  });
-},
-
+      this.$swal({
+        icon: "warning",
+        title: "Generate Invoice",
+        text: "Are you sure you want to perform this operation?",
+        type: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Yes, Continue!",
+        cancelButtonText: "No, Exit!",
+        cancelButtonColor: "#d92550",
+        showCloseButton: true,
+        showLoaderOnConfirm: true,
+      }).then((result) => {
+        if (result.value) {
+          axios
+            .post("/bursary/generate_invoice/generate", {
+              selectedSessterm: selectedSesTerm,
+              selectedClass: selectedClass,
+              categoryData: this.categoryData,
+            })
+            .then((data) => {
+              this.$swal({
+                icon: "success",
+                title: "Processing...",
+                text: "This may take 2-3 minutes. You can continue with other tasks.",
+                timer: 30000,
+                timerProgressBar: true,
+                showConfirmButton: false,
+              });
+              this.getLesson();
+            })
+            .catch((error) => {});
+        } else {
+          this.$swal("Cancelled", "Operation Cancelled", "info");
+        }
+      });
+    },
 
     fetchAnalytics(selectedSesTerm) {
       this.Loading = true;
