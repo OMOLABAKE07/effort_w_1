@@ -136,7 +136,7 @@
                       font-size: 12px;
                       vertical-align: middle;
                     ">
-                    56796
+                    5er6r79rww6
                   </td>
                   <td style="
                       line-height: 20px;
@@ -204,7 +204,7 @@
                       font-size: 12px;
                       vertical-align: middle;
                     ">
-                    99566
+                    99po5qecq66
                   </td>
                   <td style="
                       line-height: 20px;
@@ -256,6 +256,8 @@
                     <div>1</div>
                   </td>
                 </tr>
+
+
                 <tr class="text-center">
                   <td class="" style="
                       color: #000000;
@@ -271,7 +273,7 @@
                       font-size: 12px;
                       vertical-align: middle;
                     ">
-                    334567
+                    2qee6456rv7
                   </td>
                   <td style="
                       line-height: 20px;
@@ -320,7 +322,75 @@
                       font-size: 12px;
                       vertical-align: middle;
                     ">
-                    <div>1</div>
+                    <div>3</div>
+                  </td>
+                </tr>
+
+                <tr class="text-center">
+                  <td class="" style="
+                      color: #000000;
+                      font-weight: 600;
+                      font-size: 12px;
+                      vertical-align: middle;
+                    ">
+                    4
+                  </td>
+                  <td class="" style="
+                      color: #000000;
+                      font-weight: 600;
+                      font-size: 12px;
+                      vertical-align: middle;
+                    ">
+                    3edw345ef6w7
+                  </td>
+                  <td style="
+                      line-height: 20px;
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                    ">
+                    <div>Uniform</div>
+                  </td>
+                  <td style="
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                      vertical-align: middle;
+                    ">
+                    <div>2</div>
+                  </td>
+
+                  <td style="
+                      color: RGBA(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                      vertical-align: middle;
+                    ">
+                    <div>22,000</div>
+                  </td>
+                  <td style="
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                      vertical-align: middle;
+                    ">
+                    <div>14,000</div>
+                  </td>
+                  <td style="
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                      vertical-align: middle;
+                    ">
+                    <div>2,000</div>
+                  </td>
+                  <td style="
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                      vertical-align: middle;
+                    ">
+                    <div>2</div>
                   </td>
                 </tr>
               </tbody>
