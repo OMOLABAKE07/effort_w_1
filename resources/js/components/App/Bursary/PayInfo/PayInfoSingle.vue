@@ -130,7 +130,9 @@
                                       </center>
                                   </td> -->
                     <td>
-                      <button class="btn btn-primary btn-sm" @click="payNow(sche, payChannel)">Pay Now</button>
+                      <button class="btn btn-primary btn-sm" @click="payNow(sche, payChannel)">
+                        {{ payChannel == 'cash' ? 'Post Cash' : 'Pay Now' }}
+                      </button>
                       <!-- <button class="btn btn-alternate btn-lg mt-2 mr-2" @click="removeInvoice(sche)">
                         <h4>Remove</h4>
                       </button> -->

@@ -567,7 +567,7 @@ class BursaryController extends Controller
 
         $onlineTransactionAnalytics = DB::table('bursary_payment_transactions as bpt')
             ->join('bursary_schedules as bs', 'bpt.bursary_schedule_id', '=', 'bs.id')
-            ->join('bursary_payment_names as bpn', 'bs.bursary_payment_name_id', '=', 'bpn.name')
+            ->join('bursary_payment_names as bpn', 'bs.bursary_payment_name_id', '=', 'bpn.id')
             ->join('classes as cls', 'cls.id', 'bs.class_id')
             ->join('program_class as pc', 'pc.class_id', 'cls.id')
             ->join('class_descriptions as cd', 'cd.program_class_id', 'pc.id')
