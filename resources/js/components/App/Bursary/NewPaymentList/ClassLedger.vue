@@ -218,12 +218,12 @@
                                     <th>#</th>
                                     <th width="7%">Student Image</th>
                                     <th>Student Name</th>
-                                    <!-- <th>Outstanding</th> -->
                                     <!-- <th>Outstanding Opt. Fees</th> -->
                                     <th>Total Compulsory Bill</th>
                                     <th>Total Optional Bill</th>
                                     <th>Total Payable</th>
                                     <th>Total Paid</th>
+                                    <th v-if="showOutstanding">Outstanding</th>
                                     <th>Balance</th>
                                     <th width="8%">Action </th>
                                 </thead>
@@ -242,13 +242,12 @@
                                             }}
                                             <br> <b class="text-muted">{{ student.users.user_id }}</b>
                                         </td>
-                                        <!-- <td>{{ student.total_schedule_amount_expected - student.total_transaction_amount
-                                            }} </td> -->
                                         <!-- <td>{{ student.total_schedule_amount_expected - student.total_transaction_amount }} </td> -->
                                         <td>{{ Number(student.total_compulsory).toLocaleString() }}</td>
                                         <td>{{ Number(student.total_optional).toLocaleString() }}</td>
                                         <td>{{ Number(student.total_payable).toLocaleString() }}</td>
                                         <td>{{ Number(student.total_paid).toLocaleString() }}</td>
+                                        <td v-if="showOutstanding">{{ Number(student.total_payable - student.total_paid).toLocaleString() }} </td> 
                                         <td>{{ Number(student.total_balance).toLocaleString() }}</td>
                                         <td>
                                             <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
@@ -408,6 +407,7 @@ export default {
             optional: "",
             current: {},
             class_id: '',
+            showOutstanding: false,
             invoice: null,
             analytics_data: "",
             optionalTotalPaid: "",
@@ -445,6 +445,7 @@ export default {
                 // Fetch data by session term
                 this.filter.activesessionTermID = "active"; // Set your session term ID
                 this.newClassPayment();
+                this.showOutstanding = value; 
             } else {
                 // Fetch data normally
                 this.filter.activesessionTermID = ""; // Reset session term ID

@@ -165,6 +165,8 @@ class BursaryController extends Controller
         $subschool_id = Cookie::get('current_sub_school');
 
         $burActiveSesTerm = getActiveBursarySesTerm($subschool_id)->value;
+        $activeseesTerm = getActiveTerm($subschool_id)->id;
+        // return $activeseesTerm;
 
         $classDescID = $request->filters['classDescId'];
         $progId = $request->filters['progId'];
@@ -189,6 +191,7 @@ class BursaryController extends Controller
             ->groupBy('student_registrations.user_id')
             ->where('programme_id', $progId)
             ->where('class_description_id', $classDescID)
+            ->where('session_term_id', $activeseesTerm)
             ->orderBy('users.lname', 'ASC')
             ->orderBy('users.fname', 'ASC')
             ->orderBy('users.mname', 'ASC');
@@ -200,9 +203,9 @@ class BursaryController extends Controller
                 ->orWhere('users.user_id', 'like', "%{$searchData}%")
                 ->orWhere('email', 'like', "%{$searchData}%");
         }
-
+        
         // Execute the query and retrieve results
-        $student_registration = $query->paginate(20);
+        $student_registration = $query->paginate(30);
 
         foreach ($student_registration as $key => $stu_reg) {
             $compulsory_invoice = BursaryInvoice::whereHas('scheduleInfo.paymentname', function ($q) {
