@@ -180,8 +180,8 @@
                     </div>
                     <div class="card-body">
                         <vue-easy-print tableShow ref="easyPrint">
-                            <div v-if="paymentList && paymentList.students && paymentList.students.data && paymentList.students.data.length > 0" role="alert"
-                                aria-live="polite" aria-atomic="true" class="print-alert alert alert-info">
+                            <div v-if="paymentList && paymentList.students && paymentList.students.data && paymentList.students.data.length > 0"
+                                role="alert" aria-live="polite" aria-atomic="true" class="print-alert alert alert-info">
                                 <div class="col-sm-12">
                                     <div class="text-center bg-body-light py-2 mb-2">
                                         <div class="dt-buttons">
@@ -199,17 +199,20 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="btn-actions-pane-left text-capitalize print-hide">
-                                <b>View Payment by Session</b>
+                            <div class="btn-actions-pane-left text-capitalize print-hide my-4">
+                                <b>View Ledger for current term</b>
                                 <toggle-button :color="'var(--info)'" :labels="{ checked: 'YES', unchecked: 'NO' }"
                                     @change="toggleSession($event)" />
                             </div>
-                         
-                            <div class="school_name text-center print-only mb-5" v-if="paymentList && paymentList.students && paymentList.students.data && paymentList.students.data.length > 0">
-                                <h3><b>{{ paymentList.subschool_details }}  </b></h3>
-                                <h4><b>Class Ledger for: {{ paymentList.class_name + " " + paymentList.arm_name }}</b></h4>
+
+                            <div class="school_name text-center print-only mb-5"
+                                v-if="paymentList && paymentList.students && paymentList.students.data && paymentList.students.data.length > 0">
+                                <h3><b>{{ paymentList.subschool_details }} </b></h3>
+                                <h4><b>Class Ledger for: {{ paymentList.class_name + " " + paymentList.arm_name }}</b>
+                                </h4>
                             </div>
-                            <table v-if="paymentList && paymentList.students && paymentList.students.data && paymentList.students.data.length > 0"
+                            <table
+                                v-if="paymentList && paymentList.students && paymentList.students.data && paymentList.students.data.length > 0"
                                 class="table table-sm table-striped table-bordered table-hover table-responsive-sm">
                                 <thead>
                                     <th>#</th>
@@ -302,7 +305,8 @@
                     </div>
                 </div>
                 <div class="d-block text-right card-footer">
-                    <pagination :links="paymentList &&  paymentList.students && paymentList.students.data && paymentList.students.data.links"
+                    <pagination
+                        :links="paymentList &&  paymentList.students && paymentList.students.data && paymentList.students.links"
                         v-on:fetchDataFrom="getNextPage($event)"></pagination>
                 </div>
             </div>
@@ -437,7 +441,6 @@ export default {
     },
     methods: {
         toggleSession(value) {
-            // return console.log(value.value, 1313131); 
             if (value.value == true) {
                 // Fetch data by session term
                 this.filter.activesessionTermID = "active"; // Set your session term ID
@@ -487,25 +490,18 @@ export default {
                 })
         },
         getClasses() {
-            this.filter.classDescId = "";
             this.getClassesLoading = true;
             axios
-                .post(this.$route("result.admin.upload.classes"), {
-                    progId: this.filter.progId,
-                })
+                .get("/bursary/getClassesForClassLedger")
                 .then((res) => {
-                    this.class_descriptions = res.data;
+                    this.class_descriptions = res.data.classes;
 
                     this.class_descriptions.forEach((class_description) => {
                         Object.assign(class_description, {
-                            className:
-                                class_description.class_name +
-                                "  " +
-                                class_description.arm_name.toUpperCase(),
+                            className: class_description.class_name + "  " + class_description.arm_name.toUpperCase(),
                         });
                     });
-                    this.filter.classDescId = this.class_descriptions[0].class_description_id
-
+                    this.filter.classDescId = this.class_descriptions.length > 0 ? this.class_descriptions[0].class_description_id : null;
                 })
                 .catch((err) => {
                     swal("Error", this.getMessage("failedMessage"), "error");
@@ -517,11 +513,15 @@ export default {
         getProgramme() {
             this.loading = true;
             axios
-                .get("/result/admin/uploads/programme")
+                .get("/bursary/getProgrammesForClassLedger")
                 .then((res) => {
-                    this.programmes = res.data;
-                    this.filter.progId = this.programmes[0].id;
-                    this.getClasses();
+                    this.programmes = res.data.programmes;
+                    // Update filter options
+                    if (this.programmes.length > 0) {
+                        this.filter.progId = this.programmes[0].id;
+                        this.filter.classDescId = ""; // Reset class filter
+                        this.getClasses();
+                    }
                 })
                 .catch((err) => {
                     swal("Error", this.getMessage("failedMessage"), "error");
@@ -538,7 +538,6 @@ export default {
                 .then((response) => {
                     this.paymentList = response.data;
 
-                    console.log(this.paymentList);
                 })
                 .catch((err) => {
                     // Handle error
@@ -588,11 +587,11 @@ export default {
         },
         printDemo() {
             const schoolNameDiv = document.querySelector('.school_name');
-    if (schoolNameDiv) {
-        schoolNameDiv.style.display = 'none';
-    }
+            if (schoolNameDiv) {
+                schoolNameDiv.style.display = 'none';
+            }
 
-            const btn = document.querySelectorAll('.print-alert, .print-hide' );
+            const btn = document.querySelectorAll('.print-alert, .print-hide');
             btn.forEach((btn) => {
                 btn.style.display = 'none';
             });
@@ -851,12 +850,24 @@ export default {
     margin-bottom: 4px;
     /* Adjust the space between title and content */
 }
+
 @media print {
     .print-only {
         display: block !important;
     }
 }
+
 .print-only {
     display: none;
+}
+
+.btn-actions-pane-left {
+    /* Remove any existing float or margin */
+    float: none;
+    margin: 0;
+    
+    /* Use flexbox to align items */
+    display: flex;
+    justify-content: flex-end; /* Align items to the right */
 }
 </style>

@@ -7,6 +7,7 @@ use App\Tenant\Bursary\BursaryPaymentName;
 use App\Tenant\Bursary\BursaryPaymentTransaction;
 use App\Tenant\Bursary\BursarySchedule;
 use App\Tenant\BursaryInvoice;
+use App\Tenant\Programme;
 use App\Tenant\StudentRegistration;
 use App\Tenant\SubSchool;
 use App\Tenant\User;
@@ -232,6 +233,37 @@ class BursaryController extends Controller
         $student = $student_registration->toArray();
         return response()->json(['students' => $student, 'subschool_details' => $subschool_details->sub_sch_name, 'class_name' =>  $classes->class_name, 'arm_name' => $classes->arm_name]);
     }
+
+    public function getClassesForClassLedger(Request $request)
+    {
+        $subschool_id = Cookie::get('current_sub_school');
+
+        $classes = DB::table('class_descriptions as cd')
+            // ->join('classes as c', 'c.id', '=', 'cd.class_id')
+            ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
+            ->join('classes as c', 'c.id', '=', 'pc.class_id')
+            ->join('divisions as d', 'c.division_id', '=', 'd.id')
+            ->select('cd.id as class_description_id', 'c.class_name', 'cd.arm_name')
+            ->where('d.sub_school_id', $subschool_id) 
+            ->orderBy('c.class_name')
+            ->get();
+
+        return response()->json(['classes' => $classes]);
+    }
+
+    public function getProgrammesForClassLedger(Request $request)
+    {
+        $subschool_id = Cookie::get('current_sub_school');
+
+        $programme = Programme::join('divisions as d', 'programmes.division_id', '=', 'd.id')
+            ->select('programmes.*')
+            ->where('d.sub_school_id', $subschool_id)
+            ->get();
+
+
+        return response()->json(['programmes' => $programme]);
+    }
+
 
     public function fetchModalData(Request $request)
     {
@@ -532,7 +564,7 @@ class BursaryController extends Controller
 
         $onlineTransactionAnalytics = DB::table('bursary_payment_transactions as bpt')
             ->join('bursary_schedules as bs', 'bpt.bursary_schedule_id', '=', 'bs.id')
-            ->join('bursary_payment_names as bpn', 'bs.bursary_payment_name_id', '=', 'bpn.name')
+            ->join('bursary_payment_names as bpn', 'bs.bursary_payment_name_id', '=', 'bpn.id')
             ->join('classes as cls', 'cls.id', 'bs.class_id')
             ->join('program_class as pc', 'pc.class_id', 'cls.id')
             ->join('class_descriptions as cd', 'cd.program_class_id', 'pc.id')
