@@ -13,7 +13,7 @@
         <div class="container-fluid card bodyColor">
           <div class="container">
             <div class="row">
-              <div class="col-md-2 col-sm-3">
+              <div class="col-md-2 col-sm-3 mt-3">
                 <img
                   :src="student.school_image"
                   alt="image"
@@ -24,7 +24,9 @@
               <div class="col-md-10 col-sm-9 media">
                 <div>
                   <b
-                    ><p class="potter">{{ student.sub_sch_name }}</p>
+                    ><p class="potter text-center">
+                      {{ student.sub_sch_name }}
+                    </p>
                     <p class="plot text-center">
                       {{ student.sub_sch_address }}
                     </p>
@@ -82,7 +84,7 @@
         </div>
         <!-- for the button above the table -->
         <div class="container">
-          <div class="row">
+          <div class="row mb-4">
             <div class="col-md-6 col-sm-7">
               <a
                 :href="`https://${tenantId}.edutams.net/bursary/payment/info`"
@@ -261,7 +263,7 @@
 
         <!-- last card of the page -->
 
-        <div class="card lastCard mediaLastCard">
+        <div class="card lastCard mediaLastCard mb-4">
           <div class="card-body">
             <div class="row">
               <div class="col-md-4" style="position: relative">
@@ -445,7 +447,7 @@ export default {
 
 .plot,
 .gra {
-  font-size: 23px;
+  font-size: 20px;
   font-weight: 900;
 }
 
