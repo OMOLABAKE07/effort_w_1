@@ -1,5 +1,10 @@
 <template>
   <div class="container">
+    <VueElementLoading
+      :active="loading"
+      spinner="line-scale"
+      color="var(--primary)"
+    />
     <ViewInvoice
       :invoiceData="invoiceData"
       :student="student"
@@ -77,10 +82,13 @@ export default {
   data: function () {
     return {
       invoiceData: {},
+      loading: true,
     };
   },
   methods: {
     fetchInvoiceData(user_id, sessTermId) {
+      this.loading = true;
+
       axios
         .post(
           `/bursary/invoice/${this.tenantId}/${this.student.sub_school_id}`,

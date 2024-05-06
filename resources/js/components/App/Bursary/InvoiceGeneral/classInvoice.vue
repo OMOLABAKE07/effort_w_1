@@ -10,6 +10,11 @@
       </button>
     </div>
     <vue-easy-print tableShow ref="printAll">
+      <VueElementLoading
+        :active="loading"
+        spinner="line-scale"
+        color="var(--primary)"
+      />
       <template v-for="(invoice, i) in classInvoiceData">
         <ViewInvoice
           :invoiceData="invoice"
@@ -98,7 +103,7 @@ export default {
   },
   metaInfo() {
     return {
-      title: "EDUTAMS - Chat management",
+      title: "Class Invoice",
     };
   },
 
@@ -107,10 +112,12 @@ export default {
   data: function () {
     return {
       classInvoiceData: {},
+      loading: false,
     };
   },
   methods: {
     fetchInvoiceDataForClass(user_id, sessTermId) {
+      this.loading = true;
       axios
         .post(`/bursary/generate_invoice/class_invoice/fetch`, {
           classId: this.classId,
@@ -127,10 +134,6 @@ export default {
         });
     },
     printDemo() {
-      const buttons = document.querySelectorAll(".hide-on-print");
-      buttons.forEach((button) => {
-        button.style.display = "none";
-      });
       this.$refs.printAll.print();
     },
   },
