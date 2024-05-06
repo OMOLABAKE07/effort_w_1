@@ -67,16 +67,16 @@
             <div class="col-md-4 col-sm-4">
               <h3>
                 <b>Invoice Number:</b>
-                {{ invoice_number }}
+                {{ invoice_number != "" ? invoice_number : "-" }}
               </h3>
               <!-- <h4><b>Issue Date:</b> {{ currentDate }}</h4>
               <h4><b>Due Date: </b> May 2 2023</h4> -->
               <h4>
                 <b
                   >Balance Due:
-                  <span class="font">{{
-                    Number(due_balance).toLocaleString()
-                  }}</span>
+                  <span class="font"
+                    >₦{{ Number(due_balance).toLocaleString() }}</span
+                  >
                 </b>
               </h4>
             </div>
@@ -123,7 +123,11 @@
                 <b>OUTSTANDING BALANCE</b>
               </th>
               <th scope="col" style="width: 16%">
-                {{ Number(outstanding_balance).toLocaleString() }}
+                {{
+                  outstanding_balance !== 0
+                    ? " ₦" + Number(outstanding_balance).toLocaleString()
+                    : "-"
+                }}
               </th>
             </tr>
           </thead>
@@ -135,9 +139,9 @@
             <tr>
               <th scope="col"><b>PAYMENT TYPE</b></th>
               <th scope="col"><b>PAYMENT ITEMS</b></th>
-              <th scope="col"><b>PAYABLE</b></th>
-              <th scope="col"><b>PAID</b></th>
-              <th scope="col"><b>BALANCE</b></th>
+              <th scope="col"><b>₦(PAYABLE)</b></th>
+              <th scope="col"><b>₦(PAID)</b></th>
+              <th scope="col"><b>₦(BALANCE)</b></th>
             </tr>
           </thead>
           <tbody>
@@ -179,7 +183,7 @@
             </template>
             <tr>
               <td></td>
-              <td><b>TOTAL</b></td>
+              <td><b>₦(TOTAL)</b></td>
               <td>
                 <b>{{
                   Number(compulsory_total.schedule_amount).toLocaleString()
@@ -230,7 +234,7 @@
             </template>
             <tr v-if="optional_invoice.length > 0">
               <td></td>
-              <td><b>TOTAL</b></td>
+              <td><b>₦(TOTAL)</b></td>
               <td>
                 <b>
                   {{
@@ -255,7 +259,7 @@
             <tr>
               <th scope="col" style="width: 84%"><b>TOTAL BALANCE</b></th>
               <th scope="col" style="width: 16%">
-                <b>{{ Number(total_balance).toLocaleString() }}</b>
+                <b>₦{{ Number(total_balance).toLocaleString() }}</b>
               </th>
             </tr>
           </thead>
