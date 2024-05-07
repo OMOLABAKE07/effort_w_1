@@ -286,9 +286,13 @@ import Tabs from "vue-tabs-with-active-line";
 
 
 export default {
-    // props: {
-
-    // },
+    props: {
+        termId: String,
+        userId: String,
+        progCode: String,
+        className: String,
+        // analytics: Array
+    },
     components: {
         PageTitle,
         VuePerfectScrollbar,
@@ -394,6 +398,7 @@ export default {
     mounted() {
         this.getSubject()
         this.loadWeeks()
+        console.log(this.progCode, 444);
     },
 
     watch: {
