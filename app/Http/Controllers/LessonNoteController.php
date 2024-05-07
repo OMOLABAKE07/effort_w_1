@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Tenant\StudentRegistration;
 use App\Tenant\Week;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -20,7 +21,27 @@ class LessonNoteController extends Controller
 
     public function Index()
     {
-        return Inertia::render('App/StudentLessonNote/Index');
+        $user_id = Auth::user()->id;
+        $active_session_term = getActiveTerm($this->subschid); 
+        $active_session_term_id = $active_session_term->id;
+        $term_id = $active_session_term->term->id;
+
+        $registrations = DB::table('student_registrations as stg')
+        ->join('class_descriptions as cd', 'cd.id', 'stg.class_description_id')
+        ->join('program_class as pcl', 'pcl.id', 'cd.program_class_id' )
+        ->join('programmes as prog', 'prog.id', 'pcl.program_id')
+        ->join('classes as cl', 'cl.id', 'pcl.class_id')
+        ->where(['stg.user_id' => $user_id, 'stg.session_term_id' => $active_session_term_id])
+        ->first();
+
+        return Inertia::render('App/StudentLessonNote/Index',
+            [
+                'termId' => $term_id,
+                'userId' => $user_id,
+                'progCode' => $registrations->prog_code,
+                'className' => $registrations->class_name,
+            ]
+        );
     }
 
     public function teacher_index()
