@@ -388,14 +388,29 @@ class PayHistoryController extends Controller
 
 
         // Query to fetch students from the StudentRegistration table based on session term ID and search term
-        $students = StudentRegistration::join('users as u', 'student_registrations.user_id', '=', 'u.id')
-            ->where('session_term_id', $sessionTermID)
-            ->select('u.*')
+
+        $students = StudentRegistration::join('users', 'student_registrations.user_id', 'users.id')
+            ->where('student_registrations.session_term_id', $sessionTermID)
+            ->select(
+                'student_registrations.*',
+                'users.fname',
+                'users.mname',
+                'users.lname',
+                'users.user_id as user_uuid',
+
+            )
+            // ->get();
+
+            // return $students;
+
+            // $students = StudentRegistration::join('users as u', 'student_registrations.user_id', '=', 'u.id')
+            //     ->where('session_term_id', $sessionTermID)
+            //     ->select('u.*')
             ->where(function ($query) use ($searchTerm) {
-                $query->where('u.lname', 'like', "%$searchTerm%")
-                    ->orWhere('u.fname', 'like', "%$searchTerm%")
-                    ->orWhere('u.mname', 'like', "%$searchTerm%")
-                    ->orWhere('u.user_id', 'like', "%$searchTerm%");
+                $query->where('users.lname', 'like', "%$searchTerm%")
+                    ->orWhere('users.fname', 'like', "%$searchTerm%")
+                    ->orWhere('users.mname', 'like', "%$searchTerm%")
+                    ->orWhere('users.user_id', 'like', "%$searchTerm%");
             })
             ->get();
 
