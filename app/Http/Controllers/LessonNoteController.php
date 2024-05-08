@@ -34,6 +34,7 @@ class LessonNoteController extends Controller
             ->where(['stg.user_id' => $user_id, 'stg.session_term_id' => $active_session_term_id])
             ->first();
 
+
         return Inertia::render(
             'App/StudentLessonNote/Index',
             [
@@ -50,32 +51,38 @@ class LessonNoteController extends Controller
         return Inertia::render('App/LessonNote/Teacher/Index');
     }
 
-    public function subjectAssessment()
+    public function subjectAssessment($subject_id, $class_prog_id)
     {
-        // $user = Auth::user(); // Get the authenticated user
+        $user_id = Auth::user()->id;
+        $active_session_term = getActiveTerm($this->subschid);
+        $active_session_term_id = $active_session_term->id;
+        $term_id = $active_session_term->term->id;
+
 
         return Inertia::render(
-            'App/StudentLessonNote/SubjectAssessment'
-            // 'DigitalClass/StudentLessonNote/SubjectsAssessment', [
-            //     'userName' => $user->lname,
-            //     'subId' => $subId,
-            // ]
+            'App/StudentLessonNote/SubjectAssessment',
+            [
+                'userName' => Auth::user()->lname,
+                'termId' => $term_id,
+                'userId' => $user_id,
+                'subId' => $subject_id,
+                'classProgId' => $class_prog_id
+            ]
         );
         // }
     }
 
-    public function Lesson_note_content()
+    public function Lesson_note_content($scheme_of_work_id)
     {
-        // $user = Auth::user(); // Get the authenticated user
+        $user_id = Auth::user()->id;
 
         return Inertia::render(
-            'App/StudentLessonNote/LessonNoteContent'
-            // 'DigitalClass/StudentLessonNote/SubjectsAssessment', [
-            //     'userName' => $user->lname,
-            //     'subId' => $subId,
-            // ]
+            'App/StudentLessonNote/LessonNoteContent',
+            [
+                "user_id" => $user_id,
+                "scheme_of_work_id" => $scheme_of_work_id
+            ]
         );
-        // }
     }
 
     public function student_assessment()

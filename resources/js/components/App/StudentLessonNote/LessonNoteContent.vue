@@ -558,12 +558,15 @@ library.add(faTrashAlt, faCheck, faAngleDown, faAngleUp, faTh, faCalendarAlt);
 
 export default {
     props: {
-        content: Array,
-        lessonNote: Array,
-        user_id: String,
-        userName: String,
-        lesson: Object,
-        analytics: Array
+        // content: Array,
+        // lessonNote: Array,
+        // user_id: String,
+        // userName: String,
+        // lesson: Object,
+        // analytics: Array
+
+        user_id:String,
+        scheme_of_work_id: String
     },
     components: {
         PageTitle,

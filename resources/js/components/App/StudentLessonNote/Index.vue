@@ -61,7 +61,7 @@
                                     <div class="mb-3 col-md-4" v-for="sub in lessonNotes" :key="sub.id">
                                         <template v-if="sub.content !== null">
                                             <inertia-link
-                                                :href="'/digital_class/student_lesson_note/subject_assessment/' + sub.id"
+                                                :href="'/digital_class/student_lesson_note/subject_assessment/' + sub.subject_id + '/' + sub.class_program_id"
                                                 style=" text-decoration: none;">
                                                 <div class=" card mb-1" style="color: black; max-height: 200px;">
                                                     <div class="p-2">
