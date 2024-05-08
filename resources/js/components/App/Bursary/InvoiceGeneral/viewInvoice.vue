@@ -4,10 +4,16 @@
       <!--  -->
       <vue-easy-print tableShow ref="easyPrint">
         <!-- creating page for generating invoice 04/15/2024 -->
+
+        <VueElementLoading
+          :active="loading"
+          spinner="line-scale"
+          color="var(--primary)"
+        />
         <div class="container-fluid card bodyColor">
           <div class="container">
             <div class="row">
-              <div class="col-md-2 col-sm-3">
+              <div class="col-md-2 col-sm-3 mt-3">
                 <img
                   :src="student.school_image"
                   alt="image"
@@ -18,7 +24,9 @@
               <div class="col-md-10 col-sm-9 media">
                 <div>
                   <b
-                    ><p class="potter">{{ student.sub_sch_name }}</p>
+                    ><p class="potter text-center">
+                      {{ student.sub_sch_name }}
+                    </p>
                     <p class="plot text-center">
                       {{ student.sub_sch_address }}
                     </p>
@@ -59,16 +67,16 @@
             <div class="col-md-4 col-sm-4">
               <h3>
                 <b>Invoice Number:</b>
-                {{ invoice_number }}
+                {{ invoice_number != "" ? invoice_number : "-" }}
               </h3>
               <!-- <h4><b>Issue Date:</b> {{ currentDate }}</h4>
               <h4><b>Due Date: </b> May 2 2023</h4> -->
               <h4>
                 <b
                   >Balance Due:
-                  <span class="font">{{
-                    Number(due_balance).toLocaleString()
-                  }}</span>
+                  <span class="font"
+                    >₦{{ Number(due_balance).toLocaleString() }}</span
+                  >
                 </b>
               </h4>
             </div>
@@ -76,7 +84,7 @@
         </div>
         <!-- for the button above the table -->
         <div class="container">
-          <div class="row">
+          <div class="row mb-4">
             <div class="col-md-6 col-sm-7">
               <a
                 :href="`https://${tenantId}.edutams.net/bursary/payment/info`"
@@ -115,7 +123,11 @@
                 <b>OUTSTANDING BALANCE</b>
               </th>
               <th scope="col" style="width: 16%">
-                {{ Number(outstanding_balance).toLocaleString() }}
+                {{
+                  outstanding_balance !== 0
+                    ? " ₦" + Number(outstanding_balance).toLocaleString()
+                    : "-"
+                }}
               </th>
             </tr>
           </thead>
@@ -127,9 +139,9 @@
             <tr>
               <th scope="col"><b>PAYMENT TYPE</b></th>
               <th scope="col"><b>PAYMENT ITEMS</b></th>
-              <th scope="col"><b>PAYABLE</b></th>
-              <th scope="col"><b>PAID</b></th>
-              <th scope="col"><b>BALANCE</b></th>
+              <th scope="col"><b>₦(PAYABLE)</b></th>
+              <th scope="col"><b>₦(PAID)</b></th>
+              <th scope="col"><b>₦(BALANCE)</b></th>
             </tr>
           </thead>
           <tbody>
@@ -171,7 +183,7 @@
             </template>
             <tr>
               <td></td>
-              <td><b>TOTAL</b></td>
+              <td><b>₦(TOTAL)</b></td>
               <td>
                 <b>{{
                   Number(compulsory_total.schedule_amount).toLocaleString()
@@ -222,7 +234,7 @@
             </template>
             <tr v-if="optional_invoice.length > 0">
               <td></td>
-              <td><b>TOTAL</b></td>
+              <td><b>₦(TOTAL)</b></td>
               <td>
                 <b>
                   {{
@@ -247,7 +259,7 @@
             <tr>
               <th scope="col" style="width: 84%"><b>TOTAL BALANCE</b></th>
               <th scope="col" style="width: 16%">
-                <b>{{ Number(total_balance).toLocaleString() }}</b>
+                <b>₦{{ Number(total_balance).toLocaleString() }}</b>
               </th>
             </tr>
           </thead>
@@ -255,7 +267,7 @@
 
         <!-- last card of the page -->
 
-        <div class="card lastCard mediaLastCard">
+        <div class="card lastCard mediaLastCard mb-4">
           <div class="card-body">
             <div class="row">
               <div class="col-md-4" style="position: relative">
@@ -394,6 +406,7 @@ export default {
       nomenclature: {},
       outstanding_balance: {},
       due_balance: {},
+      loading: false,
     };
   },
   methods: {
@@ -407,6 +420,7 @@ export default {
   },
   computed: {},
   created() {
+    this.loading = true;
     console.log(this.invoiceData);
     this.compulsory_invoice = this.invoiceData.compulsory_invoice;
     this.optional_invoice = this.invoiceData.optional_invoice;
@@ -417,6 +431,7 @@ export default {
     this.nomenclature = this.invoiceData.nomenclature;
     this.outstanding_balance = this.invoiceData.outstanding_balance;
     this.due_balance = this.invoiceData.due_balance;
+    this.loading = false;
   },
 };
 </script>
@@ -436,7 +451,7 @@ export default {
 
 .plot,
 .gra {
-  font-size: 23px;
+  font-size: 20px;
   font-weight: 900;
 }
 

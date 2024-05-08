@@ -19,3 +19,4 @@ storage/*
 /resources/views/app.blade.php
 .nvmrc
 .zshrc
+/bootstrap/cache

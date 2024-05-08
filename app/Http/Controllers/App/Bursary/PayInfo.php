@@ -302,7 +302,7 @@ class PayInfo extends Controller
     public function BursaryInvoicePaymentForOptional(Request $request)
     {
         // dd($request->all());
-        $checkedPayload = $request->input('checkedPayload');
+        $checkedPayload = $request->input('checkedPayload') ? $request->input('checkedPayload') : [];
         $uncheckedPayload = $request->input('uncheckedPayload') ? $request->input('uncheckedPayload') : [];
 
         // if (count($checkedPayload) > 0 && count($uncheckedPayload) == 0) {
