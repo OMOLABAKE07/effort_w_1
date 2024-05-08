@@ -545,7 +545,7 @@ Route::middleware([
             // end Busary Routes
 
 
-            
+
 
             /*
             |--------------------------------------------------------------------------
@@ -1184,6 +1184,8 @@ Route::middleware([
                 //get student pay statistics for admin
                 Route::post('/student/pay-statistics', 'App\Bursary\PayHistoryController@getPayStats')->name('bursary.get.student.pay.stats');
                 Route::post('/student/fee-breakdown', 'App\Bursary\PayHistoryController@feeBreakdown')->name('bursary.fee.breakdown');
+                Route::post('/search_student', 'App\Bursary\PayHistoryController@search_student')->name('bursary.fee.search_student');
+
 
                 //get student pay statistics for student dashboard
                 Route::post('/student/dashboard/pay-statistics', 'App\StudentDashboardController@getPayStats')->name('bursary.get.single.student.pay.stats');

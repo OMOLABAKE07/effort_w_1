@@ -170,7 +170,7 @@ class PayHistoryController extends Controller
         /***********
          * //////get the compulsory schedule
          */
-        $Compschedule = BursarySchedule::where([['sub_school_id', $subschool_id],['status', 'active'], ['class_id', $registration->class_description->myClass->class_id], ['session_term_id', $registration->session_term_id], ['bursary_payment_category_id', $registration->bursary_payment_category_id]])->whereHas('paymentname', function (Builder $query) {
+        $Compschedule = BursarySchedule::where([['sub_school_id', $subschool_id], ['status', 'active'], ['class_id', $registration->class_description->myClass->class_id], ['session_term_id', $registration->session_term_id], ['bursary_payment_category_id', $registration->bursary_payment_category_id]])->whereHas('paymentname', function (Builder $query) {
             // $Compschedule = BursarySchedule::where([['sub_school_id', $subschool_id], ['class_id', $registration->class_description->myClass->class_id], ['session_term_id', $registration->session_term_id], ['bursary_payment_category_id', $registration->bursary_payment_category_id]])->whereHas('paymentname', function (Builder $query){
             $query->where(['pay_option' => 'COMPULSORY', 'status' => 'active']);
         })->sum('amount');
@@ -356,5 +356,49 @@ class PayHistoryController extends Controller
 
             return true;
         }
+    }
+
+    // public function search__student(Request $request)
+    // {
+
+    //     dd($request->all());
+
+    //     $search_student_by_name = StudentRegistration::join('users as u', 'student_registrations.user_id', '=', 'u.id')
+    //         ->select('')
+    //         ->where('session_term_id', $request->input('sessionTermID'))->get()->toArray();
+
+    //     $student = [];
+    //     if (!is_null($request->input('filters'))) {
+    //         $searchData = $request->input('filters');
+    //         $student = Student::join('users', 'students.user_id', '=', 'users.id')
+    //             ->where('users.lname', 'like', "%$searchData%")
+    //             ->orWhere('users.fname', 'like', "%$searchData%")
+    //             ->orWhere('users.mname', 'like', "%$searchData%")
+    //             ->orWhere('users.user_id', 'like', "%$searchData%")
+    //             ->limit(7)->get();
+    //     }
+    //     return $student;
+    // }
+
+    public function search_student(Request $request)
+    {
+        // Retrieve search term and session term ID from the request
+        $searchTerm = $request->input('search');
+        $sessionTermID = $request->input('sesTermID');
+
+
+        // Query to fetch students from the StudentRegistration table based on session term ID and search term
+        $students = StudentRegistration::join('users as u', 'student_registrations.user_id', '=', 'u.id')
+            ->where('session_term_id', $sessionTermID)
+            ->select('u.*')
+            ->where(function ($query) use ($searchTerm) {
+                $query->where('u.lname', 'like', "%$searchTerm%")
+                    ->orWhere('u.fname', 'like', "%$searchTerm%")
+                    ->orWhere('u.mname', 'like', "%$searchTerm%")
+                    ->orWhere('u.user_id', 'like', "%$searchTerm%");
+            })
+            ->get();
+
+        return $students;
     }
 }

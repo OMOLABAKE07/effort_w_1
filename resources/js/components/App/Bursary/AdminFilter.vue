@@ -85,13 +85,20 @@
                             <span class="input-group-text">Search</span>
                         </div>
 
-                        <input type="text" class="form-control" v-model="student" placeholder="Input student's name" />
+                        <!-- <input type="text" class="form-control" v-model="student" placeholder="Input student's name" /> -->
 
-                        <!-- <select class="form-control custom-select" v-model="classDescID" @change="getStudents()">
-                            <option value="">-- Select Class -- </option>
-                            <option v-for="class_desc in class_descriptions" :key="class_desc.id"
-                                :value="class_desc.id">{{ class_desc.className }}</option>
-                        </select> -->
+                        <input autocomplete="off" type="text" v-model="search" @keyup="search_input"
+                            class="form-control input-circle-right" placeholder="Search for Students...">
+                        <div class="panel-footer bg-light" v-if="students.length && search.trim() !== ''"
+                            style=" position:absolute; z-index:1000; top: 100%;">
+                            <ul class="list-group">
+                                <li v-for="student in students" :key="student.id" class="list-group-item" id="hover"
+                                    @click="setCurrStudent(student)">
+                                    {{ student.fullname + ' ' + ' - ' + ' ' + '(' + student.user_id + ')' }}
+                                </li>
+                            </ul>
+                        </div>
+
                     </div>
                 </div>
 
@@ -218,6 +225,7 @@ export default {
             sesTermID: '',
             appBatchID: '',
             studentID: '',
+            search: '',
             payPurpose: '',
             allBatches: {},
             applicants: {},
@@ -231,6 +239,9 @@ export default {
             stats: '',
             paytype: '',
             payname: '',
+            query: '',
+            students: {},
+
         }
     },
     methods: {
@@ -349,6 +360,7 @@ export default {
         payStats() {
             this.loading = true;
             axios
+
                 .post(this.$route("bursary.get.student.pay.stats"), { sesTermID: this.sesTermID, classDescID: this.classDescID, studentID: this.studentID })
                 .then(res => {
                     this.stats = res.data;
@@ -383,11 +395,45 @@ export default {
                 });
         },
 
+        // function to search students to be added to class (returns 5 at a time)
+        searchStudent(filters = null, url = false) {
+            this.reGloading = true;
+            let uri = url ? url : this.$route("bursary.fee.search_student");
+            axios
+                .post(uri, { search: this.search, sesTermID: this.sesTermID })
+                .then((res) => {
+                    this.students = res.data;
+                    this.students.forEach(student => {
+                        if (student.mname == null) {
+                            Object.assign(student, { fullname: student.lname + '  ' + student.fname });
+                        } else {
+                            Object.assign(student, { fullname: student.lname + '  ' + student.fname + '  ' + student.mname });
+                        }
+                    });
+                })
+                .catch((err) => {
+                    toastr['error'](this.getMessage("fetchError", ['Student']), "error");
+                })
+            this.students = [];
+        },
+
+        search_input() {
+            this.searchStudent(this.filter);
+        }
+
     },
+
+    watch: {
+        'filter.sessTermId': function () {
+            this.searchStudent(this.filter);
+        }
+    },
+
     mounted() {
         this.getAllSesterm();
         this.getClasses();
         this.getAllAdmBatches();
+
     },
 
 }
