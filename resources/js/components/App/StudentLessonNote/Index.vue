@@ -188,9 +188,9 @@
                 sub.total_assessment !== 0 && sub.taken_assessment !== null &&
                     sub.total_assessment !== null
                     ? Math.floor((sub.taken_assessment / sub.total_assessment) *
-                        100)
-                    : 'N/A'
-            }}%
+                                                        100)
+                                                        : 'N/A'
+                                                        }}%
 
                                                     </span>
                                                     <div class="progress" style="width: 200px; height: 6px;">
@@ -371,7 +371,12 @@ export default {
             this.loading = true;
             // this.selectedWeekId = weekId;
             this.lessonNotes = [];
-            axios.get(`/lesson_note/student_lesson_note/lesson_note`)
+            axios.post(`https://ogsera.ogunstate.gov.ng/api/lms/lesson_note/fetch`, {
+                className: this.className,
+                termId: this.termId,
+                userId: this.userId,
+                progCode: this.progCode,
+            })
                 .then(response => {
                     // const { scheme_of_work, quiz_counts } = response.data;
 
