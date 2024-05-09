@@ -490,9 +490,14 @@ import Tabs from "vue-tabs-with-active-line";
 library.add(faTrashAlt, faCheck, faAngleDown, faAngleUp, faTh, faCalendarAlt);
 
 export default {
-    // props: {
-
-    // },
+    props: {
+        termId: String,
+        userId: String,
+        classProgId: String,
+        userName:String,
+        subId: String
+        // analytics: Array
+    },
     components: {
         VuePerfectScrollbar,
         VueElementLoading,
