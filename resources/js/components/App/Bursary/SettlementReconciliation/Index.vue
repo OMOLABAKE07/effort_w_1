@@ -47,7 +47,7 @@
                     <i>Today:</i>
                   </div>
                   <div style="font-weight: 700; font-size: 21px" class="text-success">
-                    N 600, 000
+                    # 600, 000
                   </div>
                 </div>
                 <div class="col-md-12 shadom-md mb-4 p-4" style="border: 2px solid #d9d9d9; border-radius: 7px">
@@ -55,7 +55,7 @@
                     <i>This Week:</i>
                   </div>
                   <div style="font-weight: 700; font-size: 21px" class="text-success">
-                    N 600, 000
+                    # 600, 000
                   </div>
                 </div>
                 <div class="col-md-12 mb-4 shadom-md p-4" style="border: 2px solid #d9d9d9; border-radius: 7px">
@@ -63,7 +63,7 @@
                     <i>This Month:</i>
                   </div>
                   <div style="font-weight: 700; font-size: 21px" class="text-success">
-                    N 600, 000
+                    # 600, 000
                   </div>
                 </div>
                 <div class="col-md-12 p-4 shadom-md" style="border: 2px solid #d9d9d9; border-radius: 7px">
@@ -71,7 +71,7 @@
                     <i>This Year:</i>
                   </div>
                   <div style="font-weight: 700; font-size: 21px" class="text-success">
-                    N 600, 000
+                    # 600, 000
                   </div>
                 </div>
               </div>
