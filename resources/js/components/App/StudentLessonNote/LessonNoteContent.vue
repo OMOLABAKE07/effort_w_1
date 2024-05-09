@@ -23,9 +23,8 @@
                                     </span>
                                 </span>
                                 <button class="btn btn-actions-pane-right" style="font-size: 15px; color: white;">
-                                    <inertia-link :href="`/student_lesson_note/student_assessment/`">
-                                        <span class="btn btn-primary mr-2" style="font-weight: 800;">Take
-                                            Assessment</span>
+                                    <inertia-link :href="`/digital_class/student_lesson_note/student_assessment/` + this.scheme_of_work_id">
+                                        <span class="btn btn-primary mr-2" style="font-weight: 800;">Take Assessment</span>
                                     </inertia-link>
                                     <!-- <i class="fa fa-question-circle"></i> Ask Question -->
                                 </button>
@@ -304,8 +303,7 @@
                             <div class="d-flex justify-content-end">
                                 <button class="btn" style="font-size: 15px; color: white;">
                                     <inertia-link :href="`/student_lesson_note/student_assessment/`">
-                                        <span class="btn btn-primary mr-2" style="font-weight: 800;">Take
-                                            Assessment</span>
+                                        <span class="btn btn-primary mr-2" style="font-weight: 800;">Take Assessment</span>
                                     </inertia-link>
                                 </button>
                             </div>
