@@ -340,27 +340,30 @@ Route::middleware([
             |--------------------------------------------------------------------------
             |
             */
+            Route::group(['prefix' => '/digital_class'], function () {
 
-            Route::group(['prefix' => '/student_lesson_note'], function () {
-                Route::get('/', [LessonNoteController::class, 'Index'])->name('lesson_note.index');
-                Route::get('/subject_assessment', [LessonNoteController::class, 'subjectAssessment'])->name('subject_assessment');
-                Route::get('/lesson_note_content', [LessonNoteController::class, 'Lesson_note_content'])->name('Lesson_note_content');
-                Route::get('/student_assessment', [LessonNoteController::class, 'student_assessment'])->name('student_assessment');
-                Route::get('/end_exam', [LessonNoteController::class, 'end_exam'])->name('end_exam');
+                Route::group(['prefix' => '/student_lesson_note'], function () {
+                    Route::get('/', [LessonNoteController::class, 'Index'])->name('lesson_note.index');
+                    Route::get('/subject_assessment/{subject_id}/{class_prog_id}', [LessonNoteController::class, 'subjectAssessment'])->name('subject_assessment');
+                    Route::get('/subject_assessment/lesson/{subject_id}', [LessonNoteController::class, 'getSubjectLesson'])->name('digital_class.subject_assessment');
+                    Route::get('/lesson_note_content/{scheme_of_work_id}', [LessonNoteController::class, 'Lesson_note_content'])->name('lesson_note_content');
+                    Route::get('/student_assessment', [LessonNoteController::class, 'student_assessment'])->name('student_assessment');
+                    Route::get('/end_exam', [LessonNoteController::class, 'end_exam'])->name('end_exam');
 
 
-                Route::get('/student_lesson_note/lesson_note', [LessonNoteController::class, 'LessonNote'])->name('student_lesson_note.lesson_note');
-                Route::get('/student_lesson_note/weeks', [LessonNoteController::class, 'fetchWeek'])->name('student_lesson_note.weeks');
+                    Route::get('/student_lesson_note/lesson_note', [LessonNoteController::class, 'LessonNote'])->name('student_lesson_note.lesson_note');
+                    Route::get('/student_lesson_note/weeks', [LessonNoteController::class, 'fetchWeek'])->name('student_lesson_note.weeks');
+                });
+
+                Route::group(['prefix' => '/teacher_lesson_note'], function () {
+                    Route::get('/', [LessonNoteController::class, 'teacher_index'])->name('lesson_note.index');
+                });
             });
 
-            Route::group(['prefix' => '/teacher_lesson_note'], function () {
-                Route::get('/', [LessonNoteController::class, 'teacher_index'])->name('lesson_note.index');
-            });
             Route::group(['prefix' => '/lesson_note'], function () {
                 Route::get('/student_lesson_note/lesson_note', [StudentLessonNoteController::class, 'LessonNote'])->name('student_lesson_note.lesson_note');
                 Route::get('/student_lesson_note/weeks', [StudentLessonNoteController::class, 'fetchWeek'])->name('student_lesson_note.weeks');
-    
-        });
+            });
 
 
             /*
@@ -552,7 +555,7 @@ Route::middleware([
             // end Busary Routes
 
 
-            
+
 
             /*
             |--------------------------------------------------------------------------
@@ -1191,6 +1194,8 @@ Route::middleware([
                 //get student pay statistics for admin
                 Route::post('/student/pay-statistics', 'App\Bursary\PayHistoryController@getPayStats')->name('bursary.get.student.pay.stats');
                 Route::post('/student/fee-breakdown', 'App\Bursary\PayHistoryController@feeBreakdown')->name('bursary.fee.breakdown');
+                Route::post('/search_student', 'App\Bursary\PayHistoryController@search_student')->name('bursary.fee.search_student');
+
 
                 //get student pay statistics for student dashboard
                 Route::post('/student/dashboard/pay-statistics', 'App\StudentDashboardController@getPayStats')->name('bursary.get.single.student.pay.stats');

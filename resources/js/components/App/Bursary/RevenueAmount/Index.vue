@@ -170,7 +170,8 @@
                       vertical-align: middle;
                     ">
 
-                                        <button type="button" @click="$bvModal.show('revenue_list');">
+                                        <button type="button" class="text-success"
+                                            @click="$bvModal.show('revenue_list');">
                                             {{ Number(revenue.transaction_count).toLocaleString() }}
                                         </button>
 
