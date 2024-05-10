@@ -55,7 +55,7 @@
                     <i>Today:</i>
                   </div>
                   <div style="font-weight: 700; font-size: 21px" class="text-success">
-                    N 600, 000
+                    # 600, 000
                   </div>
                 </div>
                 <div class="col-md-12 mb-4 shadow-md p-4" style="border: 2px solid #d9d9d9; border-radius: 7px">
@@ -63,7 +63,7 @@
                     <i>This Week:</i>
                   </div>
                   <div style="font-weight: 700; font-size: 21px" class="text-success">
-                    N 600, 000
+                    # 600, 000
                   </div>
                 </div>
                 <div class="col-md-12 mb-4 shadow-md p-4" style="border: 2px solid #d9d9d9; border-radius: 7px">
@@ -71,7 +71,7 @@
                     <i>This Month:</i>
                   </div>
                   <div style="font-weight: 700; font-size: 21px" class="text-success">
-                    N 600, 000
+                    # 600, 000
                   </div>
                 </div>
                 <div class="col-md-12 shadow-md p-4" style="border: 2px solid #d9d9d9; border-radius: 7px">
@@ -79,7 +79,7 @@
                     <i>This Year:</i>
                   </div>
                   <div style="font-weight: 700; font-size: 21px" class="text-success">
-                    N 600, 000
+                    # 600, 000
                   </div>
                 </div>
               </div>
@@ -116,7 +116,7 @@
                 <tr class="text-center" style="color: #000000; font-weight: 600; font-size: 12px">
                   <th class="px-4"><b>#</b></th>
                   <th class="px-4"><b>Bank</b></th>
-                  <th class="px-4"><b>NO: of Revenue</b></th>
+                  <th class="px-4"><b>No. of Revenue</b></th>
                   <th class="px-4"><b>No. of Transaction</b></th>
                   <th class="px-4"><b>Amount</b></th>
                   <th class="px-4"><b>Action</b></th>
@@ -126,54 +126,52 @@
                 <tr class="text-center">
                   <td style="
                       line-height: 20px;
-                      color: #000000;
+                      color: rgba(0, 0, 0, 0.53);
                       font-weight: 600;
                       font-size: 12px;
-                      vertical-align: middle;
                     ">
                     1
                   </td>
 
                   <td style="
                       line-height: 20px;
-                      color: #000000;
+                      color: rgba(0, 0, 0, 0.53);
                       font-weight: 600;
                       font-size: 12px;
-                      vertical-align: middle;
                     ">
                     UBA
                   </td>
 
                   <td style="
-                      line-height: 20px;
-                      color: #000000;
+                       line-height: 20px;
+                      color: rgba(0, 0, 0, 0.53);
                       font-weight: 600;
                       font-size: 12px;
                     ">
-                    <div>NO: of Revenue</div>
+                    <div>5</div>
                   </td>
 
                   <td style="
-                      line-height: 20px;
-                      font-weight: 600;
-                      color: #000000;
-                      font-size: 12px;
-                    ">
-                    <div>NO: of Transaction</div>
-                  </td>
-
-                  <td style="
-                      line-height: 20px;
-                      color: #000000;
+                       line-height: 20px;
+                      color: rgba(0, 0, 0, 0.53);
                       font-weight: 600;
                       font-size: 12px;
                     ">
-                    <div>40,000</div>
+                    <div>12</div>
                   </td>
 
                   <td style="
-                      line-height: 20px;
-                      color: #000000;
+                       line-height: 20px;
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                    ">
+                    <div>700,000</div>
+                  </td>
+
+                  <td style="
+                       line-height: 20px;
+                      color: rgba(0, 0, 0, 0.53);
                       font-weight: 600;
                       font-size: 12px;
                     ">
@@ -195,54 +193,253 @@
                 <tr class="text-center">
                   <td style="
                       line-height: 20px;
-                      color: #000000;
+                      color: rgba(0, 0, 0, 0.53);
                       font-weight: 600;
                       font-size: 12px;
-                      vertical-align: middle;
                     ">
                     2
                   </td>
 
                   <td style="
                       line-height: 20px;
-                      color: #000000;
+                      color: rgba(0, 0, 0, 0.53);
                       font-weight: 600;
                       font-size: 12px;
-                      vertical-align: middle;
                     ">
                     FCMB
                   </td>
 
                   <td style="
-                      line-height: 20px;
-                      color: #000000;
+                       line-height: 20px;
+                      color: rgba(0, 0, 0, 0.53);
                       font-weight: 600;
                       font-size: 12px;
                     ">
-                    <div>NO: of Revenue</div>
+                    <div>8</div>
+                  </td>
+
+                  <td style="
+                       line-height: 20px;
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                    ">
+                    <div>15</div>
+                  </td>
+
+                  <td style="
+                       line-height: 20px;
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                    ">
+                    <div>900,000</div>
+                  </td>
+
+                  <td style="
+                       line-height: 20px;
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                    ">
+                    <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
+                      <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
+                        <span slot="button-content">
+                          <font-awesome-icon icon="th" />
+                        </span>
+                        <inertia-link type="button" tabindex="0" class="dropdown-item">
+                          <!-- .split(', ')[1] -->
+                          <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
+                          View Transactions
+                        </inertia-link>
+                      </b-dropdown>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="text-center">
+                  <td style="
+                      line-height: 20px;
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                    ">
+                    2
                   </td>
 
                   <td style="
                       line-height: 20px;
+                      color: rgba(0, 0, 0, 0.53);
                       font-weight: 600;
-                      color: #000000;
                       font-size: 12px;
                     ">
-                    <div>NO: of Transaction</div>
+                    ACCESS
+                  </td>
+
+                  <td style="
+                       line-height: 20px;
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                    ">
+                    <div>12</div>
+                  </td>
+
+                  <td style="
+                       line-height: 20px;
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                    ">
+                    <div>19</div>
+                  </td>
+
+                  <td style="
+                       line-height: 20px;
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                    ">
+                    <div>400,000</div>
+                  </td>
+
+                  <td style="
+                       line-height: 20px;
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                    ">
+                    <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
+                      <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
+                        <span slot="button-content">
+                          <font-awesome-icon icon="th" />
+                        </span>
+                        <inertia-link type="button" tabindex="0" class="dropdown-item">
+                          <!-- .split(', ')[1] -->
+                          <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
+                          View Transactions
+                        </inertia-link>
+                      </b-dropdown>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="text-center">
+                  <td style="
+                      line-height: 20px;
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                    ">
+                    2
                   </td>
 
                   <td style="
                       line-height: 20px;
-                      color: #000000;
+                      color: rgba(0, 0, 0, 0.53);
                       font-weight: 600;
                       font-size: 12px;
                     ">
-                    <div>40,000</div>
+                    FIRST BANK
+                  </td>
+
+                  <td style="
+                       line-height: 20px;
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                    ">
+                    <div>17</div>
+                  </td>
+
+                  <td style="
+                       line-height: 20px;
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                    ">
+                    <div>26</div>
+                  </td>
+
+                  <td style="
+                       line-height: 20px;
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                    ">
+                    <div>1,500,000</div>
+                  </td>
+
+                  <td style="
+                       line-height: 20px;
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                    ">
+                    <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
+                      <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
+                        <span slot="button-content">
+                          <font-awesome-icon icon="th" />
+                        </span>
+                        <inertia-link type="button" tabindex="0" class="dropdown-item">
+                          <!-- .split(', ')[1] -->
+                          <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
+                          View Transactions
+                        </inertia-link>
+                      </b-dropdown>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="text-center">
+                  <td style="
+                      line-height: 20px;
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                    ">
+                    2
                   </td>
 
                   <td style="
                       line-height: 20px;
-                      color: #000000;
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                    ">
+                    ZENITH
+                  </td>
+
+                  <td style="
+                       line-height: 20px;
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                    ">
+                    <div>20</div>
+                  </td>
+
+                  <td style="
+                       line-height: 20px;
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                    ">
+                    <div>32</div>
+                  </td>
+
+                  <td style="
+                       line-height: 20px;
+                      color: rgba(0, 0, 0, 0.53);
+                      font-weight: 600;
+                      font-size: 12px;
+                    ">
+                    <div>2,000,000</div>
+                  </td>
+
+                  <td style="
+                       line-height: 20px;
+                      color: rgba(0, 0, 0, 0.53);
                       font-weight: 600;
                       font-size: 12px;
                     ">

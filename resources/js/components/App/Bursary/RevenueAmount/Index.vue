@@ -169,19 +169,19 @@
                       font-size: 12px;
                       vertical-align: middle;
                     ">
-                                        {{ Number(revenue.transaction_count).toLocaleString() }}
+
+                                        <button type="button" class="text-success"
+                                            @click="$bvModal.show('revenue_list');">
+                                            {{ Number(revenue.transaction_count).toLocaleString() }}
+                                        </button>
+
                                     </td>
-                                    <td style="
-                      line-height: 20px;
-                      color: #000000;
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
+                                    <td style=" line-height: 20px; color: #000000; font-weight: 600; font-size: 12px;
+                                            vertical-align: middle; ">
                                         {{ Number(revenue.amount).toLocaleString() }}
                                     </td>
 
-                                    <td class="text-center">
+                                    <td class=" text-center">
                                         <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
                                             <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
                                                 <span slot="button-content">
@@ -190,8 +190,8 @@
                                                 <div>
                                                     <button type="button" tabindex="0" class="dropdown-item" @click="
                 $bvModal.show('revenue_list');
-                              setCurrent(revenue);
-                            ">
+            setCurrent(revenue);
+            ">
                                                         <i class="pe-7s-look icon-gradient bg-happy-itmeo mr-2"></i>
                                                         <span>View Transactions</span>
                                                     </button>
