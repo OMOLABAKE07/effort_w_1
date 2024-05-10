@@ -168,7 +168,21 @@
                                     <div class="input-group-prepend">
                                     </div>
                                     <input type="text" v-model="filter.searchData" class="form-control"
-                                        placeholder="Name, Student ID, email or Phone Number" />
+                                        @keyup="search_input" placeholder="Name, Student ID, email or Phone Number" />
+
+                                    <div class="panel-footer bg-light"
+                                        style="position: absolute; top: 100%; left: 0; right: 0; z-index: 9999;">
+                                        <ul class="list-group" style="max-height: 200px; overflow-y: auto; ">
+
+                                            <li v-for="(student, index) in searchPaymentList && searchPaymentList.students && searchPaymentList.students.data"
+                                                :key="student.user_id" class="list-group-item" id="hover"
+                                                cursor="pointer"
+                                                @click="newClassPayment(student.users.student.user_id)">
+                                                {{ student.users.lname }} {{ student.users.fname }} {{ student.users.mname }}
+
+                                            </li>
+                                        </ul>
+                                    </div>
                                 </div>
                             </div>
                             <div class="col-md-2" v-if="filter.classDescId && filter.progId">
@@ -247,8 +261,7 @@
                                         <td>{{ Number(student.total_optional).toLocaleString() }}</td>
                                         <td>{{ Number(student.total_payable).toLocaleString() }}</td>
                                         <td>{{ Number(student.total_paid).toLocaleString() }}</td>
-                                        <td v-if="showOutstanding">{{ Number(student.total_payable -
-                student.total_paid).toLocaleString() }} </td>
+                                        <td v-if="showOutstanding">{{ Number(student.total_payable - student.total_paid).toLocaleString() }} </td>
                                         <td>{{ Number(student.total_balance).toLocaleString() }}</td>
                                         <td>
                                             <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
@@ -297,6 +310,7 @@
                                     </tr>
                                 </tbody>
                             </table>
+
                             <div v-else class="alert alert-info text-center">
                                 <h4>No record found</h4>
                             </div>
@@ -329,7 +343,7 @@ import VueElementLoading from "vue-element-loading";
 import vueEasyPrint from "vue-easy-print";
 import Slick from "vue-slick";
 import Spinner from "vue-spinkit";
-import { ToggleButton } from 'vue-js-toggle-button';
+import { ToggleButton } from "vue-js-toggle-button";
 import Trend from "vuetrend";
 import { library } from "@fortawesome/fontawesome-svg-core";
 import Pagination from "@/AgentLayouts/Components/Pagination.vue";
@@ -355,7 +369,7 @@ export default {
         VuePerfectScrollbar,
         VueElementLoading,
         reportFilter,
-        'vue-easy-print': vueEasyPrint,
+        "vue-easy-print": vueEasyPrint,
         Slick,
         "font-awesome-icon": FontAwesomeIcon,
         trend: Trend,
@@ -363,20 +377,20 @@ export default {
         Pagination,
         StudentPay,
         ToggleButton,
-        InvoiceGeneral
-
+        InvoiceGeneral,
     },
     layout: (h, page) => h(Main, [page]),
     data() {
         return {
             filter: {
-                searchData: '',
+                searchData: "",
                 sessionTermID: "",
                 classDescId: "",
-                progId: '',
+                progId: "",
                 paymentType: "",
                 status: "COMPULSORY",
-                activesessionTermID: ""
+                activesessionTermID: "",
+
             },
             form: {},
             pagination: {},
@@ -384,7 +398,7 @@ export default {
             getClassesLoading: false,
             paymentList: {},
             loading: false,
-            classAnalytics: '',
+            classAnalytics: "",
             sesterm: {},
             class_descriptions: {},
             programmes: {},
@@ -403,21 +417,22 @@ export default {
             totalPaid: 0,
             totalBalance: 0,
             outstandingBalance: "",
-            compulsory: '',
+            compulsory: "",
             student_registration: [],
             optional: "",
             current: {},
-            class_id: '',
+            class_id: "",
             showOutstanding: false,
             invoice: null,
             analytics_data: "",
             optionalTotalPaid: "",
             optionalTotalBalance: "",
-            student_id: '',
+            student_id: "",
             showPrintHeader: false,
             schoolName: "Tai Solanrin University of Education Secondary School",
             selectedClass: "Selected Class",
-        }
+            searchPaymentList: "",
+        };
     },
     filters: {
         toCurrency(value) {
@@ -427,10 +442,10 @@ export default {
             // Check if num is a valid number
             if (!isNaN(num)) {
                 // Format the number as Nigerian Naira
-                const formatted = new Intl.NumberFormat('en-NG', {
-                    style: 'currency',
-                    currency: 'NGN',
-                    minimumFractionDigits: 2
+                const formatted = new Intl.NumberFormat("en-NG", {
+                    style: "currency",
+                    currency: "NGN",
+                    minimumFractionDigits: 2,
                 }).format(num);
 
                 return formatted;
@@ -438,7 +453,7 @@ export default {
                 // If num is not a valid number, return the original value
                 return value;
             }
-        }
+        },
     },
     methods: {
         toggleSession(value) {
@@ -467,13 +482,13 @@ export default {
             this.Loading = true;
             axios
                 .get("/sessionterm/subschool")
-                .then(res => {
+                .then((res) => {
                     this.sesTermAll = res.data.data;
                 })
-                .catch(err => {
+                .catch((err) => {
                     console.error("Error fetching session terms:", err);
                 })
-                .finally(er => {
+                .finally((er) => {
                     this.Loading = false;
                 });
         },
@@ -485,11 +500,11 @@ export default {
                 .then((res) => {
                     this.Loading = false;
                     this.payNames = res.data;
-                    this.filter.paynameID = this.payNames[0].id
+                    this.filter.paynameID = this.payNames[0].id;
                 })
                 .catch((err) => {
                     console.error("Error fetching payment names:", err);
-                })
+                });
         },
         getClasses() {
             this.getClassesLoading = true;
@@ -500,10 +515,16 @@ export default {
 
                     this.class_descriptions.forEach((class_description) => {
                         Object.assign(class_description, {
-                            className: class_description.class_name + "  " + class_description.arm_name.toUpperCase(),
+                            className:
+                                class_description.class_name +
+                                "  " +
+                                class_description.arm_name.toUpperCase(),
                         });
                     });
-                    this.filter.classDescId = this.class_descriptions.length > 0 ? this.class_descriptions[0].class_description_id : null;
+                    this.filter.classDescId =
+                        this.class_descriptions.length > 0
+                            ? this.class_descriptions[0].class_description_id
+                            : null;
                 })
                 .catch((err) => {
                     swal("Error", this.getMessage("failedMessage"), "error");
@@ -532,14 +553,32 @@ export default {
                     this.loading = false;
                 });
         },
-        newClassPayment(filters = null, url = false) {
+        newClassPayment(user_id, filters = null, url = false,) {
+
+            console.log("Received user_id:", user_id);
+
             let uri = url ? url : "/bursary/newClassPayment";
             this.loading = true;
             axios
-                .post(uri, { filters: this.filter })
+                .post(uri, { filters: this.filter, user_id: user_id })
                 .then((response) => {
                     this.paymentList = response.data;
+                })
+                .catch((err) => {
+                    // Handle error
+                })
+                .finally(() => {
+                    this.loading = false;
+                });
+        },
 
+        searchClassPayment(filters = null, url = false) {
+            let uri = url ? url : "/bursary/newClassPayment";
+            //   this.loading = true;
+            axios
+                .post(uri, { filters: this.filter })
+                .then((response) => {
+                    this.searchPaymentList = response.data;
                 })
                 .catch((err) => {
                     // Handle error
@@ -549,7 +588,7 @@ export default {
                 });
         },
         busarPayForStudent(student) {
-            this.loading = true
+            this.loading = true;
             axios
                 .post("/bursary/class_ledger/pay_online", student)
                 .then((response) => {
@@ -563,46 +602,51 @@ export default {
                 });
         },
         fetchAnalytics() {
-            axios.post('/bursary/fetchAnalytics', { filters: this.filter })
-                .then(response => {
+            axios
+                .post("/bursary/fetchAnalytics", { filters: this.filter })
+                .then((response) => {
                     this.analytics_data = response.data;
                     // Update the Vue data properties with the received data
                     //Compulsory Schedule
                     this.compulsoryTotal = response.data.totalCompschedule;
                     this.totalPaid = response.data.totalComptransaction;
-                    this.totalBalance = response.data.totalCompschedule - response.data.totalComptransaction;
+                    this.totalBalance =
+                        response.data.totalCompschedule -
+                        response.data.totalComptransaction;
 
                     //Optinal Schedule
                     this.optionalTotal = response.data.totalOptionschedule;
-                    this.optionalTotalPaid = response.data.totalOptransaction
-                    this.optionalTotalBalance = response.data.totalOptionschedule - response.data.totalOptransaction
+                    this.optionalTotalPaid = response.data.totalOptransaction;
+                    this.optionalTotalBalance =
+                        response.data.totalOptionschedule -
+                        response.data.totalOptransaction;
 
                     //Outsatanding Total
                     this.outstandingBalance = response.data.outstandingBalance;
                 })
-                .catch(error => {
-                    console.error('Error fetching analytics:', error);
+                .catch((error) => {
+                    console.error("Error fetching analytics:", error);
                 });
         },
         printDemo() {
             this.$refs.easyPrint.print();
         },
         printDemo() {
-            const schoolNameDiv = document.querySelector('.school_name');
+            const schoolNameDiv = document.querySelector(".school_name");
             if (schoolNameDiv) {
-                schoolNameDiv.style.display = 'none';
+                schoolNameDiv.style.display = "none";
             }
 
-            const btn = document.querySelectorAll('.print-alert, .print-hide');
+            const btn = document.querySelectorAll(".print-alert, .print-hide");
             btn.forEach((btn) => {
-                btn.style.display = 'none';
+                btn.style.display = "none";
             });
             this.$refs.easyPrint.print();
 
             // Show the hidden button after printing
             setTimeout(() => {
                 btn.forEach((btn) => {
-                    btn.style.display = 'block';
+                    btn.style.display = "block";
                 });
             }, 1000);
         },
@@ -612,18 +656,18 @@ export default {
             this.loading = true;
 
             axios
-                .post(uri, { filters: this.filter }, { responseType: 'blob' }) // Added missing object for config
+                .post(uri, { filters: this.filter }, { responseType: "blob" }) // Added missing object for config
                 .then((response) => {
-                    var fileURL = window.URL.createObjectURL(new Blob([response.data.data]));
-                    var fileLink = document.createElement('a');
+                    var fileURL = window.URL.createObjectURL(new Blob([response.data]));
+                    var fileLink = document.createElement("a");
 
                     fileLink.href = fileURL;
-                    fileLink.setAttribute('download', 'Class Ledger.xlsx');
+                    fileLink.setAttribute("download", "Class Ledger.xlsx");
                     document.body.appendChild(fileLink);
 
                     fileLink.click();
                 })
-                .catch(err => {
+                .catch((err) => {
                     console.error("Error generating Excel:", err);
                     swal("Error", err.response.data.message, "error");
                 })
@@ -631,7 +675,13 @@ export default {
                     this.showPrintExcelLoading = false;
                     this.loading = false; // Added this line to reset the loading state
                 });
-        }
+        },
+
+
+        search_input() {
+            this.searchClassPayment(this.filter);
+        },
+
 
 
     },
@@ -659,13 +709,12 @@ export default {
 
     //                 this.session = res.data.session
     //                 this.term = res.data.term
-    //             }                                       
+    //             }
     //         })
     //   },
     mounted() {
         this.getProgramme();
         // this.fetchAnalytics();
-
     },
     watch: {
         "filter.progId": function () {
@@ -681,8 +730,8 @@ export default {
         "filter.classDescId": function () {
             this.fetchAnalytics(this.filter.classDescId);
         },
-    }
-}
+    },
+};
 </script>
 
 <style scoped>
@@ -726,7 +775,6 @@ export default {
     font-weight: 300 !important;
     font-size: 1.5rem !important;
 }
-
 
 /* .small-icon-wrapper {
     width: 30px;
@@ -774,11 +822,9 @@ export default {
     margin: 30px 60px 0 10px;
 }
 
-
 .title-txt1 {
     margin: 30px 90px 0 10px;
 }
-
 
 .title-txt2 {
     margin: 30px 90px 0 10px;
@@ -819,7 +865,6 @@ export default {
     padding: 10px 0;
     text-align: center !important;
     font-size: smaller !important;
-
 }
 
 .custom-widget {
@@ -837,7 +882,6 @@ export default {
 
 .custom-widget .widget-title {
     text-align: center;
-
 }
 
 .big-icon {
