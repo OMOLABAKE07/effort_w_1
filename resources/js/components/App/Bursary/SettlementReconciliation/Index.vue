@@ -361,9 +361,25 @@ export default {
       settlement_data: {},
     };
   },
-  methods: {},
+  methods: {
+    fetchSettlementTransactionsData() {
+      this.loading = true;
+      axios
+        .post(
+          this.$route(
+            "bursary.settlement_reconciliation.fetch"
+          )
+        )
+        .then((res) => {
+          this.settlement_data = res.data;
+        })
+        .finally(() => (this.loading = false));
+    },
+  },
 
-  mounted: function () { },
+  mounted: function () {
+    this.fetchSettlementTransactionsData();
+   },
 };
 </script>
 

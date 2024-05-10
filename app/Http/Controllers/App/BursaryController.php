@@ -261,6 +261,44 @@ class BursaryController extends Controller
 
         return $class_ledger;
     }
+    public function settlementReconcilationData (Request $request)
+    {
+        $subschid = Cookie::get('current_sub_school');
+        $from_date = $request->input('filters.from');
+        $to_date = $request->input('filters.to');
+        $search = $request->input('filters.search');
+
+        $settlementReconciliationdata = DB::table('bursary_payment_names as bpn')
+            ->join('bursary_schedules as bs', 'bs.bursary_payment_name_id', 'bpn.id')
+            ->join('bursary_payment_transactions as bpt', 'bpt.bursary_schedule_id', 'bs.id')
+            ->select(
+                'bpn.id as bursary_payment_id',
+                'bpn.name as revenue_name',
+                'bpn.rev_code as revenue_code',
+                'bpt.trans_date',
+                DB::raw('COUNT(bpt.id) as transaction_count'),
+                DB::raw('SUM(bpt.amount_paid) as paid_amount'),
+                DB::raw('SUM(CASE WHEN bpt.settlement_id IS NOT NULL THEN bpt.amount_paid ELSE 0 END) as settled_amount'),
+                DB::raw('COUNT(IF(bpt.settlement_id = NULL, 1, NULL)) as outstanding_transactions'),
+                DB::raw('SUM(bs.amount) as expected_amount')
+            )
+            ->where(['bs.sub_school_id' => $subschid, 'bpt.status' => 'APPROVED'])
+            ->groupBy('bpn.name')
+            ->orderBy('bpn.rev_code');
+        
+            dd($settlementReconciliationdata->get()->toArray());
+        // if ($request->has('filters')) {
+        //     if (!is_null($from_date) && !is_null($to_date)) {
+        //         $settlementReconciliationdata->whereBetween('bpt.trans_date', [$from_date, $to_date]);
+        //     }
+
+        //     if (!is_null($search)) {
+        //         $settlementReconciliationdata->where('bpn.name', 'LIKE', "%{$search}%")
+        //             ->orWhere('bpn.rev_code', 'LIKE', "%{$search}%");
+        //     }
+        // }
+        // return $settlementReconciliationdata->paginate(10);
+    }
     public function fetchAnalytics(Request $request)
     {
         $ses_term = $request->filters['sessionTermID'];
