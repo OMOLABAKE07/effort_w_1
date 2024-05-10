@@ -247,7 +247,8 @@
                                         <td>{{ Number(student.total_optional).toLocaleString() }}</td>
                                         <td>{{ Number(student.total_payable).toLocaleString() }}</td>
                                         <td>{{ Number(student.total_paid).toLocaleString() }}</td>
-                                        <td v-if="showOutstanding">{{ Number(student.total_payable - student.total_paid).toLocaleString() }} </td> 
+                                        <td v-if="showOutstanding">{{ Number(student.total_payable -
+                student.total_paid).toLocaleString() }} </td>
                                         <td>{{ Number(student.total_balance).toLocaleString() }}</td>
                                         <td>
                                             <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
@@ -445,7 +446,7 @@ export default {
                 // Fetch data by session term
                 this.filter.activesessionTermID = "active"; // Set your session term ID
                 this.newClassPayment();
-                this.showOutstanding = value; 
+                this.showOutstanding = value;
             } else {
                 // Fetch data normally
                 this.filter.activesessionTermID = ""; // Reset session term ID
@@ -605,23 +606,19 @@ export default {
                 });
             }, 1000);
         },
-        generateExcel() {
+        generateExcel(filters = null, url = false) {
             this.showPrintExcelLoading = true;
-            let uri = '/bursary/get/payment-list/excel';
-            axios({
-                url: uri,
-                method: 'post',
-                data: {
-                    filters: this.currentFilter
-                },
-                responseType: 'blob',
-            })
+            let uri = url ? url : "/bursary/generate_excel";
+            this.loading = true;
+
+            axios
+                .post(uri, { filters: this.filter }, { responseType: 'blob' }) // Added missing object for config
                 .then((response) => {
-                    var fileURL = window.URL.createObjectURL(new Blob([response.data]));
+                    var fileURL = window.URL.createObjectURL(new Blob([response.data.data]));
                     var fileLink = document.createElement('a');
 
                     fileLink.href = fileURL;
-                    fileLink.setAttribute('download', 'Payment List.xlsx');
+                    fileLink.setAttribute('download', 'Class Ledger.xlsx');
                     document.body.appendChild(fileLink);
 
                     fileLink.click();
@@ -630,10 +627,13 @@ export default {
                     console.error("Error generating Excel:", err);
                     swal("Error", err.response.data.message, "error");
                 })
-                .finally(er => {
+                .finally(() => {
                     this.showPrintExcelLoading = false;
+                    this.loading = false; // Added this line to reset the loading state
                 });
-        },
+        }
+
+
     },
     beforeCreate() {
         axios
@@ -866,9 +866,10 @@ export default {
     /* Remove any existing float or margin */
     float: none;
     margin: 0;
-    
+
     /* Use flexbox to align items */
     display: flex;
-    justify-content: flex-end; /* Align items to the right */
+    justify-content: flex-end;
+    /* Align items to the right */
 }
 </style>

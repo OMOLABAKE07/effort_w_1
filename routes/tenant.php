@@ -535,6 +535,7 @@ Route::middleware([
                 Route::post('/fetchAnalytics', 'App\BursaryController@fetchAnalytics')->name('bursary.fetch_analytics');
                 Route::post('/fetch_modal_data', 'App\BursaryController@fetchModalData')->name('bursary.fetch_modal_data');
                 Route::get('/getProgrammesForClassLedger', 'App\BursaryController@getProgrammesForClassLedger')->name('bursary.get_programmes_for_class_ledger');
+                Route::post('/generate_excel', 'App\BursaryController@generateExcel')->name('bursary.generate_excel');
                 Route::get('/getClassesForClassLedger', 'App\BursaryController@getClassesForClassLedger')->name('bursary.getClassesForClassLedger');
 
 
