@@ -85,13 +85,14 @@ class LessonNoteController extends Controller
         );
     }
 
-    public function student_assessment($scheme_of_work_id)
+    public function student_assessment($schemeOfWorkId)
     {
-        // $user = Auth::user(); // Get the authenticated user
+        $user_id = Auth::user()->id;
 
         return Inertia::render(
             'App/StudentLessonNote/StudentQuiz', [
-                "scheme_of_work_id" => $scheme_of_work_id
+                "user_id" => $user_id,
+                "schemeOfWorkId" => $schemeOfWorkId
             ]
         );
         // }
