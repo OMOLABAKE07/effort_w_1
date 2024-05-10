@@ -9,7 +9,8 @@
 
                 <!--  toggle content button -->
                 <div class=" button-container">
-                    <button @click="toggleContent" class="mobile-toggle-button btn-success btn-sm">Take Assessment</button>
+                    <button @click="toggleContent" class="mobile-toggle-button btn-success btn-sm">Take
+                        Assessment</button>
                 </div>
 
                 <div class="row">
@@ -29,12 +30,10 @@
                                             assess the next.</p>
                                     </div>
 
-                                    <div class="p-2"  v-for="(week, ind) in weeks" :key="ind">
-                                        <div style=" background-color: #D6DBD4;"
-                                            class="mb-1 mx-2 text-center"
+                                    <div class="p-2" v-for="(week, ind) in weeks" :key="ind">
+                                        <div style=" background-color: #D6DBD4;" class="mb-1 mx-2 text-center"
                                             :class="{ 'selected-week': week.id === selectedWeekId }">
-                                            <span class="btn"
-                                                style="font-weight: 700; font-size: 15px;">
+                                            <span class="btn" style="font-weight: 700; font-size: 15px;">
                                                 {{ week.week_name }} Assessment
                                                 <span v-if="week.id === selectedWeekId">
                                                     <img src="/images/checked_icon.png" class="selectedWeekId"
@@ -62,7 +61,7 @@
                                     <div class="mb-3 col-md-4" v-for="sub in lessonNotes" :key="sub.id">
                                         <template v-if="sub.content !== null">
                                             <inertia-link
-                                                :href="'/digital_class/student_lesson_note/subject_assessment/' + sub.id"
+                                                :href="'/digital_class/student_lesson_note/subject_assessment/' + sub.subject_id + '/' + sub.class_program_id"
                                                 style=" text-decoration: none;">
                                                 <div class=" card mb-1" style="color: black; max-height: 200px;">
                                                     <div class="p-2">
@@ -76,8 +75,9 @@
                                                             </div>
                                                             <!-- {{ (currentQuestionIndex / quizProp.questions.length * 100).toFixed(2) }}% -->
                                                             <span class="progress-label" style="font-size: 10px;">
-                                                                {{ Math.floor(sub.note_read_count / sub.content_count * 100)}}%
-                                                                
+                                                                {{ Math.floor(sub.note_read_count / sub.content_count *
+                100) }}%
+
 
                                                             </span>
                                                             <div class="progress" style="width: 200px; height: 6px;">
@@ -90,7 +90,7 @@
                                                             <div class="d-flex justify-content-center text-center"
                                                                 style="font-size: 11px;">
                                                                 <span class="">{{ sub.note_read_count }} out of {{
-                                                                    sub.content_count }} note taken</span>
+                sub.content_count }} note taken</span>
                                                             </div>
                                                         </template>
                                                         <!-- <template v-else>
@@ -106,17 +106,20 @@
                                                             Total Assessment: {{ sub.total_assessment }}
                                                         </div>
                                                         <span class="progress-label" style="font-size: 10px; ">
-                                                            {{ 
-                                                            sub.total_assessment !== 0 && sub.taken_assessment !== null && sub.total_assessment !== null
-                                                                ? Math.floor((sub.taken_assessment / sub.total_assessment) * 100)
-                                                                : '0'
-                                                            }}%
+                                                            {{
+                sub.total_assessment !== 0 && sub.taken_assessment !== null
+                    && sub.total_assessment !== null
+                    ? Math.floor((sub.taken_assessment / sub.total_assessment) *
+                        100)
+                    : '0'
+            }}%
 
                                                         </span>
                                                         <div class="progress" style="width: 200px; height: 6px;">
                                                             <div class="progress-bar" role="progressbar"
                                                                 :style="{ width: (sub.taken_assessment / sub.total_assessment * 100) + '%' }"
-                                                                aria-valuenow="30" aria-valuemin="0" aria-valuemax="100">
+                                                                aria-valuenow="30" aria-valuemin="0"
+                                                                aria-valuemax="100">
                                                             </div>
                                                         </div>
                                                         <!-- <div class="progress" style=" height: 10px">
@@ -127,8 +130,9 @@
                                                         </div> -->
                                                         <div class="d-flex justify-content-center text-center"
                                                             style="font-size: 11px;">
-                                                            <span class="">{{ sub.taken_assessment }} out of {{ sub.total_assessment
-                                                            }} assessment taken
+                                                            <span class="">{{ sub.taken_assessment }} out of {{
+                sub.total_assessment
+            }} assessment taken
                                                             </span>
                                                         </div>
 
@@ -148,19 +152,21 @@
                                                             Total Topics: {{ sub.total_topics }}
                                                         </div>
                                                         <span class="progress-label" style="font-size: 10px; ">
-                                                            {{ Math.floor(sub.note_read_count / sub.content_count * 100)}}%
+                                                            {{ Math.floor(sub.note_read_count / sub.content_count *
+                100) }}%
 
                                                         </span>
                                                         <div class="progress" style="width: 200px; height: 6px;">
                                                             <div class="progress-bar" role="progressbar"
-                                                            :style="{ width: (sub.note_read_count / sub.content_count * 100) + '%' }" aria-valuenow="30"
-                                                                aria-valuemin="0" aria-valuemax="100">
+                                                                :style="{ width: (sub.note_read_count / sub.content_count * 100) + '%' }"
+                                                                aria-valuenow="30" aria-valuemin="0"
+                                                                aria-valuemax="100">
                                                             </div>
                                                         </div>
                                                         <div class="d-flex justify-content-center text-center"
                                                             style="font-size: 11px;">
                                                             <span class="">{{ sub.note_read_count }} out of {{
-                                                                    sub.content_count }} note taken</span>
+                sub.content_count }} note taken</span>
                                                         </div>
                                                     </template>
                                                     <template v-else>
@@ -178,22 +184,25 @@
                                                         Total Assessment: {{ sub.total_assessment }}
                                                     </div>
                                                     <span class="progress-label" style="font-size: 10px; ">
-                                                        {{ 
-                                                        sub.total_assessment !== 0 && sub.taken_assessment !== null && sub.total_assessment !== null
-                                                            ? Math.floor((sub.taken_assessment / sub.total_assessment) * 100)
-                                                            : 'N/A'
+                                                        {{
+                sub.total_assessment !== 0 && sub.taken_assessment !== null &&
+                    sub.total_assessment !== null
+                    ? Math.floor((sub.taken_assessment / sub.total_assessment) *
+                                                        100)
+                                                        : 'N/A'
                                                         }}%
 
                                                     </span>
                                                     <div class="progress" style="width: 200px; height: 6px;">
                                                         <div class="progress-bar" role="progressbar"
-                                                        :style="{ width: (sub.taken_assessment / sub.total_assessment * 100) + '%' }" aria-valuenow="30"
-                                                            aria-valuemin="0" aria-valuemax="100">
+                                                            :style="{ width: (sub.taken_assessment / sub.total_assessment * 100) + '%' }"
+                                                            aria-valuenow="30" aria-valuemin="0" aria-valuemax="100">
                                                         </div>
                                                     </div>
                                                     <div class="d-flex justify-content-center text-center"
                                                         style="font-size: 11px;">
-                                                        <span class="">{{ sub.taken_assessment }} out of {{ sub.total_assessment
+                                                        <span class="">{{ sub.taken_assessment }} out of {{
+                                                            sub.total_assessment
                                                             }} assessment taken
                                                         </span>
                                                     </div>
@@ -214,7 +223,7 @@
 
                         </div>
                     </div>
-                    
+
                     <div class="col-md-3 large-dropdown-content">
                         <div style="background-color: #0B6914;" class="p-2 text-center">
                             <h1 style="font-size:15px; font-weight: 700; color: white;">Take Weekly Assessment</h1>
@@ -229,20 +238,20 @@
 
                         <div class="card p-2 scroll-area-lg">
 
-                            <div class="" v-for="(week, ind) in weeks" :key="ind" >
+                            <div class="" v-for="(week, ind) in weeks" :key="ind">
                                 <!-- @click="selectWeek(week.id)" -->
                                 <inertia-link :href="'/digital_class/student_lesson_note/attempt/' + week.id">
 
-                                    <div style=" background-color: #D6DBD4;"
-                                        class="mb-1 mx-2 text-center" :class="{ 'selected-week': week.id === selectedWeekId }">
-                                        <span class="btn"
-                                            style="font-weight: 700; font-size: 13px;">
+                                    <div style=" background-color: #D6DBD4;" class="mb-1 mx-2 text-center"
+                                        :class="{ 'selected-week': week.id === selectedWeekId }">
+                                        <span class="btn" style="font-weight: 700; font-size: 13px;">
                                             {{ week.week_name }} Assessment
                                             <span v-if="week.id === selectedWeekId">
-                                                <img src="/images/checked_icon.png" class="selectedWeekId" alt="Image" />
+                                                <img src="/images/checked_icon.png" class="selectedWeekId"
+                                                    alt="Image" />
                                             </span>
                                         </span>
-    
+
                                     </div>
                                 </inertia-link>
                             </div>
@@ -286,9 +295,13 @@ import Tabs from "vue-tabs-with-active-line";
 
 
 export default {
-    // props: {
-
-    // },
+    props: {
+        termId: String,
+        userId: String,
+        progCode: String,
+        className: String,
+        // analytics: Array
+    },
     components: {
         PageTitle,
         VuePerfectScrollbar,
@@ -358,7 +371,12 @@ export default {
             this.loading = true;
             // this.selectedWeekId = weekId;
             this.lessonNotes = [];
-            axios.get(`/lesson_note/student_lesson_note/lesson_note`)
+            axios.post(`https://ogsera.ogunstate.gov.ng/api/lms/lesson_note/fetch`, {
+                className: this.className,
+                termId: this.termId,
+                userId: this.userId,
+                progCode: this.progCode,
+            })
                 .then(response => {
                     // const { scheme_of_work, quiz_counts } = response.data;
 
@@ -371,7 +389,7 @@ export default {
                 })
                 .finally(() => (this.loading = false));
         },
-        
+
 
 
         loadWeeks() {
@@ -394,6 +412,7 @@ export default {
     mounted() {
         this.getSubject()
         this.loadWeeks()
+        console.log(this.progCode, 444);
     },
 
     watch: {
@@ -462,4 +481,5 @@ export default {
     //     transform: translate(-50%, -50%);
     //     font-size: 10px;
     // }
-}</style>
+}
+</style>
