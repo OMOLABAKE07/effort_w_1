@@ -9,6 +9,7 @@ use App\Tenant\Bursary\BursarySchedule;
 use App\Tenant\Bursary\BursarySettlement;
 use App\Tenant\Bursary\BursaySettlement;
 use App\Tenant\BursaryInvoice;
+use App\Tenant\Classes;
 use App\Tenant\Programme;
 use App\Tenant\StudentRegistration;
 use App\Tenant\SubSchool;
@@ -23,7 +24,11 @@ use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Inertia\Inertia;
-use Mpdf\Tag\Select;
+use PhpOffice\PhpSpreadsheet\Style\Color;
+use PhpOffice\PhpSpreadsheet\Style\Fill;
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+
 
 class BursaryController extends Controller
 {
@@ -166,16 +171,15 @@ class BursaryController extends Controller
     {
 
         $subschool_id = Cookie::get('current_sub_school');
-
         $burActiveSesTerm = getActiveBursarySesTerm($subschool_id)->value;
         $activeseesTerm = getActiveTerm($subschool_id)->id;
         // return $activeseesTerm;
-
         $classDescID = $request->filters['classDescId'];
         $progId = $request->filters['progId'];
         $subschool_details = $request->get('sub_sch_name');
         $searchData = $request->input('filters.searchData');
         $activesessionTermID = $request['filters']['activesessionTermID'];
+
 
 
 
@@ -206,6 +210,7 @@ class BursaryController extends Controller
                 ->orWhere('users.user_id', 'like', "%{$searchData}%")
                 ->orWhere('email', 'like', "%{$searchData}%");
         }
+
 
         // Execute the query and retrieve results
         $student_registration = $query->paginate(30);
@@ -240,6 +245,192 @@ class BursaryController extends Controller
         return response()->json(['students' => $student, 'subschool_details' => $subschool_details->sub_sch_name, 'class_name' =>  $classes->class_name, 'arm_name' => $classes->arm_name]);
     }
 
+
+    // ----------------------------------------------------------
+    // Funtion to generate Class Ledger Excel.              //
+    //-----------------------------------------------------------
+    public function generateExcel(Request $request)
+    {
+        $subschool_id = Cookie::get('current_sub_school');
+        $burActiveSesTerm = getActiveBursarySesTerm($subschool_id)->value;
+        $activeseesTerm = getActiveTerm($subschool_id)->id;
+        // return $activeseesTerm;
+        $classDescID = $request->filters['classDescId'];
+
+        $progId = $request->filters['progId'];
+
+        // $searchData = $request->input('filters.searchData');
+        // dd($searchData);
+        $activesessionTermID = $request['filters']['activesessionTermID'];
+
+
+
+        $classes = DB::table('class_descriptions as cd')
+            ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
+            ->join('classes as c', 'c.id', '=', 'pc.class_id')
+            ->join('divisions as d', 'c.division_id', '=', 'd.id')
+            ->select('cd.id as class_description_id', 'c.class_name', 'cd.arm_name')
+            ->where(['d.sub_school_id' => $subschool_id, 'cd.id' => $classDescID])->orderBy('c.class_name')->first();
+
+
+
+        $query = StudentRegistration::with('user')
+            ->join('users', 'users.id', 'student_registrations.user_id')
+            ->select('student_registrations.user_id')
+            ->groupBy('student_registrations.user_id')
+            ->where('programme_id', $progId)
+            ->where('class_description_id', $classDescID)
+            ->where('session_term_id', $activeseesTerm)
+            ->orderBy('users.lname', 'ASC')
+            ->orderBy('users.fname', 'ASC')
+            ->orderBy('users.mname', 'ASC');
+
+        // if (!is_null($searchData)) {
+        //     $query->where('fname', 'like', "%{$searchData}%")
+        //         ->orWhere('lname', 'like', "%{$searchData}%")
+        //         ->orWhere('mname', 'like', "%{$searchData}%")
+        //         ->orWhere('users.user_id', 'like', "%{$searchData}%")
+        //         ->orWhere('email', 'like', "%{$searchData}%");
+        // }
+
+        // Execute the query and retrieve results
+        $student_registration = $query->paginate(30);
+
+        foreach ($student_registration as $key => $stu_reg) {
+            $compulsory_invoice = BursaryInvoice::whereHas('scheduleInfo.paymentname', function ($q) {
+                $q->where('pay_option', 'COMPULSORY');
+            })
+                ->where('user_id', $stu_reg['user_id']);
+
+            if (!empty($activesessionTermID)) {
+                $compulsory_invoice->where('session_term_id', $burActiveSesTerm);
+            }
+
+            $optional_invoice = BursaryInvoice::whereHas('scheduleInfo.paymentname', function ($q) {
+                $q->where('pay_option', 'OPTIONAL');
+            })
+                ->where('user_id', $stu_reg['user_id']);
+
+            if (!empty($activesessionTermID)) {
+                $optional_invoice->where('session_term_id', $burActiveSesTerm);
+            }
+            $student_registration[$key]['total_compulsory'] = $compulsory_invoice->sum('schedule_amount');
+            $student_registration[$key]['total_optional'] = $optional_invoice->sum('schedule_amount');
+            $student_registration[$key]['total_payable'] = $optional_invoice->sum('schedule_amount') + $compulsory_invoice->sum('schedule_amount');
+            $student_registration[$key]['total_balance'] = $optional_invoice->sum('balance') + $compulsory_invoice->sum('balance');
+            $student_registration[$key]['total_paid'] = $optional_invoice->sum('paid_amount') + $compulsory_invoice->sum('paid_amount');
+        }
+        $subschool_details = SubSchool::where('id', $subschool_id)->first()->sub_sch_name;
+
+        $student = $student_registration->toArray();
+
+        // return response()->json(['students' => $student, 'subschool_details' => $subschool_details->sub_sch_name, 'class_name' =>  $classes->class_name, 'arm_name' => $classes->arm_name]);
+
+        // Create a new Excel spreadsheet
+        $spreadsheet = new Spreadsheet();
+        $security = $spreadsheet->getSecurity();
+
+        $security->setLockWindows(true);
+        $security->setLockStructure(true);
+        $security->setWorkbookPassword($subschool_details);
+
+        //  set workbook metadata
+        $spreadsheet->getProperties()
+            ->setCreator($subschool_details . ' ' . $activeseesTerm->session->sesname . ' ' . $activeseesTerm->term->term_name)
+            ->setTitle($subschool_details . ' ' . $activeseesTerm->session->sesname . ' ' . $activeseesTerm->term->term_name)
+            ->setSubject("Class Ledger")
+            ->setManager("8ukkjkii")
+            ->setDescription("Generated" . $subschool_details . ' ' . $activeseesTerm->session->sesname . ' ' . $activeseesTerm->term->term_name . 'Class Ledger')
+            ->setKeywords("office 2007 openxml " . $activeseesTerm->session->sesname . ' ' . $activeseesTerm->term->term_name . " Result ")
+            ->setCategory("Class Ledger");
+
+        //  get active sheet from the spreadsheet class
+        $sheet = $spreadsheet->getActiveSheet();
+
+        $sheet->protectCells('A1:G6', $subschool_details);     //  protect cell A1 to G10 with password to avoid editing
+
+        $sheet->setCellValue('A4', '#');
+        $sheet->getProtection()->setSheet(true);
+
+        $styleArray = [
+            'font' => [
+                'bold' => true,
+            ],
+        ];
+        $sheet->getStyle('A2:J2')->getFont()->getColor()->setARGB(Color::COLOR_WHITE);
+        $sheet->getStyle('A2:J2')->getFill()->setFillType(Fill::FILL_SOLID);
+        $sheet->getStyle('A1:J1')->getFill()->setFillType(Fill::FILL_SOLID);
+        $sheet->getStyle('A1:J1')->getFill()->getStartColor()->setARGB('FF0000');
+        $sheet->getStyle('A2:J2')->getFill()->getStartColor()->setARGB('FF0000');
+        $sheet->getStyle('A2:J2')->getAlignment()->setWrapText(true);
+        $sheet->getStyle('A2')->applyFromArray($styleArray);
+        $sheet->setCellValue('A2', 'Class Ledger for ' . $subschool_details->sub_sch_name);
+        $sheet->mergeCells('A2:J2');
+        $sheet->getRowDimension(2)->setRowHeight(30);
+
+        $headerColumns = range('B', 'J');
+        foreach ($headerColumns as $column) {
+            $cell = $column . '4';
+            $sheet->setCellValue($cell, $sheet->getCell($cell)->getValue());
+            $sheet->getStyle($cell)->applyFromArray($styleArray);
+        }
+
+        $number = 1;
+        $cell = 5;
+        foreach ($student_registration as $student) {
+            $sheet->setCellValue('A' . $cell, $number);
+            $number++;
+            $cell++;
+        }
+
+        $sheet->getColumnDimension('A')->setWidth(5);
+
+        $sheet->getStyle('A4')->applyFromArray($styleArray);
+        $sheet->setCellValue('B4', 'Student ID');
+        $sheet->getColumnDimension('B')->setWidth(13);
+        $sheet->setCellValue('C4', 'First Name');
+        $sheet->getColumnDimension('C')->setWidth(20);
+        $sheet->setCellValue('D4', 'Last Name');
+        $sheet->getColumnDimension('D')->setWidth(20);
+        $sheet->setCellValue('E4', 'Middle Name');
+        $sheet->getColumnDimension('E')->setWidth(20);
+        $sheet->setCellValue('F4', 'Total Compulsory');
+        $sheet->getColumnDimension('F')->setWidth(20);
+        $sheet->setCellValue('G4', 'Total Optional');
+        $sheet->getColumnDimension('G')->setWidth(10);
+        $sheet->setCellValue('H4', 'Total Payable');
+        $sheet->getColumnDimension('H')->setWidth(20);
+        $sheet->setCellValue('I4', 'Total Paid');
+        $sheet->getColumnDimension('I')->setWidth(20);
+        $sheet->setCellValue('J4', 'Balance');
+        $sheet->getColumnDimension('J')->setWidth(20);
+
+        $row = 5;
+        foreach ($student as $student_registration) {
+            $sheet->setCellValue('B' . $row, $student_registration->user_id);
+            $sheet->setCellValue('C' . $row, $student_registration->fname);
+            $sheet->setCellValue('D' . $row, $student_registration->lname);
+            $sheet->setCellValue('E' . $row, $student_registration->mname);
+            $sheet->setCellValue('F' . $row, $student_registration->total_compulsory);
+            $sheet->setCellValue('G' . $row, $student_registration->total_optional);
+            $sheet->setCellValue('H' . $row, $student_registration->total_payable);
+            $sheet->setCellValue('I' . $row, $student_registration->total_paid);
+            $sheet->setCellValue('J' . $row, $student_registration->total_balance);
+            $row++;
+        }
+
+        // Set the response headers
+        $writer = new Xlsx($spreadsheet);       // instantiate the writer class to identify data as a spreadsheet
+
+        //     set header info
+        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        header('Content-disposition: attachment; filename=hello world.xlsx');
+        header('Cache-Control: max-age=0');
+
+        //  return spreadsheet to the client side for download
+        return $writer->save('php://output');
+    }
+
     public function getClassesForClassLedger(Request $request)
     {
         $subschool_id = Cookie::get('current_sub_school');
@@ -250,6 +441,7 @@ class BursaryController extends Controller
             ->join('classes as c', 'c.id', '=', 'pc.class_id')
             ->join('divisions as d', 'c.division_id', '=', 'd.id')
             ->select('cd.id as class_description_id', 'c.class_name', 'cd.arm_name')
+            ->where('d.sub_school_id', $subschool_id)
             ->where('d.sub_school_id', $subschool_id)
             ->orderBy('c.class_name')
             ->get();
