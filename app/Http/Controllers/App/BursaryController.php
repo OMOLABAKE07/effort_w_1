@@ -211,7 +211,6 @@ class BursaryController extends Controller
                 ->orWhere('email', 'like', "%{$searchData}%");
         }
 
-
         // Execute the query and retrieve results
         $student_registration = $query->paginate(30);
 
@@ -441,7 +440,6 @@ class BursaryController extends Controller
             ->join('classes as c', 'c.id', '=', 'pc.class_id')
             ->join('divisions as d', 'c.division_id', '=', 'd.id')
             ->select('cd.id as class_description_id', 'c.class_name', 'cd.arm_name')
-            ->where('d.sub_school_id', $subschool_id)
             ->where('d.sub_school_id', $subschool_id)
             ->orderBy('c.class_name')
             ->get();
