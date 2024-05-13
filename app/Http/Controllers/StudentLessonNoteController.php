@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\AppLessonNoteSchemeOfWork;
+use App\Tenant\Quiz\Quiz;
 use App\Tenant\Week;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -29,6 +30,7 @@ class StudentLessonNoteController extends Controller
         return $data;
     }
 
+<<<<<<< HEAD
     public function LessonNote(Request $request)
     {
         // $weekId = $request->input('weekId');
@@ -149,4 +151,6 @@ class StudentLessonNoteController extends Controller
 
         return $api_response;
     }
+=======
+>>>>>>> develop
 }
