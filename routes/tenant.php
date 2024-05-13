@@ -347,7 +347,7 @@ Route::middleware([
                     Route::get('/subject_assessment/{subject_id}/{class_prog_id}', [LessonNoteController::class, 'subjectAssessment'])->name('subject_assessment');
                     Route::get('/subject_assessment/lesson/{subject_id}', [LessonNoteController::class, 'getSubjectLesson'])->name('digital_class.subject_assessment');
                     Route::get('/lesson_note_content/{scheme_of_work_id}', [LessonNoteController::class, 'Lesson_note_content'])->name('lesson_note_content');
-                    Route::get('/student_assessment', [LessonNoteController::class, 'student_assessment'])->name('student_assessment');
+                    Route::get('/student_assessment/{scheme_of_work_id}', [LessonNoteController::class, 'student_assessment'])->name('student_assessment');
                     Route::get('/end_exam', [LessonNoteController::class, 'end_exam'])->name('end_exam');
 
 
@@ -361,7 +361,6 @@ Route::middleware([
             });
 
             Route::group(['prefix' => '/lesson_note'], function () {
-                Route::get('/student_lesson_note/lesson_note', [StudentLessonNoteController::class, 'LessonNote'])->name('student_lesson_note.lesson_note');
                 Route::get('/student_lesson_note/weeks', [StudentLessonNoteController::class, 'fetchWeek'])->name('student_lesson_note.weeks');
             });
 
