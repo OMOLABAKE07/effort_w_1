@@ -139,9 +139,9 @@
             <tr>
               <th scope="col"><b>PAYMENT TYPE</b></th>
               <th scope="col"><b>PAYMENT ITEMS</b></th>
-              <th scope="col"><b>₦(PAYABLE)</b></th>
-              <th scope="col"><b>₦(PAID)</b></th>
-              <th scope="col"><b>₦(BALANCE)</b></th>
+              <th scope="col"><b>PAYABLE(₦)</b></th>
+              <th scope="col"><b>PAID(₦)</b></th>
+              <th scope="col"><b>BALANCE(₦)</b></th>
             </tr>
           </thead>
           <tbody>

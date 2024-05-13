@@ -1237,6 +1237,15 @@ Route::middleware([
                     Route::get('/settlements2', 'App\BursaryController@settlements2')->name('bursary.online_transaction.settlement');
                     Route::get('/onlineTransaction2/{user_id?}', 'App\BursaryController@onlineTransaction2')->name('bursary.online_transaction.new');
                     Route::get('/settlementReconciliation', 'App\BursaryController@SettlementReconciliation')->name('bursary.online_transaction.reconciliation');
+                    Route::post('/fetch', 'App\BursaryController@fetchSettlements')->name('bursary.online_transaction.settlements.fetch');
+                    Route::get('/settlementsValues', 'App\BursaryController@bursarySettlementValues')->name('bursary.settlement.settlements_values.fetch');
+                    Route::post('/settlementData/chart', 'App\BursaryController@settlementChartData')->name('bursary.settlement.settlementChartData.fetch');
+                    Route::post('/settlement_details', 'App\BursaryController@settlementTransactions')->name('bursary.settlement.settlement_details.fetch');
+                    Route::post('/settlement_revenue', 'App\BursaryController@settlementRevenueTransactions')->name('bursary.settlement.settlement_revenue.fetch');
+                    Route::post('/get-single-transaction', 'App\BursaryController@getRevenueTransaction')->name('bursary.settlement.single_transaction.fetch');
+
+
+
 
                     Route::post('/onlineTransactionAnalytics', 'App\BursaryController@onlineTransactionAnalytics')->name('bursary.online_transactions2.analytics.fetch');
                     Route::get('/transactionValues', 'App\BursaryController@onlineTransactionValues')->name('bursary.online_transactions2.transaction_values.fetch');
