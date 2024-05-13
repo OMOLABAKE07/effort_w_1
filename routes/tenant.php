@@ -353,6 +353,10 @@ Route::middleware([
 
                     Route::get('/student_lesson_note/lesson_note', [LessonNoteController::class, 'LessonNote'])->name('student_lesson_note.lesson_note');
                     Route::get('/student_lesson_note/weeks', [LessonNoteController::class, 'fetchWeek'])->name('student_lesson_note.weeks');
+
+                    Route::group(['prefix' => '/api'], function () {
+                        Route::post('/fetchSubjectTopic', [StudentLessonNoteController::class, 'fetchSubjectTopic'])->name('student_lesson_note.fetchSubjectTopic');
+                    });
                 });
 
                 Route::group(['prefix' => '/teacher_lesson_note'], function () {

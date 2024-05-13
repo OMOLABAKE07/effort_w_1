@@ -8,10 +8,11 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 
 class StudentLessonNoteController extends Controller
 {
-    
+
     private $subschid;
 
     public function __construct()
@@ -43,13 +44,12 @@ class StudentLessonNoteController extends Controller
             $term_id = $active_session_term;
 
             $registrations = DB::table('student_registrations as stg')
-            ->join('class_descriptions as cd', 'cd.id', 'stg.class_description_id')
+                ->join('class_descriptions as cd', 'cd.id', 'stg.class_description_id')
                 ->where(['stg.user_id' => $user_id, 'stg.session_term_id' => $active_session_term])
                 ->first();
 
             if ($registrations) {
-                $scheme_of_work = AppLessonNoteSchemeOfWork::
-                    leftJoin('app_lesson_notes as ln', 'ln.scheme_of_work_id', 'app_lesson_note_scheme_of_works.id')
+                $scheme_of_work = AppLessonNoteSchemeOfWork::leftJoin('app_lesson_notes as ln', 'ln.scheme_of_work_id', 'app_lesson_note_scheme_of_works.id')
                     ->join('app_class_programmes as cp', 'cp.id', 'app_lesson_note_scheme_of_works.class_programme_id')
                     ->join('app_class_descriptions as cd', 'cp.id', 'cd.class_programme_id')
                     ->join('app_classes as cs', 'cs.id', 'cp.classes_id')
@@ -75,7 +75,7 @@ class StudentLessonNoteController extends Controller
                         'subj.subject_name',
                         'subj.id',
                         'ln.content',
-                        
+
                         DB::raw('count(rn.scheme_of_work_id) as note_read_count'),
                         DB::raw('count(DISTINCT app_lesson_note_scheme_of_works.topic_reference_id) as total_topics'),
                         DB::raw('count(app_lesson_note_scheme_of_works.subtopic) as total_subtopic'),
@@ -98,5 +98,55 @@ class StudentLessonNoteController extends Controller
         } catch (\Exception $e) {
             return $e->getMessage();
         }
+    }
+
+    public function fetchSubjectTopic(Request $request)
+    {
+
+
+        $response = Http::withHeaders([
+            "access-control-allow-credentials" => "false",
+            "access-control-allow-headers" => "status,content-type,server,x-powered-by,access-control-allow-origin,date",
+            "access-control-allow-methods" => "GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE, PATCH",
+            "access-control-allow-origin" => "*",
+            "accept" => 'application/json'
+        ])
+
+            ->post('https://ogsera.ogunstate.gov.ng/api/lms/lesson_note/subject_assessment_lesson/' . $request->subId . "/" . $request->classProgId, [
+
+                'termId' => $request->termId,
+                'userId' => $request->userId,
+                'classProgId' => $request->classProgId,
+                'userName' => $request->userName,
+                'subId' => $request->subId,
+            ]);
+
+        $api_response = $response->json();
+
+        return $api_response;
+    }
+
+    public function fetch_SubjectTopic(Request $request)
+    {
+        $url = 'https://ogsera.ogunstate.gov.ng/api/lms/lesson_note/subject_assessment_lesson';
+
+        $response = Http::withHeaders([
+            "access-control-allow-credentials" => "false",
+            "access-control-allow-headers" => "status,content-type,server,x-powered-by,access-control-allow-origin,date",
+            "access-control-allow-methods" => "GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE, PATCH",
+            "access-control-allow-origin" => "*",
+            "accept" => 'application/json'
+        ])
+            ->get($url, [
+                'termId' => $request->termId,
+                'userId' => $request->userId,
+                'classProgId' => $request->classProgId,
+                'userName' => $request->userName,
+                'subId' => $request->subId,
+            ]);
+
+        $api_response = $response->json();
+
+        return $api_response;
     }
 }
