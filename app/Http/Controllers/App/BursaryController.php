@@ -7,6 +7,7 @@ use App\Tenant\Bursary\BursaryPaymentName;
 use App\Tenant\Bursary\BursaryPaymentTransaction;
 use App\Tenant\Bursary\BursarySchedule;
 use App\Tenant\BursaryInvoice;
+use App\Tenant\Classes;
 use App\Tenant\Programme;
 use App\Tenant\StudentRegistration;
 use App\Tenant\SubSchool;
@@ -21,6 +22,11 @@ use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Inertia\Inertia;
+use PhpOffice\PhpSpreadsheet\Style\Color;
+use PhpOffice\PhpSpreadsheet\Style\Fill;
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+
 
 class BursaryController extends Controller
 {
@@ -161,18 +167,17 @@ class BursaryController extends Controller
 
     public function newClassPayment(Request $request)
     {
+        // dd($request->all());
 
         $subschool_id = Cookie::get('current_sub_school');
-
         $burActiveSesTerm = getActiveBursarySesTerm($subschool_id)->value;
         $activeseesTerm = getActiveTerm($subschool_id)->id;
-        // return $activeseesTerm;
-
         $classDescID = $request->filters['classDescId'];
         $progId = $request->filters['progId'];
         $subschool_details = $request->get('sub_sch_name');
         $searchData = $request->input('filters.searchData');
         $activesessionTermID = $request['filters']['activesessionTermID'];
+
 
 
 
@@ -182,8 +187,7 @@ class BursaryController extends Controller
             ->join('divisions as d', 'c.division_id', '=', 'd.id')
             ->select('cd.id as class_description_id', 'c.class_name', 'cd.arm_name')
             ->where(['d.sub_school_id' => $subschool_id, 'cd.id' => $classDescID])->orderBy('c.class_name')->first();
-
-
+            
 
         $query = StudentRegistration::with('user')
             ->join('users', 'users.id', 'student_registrations.user_id')
@@ -196,14 +200,30 @@ class BursaryController extends Controller
             ->orderBy('users.fname', 'ASC')
             ->orderBy('users.mname', 'ASC');
 
-        if (!is_null($searchData)) {
-            $query->where('fname', 'like', "%{$searchData}%")
-                ->orWhere('lname', 'like', "%{$searchData}%")
-                ->orWhere('mname', 'like', "%{$searchData}%")
-                ->orWhere('users.user_id', 'like', "%{$searchData}%")
-                ->orWhere('email', 'like', "%{$searchData}%");
+        if(!is_null($request->user_id)) {
+            $query = StudentRegistration::with('user')
+            ->join('users', 'users.id', 'student_registrations.user_id')
+            ->select('student_registrations.user_id')
+            ->groupBy('student_registrations.user_id')
+            // ->where('programme_id', $progId)
+            // ->where('class_description_id', $classDescID)
+            ->orderBy('users.lname', 'ASC')
+            ->orderBy('users.fname', 'ASC')
+            ->orderBy('users.mname', 'ASC')
+            ->where('users.id', $request->user_id);
+            // dd($query->get());
         }
         
+
+
+        // if (!is_null($searchData)) {
+        //     $query->where('fname', 'like', "%{$searchData}%")
+        //         ->orWhere('lname', 'like', "%{$searchData}%")
+        //         ->orWhere('mname', 'like', "%{$searchData}%")
+        //         ->orWhere('users.user_id', 'like', "%{$searchData}%")
+        //         ->orWhere('email', 'like', "%{$searchData}%");
+        // }
+
         // Execute the query and retrieve results
         $student_registration = $query->paginate(30);
 
@@ -237,6 +257,172 @@ class BursaryController extends Controller
         return response()->json(['students' => $student, 'subschool_details' => $subschool_details->sub_sch_name, 'class_name' =>  $classes->class_name, 'arm_name' => $classes->arm_name]);
     }
 
+
+    // ----------------------------------------------------------
+    // Funtion to generate Class Ledger Excel.              //
+    //-----------------------------------------------------------
+    public function generateExcel(Request $request)
+    {
+        $subschool_id = Cookie::get('current_sub_school');
+        $activesessionTermID = $request['filters']['activesessionTermID'];
+        $burActiveSesTerm = getActiveBursarySesTerm($subschool_id)->value;
+        $activeseesTerm = getActiveTerm($subschool_id, $activesessionTermID);
+        $classDescID = $request->filters['classDescId'];
+        $progId = $request->filters['progId'];
+        $searchData = $request->input('filters.searchData');
+
+        $classes = DB::table('class_descriptions as cd')
+            ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
+            ->join('classes as c', 'c.id', '=', 'pc.class_id')
+            ->join('divisions as d', 'c.division_id', '=', 'd.id')
+            ->select('cd.id as class_description_id', 'c.class_name', 'cd.arm_name')
+            ->where(['d.sub_school_id' => $subschool_id, 'cd.id' => $classDescID])
+            ->orderBy('c.class_name')
+            ->first();
+
+        $student_registration = StudentRegistration::with('user')
+            ->join('users', 'users.id', 'student_registrations.user_id')
+            ->select('student_registrations.*') // Select all fields from student_registrations table
+            ->groupBy('student_registrations.user_id')
+            ->where('programme_id', $progId)
+            ->where('class_description_id', $classDescID)
+            ->where('session_term_id', $activeseesTerm)
+            ->orderBy('users.lname', 'ASC')
+            ->orderBy('users.fname', 'ASC')
+            ->orderBy('users.mname', 'ASC');
+
+        if (!is_null($searchData)) {
+            $student_registration->where(function ($query) use ($searchData) {
+                $query->where('fname', 'like', "%{$searchData}%")
+                    ->orWhere('lname', 'like', "%{$searchData}%")
+                    ->orWhere('mname', 'like', "%{$searchData}%")
+                    ->orWhere('users.user_id', 'like', "%{$searchData}%")
+                    ->orWhere('email', 'like', "%{$searchData}%");
+            });
+        }
+
+        $student_registration = $student_registration->get(); // Execute the query and retrieve results
+
+        foreach ($student_registration as $key => $stu_reg) {
+            $compulsory_invoice = BursaryInvoice::whereHas('scheduleInfo.paymentname', function ($q) {
+                $q->where('pay_option', 'COMPULSORY');
+            })
+                ->where('user_id', $stu_reg->user_id); // Use arrow notation to access property
+
+            if (!empty($activesessionTermID)) {
+                $compulsory_invoice->where('session_term_id', $burActiveSesTerm);
+            }
+
+            $optional_invoice = BursaryInvoice::whereHas('scheduleInfo.paymentname', function ($q) {
+                $q->where('pay_option', 'OPTIONAL');
+            })
+                ->where('user_id', $stu_reg->user_id); // Use arrow notation to access property
+
+            if (!empty($activesessionTermID)) {
+                $optional_invoice->where('session_term_id', $burActiveSesTerm);
+            }
+
+            $student_registration[$key]->total_compulsory = $compulsory_invoice->sum('schedule_amount');
+            $student_registration[$key]->total_optional = $optional_invoice->sum('schedule_amount');
+            $student_registration[$key]->total_payable = $optional_invoice->sum('schedule_amount') + $compulsory_invoice->sum('schedule_amount');
+            $student_registration[$key]->total_balance = $optional_invoice->sum('balance') + $compulsory_invoice->sum('balance');
+            $student_registration[$key]->total_paid = $optional_invoice->sum('paid_amount') + $compulsory_invoice->sum('paid_amount');
+        }
+
+        $subschool_details = SubSchool::where('id', $subschool_id)->first()->sub_sch_name;
+
+        // Create the spreadsheet
+        $spreadsheet = new Spreadsheet();
+        $security = $spreadsheet->getSecurity();
+
+        // Set workbook security
+        $security->setLockWindows(true);
+        $security->setLockStructure(true);
+        $security->setWorkbookPassword($subschool_details);
+
+        // Set workbook metadata
+        $spreadsheet->getProperties()
+            ->setCreator($subschool_details)
+            ->setTitle($subschool_details)
+            ->setSubject("Class Ledger")
+            ->setManager("8ukkjkii")
+            ->setDescription("Generated Class Ledger")
+            ->setKeywords("office 2007 openxml Result ")
+            ->setCategory("Class Ledger");
+
+        // Get active sheet
+        $sheet = $spreadsheet->getActiveSheet();
+
+        // Set protection for cells
+        $sheet->protectCells('A1:G6', $subschool_details);
+        $sheet->getProtection()->setSheet(true);
+
+        // Hide columns
+        $sheet->getColumnDimension('M')->setVisible(false);
+        $sheet->getColumnDimension('N')->setVisible(false);
+
+        // Merge cells and set styles
+        $sheet->mergeCells('A1:G1');
+        $sheet->getStyle('A1:G1')->getFont()->getColor()->setARGB(Color::COLOR_WHITE);
+        $sheet->getStyle('A1:G1')->getFill()->setFillType(Fill::FILL_SOLID);
+        $sheet->getStyle('A1:G1')->getFill()->getStartColor()->setARGB('FF0000');
+        $sheet->getStyle('A1:G4')->getAlignment()->setWrapText(true);
+        $sheet->getRowDimension('1')->setRowHeight(20);
+
+        // Set non-editable data
+        $sheet->setCellValue('A1', 'Payment List For ' . $subschool_details);
+        $sheet->mergeCells('A2:G2');
+        $sheet->setCellValue('A2', 'Payment Name');
+        $sheet->mergeCells('A3:G3');
+        $sheet->setCellValue('A3', 'Session Term  :- ' . $activeseesTerm);
+        $sheet->mergeCells('A4:G4');
+        $sheet->setCellValue('A4', 'Class:- ' . $classes->class_name);
+        $sheet->getColumnDimension('A')->setWidth(4);
+
+        // Auto generate serial numbers
+        $number = 0;
+        for ($cell = 7; $cell <= count($student_registration) + 7; $cell++) {
+            $sheet->setCellValue('A' . $cell, ++$number);
+        }
+
+        // Auto fill student details
+        foreach ($student_registration as $key => $stu_reg) {
+            $fullName = $stu_reg->user_id . ' ' . $stu_reg->fname . ' ' . $stu_reg->lname . ' ' . $stu_reg->mname;
+            $sheet->setCellValue('B' . ($key + 7), $fullName);
+            $sheet->setCellValue('C' . ($key + 7), number_format($stu_reg->total_compulsory));
+            $sheet->setCellValue('D' . ($key + 7), number_format($stu_reg->total_optional));
+            $sheet->setCellValue('E' . ($key + 7), number_format($stu_reg->total_payable));
+            $sheet->setCellValue('F' . ($key + 7), number_format($stu_reg->total_paid, 2));
+            $sheet->setCellValue('G' . ($key + 7), number_format($stu_reg->total_balance));
+        }
+
+        // Set headers and column widths
+        $sheet->setCellValue('B6', 'Student Name');
+        $sheet->getColumnDimension('B')->setWidth(33);
+        $sheet->setCellValue('C6', 'Total Compulsory Bill (NGN)');
+        $sheet->getColumnDimension('C')->setWidth(30);
+        $sheet->setCellValue('D6', 'Total Optional Bill (NGN)');
+        $sheet->getColumnDimension('D')->setWidth(30);
+        $sheet->setCellValue('E6', 'Total Payable (NGN)');
+        $sheet->getColumnDimension('E')->setWidth(30);
+        $sheet->setCellValue('F6', 'Total Paid (NGN)');
+        $sheet->getColumnDimension('F')->setWidth(30);
+        $sheet->setCellValue('G6', 'Balance (NGN)');
+        $sheet->getColumnDimension('G')->setWidth(25);
+
+        // Instantiate the writer class
+        $writer = new Xlsx($spreadsheet);
+
+        // Set headers for download
+        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        header('Content-disposition: attachment; filename=payment_list.xlsx');
+        header('Cache-Control: max-age=0');
+
+        // Return spreadsheet to the client side for download
+        return $writer->save('php://output');
+    }
+
+
     public function getClassesForClassLedger(Request $request)
     {
         $subschool_id = Cookie::get('current_sub_school');
@@ -247,7 +433,7 @@ class BursaryController extends Controller
             ->join('classes as c', 'c.id', '=', 'pc.class_id')
             ->join('divisions as d', 'c.division_id', '=', 'd.id')
             ->select('cd.id as class_description_id', 'c.class_name', 'cd.arm_name')
-            ->where('d.sub_school_id', $subschool_id) 
+            ->where('d.sub_school_id', $subschool_id)
             ->orderBy('c.class_name')
             ->get();
 
