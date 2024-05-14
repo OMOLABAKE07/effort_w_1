@@ -23,7 +23,10 @@
                   <div class="input-group-prepend">
                     <span class="input-group-text">Duration</span>
                   </div>
-                  <select class="form-control custom-select">
+                  <select class="form-control custom-select"
+                    v-model="duration"
+                    @change="settlementReconciliationChartData"
+                  >
                     <option value="">This Week</option>
                     <option value="">This Month</option>
                   </select>
@@ -35,6 +38,7 @@
             </div>
 
             <div class="col-md-3">
+            <VueElementLoading :active="settlementValuesLoader" spinner="line-scale" color="var(--primary)" />
               <div class="row text-center pl-5 pr-5">
                 <div class="col-md-12 mb-3" style="font-weight: 800">
                   <span style="font-size: 15px">Settlement</span>
@@ -47,7 +51,10 @@
                     <i>Today:</i>
                   </div>
                   <div style="font-weight: 700; font-size: 21px" class="text-success">
-                    # 600, 000
+                    &#8358;
+                    {{
+                      Number(settlementValues.today_total).toLocaleString()
+                    }}
                   </div>
                 </div>
                 <div class="col-md-12 shadom-md mb-4 p-4" style="border: 2px solid #d9d9d9; border-radius: 7px">
@@ -55,7 +62,10 @@
                     <i>This Week:</i>
                   </div>
                   <div style="font-weight: 700; font-size: 21px" class="text-success">
-                    # 600, 000
+                    &#8358;
+                    {{
+                      Number(settlementValues.this_week_total).toLocaleString()
+                    }}
                   </div>
                 </div>
                 <div class="col-md-12 mb-4 shadom-md p-4" style="border: 2px solid #d9d9d9; border-radius: 7px">
@@ -63,7 +73,10 @@
                     <i>This Month:</i>
                   </div>
                   <div style="font-weight: 700; font-size: 21px" class="text-success">
-                    # 600, 000
+                    &#8358;
+                    {{
+                      Number(settlementValues.this_month_total).toLocaleString()
+                    }}
                   </div>
                 </div>
                 <div class="col-md-12 p-4 shadom-md" style="border: 2px solid #d9d9d9; border-radius: 7px">
@@ -71,7 +84,10 @@
                     <i>This Year:</i>
                   </div>
                   <div style="font-weight: 700; font-size: 21px" class="text-success">
-                    # 600, 000
+                    &#8358;
+                    {{
+                      Number(settlementValues.this_year_total).toLocaleString()
+                    }}
                   </div>
                 </div>
               </div>
@@ -121,14 +137,17 @@
                 </tr>
               </thead>
               <tbody>
-                <tr class="text-center">
+                <tr class="text-center" 
+                  v-for="(data,index) in settlementData" 
+                  :key="index"
+                >
                   <td class="" style="
                       color: #000000;
                       font-weight: 600;
                       font-size: 12px;
                       vertical-align: middle;
                     ">
-                    1
+                    {{index + 1}}
                   </td>
                   <td class="" style="
                       color: #000000;
@@ -136,7 +155,7 @@
                       font-size: 12px;
                       vertical-align: middle;
                     ">
-                    5er6r79rww6
+                    {{data.revenue_code}}
                   </td>
                   <td style="
                       line-height: 20px;
@@ -144,7 +163,7 @@
                       font-weight: 600;
                       font-size: 12px;
                     ">
-                    <div>School Fee</div>
+                    <div>{{data.revenue_name}}</div>
                   </td>
                   <td style="
                       color: rgba(0, 0, 0, 0.53);
@@ -152,7 +171,7 @@
                       font-size: 12px;
                       vertical-align: middle;
                     ">
-                    <div>5</div>
+                    <div>{{data.transaction_count}}</div>
                   </td>
 
                   <td style="
@@ -161,7 +180,7 @@
                       font-size: 12px;
                       vertical-align: middle;
                     ">
-                    <div>500,000</div>
+                    <div>{{data.expected_amount}}</div>
                   </td>
                   <td style="
                       color: rgba(0, 0, 0, 0.53);
@@ -169,7 +188,7 @@
                       font-size: 12px;
                       vertical-align: middle;
                     ">
-                    <div>350,000</div>
+                    <div>{{data.settled_amount}}</div>
                   </td>
                   <td style="
                       color: rgba(0, 0, 0, 0.53);
@@ -177,7 +196,7 @@
                       font-size: 12px;
                       vertical-align: middle;
                     ">
-                    <div>150,000</div>
+                    <div>{{data.outstanding_balance}}</div>
                   </td>
                   <td style="
                       color: rgba(0, 0, 0, 0.53);
@@ -185,210 +204,7 @@
                       font-size: 12px;
                       vertical-align: middle;
                     ">
-                    <div>3</div>
-                  </td>
-                </tr>
-
-                <tr class="text-center">
-                  <td class="" style="
-                      color: #000000;
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    2
-                  </td>
-                  <td class="" style="
-                      color: #000000;
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    99po5qecq66
-                  </td>
-                  <td style="
-                      line-height: 20px;
-                      color: rgba(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                    ">
-                    <div>PTA Fee</div>
-                  </td>
-                  <td style="
-                      color: rgba(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    <div>3</div>
-                  </td>
-
-                  <td style="
-                      color: RGBA(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    <div>400,000</div>
-                  </td>
-                  <td style="
-                      color: rgba(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    <div>370,000</div>
-                  </td>
-                  <td style="
-                      color: rgba(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    <div>30,000</div>
-                  </td>
-                  <td style="
-                      color: rgba(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    <div>1</div>
-                  </td>
-                </tr>
-
-
-                <tr class="text-center">
-                  <td class="" style="
-                      color: #000000;
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    3
-                  </td>
-                  <td class="" style="
-                      color: #000000;
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    2qee6456rv7
-                  </td>
-                  <td style="
-                      line-height: 20px;
-                      color: rgba(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                    ">
-                    <div>Admission Fee</div>
-                  </td>
-                  <td style="
-                      color: rgba(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    <div>2</div>
-                  </td>
-
-                  <td style="
-                      color: RGBA(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    <div>20,000</div>
-                  </td>
-                  <td style="
-                      color: rgba(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    <div>18,000</div>
-                  </td>
-                  <td style="
-                      color: rgba(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    <div>2,000</div>
-                  </td>
-                  <td style="
-                      color: rgba(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    <div>3</div>
-                  </td>
-                </tr>
-                <tr class="text-center">
-                  <td class="" style="
-                      color: #000000;
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">4
-                  </td>
-                  <td class="" style="
-                      color: #000000;
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    3edw345ef6w7
-                  </td>
-                  <td style="
-                      line-height: 20px;
-                      color: rgba(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                    ">
-                    <div>Uniform</div>
-                  </td>
-                  <td style="
-                      color: rgba(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    <div>2</div>
-                  </td>
-
-                  <td style="
-                      color: RGBA(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    <div>22,000</div>
-                  </td>
-                  <td style="
-                      color: rgba(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    <div>14,000</div>
-                  </td>
-                  <td style="
-                      color: rgba(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    <div>2,000</div>
-                  </td>
-                  <td style="
-                      color: rgba(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    <div>2</div>
+                    <div>{{data.outstanding_transactions}}</div>
                   </td>
                 </tr>
               </tbody>
@@ -426,10 +242,38 @@ export default {
         slidesToShow: 1,
         dots: true,
       },
-      settlement_data: {},
+      filter: {
+        from: "",
+        to: "",
+        search: "",
+        userId: "",
+      },
+      settlementData: {},
+      settlementValues: {},
+      settlementReconciliationChart: {},
+      settlementValuesLoader: true,
+      duration: "week",
     };
   },
   methods: {
+    clearFrom() {
+      this.filter.from = "";
+    },
+    clearAll() {
+      this.filter.to = "";
+      this.filter.from = "";
+      this.filter.search = "";
+    },
+
+    searchAnalytics(from, to) {
+      if ((from != "" && to == "") || (to != "" && from == "")) {
+        toastr["warning"]("Kindly select the From and To filters", "Warning");
+        return;
+      } else {
+        this.getAnalytic(this.filter);
+      }
+    },
+    
     fetchSettlementTransactionsData() {
       this.loading = true;
       axios
@@ -439,7 +283,50 @@ export default {
           )
         )
         .then((res) => {
-          this.settlement_data = res.data;
+          this.settlementData = res.data;
+        })
+        .finally(() => (this.loading = false));
+    },
+
+    settlementReconciliationValue() {
+      this.settlementValuesLoader = true;
+      axios
+        .get(
+          this.$route(
+            "bursary.settlement_reconciliation.values"
+          )
+        )
+        .then((res) => {
+          this.settlementValues = res.data;
+        })
+        .catch(err => {})
+        .finally(() => (this.settlementValuesLoader = false));
+    },
+    settlementReconciliationChartData() {
+      this.loading = true;
+      axios
+        .post(
+          this.$route(
+            "bursary.settlement_reconciliation_transactions.fetch"
+          ),
+          { duration: this.duration }
+        )
+        .then((res) => {
+          this.settlementReconciliationChart = res.data;
+        })
+        .finally(() => (this.loading = false));
+    },
+    fetchSettlementReconciliationChartData() {
+      this.loading = true;
+      axios
+        .post(
+          this.$route(
+            "bursary.settlement_reconciliation_transactions.fetch"
+          ),
+          { duration: this.duration }
+        )
+        .then((res) => {
+          this.transactionsChart = res.data;
         })
         .finally(() => (this.loading = false));
     },
@@ -447,6 +334,10 @@ export default {
 
   mounted: function () {
     this.fetchSettlementTransactionsData();
+    this.settlementReconciliationValue();
+   },
+   created () {
+    this.fetchSettlementReconciliationChartData();
    },
 };
 </script>

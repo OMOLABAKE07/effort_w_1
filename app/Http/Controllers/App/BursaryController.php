@@ -484,7 +484,7 @@ class BursaryController extends Controller
 
         return $class_ledger;
     }
-    public function settlementReconcilationData (Request $request)
+    public function settlementReconciliationData (Request $request)
     {
         $subschid = Cookie::get('current_sub_school');
         $from_date = $request->input('filters.from');
@@ -493,23 +493,28 @@ class BursaryController extends Controller
 
         $settlementReconciliationdata = DB::table('bursary_payment_names as bpn')
             ->join('bursary_schedules as bs', 'bs.bursary_payment_name_id', 'bpn.id')
-            ->join('bursary_payment_transactions as bpt', 'bpt.bursary_schedule_id', 'bs.id')
+            ->join('bursary_payment_transactions as bpt', function ($q) {
+                $q->on('bpt.bursary_schedule_id', 'bs.id')
+                    ->where('bpt.status', 'APPROVED');
+            })
             ->select(
                 'bpn.id as bursary_payment_id',
                 'bpn.name as revenue_name',
                 'bpn.rev_code as revenue_code',
                 'bpt.trans_date',
                 DB::raw('COUNT(bpt.id) as transaction_count'),
-                DB::raw('SUM(bpt.amount_paid) as paid_amount'),
+                DB::raw('SUM(bpt.amount_paid) as expected_amount'),
                 DB::raw('SUM(CASE WHEN bpt.settlement_id IS NOT NULL THEN bpt.amount_paid ELSE 0 END) as settled_amount'),
-                DB::raw('COUNT(IF(bpt.settlement_id = NULL, 1, NULL)) as outstanding_transactions'),
-                DB::raw('SUM(bs.amount) as expected_amount')
+                DB::raw('COUNT(IF(bpt.settlement_id IS NULL, 1, NULL)) as outstanding_transactions'),
+                DB::raw('SUM(bpt.amount_paid) - SUM(CASE WHEN bpt.settlement_id IS NOT NULL THEN bpt.amount_paid ELSE 0 END) as outstanding_balance')
             )
-            ->where(['bs.sub_school_id' => $subschid, 'bpt.status' => 'APPROVED'])
+            ->where(['bs.sub_school_id' => $subschid])
             ->groupBy('bpn.name')
-            ->orderBy('bpn.rev_code');
-        
-            dd($settlementReconciliationdata->get()->toArray());
+            ->orderBy('bpn.rev_code')
+            ->get();
+
+            return $settlementReconciliationdata;
+            // dd($settlementReconciliationdata->get()->toArray());
         // if ($request->has('filters')) {
         //     if (!is_null($from_date) && !is_null($to_date)) {
         //         $settlementReconciliationdata->whereBetween('bpt.trans_date', [$from_date, $to_date]);
@@ -522,6 +527,98 @@ class BursaryController extends Controller
         // }
         // return $settlementReconciliationdata->paginate(10);
     }
+
+    public function settlementReconciliationValues (Request $request)
+    {
+        {
+            $settlementValues = BursaryPaymentTransaction::select(
+                DB::raw('SUM(CASE WHEN DATE(trans_date) = CURDATE() THEN amount_paid ELSE 0 END) AS today_total'),
+                DB::raw('SUM(CASE WHEN YEARWEEK(trans_date) = YEARWEEK(NOW()) THEN amount_paid ELSE 0 END) AS this_week_total'),
+                DB::raw('SUM(CASE WHEN YEAR(trans_date) = YEAR(NOW()) AND MONTH(trans_date) = MONTH(NOW()) THEN amount_paid ELSE 0 END) AS this_month_total'),
+                DB::raw('SUM(CASE WHEN YEAR(trans_date) = YEAR(NOW()) THEN amount_paid ELSE 0 END) AS this_year_total')
+            )
+                ->where(['status' => 'APPROVED', 'payment_type' => 'CARD'])
+                ->first();
+    
+            return $settlementValues;
+            // dd($settlementValues);
+        }
+    }
+
+    public function settlementReconciliationChartData (Request $request)
+    {
+        $response = [];
+        $days = [];
+        $days_value = [];
+
+
+
+        if ($request->duration == 'week') {
+            $startOfWeek = now()->startOfWeek()->format('Y-m-d');
+            $endOfWeek = now()->endOfWeek()->format('Y-m-d');
+
+            // Initialize an array to store the select expressions for each day
+            $selectExpressions = [];
+
+            // Loop through each day of the week
+            for ($i = 0; $i <= 6; $i++) {
+                $day = now()->startOfWeek()->addDays($i - 1)->format('Y-m-d');
+                $days[] = 'Day ' . ($i + 1);
+                $selectExpressions[] = DB::raw("SUM(CASE WHEN DATE(trans_date) = '$day' THEN amount_paid ELSE 0 END) AS day{$i}_total");
+            }
+
+            // Construct the query
+            $result = BursaryPaymentTransaction::select($selectExpressions)
+                ->where(['payment_type' => 'CARD', 'status' => 'APPROVED'])
+                ->whereBetween('trans_date', [$startOfWeek, $endOfWeek])
+                ->first();
+
+            foreach ($selectExpressions as $key => $value) {
+                $day_total = $result->{"day{$key}_total"};
+                $days_value[] = $day_total ? intval($day_total) : 0;
+            }
+
+            $response['days_title'] = $days;
+            $response['total_amount'] = $days_value;
+
+            return $response;
+        }
+
+        if ($request->duration == 'month') {
+            // Get the start and end dates of the current month
+            $startOfMonth = now()->startOfMonth()->format('Y-m-d');
+            $endOfMonth = now()->endOfMonth()->format('Y-m-d');
+
+            // Initialize an array to store the select expressions for each day
+            $selectExpressions = [];
+
+            // Get the total number of days in the current month
+            $totalDaysInMonth = now()->daysInMonth;
+
+            // Loop through each day of the month
+            for ($i = 1; $i <= $totalDaysInMonth; $i++) {
+                $day = now()->startOfMonth()->addDays($i)->format('Y-m-d');
+                $days[] = 'Day ' . $i;
+                $selectExpressions[] = DB::raw("SUM(CASE WHEN DATE(trans_date) = '$day' THEN amount_paid ELSE 0 END) AS day{$i}_total");
+            }
+
+            // Construct the query
+            $result = BursaryPaymentTransaction::select($selectExpressions)
+                ->whereBetween('trans_date', [$startOfMonth, $endOfMonth])
+                ->first();
+
+            foreach ($selectExpressions as $key => $value) {
+                $day_total = $result->{"day{$key}_total"};
+                $days_value[] = $day_total ? intval($day_total) : 0;
+            }
+
+            $response['days_title'] = $days;
+            $response['total_amount'] = $days_value;
+
+            return $response;
+        }
+    }
+
     public function fetchAnalytics(Request $request)
     {
         $ses_term = $request->filters['sessionTermID'];
