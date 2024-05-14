@@ -21,18 +21,12 @@
                                         <i class="fa fa-bars" style="font-size: 18px"></i> Lesson Outline
                                     </span>
                                 </span>
-<<<<<<< HEAD
                                 <button class="btn btn-actions-pane-right" style="font-size: 15px; color: white;"
                                     v-if="lessonNote[0].qz_scheme_id != null">
                                     <inertia-link
                                         :href="`/digital_class/student_lesson_note/student_assessment/` + this.scheme_of_work_id">
                                         <span class="btn btn-primary mr-2" style="font-weight: 800;">Take
                                             Assessment</span>
-=======
-                                <button class="btn btn-actions-pane-right" style="font-size: 15px; color: white;">
-                                    <inertia-link :href="`/digital_class/student_lesson_note/student_assessment/` + this.scheme_of_work_id">
-                                        <span class="btn btn-primary mr-2" style="font-weight: 800;">Take Assessment</span>
->>>>>>> develop
                                     </inertia-link>
                                 </button>
                             </div>
@@ -174,18 +168,12 @@
 
                             </div>
                             <div class="d-flex justify-content-end">
-<<<<<<< HEAD
                                 <button class="btn" style="font-size: 15px; color: white;"
                                     v-if="lessonNote[0].qz_scheme_id != null">
                                     <inertia-link
                                         :href="`/digital_class/student_lesson_note/student_assessment/` + this.scheme_of_work_id">
                                         <span class="btn btn-primary mr-2" style="font-weight: 800;">Take
                                             Assessment</span>
-=======
-                                <button class="btn" style="font-size: 15px; color: white;">
-                                    <inertia-link :href="`/student_lesson_note/student_assessment/`">
-                                        <span class="btn btn-primary mr-2" style="font-weight: 800;">Take Assessment</span>
->>>>>>> develop
                                     </inertia-link>
                                 </button>
                             </div>
