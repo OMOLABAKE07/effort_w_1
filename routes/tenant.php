@@ -347,7 +347,7 @@ Route::middleware([
                     Route::get('/subject_assessment/{subject_id}/{class_prog_id}', [LessonNoteController::class, 'subjectAssessment'])->name('subject_assessment');
                     Route::get('/subject_assessment/lesson/{subject_id}', [LessonNoteController::class, 'getSubjectLesson'])->name('digital_class.subject_assessment');
                     Route::get('/lesson_note_content/{scheme_of_work_id}', [LessonNoteController::class, 'Lesson_note_content'])->name('lesson_note_content');
-                    Route::get('/student_assessment', [LessonNoteController::class, 'student_assessment'])->name('student_assessment');
+                    Route::get('/student_assessment/{scheme_of_work_id}', [LessonNoteController::class, 'student_assessment'])->name('student_assessment');
                     Route::get('/end_exam', [LessonNoteController::class, 'end_exam'])->name('end_exam');
 
 
@@ -361,7 +361,6 @@ Route::middleware([
             });
 
             Route::group(['prefix' => '/lesson_note'], function () {
-                Route::get('/student_lesson_note/lesson_note', [StudentLessonNoteController::class, 'LessonNote'])->name('student_lesson_note.lesson_note');
                 Route::get('/student_lesson_note/weeks', [StudentLessonNoteController::class, 'fetchWeek'])->name('student_lesson_note.weeks');
             });
 
@@ -545,6 +544,7 @@ Route::middleware([
                 Route::post('/fetchAnalytics', 'App\BursaryController@fetchAnalytics')->name('bursary.fetch_analytics');
                 Route::post('/fetch_modal_data', 'App\BursaryController@fetchModalData')->name('bursary.fetch_modal_data');
                 Route::get('/getProgrammesForClassLedger', 'App\BursaryController@getProgrammesForClassLedger')->name('bursary.get_programmes_for_class_ledger');
+                Route::post('/generate_excel', 'App\BursaryController@generateExcel')->name('bursary.generate_excel');
                 Route::get('/getClassesForClassLedger', 'App\BursaryController@getClassesForClassLedger')->name('bursary.getClassesForClassLedger');
 
 
@@ -1237,6 +1237,15 @@ Route::middleware([
                     Route::get('/settlements2', 'App\BursaryController@settlements2')->name('bursary.online_transaction.settlement');
                     Route::get('/onlineTransaction2/{user_id?}', 'App\BursaryController@onlineTransaction2')->name('bursary.online_transaction.new');
                     Route::get('/settlementReconciliation', 'App\BursaryController@SettlementReconciliation')->name('bursary.online_transaction.reconciliation');
+                    Route::post('/fetch', 'App\BursaryController@fetchSettlements')->name('bursary.online_transaction.settlements.fetch');
+                    Route::get('/settlementsValues', 'App\BursaryController@bursarySettlementValues')->name('bursary.settlement.settlements_values.fetch');
+                    Route::post('/settlementData/chart', 'App\BursaryController@settlementChartData')->name('bursary.settlement.settlementChartData.fetch');
+                    Route::post('/settlement_details', 'App\BursaryController@settlementTransactions')->name('bursary.settlement.settlement_details.fetch');
+                    Route::post('/settlement_revenue', 'App\BursaryController@settlementRevenueTransactions')->name('bursary.settlement.settlement_revenue.fetch');
+                    Route::post('/get-single-transaction', 'App\BursaryController@getRevenueTransaction')->name('bursary.settlement.single_transaction.fetch');
+
+
+
 
                     //Routes for online transactions
                     Route::post('/onlineTransactionAnalytics', 'App\BursaryController@onlineTransactionAnalytics')->name('bursary.online_transactions2.analytics.fetch');

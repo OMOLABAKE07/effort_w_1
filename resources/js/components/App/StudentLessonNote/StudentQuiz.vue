@@ -158,7 +158,7 @@
 
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <!-- <div>
+                                        <div>
                                             <multipleChoiceTiles @sendAnswer="saveAnswer($event)"
                                                 @visitNext="nextQuestion" @visitPrevious="previousQuestion"
                                                 :question="q" :quiz="quiz" :index="initialPage" :key="randomNum" />
@@ -171,19 +171,8 @@
                                             <multipleChoiceTrueFalse @sendAnswer="saveAnswer($event)"
                                                 @visitNext="nextQuestion" @visitPrevious="previousQuestion"
                                                 :question="q" :quiz="quiz" :index="initialPage" :key="randomNum" />
-                                        </div> -->
+                                        </div>
 
-                                        <multipleChoiceTiles question="{
-                questionText: 'What is the capital of France?',
-                options: ['Paris', 'London', 'Berlin', 'Rome'],
-                correctAnswer: 'Paris'
-            }" />
-
-                                        <multipleChoiceList question="{
-                questionText: 'Which of the following is the largest planet in our solar system?',
-                options: ['Jupiter', 'Mars', 'Earth', 'Venus'],
-                correctAnswer: 'Jupiter'
-            }" />
                                         <div class="col-md-12 mt-4">
                                             <div class="progress" style=" height: 10px">
                                                 <div class="progress-bar" role="progressbar" aria-valuenow="30"
@@ -462,7 +451,8 @@ Vue.component('jw-pagination', JwPagination);
 
 export default {
     props: {
-        quizProp: Object,
+        schemeOfWorkId:String,
+        user_id:String,
     },
     components: {
         PageTitle,
@@ -809,11 +799,11 @@ export default {
         },
     },
     created() {
-        // const lesson_note_Id = this.$page.props.quizProp.lesson_id;
-        // localStorage.setItem('lesson_note_Id', lesson_note_Id);
+        const lesson_note_Id = this.$page.props.quizProp.lesson_id;
+        localStorage.setItem('lesson_note_Id', lesson_note_Id);
         // Save scheme_of_work_id to local storage
-        // const schemeOfWorkId = this.$page.props.quizProp.scheme_of_work_id;
-        // localStorage.setItem('scheme_of_work_id', schemeOfWorkId);
+        const schemeOfWorkId = this.$page.props.quizProp.scheme_of_work_id;
+        localStorage.setItem('scheme_of_work_id', schemeOfWorkId);
     },
     mounted() {
 

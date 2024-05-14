@@ -6,7 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Tenant\Bursary\BursaryPaymentName;
 use App\Tenant\Bursary\BursaryPaymentTransaction;
 use App\Tenant\Bursary\BursarySchedule;
+use App\Tenant\Bursary\BursarySettlement;
+use App\Tenant\Bursary\BursaySettlement;
 use App\Tenant\BursaryInvoice;
+use App\Tenant\Classes;
 use App\Tenant\Programme;
 use App\Tenant\StudentRegistration;
 use App\Tenant\SubSchool;
@@ -21,6 +24,11 @@ use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Inertia\Inertia;
+use PhpOffice\PhpSpreadsheet\Style\Color;
+use PhpOffice\PhpSpreadsheet\Style\Fill;
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+
 
 class BursaryController extends Controller
 {
@@ -161,18 +169,17 @@ class BursaryController extends Controller
 
     public function newClassPayment(Request $request)
     {
+        // dd($request->all());
 
         $subschool_id = Cookie::get('current_sub_school');
-
         $burActiveSesTerm = getActiveBursarySesTerm($subschool_id)->value;
         $activeseesTerm = getActiveTerm($subschool_id)->id;
-        // return $activeseesTerm;
-
         $classDescID = $request->filters['classDescId'];
         $progId = $request->filters['progId'];
         $subschool_details = $request->get('sub_sch_name');
         $searchData = $request->input('filters.searchData');
         $activesessionTermID = $request['filters']['activesessionTermID'];
+
 
 
 
@@ -182,7 +189,6 @@ class BursaryController extends Controller
             ->join('divisions as d', 'c.division_id', '=', 'd.id')
             ->select('cd.id as class_description_id', 'c.class_name', 'cd.arm_name')
             ->where(['d.sub_school_id' => $subschool_id, 'cd.id' => $classDescID])->orderBy('c.class_name')->first();
-
 
 
         $query = StudentRegistration::with('user')
@@ -196,14 +202,30 @@ class BursaryController extends Controller
             ->orderBy('users.fname', 'ASC')
             ->orderBy('users.mname', 'ASC');
 
-        if (!is_null($searchData)) {
-            $query->where('fname', 'like', "%{$searchData}%")
-                ->orWhere('lname', 'like', "%{$searchData}%")
-                ->orWhere('mname', 'like', "%{$searchData}%")
-                ->orWhere('users.user_id', 'like', "%{$searchData}%")
-                ->orWhere('email', 'like', "%{$searchData}%");
+        if (!is_null($request->user_id)) {
+            $query = StudentRegistration::with('user')
+                ->join('users', 'users.id', 'student_registrations.user_id')
+                ->select('student_registrations.user_id')
+                ->groupBy('student_registrations.user_id')
+                // ->where('programme_id', $progId)
+                // ->where('class_description_id', $classDescID)
+                ->orderBy('users.lname', 'ASC')
+                ->orderBy('users.fname', 'ASC')
+                ->orderBy('users.mname', 'ASC')
+                ->where('users.id', $request->user_id);
+            // dd($query->get());
         }
-        
+
+
+
+        // if (!is_null($searchData)) {
+        //     $query->where('fname', 'like', "%{$searchData}%")
+        //         ->orWhere('lname', 'like', "%{$searchData}%")
+        //         ->orWhere('mname', 'like', "%{$searchData}%")
+        //         ->orWhere('users.user_id', 'like', "%{$searchData}%")
+        //         ->orWhere('email', 'like', "%{$searchData}%");
+        // }
+
         // Execute the query and retrieve results
         $student_registration = $query->paginate(30);
 
@@ -237,6 +259,172 @@ class BursaryController extends Controller
         return response()->json(['students' => $student, 'subschool_details' => $subschool_details->sub_sch_name, 'class_name' =>  $classes->class_name, 'arm_name' => $classes->arm_name]);
     }
 
+
+    // ----------------------------------------------------------
+    // Funtion to generate Class Ledger Excel.              //
+    //-----------------------------------------------------------
+    public function generateExcel(Request $request)
+    {
+        $subschool_id = Cookie::get('current_sub_school');
+        $activesessionTermID = $request['filters']['activesessionTermID'];
+        $burActiveSesTerm = getActiveBursarySesTerm($subschool_id)->value;
+        $activeseesTerm = getActiveTerm($subschool_id, $activesessionTermID);
+        $classDescID = $request->filters['classDescId'];
+        $progId = $request->filters['progId'];
+        $searchData = $request->input('filters.searchData');
+
+        $classes = DB::table('class_descriptions as cd')
+            ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
+            ->join('classes as c', 'c.id', '=', 'pc.class_id')
+            ->join('divisions as d', 'c.division_id', '=', 'd.id')
+            ->select('cd.id as class_description_id', 'c.class_name', 'cd.arm_name')
+            ->where(['d.sub_school_id' => $subschool_id, 'cd.id' => $classDescID])
+            ->orderBy('c.class_name')
+            ->first();
+
+        $student_registration = StudentRegistration::with('user')
+            ->join('users', 'users.id', 'student_registrations.user_id')
+            ->select('student_registrations.*') // Select all fields from student_registrations table
+            ->groupBy('student_registrations.user_id')
+            ->where('programme_id', $progId)
+            ->where('class_description_id', $classDescID)
+            ->where('session_term_id', $activeseesTerm)
+            ->orderBy('users.lname', 'ASC')
+            ->orderBy('users.fname', 'ASC')
+            ->orderBy('users.mname', 'ASC');
+
+        if (!is_null($searchData)) {
+            $student_registration->where(function ($query) use ($searchData) {
+                $query->where('fname', 'like', "%{$searchData}%")
+                    ->orWhere('lname', 'like', "%{$searchData}%")
+                    ->orWhere('mname', 'like', "%{$searchData}%")
+                    ->orWhere('users.user_id', 'like', "%{$searchData}%")
+                    ->orWhere('email', 'like', "%{$searchData}%");
+            });
+        }
+
+        $student_registration = $student_registration->get(); // Execute the query and retrieve results
+
+        foreach ($student_registration as $key => $stu_reg) {
+            $compulsory_invoice = BursaryInvoice::whereHas('scheduleInfo.paymentname', function ($q) {
+                $q->where('pay_option', 'COMPULSORY');
+            })
+                ->where('user_id', $stu_reg->user_id); // Use arrow notation to access property
+
+            if (!empty($activesessionTermID)) {
+                $compulsory_invoice->where('session_term_id', $burActiveSesTerm);
+            }
+
+            $optional_invoice = BursaryInvoice::whereHas('scheduleInfo.paymentname', function ($q) {
+                $q->where('pay_option', 'OPTIONAL');
+            })
+                ->where('user_id', $stu_reg->user_id); // Use arrow notation to access property
+
+            if (!empty($activesessionTermID)) {
+                $optional_invoice->where('session_term_id', $burActiveSesTerm);
+            }
+
+            $student_registration[$key]->total_compulsory = $compulsory_invoice->sum('schedule_amount');
+            $student_registration[$key]->total_optional = $optional_invoice->sum('schedule_amount');
+            $student_registration[$key]->total_payable = $optional_invoice->sum('schedule_amount') + $compulsory_invoice->sum('schedule_amount');
+            $student_registration[$key]->total_balance = $optional_invoice->sum('balance') + $compulsory_invoice->sum('balance');
+            $student_registration[$key]->total_paid = $optional_invoice->sum('paid_amount') + $compulsory_invoice->sum('paid_amount');
+        }
+
+        $subschool_details = SubSchool::where('id', $subschool_id)->first()->sub_sch_name;
+
+        // Create the spreadsheet
+        $spreadsheet = new Spreadsheet();
+        $security = $spreadsheet->getSecurity();
+
+        // Set workbook security
+        $security->setLockWindows(true);
+        $security->setLockStructure(true);
+        $security->setWorkbookPassword($subschool_details);
+
+        // Set workbook metadata
+        $spreadsheet->getProperties()
+            ->setCreator($subschool_details)
+            ->setTitle($subschool_details)
+            ->setSubject("Class Ledger")
+            ->setManager("8ukkjkii")
+            ->setDescription("Generated Class Ledger")
+            ->setKeywords("office 2007 openxml Result ")
+            ->setCategory("Class Ledger");
+
+        // Get active sheet
+        $sheet = $spreadsheet->getActiveSheet();
+
+        // Set protection for cells
+        $sheet->protectCells('A1:G6', $subschool_details);
+        $sheet->getProtection()->setSheet(true);
+
+        // Hide columns
+        $sheet->getColumnDimension('M')->setVisible(false);
+        $sheet->getColumnDimension('N')->setVisible(false);
+
+        // Merge cells and set styles
+        $sheet->mergeCells('A1:G1');
+        $sheet->getStyle('A1:G1')->getFont()->getColor()->setARGB(Color::COLOR_WHITE);
+        $sheet->getStyle('A1:G1')->getFill()->setFillType(Fill::FILL_SOLID);
+        $sheet->getStyle('A1:G1')->getFill()->getStartColor()->setARGB('FF0000');
+        $sheet->getStyle('A1:G4')->getAlignment()->setWrapText(true);
+        $sheet->getRowDimension('1')->setRowHeight(20);
+
+        // Set non-editable data
+        $sheet->setCellValue('A1', 'Payment List For ' . $subschool_details);
+        $sheet->mergeCells('A2:G2');
+        $sheet->setCellValue('A2', 'Payment Name');
+        $sheet->mergeCells('A3:G3');
+        $sheet->setCellValue('A3', 'Session Term  :- ' . $activeseesTerm);
+        $sheet->mergeCells('A4:G4');
+        $sheet->setCellValue('A4', 'Class:- ' . $classes->class_name);
+        $sheet->getColumnDimension('A')->setWidth(4);
+
+        // Auto generate serial numbers
+        $number = 0;
+        for ($cell = 7; $cell <= count($student_registration) + 7; $cell++) {
+            $sheet->setCellValue('A' . $cell, ++$number);
+        }
+
+        // Auto fill student details
+        foreach ($student_registration as $key => $stu_reg) {
+            $fullName = $stu_reg->user_id . ' ' . $stu_reg->fname . ' ' . $stu_reg->lname . ' ' . $stu_reg->mname;
+            $sheet->setCellValue('B' . ($key + 7), $fullName);
+            $sheet->setCellValue('C' . ($key + 7), number_format($stu_reg->total_compulsory));
+            $sheet->setCellValue('D' . ($key + 7), number_format($stu_reg->total_optional));
+            $sheet->setCellValue('E' . ($key + 7), number_format($stu_reg->total_payable));
+            $sheet->setCellValue('F' . ($key + 7), number_format($stu_reg->total_paid, 2));
+            $sheet->setCellValue('G' . ($key + 7), number_format($stu_reg->total_balance));
+        }
+
+        // Set headers and column widths
+        $sheet->setCellValue('B6', 'Student Name');
+        $sheet->getColumnDimension('B')->setWidth(33);
+        $sheet->setCellValue('C6', 'Total Compulsory Bill (NGN)');
+        $sheet->getColumnDimension('C')->setWidth(30);
+        $sheet->setCellValue('D6', 'Total Optional Bill (NGN)');
+        $sheet->getColumnDimension('D')->setWidth(30);
+        $sheet->setCellValue('E6', 'Total Payable (NGN)');
+        $sheet->getColumnDimension('E')->setWidth(30);
+        $sheet->setCellValue('F6', 'Total Paid (NGN)');
+        $sheet->getColumnDimension('F')->setWidth(30);
+        $sheet->setCellValue('G6', 'Balance (NGN)');
+        $sheet->getColumnDimension('G')->setWidth(25);
+
+        // Instantiate the writer class
+        $writer = new Xlsx($spreadsheet);
+
+        // Set headers for download
+        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        header('Content-disposition: attachment; filename=payment_list.xlsx');
+        header('Cache-Control: max-age=0');
+
+        // Return spreadsheet to the client side for download
+        return $writer->save('php://output');
+    }
+
+
     public function getClassesForClassLedger(Request $request)
     {
         $subschool_id = Cookie::get('current_sub_school');
@@ -247,7 +435,7 @@ class BursaryController extends Controller
             ->join('classes as c', 'c.id', '=', 'pc.class_id')
             ->join('divisions as d', 'c.division_id', '=', 'd.id')
             ->select('cd.id as class_description_id', 'c.class_name', 'cd.arm_name')
-            ->where('d.sub_school_id', $subschool_id) 
+            ->where('d.sub_school_id', $subschool_id)
             ->orderBy('c.class_name')
             ->get();
 
@@ -460,7 +648,6 @@ class BursaryController extends Controller
         // $totalOptbalance = $totalOptionschedule - $totalOptransaction;
         $outstandingBalance = $totalCompbalance + $totalOptbalance;
 
-        // dd($totalCompschedule, $totalOptionschedule, $totalComptransaction);
         return response()->json([
             'totalCompschedule' => $totalCompschedule,
             'totalOptionschedule' => $totalOptionschedule,
@@ -744,5 +931,211 @@ class BursaryController extends Controller
         activity()
             ->log('Account was Logged In to by ' . $admin->lname . ' ' . $admin->fname);
         return true;
+    }
+
+    public function fetchSettlements(Request $request)
+    {
+        $from = $request->input('filters.from');
+        $to = $request->input('filters.to');
+        $searchData =  $request->input('filters.search');
+
+        $settlements = BursarySettlement::with(['transactions' => function ($q) {
+            $q->with('payschedule.paymentname');
+        }]);
+
+
+        if ($request->has('filters')) {
+            if (!is_null($from) && !is_null($to)) {
+                $settlements->whereBetween('date_paid', [$from, $to]);
+            }
+
+            if (!is_null($searchData)) {
+                $settlements->whereHas(['transactions.payschedule.paymentname' => function ($q) use ($searchData) {
+                    $q->where('rev_code', 'LIKE', "%{$searchData}%");
+                }]);
+            }
+        }
+
+
+        $settlements = $settlements->paginate(40);
+
+
+        foreach ($settlements as $key => $settlement) {
+            $settlement_details = DB::table('bursary_settlements as bur_settlements')
+                ->join('bursary_payment_transactions', 'bur_settlements.settlement_id', 'bursary_payment_transactions.settlement_id')
+                ->join('bursary_schedules as bs', 'bursary_payment_transactions.bursary_schedule_id', 'bs.id')
+                ->join('bursary_payment_names as bpn', 'bs.bursary_payment_name_id', 'bpn.id')
+                ->select(DB::raw("COUNT(bur_settlements.id) as revenue_count"))
+                ->where('bur_settlements.id', $settlement->id)
+                ->groupBy('bpn.name')
+                ->get()->toArray();
+
+            // Extract the 'revenue_count' values into a separate array
+            $revenueCounts = array_column($settlement_details, 'revenue_count');
+
+            // Sum the values using array_sum
+            $sum = array_sum($revenueCounts);
+
+            $settlements[$key]['revenue_count'] = $sum;
+        }
+        return $settlements;
+    }
+
+
+    public function bursarySettlementValues()
+    {
+        $result = BursarySettlement::select(
+            DB::raw('SUM(CASE WHEN DATE(date_paid) = CURDATE() THEN amount ELSE 0 END) AS today_total'),
+            DB::raw('SUM(CASE WHEN YEARWEEK(date_paid) = YEARWEEK(NOW()) THEN amount ELSE 0 END) AS this_week_total'),
+            DB::raw('SUM(CASE WHEN YEAR(date_paid) = YEAR(NOW()) AND MONTH(date_paid) = MONTH(NOW()) THEN amount ELSE 0 END) AS this_month_total'),
+            DB::raw('SUM(CASE WHEN YEAR(date_paid) = YEAR(NOW()) THEN amount ELSE 0 END) AS this_year_total')
+        )
+            ->where(['status' => 'approved'])
+            ->first();
+
+        return $result;
+    }
+
+
+    public function settlementChartData(Request $request)
+    {
+        $response = [
+            'banks' => [],
+            'amount' => []
+        ];
+
+        if ($request->duration == 'week') {
+            // Get the start and end dates of the current week
+            $startOfWeek = now()->startOfWeek()->format('Y-m-d');
+            $endOfWeek = now()->endOfWeek()->format('Y-m-d');
+
+            // Construct the query
+            $result = BursarySettlement::whereBetween('date_paid', [$startOfWeek, $endOfWeek])
+                ->select(DB::raw('SUM(amount) as total_paid, bank_name, account_number'))
+                ->groupBy('account_number')
+                ->get();
+
+            // Group transactions by account number
+            foreach ($result as $settlement) {
+                $response['banks'][] = $settlement->bank_name . " - " . $settlement->account_number;
+                $response['amount'][] = $settlement->total_paid;
+            }
+
+
+
+            return $response;
+        }
+
+        if ($request->duration == 'month') {
+            // Get the start and end dates of the current month
+            $startOfMonth = now()->startOfMonth()->format('Y-m-d');
+            $endOfMonth = now()->endOfMonth()->format('Y-m-d');
+
+            // Construct the query
+            $result = BursarySettlement::whereBetween('date_paid', [$startOfMonth, $endOfMonth])
+                ->select(DB::raw('SUM(amount) as total_paid, bank_name, account_number'))
+                ->groupBy('account_number')
+                ->get();
+
+            // Group transactions by account number
+            foreach ($result as $settlement) {
+                $response['banks'][] = $settlement->bank_name . " - " . $settlement->account_number;
+                $response['amount'][] = $settlement->total_paid;
+            }
+
+
+
+            return $response;
+        }
+    }
+
+    public function settlementTransactions(Request $request)
+    {
+        $transactions =  DB::table('bursary_payment_transactions as bpt')
+            ->join('bursary_schedules as bs', 'bpt.bursary_schedule_id', 'bs.id')
+            ->join('program_class as pc', 'pc.class_id', 'bs.class_id')
+            ->join('classes as cls', 'cls.id', 'pc.class_id')
+            ->join('class_descriptions as cd', 'cd.program_class_id', 'pc.id')
+            ->join('users as u', 'u.id', 'bpt.user_id')
+            ->select(
+                'bpt.bulk_orderid',
+                'bpt.description',
+                'bpt.amount_paid',
+                'bpt.trans_date',
+                'bpt.id',
+                'bpt.orderid',
+                'u.lname',
+                'u.fname',
+                'u.mname',
+                'cls.class_name',
+                'cd.arm_name',
+                'bs.id as schedule_id'
+            )
+            ->where([
+                'bpt.status' => 'APPROVED',
+                'bpt.settlement_id' => $request->settlement_id
+            ])
+            ->groupBy('bpt.orderid')
+            ->paginate(40);
+
+
+
+
+
+        return $transactions;
+    }
+
+    public function settlementRevenueTransactions(Request $request)
+    {
+        $settlement_details = DB::table('bursary_payment_transactions')
+            ->join('bursary_schedules as bs', 'bursary_payment_transactions.bursary_schedule_id', 'bs.id')
+            ->join('bursary_payment_names as bpn', 'bs.bursary_payment_name_id', 'bpn.id')
+            ->select([
+                DB::raw("COUNT(bursary_payment_transactions.id) as transactions_count"),
+                DB::raw("SUM(bursary_payment_transactions.amount_paid) as transactions_sum"),
+                'bpn.name as rev_name',
+                'bpn.rev_code as rev_code',
+                'bpn.id as payment_id',
+                'bursary_payment_transactions.settlement_id as settlement_id',
+
+            ])
+            ->where([
+                'bursary_payment_transactions.settlement_id' => $request->settlement_id
+            ])
+            ->groupBy('bpn.name')
+            ->paginate(2);
+
+        return $settlement_details;
+    }
+
+
+    public function getRevenueTransaction(Request $request)
+    {
+        $revenue_transaction = DB::table('bursary_payment_transactions as bpt')
+            ->join('bursary_schedules as bs', 'bpt.bursary_schedule_id', 'bs.id')
+            ->join('bursary_payment_names as bpn', 'bs.bursary_payment_name_id', 'bpn.id')
+            ->join('program_class as pc', 'pc.class_id', 'bs.class_id')
+            ->join('classes as cls', 'cls.id', 'pc.class_id')
+            ->join('class_descriptions as cd', 'cd.program_class_id', 'pc.id')
+            ->join('users as u', 'u.id', 'bpt.user_id')
+            ->select(
+                'bpt.bulk_orderid',
+                'bpt.description',
+                'bpt.amount_paid',
+                'bpt.trans_date',
+                'bpt.id',
+                'bpt.orderid',
+                'u.lname',
+                'u.fname',
+                'u.mname',
+                'cls.class_name',
+                'cd.arm_name',
+                'bs.id as schedule_id',
+                'bpn.name'
+            )
+            ->where('bpn.id', $request->rev_transaction_id)
+            ->groupBy('bpn.name')
+            ->paginate(10);
+        return $revenue_transaction;
     }
 }

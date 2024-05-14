@@ -262,84 +262,80 @@
   </template>
   
   <script>
-  import Main from "@/AppLayouts/Wrappers/baseLayout";
-  import PageTitle from "@/AppLayouts/Components/PageTitle";
-  import VueElementLoading from "vue-element-loading";
-  import Spinner from "vue-spinkit";
-  // import Pagination from "@/AppLayouts/Components/Pagination";
-  import ColumnExample from './ColumnExample'
-  import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
-  
-  
-  
-  export default {
-    name: "Online Transactions",
-    props: ["data"],
-    components: {
-      PageTitle,
-      VueElementLoading,
-      Spinner,
-      // Pagination,
-      ColumnExample,
-      "font-awesome-icon": FontAwesomeIcon,
-  
-    },
-    layout: (h, page) => h(Main, [page]),
-    data() {
-      return {
-        loading: false,
-        heading: "Online Transactions",
-        // subheading:"Manage Online Settlements",
-        icon: "vsm-icon pe-7s-cash icon-gradient bg-tempting-azure",
-        slickOptions2: {
-          slidesToShow: 1,
-          dots: true,
-        },
-        settlement_data: {},
-        subheading: "",
-      };
-    },
-    metaInfo() {
-      return {
-        title: "Online Transactions - EDUTAMS"
-      };
-    },
-    methods: {},
-  
-    mounted: function () { },
-  };
-  </script>
+import Main from "@/AppLayouts/Wrappers/baseLayout";
+import PageTitle from "@/AppLayouts/Components/PageTitle";
+import VueElementLoading from "vue-element-loading";
+import Spinner from "vue-spinkit";
+// import Pagination from "@/AppLayouts/Components/Pagination";
+import ColumnExample from "./ColumnExample";
+import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
+
+export default {
+  name: "Online Transactions",
+  props: ["data"],
+  components: {
+    PageTitle,
+    VueElementLoading,
+    Spinner,
+    // Pagination,
+    ColumnExample,
+    "font-awesome-icon": FontAwesomeIcon,
+  },
+  layout: (h, page) => h(Main, [page]),
+  data() {
+    return {
+      loading: false,
+      heading: "Online Transactions",
+      // subheading:"Manage Online Settlements",
+      icon: "vsm-icon pe-7s-cash icon-gradient bg-tempting-azure",
+      slickOptions2: {
+        slidesToShow: 1,
+        dots: true,
+      },
+      settlement_data: {},
+      subheading: "",
+    };
+  },
+  metaInfo() {
+    return {
+      title: "Online Transactions - EDUTAMS",
+    };
+  },
+  methods: {},
+
+  mounted: function () {},
+};
+</script>
   
   <style scoped>
-  .form-control::placeholder {
-    /* font-style: italic; */
-    font-family: Arial, sans-serif;
-    /* Change to your desired font */
-    font-size: 13px;
+.form-control::placeholder {
+  /* font-style: italic; */
+  font-family: Arial, sans-serif;
+  /* Change to your desired font */
+  font-size: 13px;
+}
+
+.settlement-input input {
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  border-radius: 10px;
+  height: 40px;
+}
+
+.settlement-input select {
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  border-radius: 10px;
+  height: 40px;
+  /* font-style: italic; */
+  font-family: Arial, sans-serif;
+  /* Change to your desired font */
+  font-size: 10px;
+}
+
+@media (max-width: 850px) {
+  .settlement table {
+    overflow-x: auto !important;
+    width: 100% !important;
   }
-  
-  .settlement-input input {
-    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-    border-radius: 10px;
-    height: 40px;
-  }
-  
-  .settlement-input select {
-    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-    border-radius: 10px;
-    height: 40px;
-    /* font-style: italic; */
-    font-family: Arial, sans-serif;
-    /* Change to your desired font */
-    font-size: 10px;
-  }
-  
-  @media (max-width: 850px) {
-    .settlement table {
-      overflow-x: auto !important;
-      width: 100% !important;
-    }
-  
-  }
-  </style>
+}
+</style>
   
