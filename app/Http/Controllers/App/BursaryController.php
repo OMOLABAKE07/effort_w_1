@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Tenant\Bursary\BursaryPaymentName;
 use App\Tenant\Bursary\BursaryPaymentTransaction;
 use App\Tenant\Bursary\BursarySchedule;
+use App\Tenant\Bursary\BursarySettlement;
+use App\Tenant\Bursary\BursaySettlement;
 use App\Tenant\BursaryInvoice;
 use App\Tenant\Classes;
 use App\Tenant\Programme;
@@ -187,7 +189,7 @@ class BursaryController extends Controller
             ->join('divisions as d', 'c.division_id', '=', 'd.id')
             ->select('cd.id as class_description_id', 'c.class_name', 'cd.arm_name')
             ->where(['d.sub_school_id' => $subschool_id, 'cd.id' => $classDescID])->orderBy('c.class_name')->first();
-            
+
 
         $query = StudentRegistration::with('user')
             ->join('users', 'users.id', 'student_registrations.user_id')
@@ -200,20 +202,20 @@ class BursaryController extends Controller
             ->orderBy('users.fname', 'ASC')
             ->orderBy('users.mname', 'ASC');
 
-        if(!is_null($request->user_id)) {
+        if (!is_null($request->user_id)) {
             $query = StudentRegistration::with('user')
-            ->join('users', 'users.id', 'student_registrations.user_id')
-            ->select('student_registrations.user_id')
-            ->groupBy('student_registrations.user_id')
-            // ->where('programme_id', $progId)
-            // ->where('class_description_id', $classDescID)
-            ->orderBy('users.lname', 'ASC')
-            ->orderBy('users.fname', 'ASC')
-            ->orderBy('users.mname', 'ASC')
-            ->where('users.id', $request->user_id);
+                ->join('users', 'users.id', 'student_registrations.user_id')
+                ->select('student_registrations.user_id')
+                ->groupBy('student_registrations.user_id')
+                // ->where('programme_id', $progId)
+                // ->where('class_description_id', $classDescID)
+                ->orderBy('users.lname', 'ASC')
+                ->orderBy('users.fname', 'ASC')
+                ->orderBy('users.mname', 'ASC')
+                ->where('users.id', $request->user_id);
             // dd($query->get());
         }
-        
+
 
 
         // if (!is_null($searchData)) {
@@ -608,7 +610,6 @@ class BursaryController extends Controller
         // $totalOptbalance = $totalOptionschedule - $totalOptransaction;
         $outstandingBalance = $totalCompbalance + $totalOptbalance;
 
-        // dd($totalCompschedule, $totalOptionschedule, $totalComptransaction);
         return response()->json([
             'totalCompschedule' => $totalCompschedule,
             'totalOptionschedule' => $totalOptionschedule,
@@ -892,5 +893,211 @@ class BursaryController extends Controller
         activity()
             ->log('Account was Logged In to by ' . $admin->lname . ' ' . $admin->fname);
         return true;
+    }
+
+    public function fetchSettlements(Request $request)
+    {
+        $from = $request->input('filters.from');
+        $to = $request->input('filters.to');
+        $searchData =  $request->input('filters.search');
+
+        $settlements = BursarySettlement::with(['transactions' => function ($q) {
+            $q->with('payschedule.paymentname');
+        }]);
+
+
+        if ($request->has('filters')) {
+            if (!is_null($from) && !is_null($to)) {
+                $settlements->whereBetween('date_paid', [$from, $to]);
+            }
+
+            if (!is_null($searchData)) {
+                $settlements->whereHas(['transactions.payschedule.paymentname' => function ($q) use ($searchData) {
+                    $q->where('rev_code', 'LIKE', "%{$searchData}%");
+                }]);
+            }
+        }
+
+
+        $settlements = $settlements->paginate(40);
+
+
+        foreach ($settlements as $key => $settlement) {
+            $settlement_details = DB::table('bursary_settlements as bur_settlements')
+                ->join('bursary_payment_transactions', 'bur_settlements.settlement_id', 'bursary_payment_transactions.settlement_id')
+                ->join('bursary_schedules as bs', 'bursary_payment_transactions.bursary_schedule_id', 'bs.id')
+                ->join('bursary_payment_names as bpn', 'bs.bursary_payment_name_id', 'bpn.id')
+                ->select(DB::raw("COUNT(bur_settlements.id) as revenue_count"))
+                ->where('bur_settlements.id', $settlement->id)
+                ->groupBy('bpn.name')
+                ->get()->toArray();
+
+            // Extract the 'revenue_count' values into a separate array
+            $revenueCounts = array_column($settlement_details, 'revenue_count');
+
+            // Sum the values using array_sum
+            $sum = array_sum($revenueCounts);
+
+            $settlements[$key]['revenue_count'] = $sum;
+        }
+        return $settlements;
+    }
+
+
+    public function bursarySettlementValues()
+    {
+        $result = BursarySettlement::select(
+            DB::raw('SUM(CASE WHEN DATE(date_paid) = CURDATE() THEN amount ELSE 0 END) AS today_total'),
+            DB::raw('SUM(CASE WHEN YEARWEEK(date_paid) = YEARWEEK(NOW()) THEN amount ELSE 0 END) AS this_week_total'),
+            DB::raw('SUM(CASE WHEN YEAR(date_paid) = YEAR(NOW()) AND MONTH(date_paid) = MONTH(NOW()) THEN amount ELSE 0 END) AS this_month_total'),
+            DB::raw('SUM(CASE WHEN YEAR(date_paid) = YEAR(NOW()) THEN amount ELSE 0 END) AS this_year_total')
+        )
+            ->where(['status' => 'approved'])
+            ->first();
+
+        return $result;
+    }
+
+
+    public function settlementChartData(Request $request)
+    {
+        $response = [
+            'banks' => [],
+            'amount' => []
+        ];
+
+        if ($request->duration == 'week') {
+            // Get the start and end dates of the current week
+            $startOfWeek = now()->startOfWeek()->format('Y-m-d');
+            $endOfWeek = now()->endOfWeek()->format('Y-m-d');
+
+            // Construct the query
+            $result = BursarySettlement::whereBetween('date_paid', [$startOfWeek, $endOfWeek])
+                ->select(DB::raw('SUM(amount) as total_paid, bank_name, account_number'))
+                ->groupBy('account_number')
+                ->get();
+
+            // Group transactions by account number
+            foreach ($result as $settlement) {
+                $response['banks'][] = $settlement->bank_name . " - " . $settlement->account_number;
+                $response['amount'][] = $settlement->total_paid;
+            }
+
+
+
+            return $response;
+        }
+
+        if ($request->duration == 'month') {
+            // Get the start and end dates of the current month
+            $startOfMonth = now()->startOfMonth()->format('Y-m-d');
+            $endOfMonth = now()->endOfMonth()->format('Y-m-d');
+
+            // Construct the query
+            $result = BursarySettlement::whereBetween('date_paid', [$startOfMonth, $endOfMonth])
+                ->select(DB::raw('SUM(amount) as total_paid, bank_name, account_number'))
+                ->groupBy('account_number')
+                ->get();
+
+            // Group transactions by account number
+            foreach ($result as $settlement) {
+                $response['banks'][] = $settlement->bank_name . " - " . $settlement->account_number;
+                $response['amount'][] = $settlement->total_paid;
+            }
+
+
+
+            return $response;
+        }
+    }
+
+    public function settlementTransactions(Request $request)
+    {
+        $transactions =  DB::table('bursary_payment_transactions as bpt')
+            ->join('bursary_schedules as bs', 'bpt.bursary_schedule_id', 'bs.id')
+            ->join('program_class as pc', 'pc.class_id', 'bs.class_id')
+            ->join('classes as cls', 'cls.id', 'pc.class_id')
+            ->join('class_descriptions as cd', 'cd.program_class_id', 'pc.id')
+            ->join('users as u', 'u.id', 'bpt.user_id')
+            ->select(
+                'bpt.bulk_orderid',
+                'bpt.description',
+                'bpt.amount_paid',
+                'bpt.trans_date',
+                'bpt.id',
+                'bpt.orderid',
+                'u.lname',
+                'u.fname',
+                'u.mname',
+                'cls.class_name',
+                'cd.arm_name',
+                'bs.id as schedule_id'
+            )
+            ->where([
+                'bpt.status' => 'APPROVED',
+                'bpt.settlement_id' => $request->settlement_id
+            ])
+            ->groupBy('bpt.orderid')
+            ->paginate(40);
+
+
+
+
+
+        return $transactions;
+    }
+
+    public function settlementRevenueTransactions(Request $request)
+    {
+        $settlement_details = DB::table('bursary_payment_transactions')
+            ->join('bursary_schedules as bs', 'bursary_payment_transactions.bursary_schedule_id', 'bs.id')
+            ->join('bursary_payment_names as bpn', 'bs.bursary_payment_name_id', 'bpn.id')
+            ->select([
+                DB::raw("COUNT(bursary_payment_transactions.id) as transactions_count"),
+                DB::raw("SUM(bursary_payment_transactions.amount_paid) as transactions_sum"),
+                'bpn.name as rev_name',
+                'bpn.rev_code as rev_code',
+                'bpn.id as payment_id',
+                'bursary_payment_transactions.settlement_id as settlement_id',
+
+            ])
+            ->where([
+                'bursary_payment_transactions.settlement_id' => $request->settlement_id
+            ])
+            ->groupBy('bpn.name')
+            ->paginate(2);
+
+        return $settlement_details;
+    }
+
+
+    public function getRevenueTransaction(Request $request)
+    {
+        $revenue_transaction = DB::table('bursary_payment_transactions as bpt')
+            ->join('bursary_schedules as bs', 'bpt.bursary_schedule_id', 'bs.id')
+            ->join('bursary_payment_names as bpn', 'bs.bursary_payment_name_id', 'bpn.id')
+            ->join('program_class as pc', 'pc.class_id', 'bs.class_id')
+            ->join('classes as cls', 'cls.id', 'pc.class_id')
+            ->join('class_descriptions as cd', 'cd.program_class_id', 'pc.id')
+            ->join('users as u', 'u.id', 'bpt.user_id')
+            ->select(
+                'bpt.bulk_orderid',
+                'bpt.description',
+                'bpt.amount_paid',
+                'bpt.trans_date',
+                'bpt.id',
+                'bpt.orderid',
+                'u.lname',
+                'u.fname',
+                'u.mname',
+                'cls.class_name',
+                'cd.arm_name',
+                'bs.id as schedule_id',
+                'bpn.name'
+            )
+            ->where('bpn.id', $request->rev_transaction_id)
+            ->groupBy('bpn.name')
+            ->paginate(10);
+        return $revenue_transaction;
     }
 }

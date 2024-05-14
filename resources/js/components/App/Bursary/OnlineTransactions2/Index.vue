@@ -1,16 +1,31 @@
 <template>
   <div>
     <div>
-      <page-title :heading="heading" :subheading="subheading" :icon="icon"></page-title>
+      <page-title
+        :heading="heading"
+        :subheading="subheading"
+        :icon="icon"
+      ></page-title>
 
       <div class="card-hover-shadow-2x mb-3 card">
         <div class="card-header-tab card-header">
-          <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
-            <i class="header-icon pe-7s-cash icon-gradient bg-plum-plate mr-2"></i>
+          <div
+            class="card-header-title font-size-lg text-capitalize font-weight-normal"
+          >
+            <i
+              class="header-icon pe-7s-cash icon-gradient bg-plum-plate mr-2"
+            ></i>
             Online Transactions &nbsp;
-            <b-badge href="#" variant="info" id="sche" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
-            <b-popover target="sche" :placement="'right'" title="Payment Schedule" triggers="hover focus"
-              :content="'Allows you to check all online transactions made'">
+            <b-badge href="#" variant="info" id="sche" pill
+              ><i class="fa fa-question" aria-hidden="true"></i
+            ></b-badge>
+            <b-popover
+              target="sche"
+              :placement="'right'"
+              title="Payment Schedule"
+              triggers="hover focus"
+              :content="'Allows you to check all online transactions made'"
+            >
             </b-popover>
           </div>
           <!-- <div class="btn-actions-pane-right">
@@ -20,24 +35,41 @@
               </button>
             </div> -->
         </div>
-        <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
+        <VueElementLoading
+          :active="loading"
+          spinner="line-scale"
+          color="var(--primary)"
+        />
         <div class="card-body">
           <div class="row mt-3">
             <div class="col-md-9">
-              <div class="col-12 col-md-5 mb-3 btn-actions-pane-right mr-0 pr-0">
+              <div
+                class="col-12 col-md-5 mb-3 btn-actions-pane-right mr-0 pr-0"
+              >
                 <div class="input-group">
                   <div class="input-group-prepend">
                     <span class="input-group-text">Duration</span>
                   </div>
-                  <select class="form-control custom-select" v-model="duration" @change="fetchTransactionsChartData">
+                  <select
+                    class="form-control custom-select"
+                    v-model="duration"
+                    @change="fetchTransactionsChartData"
+                  >
                     <option value="week">This Week</option>
                     <option value="month">This Month</option>
                   </select>
                 </div>
               </div>
 
-              <b-card title="Online Transactions" class="main-card shadow-md mb-2">
-                <ColumnExample v-if="transactionsChart != ''" :chartData="transactionsChart" :key="transactionsChart" />
+              <b-card
+                title="Online Transactions"
+                class="main-card shadow-md mb-2"
+              >
+                <ColumnExample
+                  v-if="transactionsChart != ''"
+                  :chartData="transactionsChart"
+                  :key="transactionsChart"
+                />
               </b-card>
             </div>
 
@@ -46,55 +78,83 @@
                 <div class="col-md-12 mb-3" style="font-weight: 800">
                   <h4><b>Transaction</b></h4>
                 </div>
-                <VueElementLoading :active="transactionValueLoading" spinner="line-scale" color="var(--primary)" />
-                <div class="col-md-12 mb-4 shadow-md p-3" style="border: 2px solid #d9d9d9; border-radius: 7px">
+                <VueElementLoading
+                  :active="transactionValueLoading"
+                  spinner="line-scale"
+                  color="var(--primary)"
+                />
+                <div
+                  class="col-md-12 mb-4 shadow-md p-3"
+                  style="border: 2px solid #d9d9d9; border-radius: 7px"
+                >
                   <div style="font-weight: 700; font-size: 12px">
                     <i>Today:</i>
                   </div>
-                  <div style="font-weight: 700; font-size: 21px" class="text-success">
+                  <div
+                    style="font-weight: 700; font-size: 21px"
+                    class="text-success"
+                  >
                     &#8358;
                     {{
-        Number(transactionValueData.today_total).toLocaleString()
-      }}
+                      Number(transactionValueData.today_total).toLocaleString()
+                    }}
                   </div>
                 </div>
-                <div class="col-md-12 mb-4 shadow-md p-4" style="border: 2px solid #d9d9d9; border-radius: 7px">
+                <div
+                  class="col-md-12 mb-4 shadow-md p-4"
+                  style="border: 2px solid #d9d9d9; border-radius: 7px"
+                >
                   <div style="font-weight: 700; font-size: 12px">
                     <i>This Week:</i>
                   </div>
-                  <div style="font-weight: 700; font-size: 21px" class="text-success">
+                  <div
+                    style="font-weight: 700; font-size: 21px"
+                    class="text-success"
+                  >
                     &#8358;
                     {{
-          Number(
-            transactionValueData.this_week_total
-          ).toLocaleString()
-        }}
+                      Number(
+                        transactionValueData.this_week_total
+                      ).toLocaleString()
+                    }}
                   </div>
                 </div>
-                <div class="col-md-12 shadow-md mb-4 p-4" style="border: 2px solid #d9d9d9; border-radius: 7px">
+                <div
+                  class="col-md-12 shadow-md mb-4 p-4"
+                  style="border: 2px solid #d9d9d9; border-radius: 7px"
+                >
                   <div style="font-weight: 700; font-size: 12px">
                     <i>This Month:</i>
                   </div>
-                  <div style="font-weight: 700; font-size: 21px" class="text-success">
+                  <div
+                    style="font-weight: 700; font-size: 21px"
+                    class="text-success"
+                  >
                     &#8358;
                     {{
-          Number(
-            transactionValueData.this_month_total
-          ).toLocaleString()
-        }}
+                      Number(
+                        transactionValueData.this_month_total
+                      ).toLocaleString()
+                    }}
                   </div>
                 </div>
-                <div class="col-md-12 shadow-md p-4" style="border: 2px solid #d9d9d9; border-radius: 7px">
+                <div
+                  class="col-md-12 shadow-md p-4"
+                  style="border: 2px solid #d9d9d9; border-radius: 7px"
+                >
                   <div style="font-weight: 700; font-size: 12px">
                     <i>This Year:</i>
                   </div>
-                  <div style="font-weight: 700; font-size: 21px" class="text-success">
+                  <div
+                    style="font-weight: 700; font-size: 21px"
+                    class="text-success"
+                  >
                     &#8358;
                     {{
-          Number(
-            transactionValueData.this_year_total
-          ).toLocaleString()
-        }}
+                      Number(
+                        transactionValueData.this_year_total
+                      ).toLocaleString()
+                    }}
                   </div>
                 </div>
               </div>
@@ -108,7 +168,11 @@
                   <div style="position: absolute; top: -18px; font-weight: 700">
                     <i>From:</i>
                   </div>
-                  <input type="date" class="form-control" v-model="filter.from" />
+                  <input
+                    type="date"
+                    class="form-control"
+                    v-model="filter.from"
+                  />
                 </div>
                 <div class="col-md-2 d-flex flex-column mb-3">
                   <div style="position: absolute; top: -18px; font-weight: 700">
@@ -117,10 +181,22 @@
                   <input type="date" class="form-control" v-model="filter.to" />
                 </div>
                 <div class="col-md-4 d-flex flex-column mb-3">
-                  <input type="text" class="form-control" placeholder="Name or ID" v-model="filter.search" />
+                  <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Name or ID"
+                    v-model="filter.search"
+                  />
                 </div>
-                <div v-if="Selectedfilters" class="col-md-2 d-flex flex-column mb-3">
-                  <button class="btn btn-sm btn-danger" style="cursor: pointer" @click="clearAll">
+                <div
+                  v-if="Selectedfilters"
+                  class="col-md-2 d-flex flex-column mb-3"
+                >
+                  <button
+                    class="btn btn-sm btn-danger"
+                    style="cursor: pointer"
+                    @click="clearAll"
+                  >
                     Clear
                   </button>
                 </div>
@@ -128,9 +204,14 @@
                 <!-- <div class="col-md-2">
                   <input type="text" class="form-control" placeholder="Name or ID">
                 </div> -->
-                <div class="col-md-2 col-sm-12 btn-large mb-3 justify-content-center">
-                  <button class="btn btn-large btn-success btn-block" @click="searchAnalytics(filter.from, filter.to)"
-                    style="font-size: 18px">
+                <div
+                  class="col-md-2 col-sm-12 btn-large mb-3 justify-content-center"
+                >
+                  <button
+                    class="btn btn-large btn-success btn-block"
+                    @click="searchAnalytics(filter.from, filter.to)"
+                    style="font-size: 18px"
+                  >
                     Search
                   </button>
                 </div>
@@ -139,7 +220,9 @@
           </div>
 
           <div class="mt-5 settlement" v-if="onlineTransactionData.data != ''">
-            <table class="table table-striped table-bordered table-hover table-responsive-sm">
+            <table
+              class="table table-striped table-bordered table-hover table-responsive-sm"
+            >
               <thead>
                 <tr class="sticky-top bg-white">
                   <th width="1%">#</th>
@@ -152,7 +235,10 @@
                   <th w class="text-center align-middle">Action</th>
                 </tr>
 
-                <tr v-for="(data, index) in onlineTransactionData.data" :key="index">
+                <tr
+                  v-for="(data, index) in onlineTransactionData.data"
+                  :key="index"
+                >
                   <td>{{ index + 1 }}</td>
                   <td>{{ data.bulk_orderid }}</td>
                   <td>
@@ -167,33 +253,58 @@
                   <td>{{ Number(data.amount_paid).toLocaleString() }}</td>
                   <td>{{ data.trans_date }}</td>
                   <td class="text-center">
-                    <div class="badge" :class="{
-        'badge-warning': data.status == 'PENDING',
-        'badge-danger': data.status == 'DECLINED',
-        'badge-success': data.status == 'APPROVED',
-      }">
+                    <div
+                      class="badge"
+                      :class="{
+                        'badge-warning': data.status == 'PENDING',
+                        'badge-danger': data.status == 'DECLINED',
+                        'badge-success': data.status == 'APPROVED',
+                      }"
+                    >
                       {{ data.status }}
                     </div>
                   </td>
                   <td class="text-center">
-                    <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
-                      <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
+                    <div
+                      class="btn-actions-pane-right text-capitalize actions-icon-btn"
+                    >
+                      <b-dropdown
+                        toggle-class="btn-icon btn-icon-only"
+                        variant="link"
+                        right
+                      >
                         <span slot="button-content">
                           <font-awesome-icon icon="th" />
                         </span>
-                        <a target="_blank" :href="'/bursary/print/receipt?id=' +
-        data.orderid +
-        '&user_id=' +
-        data.user_id +
-        '&stid=' +
-        data.session_term_id
-        " tabindex="0" class="dropdown-item" v-if="data.status == 'APPROVED'">
-                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                        <a
+                          target="_blank"
+                          :href="
+                            '/bursary/print/receipt?id=' +
+                            data.orderid +
+                            '&user_id=' +
+                            data.user_id +
+                            '&stid=' +
+                            data.session_term_id
+                          "
+                          tabindex="0"
+                          class="dropdown-item"
+                          v-if="data.status == 'APPROVED'"
+                        >
+                          <i
+                            class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
+                          ></i>
                           <span>View Reciept</span>
                         </a>
-                        <button type="button" tabindex="0" class="dropdown-item" @click="updateStatus(data.id)"
-                          v-if="data.status != 'APPROVED'">
-                          <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
+                        <button
+                          type="button"
+                          tabindex="0"
+                          class="dropdown-item"
+                          @click="updateStatus(data.id)"
+                          v-if="data.status != 'APPROVED'"
+                        >
+                          <i
+                            class="pe-7s-right-arrow icon-gradient bg-focus mr-2"
+                          ></i>
                           Check Status
                         </button>
                       </b-dropdown>
@@ -206,7 +317,10 @@
               </tbody>
             </table>
             <div class="card-footer">
-              <pagination :links="onlineTransactionData.links" v-on:fetchDataFrom="getNextPage($event)"></pagination>
+              <pagination
+                :links="onlineTransactionData.links"
+                v-on:fetchDataFrom="getNextPage($event)"
+              ></pagination>
             </div>
           </div>
           <div v-else class="alert alert-info text-center">
@@ -313,13 +427,12 @@ export default {
       let uri = url
         ? url
         : this.$route("bursary.online_transactions2.analytics.fetch");
-      this.loading = true;
       axios
         .post(uri, { filters: filters })
         .then((res) => {
           this.onlineTransactionData = res.data;
         })
-        .catch((err) => { })
+        .catch((err) => {})
         .finally(() => {
           this.loading = false;
         });
@@ -335,7 +448,7 @@ export default {
         .then((res) => {
           this.transactionValueData = res.data;
         })
-        .catch((err) => { })
+        .catch((err) => {})
         .finally(() => {
           this.transactionValueLoading = false;
         });
