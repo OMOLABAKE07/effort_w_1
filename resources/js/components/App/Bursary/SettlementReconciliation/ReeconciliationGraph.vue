@@ -21,6 +21,7 @@ export default {
 
   },
   props: {
+    chartData: Object
 
   },
   data: function () {
@@ -46,7 +47,7 @@ export default {
           colors: ['transparent']
         },
         xaxis: {
-          categories: ['School Fees', 'Acceptance Fee', 'App Fee', 'Transport Fee', 'PTA Fee', 'Hostel Fee', 'Library Fee'],
+          categories: this.chartData.settlement_names,
         },
         yaxis: {
           title: {
@@ -67,10 +68,11 @@ export default {
       },
       series: [{
         name: '', // the name of what this bar represents
-        data: [44, 55, 57, 56, 61, 58, 63]
+        data: this.chartData.settled_amount
+
       }, {
         name: '',  // the name of what this bar represents
-        data: [35, 41, 36, 26, 45, 48, 52]
+        data: this.chartData.outstanding_amount
       }],
     }
   },
@@ -80,6 +82,7 @@ export default {
 
   },
   mounted() {
+    console.log(this.chartData, 234);
   }
 }
 </script>

@@ -546,11 +546,12 @@ class BursaryController extends Controller
 
     public function settlementReconciliationChartData(Request $request)
     {
-
+        $subschid = Cookie::get('current_sub_school');
         $payment_names = BursaryPaymentName::where('status', 'active')->get()->toArray();
         $duration_check = '';
-        $revenue_amount_array = [];
-        $payment_names_array = [];
+        $outstanding_amount = [];
+        $settled_amount = [];
+        $settlement_revenue_name = [];
 
         if ($request->duration == 'week') {
             // Get the start and end dates of the current week
@@ -566,92 +567,42 @@ class BursaryController extends Controller
             $duration_check = " AND  bpt.trans_date BETWEEN '$startOfMonth'  AND '$endOfMonth'";
         }
 
-        $revenue_details = DB::select("
-            SELECT SUM(bpt.amount_paid) as total_amount, bpn.name, bpn.id as payment_name_id
-            FROM bursary_payment_transactions bpt
-            JOIN bursary_schedules bs ON bs.id = bpt.bursary_schedule_id
-            JOIN bursary_payment_names bpn ON bpn.id = bs.bursary_payment_name_id
-            WHERE bpt.status = 'APPROVED' $duration_check
-            GROUP BY bpn.id 
-        ");
+        $settlementReconciliationdata = DB::select("
+            SELECT
+                bpn.id as payment_name_id,
+                bpn.name as payment_name,
+                bpn.rev_code as revenue_code,
+                bpt.trans_date,
+                COUNT(bpt.id) as transaction_count,
+                SUM(bpt.amount_paid) as expected_amount,
+                SUM(CASE WHEN bpt.settlement_id IS NOT NULL THEN bpt.amount_paid ELSE 0 END) as settled_amount,
+                COUNT(IF(bpt.settlement_id IS NULL, 1, NULL)) as outstanding_transactions,
+                SUM(bpt.amount_paid) - SUM(CASE WHEN bpt.settlement_id IS NOT NULL THEN bpt.amount_paid ELSE 0 END) as outstanding_balance
+            FROM
+                bursary_payment_names bpn
+                JOIN bursary_schedules bs ON bs.bursary_payment_name_id = bpn.id
+                JOIN bursary_payment_transactions bpt ON bpt.bursary_schedule_id = bs.id
+            WHERE
+                bpt.status = 'APPROVED'
+                AND bs.sub_school_id = :subschid
+            GROUP BY
+                bpn.name
+            ORDER BY
+                bpn.rev_code
+        ", ['subschid' => $subschid]);
 
+        // return $settlementReconciliationdata;
+        // dd($settlementReconciliationdata);
 
-
-
-        //////////////////////////////////////////////
-
-
-        $response = [];
-        $days = [];
-        $days_value = [];
-
-
-
-        if ($request->duration == 'week') {
-            $startOfWeek = now()->startOfWeek()->format('Y-m-d');
-            $endOfWeek = now()->endOfWeek()->format('Y-m-d');
-
-            // Initialize an array to store the select expressions for each day
-            $selectExpressions = [];
-
-            // Loop through each day of the week
-            for ($i = 0; $i <= 6; $i++) {
-                $day = now()->startOfWeek()->addDays($i - 1)->format('Y-m-d');
-                $days[] = 'Day ' . ($i + 1);
-                $selectExpressions[] = DB::raw("SUM(CASE WHEN DATE(trans_date) = '$day' THEN amount_paid ELSE 0 END) AS day{$i}_total");
-            }
-
-            // Construct the query
-            $chartData = BursaryPaymentTransaction::select($selectExpressions)
-                ->where(['payment_type' => 'CARD', 'status' => 'APPROVED'])
-                ->whereBetween('trans_date', [$startOfWeek, $endOfWeek])
-                ->first();
-
-            foreach ($selectExpressions as $key => $value) {
-                $day_total = $chartData->{"day{$key}_total"};
-                $days_value[] = $day_total ? intval($day_total) : 0;
-            }
-
-            $response['days_title'] = $days;
-            $response['total_amount'] = $days_value;
-
-            // return $response;
-            dd($chartData);
+        foreach ($payment_names as $key => $payment) {
+            $record = array_search($payment['id'], array_column($settlementReconciliationdata, 'payment_name_id'));
+            $settled_amount[$key] = is_int($record) ? intval($settlementReconciliationdata[$record]->settled_amount) : 0;
+            $outstanding_amount[$key] = is_int($record) ? intval($settlementReconciliationdata[$record]->outstanding_balance) : 0;
+            $settlement_revenue_name[$key] = $payment['name'];
         }
+        // dd($settlement_revenue_name[$key]);
 
-        if ($request->duration == 'month') {
-            // Get the start and end dates of the current month
-            $startOfMonth = now()->startOfMonth()->format('Y-m-d');
-            $endOfMonth = now()->endOfMonth()->format('Y-m-d');
-
-            // Initialize an array to store the select expressions for each day
-            $selectExpressions = [];
-
-            // Get the total number of days in the current month
-            $totalDaysInMonth = now()->daysInMonth;
-
-            // Loop through each day of the month
-            for ($i = 1; $i <= $totalDaysInMonth; $i++) {
-                $day = now()->startOfMonth()->addDays($i)->format('Y-m-d');
-                $days[] = 'Day ' . $i;
-                $selectExpressions[] = DB::raw("SUM(CASE WHEN DATE(trans_date) = '$day' THEN amount_paid ELSE 0 END) AS day{$i}_total");
-            }
-
-            // Construct the query
-            $result = BursaryPaymentTransaction::select($selectExpressions)
-                ->whereBetween('trans_date', [$startOfMonth, $endOfMonth])
-                ->first();
-
-            foreach ($selectExpressions as $key => $value) {
-                $day_total = $result->{"day{$key}_total"};
-                $days_value[] = $day_total ? intval($day_total) : 0;
-            }
-
-            $response['days_title'] = $days;
-            $response['total_amount'] = $days_value;
-
-            return $response;
-        }
+        return response()->json(['settlement_names' => $settlement_revenue_name, 'outstanding_amount' => $outstanding_amount, 'settled_amount' => $settled_amount]);
     }
 
     public function fetchAnalytics(Request $request)

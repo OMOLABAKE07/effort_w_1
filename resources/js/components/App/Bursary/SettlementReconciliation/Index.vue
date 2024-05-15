@@ -23,22 +23,20 @@
                   <div class="input-group-prepend">
                     <span class="input-group-text">Duration</span>
                   </div>
-                  <select class="form-control custom-select"
-                    v-model="duration"
-                    @change="settlementReconciliationChartData"
-                  >
+                  <select class="form-control custom-select" v-model="duration" @change="settlementReconciliationChart">
                     <option value="">This Week</option>
                     <option value="">This Month</option>
                   </select>
                 </div>
               </div>
               <b-card title="Revenue Amount" class="main-card shadow-md mb-4">
-                <ReeconciliationGraph />
+                <ReeconciliationGraph v-if="settlementChart != ''" :chartData="settlementChart"
+                  :key="settlementChart" />
               </b-card>
             </div>
 
             <div class="col-md-3">
-            <VueElementLoading :active="settlementValuesLoader" spinner="line-scale" color="var(--primary)" />
+              <VueElementLoading :active="settlementValuesLoader" spinner="line-scale" color="var(--primary)" />
               <div class="row text-center pl-5 pr-5">
                 <div class="col-md-12 mb-3" style="font-weight: 800">
                   <span style="font-size: 15px">Settlement</span>
@@ -53,8 +51,8 @@
                   <div style="font-weight: 700; font-size: 21px" class="text-success">
                     &#8358;
                     {{
-                      Number(settlementValues.today_total).toLocaleString()
-                    }}
+        Number(settlementValues.today_total).toLocaleString()
+      }}
                   </div>
                 </div>
                 <div class="col-md-12 shadom-md mb-4 p-4" style="border: 2px solid #d9d9d9; border-radius: 7px">
@@ -64,8 +62,8 @@
                   <div style="font-weight: 700; font-size: 21px" class="text-success">
                     &#8358;
                     {{
-                      Number(settlementValues.this_week_total).toLocaleString()
-                    }}
+          Number(settlementValues.this_week_total).toLocaleString()
+        }}
                   </div>
                 </div>
                 <div class="col-md-12 mb-4 shadom-md p-4" style="border: 2px solid #d9d9d9; border-radius: 7px">
@@ -75,8 +73,8 @@
                   <div style="font-weight: 700; font-size: 21px" class="text-success">
                     &#8358;
                     {{
-                      Number(settlementValues.this_month_total).toLocaleString()
-                    }}
+          Number(settlementValues.this_month_total).toLocaleString()
+        }}
                   </div>
                 </div>
                 <div class="col-md-12 p-4 shadom-md" style="border: 2px solid #d9d9d9; border-radius: 7px">
@@ -86,8 +84,8 @@
                   <div style="font-weight: 700; font-size: 21px" class="text-success">
                     &#8358;
                     {{
-                      Number(settlementValues.this_year_total).toLocaleString()
-                    }}
+          Number(settlementValues.this_year_total).toLocaleString()
+        }}
                   </div>
                 </div>
               </div>
@@ -109,7 +107,7 @@
             </div>
             <div class="col-md-4 d-flex flex-column mb-3">
               <!-- <div style="position:absolute; top:-18px; font-weight: 700;"></div> -->
-              <input type="text" class="form-control" placeholder="Revenue code" v-model="filter.search"/>
+              <input type="text" class="form-control" placeholder="Revenue code" v-model="filter.search" />
             </div>
 
             <!-- <div class="col-md-2">
@@ -117,14 +115,13 @@
 </div> -->
             <div class="col-md-2 col-sm-12 btn-large mb-3 d-flex justify-content-center">
               <button class="btn btn-large btn-success" style="font-size: 18px"
-                @click="searchAnalytics(filter.from, filter.to)"
-              >
+                @click="searchAnalytics(filter.from, filter.to)">
                 Search
               </button>
             </div>
           </div>
 
-          <div class="mt-5" v-if="settlementData.data != '' ">
+          <div class="mt-5" v-if="settlementData.data != ''">
             <table class="table table-sm table-striped table-bordered table-hover table-responsive-sm">
               <thead>
                 <tr class="text-center" style="color: #000000; font-weight: 600; font-size: 12px">
@@ -139,17 +136,14 @@
                 </tr>
               </thead>
               <tbody>
-                <tr class="text-center" 
-                  v-for="(data,index) in settlementData" 
-                  :key="index"
-                >
+                <tr class="text-center" v-for="(data, index) in settlementData" :key="index">
                   <td class="" style="
                       color: #000000;
                       font-weight: 600;
                       font-size: 12px;
                       vertical-align: middle;
                     ">
-                    {{index + 1}}
+                    {{ index + 1 }}
                   </td>
                   <td class="" style="
                       color: #000000;
@@ -157,7 +151,7 @@
                       font-size: 12px;
                       vertical-align: middle;
                     ">
-                    {{data.revenue_code}}
+                    {{ data.revenue_code }}
                   </td>
                   <td style="
                       line-height: 20px;
@@ -165,7 +159,7 @@
                       font-weight: 600;
                       font-size: 12px;
                     ">
-                    <div>{{data.revenue_name}}</div>
+                    <div>{{ data.revenue_name }}</div>
                   </td>
                   <td style="
                       color: rgba(0, 0, 0, 0.53);
@@ -173,7 +167,7 @@
                       font-size: 12px;
                       vertical-align: middle;
                     ">
-                    <div>{{data.transaction_count}}</div>
+                    <div>{{ data.transaction_count }}</div>
                   </td>
 
                   <td style="
@@ -182,7 +176,7 @@
                       font-size: 12px;
                       vertical-align: middle;
                     ">
-                    <div>{{data.expected_amount}}</div>
+                    <div>{{ data.expected_amount }}</div>
                   </td>
                   <td style="
                       color: rgba(0, 0, 0, 0.53);
@@ -190,7 +184,7 @@
                       font-size: 12px;
                       vertical-align: middle;
                     ">
-                    <div>{{data.settled_amount}}</div>
+                    <div>{{ data.settled_amount }}</div>
                   </td>
                   <td style="
                       color: rgba(0, 0, 0, 0.53);
@@ -198,7 +192,7 @@
                       font-size: 12px;
                       vertical-align: middle;
                     ">
-                    <div>{{data.outstanding_balance}}</div>
+                    <div>{{ data.outstanding_balance }}</div>
                   </td>
                   <td style="
                       color: rgba(0, 0, 0, 0.53);
@@ -206,7 +200,7 @@
                       font-size: 12px;
                       vertical-align: middle;
                     ">
-                    <div>{{data.outstanding_transactions}}</div>
+                    <div>{{ data.outstanding_transactions }}</div>
                   </td>
                 </tr>
               </tbody>
@@ -252,7 +246,7 @@ export default {
       },
       settlementData: {},
       settlementValues: {},
-      settlementReconciliationChartData: {},
+      settlementChart: {},
       settlementValuesLoader: true,
       duration: "week",
     };
@@ -276,7 +270,7 @@ export default {
         this.fetchSettlementTransactionsData(this.filter);
       }
     },
-    
+
     fetchSettlementTransactionsData() {
       this.loading = true;
       axios
@@ -302,9 +296,11 @@ export default {
         .then((res) => {
           this.settlementValues = res.data;
         })
-        .catch(err => {})
+        .catch(err => { })
         .finally(() => (this.settlementValuesLoader = false));
     },
+
+
     settlementReconciliationChart() {
       this.loading = true;
       axios
@@ -315,20 +311,21 @@ export default {
           { duration: this.duration }
         )
         .then((res) => {
-          this.settlementReconciliationChartData = res.data;
+          this.settlementChart = res.data;
         })
         .finally(() => (this.loading = false));
     },
-    
+
   },
 
   mounted: function () {
     this.fetchSettlementTransactionsData();
     this.settlementReconciliationValue();
-   },
-   created () {
     this.settlementReconciliationChart();
-   },
+
+  },
+  created() {
+  },
 };
 </script>
 
