@@ -367,7 +367,6 @@ export default {
         slidesToShow: 1,
         dots: true,
       },
-      settlement_data: {},
       subheading: "",
       onlineTransactionData: {},
       filter: {
@@ -419,9 +418,11 @@ export default {
         })
         .finally(() => (this.loading = false));
     },
+    
     getNextPage(k) {
       this.getAnalytic(this.filter, k);
     },
+
     getAnalytic(filters = null, url = false) {
       this.loading = true;
       let uri = url

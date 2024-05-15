@@ -99,30 +99,32 @@
               <div style="position: absolute; top: -18px; font-weight: 700">
                 <i>From:</i>
               </div>
-              <input type="date" class="form-control" />
+              <input type="date" class="form-control" v-model="filter.from" />
             </div>
             <div class="col-md-3 d-flex flex-column mb-3">
               <div style="position: absolute; top: -18px; font-weight: 700">
                 <i>To:</i>
               </div>
-              <input type="date" class="form-control" />
+              <input type="date" class="form-control" v-model="filter.to" />
             </div>
             <div class="col-md-4 d-flex flex-column mb-3">
               <!-- <div style="position:absolute; top:-18px; font-weight: 700;"></div> -->
-              <input type="text" class="form-control" placeholder="Revenue code" />
+              <input type="text" class="form-control" placeholder="Revenue code" v-model="filter.search"/>
             </div>
 
             <!-- <div class="col-md-2">
   <input type="text" class="form-control" placeholder="Name or ID">
 </div> -->
             <div class="col-md-2 col-sm-12 btn-large mb-3 d-flex justify-content-center">
-              <button class="btn btn-large btn-success" style="font-size: 18px">
+              <button class="btn btn-large btn-success" style="font-size: 18px"
+                @click="searchAnalytics(filter.from, filter.to)"
+              >
                 Search
               </button>
             </div>
           </div>
 
-          <div class="mt-5">
+          <div class="mt-5" v-if="settlementData.data != '' ">
             <table class="table table-sm table-striped table-bordered table-hover table-responsive-sm">
               <thead>
                 <tr class="text-center" style="color: #000000; font-weight: 600; font-size: 12px">
@@ -250,27 +252,28 @@ export default {
       },
       settlementData: {},
       settlementValues: {},
-      settlementReconciliationChart: {},
+      settlementReconciliationChartData: {},
       settlementValuesLoader: true,
       duration: "week",
     };
   },
   methods: {
-    clearFrom() {
-      this.filter.from = "";
-    },
-    clearAll() {
-      this.filter.to = "";
-      this.filter.from = "";
-      this.filter.search = "";
-    },
+    // clearFrom() {
+    //   this.filter.from = "";
+    // },
+    // clearAll() {
+    //   this.filter.to = "";
+    //   this.filter.from = "";
+    //   this.filter.search = "";
+    // },
 
     searchAnalytics(from, to) {
+      // console.log(this.filter, 678);
       if ((from != "" && to == "") || (to != "" && from == "")) {
         toastr["warning"]("Kindly select the From and To filters", "Warning");
         return;
       } else {
-        this.getAnalytic(this.filter);
+        this.fetchSettlementTransactionsData(this.filter);
       }
     },
     
@@ -302,34 +305,21 @@ export default {
         .catch(err => {})
         .finally(() => (this.settlementValuesLoader = false));
     },
-    settlementReconciliationChartData() {
+    settlementReconciliationChart() {
       this.loading = true;
       axios
         .post(
           this.$route(
-            "bursary.settlement_reconciliation_transactions.fetch"
+            "bursary.settlement_reconciliation_transactions_chart.fetch"
           ),
           { duration: this.duration }
         )
         .then((res) => {
-          this.settlementReconciliationChart = res.data;
+          this.settlementReconciliationChartData = res.data;
         })
         .finally(() => (this.loading = false));
     },
-    fetchSettlementReconciliationChartData() {
-      this.loading = true;
-      axios
-        .post(
-          this.$route(
-            "bursary.settlement_reconciliation_transactions.fetch"
-          ),
-          { duration: this.duration }
-        )
-        .then((res) => {
-          this.transactionsChart = res.data;
-        })
-        .finally(() => (this.loading = false));
-    },
+    
   },
 
   mounted: function () {
@@ -337,7 +327,7 @@ export default {
     this.settlementReconciliationValue();
    },
    created () {
-    this.fetchSettlementReconciliationChartData();
+    this.settlementReconciliationChart();
    },
 };
 </script>

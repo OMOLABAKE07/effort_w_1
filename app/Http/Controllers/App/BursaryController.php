@@ -568,20 +568,21 @@ class BursaryController extends Controller
             }
 
             // Construct the query
-            $result = BursaryPaymentTransaction::select($selectExpressions)
+            $chartData = BursaryPaymentTransaction::select($selectExpressions)
                 ->where(['payment_type' => 'CARD', 'status' => 'APPROVED'])
                 ->whereBetween('trans_date', [$startOfWeek, $endOfWeek])
                 ->first();
 
             foreach ($selectExpressions as $key => $value) {
-                $day_total = $result->{"day{$key}_total"};
+                $day_total = $chartData->{"day{$key}_total"};
                 $days_value[] = $day_total ? intval($day_total) : 0;
             }
 
             $response['days_title'] = $days;
             $response['total_amount'] = $days_value;
 
-            return $response;
+            // return $response;
+            dd($chartData);
         }
 
         if ($request->duration == 'month') {
