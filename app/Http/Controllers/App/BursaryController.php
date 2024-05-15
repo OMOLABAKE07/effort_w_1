@@ -484,7 +484,7 @@ class BursaryController extends Controller
 
         return $class_ledger;
     }
-    public function settlementReconciliationData (Request $request)
+    public function settlementReconciliationData(Request $request)
     {
         $subschid = Cookie::get('current_sub_school');
         $from_date = $request->input('filters.from');
@@ -513,8 +513,8 @@ class BursaryController extends Controller
             ->orderBy('bpn.rev_code')
             ->get();
 
-            return $settlementReconciliationdata;
-            // dd($settlementReconciliationdata->get()->toArray());
+        return $settlementReconciliationdata;
+        // dd($settlementReconciliationdata->get()->toArray());
         // if ($request->has('filters')) {
         //     if (!is_null($from_date) && !is_null($to_date)) {
         //         $settlementReconciliationdata->whereBetween('bpt.trans_date', [$from_date, $to_date]);
@@ -528,9 +528,8 @@ class BursaryController extends Controller
         // return $settlementReconciliationdata->paginate(10);
     }
 
-    public function settlementReconciliationValues (Request $request)
-    {
-        {
+    public function settlementReconciliationValues(Request $request)
+    { {
             $settlementValues = BursaryPaymentTransaction::select(
                 DB::raw('SUM(CASE WHEN DATE(trans_date) = CURDATE() THEN amount_paid ELSE 0 END) AS today_total'),
                 DB::raw('SUM(CASE WHEN YEARWEEK(trans_date) = YEARWEEK(NOW()) THEN amount_paid ELSE 0 END) AS this_week_total'),
@@ -539,14 +538,49 @@ class BursaryController extends Controller
             )
                 ->where(['status' => 'APPROVED', 'payment_type' => 'CARD'])
                 ->first();
-    
+
             return $settlementValues;
             // dd($settlementValues);
         }
     }
 
-    public function settlementReconciliationChartData (Request $request)
+    public function settlementReconciliationChartData(Request $request)
     {
+
+        $payment_names = BursaryPaymentName::where('status', 'active')->get()->toArray();
+        $duration_check = '';
+        $revenue_amount_array = [];
+        $payment_names_array = [];
+
+        if ($request->duration == 'week') {
+            // Get the start and end dates of the current week
+            $startOfWeek = now()->startOfWeek()->format('Y-m-d');
+            $endOfWeek = now()->endOfWeek()->format('Y-m-d');
+            $duration_check = " AND  bpt.trans_date BETWEEN '$startOfWeek'  AND '$endOfWeek'";
+        }
+
+        if ($request->duration == 'month') {
+            // Get the start and end dates of the current month
+            $startOfMonth = now()->startOfMonth()->format('Y-m-d');
+            $endOfMonth = now()->endOfMonth()->format('Y-m-d');
+            $duration_check = " AND  bpt.trans_date BETWEEN '$startOfMonth'  AND '$endOfMonth'";
+        }
+
+        $revenue_details = DB::select("
+            SELECT SUM(bpt.amount_paid) as total_amount, bpn.name, bpn.id as payment_name_id
+            FROM bursary_payment_transactions bpt
+            JOIN bursary_schedules bs ON bs.id = bpt.bursary_schedule_id
+            JOIN bursary_payment_names bpn ON bpn.id = bs.bursary_payment_name_id
+            WHERE bpt.status = 'APPROVED' $duration_check
+            GROUP BY bpn.id 
+        ");
+
+
+
+
+        //////////////////////////////////////////////
+
+
         $response = [];
         $days = [];
         $days_value = [];

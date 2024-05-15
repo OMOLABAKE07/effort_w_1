@@ -30,7 +30,6 @@ class StudentLessonNoteController extends Controller
         return $data;
     }
 
-<<<<<<< HEAD
     public function LessonNote(Request $request)
     {
         // $weekId = $request->input('weekId');
@@ -151,6 +150,4 @@ class StudentLessonNoteController extends Controller
 
         return $api_response;
     }
-=======
->>>>>>> develop
 }
