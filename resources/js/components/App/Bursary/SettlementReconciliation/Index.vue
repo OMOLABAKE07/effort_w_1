@@ -25,7 +25,7 @@
                   </div>
                   <select class="form-control custom-select"
                     v-model="duration"
-                    @change="settlementReconciliationChartData"
+                    @change="settlementReconciliationChart()"
                   >
                     <option value="">This Week</option>
                     <option value="">This Month</option>
@@ -316,6 +316,7 @@ export default {
         )
         .then((res) => {
           this.settlementReconciliationChartData = res.data;
+          console.log(settlementReconciliationChartData,222);
         })
         .finally(() => (this.loading = false));
     },
@@ -325,9 +326,10 @@ export default {
   mounted: function () {
     this.fetchSettlementTransactionsData();
     this.settlementReconciliationValue();
+    this.settlementReconciliationChart();
+
    },
    created () {
-    this.settlementReconciliationChart();
    },
 };
 </script>
