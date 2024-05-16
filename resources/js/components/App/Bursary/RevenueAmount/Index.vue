@@ -171,7 +171,7 @@
                     ">
 
                                         <button type="button" class="text-success"
-                                            @click="$bvModal.show('revenue_list');">
+                                            @click="setCurrent(revenue); $bvModal.show('revenue_list');">
                                             {{ Number(revenue.transaction_count).toLocaleString() }}
                                         </button>
 
@@ -189,8 +189,8 @@
                                                 </span>
                                                 <div>
                                                     <button type="button" tabindex="0" class="dropdown-item" @click="
-                $bvModal.show('revenue_list');
             setCurrent(revenue);
+                $bvModal.show('revenue_list');
             ">
                                                         <i class="pe-7s-look icon-gradient bg-happy-itmeo mr-2"></i>
                                                         <span>View Transactions</span>
