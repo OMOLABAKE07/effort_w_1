@@ -1,7 +1,7 @@
 <template>
   <div>
     <div>
-      <page-title :heading="heading" :subheading="subheading" :icon="icon"></page-title>
+      <page-title :heading="heading" :icon="icon"></page-title>
 
       <div class="card-hover-shadow-2x mb-3 card">
         <div class="card-header-tab card-header">
@@ -18,18 +18,43 @@
         <div class="card-body">
           <div class="row mt-3">
             <div class="col-md-9 mb-4">
-              <div class="col-12 col-md-5 mb-3 btn-actions-pane-right mr-0 pr-0">
-                <div class="input-group">
-                  <div class="input-group-prepend">
-                    <span class="input-group-text">Duration</span>
+              <div class="row">
+
+                <div class="col-md-2 d-flex flex-column mb-3">
+                  <div style="position: absolute; top: -18px; font-weight: 700">
+                    <i>From:</i>
                   </div>
-                  <select class="form-control custom-select" v-model="duration" @change="settlementReconciliationChart">
-                    <option value="">This Week</option>
-                    <option value="">This Month</option>
-                  </select>
+                  <input type="date" class="form-control" v-model="filter.from" />
+                </div>
+                <div class="col-md-2 d-flex flex-column mb-3">
+                  <div style="position: absolute; top: -18px; font-weight: 700">
+                    <i>To:</i>
+                  </div>
+                  <input type="date" class="form-control" v-model="filter.to" />
+                </div>
+
+                <div class="col-md-2 col-sm-12 btn-small mb-3 d-flex justify-content-center">
+                  <button class="btn btn-large btn-success" style="font-size: 18px"
+                    @click="searchAnalytics(filter.from, filter.to)">
+                    Fetch
+                  </button>
+                </div>
+
+                <div class="col-12 col-md-5 mb-3 btn-actions-pane-right mr-3 pr-0">
+                  <div class="input-group">
+                    <div class="input-group-prepend">
+                      <span class="input-group-text">Duration</span>
+                    </div>
+                    <select class="form-control custom-select" v-model="duration"
+                      @change="settlementReconciliationChart">
+                      <option value="">This Week</option>
+                      <option value="">This Month</option>
+                    </select>
+                  </div>
                 </div>
               </div>
-              <b-card title="Revenue Amount" class="main-card shadow-md mb-4">
+
+              <b-card title="Settlement Reconciliation" class="main-card shadow-md mb-4">
                 <ReeconciliationGraph v-if="settlementChart != ''" :chartData="settlementChart"
                   :key="settlementChart" />
               </b-card>
@@ -129,14 +154,14 @@
                   <th class="px-4">Revenue Code</th>
                   <th class="px-4">Revenue Name</th>
                   <th class="px-4">No of Transactions</th>
-                  <th class="px-4">Expected Amount</th>
-                  <th class="px-4">Settled Amount</th>
-                  <th class="px-4">Outstanding Balance</th>
+                  <th class="px-4">Expected Amount(₦)</th>
+                  <th class="px-4">Settled Amount(₦)</th>
+                  <th class="px-4">Outstanding Balance(₦)</th>
                   <th class="px-4">Outstanding Transactions</th>
                 </tr>
               </thead>
               <tbody>
-                <tr class="text-center" v-for="(data, index) in settlementData" :key="index">
+                <tr class="text-center" v-for="(data, index) in settlementData.data" :key="index">
                   <td class="" style="
                       color: #000000;
                       font-weight: 600;
@@ -176,7 +201,7 @@
                       font-size: 12px;
                       vertical-align: middle;
                     ">
-                    <div>{{ data.expected_amount }}</div>
+                    <div>{{ Number(data.expected_amount).toLocaleString() }}</div>
                   </td>
                   <td style="
                       color: rgba(0, 0, 0, 0.53);
@@ -184,7 +209,8 @@
                       font-size: 12px;
                       vertical-align: middle;
                     ">
-                    <div>{{ data.settled_amount }}</div>
+
+                    <div>{{ Number(data.settled_amount).toLocaleString() }}</div>
                   </td>
                   <td style="
                       color: rgba(0, 0, 0, 0.53);
@@ -192,7 +218,8 @@
                       font-size: 12px;
                       vertical-align: middle;
                     ">
-                    <div>{{ data.outstanding_balance }}</div>
+
+                    <div>{{ Number(data.outstanding_balance).toLocaleString() }}</div>
                   </td>
                   <td style="
                       color: rgba(0, 0, 0, 0.53);
@@ -205,6 +232,10 @@
                 </tr>
               </tbody>
             </table>
+            <div v-if="settlementData.data != ''" class="card-footer">
+              <pagination :links="settlementData.links" v-on:fetchDataFrom="getNextPage($event)">
+              </pagination>
+            </div>
           </div>
         </div>
       </div>
@@ -218,6 +249,8 @@ import PageTitle from "@/AppLayouts/Components/PageTitle";
 import VueElementLoading from "vue-element-loading";
 import Spinner from "vue-spinkit";
 import ReeconciliationGraph from "./ReeconciliationGraph";
+import Pagination from "@/AppLayouts/Components/Pagination.vue";
+
 
 export default {
   name: "Settlements",
@@ -227,6 +260,8 @@ export default {
     VueElementLoading,
     Spinner,
     ReeconciliationGraph,
+    Pagination,
+
   },
   layout: (h, page) => h(Main, [page]),
   data() {
@@ -260,6 +295,9 @@ export default {
     //   this.filter.from = "";
     //   this.filter.search = "";
     // },
+    getNextPage(k) {
+      this.fetchSettlementTransactionsData(this.filter, k);
+    },
 
     searchAnalytics(from, to) {
       // console.log(this.filter, 678);
@@ -271,14 +309,12 @@ export default {
       }
     },
 
-    fetchSettlementTransactionsData() {
+    fetchSettlementTransactionsData(filters = null, url = false) {
       this.loading = true;
+      let uri = url ? url : this.$route("bursary.settlement_reconciliation.fetch");
       axios
-        .post(
-          this.$route(
-            "bursary.settlement_reconciliation.fetch"
-          )
-        )
+        .post(uri, { filters: filters })
+
         .then((res) => {
           this.settlementData = res.data;
         })

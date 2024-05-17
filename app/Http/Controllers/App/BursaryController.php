@@ -491,7 +491,7 @@ class BursaryController extends Controller
         $to_date = $request->input('filters.to');
         $search = $request->input('filters.search');
 
-        $settlementReconciliationdata = DB::table('bursary_payment_names as bpn')
+        $query = DB::table('bursary_payment_names as bpn')
             ->join('bursary_schedules as bs', 'bs.bursary_payment_name_id', 'bpn.id')
             ->join('bursary_payment_transactions as bpt', function ($q) {
                 $q->on('bpt.bursary_schedule_id', 'bs.id')
@@ -510,10 +510,13 @@ class BursaryController extends Controller
             )
             ->where(['bs.sub_school_id' => $subschid])
             ->groupBy('bpn.name')
-            ->orderBy('bpn.rev_code')
-            ->get();
+            ->orderBy('bpn.rev_code');
+
+        $settlementReconciliationdata = $query->paginate(20);
 
         return $settlementReconciliationdata;
+
+
         // dd($settlementReconciliationdata->get()->toArray());
         // if ($request->has('filters')) {
         //     if (!is_null($from_date) && !is_null($to_date)) {
@@ -592,17 +595,16 @@ class BursaryController extends Controller
         ", ['subschid' => $subschid]);
 
         // return $settlementReconciliationdata;
-        // dd($settlementReconciliationdata);
 
         foreach ($payment_names as $key => $payment) {
             $record = array_search($payment['id'], array_column($settlementReconciliationdata, 'payment_name_id'));
             $settled_amount[$key] = is_int($record) ? intval($settlementReconciliationdata[$record]->settled_amount) : 0;
-            $outstanding_amount[$key] = is_int($record) ? intval($settlementReconciliationdata[$record]->outstanding_balance) : 0;
+            $expected_amount[$key] = is_int($record) ? intval($settlementReconciliationdata[$record]->expected_amount) : 0;
             $settlement_revenue_name[$key] = $payment['name'];
         }
         // dd($settlement_revenue_name[$key]);
 
-        return response()->json(['settlement_names' => $settlement_revenue_name, 'outstanding_amount' => $outstanding_amount, 'settled_amount' => $settled_amount]);
+        return response()->json(['settlement_names' => $settlement_revenue_name, 'expected_amount' => $expected_amount, 'settled_amount' => $settled_amount]);
     }
 
     public function fetchAnalytics(Request $request)

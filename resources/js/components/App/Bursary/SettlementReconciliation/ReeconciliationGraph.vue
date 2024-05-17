@@ -51,7 +51,8 @@ export default {
         },
         yaxis: {
           title: {
-            // text: '$ (thousands)'
+            text: '(Amount) ₦'
+
           }
         },
         fill: {
@@ -61,18 +62,21 @@ export default {
         tooltip: {
           y: {
             formatter: function (val) {
-              return "$ " + val + " thousands"
+              return "&#8358; " + val
             }
           }
-        }
+        },
+
+        colors: ['#1DE673', '#1976D2'],
       },
       series: [{
-        name: '', // the name of what this bar represents
-        data: this.chartData.settled_amount
+        name: 'Expected Amount(₦)',  // the name of what this bar represents
+        data: this.chartData.expected_amount
 
       }, {
-        name: '',  // the name of what this bar represents
-        data: this.chartData.outstanding_amount
+
+        name: 'Settled Amount(₦)', // the name of what this bar represents
+        data: this.chartData.settled_amount
       }],
     }
   },
@@ -82,7 +86,7 @@ export default {
 
   },
   mounted() {
-    console.log(this.chartData, 234);
+    // console.log(this.chartData.outstanding_amount, 234);
   }
 }
 </script>
