@@ -61,7 +61,7 @@
     props: {
       student: {},
       my_modal: Object,
-      settlement: {},
+      setSettlement: {},
     },
     components: {
       VueElementLoading,
@@ -69,13 +69,13 @@
     },
     data() {
       return {
-        regLoading: false,
+        // regLoading: true,
         settlementDetails: {},
       };
     },
     methods: {
       closeMe() {
-        this.my_modal.hide("settlement_list");
+        this.my_modal.hide("settlement-list");
       },
   
       getNextPage(k) {
@@ -89,7 +89,7 @@
           : this.$route("bursary.settlement.settlement.settlement-amount-details");
         axios
           .post(uri, {
-            payment_id: this.settlement.bursary_payment_id,
+            payment_id: this.setSettlement.bursary_payment_id,
             filters: filters,
           })
           .then((res) => {

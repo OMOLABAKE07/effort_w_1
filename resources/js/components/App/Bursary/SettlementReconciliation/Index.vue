@@ -183,16 +183,25 @@
                       color: rgba(0, 0, 0, 0.53);
                       font-weight: 600;
                       font-size: 12px;
+                      
                     ">
-                    <div>{{ data.revenue_name }}</div>
+                    <div>
+                        {{ data.revenue_name }}
+                      
+                    </div>
                   </td>
                   <td style="
                       color: rgba(0, 0, 0, 0.53);
                       font-weight: 600;
                       font-size: 12px;
                       vertical-align: middle;
+                      cursor: pointer;
                     ">
-                    <div>{{ data.transaction_count }}</div>
+                    <div>
+                      <a type="button" @click="setCurrentData(data); $bvModal.show('settlement-list')">
+                        {{ data.transaction_count }}
+                    </a>
+                    </div>
                   </td>
 
                   <td style="
@@ -201,7 +210,9 @@
                       font-size: 12px;
                       vertical-align: middle;
                     ">
-                    <div>{{ Number(data.expected_amount).toLocaleString() }}</div>
+                    <div>
+                      {{ Number(data.expected_amount).toLocaleString() }}
+                    </div>
                   </td>
                   <td style="
                       color: rgba(0, 0, 0, 0.53);
@@ -210,7 +221,9 @@
                       vertical-align: middle;
                     ">
 
-                    <div>{{ Number(data.settled_amount).toLocaleString() }}</div>
+                    <div>
+                      {{ Number(data.settled_amount).toLocaleString() }}
+                    </div>
                   </td>
                   <td style="
                       color: rgba(0, 0, 0, 0.53);
@@ -219,7 +232,9 @@
                       vertical-align: middle;
                     ">
 
-                    <div>{{ Number(data.outstanding_balance).toLocaleString() }}</div>
+                    <div>
+                      {{ Number(data.outstanding_balance).toLocaleString() }}
+                    </div>
                   </td>
                   <td style="
                       color: rgba(0, 0, 0, 0.53);
@@ -227,7 +242,9 @@
                       font-size: 12px;
                       vertical-align: middle;
                     ">
-                    <div>{{ data.outstanding_transactions }}</div>
+                    <div>
+                      {{ data.outstanding_transactions }}
+                    </div>
                   </td>
                 </tr>
               </tbody>
@@ -240,6 +257,9 @@
         </div>
       </div>
     </div>
+    <b-modal size="xl" id="settlement-list" hide-footer>
+            <SettlementData :my_modal="this.$bvModal" :setSettlement="setSettlement" />
+    </b-modal>
   </div>
 </template>
 
@@ -249,6 +269,7 @@ import PageTitle from "@/AppLayouts/Components/PageTitle";
 import VueElementLoading from "vue-element-loading";
 import Spinner from "vue-spinkit";
 import ReeconciliationGraph from "./ReeconciliationGraph";
+import SettlementData from "./SettlementData";
 import Pagination from "@/AppLayouts/Components/Pagination.vue";
 
 
@@ -260,6 +281,7 @@ export default {
     VueElementLoading,
     Spinner,
     ReeconciliationGraph,
+    SettlementData,
     Pagination,
 
   },
@@ -284,6 +306,7 @@ export default {
       settlementChart: {},
       settlementValuesLoader: true,
       duration: "week",
+      setSettlement:"",
     };
   },
   methods: {
@@ -295,8 +318,14 @@ export default {
     //   this.filter.from = "";
     //   this.filter.search = "";
     // },
+    setCurrentData(data){
+      this.setSettlement = data
+    },
     getNextPage(k) {
       this.fetchSettlementTransactionsData(this.filter, k);
+    },
+    closeMe(){
+      this.my_modal.hide("settlement-list")
     },
 
     searchAnalytics(from, to) {
