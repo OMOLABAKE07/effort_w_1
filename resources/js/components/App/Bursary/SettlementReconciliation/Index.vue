@@ -257,7 +257,7 @@
         </div>
       </div>
     </div>
-    <b-modal size="xl" id="settlement-list" hide-footer>
+    <b-modal size="xl" id="settlement-list" hide-footer :title="`View Transaction For  ${setSettlement.revenue_name} `">
             <SettlementData :my_modal="this.$bvModal" :setSettlement="setSettlement" />
     </b-modal>
   </div>
@@ -318,8 +318,9 @@ export default {
     //   this.filter.from = "";
     //   this.filter.search = "";
     // },
-    setCurrentData(data){
-      this.setSettlement = data
+    setCurrentData(datas){
+      // console.log(datas);
+      this.setSettlement = datas
     },
     getNextPage(k) {
       this.fetchSettlementTransactionsData(this.filter, k);

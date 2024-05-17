@@ -7,7 +7,7 @@
       />
       <div class="row">
         <div class="col-12">
-          <table class="table table-sm table-striped table-bordered table-hover">
+          <table class="table table-sm table-striped table-bordered table-hover" v-if="settlementDetails.length != 0">
             <thead>
               <tr class="sticky-top bg-white">
                 <th width="1%">#</th>
@@ -16,22 +16,23 @@
                 <th>Payment Description</th>
                 <th>Amount &#8358;</th>
                 <th>Transaction Date</th>
-              </tr>
-            </thead>
+            </tr>
+              </thead>
             <tbody>
               <tr v-for="(data, index) in settlementDetails.data" :key="index">
-                <td>{{ index + 1 }}</td>
-                <td>{{ data.bulk_orderid }}</td>
-                <td>
-                  <p class="mb-0">
-                    <b>{{ data.lname }} {{ data.fname }} {{ data.mname }}</b>
-                  </p>
-                  <p class="mb-0">{{ data.class_name }} {{ data.arm_name }}</p>
-                </td>
-                <td>{{ data.description }}</td>
-                <td>{{ Number(data.amount_paid).toLocaleString() }}</td>
-                <td>{{ data.trans_date }}</td>
-              </tr>
+              <td>{{ index + 1 }}</td>
+              <td>{{ data.bulk_orderid }}</td>
+              <td>
+                <p class="mb-0">
+                  <b>{{ data.lname }} {{ data.fname }} {{ data.mname }}</b>
+                </p>
+                <p class="mb-0">{{ data.class_name }} {{ data.arm_name }}</p>
+              </td>
+              <td>{{ data.description }}</td>
+              <td>{{ Number(data.amount_paid).toLocaleString() }}</td>
+              <td>{{ data.trans_date }}</td>
+            </tr>
+      
             </tbody>
           </table>
           <div v-if="settlementDetails.data != ''" class="card-footer">
@@ -61,7 +62,7 @@
     props: {
       student: {},
       my_modal: Object,
-      setSettlement: {},
+      setSettlement:{},
     },
     components: {
       VueElementLoading,
@@ -69,7 +70,7 @@
     },
     data() {
       return {
-        // regLoading: true,
+        regLoading: false,
         settlementDetails: {},
       };
     },
@@ -81,30 +82,31 @@
       getNextPage(k) {
         this.fetchSettlementDetails(this.filter, k);
       },
-  
+      
+
       fetchSettlementDetails(filters = null, url = false) {
-        this.regLoading = true;
-        let uri = url
-          ? url
-          : this.$route("bursary.settlement.settlement.settlement-amount-details");
-        axios
-          .post(uri, {
-            payment_id: this.setSettlement.bursary_payment_id,
-            filters: filters,
-          })
-          .then((res) => {
-            this.settlementDetails = res.data;
-          })
-          .catch((err) => {
-            // swal("Error", "Unable to fetch Data ", "error");
-          })
-          .finally((er) => {
-            this.regLoading = false;
-          });
-      },
+      this.regLoading = true;
+      let uri = url
+        ? url
+        : this.$route("bursary.revenue.revenue.revenue-amount-details");
+      axios
+        .post(uri, {
+          payment_id: this.setSettlement.bursary_payment_id,
+          filters: filters,
+        })
+        .then((res) => {
+          this.settlementDetails = res.data;
+        })
+        .catch((err) => {
+          // swal("Error", "Unable to fetch Data ", "error");
+        })
+        .finally((er) => {
+          this.regLoading = false;
+        });
+    },
     },
     mounted() {
-      this.fetchSettlementDetails();
+     this.fetchSettlementDetails();
     },
   };
   </script>
