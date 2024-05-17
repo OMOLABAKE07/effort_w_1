@@ -1,25 +1,21 @@
 <template>
-    <div>
-      <VueElementLoading
-        :active="regLoading"
-        spinner="line-scale"
-        color="var(--primary)"
-      />
-      <div class="row">
-        <div class="col-12">
-          <table class="table table-sm table-striped table-bordered table-hover" v-if="settlementDetails.length != 0">
-            <thead>
-              <tr class="sticky-top bg-white">
-                <th width="1%">#</th>
-                <th>Transaction ID</th>
-                <th>Paid By</th>
-                <th>Payment Description</th>
-                <th>Amount &#8358;</th>
-                <th>Transaction Date</th>
+  <div>
+    <VueElementLoading :active="regLoading" spinner="line-scale" color="var(--primary)" />
+    <div class="row">
+      <div class="col-12">
+        <table class="table table-sm table-striped table-bordered table-hover" v-if="settlementDetails.length != 0">
+          <thead>
+            <tr class="sticky-top bg-white">
+              <th width="1%">#</th>
+              <th>Transaction ID</th>
+              <th>Paid By</th>
+              <th>Payment Description</th>
+              <th>Amount &#8358;</th>
+              <th>Transaction Date</th>
             </tr>
-              </thead>
-            <tbody>
-              <tr v-for="(data, index) in settlementDetails.data" :key="index">
+          </thead>
+          <tbody>
+            <tr v-for="(data, index) in settlementDetails.data" :key="index">
               <td>{{ index + 1 }}</td>
               <td>{{ data.bulk_orderid }}</td>
               <td>
@@ -32,59 +28,56 @@
               <td>{{ Number(data.amount_paid).toLocaleString() }}</td>
               <td>{{ data.trans_date }}</td>
             </tr>
-      
-            </tbody>
-          </table>
-          <div v-if="settlementDetails.data != ''" class="card-footer">
-            <pagination
-              :links="settlementDetails.links"
-              v-on:fetchDataFrom="getNextPage($event)"
-            >
-            </pagination>
-          </div>
+
+          </tbody>
+        </table>
+        <div v-if="settlementDetails.data != ''" class="card-footer">
+          <pagination :links="settlementDetails.links" v-on:fetchDataFrom="getNextPage($event)">
+          </pagination>
         </div>
       </div>
-      <div class="d-block text-right card-footer mt-4">
-        <button type="button" class="mr-2 btn btn-link btn-sm" @click="closeMe">
-          Close
-        </button>
-        <!-- <button type="button" class="mr-2 btn btn-primary btn-sm">Update</button> -->
-      </div>
     </div>
-  </template>
-  
-  <script>
-  import VueElementLoading from "vue-element-loading";
-  import toastr from "toastr";
-  import Pagination from "@/AppLayouts/Components/Pagination.vue";
-  
-  export default {
-    props: {
-      student: {},
-      my_modal: Object,
-      setSettlement:{},
-    },
-    components: {
-      VueElementLoading,
-      Pagination,
-    },
-    data() {
-      return {
-        regLoading: false,
-        settlementDetails: {},
-      };
-    },
-    methods: {
-      closeMe() {
-        this.my_modal.hide("settlement-list");
-      },
-  
-      getNextPage(k) {
-        this.fetchSettlementDetails(this.filter, k);
-      },
-      
+    <div class="d-block text-right card-footer mt-4">
+      <button type="button" class="mr-2 btn btn-link btn-sm" @click="closeMe">
+        Close
+      </button>
+      <!-- <button type="button" class="mr-2 btn btn-primary btn-sm">Update</button> -->
+    </div>
+  </div>
+</template>
 
-      fetchSettlementDetails(filters = null, url = false) {
+<script>
+import VueElementLoading from "vue-element-loading";
+import toastr from "toastr";
+import Pagination from "@/AppLayouts/Components/Pagination.vue";
+
+export default {
+  props: {
+    student: {},
+    my_modal: Object,
+    setSettlement: {},
+  },
+  components: {
+    VueElementLoading,
+    Pagination,
+  },
+  data() {
+    return {
+      regLoading: false,
+      settlementDetails: {},
+    };
+  },
+  methods: {
+    closeMe() {
+      this.my_modal.hide("settlement-list");
+    },
+
+    getNextPage(k) {
+      this.fetchSettlementDetails(this.filter, k);
+    },
+
+
+    fetchSettlementDetails(filters = null, url = false) {
       this.regLoading = true;
       let uri = url
         ? url
@@ -104,11 +97,33 @@
           this.regLoading = false;
         });
     },
+
+    fetchOutstandingSettlementDetails(filters = null, url = false) {
+      this.regLoading = true;
+      let uri = url
+        ? url
+        : this.$route("bursary.revenue.revenue.revenue-amount-details");
+      axios
+        .post(uri, {
+          payment_id: this.setSettlement.bursary_payment_id,
+          filters: filters,
+        })
+        .then((res) => {
+          this.settlementDetails = res.data;
+        })
+        .catch((err) => {
+          // swal("Error", "Unable to fetch Data ", "error");
+        })
+        .finally((er) => {
+          this.regLoading = false;
+        });
     },
-    mounted() {
-     this.fetchSettlementDetails();
-    },
-  };
-  </script>
-  
-  <style scoped></style>
+
+  },
+  mounted() {
+    this.fetchSettlementDetails();
+  },
+};
+</script>
+
+<style scoped></style>

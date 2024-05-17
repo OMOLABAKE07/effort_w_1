@@ -186,8 +186,8 @@
                       
                     ">
                     <div>
-                        {{ data.revenue_name }}
-                      
+                      {{ data.revenue_name }}
+
                     </div>
                   </td>
                   <td style="
@@ -198,9 +198,10 @@
                       cursor: pointer;
                     ">
                     <div>
-                      <a type="button" @click="setCurrentData(data); $bvModal.show('settlement-list')">
+                      <a class="text-success" type="button"
+                        @click="setCurrentData(data); $bvModal.show('settlement-list')">
                         {{ data.transaction_count }}
-                    </a>
+                      </a>
                     </div>
                   </td>
 
@@ -243,8 +244,12 @@
                       vertical-align: middle;
                     ">
                     <div>
-                      {{ data.outstanding_transactions }}
+                      <a class="text-success" type="button"
+                        @click="setCurrentData(data); $bvModal.show('outstanding-transaction-list')">
+                        {{ data.outstanding_transactions }}
+                      </a>
                     </div>
+
                   </td>
                 </tr>
               </tbody>
@@ -258,7 +263,12 @@
       </div>
     </div>
     <b-modal size="xl" id="settlement-list" hide-footer :title="`View Transaction For  ${setSettlement.revenue_name} `">
-            <SettlementData :my_modal="this.$bvModal" :setSettlement="setSettlement" />
+      <SettlementData :my_modal="this.$bvModal" :setSettlement="setSettlement" />
+    </b-modal>
+
+    <b-modal size="xl" id="outstanding-transaction-list" hide-footer
+      :title="`View Transaction For  ${OutstandingTransaction.revenue_name} `">
+      <OutstandingTransactionData :my_modal="this.$bvModal" :OutstandingTransaction="OutstandingTransaction" />
     </b-modal>
   </div>
 </template>
@@ -270,6 +280,7 @@ import VueElementLoading from "vue-element-loading";
 import Spinner from "vue-spinkit";
 import ReeconciliationGraph from "./ReeconciliationGraph";
 import SettlementData from "./SettlementData";
+import OutstandingTransactionData from "./OutstandingTransactionData";
 import Pagination from "@/AppLayouts/Components/Pagination.vue";
 
 
@@ -283,6 +294,7 @@ export default {
     ReeconciliationGraph,
     SettlementData,
     Pagination,
+    OutstandingTransactionData
 
   },
   layout: (h, page) => h(Main, [page]),
@@ -306,7 +318,8 @@ export default {
       settlementChart: {},
       settlementValuesLoader: true,
       duration: "week",
-      setSettlement:"",
+      setSettlement: "",
+      OutstandingTransaction: "",
     };
   },
   methods: {
@@ -318,14 +331,15 @@ export default {
     //   this.filter.from = "";
     //   this.filter.search = "";
     // },
-    setCurrentData(datas){
+    setCurrentData(datas) {
       // console.log(datas);
       this.setSettlement = datas
+      this.OutstandingTransaction = datas
     },
     getNextPage(k) {
       this.fetchSettlementTransactionsData(this.filter, k);
     },
-    closeMe(){
+    closeMe() {
       this.my_modal.hide("settlement-list")
     },
 
