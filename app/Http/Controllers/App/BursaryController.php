@@ -484,6 +484,129 @@ class BursaryController extends Controller
 
         return $class_ledger;
     }
+    public function settlementReconciliationData(Request $request)
+    {
+        $subschid = Cookie::get('current_sub_school');
+        $from_date = $request->input('filters.from');
+        $to_date = $request->input('filters.to');
+        $search = $request->input('filters.search');
+
+        $query = DB::table('bursary_payment_names as bpn')
+            ->join('bursary_schedules as bs', 'bs.bursary_payment_name_id', 'bpn.id')
+            ->join('bursary_payment_transactions as bpt', function ($q) {
+                $q->on('bpt.bursary_schedule_id', 'bs.id')
+                    ->where('bpt.status', 'APPROVED');
+            })
+            ->select(
+                'bpn.id as bursary_payment_id',
+                'bpn.name as revenue_name',
+                'bpn.rev_code as revenue_code',
+                'bpt.trans_date',
+                DB::raw('COUNT(bpt.id) as transaction_count'),
+                DB::raw('SUM(bpt.amount_paid) as expected_amount'),
+                DB::raw('SUM(CASE WHEN bpt.settlement_id IS NOT NULL THEN bpt.amount_paid ELSE 0 END) as settled_amount'),
+                DB::raw('COUNT(IF(bpt.settlement_id IS NULL, 1, NULL)) as outstanding_transactions'),
+                DB::raw('SUM(bpt.amount_paid) - SUM(CASE WHEN bpt.settlement_id IS NOT NULL THEN bpt.amount_paid ELSE 0 END) as outstanding_balance')
+            )
+            ->where(['bs.sub_school_id' => $subschid])
+            ->groupBy('bpn.name')
+            ->orderBy('bpn.rev_code');
+
+        $settlementReconciliationdata = $query->paginate(20);
+
+        return $settlementReconciliationdata;
+
+
+        // dd($settlementReconciliationdata->get()->toArray());
+        // if ($request->has('filters')) {
+        //     if (!is_null($from_date) && !is_null($to_date)) {
+        //         $settlementReconciliationdata->whereBetween('bpt.trans_date', [$from_date, $to_date]);
+        //     }
+
+        //     if (!is_null($search)) {
+        //         $settlementReconciliationdata->where('bpn.name', 'LIKE', "%{$search}%")
+        //             ->orWhere('bpn.rev_code', 'LIKE', "%{$search}%");
+        //     }
+        // }
+        // return $settlementReconciliationdata->paginate(10);
+    }
+
+    public function settlementReconciliationValues(Request $request)
+    { {
+            $settlementValues = BursaryPaymentTransaction::select(
+                DB::raw('SUM(CASE WHEN DATE(trans_date) = CURDATE() THEN amount_paid ELSE 0 END) AS today_total'),
+                DB::raw('SUM(CASE WHEN YEARWEEK(trans_date) = YEARWEEK(NOW()) THEN amount_paid ELSE 0 END) AS this_week_total'),
+                DB::raw('SUM(CASE WHEN YEAR(trans_date) = YEAR(NOW()) AND MONTH(trans_date) = MONTH(NOW()) THEN amount_paid ELSE 0 END) AS this_month_total'),
+                DB::raw('SUM(CASE WHEN YEAR(trans_date) = YEAR(NOW()) THEN amount_paid ELSE 0 END) AS this_year_total')
+            )
+                ->where(['status' => 'APPROVED', 'payment_type' => 'CARD'])
+                ->first();
+
+            return $settlementValues;
+            // dd($settlementValues);
+        }
+    }
+
+    public function settlementReconciliationChartData(Request $request)
+    {
+        $subschid = Cookie::get('current_sub_school');
+        $payment_names = BursaryPaymentName::where('status', 'active')->get()->toArray();
+        $duration_check = '';
+        $outstanding_amount = [];
+        $settled_amount = [];
+        $settlement_revenue_name = [];
+
+        if ($request->duration == 'week') {
+            // Get the start and end dates of the current week
+            $startOfWeek = now()->startOfWeek()->format('Y-m-d');
+            $endOfWeek = now()->endOfWeek()->format('Y-m-d');
+            $duration_check = " AND  bpt.trans_date BETWEEN '$startOfWeek'  AND '$endOfWeek'";
+        }
+
+        if ($request->duration == 'month') {
+            // Get the start and end dates of the current month
+            $startOfMonth = now()->startOfMonth()->format('Y-m-d');
+            $endOfMonth = now()->endOfMonth()->format('Y-m-d');
+            $duration_check = " AND  bpt.trans_date BETWEEN '$startOfMonth'  AND '$endOfMonth'";
+        }
+
+        $settlementReconciliationdata = DB::select("
+            SELECT
+                bpn.id as payment_name_id,
+                bpn.name as payment_name,
+                bpn.rev_code as revenue_code,
+                bpt.trans_date,
+                COUNT(bpt.id) as transaction_count,
+                SUM(bpt.amount_paid) as expected_amount,
+                SUM(CASE WHEN bpt.settlement_id IS NOT NULL THEN bpt.amount_paid ELSE 0 END) as settled_amount,
+                COUNT(IF(bpt.settlement_id IS NULL, 1, NULL)) as outstanding_transactions,
+                SUM(bpt.amount_paid) - SUM(CASE WHEN bpt.settlement_id IS NOT NULL THEN bpt.amount_paid ELSE 0 END) as outstanding_balance
+            FROM
+                bursary_payment_names bpn
+                JOIN bursary_schedules bs ON bs.bursary_payment_name_id = bpn.id
+                JOIN bursary_payment_transactions bpt ON bpt.bursary_schedule_id = bs.id
+            WHERE
+                bpt.status = 'APPROVED'
+                AND bs.sub_school_id = :subschid
+            GROUP BY
+                bpn.name
+            ORDER BY
+                bpn.rev_code
+        ", ['subschid' => $subschid]);
+
+        // return $settlementReconciliationdata;
+
+        foreach ($payment_names as $key => $payment) {
+            $record = array_search($payment['id'], array_column($settlementReconciliationdata, 'payment_name_id'));
+            $settled_amount[$key] = is_int($record) ? intval($settlementReconciliationdata[$record]->settled_amount) : 0;
+            $expected_amount[$key] = is_int($record) ? intval($settlementReconciliationdata[$record]->expected_amount) : 0;
+            $settlement_revenue_name[$key] = $payment['name'];
+        }
+        // dd($settlement_revenue_name[$key]);
+
+        return response()->json(['settlement_names' => $settlement_revenue_name, 'expected_amount' => $expected_amount, 'settled_amount' => $settled_amount]);
+    }
+
     public function fetchAnalytics(Request $request)
     {
         $ses_term = $request->filters['sessionTermID'];

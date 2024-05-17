@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 use Inertia\Inertia;
 
 class LessonNoteController extends Controller
@@ -74,13 +75,35 @@ class LessonNoteController extends Controller
 
     public function Lesson_note_content($scheme_of_work_id)
     {
+
         $user_id = Auth::user()->id;
+        // dd($scheme_of_work_id);
+
+
+        $response = Http::withHeaders([
+            "access-control-allow-credentials" => "false",
+            "access-control-allow-headers" => "status,content-type,server,x-powered-by,access-control-allow-origin,date",
+            "access-control-allow-methods" => "GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE, PATCH",
+            "access-control-allow-origin" => "*",
+            "accept" => 'application/json'
+        ])
+
+            ->post('https://ogsera.ogunstate.gov.ng/api/lms/lesson_note/lesson_content/' . $scheme_of_work_id . "/" . $user_id);
+
+        $api_response = $response->json();
+
+        // dd($api_response['lessonNote']);
+        // return $api_response;
+
 
         return Inertia::render(
             'App/StudentLessonNote/LessonNoteContent',
             [
-                "user_id" => $user_id,
-                "scheme_of_work_id" => $scheme_of_work_id
+                "content" => $api_response['content'],
+                "lessonNote" => $api_response['lessonNote'],
+                "user_id" => $api_response['user_id'],
+                "lesson" => $api_response['lesson'],
+                "scheme_of_work_id" => $api_response['schemeOfWorkId'],
             ]
         );
     }

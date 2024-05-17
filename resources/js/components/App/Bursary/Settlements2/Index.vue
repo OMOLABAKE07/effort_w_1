@@ -1,32 +1,17 @@
 <template>
   <div>
     <div>
-      <page-title
-        :heading="heading"
-        :subheading="subheading"
-        :icon="icon"
-      ></page-title>
+      <page-title :heading="heading" :subheading="subheading" :icon="icon"></page-title>
       <!--  -->
 
       <div class="card-hover-shadow-2x mb-3 card">
         <div class="card-header-tab card-header">
-          <div
-            class="card-header-title font-size-lg text-capitalize font-weight-normal"
-          >
-            <i
-              class="header-icon pe-7s-cash icon-gradient bg-plum-plate mr-2"
-            ></i>
+          <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
+            <i class="header-icon pe-7s-cash icon-gradient bg-plum-plate mr-2"></i>
             Settlement &nbsp;
-            <b-badge variant="info" id="sche" pill
-              ><i class="fa fa-question" aria-hidden="true"></i
-            ></b-badge>
-            <b-popover
-              target="sche"
-              :placement="'right'"
-              title="Payment Schedule"
-              triggers="hover focus"
-              :content="'Allows you to check all settlements made'"
-            >
+            <b-badge variant="info" id="sche" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+            <b-popover target="sche" :placement="'right'" title="Payment Schedule" triggers="hover focus"
+              :content="'Allows you to check all settlements made'">
             </b-popover>
           </div>
           <!-- <div class="btn-actions-pane-right">
@@ -36,40 +21,49 @@
               </button>
             </div> -->
         </div>
-        <VueElementLoading
-          :active="loading"
-          spinner="line-scale"
-          color="var(--primary)"
-        />
+        <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
         <div class="card-body">
           <div class="row mt-3">
             <div class="col-md-9">
               <!-- chart barchart -->
+              <div class="row">
 
-              <div
-                class="col-12 col-md-5 mb-3 btn-actions-pane-right mr-0 pr-0"
-              >
-                <div class="input-group">
-                  <div class="input-group-prepend">
-                    <span class="input-group-text">Duration</span>
+
+                <div class="col-md-2 d-flex flex-column mb-3">
+                  <div style="position: absolute; top: -18px; font-weight: 700">
+                    <i>From:</i>
                   </div>
-                  <select
-                    class="form-control custom-select"
-                    v-model="duration"
-                    @change="fetchSettlementChartData"
-                  >
-                    <option value="week">This Week</option>
-                    <option value="month">This Month</option>
-                  </select>
+                  <input type="date" class="form-control" v-model="filter.from" />
+                </div>
+                <div class="col-md-2 d-flex flex-column mb-3">
+                  <div style="position: absolute; top: -18px; font-weight: 700">
+                    <i>To:</i>
+                  </div>
+                  <input type="date" class="form-control" v-model="filter.to" />
+                </div>
+
+                <div class="col-md-2 col-sm-12 btn-small mb-3 d-flex justify-content-center">
+                  <button class="btn btn-large btn-success" style="font-size: 18px"
+                    @click="searchAnalytics(filter.from, filter.to)">
+                    Fetch
+                  </button>
+                </div>
+                <div class="col-12 col-md-5 mb-3 btn-actions-pane-right mr-3 pr-0">
+                  <div class="input-group">
+                    <div class="input-group-prepend">
+                      <span class="input-group-text">Duration</span>
+                    </div>
+                    <select class="form-control custom-select" v-model="duration" @change="fetchSettlementChartData">
+                      <option value="week">This Week</option>
+                      <option value="month">This Month</option>
+                    </select>
+                  </div>
                 </div>
               </div>
 
+
               <b-card class="main-card shadow-md mb-4">
-                <SettlementRatio
-                  v-if="settlementChart != ''"
-                  :chartData="settlementChart"
-                  :key="settlementChart"
-                />
+                <SettlementRatio v-if="settlementChart != ''" :chartData="settlementChart" :key="settlementChart" />
               </b-card>
             </div>
 
@@ -79,84 +73,56 @@
                   <h4><b>Bank Settlements</b></h4>
                 </div>
 
-                <VueElementLoading
-                  :active="transactionValueLoading"
-                  spinner="line-scale"
-                  color="var(--primary)"
-                />
+                <VueElementLoading :active="transactionValueLoading" spinner="line-scale" color="var(--primary)" />
 
-                <div
-                  class="col-md-12 mb-4 shadow-md p-3"
-                  style="border: 2px solid #d9d9d9; border-radius: 7px"
-                >
+                <div class="col-md-12 mb-4 shadow-md p-3" style="border: 2px solid #d9d9d9; border-radius: 7px">
                   <div style="font-weight: 700; font-size: 12px">
                     <i>Today:</i>
                   </div>
-                  <div
-                    style="font-weight: 700; font-size: 21px"
-                    class="text-success"
-                  >
+                  <div style="font-weight: 700; font-size: 21px" class="text-success">
                     &#8358;
                     {{
-                      Number(settlementValueData.today_total).toLocaleString()
-                    }}
+        Number(settlementValueData.today_total).toLocaleString()
+      }}
                   </div>
                 </div>
-                <div
-                  class="col-md-12 mb-4 shadow-md p-4"
-                  style="border: 2px solid #d9d9d9; border-radius: 7px"
-                >
+                <div class="col-md-12 mb-4 shadow-md p-4" style="border: 2px solid #d9d9d9; border-radius: 7px">
                   <div style="font-weight: 700; font-size: 12px">
                     <i>This Week:</i>
                   </div>
-                  <div
-                    style="font-weight: 700; font-size: 21px"
-                    class="text-success"
-                  >
+                  <div style="font-weight: 700; font-size: 21px" class="text-success">
                     &#8358;
                     {{
-                      Number(
-                        settlementValueData.this_week_total
-                      ).toLocaleString()
-                    }}
+          Number(
+            settlementValueData.this_week_total
+          ).toLocaleString()
+        }}
                   </div>
                 </div>
-                <div
-                  class="col-md-12 mb-4 shadow-md p-4"
-                  style="border: 2px solid #d9d9d9; border-radius: 7px"
-                >
+                <div class="col-md-12 mb-4 shadow-md p-4" style="border: 2px solid #d9d9d9; border-radius: 7px">
                   <div style="font-weight: 700; font-size: 12px">
                     <i>This Month:</i>
                   </div>
-                  <div
-                    style="font-weight: 700; font-size: 21px"
-                    class="text-success"
-                  >
+                  <div style="font-weight: 700; font-size: 21px" class="text-success">
                     &#8358;
                     {{
-                      Number(
-                        settlementValueData.this_month_total
-                      ).toLocaleString()
-                    }}
+          Number(
+            settlementValueData.this_month_total
+          ).toLocaleString()
+        }}
                   </div>
                 </div>
-                <div
-                  class="col-md-12 shadow-md p-4"
-                  style="border: 2px solid #d9d9d9; border-radius: 7px"
-                >
+                <div class="col-md-12 shadow-md p-4" style="border: 2px solid #d9d9d9; border-radius: 7px">
                   <div style="font-weight: 700; font-size: 12px">
                     <i>This Year:</i>
                   </div>
-                  <div
-                    style="font-weight: 700; font-size: 21px"
-                    class="text-success"
-                  >
+                  <div style="font-weight: 700; font-size: 21px" class="text-success">
                     &#8358;
                     {{
-                      Number(
-                        settlementValueData.this_year_total
-                      ).toLocaleString()
-                    }}
+          Number(
+            settlementValueData.this_year_total
+          ).toLocaleString()
+        }}
                   </div>
                 </div>
               </div>
@@ -177,49 +143,27 @@
               <input type="date" class="form-control" v-model="filter.to" />
             </div>
             <div class="col-md-4 d-flex flex-column mb-3">
-              <input
-                type="text"
-                class="form-control"
-                placeholder="Revenue Code"
-                v-model="filter.search"
-              />
+              <input type="text" class="form-control" placeholder="Revenue Code" v-model="filter.search" />
             </div>
 
-            <div
-              v-if="Selectedfilters"
-              class="col-md-2 d-flex flex-column mb-3"
-            >
-              <button
-                class="btn btn-sm btn-danger"
-                style="cursor: pointer"
-                @click="clearAll"
-              >
+            <div v-if="Selectedfilters" class="col-md-2 d-flex flex-column mb-3">
+              <button class="btn btn-sm btn-danger" style="cursor: pointer" @click="clearAll">
                 Clear
               </button>
             </div>
 
-            <div
-              class="col-md-2 col-sm-12 btn-large mb-3 d-flex justify-content-center"
-            >
-              <button
-                class="btn btn-large btn-success"
-                style="font-size: 18px"
-                @click="searchAnalytics(filter.from, filter.to)"
-              >
+            <div class="col-md-2 col-sm-12 btn-large mb-3 d-flex justify-content-center">
+              <button class="btn btn-large btn-success" style="font-size: 18px"
+                @click="searchAnalytics(filter.from, filter.to)">
                 Search
               </button>
             </div>
           </div>
 
           <div class="mt-5 settlement" v-if="settlement_data.data != ''">
-            <table
-              class="table table-sm table-striped table-bordered table-hover table-responsive-sm"
-            >
+            <table class="table table-sm table-striped table-bordered table-hover table-responsive-sm">
               <thead>
-                <tr
-                  class="text-center"
-                  style="color: #000000; font-weight: 600; font-size: 12px"
-                >
+                <tr class="text-center" style="color: #000000; font-weight: 600; font-size: 12px">
                   <th class="px-4"><b>#</b></th>
                   <th class="px-4"><b>Bank</b></th>
                   <th class="px-4"><b>Account Number</b></th>
@@ -231,145 +175,103 @@
                 </tr>
               </thead>
               <tbody>
-                <tr
-                  class="text-center"
-                  v-for="(set, i) in settlement_data.data"
-                  :key="i"
-                >
-                  <td
-                    style="
+                <tr class="text-center" v-for="(set, i) in settlement_data.data" :key="i">
+                  <td style="
                       line-height: 20px;
                       color: rgba(0, 0, 0, 0.53);
                       font-weight: 600;
                       font-size: 12px;
-                    "
-                  >
+                    ">
                     {{ i + 1 }}
                   </td>
-                  <td
-                    style="
+                  <td style="
                       line-height: 20px;
                       color: rgba(0, 0, 0, 0.53);
                       font-weight: 600;
                       font-size: 12px;
-                    "
-                  >
+                    ">
                     {{ set.bank_name }}
                   </td>
 
-                  <td
-                    style="
+                  <td style="
                       line-height: 20px;
                       color: rgba(0, 0, 0, 0.53);
                       font-weight: 600;
                       font-size: 12px;
-                    "
-                  >
+                    ">
                     {{ set.account_number }}
                   </td>
 
-                  <td
-                    style="
+                  <td style="
                       line-height: 20px;
                       color: rgba(0, 0, 0, 0.53);
                       font-weight: 600;
                       font-size: 12px;
-                    "
-                  >
+                    ">
                     <div>
-                      <a
-                        type="button"
-                        tabindex="0"
-                        class="dropdown-item"
-                        @click="
-                          setCurrentRevenue(set);
-                          $bvModal.show('view-revenue');
-                        "
-                      >
+                      <a type="button" tabindex="0" class="dropdown-item" @click="
+        setCurrentRevenue(set);
+      $bvModal.show('view-revenue');
+      ">
                         <!-- .split(', ')[1] -->
                         {{ set.revenue_count }}
                       </a>
                     </div>
                   </td>
 
-                  <td
-                    style="
+                  <td style="
                       line-height: 20px;
                       color: rgba(0, 0, 0, 0.53);
                       font-weight: 600;
                       font-size: 12px;
-                    "
-                  >
+                    ">
                     <div>
-                      <a
-                        type="button"
-                        tabindex="0"
-                        @click="
-                          setCurrent(set);
-                          $bvModal.show('view-settlement');
-                        "
-                      >
+                      <a type="button" tabindex="0" @click="
+        setCurrent(set);
+      $bvModal.show('view-settlement');
+      ">
                         {{ set.transactions.length }}
                       </a>
                     </div>
                   </td>
 
-                  <td
-                    style="
+                  <td style="
                       line-height: 20px;
                       color: rgba(0, 0, 0, 0.53);
                       font-weight: 600;
                       font-size: 12px;
-                    "
-                  >
+                    ">
                     <div>{{ Number(set.amount).toLocaleString() }}</div>
                   </td>
 
-                  <td
-                    style="
+                  <td style="
                       line-height: 20px;
                       color: rgba(0, 0, 0, 0.53);
                       font-weight: 600;
                       font-size: 12px;
-                    "
-                  >
+                    ">
                     <div>
                       {{ set.date_paid | moment("DD-MM-YYYY, hh:mm a") }}
                     </div>
                   </td>
 
-                  <td
-                    style="
+                  <td style="
                       line-height: 20px;
                       color: rgba(0, 0, 0, 0.53);
                       font-weight: 600;
                       font-size: 12px;
-                    "
-                  >
-                    <div
-                      class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                    >
-                      <b-dropdown
-                        toggle-class="btn-icon btn-icon-only"
-                        variant="link"
-                        right
-                      >
+                    ">
+                    <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
+                      <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
                         <span slot="button-content">
                           <font-awesome-icon icon="th" />
                         </span>
-                        <inertia-link
-                          type="button"
-                          tabindex="0"
-                          class="dropdown-item"
-                          @click="
-                            setCurrent(set);
-                            $bvModal.show('view-settlement');
-                          "
-                        >
+                        <inertia-link type="button" tabindex="0" class="dropdown-item" @click="
+        setCurrent(set);
+      $bvModal.show('view-settlement');
+      ">
                           <!-- .split(', ')[1] -->
-                          <i
-                            class="pe-7s-right-arrow icon-gradient bg-focus mr-2"
-                          ></i>
+                          <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
                           View Transactions
                         </inertia-link>
                       </b-dropdown>
@@ -379,10 +281,7 @@
               </tbody>
             </table>
             <div class="card-footer">
-              <pagination
-                :links="settlement_data.links"
-                v-on:fetchDataFrom="getNextPage($event)"
-              ></pagination>
+              <pagination :links="settlement_data.links" v-on:fetchDataFrom="getNextPage($event)"></pagination>
             </div>
           </div>
           <div v-else class="alert alert-info text-center">
@@ -392,29 +291,15 @@
       </div>
     </div>
     <!-- settlement_transaction modal -->
-    <b-modal
-      id="view-settlement"
-      size="xl"
-      hide-footer
-      :title="`View Transactions for ${currentSettlement.bank_name} - ${currentSettlement.account_number}`"
-    >
-      <viewSettlement
-        :my_modal="this.$bvModal"
-        :settlement="currentSettlement"
-      />
+    <b-modal id="view-settlement" size="xl" hide-footer
+      :title="`View Transactions for ${currentSettlement.bank_name} - ${currentSettlement.account_number}`">
+      <viewSettlement :my_modal="this.$bvModal" :settlement="currentSettlement" />
     </b-modal>
 
     <!-- settlement_revenue modal -->
-    <b-modal
-      id="view-revenue"
-      size="xl"
-      hide-footer
-      :title="`View Revenue for ${currentRevenue.bank_name} - ${currentRevenue.account_number}`"
-    >
-      <viewSettlementRevenue
-        :my_modal="this.$bvModal"
-        :settlement="currentRevenue"
-      />
+    <b-modal id="view-revenue" size="xl" hide-footer
+      :title="`View Revenue for ${currentRevenue.bank_name} - ${currentRevenue.account_number}`">
+      <viewSettlementRevenue :my_modal="this.$bvModal" :settlement="currentRevenue" />
     </b-modal>
   </div>
 </template>
@@ -519,7 +404,7 @@ export default {
         .then((res) => {
           this.settlementValueData = res.data;
         })
-        .catch((err) => {})
+        .catch((err) => { })
         .finally(() => {
           this.transactionValueLoading = false;
         });

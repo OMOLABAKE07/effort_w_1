@@ -1,7 +1,7 @@
 <template>
   <div>
     <div>
-      <page-title :heading="heading" :subheading="subheading" :icon="icon"></page-title>
+      <page-title :heading="heading" :icon="icon"></page-title>
 
       <div class="card-hover-shadow-2x mb-3 card">
         <div class="card-header-tab card-header">
@@ -18,23 +18,50 @@
         <div class="card-body">
           <div class="row mt-3">
             <div class="col-md-9 mb-4">
-              <div class="col-12 col-md-5 mb-3 btn-actions-pane-right mr-0 pr-0">
-                <div class="input-group">
-                  <div class="input-group-prepend">
-                    <span class="input-group-text">Duration</span>
+              <div class="row">
+
+                <div class="col-md-2 d-flex flex-column mb-3">
+                  <div style="position: absolute; top: -18px; font-weight: 700">
+                    <i>From:</i>
                   </div>
-                  <select class="form-control custom-select">
-                    <option value="">This Week</option>
-                    <option value="">This Month</option>
-                  </select>
+                  <input type="date" class="form-control" v-model="filter.from" />
+                </div>
+                <div class="col-md-2 d-flex flex-column mb-3">
+                  <div style="position: absolute; top: -18px; font-weight: 700">
+                    <i>To:</i>
+                  </div>
+                  <input type="date" class="form-control" v-model="filter.to" />
+                </div>
+
+                <div class="col-md-2 col-sm-12 btn-small mb-3 d-flex justify-content-center">
+                  <button class="btn btn-large btn-success" style="font-size: 18px"
+                    @click="searchAnalytics(filter.from, filter.to)">
+                    Fetch
+                  </button>
+                </div>
+
+                <div class="col-12 col-md-5 mb-3 btn-actions-pane-right mr-3 pr-0">
+                  <div class="input-group">
+                    <div class="input-group-prepend">
+                      <span class="input-group-text">Duration</span>
+                    </div>
+                    <select class="form-control custom-select" v-model="duration"
+                      @change="settlementReconciliationChart">
+                      <option value="">This Week</option>
+                      <option value="">This Month</option>
+                    </select>
+                  </div>
                 </div>
               </div>
-              <b-card title="Revenue Amount" class="main-card shadow-md mb-4">
-                <ReeconciliationGraph />
+
+              <b-card title="Settlement Reconciliation" class="main-card shadow-md mb-4">
+                <ReeconciliationGraph v-if="settlementChart != ''" :chartData="settlementChart"
+                  :key="settlementChart" />
               </b-card>
             </div>
 
             <div class="col-md-3">
+              <VueElementLoading :active="settlementValuesLoader" spinner="line-scale" color="var(--primary)" />
               <div class="row text-center pl-5 pr-5">
                 <div class="col-md-12 mb-3" style="font-weight: 800">
                   <span style="font-size: 15px">Settlement</span>
@@ -47,7 +74,10 @@
                     <i>Today:</i>
                   </div>
                   <div style="font-weight: 700; font-size: 21px" class="text-success">
-                    # 600, 000
+                    &#8358;
+                    {{
+        Number(settlementValues.today_total).toLocaleString()
+      }}
                   </div>
                 </div>
                 <div class="col-md-12 shadom-md mb-4 p-4" style="border: 2px solid #d9d9d9; border-radius: 7px">
@@ -55,7 +85,10 @@
                     <i>This Week:</i>
                   </div>
                   <div style="font-weight: 700; font-size: 21px" class="text-success">
-                    # 600, 000
+                    &#8358;
+                    {{
+          Number(settlementValues.this_week_total).toLocaleString()
+        }}
                   </div>
                 </div>
                 <div class="col-md-12 mb-4 shadom-md p-4" style="border: 2px solid #d9d9d9; border-radius: 7px">
@@ -63,7 +96,10 @@
                     <i>This Month:</i>
                   </div>
                   <div style="font-weight: 700; font-size: 21px" class="text-success">
-                    # 600, 000
+                    &#8358;
+                    {{
+          Number(settlementValues.this_month_total).toLocaleString()
+        }}
                   </div>
                 </div>
                 <div class="col-md-12 p-4 shadom-md" style="border: 2px solid #d9d9d9; border-radius: 7px">
@@ -71,7 +107,10 @@
                     <i>This Year:</i>
                   </div>
                   <div style="font-weight: 700; font-size: 21px" class="text-success">
-                    # 600, 000
+                    &#8358;
+                    {{
+          Number(settlementValues.this_year_total).toLocaleString()
+        }}
                   </div>
                 </div>
               </div>
@@ -83,30 +122,31 @@
               <div style="position: absolute; top: -18px; font-weight: 700">
                 <i>From:</i>
               </div>
-              <input type="date" class="form-control" />
+              <input type="date" class="form-control" v-model="filter.from" />
             </div>
             <div class="col-md-3 d-flex flex-column mb-3">
               <div style="position: absolute; top: -18px; font-weight: 700">
                 <i>To:</i>
               </div>
-              <input type="date" class="form-control" />
+              <input type="date" class="form-control" v-model="filter.to" />
             </div>
             <div class="col-md-4 d-flex flex-column mb-3">
               <!-- <div style="position:absolute; top:-18px; font-weight: 700;"></div> -->
-              <input type="text" class="form-control" placeholder="Revenue code" />
+              <input type="text" class="form-control" placeholder="Revenue code" v-model="filter.search" />
             </div>
 
             <!-- <div class="col-md-2">
   <input type="text" class="form-control" placeholder="Name or ID">
 </div> -->
             <div class="col-md-2 col-sm-12 btn-large mb-3 d-flex justify-content-center">
-              <button class="btn btn-large btn-success" style="font-size: 18px">
+              <button class="btn btn-large btn-success" style="font-size: 18px"
+                @click="searchAnalytics(filter.from, filter.to)">
                 Search
               </button>
             </div>
           </div>
 
-          <div class="mt-5">
+          <div class="mt-5" v-if="settlementData.data != ''">
             <table class="table table-sm table-striped table-bordered table-hover table-responsive-sm">
               <thead>
                 <tr class="text-center" style="color: #000000; font-weight: 600; font-size: 12px">
@@ -114,21 +154,21 @@
                   <th class="px-4">Revenue Code</th>
                   <th class="px-4">Revenue Name</th>
                   <th class="px-4">No of Transactions</th>
-                  <th class="px-4">Expected Amount</th>
-                  <th class="px-4">Settled Amount</th>
-                  <th class="px-4">Outstanding Balance</th>
+                  <th class="px-4">Expected Amount(₦)</th>
+                  <th class="px-4">Settled Amount(₦)</th>
+                  <th class="px-4">Outstanding Balance(₦)</th>
                   <th class="px-4">Outstanding Transactions</th>
                 </tr>
               </thead>
               <tbody>
-                <tr class="text-center">
+                <tr class="text-center" v-for="(data, index) in settlementData.data" :key="index">
                   <td class="" style="
                       color: #000000;
                       font-weight: 600;
                       font-size: 12px;
                       vertical-align: middle;
                     ">
-                    1
+                    {{ index + 1 }}
                   </td>
                   <td class="" style="
                       color: #000000;
@@ -136,23 +176,33 @@
                       font-size: 12px;
                       vertical-align: middle;
                     ">
-                    5er6r79rww6
+                    {{ data.revenue_code }}
                   </td>
                   <td style="
                       line-height: 20px;
                       color: rgba(0, 0, 0, 0.53);
                       font-weight: 600;
                       font-size: 12px;
+                      
                     ">
-                    <div>School Fee</div>
+                    <div>
+                      {{ data.revenue_name }}
+
+                    </div>
                   </td>
                   <td style="
                       color: rgba(0, 0, 0, 0.53);
                       font-weight: 600;
                       font-size: 12px;
                       vertical-align: middle;
+                      cursor: pointer;
                     ">
-                    <div>5</div>
+                    <div>
+                      <a class="text-success" type="button"
+                        @click="setCurrentData(data); $bvModal.show('settlement-list')">
+                        {{ data.transaction_count }}
+                      </a>
+                    </div>
                   </td>
 
                   <td style="
@@ -161,7 +211,9 @@
                       font-size: 12px;
                       vertical-align: middle;
                     ">
-                    <div>500,000</div>
+                    <div>
+                      {{ Number(data.expected_amount).toLocaleString() }}
+                    </div>
                   </td>
                   <td style="
                       color: rgba(0, 0, 0, 0.53);
@@ -169,50 +221,10 @@
                       font-size: 12px;
                       vertical-align: middle;
                     ">
-                    <div>350,000</div>
-                  </td>
-                  <td style="
-                      color: rgba(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    <div>150,000</div>
-                  </td>
-                  <td style="
-                      color: rgba(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    <div>3</div>
-                  </td>
-                </tr>
 
-                <tr class="text-center">
-                  <td class="" style="
-                      color: #000000;
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    2
-                  </td>
-                  <td class="" style="
-                      color: #000000;
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    99po5qecq66
-                  </td>
-                  <td style="
-                      line-height: 20px;
-                      color: rgba(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                    ">
-                    <div>PTA Fee</div>
+                    <div>
+                      {{ Number(data.settled_amount).toLocaleString() }}
+                    </div>
                   </td>
                   <td style="
                       color: rgba(0, 0, 0, 0.53);
@@ -220,16 +232,10 @@
                       font-size: 12px;
                       vertical-align: middle;
                     ">
-                    <div>3</div>
-                  </td>
 
-                  <td style="
-                      color: RGBA(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    <div>400,000</div>
+                    <div>
+                      {{ Number(data.outstanding_balance).toLocaleString() }}
+                    </div>
                   </td>
                   <td style="
                       color: rgba(0, 0, 0, 0.53);
@@ -237,166 +243,33 @@
                       font-size: 12px;
                       vertical-align: middle;
                     ">
-                    <div>370,000</div>
-                  </td>
-                  <td style="
-                      color: rgba(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    <div>30,000</div>
-                  </td>
-                  <td style="
-                      color: rgba(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    <div>1</div>
-                  </td>
-                </tr>
+                    <div>
+                      <a class="text-success" type="button"
+                        @click="setCurrentData(data); $bvModal.show('outstanding-transaction-list')">
+                        {{ data.outstanding_transactions }}
+                      </a>
+                    </div>
 
-
-                <tr class="text-center">
-                  <td class="" style="
-                      color: #000000;
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    3
-                  </td>
-                  <td class="" style="
-                      color: #000000;
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    2qee6456rv7
-                  </td>
-                  <td style="
-                      line-height: 20px;
-                      color: rgba(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                    ">
-                    <div>Admission Fee</div>
-                  </td>
-                  <td style="
-                      color: rgba(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    <div>2</div>
-                  </td>
-
-                  <td style="
-                      color: RGBA(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    <div>20,000</div>
-                  </td>
-                  <td style="
-                      color: rgba(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    <div>18,000</div>
-                  </td>
-                  <td style="
-                      color: rgba(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    <div>2,000</div>
-                  </td>
-                  <td style="
-                      color: rgba(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    <div>3</div>
-                  </td>
-                </tr>
-                <tr class="text-center">
-                  <td class="" style="
-                      color: #000000;
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">4
-                  </td>
-                  <td class="" style="
-                      color: #000000;
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    3edw345ef6w7
-                  </td>
-                  <td style="
-                      line-height: 20px;
-                      color: rgba(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                    ">
-                    <div>Uniform</div>
-                  </td>
-                  <td style="
-                      color: rgba(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    <div>2</div>
-                  </td>
-
-                  <td style="
-                      color: RGBA(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    <div>22,000</div>
-                  </td>
-                  <td style="
-                      color: rgba(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    <div>14,000</div>
-                  </td>
-                  <td style="
-                      color: rgba(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    <div>2,000</div>
-                  </td>
-                  <td style="
-                      color: rgba(0, 0, 0, 0.53);
-                      font-weight: 600;
-                      font-size: 12px;
-                      vertical-align: middle;
-                    ">
-                    <div>2</div>
                   </td>
                 </tr>
               </tbody>
             </table>
+            <div v-if="settlementData.data != ''" class="card-footer">
+              <pagination :links="settlementData.links" v-on:fetchDataFrom="getNextPage($event)">
+              </pagination>
+            </div>
           </div>
         </div>
       </div>
     </div>
+    <b-modal size="xl" id="settlement-list" hide-footer :title="`View Transaction For  ${setSettlement.revenue_name} `">
+      <SettlementData :my_modal="this.$bvModal" :setSettlement="setSettlement" />
+    </b-modal>
+
+    <b-modal size="xl" id="outstanding-transaction-list" hide-footer
+      :title="`View Transaction For  ${OutstandingTransaction.revenue_name} `">
+      <OutstandingTransactionData :my_modal="this.$bvModal" :OutstandingTransaction="OutstandingTransaction" />
+    </b-modal>
   </div>
 </template>
 
@@ -406,6 +279,10 @@ import PageTitle from "@/AppLayouts/Components/PageTitle";
 import VueElementLoading from "vue-element-loading";
 import Spinner from "vue-spinkit";
 import ReeconciliationGraph from "./ReeconciliationGraph";
+import SettlementData from "./SettlementData";
+import OutstandingTransactionData from "./OutstandingTransactionData";
+import Pagination from "@/AppLayouts/Components/Pagination.vue";
+
 
 export default {
   name: "Settlements",
@@ -415,6 +292,10 @@ export default {
     VueElementLoading,
     Spinner,
     ReeconciliationGraph,
+    SettlementData,
+    Pagination,
+    OutstandingTransactionData
+
   },
   layout: (h, page) => h(Main, [page]),
   data() {
@@ -426,12 +307,105 @@ export default {
         slidesToShow: 1,
         dots: true,
       },
-      settlement_data: {},
+      filter: {
+        from: "",
+        to: "",
+        search: "",
+        userId: "",
+      },
+      settlementData: {},
+      settlementValues: {},
+      settlementChart: {},
+      settlementValuesLoader: true,
+      duration: "week",
+      setSettlement: "",
+      OutstandingTransaction: "",
     };
   },
-  methods: {},
+  methods: {
+    // clearFrom() {
+    //   this.filter.from = "";
+    // },
+    // clearAll() {
+    //   this.filter.to = "";
+    //   this.filter.from = "";
+    //   this.filter.search = "";
+    // },
+    setCurrentData(datas) {
+      // console.log(datas);
+      this.setSettlement = datas
+      this.OutstandingTransaction = datas
+    },
+    getNextPage(k) {
+      this.fetchSettlementTransactionsData(this.filter, k);
+    },
+    closeMe() {
+      this.my_modal.hide("settlement-list")
+    },
 
-  mounted: function () { },
+    searchAnalytics(from, to) {
+      // console.log(this.filter, 678);
+      if ((from != "" && to == "") || (to != "" && from == "")) {
+        toastr["warning"]("Kindly select the From and To filters", "Warning");
+        return;
+      } else {
+        this.fetchSettlementTransactionsData(this.filter);
+      }
+    },
+
+    fetchSettlementTransactionsData(filters = null, url = false) {
+      this.loading = true;
+      let uri = url ? url : this.$route("bursary.settlement_reconciliation.fetch");
+      axios
+        .post(uri, { filters: filters })
+
+        .then((res) => {
+          this.settlementData = res.data;
+        })
+        .finally(() => (this.loading = false));
+    },
+
+    settlementReconciliationValue() {
+      this.settlementValuesLoader = true;
+      axios
+        .get(
+          this.$route(
+            "bursary.settlement_reconciliation.values"
+          )
+        )
+        .then((res) => {
+          this.settlementValues = res.data;
+        })
+        .catch(err => { })
+        .finally(() => (this.settlementValuesLoader = false));
+    },
+
+
+    settlementReconciliationChart() {
+      this.loading = true;
+      axios
+        .post(
+          this.$route(
+            "bursary.settlement_reconciliation_transactions_chart.fetch"
+          ),
+          { duration: this.duration }
+        )
+        .then((res) => {
+          this.settlementChart = res.data;
+        })
+        .finally(() => (this.loading = false));
+    },
+
+  },
+
+  mounted: function () {
+    this.fetchSettlementTransactionsData();
+    this.settlementReconciliationValue();
+    this.settlementReconciliationChart();
+
+  },
+  created() {
+  },
 };
 </script>
 

@@ -25,6 +25,7 @@
                                 @click="goBack">
                                 <i class="fa fa-arrow-left mr-2"></i> Back
                             </span>
+
                         </div>
                     </div>
 
@@ -143,7 +144,7 @@
                                     </div>
                                     <div class="text-center">
                                         <inertia-link
-                                            :href="'/digital_class/student_lesson_note/lesson_content/' + schemeOfWorkId"
+                                            :href="'/digital_class/student_lesson_note/lesson_note_content/' + schemeOfWorkId"
                                             @click="handleInertiaLink" class="btn btn-success text-white">Let's Get
                                             Started
                                             Now</inertia-link>
@@ -153,6 +154,8 @@
                             </div>
                         </div>
                     </div>
+
+
                 </b-modal>
             </div>
 
@@ -197,7 +200,7 @@ export default {
         termId: Number,
         userId: String,
         classProgId: String,
-        userName:String,
+        userName: String,
         subId: String
         // analytics: Array
     },
@@ -253,17 +256,48 @@ export default {
             this.showModal = false
         },
 
-        fetchSubjectTopic() {
+        // fetchSubjectTopic() {
+        //     this.loading = true;https://ogsera.ogunstate.gov.ng/api/lms/lesson_note/subject_assessment_lesson/
+        //     axios.post(``, {
+        //         termId: String(this.termId),
+        //         userId: this.userId,
+        //         classProgId: this.classProgId,
+        //         userName: this.userName,
+        //         subId: this.subId,
+        //     })
+
+
+        //         .then((response) => {
+        //             this.subjectLesson = response.data;
+        //         })
+        //         .catch((error) => {
+        //             this.loading = false;
+        //             console.error(error);
+        //         })
+        //         .finally(() => (this.loading = false));
+        // },
+
+
+        fetchSubjectTopic(url = false) {
             this.loading = true;
-            axios.post(`https://ogsera.ogunstate.gov.ng/api/lms/lesson_note/subject_assessment_lesson/`, {
-                termId: this.termId,
+
+            console.log(this.classProgId, 333);
+
+            let endpoint = url ? url : "/digital_class/student_lesson_note/api/fetchSubjectTopic";
+
+            axios.post(endpoint, {
+                termId: String(this.termId),
                 userId: this.userId,
                 classProgId: this.classProgId,
+                userName: this.userName,
                 subId: this.subId,
+            }, {
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json",
+                }
             })
-               
-            
-            .then((response) => {
+                .then((response) => {
                     this.subjectLesson = response.data;
                 })
                 .catch((error) => {
@@ -272,8 +306,6 @@ export default {
                 })
                 .finally(() => (this.loading = false));
         },
-
-       
 
 
         toggleLessonNotes(index) {
@@ -305,6 +337,7 @@ export default {
     mounted() {
         this.fetchSubjectTopic()
         this.toggleLessonNotes(0)
+
     },
     created() {
 

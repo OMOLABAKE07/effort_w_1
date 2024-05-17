@@ -1,11 +1,7 @@
 <template>
   <transition name="fade" mode="out-in">
     <div>
-      <page-title
-        :heading="heading"
-        :subheading="subheading"
-        :icon="icon"
-      ></page-title>
+      <page-title :heading="heading" :subheading="subheading" :icon="icon"></page-title>
 
       <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
@@ -23,38 +19,19 @@
 
       <div>
         <div class="pt-4">
-          <tabs
-            :tabs="tabs"
-            :currentTab="currentTab"
-            :wrapper-class="'body-tabs shadow-tabs'"
-            :tab-class="'tab-item'"
-            :tab-active-class="'tab-item-active'"
-            :line-class="'tab-item-line'"
-            @onClick="handleClick"
-          />
+          <tabs :tabs="tabs" :currentTab="currentTab" :wrapper-class="'body-tabs shadow-tabs'" :tab-class="'tab-item'"
+            :tab-active-class="'tab-item-active'" :line-class="'tab-item-line'" @onClick="handleClick" />
         </div>
         <div class="col-md-12" v-if="currentTab === 'tab1'">
           <div class="main-card mb-4 card">
-            <VueElementLoading
-              :active="loading"
-              spinner="line-scale"
-              color="var(--primary)"
-            />
+            <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
             <div class="card-header">
-              <i
-                class="header-icon pe-7s-display1 icon-gradient bg-plum-plate"
-              ></i
-              >Invoice by WhatsApp &nbsp;
-              <b-badge href="#" variant="info" id="classManager" pill
-                ><i class="fa fa-question" aria-hidden="true"></i
-              ></b-badge>
-              <b-popover
-                :target="'classManager'"
-                :placement="'right'"
-                title="Invoice by WhatsApp"
+              <i class="header-icon pe-7s-display1 icon-gradient bg-plum-plate"></i>Invoice by WhatsApp &nbsp;
+              <b-badge href="#" variant="info" id="classManager" pill><i class="fa fa-question"
+                  aria-hidden="true"></i></b-badge>
+              <b-popover :target="'classManager'" :placement="'right'" title="Invoice by WhatsApp"
                 triggers="hover focus"
-                :content="'Here allow you to choose your own preference of result layout by clicking it.'"
-              >
+                :content="'Here allow you to choose your own preference of result layout by clicking it.'">
               </b-popover>
             </div>
             <div class="card-body">
@@ -68,30 +45,16 @@
         </div>
         <div class="col-md-12" v-if="currentTab === 'tab2'">
           <div class="main-card mb-4 card">
-            <VueElementLoading
-              :active="loading"
-              spinner="line-scale"
-              color="var(--primary)"
-            />
+            <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
             <div class="card-header">
-              <i class="header-icon pe-7s-tools icon-gradient bg-plum-plate"></i
-              >Invoice by SMS &nbsp;
-              <b-badge href="#" variant="info" id="classManager" pill
-                ><i class="fa fa-question" aria-hidden="true"></i
-              ></b-badge>
-              <b-popover
-                :target="'classManager'"
-                :placement="'right'"
-                title="Invoice by SMS"
-                triggers="hover focus"
-                :content="'Set the score range with the appropriate grade and remarks.Kindly note that whatever is set here is what will appear on the students result.'"
-              >
+              <i class="header-icon pe-7s-tools icon-gradient bg-plum-plate"></i>Invoice by SMS &nbsp;
+              <b-badge href="#" variant="info" id="classManager" pill><i class="fa fa-question"
+                  aria-hidden="true"></i></b-badge>
+              <b-popover :target="'classManager'" :placement="'right'" title="Invoice by SMS" triggers="hover focus"
+                :content="'Set the score range with the appropriate grade and remarks.Kindly note that whatever is set here is what will appear on the students result.'">
               </b-popover>
               <div class="btn-actions-pane-right actions-icon-btn">
-                <button
-                  class="btn btn-alternate btn-lg mr-2"
-                  @click="$bvModal.show('buy-unit')"
-                >
+                <button class="btn btn-alternate btn-lg mr-2" @click="$bvModal.show('buy-unit')">
                   <i class="fa fa-money mr-2"></i>Buy More Units
                 </button>
                 <!-- <button class="btn btn-alternate btn-lg">
@@ -103,10 +66,7 @@
             <div class="card-body shadow-none">
               <div class="row">
                 <div class="col-md-12">
-                  <InvoiceSms
-                    :unitBought="unitBought"
-                    :getSmsSubscription="getSmsSubscription"
-                  />
+                  <InvoiceSms :unitBought="unitBought" :getSmsSubscription="getSmsSubscription" />
                 </div>
               </div>
             </div>
@@ -115,24 +75,13 @@
 
         <div class="col-md-12" v-if="currentTab === 'tab3'">
           <div class="main-card mb-4 card">
-            <VueElementLoading
-              :active="loading"
-              spinner="line-scale"
-              color="var(--primary)"
-            />
+            <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
             <div class="card-header">
-              <i class="header-icon pe-7s-check icon-gradient bg-plum-plate"></i
-              >Invoice by Mail &nbsp;
-              <b-badge href="#" variant="info" id="classManager" pill
-                ><i class="fa fa-question" aria-hidden="true"></i
-              ></b-badge>
-              <b-popover
-                :target="'classManager'"
-                :placement="'right'"
-                title="Invoice by Mail"
-                triggers="hover focus"
-                :content="'Here allow you to set standard for Exam & CA score by clicking on the action button and follow the procedure appropriately.'"
-              >
+              <i class="header-icon pe-7s-check icon-gradient bg-plum-plate"></i>Invoice by Mail &nbsp;
+              <b-badge href="#" variant="info" id="classManager" pill><i class="fa fa-question"
+                  aria-hidden="true"></i></b-badge>
+              <b-popover :target="'classManager'" :placement="'right'" title="Invoice by Mail" triggers="hover focus"
+                :content="'Here allow you to set standard for Exam & CA score by clicking on the action button and follow the procedure appropriately.'">
               </b-popover>
             </div>
             <div class="card-body">
@@ -178,7 +127,7 @@ import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 library.add(faTrashAlt, faCheck, faAngleDown, faAngleUp, faTh, faCalendarAlt);
 const TABS = [
   {
-    title: '<i class="badge badge-pill badge-primary mr-1">1</i>Invoice by WhatApp  ',
+    title: '<i class="badge badge-pill badge-primary mr-1">1</i>Invoice by WhatsApp  ',
     value: "tab1",
     disabled: false,
   },
@@ -256,12 +205,11 @@ export default {
     },
   },
 
-  created() {},
+  created() { },
   mounted() {
-    
+
     this.getSmsSubscription();
   },
 };
 </script>
-<style scoped>
-</style>
+<style scoped></style>
