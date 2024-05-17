@@ -136,7 +136,11 @@
                       font-size: 12px;
                       vertical-align: middle;
                     ">
-                    5er6r79rww6
+                 <button type="button" class="text-success"
+                      @click="setCurrent(settlement); $bvModal.show('settlement_list');">
+                      {{ Number(settlement.transaction_count).toLocaleString() }}
+                  </button>
+
                   </td>
                   <td style="
                       line-height: 20px;
@@ -397,6 +401,9 @@
         </div>
       </div>
     </div>
+        <b-modal size="xl" id="settlement_list" hide-footer>
+            <settlement :my_modal="this.$bvModal" :Settlement="Settlement" />
+        </b-modal>
   </div>
 </template>
 
@@ -406,21 +413,28 @@ import PageTitle from "@/AppLayouts/Components/PageTitle";
 import VueElementLoading from "vue-element-loading";
 import Spinner from "vue-spinkit";
 import ReeconciliationGraph from "./ReeconciliationGraph";
+import SettlementList from "./settlement";
+import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
+import Pagination from "@/AppLayouts/Components/Pagination.vue";
 
 export default {
-  name: "Settlements",
+  name: "Reeconciliation Graph",
   props: ["data"],
   components: {
     PageTitle,
     VueElementLoading,
     Spinner,
+    Pagination,
     ReeconciliationGraph,
+    "font-awesome-icon": FontAwesomeIcon,
+    settlement: SettlementList,
   },
   layout: (h, page) => h(Main, [page]),
   data() {
     return {
       loading: false,
       heading: "Settlement Reconciliation",
+      subheading: "Manage Online Revenue",
       icon: "vsm-icon pe-7s-cash icon-gradient bg-tempting-azure",
       slickOptions2: {
         slidesToShow: 1,
@@ -429,9 +443,70 @@ export default {
       settlement_data: {},
     };
   },
-  methods: {},
+  methods: {
+        setCurrent(data) {
+            this.settlement = data;
+        },
+        searchAnalytics() {
+            this.fetchSettlementReconciliation(this.filter);
+        },
+        getNextPage(k) {
+            this.fetchSettlementReconciliation(this.filter, k);
+        },
+        fetchSettlementReconciliation(filters = null, url = false) {
+            this.loading = true;
+            let uri = url ? url : this.$route("bursary.settlement.settlement-amount");
+            axios
+                .post(uri, { filters: filters })
+                .then((res) => {
+                    this.Settlement_data = res.data;
+                })
+                .catch((err) => {
+                    // swal("Error", "Unable to fetch Data ", "error");
+                })
+                .finally((er) => {
+                    this.loading = false;
+                });
+        },
+        settlementSummary() {
+            this.settlementDataLoading = true;
+            axios
+                .get(this.$route("bursary.generate.settlement_summary"))
+                .then((res) => {
+                    this.settlement_result = res.data;
+                })
+                .catch((err) => {
+                    // swal("Error", "Unable to fetch Data ", "error");
+                })
+                .finally((er) => {
+                    this.settlementDataLoading = false;
+                });
+        },
 
-  mounted: function () { },
+        fetchSettlementChartData() {
+            this.Loading = true;
+
+            axios
+                .post(this.$route("bursary.generate.settlements.chart_data"), {
+                    duration: this.duration,
+                })
+                .then((res) => {
+                    this.settlementChart = res.data;
+                })
+                .catch((err) => {
+                    // swal("Error", "Unable to fetch Data ", "error");
+                })
+                .finally((er) => {
+                    this.Loading = false;
+                });
+        },
+    },
+
+  mounted: function () {
+        this.fetchSettlementChartData();
+        this.settlementSummary();
+        this.fetchSettlementAmount();
+   },
 };
 </script>
 
