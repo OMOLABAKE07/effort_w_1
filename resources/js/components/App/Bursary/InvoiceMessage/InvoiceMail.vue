@@ -2,10 +2,7 @@
   <div>
     <div class="card-body">
       <div class="mb-3 p-3">
-        <div
-          class="row mb-4"
-          style="border-bottom: 1px solid #dddddd !important"
-        >
+        <div class="row mb-4" style="border-bottom: 1px solid #dddddd !important">
           <div class="col-md-6">
             <div class="card mb-3 widget-content bg-pink" style="height: 80px">
               <div class="widget-content-wrapper">
@@ -33,7 +30,7 @@
                     <strong>Total</strong>
                   </div>
                   <div class="widget-subheading text-dark">
-                 Invoice sent in Active Term
+                    Invoice sent in Active Term
                   </div>
                 </div>
                 <div class="widget-content-right">
@@ -56,16 +53,9 @@
                 <div class="input-group-prepend">
                   <span class="input-group-text">Session-Term</span>
                 </div>
-                <select
-                  class="form-control custom-select"
-                  v-model="filter.sessTermId"
-                >
+                <select class="form-control custom-select" v-model="filter.sessTermId">
                   <option value="">-- Select Term --</option>
-                  <option
-                    v-for="ses_term in sesTermAll"
-                    :key="ses_term.id"
-                    :value="ses_term.id"
-                  >
+                  <option v-for="ses_term in sesTermAll" :key="ses_term.id" :value="ses_term.id">
                     {{
                       ses_term.session.sesname + " - " + ses_term.term.term_name
                     }}
@@ -79,17 +69,9 @@
                 <div class="input-group-prepend">
                   <span class="input-group-text">School Division</span>
                 </div>
-                <select
-                  class="form-control custom-select"
-                  v-model="filter.progId"
-                  @change="getClasses()"
-                >
+                <select class="form-control custom-select" v-model="filter.progId" @change="getClasses()">
                   <option value="">-- Select Division --</option>
-                  <option
-                    v-for="prog in programmes"
-                    :key="prog.id"
-                    :value="prog.id"
-                  >
+                  <option v-for="prog in programmes" :key="prog.id" :value="prog.id">
                     {{ prog.prog_name }}
                   </option>
                 </select>
@@ -99,24 +81,15 @@
             <div class="col-md-4 mb-2">
               <div class="input-group">
                 <div class="input-group-prepend">
-                  <span
-                    class="input-group-text"
-                    v-if="getClassesLoading == true"
-                  >
+                  <span class="input-group-text" v-if="getClassesLoading == true">
                     <i class="fa fa-spinner fa-pulse fa-1x"></i>
                   </span>
                   <span class="input-group-text" v-else>Class</span>
                 </div>
-                <select
-                  class="form-control custom-select"
-                  v-model="filter.classDescId"
-                >
+                <select class="form-control custom-select" v-model="filter.classDescId">
                   <option value="">-- Select Class --</option>
-                  <option
-                    v-for="class_desc in class_descriptions"
-                    :key="class_desc.class_description_id"
-                    :value="class_desc.class_description_id"
-                  >
+                  <option v-for="class_desc in class_descriptions" :key="class_desc.class_description_id"
+                    :value="class_desc.class_description_id">
                     {{ class_desc.className }}
                   </option>
                 </select>
@@ -130,34 +103,18 @@
                 <div class="input-group-prepend">
                   <span class="input-group-text">Student</span>
                 </div>
-                <input
-                  class="form-control"
-                  v-model="filter.search"
-                  type="text"
-                  placeholder="Search By lastName,firstName or User ID"
-                  :disabled="!emailLoad"
-                />
+                <input class="form-control" v-model="filter.search" type="text"
+                  placeholder="Search By lastName,firstName or User ID" :disabled="!emailLoad" />
                 <div class="input-group-append">
-                  <button
-                    type="button"
-                    class="input-group-text"
-                    @click="FetchSmsData()"
-                  >
+                  <button type="button" class="input-group-text" @click="FetchSmsData()">
                     Search
                   </button>
                 </div>
               </div>
             </div>
 
-            <div
-              class="col-md-6 text-center"
-              v-if="filter.classDescId && filter.progId && filter.sessTermId"
-            >
-              <button
-                class="btn btn-success"
-                type="button"
-                @click="fetchMail()"
-              >
+            <div class="col-md-6 text-center" v-if="filter.classDescId && filter.progId && filter.sessTermId">
+              <button class="btn btn-success" type="button" @click="fetchMail()">
                 Fetch Parent Email
               </button>
             </div>
@@ -171,31 +128,16 @@
             <!-- v-if="loader" -->
             <div class="card-body">
               <div class="scroll-area-lg">
-                <button
-                  v-if="checkedData != null && checkedData.length > 0"
-                  type="button"
-                  class="mr-2 btn btn-alternate float-right mb-3"
-                  @click="ResendMail"
-                >
+                <button v-if="checkedData != null && checkedData.length > 0" type="button"
+                  class="mr-2 btn btn-alternate float-right mb-3" @click="ResendMail">
                   Resend Invoice
                 </button>
-                <table
-                  class="table table-striped table-md table-bordered table-hover table-responsive-sm"
-                >
-                  <VueElementLoading
-                    :active="loading"
-                    spinner="line-scale"
-                    color="var(--primary)"
-                  />
+                <table class="table table-striped table-md table-bordered table-hover table-responsive-sm">
+                  <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
                   <thead>
                     <tr class="text-left">
                       <th class="d-flex justify-content-between" v-if="show">
-                        <input
-                          type="checkbox"
-                          v-model="selectAll"
-                          ref="rolesSelected"
-                          @change="calcSelected"
-                        />
+                        <input type="checkbox" v-model="selectAll" ref="rolesSelected" @change="calcSelected" />
                         <span class="ml-1">Resend</span>
                       </th>
                       <th>#</th>
@@ -208,15 +150,8 @@
                   <tbody>
                     <tr v-for="(user, index) in emailData" :key="index">
                       <td v-if="user.res_msg_status == 'sent'">
-                        <input
-                          type="checkbox"
-                          v-model="selected"
-                          :value="user.res_msg_id"
-                          number
-                          :name="'check' + index"
-                          :checked="user.res_msg_id"
-                          @change="calcSelected"
-                        />
+                        <input type="checkbox" v-model="selected" :value="user.res_msg_id" number
+                          :name="'check' + index" :checked="user.res_msg_id" @change="calcSelected" />
                       </td>
                       <td v-if="user.res_msg_status == 'pending' && show"></td>
 
@@ -231,37 +166,26 @@
                         {{ user.res_email }}
                       </td>
                       <td>
-                        <span
-                          class="badge 'text-center'"
-                          :class="{
-                            'badge-warning': user.res_msg_status == 'pending',
-                            'badge-success': user.res_msg_status == 'sent',
-                          }"
-                        >
+                        <span class="badge 'text-center'" :class="{
+                      'badge-warning': user.res_msg_status == 'pending',
+                      'badge-success': user.res_msg_status == 'sent',
+                    }">
                           {{ user.res_msg_status }}
                         </span>
                       </td>
 
                       <td class="text-center" width="50%">
-                        <span
-                          @click="
-                            form.id = user.res_msg_id;
-                            form.email = user.res_email;
-                            $bvModal.show('edit-email');
-                          "
-                          style="cursor: pointer"
-                          class="text-success font-weight-bolder"
-                        >
+                        <span @click="
+                      form.id = user.res_msg_id;
+                    form.email = user.res_email;
+                    $bvModal.show('edit-email');
+                    " style="cursor: pointer" class="text-success font-weight-bolder">
                           Edit
                         </span>
                         <span>|</span>
-                        <span
-                          @click="
-                            delete_email(user.res_msg_id, user.reg_id, index)
-                          "
-                          style="cursor: pointer"
-                          class="text-danger font-weight-bolder"
-                        >
+                        <span @click="
+                      delete_email(user.res_msg_id, user.reg_id, index)
+                      " style="cursor: pointer" class="text-danger font-weight-bolder">
                           Delete
                         </span>
                       </td>
@@ -351,23 +275,18 @@
                 <b><strong>View Here:</strong></b>
               </p>
               <a class="text-success text-decoration-underline">
-                https//ademolabadmus-invoice-jss2.potters-college.net</a
-              >
+                https//ademolabadmus-invoice-jss2.potters-college.net</a>
               <p>
                 <b>
                   You can login to the School portal to download your child
-                  Invoice</b
-                >
+                  Invoice</b>
               </p>
               <p><b>Regards,</b></p>
-              <p><b>Potter's Model College</b></p>
+              <p><b>Demo College</b></p>
             </div>
             <div class="mt-3">
-              <button
-                class="btn btn-success mt-2 float-right"
-                style="background-color: #157324"
-                @click="sendInvoiceByEmail()"
-              >
+              <button class="btn btn-success mt-2 float-right" style="background-color: #157324"
+                @click="sendInvoiceByEmail()">
                 <i class="fa-regular fa-file text-white"></i>
                 <b>Send invoice</b>
               </button>
@@ -388,11 +307,7 @@
       <template v-slot:modal-title> Edit Parent Email </template>
 
       <div class="main-card card">
-        <VueElementLoading
-          :active="loading"
-          spinner="line-scale"
-          color="var(--primary)"
-        />
+        <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
         <form @submit.prevent="editEmail">
           <div class="card-body">
             <div class="row">
@@ -401,21 +316,12 @@
                   <div class="input-group-prepend">
                     <span class="input-group-text">Email address</span>
                   </div>
-                  <input
-                    type="email"
-                    class="form-control"
-                    placeholder="johndoe@gmail.com"
-                    v-model="form.email"
-                    required
-                  />
+                  <input type="email" class="form-control" placeholder="johndoe@gmail.com" v-model="form.email"
+                    required />
                 </div>
                 <!-- <p class="text-danger ml-2">{{validationError('name')}}</p> -->
                 <div class="d-block text-right card-footer">
-                  <button
-                    type="button"
-                    class="mr-2 btn btn-link btn-sm"
-                    @click="closeMe"
-                  >
+                  <button type="button" class="mr-2 btn btn-link btn-sm" @click="closeMe">
                     Cancel
                   </button>
                   <button type="submit" class="btn btn-primary btn-sm">

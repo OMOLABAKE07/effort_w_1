@@ -353,6 +353,10 @@ Route::middleware([
 
                     Route::get('/student_lesson_note/lesson_note', [LessonNoteController::class, 'LessonNote'])->name('student_lesson_note.lesson_note');
                     Route::get('/student_lesson_note/weeks', [LessonNoteController::class, 'fetchWeek'])->name('student_lesson_note.weeks');
+
+                    Route::group(['prefix' => '/api'], function () {
+                        Route::post('/fetchSubjectTopic', [StudentLessonNoteController::class, 'fetchSubjectTopic'])->name('student_lesson_note.fetchSubjectTopic');
+                    });
                 });
 
                 Route::group(['prefix' => '/teacher_lesson_note'], function () {
@@ -1247,9 +1251,16 @@ Route::middleware([
 
 
 
+                    //Routes for online transactions
                     Route::post('/onlineTransactionAnalytics', 'App\BursaryController@onlineTransactionAnalytics')->name('bursary.online_transactions2.analytics.fetch');
                     Route::get('/transactionValues', 'App\BursaryController@onlineTransactionValues')->name('bursary.online_transactions2.transaction_values.fetch');
                     Route::post('/onlinetransactions/chart', 'App\BursaryController@onlineTransactionsChartData')->name('bursary.online_transactions2.transaction_transactions.fetch');
+
+                    //Routes for Settlement Reconcilliation
+                    Route::post('/settlementReconciliation_fetch', 'App\BursaryController@settlementReconciliationData')->name('bursary.settlement_reconciliation.fetch');
+                    Route::get('/settlementReconciliationValues', 'App\BursaryController@settlementReconciliationValues')->name('bursary.settlement_reconciliation.values');
+                    Route::post('/settlementReconciliation/chart', 'App\BursaryController@settlementReconciliationChartData')->name('bursary.settlement_reconciliation_transactions_chart.fetch');
+
                 });
             });
             //bursary module

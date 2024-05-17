@@ -21,6 +21,7 @@ export default {
 
   },
   props: {
+    chartData: Object
 
   },
   data: function () {
@@ -46,11 +47,12 @@ export default {
           colors: ['transparent']
         },
         xaxis: {
-          categories: ['School Fees', 'Acceptance Fee', 'App Fee', 'Transport Fee', 'PTA Fee', 'Hostel Fee', 'Library Fee'],
+          categories: this.chartData.settlement_names,
         },
         yaxis: {
           title: {
-            // text: '$ (thousands)'
+            text: '(Amount) ₦'
+
           }
         },
         fill: {
@@ -60,17 +62,21 @@ export default {
         tooltip: {
           y: {
             formatter: function (val) {
-              return "$ " + val + " thousands"
+              return "&#8358; " + val
             }
           }
-        }
+        },
+
+        colors: ['#1DE673', '#1976D2'],
       },
       series: [{
-        name: '', // the name of what this bar represents
-        data: [44, 55, 57, 56, 61, 58, 63]
+        name: 'Expected Amount(₦)',  // the name of what this bar represents
+        data: this.chartData.expected_amount
+
       }, {
-        name: '',  // the name of what this bar represents
-        data: [35, 41, 36, 26, 45, 48, 52]
+
+        name: 'Settled Amount(₦)', // the name of what this bar represents
+        data: this.chartData.settled_amount
       }],
     }
   },
@@ -80,6 +86,7 @@ export default {
 
   },
   mounted() {
+    // console.log(this.chartData.outstanding_amount, 234);
   }
 }
 </script>

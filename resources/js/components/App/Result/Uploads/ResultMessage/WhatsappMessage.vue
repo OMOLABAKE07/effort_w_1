@@ -3,10 +3,8 @@
     <!-- the first card  -->
     <div class="alert alert-warning" role="alert">
       <span class="badge badge-info"><i class="bi bi-telegram"></i></span>
-      <span class="mr-2"
-        >Here you will be able to send your Student Result via
-        <strong class="text-sm">PARENT WHATSAPP</strong></span
-      >
+      <span class="mr-2">Here you will be able to send your Student Result via
+        <strong class="text-sm">PARENT WHATSAPP</strong></span>
     </div>
 
     <div class="shadow-sm p-2">
@@ -61,19 +59,12 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Session-Term</span>
               </div>
-              <select
-                class="form-control custom-select"
-                v-model="filter.sessTermId"
-              >
+              <select class="form-control custom-select" v-model="filter.sessTermId">
                 <option value="">-- Select Term --</option>
-                <option
-                  v-for="ses_term in sesTermAll"
-                  :key="ses_term.id"
-                  :value="ses_term.id"
-                >
+                <option v-for="ses_term in sesTermAll" :key="ses_term.id" :value="ses_term.id">
                   {{
-                    ses_term.session.sesname + " - " + ses_term.term.term_name
-                  }}
+                      ses_term.session.sesname + " - " + ses_term.term.term_name
+                    }}
                 </option>
               </select>
             </div>
@@ -84,17 +75,9 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Programme</span>
               </div>
-              <select
-                class="form-control custom-select"
-                v-model="filter.progId"
-                @change="getClasses()"
-              >
+              <select class="form-control custom-select" v-model="filter.progId" @change="getClasses()">
                 <option value="">-- Select Programme --</option>
-                <option
-                  v-for="prog in programmes"
-                  :key="prog.id"
-                  :value="prog.id"
-                >
+                <option v-for="prog in programmes" :key="prog.id" :value="prog.id">
                   {{ prog.prog_name }}
                 </option>
               </select>
@@ -109,16 +92,10 @@
                 </span>
                 <span class="input-group-text" v-else>Class</span>
               </div>
-              <select
-                class="form-control custom-select"
-                v-model="filter.classDescId"
-              >
+              <select class="form-control custom-select" v-model="filter.classDescId">
                 <option value="">-- Select Class --</option>
-                <option
-                  v-for="class_desc in class_descriptions"
-                  :key="class_desc.class_description_id"
-                  :value="class_desc.class_description_id"
-                >
+                <option v-for="class_desc in class_descriptions" :key="class_desc.class_description_id"
+                  :value="class_desc.class_description_id">
                   {{ class_desc.className }}
                 </option>
               </select>
@@ -129,33 +106,17 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Student</span>
               </div>
-              <input
-                class="form-control"
-                v-model="filter.search"
-                type="text"
-                placeholder="Search By lastName,firstName or User ID"
-                :disabled="!whatsappLoad"
-              />
+              <input class="form-control" v-model="filter.search" type="text"
+                placeholder="Search By lastName,firstName or User ID" :disabled="!whatsappLoad" />
               <div class="input-group-append">
-                <button
-                  type="button"
-                  class="input-group-text"
-                  @click="fetchData()"
-                >
+                <button type="button" class="input-group-text" @click="fetchData()">
                   Search
                 </button>
               </div>
             </div>
           </div>
-          <div
-            class="col-md-6 ml-auto"
-            v-if="filter.classDescId && filter.progId && filter.sessTermId"
-          >
-            <button
-              class="btn btnFetch text-white float-right"
-              type="button"
-              @click="fetchData()"
-            >
+          <div class="col-md-6 ml-auto" v-if="filter.classDescId && filter.progId && filter.sessTermId">
+            <button class="btn btnFetch text-white float-right" type="button" @click="fetchData()">
               Fetch Parent WhatsApp
             </button>
           </div>
@@ -172,31 +133,17 @@
             <div class="col-md-7">
               <div class="card">
                 <div class="scroll-area-lg" v-if="loader">
-                  <button
-                    v-if="checkedData != null && checkedData.length > 0"
-                    type="button"
-                    class="mr-2 btn btn-alternate float-right mb-3"
-                    @click="ResendResultByWhatsapp"
-                  >
+                  <button v-if="checkedData != null && checkedData.length > 0" type="button"
+                    class="mr-2 btn btn-alternate float-right mb-3" @click="ResendResultByWhatsapp">
                     Resend Result
                   </button>
                   <table
-                    class="table table-striped table-sm table-bordered table-hover table-responsive-sm text-left align-middle"
-                  >
-                    <VueElementLoading
-                      :active="loading"
-                      spinner="line-scale"
-                      color="var(--primary)"
-                    />
+                    class="table table-striped table-sm table-bordered table-hover table-responsive-sm text-left align-middle">
+                    <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
                     <thead>
                       <tr class="text-left">
                         <th class="d-flex justify-content-between" v-if="show">
-                          <input
-                            type="checkbox"
-                            v-model="selectAll"
-                            ref="rolesSelected"
-                            @change="calcSelected"
-                          />
+                          <input type="checkbox" v-model="selectAll" ref="rolesSelected" @change="calcSelected" />
                           <span class="ml-1 mt-3">Resend</span>
                         </th>
                         <th width="5%">#</th>
@@ -207,66 +154,42 @@
                       </tr>
                     </thead>
                     <tbody>
-                      <tr
-                        class="text-left"
-                        v-for="(user, index) in whatsappData"
-                        :key="index"
-                      >
+                      <tr class="text-left" v-for="(user, index) in whatsappData" :key="index">
                         <td v-if="user.res_msg_status == 'sent'">
-                          <input
-                            type="checkbox"
-                            v-model="selected"
-                            :value="user.res_msg_id"
-                            number
-                            :name="'check' + index"
-                            :checked="user.res_msg_id"
-                            @change="calcSelected"
-                          />
+                          <input type="checkbox" v-model="selected" :value="user.res_msg_id" number
+                            :name="'check' + index" :checked="user.res_msg_id" @change="calcSelected" />
                         </td>
-                        <td
-                          v-if="user.res_msg_status == 'pending' && show"
-                        ></td>
+                        <td v-if="user.res_msg_status == 'pending' && show"></td>
 
                         <td>{{ index + 1 }}</td>
                         <td>
                           <span class="font-weight-bold">{{
-                            user.fname + " " + user.lname + " " + user.mname
-                          }}</span>
+                      user.fname + " " + user.lname + " " + user.mname
+                    }}</span>
                           <br />
                           {{ user.user_id }}
                         </td>
                         <td>{{ user.res_whatsapp_phone_number }}</td>
                         <td>
-                          <span
-                            class="badge"
-                            :class="{
-                              'badge-warning': user.res_msg_status == 'pending',
-                              'badge-success': user.res_msg_status == 'sent',
-                            }"
-                          >
+                          <span class="badge" :class="{
+                      'badge-warning': user.res_msg_status == 'pending',
+                      'badge-success': user.res_msg_status == 'sent',
+                    }">
                             {{ user.res_msg_status }}
                           </span>
                         </td>
                         <td class="text-center">
-                          <span
-                            @click="
-                              form.id = user.res_msg_id;
-                              form.phone = user.res_whatsapp_phone_number;
-                              $bvModal.show('edit-phone');
-                            "
-                            style="cursor: pointer"
-                            class="text-success font-weight-bolder"
-                          >
+                          <span @click="
+                      form.id = user.res_msg_id;
+                    form.phone = user.res_whatsapp_phone_number;
+                    $bvModal.show('edit-phone');
+                    " style="cursor: pointer" class="text-success font-weight-bolder">
                             Edit
                           </span>
                           <span>|</span>
-                          <span
-                            @click="
-                              deleteStudent(user.res_msg_id, user.reg_id, index)
-                            "
-                            style="cursor: pointer"
-                            class="text-danger font-weight-bolder"
-                          >
+                          <span @click="
+                      deleteStudent(user.res_msg_id, user.reg_id, index)
+                      " style="cursor: pointer" class="text-danger font-weight-bolder">
                             Delete
                           </span>
                           <!-- <p
@@ -394,12 +317,8 @@
                       </tr>
                     </tbody>
                   </table>
-                  <button
-                    v-if="checkedData != null && checkedData.length > 0"
-                    type="button"
-                    class="mr-2 btn btn-alternate float-right mb-3"
-                    @click="ResendResultByWhatsapp"
-                  >
+                  <button v-if="checkedData != null && checkedData.length > 0" type="button"
+                    class="mr-2 btn btn-alternate float-right mb-3" @click="ResendResultByWhatsapp">
                     Resend Result
                   </button>
                 </div>
@@ -414,32 +333,25 @@
             <div class="col-md-5">
               <div class="card contentPage">
                 <p class="dearParent pb-5">
-                  <span
-                    >Dear Parent
+                  <span>Dear Parent
                     <br />
-                    <b> (Adebayo Seun)</b> Result For First Term 2023/2024
+                    Result For First Term 2023/2024
                     Acadeic Session
                     <br />
                     <b>Download Result Here</b>
                     <br />
-                    <a href="#"
-                      >http//ademolabadmus-Result-jss2-potter-college.net</a
-                    >
+                    <a href="#">http//ademolabadmus-Result-jss2-potter-college.net</a>
                     <br />
                     You can login to the School Portal to download your Child
                     Result
                     <br />
                     Regards
                     <br />
-                    Portal'S Modell College</span
-                  >
+                    Demo College</span>
                 </p>
               </div>
-              <button
-                class="btn btn-success mt-2 float-right"
-                style="background-color: #157324"
-                @click="sendResultByWhatsapp()"
-              >
+              <button class="btn btn-success mt-2 float-right" style="background-color: #157324"
+                @click="sendResultByWhatsapp()">
                 <b>Send Result</b>
               </button>
             </div>
@@ -460,11 +372,7 @@
       <template v-slot:modal-title> Edit Parent Whatsapp Number </template>
 
       <div class="main-card card">
-        <VueElementLoading
-          :active="loading"
-          spinner="line-scale"
-          color="var(--primary)"
-        />
+        <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
         <form @submit.prevent="editpHONE">
           <div class="card-body">
             <div class="row">
@@ -473,25 +381,15 @@
                   <div class="input-group-prepend">
                     <span class="input-group-text">Whatsapp Number</span>
                   </div>
-                  <input
-                    type="text"
-                    class="form-control"
-                    placeholder="08102345678"
-                    v-mask="'###########'"
-                    v-model="form.phone"
-                    required
-                  />
+                  <input type="text" class="form-control" placeholder="08102345678" v-mask="'###########'"
+                    v-model="form.phone" required />
                 </div>
                 <!-- <p class="text-danger ml-2">{{validationError('name')}}</p> -->
               </div>
             </div>
           </div>
           <div class="d-block text-right card-footer">
-            <button
-              type="button"
-              class="mr-2 btn btn-link btn-sm"
-              @click="closeMe"
-            >
+            <button type="button" class="mr-2 btn btn-link btn-sm" @click="closeMe">
               Cancel
             </button>
             <button type="submit" class="btn btn-primary btn-sm">
@@ -501,18 +399,13 @@
         </form>
       </div>
     </b-modal>
-    <b-modal
-      size="md"
-      id="buy-wht-unit"
-      hide-footer
-      :title="'Buy More WhatsApp Units'"
-    >
+    <b-modal size="md" id="buy-wht-unit" hide-footer :title="'Buy More WhatsApp Units'">
       <buy-unit :my_modal="this.$bvModal" />
     </b-modal>
   </div>
 </template>
 
-  <script>
+<script>
 import Main from "@/AppLayouts/Wrappers/baseLayout";
 import PageTitle from "@/AppLayouts/Components/PageTitle";
 import VuePerfectScrollbar from "vue-perfect-scrollbar";
@@ -966,7 +859,7 @@ export default {
 };
 </script>
 
-  <style scoped>
+<style scoped>
 .box {
   padding: 10px;
   text-align: center;
@@ -1009,4 +902,3 @@ th {
   background-color: #157324;
 }
 </style>
-

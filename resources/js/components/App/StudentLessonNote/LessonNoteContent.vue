@@ -11,7 +11,6 @@
                     </div>
                     <div class="">
                         <div style="position: relative;" class="">
-
                             <div class="pl-2"
                                 style="background-color: #0B6914; display: flex; justify-content: space-between; align-items: center;">
                                 <span class="mobile-toggle-button "
@@ -22,11 +21,13 @@
                                         <i class="fa fa-bars" style="font-size: 18px"></i> Lesson Outline
                                     </span>
                                 </span>
-                                <button class="btn btn-actions-pane-right" style="font-size: 15px; color: white;">
-                                    <inertia-link :href="`/digital_class/student_lesson_note/student_assessment/` + this.scheme_of_work_id">
-                                        <span class="btn btn-primary mr-2" style="font-weight: 800;">Take Assessment</span>
+                                <button class="btn btn-actions-pane-right" style="font-size: 15px; color: white;"
+                                    v-if="lessonNote[0].qz_scheme_id != null">
+                                    <inertia-link
+                                        :href="`/digital_class/student_lesson_note/student_assessment/` + this.scheme_of_work_id">
+                                        <span class="btn btn-primary mr-2" style="font-weight: 800;">Take
+                                            Assessment</span>
                                     </inertia-link>
-                                    <!-- <i class="fa fa-question-circle"></i> Ask Question -->
                                 </button>
                             </div>
                             <div class="col-md-5 mobile-overlay p-0 m-0 mobile-dropdown-content">
@@ -37,83 +38,90 @@
                                 </div>
                                 <div class="card">
                                     <div class="p-3 mt-2">
-                                        <div class="mb-4">
-                                            <span class="week-heading" style="font-size: 11px;">
+                                        <div v-for="(week, index) in uniqueWeeks" :key="index" class="mb-4">
+                                            <span class="week-heading" style="font-size: 11px;"
+                                                @click="toggleLessonNotes(index)">
                                                 <img src="/images/Vector_icon.png" class="mr-3 w-5" alt="">
-                                                <span style="font-weight: 400;">Outline</span>
+                                                {{ (week.week_name) }} <span style="font-weight: 400;">Outline</span>
                                                 <div class="float-right mr-2">
 
-                                                    <span class="fa fa-angle-down ml-auto float-right mr-2 mt-1" style="
+                                                    <span class="fa fa-angle-down ml-auto float-right mr-2 mt-1"
+                                                        v-if="activeIndex !== index" style="
                                                             font-weight: 800 !important;
                                                             font-size: 17px;
                                                             "></span>
-                                                    <!-- <span v-else class="fa fa-angle-up ml-auto float-right mr-2 mt-1"
+                                                    <span v-else class="fa fa-angle-up ml-auto float-right mr-2 mt-1"
                                                         style="
                                                             font-weight: 800 !important;
                                                             font-size: 13px;
                                                             ">
-                                                    </span> -->
+                                                    </span>
                                                 </div>
                                             </span>
                                             <transition name="slide-fade">
-                                                <div class="lesson-notes pl-5">
-                                                    <div>
+                                                <div v-if="activeIndex === index" class="lesson-notes pl-5">
+                                                    <div v-for="(topic, topicIndex) in week.subtopics"
+                                                        :key="topicIndex">
                                                         <div class="topic-heading text-sm ml-2">
                                                             <span class="week-heading" style="font-size: 12;">
                                                                 Topic:</span>
                                                             <span class="week-heading text-uppercase"
                                                                 style="font-size: 11;">
-
+                                                                {{ (topic.topic) }}
                                                             </span>
                                                             <ul>
-                                                                <li class="mb-2 px-2" style="border: 1px solid black; cursor: pointer;
+                                                                <li class="mb-2 px-2"
+                                                                    v-for="(sub, subIndex) in topic.subtopics"
+                                                                    :key="subIndex"
+                                                                    :class="{ 'active-lesson': subIndex === activeLessonIndex, 'active-bg-color': sub.scheme_of_work_id === lesson.scheme_of_work_id }"
+                                                                    style="border: 1px solid black; cursor: pointer;
                                                                     padding-top: 10px !important; ">
                                                                     <span class="mb-2" style="
                                                                         font-size: 11px;
                                                                         font-weight: 900;
                                                                         color: #000000;">
-                                                                        Lesson :
+                                                                        Lesson {{ subIndex + 1 }} :
                                                                     </span>
                                                                     <div class="d-flex">
                                                                         <div class="w-70">
-                                                                            <p class="lesson">
+                                                                            <p class="lesson">{{
+                capitalizeFirstLetter(sub.subtopic)
+            }}
                                                                             </p>
                                                                         </div>
 
-                                                                        <div style="margin-top: -10px;">
+                                                                        <div style="margin-top: -10px;"
+                                                                            v-if="sub.scheme_of_work_id === lessonNote[0].scheme_of_work_id">
                                                                             <div class="d-flex">
-                                                                                <button
+                                                                                <button v-if="sub.lesson_id != null"
                                                                                     class="btn btn-alternate text-white p-0 mr-1"
-                                                                                    @click="showLessonModal()"
+                                                                                    @click="showLessonModal(sub.scheme_of_work_id, topicIndex, subIndex)"
                                                                                     style="font-size: 10px; color: black;">
-                                                                                    <!-- <img src="/images/quiz_icon.png" style="width: 13px;" alt=""> -->
                                                                                     <span>View Note
-                                                                                        <!-- <span
-                                                                                    class="badge badge-focus badge-dot badge-dot-lg">
-                                                                                </span> -->
+
                                                                                     </span>
                                                                                 </button>
 
-                                                                                <template>
+                                                                                <template
+                                                                                    v-if="sub.qz_scheme_of_work_id != null">
 
                                                                                     <inertia-link
-                                                                                        :href="`/student_lesson_note/student_assessment/`"
+                                                                                        :href="`/digital_class/student_lesson_note/student_assessment/` + sub.scheme_of_work_id"
                                                                                         style="text-decoration: none;">
                                                                                         <button
                                                                                             class="btn btn-primary form-control p-0"
+                                                                                            @click="$event.stopPropagation()"
                                                                                             style="font-size: 10px; color: black;">
 
                                                                                             <span>Take Quiz
-                                                                                                <!-- <span
-                                                                                            class="badge badge-focus badge-dot badge-dot-lg">
-                                                                                        </span> -->
+
                                                                                             </span>
                                                                                         </button>
                                                                                     </inertia-link>
                                                                                 </template>
                                                                             </div>
                                                                         </div>
-                                                                        <!-- <div style="margin-top: -10px;" v-else>
+                                                                        <div style="margin-top: -10px;" v-else>
                                                                             <div class="d-flex">
                                                                                 <button v-if="sub.lesson_id != null"
                                                                                     class="btn  btn-alternate text-white p-0 mr-1"
@@ -137,116 +145,7 @@
                                                                                     </inertia-link>
                                                                                 </template>
                                                                             </div>
-                                                                        </div> -->
-                                                                    </div>
-                                                                </li>
-                                                            </ul>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </transition>
-
-                                        </div>
-
-                                        <div class="mb-4">
-                                            <span class="week-heading" style="font-size: 11px;">
-                                                <img src="/images/Vector_icon.png" class="mr-3 w-5" alt="">
-                                                <span style="font-weight: 400;">Outline</span>
-                                                <div class="float-right mr-2">
-
-                                                    <span class="fa fa-angle-down ml-auto float-right mr-2 mt-1" style="
-                                                            font-weight: 800 !important;
-                                                            font-size: 17px;
-                                                            "></span>
-                                                    <!-- <span v-else class="fa fa-angle-up ml-auto float-right mr-2 mt-1"
-                                                        style="
-                                                            font-weight: 800 !important;
-                                                            font-size: 13px;
-                                                            ">
-                                                    </span> -->
-                                                </div>
-                                            </span>
-                                            <transition name="slide-fade">
-                                                <div class="lesson-notes pl-5">
-                                                    <div>
-                                                        <div class="topic-heading text-sm ml-2">
-                                                            <span class="week-heading" style="font-size: 12;">
-                                                                Topic:</span>
-                                                            <span class="week-heading text-uppercase"
-                                                                style="font-size: 11;">
-
-                                                            </span>
-                                                            <ul>
-                                                                <li class="mb-2 px-2" style="border: 1px solid black; cursor: pointer;
-                                                                    padding-top: 10px !important; ">
-                                                                    <span class="mb-2" style="
-                                                                        font-size: 11px;
-                                                                        font-weight: 900;
-                                                                        color: #000000;">
-                                                                        Lesson :
-                                                                    </span>
-                                                                    <div class="d-flex">
-                                                                        <div class="w-70">
-                                                                            <p class="lesson">
-                                                                            </p>
                                                                         </div>
-
-                                                                        <div style="margin-top: -10px;">
-                                                                            <div class="d-flex">
-                                                                                <button
-                                                                                    class="btn btn-alternate text-white p-0 mr-1"
-                                                                                    @click="showLessonModal()" style=" font-size: 10px; color:
-                                                                                    black;">
-                                                                                    <!-- <img src="/images/quiz_icon.png" style="width: 13px;" alt=""> -->
-                                                                                    <span>View Note
-                                                                                        <!-- <span
-                                                                                    class="badge badge-focus badge-dot badge-dot-lg">
-                                                                                </span> -->
-                                                                                    </span>
-                                                                                </button>
-
-                                                                                <template>
-
-                                                                                    <inertia-link
-                                                                                        :href="`/student_lesson_note/student_assessment/`"
-                                                                                        style="text-decoration: none;">
-                                                                                        <button
-                                                                                            class="btn btn-primary form-control p-0"
-                                                                                            style="font-size: 10px; color: black;">
-
-                                                                                            <span>Take Quiz
-
-                                                                                            </span>
-                                                                                        </button>
-                                                                                    </inertia-link>
-                                                                                </template>
-                                                                            </div>
-                                                                        </div>
-                                                                        <!-- <div style="margin-top: -10px;" v-else>
-                                                                            <div class="d-flex">
-                                                                                <button v-if="sub.lesson_id != null"
-                                                                                    class="btn  btn-alternate text-white p-0 mr-1"
-                                                                                    @click="showLessonModal(sub.scheme_of_work_id, topicIndex, subIndex)"
-                                                                                    style="font-size: 10px; color: black;">
-                                                                                    <span>View Note</span>
-                                                                                </button>
-
-                                                                                <template
-                                                                                    v-if="sub.qz_scheme_of_work_id != null">
-
-                                                                                    <inertia-link
-                                                                                        :href="`/digital_class/student_lesson_note/student_assessment/` + sub.scheme_of_work_id">
-                                                                                        <button
-                                                                                            class="btn btn-primary form-control p-0"
-                                                                                            @click="$event.stopPropagation()"
-                                                                                            style="font-size: 10px; color: black;">
-
-                                                                                            <span>Take Quiz</span>
-                                                                                        </button>
-                                                                                    </inertia-link>
-                                                                                </template>
-                                                                            </div>
-                                                                        </div> -->
                                                                     </div>
                                                                 </li>
                                                             </ul>
@@ -263,47 +162,18 @@
                         </div>
 
                         <div class="mt-5 main-topic" style="border: 4px solid #CAE0B7; border-top: none;">
-                            <!-- <div class="input-group mb-1" style=" background-color: #CAE0B7;">
-                                <div class="input-group-prepend mr-1" style="border-right: 4px solid white;">
-                                    <span class="btn px-5"
-                                        style=" background-color: #f19638; font-size: 15px; font-weight: 600; color: white;">
-                                        Main Topic
-                                    </span>
-                                </div>
-                                <button class="btn text-center"
-                                    style="font-size: 15px; background-color: #CAE0B7; font-weight: 600; color: black; padding-left: 150px !important;">
-                                    {{ capitalizeFirstLetter(lessonNote[0].topic) }}
-                                </button>
-                            </div>
 
-                            <div class="input-group" style=" background-color: #CAE0B7;">
-                                <div class="input-group-prepend mr-1" style="border-right: 4px solid white;">
-                                    <span class="btn px-5"
-                                        style=" background-color: #f19638; font-size: 15px; font-weight: 600; color: white;">
-                                        Sub -Topic
-                                    </span>
-                                </div>
-                                <button class="btn text-center"
-                                    style="font-size: 15px; background-color: #CAE0B7; font-weight: 600; color: black; padding-left: 150px !important;">
-                                    {{ capitalizeFirstLetter(lessonNote[0].subtopic) }}
-                                </button>
-                            </div> -->
-                            <!-- <div class="" style=" background-color: #9fcd63;">
-                                <div class="text-center p-2"
-                                    style="display: flex; justify-content: center; align-items: center;">
-                                    <h6 style="font-weight: 700;">
-                                        Lesson
-                                    </h6>
-                                </div>
-                            </div> -->
                             <div ref="lessonContent">
-                                <VueDocPreview type="office" />
+                                <VueDocPreview :value="content[0]" type="office" />
 
                             </div>
                             <div class="d-flex justify-content-end">
-                                <button class="btn" style="font-size: 15px; color: white;">
-                                    <inertia-link :href="`/student_lesson_note/student_assessment/`">
-                                        <span class="btn btn-primary mr-2" style="font-weight: 800;">Take Assessment</span>
+                                <button class="btn" style="font-size: 15px; color: white;"
+                                    v-if="lessonNote[0].qz_scheme_id != null">
+                                    <inertia-link
+                                        :href="`/digital_class/student_lesson_note/student_assessment/` + this.scheme_of_work_id">
+                                        <span class="btn btn-primary mr-2" style="font-weight: 800;">Take
+                                            Assessment</span>
                                     </inertia-link>
                                 </button>
                             </div>
@@ -313,17 +183,17 @@
                 <div class="col-md-4">
                     <div class="card mb-3">
                         <div class="p-3 text-center">
-                            <div class="btn btn-success py-2 px-5" style="font-size: 15px; font-weight: 700;">
-                                <!-- <inertia-link href="/digital_class/student_lesson_note/subject_assessment"
-                                    class="text-white" style="font-size: 15px; font-weight: 700; text-decoration: none"> -->
+                            <div class="btn btn-success py-2 px-5" @click="proceedToNextLesson"
+                                style="font-size: 15px; font-weight: 700;">
+
                                 Go to Next Lesson <i class="fa fa-arrow-right mr-2"></i>
-                                <!-- </inertia-link> -->
                             </div>
                         </div>
                     </div>
 
-                    <div class="" style="background-color: white;">
-                        <div class="card mb-3" v-if="this.user_type === 1">
+                    <div class="">
+                        <div class="card mb-3">
+                            <!-- v-if="user_type === 1" -->
                             <div class="card-body">
                                 <div class="row">
                                     <div class="col-md-12 mb-3">
@@ -331,16 +201,18 @@
                                             <div class="input-group-prepend">
                                                 <span class="input-group-text">School LGA</span>
                                             </div>
-                                            <select class="form-control custom-select" v-model="filters.lga">
+                                            <select class="form-control custom-select" v-model="filters.lga"
+                                                @change="getSchool(filters)">
                                                 <option value="">--Choose LGA--</option>
-                                                <option>
+                                                <option v-for="lga in lgas" :value="lga.id" :key="lga.id">{{ lga.lganame
+                                                    }}
                                                 </option>
                                             </select>
                                         </div>
                                     </div>
                                     <div class="col-md-12 mb-2">
-                                        <span>
-                                            <i class=" fa-pulse fa-1x"></i>
+                                        <span v-if="schoolLoading == true">
+                                            <i class="fa fa-spinner fa-pulse fa-1x"></i>
                                         </span>
                                         <span>
                                             <v-select label="school_name" v-model="filters.school_id" :options="schools"
@@ -348,14 +220,14 @@
                                         </span>
                                     </div>
                                     <div class="col-md-4 mb-2 d-flex align-items-center">
-                                        <button class="btn btn-sm btn-alternate btn-block">
+                                        <button class="btn btn-sm btn-alternate btn-block" @click=fetchData>
                                             FETCH
                                         </button>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <Forum></Forum>
+                        <Forum :modelID="lesson.lesson_id" :model="'lessonNote'" :sendChat="false"></Forum>
                     </div>
 
                 </div>
@@ -377,18 +249,19 @@
                                         </div>
                                         <h3
                                             style="font-size: 20px; top: 38px; left: 94px; font-weight: 700; position: absolute;">
-                                            ...</h3>
+                                            {{ userName }} ...</h3>
                                     </div>
                                     <div style="margin-left: 50px;">
                                         <p class="mt-3" style="font-size: 15px; font-weight: 700px;">By the end of this
                                             lesson, You should be able to:</p>
                                         <ul>
-                                            <li> </li>
+                                            <li> {{ selectedLearningObjective }}</li>
                                         </ul>
                                         <p>Let's get started</p>
                                     </div>
                                     <div class="text-center">
-                                        <inertia-link :href="'/student_lesson_note/lesson_content/' + schemeOfWorkId"
+                                        <inertia-link
+                                            :href="'/digital_class/student_lesson_note/lesson_content/' + schemeOfWorkId"
                                             class="btn btn-success text-white">Let's Get Started
                                             Now</inertia-link>
 
@@ -399,12 +272,11 @@
                     </div>
                 </b-modal>
 
-                <!-- // This Modal shows when the students has finished reading the by scrolling down -->
                 <b-modal class="custom-modal" v-model="showModal2" hide-footer :no-close-on-backdrop="true" hide-header
                     :hide-header-close="true">
                     <div class="popup">
                         <div class="card alert show  p-md-4" style="border-top: 1px solid #7db117 !important">
-                            <i class="fa fa-times-circle-o" aria-hidden="true"></i>
+                            <i class="fa fa-times-circle-o" aria-hidden="true" @click="dismiss"></i>
                             <div class="card-body text-center">
                                 <div>
                                     <img class="img-fluid" src="/images/well_done.png" alt="" />
@@ -458,9 +330,8 @@
                     </div>
                 </b-modal>
 
-                <!-- Modal to show Students Lesson analytics question -->
-                <b-modal id="analytics-question" class="custom-modal" v-model="showModal3" hide-footer
-                    :no-close-on-backdrop="true" hide-header :hide-header-close="true">
+                <b-modal v-if="showModalDisplay !== false" id="analytics-question" class="custom-modal"
+                    v-model="showModal3" hide-footer :no-close-on-backdrop="true" hide-header :hide-header-close="true">
                     <div class="popup">
                         <div class="card alert show  pt-md-4 px-md-5" style="border-top: 1px solid #7db117 !important">
                             <div>
@@ -489,7 +360,8 @@
                                 </div>
                             </div>
                             <div class="text-center d-flex justify-content-between">
-                                <button type="submit" class="btn col-md-4 rounded btn-sm btn-primary mt-3">
+                                <button type="submit" class="btn col-md-4 rounded btn-sm btn-primary mt-3"
+                                    @click="saveReadingMode">
                                     Save and Proceed
                                 </button>
 
@@ -556,15 +428,16 @@ library.add(faTrashAlt, faCheck, faAngleDown, faAngleUp, faTh, faCalendarAlt);
 
 export default {
     props: {
-        // content: Array,
-        // lessonNote: Array,
-        // user_id: String,
-        // userName: String,
-        // lesson: Object,
+        content: Array,
+        lessonNote: Array,
+        user_id: String,
+        userName: String,
+        lesson: Object,
+        scheme_of_work_id: String,
         // analytics: Array
 
-        user_id:String,
-        scheme_of_work_id: String
+        // user_id: String,
+        // scheme_of_work_id: String
     },
     components: {
         PageTitle,
@@ -632,9 +505,10 @@ export default {
             // subId: this.$page.props.subject_id,
             schemeOfWorkId: '',
             subIndexs: '',
-            user_type: 2,
+            // user_type: this.$page.props.auth.user.user_type_id,
             showModalDisplay: false,
             // currentLessonIndex: 0,
+
         }
     },
     metaInfo() {
@@ -643,30 +517,150 @@ export default {
         };
     },
     methods: {
-
-        dismiss() {
-            this.showPopup = false;
-            this.showModal = false
+        sendSchemeId() {
+            eventBus.$emit("lesson-emitted", this.lesson.scheme_of_work_id);
         },
 
         closeMe(param) {
             this.$bvModal.hide(param);
         },
 
-        showLessonModal(schemeOfWorkId, topicIndex, subIndex) {
-            // Store the learning_objective of the selected subtopic
+        // lesson_note() {
+        //     axios.post('https://ogsera.ogunstate.gov.ng/api/lms/lesson_note/lesson_content', {
+        //         scheme_of_work_id: this.scheme_of_work_id,
+        //         user_id: this.user_id,
+        //     })
+        //         .then(response => {
+        //             this.lesson = response.data
+        //             this.lessonNote = response.data
+        //             this.content = response.data
+        //         })
+        //         .catch(error => {
+        //             // Handle error if needed
+        //             console.error('Error:', error);
+        //         });
+        // },
 
-            // this.selectedLearningObjective = this.uniqueWeeks[this.activeIndex].subtopics[topicIndex].subtopics[subIndex].learning_objective;
-            // this.subIndexs = subIndex + 1;
-            // Set the scheme_of_work_id to be used in the link
+        proceedToNextLesson() {
+            // Find the index of the current lesson in the subjectLesson array
+            const currentIndex = this.subjectLesson.findIndex(
+                lesson => lesson.scheme_of_work_id === this.lessonNote[0].scheme_of_work_id
+            );
 
-            // this.schemeOfWorkId = schemeOfWorkId;
+            // Check if there is a next lesson
+            if (currentIndex < this.subjectLesson.length - 1) {
+                // Start from the next lesson
+                for (let i = currentIndex + 1; i < this.subjectLesson.length; i++) {
+                    const nextLessonSchemeOfWorkId = this.subjectLesson[i].scheme_of_work_id;
 
+                    // Check if the next lesson's scheme_of_work_id is different from the current one
+                    if (nextLessonSchemeOfWorkId !== this.lessonNote[0].scheme_of_work_id) {
+                        // Concatenate the scheme_of_work_id to the inertia-link
+                        const nextLessonLink = `/digital_class/student_lesson_note/lesson_content/${nextLessonSchemeOfWorkId}`;
 
-            // Show the modal
-            this.showModal = true;
-            this.activeLessonIndex = subIndex;
+                        // Navigate to the next lesson
+                        this.$inertia.visit(nextLessonLink);
+                        return; // Exit the loop once a different lesson is found
+                    }
+                }
+
+                // If you reach here, it means no different lesson was found
+                alert("You have completed all lessons.");
+            } else {
+                // You've reached the last lesson
+                alert("You have completed all lessons.");
+            }
         },
+
+        recordVisit() {
+            axios.post('https://ogsera.ogunstate.gov.ng/api/lms/lesson_note/record-visit', {
+                lesson_note_id: this.lesson.lesson_id,
+                scheme_of_work_id: this.scheme_of_work_id,
+                user_id: this.user_id,
+            })
+                .then(response => {
+                    // Handle success if needed
+                    // console.log(response.data);
+                })
+                .catch(error => {
+                    // Handle error if needed
+                    console.error('Error:', error);
+                });
+        },
+
+        saveReadingMode() {
+            axios.post("https://ogsera.ogunstate.gov.ng/api/lms/lesson_note/save-reading-mode", {
+                lesson_note_id: this.lesson.lesson_id,
+                scheme_of_work_id: this.scheme_of_work_id,
+                user_id: this.user_id,
+                readingMode: this.readingMode,
+            })
+                .then(response => {
+                    this.showModal3 = false;
+                    toastr.success('Saved successfully');
+                    // location.reload(true);
+                })
+                .catch(error => {
+                    // Handle error
+                    // toastr.error('Error saving reading mode', error);
+                    this.showModalDisplay = error.response.data.status
+                    // console.log(this.showModalDisplay);
+                });
+        },
+
+        goBack() {
+            window.history.back();
+        },
+        capitalizeFirstLetter(word) {
+            // return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+            if (word && typeof word === 'string' && word.length > 0) {
+                return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+            }
+            return '';
+        },
+
+        // fetchMoestLgas() {
+        //     axios.get(this.route('api.get_moest_lga'))
+        //         .then(res => {
+        //             this.lgas = res.data;
+        //         })
+        // },
+
+
+        showSchoolInfo(data) {
+            this.sch_n = data.school_id.school_name;
+            this.form.school_id = data.school_id.id;
+        },
+
+        // fetchSubjectTopic(url = false) {
+        //     this.loading = true;
+
+        //     console.log(this.classProgId, 333);
+
+        //     let endpoint = url ? url : "/digital_class/student_lesson_note/api/fetchSubjectTopic";
+
+        //     axios.post(endpoint, {
+        //         termId: String(this.termId),
+        //         userId: this.userId,
+        //         classProgId: this.classProgId,
+        //         userName: this.userName,
+        //         subId: this.subId,
+        //     }, {
+        //         headers: {
+        //             "Content-Type": "application/json",
+        //             "Accept": "application/json",
+        //         }
+        //     })
+        //         .then((response) => {
+        //             this.subjectLesson = response.data;
+        //         })
+        //         .catch((error) => {
+        //             this.loading = false;
+        //             console.error(error);
+        //         })
+        //         .finally(() => (this.loading = false));
+        // },
+
 
         toggleContent() {
             const content = document.querySelector(".mobile-dropdown-content");
@@ -680,9 +674,93 @@ export default {
                 overlay.classList.remove("active-overlay");
             }
         },
+
+        toggleLessonNotes(index) {
+            if (this.activeIndex === index) {
+                this.activeIndex = null;
+            } else {
+                this.activeIndex = index;
+            }
+        },
+        showLessonModal(schemeOfWorkId, topicIndex, subIndex) {
+            // Store the learning_objective of the selected subtopic
+            this.selectedLearningObjective = this.uniqueWeeks[this.activeIndex].subtopics[topicIndex].subtopics[subIndex].learning_objective;
+            this.schemeOfWorkId = schemeOfWorkId;
+
+            // Show the modal
+            this.showModal = true;
+            this.activeLessonIndex = subIndex;
+
+
+        },
+        dismiss() {
+            this.showPopup = false;
+            this.showModal = false
+            this.showModal2 = false
+        },
+
+        handleClick(newTab) {
+
+            var tab = newTab.replace('tab', '')
+            if (tab == '1') {
+                this.currentTab = newTab;
+            }
+            if (tab == '2') {
+                this.currentTab = newTab;
+            }
+
+        },
+        // getSchool(filters = null) {
+        //     this.filters.school_id = {}
+        //     this.schools = []
+        //     this.form.school_id = ''
+        //     let uri = this.route('core.structure.school.get')
+
+        //     if (this.filters.lga) {
+        //         this.schoolLoading = true
+        //         axios
+        //             .post(uri, { filters: filters })
+        //             .then((res) => {
+        //                 this.schools = res.data.data;
+        //             })
+        //             .catch((err) => {
+        //             })
+        //             .finally(() => {
+        //                 this.schoolLoading = false
+        //             })
+        //     }
+        // },
+
+        showSchoolInfo(data) {
+            this.sch_n = data.school_id.school_name;
+            this.form.school_id = data.school_id.id;
+        },
+        fetchData() {
+            eventBus.$emit("fetchMessages", this.form)
+        },
+        // handleScroll() {
+        //     // Get the element that contains the lesson content
+        //     const lessonContent = this.$refs.lessonContent;
+
+        //     // Calculate the scroll position
+        //     const scrollPosition = window.scrollY + window.innerHeight;
+        //     const contentBottom = lessonContent.offsetTop + lessonContent.offsetHeight;
+
+        //     // Check if the user has scrolled to the bottom of the content
+        //     if (scrollPosition >= contentBottom) {
+        //         // Open the modal here
+        //         this.showModal2 = true;
+        //     }
+        // },
     },
     created() {
+        this.sendSchemeId()
+        const schemeOfWorkId = this.lesson.scheme_of_work_id;
+        const lesson_note_Id = this.lesson.lesson_id;
 
+        // Save scheme_of_work_id and lesson_note_ID to local storage
+        localStorage.setItem('scheme_of_work_id', schemeOfWorkId);
+        localStorage.setItem('lesson_note_Id', lesson_note_Id);
     },
     computed: {
 
@@ -752,16 +830,18 @@ export default {
 
         // // Save scheme_of_work_id to local storage
         // localStorage.setItem('scheme_of_work_id', schemeOfWorkId);
+        console.log(this.lessonNote, 12344);
 
         // this.fetchSubjectTopic()
-        // this.fetchSubjectTopic();
-        // this.fetchMoestLgas()
-        // this.toggleLessonNotes(0)
-        // this.recordVisit()
+        this.fetchSubjectTopic();
+        this.fetchMoestLgas()
+        this.toggleLessonNotes(0)
+        this.recordVisit()
+        this.lesson_note()
 
 
         this.showModal3 = true
-
+        this.saveReadingMode()
 
         // // Add a scroll event listener
         // window.addEventListener('scroll', this.handleScroll);

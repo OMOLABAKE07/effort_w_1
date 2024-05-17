@@ -39,9 +39,7 @@
                   </div>
                   <div class="widget-subheading">
                     <h6 class="text-dark">
-                      <strong class="text-dark"
-                        >Invoice sent in active term</strong
-                      >
+                      <strong class="text-dark">Invoice sent in active term</strong>
                     </h6>
                   </div>
                 </div>
@@ -90,19 +88,12 @@
                 <div class="input-group-prepend">
                   <span class="input-group-text">Session-Term</span>
                 </div>
-                <select
-                  class="form-control custom-select"
-                  v-model="filter.sessTermId"
-                >
+                <select class="form-control custom-select" v-model="filter.sessTermId">
                   <option value="">-- Select Term --</option>
-                  <option
-                    v-for="ses_term in sesTermAll"
-                    :key="ses_term.id"
-                    :value="ses_term.id"
-                  >
+                  <option v-for="ses_term in sesTermAll" :key="ses_term.id" :value="ses_term.id">
                     {{
-                      ses_term.session.sesname + " - " + ses_term.term.term_name
-                    }}
+                        ses_term.session.sesname + " - " + ses_term.term.term_name
+                      }}
                   </option>
                 </select>
               </div>
@@ -113,17 +104,9 @@
                 <div class="input-group-prepend">
                   <span class="input-group-text">Programme</span>
                 </div>
-                <select
-                  class="form-control custom-select"
-                  v-model="filter.progId"
-                  @change="getClasses()"
-                >
+                <select class="form-control custom-select" v-model="filter.progId" @change="getClasses()">
                   <option value="">-- Select Programme --</option>
-                  <option
-                    v-for="prog in programmes"
-                    :key="prog.id"
-                    :value="prog.id"
-                  >
+                  <option v-for="prog in programmes" :key="prog.id" :value="prog.id">
                     {{ prog.prog_name }}
                   </option>
                 </select>
@@ -133,24 +116,15 @@
             <div class="col-md-4 mb-2">
               <div class="input-group">
                 <div class="input-group-prepend">
-                  <span
-                    class="input-group-text"
-                    v-if="getClassesLoading == true"
-                  >
+                  <span class="input-group-text" v-if="getClassesLoading == true">
                     <i class="fa fa-spinner fa-pulse fa-1x"></i>
                   </span>
                   <span class="input-group-text" v-else>Class</span>
                 </div>
-                <select
-                  class="form-control custom-select"
-                  v-model="filter.classDescId"
-                >
+                <select class="form-control custom-select" v-model="filter.classDescId">
                   <option value="">-- Select Class --</option>
-                  <option
-                    v-for="class_desc in class_descriptions"
-                    :key="class_desc.class_description_id"
-                    :value="class_desc.class_description_id"
-                  >
+                  <option v-for="class_desc in class_descriptions" :key="class_desc.class_description_id"
+                    :value="class_desc.class_description_id">
                     {{ class_desc.className }}
                   </option>
                 </select>
@@ -164,28 +138,16 @@
                 <div class="input-group-prepend">
                   <span class="input-group-text">Student</span>
                 </div>
-                <input
-                  class="form-control"
-                  v-model="filter.search"
-                  type="text"
-                  placeholder="Search By lastName,firstName or User ID"
-                  :disabled="!smsDataload"
-                />
+                <input class="form-control" v-model="filter.search" type="text"
+                  placeholder="Search By lastName,firstName or User ID" :disabled="!smsDataload" />
                 <div class="input-group-append">
-                  <button
-                    type="button"
-                    class="input-group-text"
-                    @click="FetchSmsData()"
-                  >
+                  <button type="button" class="input-group-text" @click="FetchSmsData()">
                     Search
                   </button>
                 </div>
               </div>
             </div>
-            <div
-              class="col-md-6 text-center"
-              v-if="filter.classDescId && filter.progId && filter.sessTermId"
-            >
+            <div class="col-md-6 text-center" v-if="filter.classDescId && filter.progId && filter.sessTermId">
               <button class="btn btn-success" type="button" @click="populate()">
                 Fetch Parent Number
               </button>
@@ -199,31 +161,16 @@
             <div class="card-hover-shadow mb-3 card" v-if="loader">
               <div class="card-body">
                 <div class="scroll-area-lg">
-                  <button
-                    v-if="checkedData != null && checkedData.length > 0"
-                    type="button"
-                    class="mr-2 btn btn-alternate float-right mt-2"
-                    @click="ResendSms"
-                  >
+                  <button v-if="checkedData != null && checkedData.length > 0" type="button"
+                    class="mr-2 btn btn-alternate float-right mt-2" @click="ResendSms">
                     Resend Invoice
                   </button>
-                  <table
-                    class="table table-striped table-sm table-bordered table-hover table-responsive-sm"
-                  >
-                    <VueElementLoading
-                      :active="loading"
-                      spinner="line-scale"
-                      color="var(--primary)"
-                    />
+                  <table class="table table-striped table-sm table-bordered table-hover table-responsive-sm">
+                    <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
                     <thead>
                       <tr class="text-left">
                         <th class="d-flex justify-content-between" v-if="show">
-                          <input
-                            type="checkbox"
-                            v-model="selectAll"
-                            ref="rolesSelected"
-                            @change="calcSelected"
-                          />
+                          <input type="checkbox" v-model="selectAll" ref="rolesSelected" @change="calcSelected" />
                           <span class="ml-1">Resend</span>
                         </th>
                         <th>#</th>
@@ -236,25 +183,15 @@
                     <tbody>
                       <tr v-for="(user, index) in smsData" :key="index">
                         <td v-if="user.res_msg_status == 'sent'">
-                          <input
-                            type="checkbox"
-                            v-model="selected"
-                            :value="user.res_msg_id"
-                            number
-                            :name="'check' + index"
-                            :checked="user.res_msg_id"
-                            @change="calcSelected"
-                          />
+                          <input type="checkbox" v-model="selected" :value="user.res_msg_id" number
+                            :name="'check' + index" :checked="user.res_msg_id" @change="calcSelected" />
                         </td>
-                        <td
-                          v-if="user.res_msg_status == 'pending' && show"
-                        ></td>
+                        <td v-if="user.res_msg_status == 'pending' && show"></td>
                         <td>{{ index + 1 }}</td>
                         <td>
                           <strong>{{
-                            user.lname + " " + user.fname + " " + user.mname
-                          }}</strong
-                          ><br />
+                        user.lname + " " + user.fname + " " + user.mname
+                      }}</strong><br />
                           <span>
                             {{ user.user_id }}
                           </span>
@@ -263,36 +200,25 @@
                           {{ user.res_msg_phone_number }}
                         </td>
                         <td>
-                          <span
-                            class="badge"
-                            :class="{
-                              'badge-warning': user.res_msg_status == 'pending',
-                              'badge-success': user.res_msg_status == 'sent',
-                            }"
-                          >
+                          <span class="badge" :class="{
+                        'badge-warning': user.res_msg_status == 'pending',
+                        'badge-success': user.res_msg_status == 'sent',
+                      }">
                             {{ user.res_msg_status }}
                           </span>
                         </td>
                         <td class="text-center">
-                          <span
-                            @click="
-                              form.id = user.res_msg_id;
-                              form.phone = user.res_msg_phone_number;
-                              $bvModal.show('edit-phone');
-                            "
-                            style="cursor: pointer"
-                            class="text-success font-weight-bolder"
-                          >
+                          <span @click="
+                        form.id = user.res_msg_id;
+                      form.phone = user.res_msg_phone_number;
+                      $bvModal.show('edit-phone');
+                      " style="cursor: pointer" class="text-success font-weight-bolder">
                             Edit
                           </span>
                           <span>|</span>
-                          <span
-                            @click="
-                              deleteStudent(user.res_msg_id, user.reg_id, index)
-                            "
-                            style="cursor: pointer"
-                            class="text-danger font-weight-bolder"
-                          >
+                          <span @click="
+                        deleteStudent(user.res_msg_id, user.reg_id, index)
+                        " style="cursor: pointer" class="text-danger font-weight-bolder">
                             Delete
                           </span>
                         </td>
@@ -351,12 +277,8 @@
                       </tr>
                     </tbody>
                   </table>
-                  <button
-                    v-if="checkedData != null && checkedData.length > 0"
-                    type="button"
-                    class="mr-2 btn btn-alternate float-right mt-2"
-                    @click="ResendSms"
-                  >
+                  <button v-if="checkedData != null && checkedData.length > 0" type="button"
+                    class="mr-2 btn btn-alternate float-right mt-2" @click="ResendSms">
                     Resend Invoice
                   </button>
                 </div>
@@ -388,23 +310,17 @@
                 <b><strong>View Here:</strong></b>
               </p>
               <a class="text-success text-decoration-underline">
-                https//ademolabadmus-invoice-jss2.potters-college.net</a
-              >
+                https//ademolabadmus-invoice-jss2.potters-college.net</a>
               <p>
                 <b>
                   You can login to the School portal to download your child
-                  Invoice</b
-                >
+                  Invoice</b>
               </p>
               <p><b>Regards,</b></p>
-              <p><b>Potter's Model College</b></p>
+              <p><b>Demo College</b></p>
             </div>
             <div class="mt-3">
-              <button
-                class="btn btn-success mt-2 float-right"
-                style="background-color: #157324"
-                @click="sendSms()"
-              >
+              <button class="btn btn-success mt-2 float-right" style="background-color: #157324" @click="sendSms()">
                 <i class="fa-regular fa-file text-white"></i>
                 <b>Send invoice</b>
               </button>
@@ -426,11 +342,7 @@
       <template v-slot:modal-title> Edit Parent Phone </template>
 
       <div class="main-card card">
-        <VueElementLoading
-          :active="loading"
-          spinner="line-scale"
-          color="var(--primary)"
-        />
+        <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
         <form @submit.prevent="editpHONE">
           <div class="card-body">
             <div class="row">
@@ -439,25 +351,15 @@
                   <div class="input-group-prepend">
                     <span class="input-group-text">Phone</span>
                   </div>
-                  <input
-                    type="text"
-                    class="form-control"
-                    placeholder="08012345678"
-                    v-mask="'###########'"
-                    v-model="form.phone"
-                    required
-                  />
+                  <input type="text" class="form-control" placeholder="08012345678" v-mask="'###########'"
+                    v-model="form.phone" required />
                 </div>
                 <!-- <p class="text-danger ml-2">{{validationError('name')}}</p> -->
               </div>
             </div>
           </div>
           <div class="d-block text-right card-footer">
-            <button
-              type="button"
-              class="mr-2 btn btn-link btn-sm"
-              @click="closeMe"
-            >
+            <button type="button" class="mr-2 btn btn-link btn-sm" @click="closeMe">
               Cancel
             </button>
             <button type="submit" class="btn btn-primary btn-sm">
@@ -944,9 +846,11 @@ export default {
 .brad {
   border-radius: 5px;
 }
+
 .bg-blue {
   background: #cbe8fb;
 }
+
 .card-border {
   border: 2px solid green;
 }
@@ -954,10 +858,12 @@ export default {
 .lightblue {
   background-color: rgb(250, 250, 252);
 }
+
 .remove-space {
   margin: 0px !important;
   padding: 0px !important;
 }
+
 .bg-pink {
   background-color: #fff5f5;
 }
