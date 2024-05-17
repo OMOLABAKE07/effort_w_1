@@ -63,6 +63,7 @@
                     :content="'Kindly, Transfer student from your school to another school with ease'">
                 </b-popover>
 
+
                 <div class="card-body">
                     <div class="row justify-content-center">
                         <div class="col-md-12">
