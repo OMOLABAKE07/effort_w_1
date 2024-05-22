@@ -1228,6 +1228,7 @@ Route::middleware([
                         Route::post('/revenue-amount', 'App\Bursary\BursaryInvoiceController@revenue_amount')->name('bursary.revenue.revenue-amount');
                         Route::get('/revenue_summary', 'App\Bursary\BursaryInvoiceController@revenue_summary')->name('bursary.generate.revenue_summary');
                         Route::post('/chart_data', 'App\Bursary\BursaryInvoiceController@RevenueChartData')->name('bursary.generate.renevue.chart_data');
+                        Route::post('/outstanding_transaction_details', 'App\Bursary\BursaryInvoiceController@outstanding_transaction_details')->name('bursary.revenue.revenue.outstanding_transaction_details');
                     });
 
                     Route::group(['prefix' => '/schedule'], function () {
@@ -1260,7 +1261,6 @@ Route::middleware([
                     Route::post('/settlementReconciliation_fetch', 'App\BursaryController@settlementReconciliationData')->name('bursary.settlement_reconciliation.fetch');
                     Route::get('/settlementReconciliationValues', 'App\BursaryController@settlementReconciliationValues')->name('bursary.settlement_reconciliation.values');
                     Route::post('/settlementReconciliation/chart', 'App\BursaryController@settlementReconciliationChartData')->name('bursary.settlement_reconciliation_transactions_chart.fetch');
-
                 });
             });
             //bursary module
