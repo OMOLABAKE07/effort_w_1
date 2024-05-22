@@ -274,6 +274,7 @@
       <SettlementData :my_modal="this.$bvModal" :setSettlement="setSettlement" />
     </b-modal>
 
+
     <b-modal size="xl" id="outstanding-transaction-list" hide-footer
       :title="`View Transaction For  ${OutstandingTransaction.revenue_name} `">
       <OutstandingTransactionData :my_modal="this.$bvModal" :OutstandingTransaction="OutstandingTransaction" />
