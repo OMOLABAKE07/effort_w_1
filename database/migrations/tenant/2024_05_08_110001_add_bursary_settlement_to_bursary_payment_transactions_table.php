@@ -14,7 +14,7 @@ class AddBursarySettlementToBursaryPaymentTransactionsTable extends Migration
     public function up()
     {
         Schema::table('bursary_payment_transactions', function (Blueprint $table) {
-            $table->string('settlement_id');
+            $table->string('settlement_id')->nullable();
             $table->enum('settlement_status', ['pending', 'approved', 'declined'])->default('pending');
         });
     }
