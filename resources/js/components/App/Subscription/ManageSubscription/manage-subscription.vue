@@ -17,12 +17,12 @@
         <div class="d-flex justify-content-between mx-auto" v-if="!sub_error">
           <div class="mr-5">
             <span style="color:#4367b6"> Wema Account No:</span> <span style="color:#c97947; font-weight: 900;">{{
-              sub_details.account_number }}</span>
+        sub_details.account_number }}</span>
           </div>
           <div>
             <span style="font-weight:900">Amount in Wallet:</span>
             <span class="btn p-0 pr-2 pl-2 rounded-pill text-white" style="background-color:#3d93ce; ">N {{
-              sub_details.balance }}</span>
+        sub_details.balance }}</span>
           </div>
         </div>
         <div class="btn-actions-pane-right text-right justify-content-right text-capitalize actions-icon-btn">
@@ -50,7 +50,8 @@
           <div class="alert alert-info" v-if="subschool.subscription_method != 'plan'">
             <p>
               <b>Note:</b>
-              Your School is on Per User plan and your subscription amount will be calculated by the multiplication of the
+              Your School is on Per User plan and your subscription amount will be calculated by the multiplication of
+              the
               set
               Per Use plan amount (<b>&#8358;{{ subschool.subscription_amount }}</b>) and total number of registered
               Student
@@ -97,38 +98,38 @@
                   <span v-else> {{ (sub.amount - (sub.amount * sub.discount) / 100) | toNumber }}
                   </span>
                   <button v-if="sub.status == 'pending' &&
-                    userHasPermission(
-                      'setup.app.subscription.make-payment'
-                    ) &&
-                    sub.amount -
-                    (sub.amount * sub.discount) / 100 > 0 &&
-                    activeSessId == sub.sessions.id &&
-                    activeTermId == sub.terms.id
-                    " @click="
-    setCurrent(sub);
-  makeSubscriptionPayment();
-  " class="btn px-2 py-0 ml-2 text-white" style="font-size:11px; font-weight: 700; background-color:#3d93ce; ">
+        userHasPermission(
+          'setup.app.subscription.make-payment'
+        ) &&
+        sub.amount -
+        (sub.amount * sub.discount) / 100 > 0 &&
+        activeSessId == sub.sessions.id &&
+        activeTermId == sub.terms.id
+        " @click="
+        setCurrent(sub);
+      makeSubscriptionPayment();
+      " class="btn px-2 py-0 ml-2 text-white" style="font-size:11px; font-weight: 700; background-color:#3d93ce; ">
                     PAY NOW
                   </button>
                   <button v-if="sub.status == 'pending' &&
-                    userHasPermission(
-                      'setup.app.subscription.make-payment'
-                    ) &&
-                    sub.amount -
-                    (sub.amount * sub.discount) / 100 == 0
-                    " @click="
-    setCurrent(sub);
-  process100Discount();
-  " class="btn btn-success px-2 py-0 ml-3 rounded-pill text-white" style="font-size:11px; font-weight: 700;">
+        userHasPermission(
+          'setup.app.subscription.make-payment'
+        ) &&
+        sub.amount -
+        (sub.amount * sub.discount) / 100 == 0
+        " @click="
+        setCurrent(sub);
+      process100Discount();
+      " class="btn btn-success px-2 py-0 ml-3 rounded-pill text-white" style="font-size:11px; font-weight: 700;">
                     Proceed
                   </button>
                 </td>
                 <td>
                   <div class="mb-2 mr-2 badge badge-pill" :class="{
-                    'badge-success': sub.status == 'active',
-                    'badge-warning': sub.status == 'pending',
-                    'badge-danger': sub.status == 'expired',
-                  }">
+        'badge-success': sub.status == 'active',
+        'badge-warning': sub.status == 'pending',
+        'badge-danger': sub.status == 'expired',
+      }">
                     {{ sub.status }}
                   </div>
                 </td>
@@ -139,80 +140,80 @@
                         <font-awesome-icon icon="th" />
                       </span>
                       <div v-if="sub.status == 'pending' && sub.previous_plan_id != '' &&
-                        subschool.subscription_method == 'plan'
-                        ">
+        subschool.subscription_method == 'plan'
+        ">
                         <button type="button" tabindex="0" class="dropdown-item" @click="
-                          revertPlan(sub);
-                        ">
+        revertPlan(sub);
+      ">
                           <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>Revert Plan</span>
                         </button>
                       </div>
                       <div v-if="(sub.status == 'pending' || sub.my_plans.plan_id == 22 || sub.my_plans.plan_id == 29 || sub.my_plans.plan_id == 30) &&
-                        userHasPermission(
-                          'setup.app.subscription.change-plan'
-                        ) &&
-                        subschool.subscription_method == 'plan'
-                        ">
+        userHasPermission(
+          'setup.app.subscription.change-plan'
+        ) &&
+        subschool.subscription_method == 'plan'
+        ">
                         <button type="button" tabindex="0" class="dropdown-item" @click="
-                          setCurrent(sub);
-                        $bvModal.show('change-plan');
-                        ">
+        setCurrent(sub);
+      $bvModal.show('change-plan');
+      ">
                           <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>Change Plan</span>
                         </button>
                       </div>
                       <div v-if="sub.status == 'pending' &&
-                        userHasPermission(
-                          'setup.app.subscription.make-payment'
-                        ) &&
-                        sub.amount -
-                        (sub.amount * sub.discount) / 100 >
-                        0 && activeSessId == sub.sessions.id &&
-                        activeTermId == sub.terms.id
-                        ">
+        userHasPermission(
+          'setup.app.subscription.make-payment'
+        ) &&
+        sub.amount -
+        (sub.amount * sub.discount) / 100 >
+        0 && activeSessId == sub.sessions.id &&
+        activeTermId == sub.terms.id
+        ">
                         <button type="submit" tabindex="0" class="dropdown-item" @click="
-                          setCurrent(sub);
-                        makeSubscriptionPayment();
-                        ">
+        setCurrent(sub);
+      makeSubscriptionPayment();
+      ">
                           <i class="pe-7s-cash icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>Proceed to Payment</span>
                         </button>
                       </div>
                       <div v-if="sub.status == 'pending' &&
-                        userHasPermission(
-                          'setup.app.subscription.make-payment'
-                        ) &&
-                        sub.amount -
-                        (sub.amount * sub.discount) / 100 ==
-                        0
-                        ">
+        userHasPermission(
+          'setup.app.subscription.make-payment'
+        ) &&
+        sub.amount -
+        (sub.amount * sub.discount) / 100 ==
+        0
+        ">
                         <button type="submit" tabindex="0" class="dropdown-item" @click="
-                          setCurrent(sub);
-                        process100Discount();
-                        ">
+        setCurrent(sub);
+      process100Discount();
+      ">
                           <i class="pe-7s-cash icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>Proceed </span>
                         </button>
                       </div>
                       <div v-if="sub.status == 'active' &&
-                        userHasPermission(
-                          'setup.app.subscription_transaction.view'
-                        ) &&
-                        subschool.subscription_method == 'plan'
-                        ">
+        userHasPermission(
+          'setup.app.subscription_transaction.view'
+        ) &&
+        subschool.subscription_method == 'plan'
+        ">
                         <button type="button" tabindex="0" class="dropdown-item" @click="
-                          setCurrent(sub);
-                        $bvModal.show('upgrade-plan');
-                        ">
+        setCurrent(sub);
+      $bvModal.show('upgrade-plan');
+      ">
                           <i class="pe-7s-menu icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>Upgrade Plan</span>
                         </button>
                       </div>
                       <div v-if="userHasPermission(
-                        'setup.app.subscription_transaction.view'
-                      )
-                        ">
+        'setup.app.subscription_transaction.view'
+      )
+        ">
                         <button type="button" tabindex="0" class="dropdown-item"
                           @click="setView(sub, 'subscription-transaction')">
                           <i class="pe-7s-menu icon-gradient bg-happy-itmeo mr-2"></i>
@@ -296,7 +297,7 @@
     <!-- View Invoice -->
     <b-modal id="view-invoice" hide-footer size="xl" :title="'View Invoice'"
       v-if="userHasPermission('setup.app.subscription.change-plan')">
-      <invoice :my_modal="this.$bvModal" :subscription2="current_sub" @planUpgraded="getSubscription" />
+      <invoice :my_modal="this.$bvModal" :subscription="current_sub" @planUpgraded="getSubscription" />
     </b-modal>
     <!-- View Invoice-->
 
@@ -408,7 +409,7 @@ export default {
         .get(uri)
         .then((res) => {
           this.subscriptions = res.data;
-          console.log(this.subscriptions , 333);
+          console.log(this.subscriptions, 333);
           this.sub = this.subscriptions.data;
         })
         .catch((err) => {
@@ -534,28 +535,28 @@ export default {
     },
 
     deleteSubscription(sub) {
-    this.$swal({
-      title: "Are you sure?",
-      text: "Once deleted, you will not be able to recover this plan!",
-      icon: "warning",
-      buttons: true,
-      dangerMode: true,
-    })
-    .then((res) => {
-      if (res) {
-        axios.post(this.$route('app.subscription.delete_subscription', { id: sub}))
-          .then(response => {
-            toastr["success"]("Plan deleted successfully", "Success");
-            this.getSubscription();
-          })
-          .catch(error => {
-            toastr["error"]("Failed to delete plan", "Error");
-          });
-      } else {
-        toastr["info"]("Plan deletion canceled", "Info");
-      }
-    });
-  },
+      this.$swal({
+        title: "Are you sure?",
+        text: "Once deleted, you will not be able to recover this plan!",
+        icon: "warning",
+        buttons: true,
+        dangerMode: true,
+      })
+        .then((res) => {
+          if (res) {
+            axios.post(this.$route('app.subscription.delete_subscription', { id: sub }))
+              .then(response => {
+                toastr["success"]("Plan deleted successfully", "Success");
+                this.getSubscription();
+              })
+              .catch(error => {
+                toastr["error"]("Failed to delete plan", "Error");
+              });
+          } else {
+            toastr["info"]("Plan deletion canceled", "Info");
+          }
+        });
+    },
 
     payWithAutocredit() {
 

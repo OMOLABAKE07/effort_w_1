@@ -1261,6 +1261,7 @@ Route::middleware([
                     Route::post('/settlementReconciliation_fetch', 'App\BursaryController@settlementReconciliationData')->name('bursary.settlement_reconciliation.fetch');
                     Route::get('/settlementReconciliationValues', 'App\BursaryController@settlementReconciliationValues')->name('bursary.settlement_reconciliation.values');
                     Route::post('/settlementReconciliation/chart', 'App\BursaryController@settlementReconciliationChartData')->name('bursary.settlement_reconciliation_transactions_chart.fetch');
+                    Route::post('/get_settlement_reconciliation_data', 'App\BursaryController@get_settlement_reconciliation_data')->name('get_settlement_reconciliation_data');
                 });
             });
             //bursary module

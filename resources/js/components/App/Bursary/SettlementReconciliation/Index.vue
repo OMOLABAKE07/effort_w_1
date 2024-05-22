@@ -35,7 +35,7 @@
 
                 <div class="col-md-2 col-sm-12 btn-small mb-3 d-flex justify-content-center">
                   <button class="btn btn-large btn-success" style="font-size: 18px"
-                    @click="searchAnalytics(filter.from, filter.to)">
+                    @click="settlementReconciliationApiFetch(filter.from, filter.to)">
                     Fetch
                   </button>
                 </div>
@@ -117,32 +117,40 @@
             </div>
           </div>
 
-          <div class="row mt-3">
-            <div class="col-md-3 d-flex flex-column mb-3">
-              <div style="position: absolute; top: -18px; font-weight: 700">
-                <i>From:</i>
-              </div>
-              <input type="date" class="form-control" v-model="filter.from" />
-            </div>
-            <div class="col-md-3 d-flex flex-column mb-3">
-              <div style="position: absolute; top: -18px; font-weight: 700">
-                <i>To:</i>
-              </div>
-              <input type="date" class="form-control" v-model="filter.to" />
-            </div>
-            <div class="col-md-4 d-flex flex-column mb-3">
-              <!-- <div style="position:absolute; top:-18px; font-weight: 700;"></div> -->
-              <input type="text" class="form-control" placeholder="Revenue code" v-model="filter.search" />
-            </div>
+          <div class="row mt-4">
+            <div class="col-md-12">
+              <div class="row mt-3">
+                <div class="col-md-2 d-flex flex-column mb-3">
+                  <div style="position: absolute; top: -18px; font-weight: 700">
+                    <i>From:</i>
+                  </div>
+                  <input type="date" class="form-control" v-model="filter.from" />
+                </div>
+                <div class="col-md-2 d-flex flex-column mb-3">
+                  <div style="position: absolute; top: -18px; font-weight: 700">
+                    <i>To:</i>
+                  </div>
+                  <input type="date" class="form-control" v-model="filter.to" />
+                </div>
+                <div class="col-md-4 d-flex flex-column mb-3">
+                  <input type="text" class="form-control" placeholder="Name or ID" v-model="filter.search" />
+                </div>
+                <div v-if="Selectedfilters" class="col-md-2 d-flex flex-column mb-3">
+                  <button class="btn btn-sm btn-danger" style="cursor: pointer" @click="clearAll">
+                    Clear
+                  </button>
+                </div>
 
-            <!-- <div class="col-md-2">
-  <input type="text" class="form-control" placeholder="Name or ID">
-</div> -->
-            <div class="col-md-2 col-sm-12 btn-large mb-3 d-flex justify-content-center">
-              <button class="btn btn-large btn-success" style="font-size: 18px"
-                @click="searchAnalytics(filter.from, filter.to)">
-                Search
-              </button>
+                <!-- <div class="col-md-2">
+                  <input type="text" class="form-control" placeholder="Name or ID">
+                </div> -->
+                <div class="col-md-2 col-sm-12 btn-large mb-3 justify-content-center">
+                  <button class="btn btn-large btn-success btn-block" @click="searchAnalytics(filter.from, filter.to)"
+                    style="font-size: 18px">
+                    Search
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -282,6 +290,7 @@ import ReeconciliationGraph from "./ReeconciliationGraph";
 import SettlementData from "./SettlementData";
 import OutstandingTransactionData from "./OutstandingTransactionData";
 import Pagination from "@/AppLayouts/Components/Pagination.vue";
+import toastr from "toastr";
 
 
 export default {
@@ -331,6 +340,13 @@ export default {
     //   this.filter.from = "";
     //   this.filter.search = "";
     // },
+
+    clearAll() {
+      this.filter.to = "";
+      this.filter.from = "";
+      this.filter.search = "";
+    },
+
     setCurrentData(datas) {
       // console.log(datas);
       this.setSettlement = datas
@@ -396,6 +412,53 @@ export default {
         .finally(() => (this.loading = false));
     },
 
+    settlementReconciliationApiFetch(filters = null, url = false) {
+      this.loading = true;
+
+      let endpoint = url ? url : "/ogsera/get_inward_transfer_history";
+
+      // axios
+      //     .post("/ogsera/get_inward_transfer_history",
+      //         {
+      //             school_code: this.$page.tenant.school_code,
+      //             filters: this.filters
+      //         }, {
+      //         headers: {
+      //             "Content-Type": "application/json",
+      //             "Accept": "application/json",
+      //         }
+      //     })
+
+      axios.post(endpoint, {
+        school_code: this.$page.tenant.school_code,
+        filters: filters
+      }, {
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+        }
+      })
+        .then((res) => {
+          console.log(this.quickTransfer, 11);
+          this.quickTransfer = res.data.data;
+          this.loading = false;
+        })
+        .catch((err) => {
+          this.loading = false;
+          toastr.error("Unable to Fetch Transfer History");
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+      // }
+    },
+
+  },
+
+  computed: {
+    Selectedfilters() {
+      return this.filter.from || this.filter.to;
+    },
   },
 
   mounted: function () {

@@ -380,8 +380,6 @@ class BursaryInvoiceController extends Controller
         $revenue_amount_array = [];
         $payment_names_array = [];
 
-        dd($payment_names);
-
         if ($request->duration == 'week') {
             // Get the start and end dates of the current week
             $startOfWeek = now()->startOfWeek()->format('Y-m-d');

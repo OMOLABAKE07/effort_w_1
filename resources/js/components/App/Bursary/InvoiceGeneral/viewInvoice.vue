@@ -5,35 +5,24 @@
       <vue-easy-print tableShow ref="easyPrint">
         <!-- creating page for generating invoice 04/15/2024 -->
 
-        <VueElementLoading
-          :active="loading"
-          spinner="line-scale"
-          color="var(--primary)"
-        />
+        <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
         <div class="container-fluid card bodyColor">
           <div class="container">
             <div class="row">
               <div class="col-md-2 col-sm-3 mt-3">
-                <img
-                  :src="student.school_image"
-                  alt="image"
-                  width="75%"
-                  style="border-radius: 10px"
-                />
+                <img :src="student.school_image" alt="image" width="75%" style="border-radius: 10px" />
               </div>
               <div class="col-md-10 col-sm-9 media">
                 <div>
-                  <b
-                    ><p class="potter text-center">
+                  <b>
+                    <p class="potter text-center">
                       {{ student.sub_sch_name }}
                     </p>
                     <p class="plot text-center">
                       {{ student.sub_sch_address }}
                     </p>
                     <p class="plot">
-                      <i
-                        class="lnr-envelope text-dark opacity-8 small-icon"
-                      ></i>
+                      <i class="lnr-envelope text-dark opacity-8 small-icon"></i>
                       <span class="mr-4"> {{ student.sub_sch_email }}</span>
                       <i class="lnr-phone text-dark opacity-8 small-icon"></i>
                       <span>{{ student.sub_sch_phone }} </span>
@@ -72,11 +61,8 @@
               <!-- <h4><b>Issue Date:</b> {{ currentDate }}</h4>
               <h4><b>Due Date: </b> May 2 2023</h4> -->
               <h4>
-                <b
-                  >Balance Due:
-                  <span class="font"
-                    >₦{{ Number(due_balance).toLocaleString() }}</span
-                  >
+                <b>Balance Due:
+                  <span class="font">₦{{ Number(due_balance).toLocaleString() }}</span>
                 </b>
               </h4>
             </div>
@@ -86,30 +72,20 @@
         <div class="container">
           <div class="row mb-4">
             <div class="col-md-6 col-sm-7">
-              <a
-                :href="`https://${tenantId}.edutams.net/bursary/payment/info`"
-                target="_blank"
-                class="btn btn-primary btn-lg hide-on-print"
-              >
+              <a :href="`https://${tenantId}.edutams.net/bursary/payment/info`" target="_blank"
+                class="btn btn-primary btn-lg hide-on-print">
                 <b>PROCEED TO PAY</b>
               </a>
 
-              <button
-                type="button"
-                class="btn btn-secondary btn-lg hide-on-print"
-                @click="printDemo()"
-                v-if="type != 'per_class'"
-              >
+              <button type="button" class="btn btn-secondary btn-lg hide-on-print" @click="printDemo()"
+                v-if="type != 'per_class'">
                 <b>PRINT INVOICE</b>
               </button>
             </div>
             <div class="col-md-4 col-sm-1"></div>
             <div class="col-md-2 col-sm-4">
-              <a
-                :href="`https://${tenantId}.edutams.net/bursary/payment/info`"
-                target="_blank"
-                class="btn btn-primary btn-lg hide-on-print"
-              >
+              <a :href="`https://${tenantId}.edutams.net/bursary/payment/info`" target="_blank"
+                class="btn btn-primary btn-lg hide-on-print">
                 <b>UPDATE INVOICE</b>
               </a>
             </div>
@@ -124,10 +100,10 @@
               </th>
               <th scope="col" style="width: 16%">
                 {{
-                  outstanding_balance !== 0
-                    ? " ₦" + Number(outstanding_balance).toLocaleString()
-                    : "-"
-                }}
+          outstanding_balance !== 0
+            ? " ₦" + Number(outstanding_balance).toLocaleString()
+            : "-"
+        }}
               </th>
             </tr>
           </thead>
@@ -148,20 +124,12 @@
             <!-- for the compulsory payment rows and colums and first total -->
 
             <template v-for="(compulsory, i) in compulsory_invoice">
-              <tr
-                v-if="
-                  i == 0 ||
-                  compulsory.schedule_info.paymentname.pay_option !==
-                    compulsory_invoice[i - 1].schedule_info.paymentname
-                      .pay_option
-                "
-                :key="compulsory.id"
-              >
-                <th
-                  scope="row"
-                  class="sideWord"
-                  :rowspan="compulsory_invoice.length"
-                >
+              <tr v-if="i == 0 ||
+          compulsory.schedule_info.paymentname.pay_option !==
+          compulsory_invoice[i - 1].schedule_info.paymentname
+            .pay_option
+          " :key="compulsory.id">
+                <th scope="row" class="sideWord" :rowspan="compulsory_invoice.length">
                   COMPULSORY
                 </th>
                 <td>{{ compulsory.schedule_info.paymentname.name }}</td>
@@ -186,13 +154,13 @@
               <td><b>₦(TOTAL)</b></td>
               <td>
                 <b>{{
-                  Number(compulsory_total.schedule_amount).toLocaleString()
-                }}</b>
+          Number(compulsory_total.schedule_amount).toLocaleString()
+        }}</b>
               </td>
               <td>
                 <b>{{
-                  Number(compulsory_total.paid_amount).toLocaleString()
-                }}</b>
+            Number(compulsory_total.paid_amount).toLocaleString()
+          }}</b>
               </td>
               <td>
                 <b>{{ Number(compulsory_total.balance).toLocaleString() }}</b>
@@ -200,19 +168,11 @@
             </tr>
             <!--  -->
             <template v-for="(optional, i) in optional_invoice">
-              <tr
-                v-if="
-                  i == 0 ||
-                  optional.schedule_info.paymentname.pay_option !==
-                    optional_invoice[i - 1].schedule_info.paymentname.pay_option
-                "
-                :key="optional.id"
-              >
-                <th
-                  scope="row"
-                  class="sideWord"
-                  :rowspan="optional_invoice.length"
-                >
+              <tr v-if="i == 0 ||
+          optional.schedule_info.paymentname.pay_option !==
+          optional_invoice[i - 1].schedule_info.paymentname.pay_option
+          " :key="optional.id">
+                <th scope="row" class="sideWord" :rowspan="optional_invoice.length">
                   OPTIONAL
                 </th>
                 <td>{{ optional.schedule_info.paymentname.name }}</td>
@@ -238,9 +198,8 @@
               <td>
                 <b>
                   {{
-                    Number(optional_total.schedule_amount).toLocaleString()
-                  }}</b
-                >
+          Number(optional_total.schedule_amount).toLocaleString()
+        }}</b>
               </td>
               <td>
                 <b>{{ Number(optional_total.paid_amount).toLocaleString() }}</b>
@@ -271,19 +230,13 @@
           <div class="card-body">
             <div class="row">
               <div class="col-md-4" style="position: relative">
-                <img
-                  style="
+                <img style="
                     position: absolute;
                     bottom: 0;
                     left: 50%;
                     transform: translateX(-50%);
-                  "
-                  :src="nomenclature.signature"
-                  class="img-fluid"
-                  alt="Head of School's Signature"
-                  height="100"
-                  width="100"
-                />
+                  " :src="nomenclature.signature" class="img-fluid" alt="Head of School's Signature" height="100"
+                  width="100" />
                 <h3 style="position: relative; z-index: 1">
                   <b>ISSUED BY:</b>
                 </h3>
@@ -307,29 +260,18 @@
       <div class="container">
         <div class="row">
           <div class="col-md-2 col-sm-4">
-            <a
-              :href="`https://${tenantId}.edutams.net/bursary/payment/info`"
-              target="_blank"
-              class="btn btn-primary btn-lg"
-            >
+            <a :href="`https://${tenantId}.edutams.net/bursary/payment/info`" target="_blank"
+              class="btn btn-primary btn-lg">
               <b>UPDATE INVOICE</b>
             </a>
           </div>
           <div class="col-md-4 col-sm-1"></div>
           <div class="col-md-6 text-md-right col-sm-7">
-            <a
-              :href="`https://${tenantId}.edutams.net/bursary/payment/info`"
-              target="_blank"
-              class="btn btn-primary btn-lg"
-            >
+            <a :href="`https://${tenantId}.edutams.net/bursary/payment/info`" target="_blank"
+              class="btn btn-primary btn-lg">
               <b>PROCEED TO PAY</b>
             </a>
-            <button
-              type="button"
-              class="btn btn-secondary btn-lg"
-              @click="printDemo()"
-              v-if="type != 'per_class'"
-            >
+            <button type="button" class="btn btn-secondary btn-lg" @click="printDemo()" v-if="type != 'per_class'">
               <b>PRINT INVOICE</b>
             </button>
           </div>
@@ -480,6 +422,7 @@ table thead tr th {
   border: 2px solid black;
   border-collapse: collapse;
 }
+
 .font {
   font-size: 30px;
 }
@@ -505,16 +448,20 @@ table thead tr th {
     width: 100%;
     clear: both;
   }
+
   .media p,
   span {
     font-size: 12px;
   }
+
   .col-md-2 img {
     width: 75%;
   }
+
   .container .row {
     width: 100%;
   }
+
   .font {
     font-size: 25px;
   }
