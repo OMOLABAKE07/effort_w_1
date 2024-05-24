@@ -178,20 +178,22 @@
                             </td>
                             <td class="text-center" width="50%">
                               <span @click="
-        form.id = user.res_msg_id;
-      form.email = user.res_email;
-      $bvModal.show('edit-email');
-      " style="cursor: pointer" class="text-success font-weight-bolder">
+                                form.id = user.res_msg_id;
+                                form.email = user.res_email;
+                                $bvModal.show('edit-email')" 
+                                style="cursor: pointer" class="text-success font-weight-bolder"
+                              >
                                 Edit
                               </span>
                               <span>|</span>
                               <span @click="
-        delete_email(
-          user.res_msg_id,
-          user.reg_id,
-          index
-        )
-        " style="cursor: pointer" class="text-danger font-weight-bolder">
+                                delete_email(
+                                  user.res_msg_id,
+                                  user.reg_id,
+                                  index
+                                )" 
+                                style="cursor: pointer" class="text-danger font-weight-bolder"
+                              >
                                 Delete
                               </span>
 
@@ -535,8 +537,8 @@ export default {
         .then((res) => {
           this.loading = false;
           toastr.success("Parent Email Changed");
-          this.closeMe();
-          this.fetchMailData();
+          // this.closeMe();
+          // this.fetchMailData();
         })
         .catch((err) => {
           this.loading = false;

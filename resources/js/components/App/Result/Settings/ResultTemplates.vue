@@ -260,7 +260,7 @@ import VuePerfectScrollbar from "vue-perfect-scrollbar";
 import Spinner from "vue-spinkit";
 import preview from "./TemplatePreview";
 import {
-  faTrashAlt,
+  faTrashAlt, 
   faCheck,
   faCalendarAlt,
   faAngleDown,
@@ -366,7 +366,7 @@ export default {
             })
             .finally(() => {
               this.loading = false
-            })
+            }) 
     },
     preview(sample){
       if (sample == 'sample1') {
