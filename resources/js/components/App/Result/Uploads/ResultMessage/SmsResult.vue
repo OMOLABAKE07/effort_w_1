@@ -250,10 +250,10 @@
                           </td>
                           <td class="text-center">
                             <span @click="
-        form.id = user.res_msg_id;
-      form.phone = user.res_msg_phone_number;
-      $bvModal.show('edit-phone');
-      " style="cursor: pointer" class="text-success font-weight-bolder">
+                              form.id = user.res_msg_id;
+                              form.phone = user.res_msg_phone_number;
+                              $bvModal.show('edit-phone');
+                              " style="cursor: pointer" class="text-success font-weight-bolder">
                               Edit
                             </span>
                             <span>|</span>
@@ -360,7 +360,7 @@
                     </table>
                     <button v-if="checkedData != null && checkedData.length > 0" type="button"
                       class="mr-2 btn btn-alternate float-right mt-2" @click="ResendSms">
-                      Resend Result
+                      Resendasdfgjklk Result
                     </button>
                   </div>
                 </div>
@@ -591,12 +591,12 @@ export default {
       this.loading = true;
 
       axios
-        .post(this.$route("invoice.messaging.sms.update_phone"), this.form)
+        .post(this.$route("result.messaging.sms.editPhone"), this.form)
         .then((res) => {
           this.loading = false;
           toastr.success("Parent Phone Changed");
-          this.FetchSmsData();
-          this.closeMe();
+          // this.closeMe();
+          // this.FetchSmsData();
         })
         .catch((err) => {
           this.loading = false;
@@ -604,6 +604,7 @@ export default {
         })
         .finally(() => {
           this.loading = false;
+          this.FetchSmsData();
           this.closeMe();
         });
     },
