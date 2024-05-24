@@ -166,9 +166,8 @@ class InvoiceMessagingController extends Controller
 
     public function editPhone(Request $request)
     {
-        // dd($request->form_data['res_msg_phone_number']);
-        $update = InvoiceMessaging::where('id', $request->current_data['res_msg_id'])->update([
-            'parent_sms_phone_number' => $request->form_data['res_msg_phone_number']
+        $update = InvoiceMessaging::where('id', $request->id)->update([
+            'parent_sms_phone_number' => $request->phone
         ]);
         return $update;
     }
