@@ -22,7 +22,7 @@
           <tabs :tabs="tabs" :currentTab="currentTab" :wrapper-class="'body-tabs shadow-tabs'" :tab-class="'tab-item'"
             :tab-active-class="'tab-item-active'" :line-class="'tab-item-line'" @onClick="handleClick" />
         </div>
-        <div class="col-md-12" v-if="currentTab === 'tab1'">
+        <!-- <div class="col-md-12" v-if="currentTab === 'tab1'">
           <div class="main-card mb-4 card">
             <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
             <div class="card-header">
@@ -42,7 +42,7 @@
               </div>
             </div>
           </div>
-        </div>
+        </div> -->
         <div class="col-md-12" v-if="currentTab === 'tab2'">
           <div class="main-card mb-4 card">
             <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
@@ -110,7 +110,7 @@ import Spinner from "vue-spinkit";
 import toastr from "toastr";
 import InvoiceSms from "./InvoiceSms.vue";
 import InvoiceMail from "./InvoiceMail.vue";
-import InvoiceWhatApp from "./InvoiceWhatsapp.vue";
+// import InvoiceWhatApp from "./InvoiceWhatsapp.vue";
 import Trend from "vuetrend";
 import Tabs from "vue-tabs-with-active-line";
 
@@ -126,11 +126,11 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 library.add(faTrashAlt, faCheck, faAngleDown, faAngleUp, faTh, faCalendarAlt);
 const TABS = [
-  {
-    title: '<i class="badge badge-pill badge-primary mr-1">1</i>Invoice by WhatsApp  ',
-    value: "tab1",
-    disabled: false,
-  },
+  // {
+  //   title: '<i class="badge badge-pill badge-primary mr-1">1</i>Invoice by WhatsApp  ',
+  //   value: "tab1",
+  //   disabled: false,
+  // },
   {
     title: '<i class="badge badge-pill badge-primary mr-1">2</i>Invoice by SMS ',
     value: "tab2",
@@ -156,7 +156,7 @@ export default {
     Tabs,
     InvoiceSms,
     InvoiceMail,
-    InvoiceWhatApp,
+    // InvoiceWhatApp,
   },
   layout: (h, page) => h(Main, [page]),
   data() {
@@ -168,7 +168,7 @@ export default {
       loading: false,
       subschid: this.$cookies.get("current_sub_school"),
       tabs: TABS,
-      currentTab: "tab1",
+      currentTab: "tab2",
       value: Boolean,
       setup: String,
       unitBought: 0,
@@ -193,9 +193,9 @@ export default {
     },
     handleClick(newTab) {
       var tab = newTab.replace("tab", "");
-      if (tab == "1") {
-        this.currentTab = newTab;
-      }
+      // if (tab == "1") {
+      //   this.currentTab = newTab;
+      // }
       if (tab == "2") {
         this.currentTab = newTab;
       }

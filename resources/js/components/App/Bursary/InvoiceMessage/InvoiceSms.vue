@@ -209,9 +209,7 @@
                         </td>
                         <td class="text-center">
                           <span @click="
-                        form.id = user.res_msg_id;
-                      form.phone = user.res_msg_phone_number;
-                      $bvModal.show('edit-phone');
+                        $bvModal.show('edit-phone'); setCurrentStudent(user);
                       " style="cursor: pointer" class="text-success font-weight-bolder">
                             Edit
                           </span>
@@ -338,40 +336,16 @@
     </div>
 
     <!-- Create Multiple Entry  -->
-    <b-modal size="md" id="edit-phone" hide-footer>
-      <template v-slot:modal-title> Edit Parent Phone </template>
 
-      <div class="main-card card">
-        <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
-        <form @submit.prevent="editpHONE">
-          <div class="card-body">
-            <div class="row">
-              <div class="col-md-12">
-                <div class="input-group">
-                  <div class="input-group-prepend">
-                    <span class="input-group-text">Phone</span>
-                  </div>
-                  <input type="text" class="form-control" placeholder="08012345678" v-mask="'###########'"
-                    v-model="form.phone" required />
-                </div>
-                <!-- <p class="text-danger ml-2">{{validationError('name')}}</p> -->
-              </div>
-            </div>
-          </div>
-          <div class="d-block text-right card-footer">
-            <button type="button" class="mr-2 btn btn-link btn-sm" @click="closeMe">
-              Cancel
-            </button>
-            <button type="submit" class="btn btn-primary btn-sm">
-              Update Parent Phone Number
-            </button>
-          </div>
-        </form>
-      </div>
-    </b-modal>
     <b-modal size="md" id="buy-unit" hide-footer :title="'Buy More SMS Units'">
-      <buy-unit :my_modal="this.$bvModal" />
+      <buy-unit :my_modal="this.$bvModal" /> user.lname + " " + user.fname
     </b-modal>
+
+    <b-modal size="md" id="edit-phone" hide-footer
+      :title="'Edit ' + currentStudent.lname + ' ' + currentStudent.fname + '\'s Parent Phone'">
+      <editParentPhone :my_modal="this.$bvModal" :current_student="currentStudent" @student-updated="FetchSmsData" />
+    </b-modal>
+
   </div>
 </template>
 
@@ -387,6 +361,8 @@ import { library } from "@fortawesome/fontawesome-svg-core";
 import Pagination from "@/AgentLayouts/Components/Pagination.vue";
 import toastr from "toastr";
 import buyUnit from "@/components/App/Messaging/SMS/buy-unit";
+import editParentPhone from "./editParentPhone.vue";
+
 
 import {
   faTrashAlt,
@@ -430,6 +406,7 @@ export default {
       selected: [],
       checkedData: null,
       show: false,
+      currentStudent: {},
     };
   },
   props: {
@@ -446,6 +423,8 @@ export default {
     Spinner,
     Pagination,
     "buy-unit": buyUnit,
+    editParentPhone,
+
   },
   computed: {
     selectAll: {
@@ -474,6 +453,10 @@ export default {
       this.checkedData = this.smsData.filter((user) =>
         this.selected.includes(user.res_msg_id)
       );
+    },
+
+    setCurrentStudent(student) {
+      this.currentStudent = student;
     },
 
     deleteStudent(rec, stu_reg_id, idx) {
@@ -514,27 +497,7 @@ export default {
         }
       });
     },
-    editpHONE() {
-      this.loading = true;
 
-      axios
-        .post(this.$route("invoice.messaging.sms.update_phone"), this.form)
-        .then((res) => {
-          this.loading = false;
-          toastr.success("Parent Phone Changed");
-          this.FetchSmsData();
-          this.closeMe();
-        })
-        .catch((err) => {
-          this.loading = false;
-          // toastr.error("Unable to perform action");
-        })
-        .finally(() => {
-          this.loading = false;
-          this.FetchSmsData();
-          this.closeMe();
-        });
-    },
     closeMe() {
       this.$bvModal.hide("edit-phone");
     },
