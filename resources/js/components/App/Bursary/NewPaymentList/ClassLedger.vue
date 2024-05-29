@@ -603,7 +603,6 @@ export default {
     },
 
     newClassPaymentFetch(user_id, filters = null, url = false) {
-      console.log("Received user_id:", user_id);
 
       let uri = url ? url : "/bursary/newClassPayment";
       this.loading = true;
