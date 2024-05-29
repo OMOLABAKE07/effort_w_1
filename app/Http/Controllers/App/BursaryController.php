@@ -486,6 +486,9 @@ class BursaryController extends Controller
     }
     public function settlementReconciliationData(Request $request)
     {
+
+        // dd($request->all());
+
         $subschid = Cookie::get('current_sub_school');
         $from_date = $request->input('filters.from');
         $to_date = $request->input('filters.to');
@@ -511,6 +514,17 @@ class BursaryController extends Controller
             ->where(['bs.sub_school_id' => $subschid])
             ->groupBy('bpn.name')
             ->orderBy('bpn.rev_code');
+
+        if ($request->has('filters')) {
+            if (!is_null($from_date) && !is_null($to_date)) {
+                $query->whereBetween('bpt.trans_date', [$from_date, $to_date]);
+            }
+
+            if (!is_null($search)) {
+                $query->where('bpn.name', 'LIKE', "%{$search}%")
+                    ->orWhere('bpn.rev_code', 'LIKE', "%{$search}%");
+            }
+        }
 
         $settlementReconciliationdata = $query->paginate(20);
 
@@ -546,9 +560,9 @@ class BursaryController extends Controller
             // dd($settlementValues);
         }
     }
-
     public function settlementReconciliationChartData(Request $request)
     {
+
         $subschid = Cookie::get('current_sub_school');
         $payment_names = BursaryPaymentName::where('status', 'active')->get()->toArray();
         $duration_check = '';
@@ -556,45 +570,58 @@ class BursaryController extends Controller
         $settled_amount = [];
         $settlement_revenue_name = [];
 
+        // Retrieve the from and to dates from the request
+        $from_date = $request->input('filters.from');
+        $to_date = $request->input('filters.to');
+
         if ($request->duration == 'week') {
             // Get the start and end dates of the current week
             $startOfWeek = now()->startOfWeek()->format('Y-m-d');
             $endOfWeek = now()->endOfWeek()->format('Y-m-d');
-            $duration_check = " AND  bpt.trans_date BETWEEN '$startOfWeek'  AND '$endOfWeek'";
+            $duration_check = " AND bpt.trans_date BETWEEN '$startOfWeek' AND '$endOfWeek'";
         }
 
         if ($request->duration == 'month') {
             // Get the start and end dates of the current month
             $startOfMonth = now()->startOfMonth()->format('Y-m-d');
             $endOfMonth = now()->endOfMonth()->format('Y-m-d');
-            $duration_check = " AND  bpt.trans_date BETWEEN '$startOfMonth'  AND '$endOfMonth'";
+            $duration_check = " AND bpt.trans_date BETWEEN '$startOfMonth' AND '$endOfMonth'";
         }
 
-        $settlementReconciliationdata = DB::select("
-            SELECT
-                bpn.id as payment_name_id,
-                bpn.name as payment_name,
-                bpn.rev_code as revenue_code,
-                bpt.trans_date,
-                COUNT(bpt.id) as transaction_count,
-                SUM(bpt.amount_paid) as expected_amount,
-                SUM(CASE WHEN bpt.settlement_id IS NOT NULL THEN bpt.amount_paid ELSE 0 END) as settled_amount,
-                COUNT(IF(bpt.settlement_id IS NULL, 1, NULL)) as outstanding_transactions,
-                SUM(bpt.amount_paid) - SUM(CASE WHEN bpt.settlement_id IS NOT NULL THEN bpt.amount_paid ELSE 0 END) as outstanding_balance
-            FROM
-                bursary_payment_names bpn
-                JOIN bursary_schedules bs ON bs.bursary_payment_name_id = bpn.id
-                JOIN bursary_payment_transactions bpt ON bpt.bursary_schedule_id = bs.id
-            WHERE
-                bpt.status = 'APPROVED'
-                AND bs.sub_school_id = :subschid
-            GROUP BY
-                bpn.name
-            ORDER BY
-                bpn.rev_code
-        ", ['subschid' => $subschid]);
+        // Check if from and to dates are provided and add to the duration check
+        if ($request->has('filters')) {
+            if (!is_null($from_date) && !is_null($to_date)) {
+                $duration_check = " AND bpt.trans_date BETWEEN '$from_date' AND '$to_date'";
+            }
+        }
 
-        // return $settlementReconciliationdata;
+        $settlementReconciliationdata = DB::select(
+            "
+        SELECT
+            bpn.id as payment_name_id,
+            bpn.name as payment_name,
+            bpn.rev_code as revenue_code,
+            bpt.trans_date,
+            COUNT(bpt.id) as transaction_count,
+            SUM(bpt.amount_paid) as expected_amount,
+            SUM(CASE WHEN bpt.settlement_id IS NOT NULL THEN bpt.amount_paid ELSE 0 END) as settled_amount,
+            COUNT(IF(bpt.settlement_id IS NULL, 1, NULL)) as outstanding_transactions,
+            SUM(bpt.amount_paid) - SUM(CASE WHEN bpt.settlement_id IS NOT NULL THEN bpt.amount_paid ELSE 0 END) as outstanding_balance
+        FROM
+            bursary_payment_names bpn
+            JOIN bursary_schedules bs ON bs.bursary_payment_name_id = bpn.id
+            JOIN bursary_payment_transactions bpt ON bpt.bursary_schedule_id = bs.id
+        WHERE
+            bpt.status = 'APPROVED'
+            AND bs.sub_school_id = :subschid
+            $duration_check
+        GROUP BY
+            bpn.name
+        ORDER BY
+            bpn.rev_code
+    ",
+            ['subschid' => $subschid]
+        );
 
         foreach ($payment_names as $key => $payment) {
             $record = array_search($payment['id'], array_column($settlementReconciliationdata, 'payment_name_id'));
@@ -602,10 +629,14 @@ class BursaryController extends Controller
             $expected_amount[$key] = is_int($record) ? intval($settlementReconciliationdata[$record]->expected_amount) : 0;
             $settlement_revenue_name[$key] = $payment['name'];
         }
-        // dd($settlement_revenue_name[$key]);
 
-        return response()->json(['settlement_names' => $settlement_revenue_name, 'expected_amount' => $expected_amount, 'settled_amount' => $settled_amount]);
+        return response()->json([
+            'settlement_names' => $settlement_revenue_name,
+            'expected_amount' => $expected_amount,
+            'settled_amount' => $settled_amount
+        ]);
     }
+
 
     public function fetchAnalytics(Request $request)
     {
@@ -1222,5 +1253,23 @@ class BursaryController extends Controller
             ->groupBy('bpn.name')
             ->paginate(10);
         return $revenue_transaction;
+    }
+
+    public function get_settlement_reconciliation_data(Request $request)
+    {
+
+        $response = Http::withHeaders([
+            "access-control-allow-credentials" => "false",
+            "access-control-allow-headers" => "status,content-type,server,x-powered-by,access-control-allow-origin,date",
+            "access-control-allow-methods" => "GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE, PATCH",
+            "access-control-allow-origin" => "*",
+            "accept" => 'application/json'
+        ])
+
+            ->post('https://ogsera.ogunstate.gov.ng/api/transfer/get_api_transfer/' . $request->school_code, ["filters" => $request->filters]);
+
+
+        $api_response = $response->json();
+        return $api_response;
     }
 }
