@@ -95,20 +95,14 @@ class WebController extends Controller
 
         $url = url()->current();
         // return view('web.index', compact('states', 'schools', 'users'));
+        return Inertia::render('Agent/Wema/Index');
 
-        // return view('web.welcome', compact('states', 'schools', 'users'));
-        if (in_array($url, ['https://edutams.net', 'http://tams_basic.test', 'http://mysaas.test', 'http://tamsbasic.com/', 'http://edutams.test', 'http://tams.test', 'http://basic.test'])) {
-            return view('web.index', compact('states', 'schools', 'users'));
-        } else {
-            $agent = Agent::without('tenants')->where('org_title', 'OGMOEST')->first();
-            // dd($agent);
-            return Inertia::render('App/Ogsera/Index', ['agent' => $agent ?? []]);
-        }
     }
 
     public function index2()
     {
-        return view('web.index');
+        // return view('web.index');
+
     }
 
     /**
