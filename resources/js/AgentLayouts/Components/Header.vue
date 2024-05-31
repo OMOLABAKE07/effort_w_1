@@ -3,7 +3,7 @@
     <!-- <div class="logo-src" /> -->
     <div class="align-center logo-src" style="order:2;">
         <center>
-          <img :src="'/images/tams-logo-inverse.png'" width="100px" alt />
+          <img :src="'/webassets2/img/partners/wema-logo.png'" width="40px" alt />
         </center>
       </div>
     <div class="app-header__content">

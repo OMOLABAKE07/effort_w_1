@@ -7,14 +7,16 @@
           <div class="align-center">
             <center>
               <img
-                :src="'/webassets2/img/tams_logo.png'"
+                :src="'/webassets2/img/partners/wema-logo.png'"
                 color="white"
                 width="150px"
+  
                 alt
               />
             </center>
           </div>
           <div class="modal-dialog w-100 mx-auto">
+
             <form @submit.prevent="doLogin">
               <VueElementLoading
                 :active="loading"
@@ -25,6 +27,7 @@
                 <div class="modal-body">
                   <div class="h5 modal-title text-center">
                     <h4 class="mt-2">
+                      
                       <div>Agent Login</div>
                       <!-- <span>Sign in to your account.</span> -->
                     </h4>
