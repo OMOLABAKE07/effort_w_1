@@ -18,7 +18,7 @@
             <div class="col-md-6 mt-4">
                 <div class="input-group">
                     <div class="input-group-prepend">
-                        <span class="input-group-text">Programme</span>
+                        <span class="input-group-text">Programme </span>
                     </div>
                     <select class="form-control custom-select" v-model="prog_id" @change="getClasses">
                         <option value="">--Select Programme--</option>
