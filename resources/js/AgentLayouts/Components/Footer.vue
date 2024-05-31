@@ -9,7 +9,8 @@
             </div> -->
       <div class="app-footer-right">
         <b style="margin: auto">Powered By</b>&nbsp;
-        <img :src="'images/tams@2x.png'" width="100px" alt />
+        <!-- <img :src="'images/tams@2x.png'" width="100px" alt /> -->
+        <img :src="'/webassets2/img/partners/wema-logo-text.png'" width="100px" alt />
         <!-- <FooterMenu/> -->
       </div>
     </div>

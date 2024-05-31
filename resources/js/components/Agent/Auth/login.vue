@@ -7,7 +7,7 @@
           <div class="align-center">
             <center>
               <img
-                :src="'/webassets2/img/tams_logo.png'"
+                :src="'/webassets2/img/partners/wema-logo.png'"
                 color="white"
                 width="150px"
                 alt
