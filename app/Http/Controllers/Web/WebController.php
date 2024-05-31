@@ -94,12 +94,15 @@ class WebController extends Controller
         $states = State::get();
 
         $url = url()->current();
-        return view('web.index', compact('states', 'schools', 'users'));
+        // return view('web.index', compact('states', 'schools', 'users'));
+        return Inertia::render('Agent/Wema/Index');
+
     }
 
     public function index2()
     {
-        return view('web.index');
+        // return view('web.index');
+
     }
 
     /**

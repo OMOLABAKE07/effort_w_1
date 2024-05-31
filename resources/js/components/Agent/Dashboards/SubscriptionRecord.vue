@@ -32,7 +32,7 @@
                                 $route('agent.subscription-transaction-details')
                                 "
                               method="get"
-                              class="btn btn-success"
+                              class="btn btn-primary"
                               >View Transaction Details</inertia-link
                             >
                         </div>
