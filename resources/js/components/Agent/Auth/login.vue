@@ -10,6 +10,7 @@
                 :src="'/webassets2/img/partners/wema-logo.png'"
                 color="white"
                 width="150px"
+  
                 alt
               />
             </center>
