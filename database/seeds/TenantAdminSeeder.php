@@ -1,5 +1,7 @@
 <?php
 
+namespace Database\Seeders;
+
 use App\Tenant\Staff;
 use App\Tenant\User;
 use Illuminate\Database\Seeder;
