@@ -10,7 +10,6 @@
                 :src="'/webassets2/img/partners/wema-logo.png'"
                 color="white"
                 width="150px"
-  
                 alt
               />
             </center>
@@ -27,7 +26,6 @@
                 <div class="modal-body">
                   <div class="h5 modal-title text-center">
                     <h4 class="mt-2">
-                      
                       <div>Agent Login</div>
                       <!-- <span>Sign in to your account.</span> -->
                     </h4>
