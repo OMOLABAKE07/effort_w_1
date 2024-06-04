@@ -74,8 +74,7 @@
                     <div :class="{
                 'col-md-6': subscription && subscription.status != 'active' && !sub_error,
                 'col-md-12': sub_error && (subscription && subscription.status != 'active')
-            }"
-                        v-if="subscription && subscription.status != 'active'">
+            }" v-if="subscription && subscription.status != 'active'">
                         <div class="card shadow-md mb-2">
                             <div class="card-body pt-3">
                                 <div class="card-header-title text-center text-capitalize mx-auto font-weight-normal">
@@ -84,9 +83,9 @@
                                 <div class="pb-2">
                                     <span style="color:#4367b6; font-size: 12px; font-weight: 700;"> Wema Account
                                         No:</span>
-                                    <span
-                                        style="color:#c97947; font-weight: 900; font-size: 14px;">{{ sub_details?.account_number
-                                        }}</span>
+                                    <span style="color:#c97947; font-weight: 900; font-size: 14px;">{{
+                sub_details?.account_number
+            }}</span>
                                 </div>
                                 <div class="d-flex">
                                     <span style="font-weight:900; font-size: 12px;">Amount:</span>
@@ -116,8 +115,7 @@
                     <div :class="{
                 'col-md-6': subscription && subscription.status != 'active' && !sub_error,
                 'col-md-12': !sub_error && (subscription && subscription.status == 'active')
-            }"
-                        v-if="!sub_error">
+            }" v-if="!sub_error">
                         <div class="card shadow-md mb-2">
 
                             <div class="card-body pt-3">
@@ -178,7 +176,8 @@
                                             <ul class="list-group">
                                                 <li v-for="user in users" :key="user.id" class="list-group-item"
                                                     id="hover" @click="setCurrUser(user.id)" style="cursor:pointer">
-                                                    {{ ' ' + ' ' + user.fullname + ' ' + ' - ' + ' ' + '(' + user.user_id +
+                                                    {{ ' ' + ' ' + user.fullname + ' ' + ' - ' + ' ' + '(' +
+                user.user_id +
                 ')' }}
                                                 </li>
 
@@ -217,7 +216,8 @@
                                             <ul class="list-group">
                                                 <li v-for="user in users" :key="user.id" class="list-group-item"
                                                     id="hover" @click="setCurrUser(user.id)" style="cursor:pointer">
-                                                    {{ ' ' + ' ' + user.fullname + ' ' + ' - ' + ' ' + '(' + user.user_id +
+                                                    {{ ' ' + ' ' + user.fullname + ' ' + ' - ' + ' ' + '(' +
+                user.user_id +
                 ')' }}
                                                 </li>
                                             </ul>
@@ -535,7 +535,8 @@
                                             <div class="vertical-timeline-element-content bounce-in">
                                                 <h6 class="timeline-title">
                                                     <span class="text-info">
-                                                        <inertia-link style="width: 100% !important" :id="'user' + index"
+                                                        <inertia-link style="width: 100% !important"
+                                                            :id="'user' + index"
                                                             :href="$route('app.profile', { id: activity.causer_id })"
                                                             class="profile">{{ activity.fullname }}</inertia-link>
                                                         <!-- tool tip -->
@@ -590,7 +591,7 @@
                                 <h3>Your {{ previous_term.term_name + ' for ' + previous_session.sesname }} session has
                                     ended !!!</h3>
                                 <p class="text-info">You need to create {{ next_term.term_name }} for {{
-                next_session.sesname }} session</p>
+                                    next_session.sesname }} session</p>
                                 <div>
                                     <inertia-link href="/academics/session-term-week"
                                         class="btn btn-success text-white">Create Term</inertia-link>
@@ -611,7 +612,7 @@
                             <i class="fa fa-times-circle-o" aria-hidden="true" @click="dismiss"></i>
                             <div class="px-md-5 pt-md-3">
                                 <h3>Your School Portal is active for {{ previous_term.term_name + ' ' +
-                previous_session.sesname }} session</h3>
+                                    previous_session.sesname }} session</h3>
                                 <p class="text-info">You need to subscribe for your active session-term</p>
                                 <div>
                                     <inertia-link href="/subscription" class="btn btn-success text-white">Subscribe

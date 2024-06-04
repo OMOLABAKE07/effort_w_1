@@ -14,13 +14,13 @@ class LandlordSuperAgentSeeder extends Seeder
     {
         Agent::updateOrCreate(
             [
-                'org_name' => "Crownbirth Limited",
-                'org_title' => "Crownbirth",
-                'name' => "Crownbirth Limited",
-                'email' => "crownbirth@gmail.com",
-                'phone' => "08058684616",
+                'org_name' => "Wema Bank",
+                'org_title' => "Wema Bank",
+                'name' => "Wema Bank",
+                'email' => "wema@gmail.com",
+                'phone' => "+2348039003700",
                 'image' => "https://ik.imagekit.io/edx82gwzy/istockphoto-1332100919-612x612.jpg?updatedAt=1710424155848",
-                'address' => "10, C.O, prince Adenubi",
+                'address' => "54 Marina, Lagos Island Lagos State, Nigeria",
                 'password' => bcrypt('12345'),
                 'status' => "active",
                 'permissions' => json_encode(array("add_agent", "edit_agent", "add_tenant", "edit_tenant", "add_module", "add_package", "add_plan", "add_session", "add_terms", "add_gateway")),
