@@ -11,9 +11,10 @@
         </div>
       <div id="WAButton"></div> <br>
       <div class="app-footer-right">
-        <p style="margin: auto;">Powered by &nbsp; &nbsp; &nbsp; &nbsp;</p>
-        <!-- <img :src="'/images/tams-logo-png.png'"  alt /> -->
-        <img :src="tenant.image" alt style="height: 40px" class="rounded-circle" />
+        <b style="margin: auto">Powered By</b>&nbsp;
+        <!-- <img :src="'images/tams@2x.png'" width="100px" alt /> -->
+        <img :src="'/webassets2/img/partners/wema-logo-text.png'" width="100px" alt />
+        <!-- <FooterMenu/> -->
       </div>
     </div>
     <!-- <div class="app-footer__inner">
