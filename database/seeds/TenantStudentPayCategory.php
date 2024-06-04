@@ -1,5 +1,7 @@
 <?php
 
+namespace Database\Seeders;
+
 use App\Tenant\Bursary\BursaryPaymentCategory;
 use Illuminate\Database\Seeder;
 
@@ -12,38 +14,37 @@ class TenantStudentPayCategory extends Seeder
      */
     public function run()
     {
-        $this->seedData();   
+        $this->seedData();
     }
 
-    private function seedData(){
+    private function seedData()
+    {
 
         /***************************
          * create list of core modules and its permission
          */
-       
-        $categories = [          
-           
+
+        $categories = [
+
             [
                 'name' => 'Returning Student Category',
                 'code' => 'returning',
                 'is_sys' => 'YES',
-                'description' => 'Payment category for returning students.',           
-                'status' => 'active',               
+                'description' => 'Payment category for returning students.',
+                'status' => 'active',
             ],
             [
                 'name' => 'New Student Category',
                 'code' => 'new',
                 'is_sys' => 'YES',
-                'description' => 'Payment category for new (newly admitted) students.',           
-                'status' => 'active',               
-            ], 
-                   
+                'description' => 'Payment category for new (newly admitted) students.',
+                'status' => 'active',
+            ],
+
         ];
 
         foreach ($categories as $key => $cat) {
             BursaryPaymentCategory::updateOrCreate($cat);
         }
-
-    }                                 
-
+    }
 }

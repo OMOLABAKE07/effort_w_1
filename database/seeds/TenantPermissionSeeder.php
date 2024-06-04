@@ -1,5 +1,7 @@
 <?php
 
+namespace Database\Seeders;
+
 use App\Module;
 use App\Permission as AppPermission;
 use App\Tenant\Permission;
@@ -14,12 +16,11 @@ class TenantPermissionSeeder extends Seeder
      */
     public function run()
     {
-        $permissions = AppPermission::with(['module' => function ($query){
+        $permissions = AppPermission::with(['module' => function ($query) {
 
-            $query->whereHas('packages', function ($query){
+            $query->whereHas('packages', function ($query) {
                 $query->where('pac_name', 'core');
             });
-
         }])->get();
 
         foreach ($permissions as $key => $perm) {
@@ -29,14 +30,13 @@ class TenantPermissionSeeder extends Seeder
                 'module_id' => $perm->module_id,
             ]);
             $permission->description = $perm->description;
-            $permission->save();  
-            
+            $permission->save();
+
             // Permission::updateOrCreate([
             //     'name' => $perm->name, 
             //     'description' => $perm->description, 
             //     'module_id' => $perm->module_id, 
             //     'guard_name' => 'web']);
         }
-        
     }
 }

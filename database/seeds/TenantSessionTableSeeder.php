@@ -1,5 +1,7 @@
 <?php
 
+namespace Database\Seeders;
+
 use App\Session;
 use App\Tenant\Session as TenantSession;
 use Illuminate\Database\Seeder;

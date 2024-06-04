@@ -20,7 +20,7 @@
                                         <div class="widget-subheading">Students</div>
                                     </div>
                                     <div class="widget-content-right">
-                                        <div class="widget-numbers text-success">
+                                        <div class="widget-numbers" style="color: #981d87;">
                                             <span>{{ students && students.total }}</span>
                                         </div>
                                     </div>
@@ -35,7 +35,7 @@
                                         <div class="widget-subheading">Students with LIN</div>
                                     </div>
                                     <div class="widget-content-right">
-                                        <div class="widget-numbers text-success">
+                                        <div class="widget-numbers" style="color: #981d87;">
                                             <span>{{ students && students.student_with_lin }}</span>
                                         </div>
                                     </div>
@@ -50,7 +50,7 @@
                                         <div class="widget-subheading">Students without LIN</div>
                                     </div>
                                     <div class="widget-content-right">
-                                        <div class="widget-numbers text-success">
+                                        <div class="widget-numbers" style="color: #981d87;">
                                             <span>{{ students && students.student_without_lin }}</span>
                                         </div>
                                     </div>
@@ -117,7 +117,7 @@
                             </div>
                         </div>
                         <div>
-                            <button class="btn btn-alternate" @click="searchData">
+                            <button class="btn " style="background-color: #981d87; color: white;" @click="searchData">
                                 Filter
                             </button>
                         </div>
@@ -125,7 +125,7 @@
                             <!-- <button class="btn btn-success" @click="setwebhook">
                                 Set Webhook
                             </button> -->
-                            <button class="btn btn-success" @click="requestLin">
+                            <button class="btn " style="background-color: #981d87; color: white;" @click="requestLin">
                                 Request LIN
                             </button>
                         </div>

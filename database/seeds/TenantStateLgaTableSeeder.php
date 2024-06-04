@@ -1,5 +1,7 @@
 <?php
 
+namespace Database\Seeders;
+
 use App\Tenant\StateLga;
 use Illuminate\Database\Seeder;
 

@@ -1,5 +1,7 @@
 <?php
 
+namespace Database\Seeders;
+
 use App\Tenant\Bursary\BursaryInstalment;
 use App\Tenant\Bursary\BursaryPaymentName;
 use Illuminate\Database\Seeder;
@@ -13,41 +15,42 @@ class TenantBursaryPaymentName extends Seeder
      */
     public function run()
     {
-        $this->seedData();   
+        $this->seedData();
     }
 
-    private function seedData(){
+    private function seedData()
+    {
 
         /***************************
          * create list of core modules and its permission
          */
-       
-        $paymentnames = [          
-           
+
+        $paymentnames = [
+
             [
                 'name' => 'Acceptance Fee',
                 'code' => 'acceptance_fee',
                 'applicable_to_prospective' => 'YES',
                 'is_sys' => 'YES',
-                'pay_option' => 'COMPULSORY',           
-                'status' => 'active',               
-            ], 
+                'pay_option' => 'COMPULSORY',
+                'status' => 'active',
+            ],
             [
                 'name' => 'Application Fee',
                 'code' => 'application_fee',
                 'applicable_to_prospective' => 'YES',
                 'is_sys' => 'YES',
-                'pay_option' => 'COMPULSORY',           
-                'status' => 'active',               
+                'pay_option' => 'COMPULSORY',
+                'status' => 'active',
             ],
             [
                 'name' => 'School Fee',
                 'code' => 'school_fee',
                 'is_sys' => 'YES',
-                'pay_option' => 'COMPULSORY',           
-                'status' => 'active',               
-            ],            
-                   
+                'pay_option' => 'COMPULSORY',
+                'status' => 'active',
+            ],
+
         ];
 
         foreach ($paymentnames as $key => $payname) {
@@ -61,6 +64,5 @@ class TenantBursaryPaymentName extends Seeder
             'is_sys' => 'YES',
             'status' => 'active',
         ]);
-
-    }     
+    }
 }

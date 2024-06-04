@@ -67,7 +67,7 @@ class MyPlanController extends Controller
     {
 
         // $agents = Agent::without('tenants')->where('status','active')->get();
-        $agents = Agent::without('tenants')->where(['org_title' => 'EduTAMS', 'status' => 'active'])->get();
+        $agents = Agent::without('tenants')->where(['org_title' => 'Wema Bank', 'status' => 'active'])->get();
         $plans = Plan::all();
 
         foreach ($agents as $agent) {

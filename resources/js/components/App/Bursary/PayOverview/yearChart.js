@@ -35,7 +35,7 @@ export default {
                 labels: ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'],
                 datasets: [{
                     label: 'Year ' + this.selected_year + ' Fee Distribution',
-                    backgroundColor: '#7db1179e',
+                    backgroundColor: '#981d87',
                     borderColor: '#658a1a',
                     borderWidth: 1,
                     hoverBackgroundColor: '#5e8019bf',
