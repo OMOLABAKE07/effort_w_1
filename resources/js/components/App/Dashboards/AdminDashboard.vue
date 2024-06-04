@@ -8,62 +8,62 @@
                 && subscription.my_plans.plan_id != 30 && subscription.my_plans.plan_id != 31 && subscription.my_plans.plan_id != 32
                 && subscription.my_plans.plan_id != 33)">
                         <a href="/academics/scheme-of-work"
-                            class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-success btn-sm ml-2 mb-2">Set
+                            class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-primary btn-sm ml-2 mb-2">Set
                             Scheme of Work</a>
                         <a href="/result/admin/setup"
-                            class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-success btn-sm ml-2 mb-2">Set
+                            class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-primary btn-sm ml-2 mb-2">Set
                             Grade & Promotion</a>
                         <a href="/academics/class"
-                            class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-success btn-sm ml-2 mb-2">Manage
+                            class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-primary btn-sm ml-2 mb-2">Manage
                             Class Arm</a>
                         <a href="/registration/student_registration"
-                            class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-success btn-sm ml-2 mb-2">Student
+                            class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-primary btn-sm ml-2 mb-2">Student
                             Registration</a>
                         <a href="/bursary"
-                            class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-success btn-sm ml-2 mb-2">Manage
+                            class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-primary btn-sm ml-2 mb-2">Manage
                             Bursary</a>
                         <a href="/admission"
-                            class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-success btn-sm ml-2 mb-2">Manage
+                            class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-primary btn-sm ml-2 mb-2">Manage
                             Admission</a>
                         <a href="/allocation/class_teacher"
-                            class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-success btn-sm ml-2 mb-2">Set
+                            class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-primary btn-sm ml-2 mb-2">Set
                             Class Teacher</a>
                         <a href="/allocation/subject_teacher"
-                            class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-success btn-sm ml-2 mb-2">Set
+                            class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-primary btn-sm ml-2 mb-2">Set
                             Subject Teacher</a>
                         <a href="/attendance/take_attendance"
-                            class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-success btn-sm ml-2 mb-2">Take
+                            class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-primary btn-sm ml-2 mb-2">Take
                             Attendance</a>
                         <!-- <a href="/live_class" class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-success btn-sm ml-2 mb-2">Schedule Live Class</a> -->
                         <!-- <a href="/quiz/admin/library" class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-success btn-sm ml-2 mb-2">Create Online Quiz</a> -->
                         <!-- <a href="/quiz/admin/learning" class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-success btn-sm ml-2 mb-2">Create Lesson Note</a> -->
                         <!-- <a href="/homework/homework-list" class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-success btn-sm ml-2 mb-2">Set Home Work</a> -->
                         <a href="/result/admin/uploads"
-                            class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-success btn-sm ml-2 mb-2">Upload
+                            class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-primary btn-sm ml-2 mb-2">Upload
                             Scores</a>
                         <a href="/result/client/reportsheet"
-                            class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-success btn-sm ml-2 mb-2">Report
+                            class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-primary btn-sm ml-2 mb-2">Report
                             Card</a>
                         <a href="/result/broadsheet"
-                            class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-success btn-sm ml-2 mb-2">Broadsheet</a>
+                            class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-primary btn-sm ml-2 mb-2">Broadsheet</a>
                         <a href="/result/summarysheet"
-                            class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-success btn-sm ml-2 mb-2">Summary
+                            class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-primary btn-sm ml-2 mb-2">Summary
                             Sheet</a>
                         <!-- <a href="/bursary/settlements" class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-success btn-lg ml-2 mb-2">Settlements</a> -->
                         <!-- <a href="/bursary/onlineTransaction" class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-success btn-lg ml-2 mb-2">Online Transactions</a> -->
                         <a v-if="$page.tenant.state == 27 && (subSchool.sub_sch_type == 2 || subSchool.sub_sch_type == 4) && (subscription && (subscription.my_plans.plan_id != 29 || subscription.my_plans.plan_id != 30))"
                             href="/bece"
-                            class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-success btn-lg ml-2 mb-2">
+                            class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-primary btn-lg ml-2 mb-2">
                             BECE Application
                         </a>
 
                     </div>
                     <div class="row p-4" v-else>
                         <a href="/academics/class"
-                            class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-success btn-sm ml-2 mb-2">Manage
+                            class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-primary btn-sm ml-2 mb-2">Manage
                             Class Arm</a>
                         <a href="/registration/student_registration"
-                            class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-success btn-sm ml-2 mb-2">Student
+                            class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-primary btn-sm ml-2 mb-2">Student
                             Registration</a>
                     </div>
                 </div>
@@ -74,8 +74,7 @@
                     <div :class="{
                 'col-md-6': subscription && subscription.status != 'active' && !sub_error,
                 'col-md-12': sub_error && (subscription && subscription.status != 'active')
-            }"
-                        v-if="subscription && subscription.status != 'active'">
+            }" v-if="subscription && subscription.status != 'active'">
                         <div class="card shadow-md mb-2">
                             <div class="card-body pt-3">
                                 <div class="card-header-title text-center text-capitalize mx-auto font-weight-normal">
@@ -84,9 +83,9 @@
                                 <div class="pb-2">
                                     <span style="color:#4367b6; font-size: 12px; font-weight: 700;"> Wema Account
                                         No:</span>
-                                    <span
-                                        style="color:#c97947; font-weight: 900; font-size: 14px;">{{ sub_details?.account_number
-                                        }}</span>
+                                    <span style="color:#c97947; font-weight: 900; font-size: 14px;">{{
+                sub_details?.account_number
+            }}</span>
                                 </div>
                                 <div class="d-flex">
                                     <span style="font-weight:900; font-size: 12px;">Amount:</span>
@@ -116,8 +115,7 @@
                     <div :class="{
                 'col-md-6': subscription && subscription.status != 'active' && !sub_error,
                 'col-md-12': !sub_error && (subscription && subscription.status == 'active')
-            }"
-                        v-if="!sub_error">
+            }" v-if="!sub_error">
                         <div class="card shadow-md mb-2">
 
                             <div class="card-body pt-3">
@@ -130,14 +128,14 @@
                 Number(sub_details.balance).toLocaleString() : '-' }}</span>
                                 </div>
                                 <div class="text-center mt-4 mb-2">
-                                    <inertia-link href="subscription" class="btn btn-success px-2  text-white"
-                                        style="font-size:12px; font-weight: 700;"
+                                    <inertia-link href="subscription" class="btn px-2  text-white"
+                                        style="font-size:12px; font-weight: 700; background-color: #981d87;"
                                         v-if="subscription && subscription.status != 'active'">
                                         Proceed to payment
                                     </inertia-link>
                                     <a href="https://helpdesk.edutams.net/" target="_blank"
-                                        class="btn btn-success px-2 text-white"
-                                        style="font-size:12px; font-weight: 700;" v-else>
+                                        class="btn px-2 text-white wema_color" style="font-size:12px; font-weight: 700;"
+                                        v-else>
                                         Contact Support
                                     </a>
                                 </div>
@@ -178,7 +176,8 @@
                                             <ul class="list-group">
                                                 <li v-for="user in users" :key="user.id" class="list-group-item"
                                                     id="hover" @click="setCurrUser(user.id)" style="cursor:pointer">
-                                                    {{ ' ' + ' ' + user.fullname + ' ' + ' - ' + ' ' + '(' + user.user_id +
+                                                    {{ ' ' + ' ' + user.fullname + ' ' + ' - ' + ' ' + '(' +
+                user.user_id +
                 ')' }}
                                                 </li>
 
@@ -217,7 +216,8 @@
                                             <ul class="list-group">
                                                 <li v-for="user in users" :key="user.id" class="list-group-item"
                                                     id="hover" @click="setCurrUser(user.id)" style="cursor:pointer">
-                                                    {{ ' ' + ' ' + user.fullname + ' ' + ' - ' + ' ' + '(' + user.user_id +
+                                                    {{ ' ' + ' ' + user.fullname + ' ' + ' - ' + ' ' + '(' +
+                user.user_id +
                 ')' }}
                                                 </li>
                                             </ul>
@@ -255,7 +255,7 @@
                                     <table class="table table-sm table-striped table-hover mb-2">
                                         <tbody>
                                             <tr>
-                                                <td style="background:#48bd48; color:white; font-size:10px"> Total
+                                                <td style="background:#981d87; color:white; font-size:10px"> Total
                                                     Student</td>
                                                 <td>
                                                     <inertia-link href="/user_management/students"
@@ -267,7 +267,7 @@
 
                                             </tr>
                                             <tr>
-                                                <td style="background:#48bd48; color:white; font-size:10px"> Total Staff
+                                                <td style="background:#981d87; color:white; font-size:10px"> Total Staff
                                                 </td>
                                                 <inertia-link href="/user_management/staff"
                                                     style="text-decoration:none;" class="text-dark">
@@ -277,7 +277,7 @@
 
                                             </tr>
                                             <tr>
-                                                <td style="background:#48bd48; color:white; font-size:10px"> Total
+                                                <td style="background:#981d87; color:white; font-size:10px"> Total
                                                     Parent</td>
                                                 <inertia-link href="/user_management/parents"
                                                     style="text-decoration:none;" class="text-dark">
@@ -416,29 +416,29 @@
                     </div>
                     <div class="card-body container">
                         <table class="table table-sm table-striped table-hover table-responsive-sm">
-                            <thead style="background:#1ca31c; color:white;">
+                            <thead style="background:#981d87; color:white;">
                                 <th width="20%">{{ session.session.sesname }} </th>
                                 <th>Settlements </th>
                                 <th>No. of Transactions </th>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td style="background:#48bd48; color:white;"> Today</td>
+                                    <td style="background:#981d87; color:white;"> Today</td>
                                     <td> <strong> 0.00 </strong> </td>
                                     <td> <strong> 0 </strong> </td>
                                 </tr>
                                 <tr>
-                                    <td style="background:#48bd48; color:white;"> This Week </td>
+                                    <td style="background:#981d87; color:white;"> This Week </td>
                                     <td> <strong> 0.00 </strong> </td>
                                     <td> <strong> 0 </strong> </td>
                                 </tr>
                                 <tr>
-                                    <td style="background:#48bd48; color:white;"> This Month </td>
+                                    <td style="background:#981d87; color:white;"> This Month </td>
                                     <td> <strong> 0.00 </strong> </td>
                                     <td> <strong> 0 </strong> </td>
                                 </tr>
                                 <tr>
-                                    <td style="background:#48bd48; color:white;"> This Year </td>
+                                    <td style="background:#981d87; color:white;"> This Year </td>
                                     <td> <strong> 0.00 </strong> </td>
                                     <td> <strong> 0 </strong> </td>
                                 </tr>
@@ -448,7 +448,7 @@
                                         <div class=""
                                             v-if="subscription && (subscription.my_plans.plan_id != 22 && subscription.my_plans.plan_id != 29 && subscription.my_plans.plan_id != 30)">
                                             <inertia-link href="bursary/settlements2"
-                                                class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-success btn-sm ml-2 mb-2">view
+                                                class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-primary btn-sm ml-2 mb-2">view
                                                 Setttlement</inertia-link>
                                         </div>
                                     </td>
@@ -456,7 +456,7 @@
                                         <div class=""
                                             v-if="subscription && (subscription.my_plans.plan_id != 22 && subscription.my_plans.plan_id != 29 && subscription.my_plans.plan_id != 30)">
                                             <inertia-link href="bursary/onlineTransaction2"
-                                                class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-success btn-sm ml-2 mb-2">view
+                                                class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-primary btn-sm ml-2 mb-2">view
                                                 Transaction</inertia-link>
                                         </div>
                                     </td>
@@ -477,7 +477,7 @@
                     </div>
                     <div class="card-body container">
                         <table class="table table-sm table-striped table-hover table-responsive-sm">
-                            <thead style="background:#1ca31c; color:white;">
+                            <thead style="background:#981d87; color:white;">
                                 <th width="20%">{{ session.session.sesname }} </th>
                                 <th>Min. Expected </th>
                                 <th>Actual Income </th>
@@ -485,19 +485,19 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td style="background:#48bd48; color:white;"> First Term</td>
+                                    <td style="background:#981d87; color:white;"> First Term</td>
                                     <td> <strong>{{ stats.first_term_expected }} </strong> </td>
                                     <td> <strong> {{ stats.first_paid_amount }}</strong> </td>
                                     <td> <strong> {{ stats.first_owe_amount }}</strong> </td>
                                 </tr>
                                 <tr>
-                                    <td style="background:#48bd48; color:white;"> Second </td>
+                                    <td style="background:#981d87; color:white;"> Second </td>
                                     <td> <strong>{{ stats.second_term_expected }} </strong> </td>
                                     <td> <strong> {{ stats.second_paid_amount }}</strong> </td>
                                     <td> <strong> {{ stats.second_owe_amount }}</strong> </td>
                                 </tr>
                                 <tr>
-                                    <td style="background:#48bd48; color:white;"> Third Term</td>
+                                    <td style="background:#981d87; color:white;"> Third Term</td>
                                     <td> <strong>{{ stats.third_term_expected }} </strong> </td>
                                     <td> <strong> {{ stats.third_paid_amount }}</strong> </td>
                                     <td> <strong> {{ stats.third_owe_amount }}</strong> </td>
@@ -507,7 +507,7 @@
                         <div class="text-center"
                             v-if="subscription && (subscription.my_plans.plan_id != 22 && subscription.my_plans.plan_id != 29 && subscription.my_plans.plan_id != 30)">
                             <a href="/bursary/overview"
-                                class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-success btn-sm ml-2 mb-2">View
+                                class="btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-primary btn-sm ml-2 mb-2">View
                                 Payment List</a>
                         </div>
                     </div>
@@ -529,13 +529,14 @@
                                     <div class="vertical-timeline-item vertical-timeline-element"
                                         v-for="(activity, index) in activities.data" :key="index">
                                         <div><span class="vertical-timeline-element-icon bounce-in">
-                                                <i class="badge badge-dot badge-dot-xl badge-success"
+                                                <i class="badge badge-dot badge-dot-xl badge-primary"
                                                     :class="{ 'badge-primary': index % 3 === 0, 'badge-alternate': index % 2 !== 0 }"></i>
                                             </span>
                                             <div class="vertical-timeline-element-content bounce-in">
                                                 <h6 class="timeline-title">
-                                                    <span class="text-info">
-                                                        <inertia-link style="width: 100% !important" :id="'user' + index"
+                                                    <span class="text-primary">
+                                                        <inertia-link style="width: 100% !important"
+                                                            :id="'user' + index"
                                                             :href="$route('app.profile', { id: activity.causer_id })"
                                                             class="profile">{{ activity.fullname }}</inertia-link>
                                                         <!-- tool tip -->
@@ -545,7 +546,7 @@
                                                     </span>
                                                     {{ activity.description }}
                                                 </h6>
-                                                <p> <span class="text-success"
+                                                <p> <span class="text-primary"
                                                         :class="{ 'text-primary': index % 3 === 0, 'text-alternate': index % 2 !== 0 }">
                                                         {{ activity.my_updated_at }}</span></p><span
                                                     class="vertical-timeline-element-date"></span>
@@ -568,7 +569,7 @@
                         <div class="d-block text-center card-footer"
                             v-if="subscription && (subscription.my_plans.plan_id != 22 && subscription.my_plans.plan_id != 29 && subscription.my_plans.plan_id != 30)">
                             <button
-                                class=" btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-success btn-sm"
+                                class=" btn-icon btn-hover-shine btn-shadow btn-dashed btn btn-outline-primary btn-sm"
                                 @click="activityLog">View more</button>
                         </div>
                     </div>
@@ -590,10 +591,10 @@
                                 <h3>Your {{ previous_term.term_name + ' for ' + previous_session.sesname }} session has
                                     ended !!!</h3>
                                 <p class="text-info">You need to create {{ next_term.term_name }} for {{
-                next_session.sesname }} session</p>
+                                    next_session.sesname }} session</p>
                                 <div>
                                     <inertia-link href="/academics/session-term-week"
-                                        class="btn btn-success text-white">Create Term</inertia-link>
+                                        class="btn btn-primary text-white">Create Term</inertia-link>
                                 </div>
                             </div>
                         </div>
@@ -611,10 +612,10 @@
                             <i class="fa fa-times-circle-o" aria-hidden="true" @click="dismiss"></i>
                             <div class="px-md-5 pt-md-3">
                                 <h3>Your School Portal is active for {{ previous_term.term_name + ' ' +
-                previous_session.sesname }} session</h3>
+                                    previous_session.sesname }} session</h3>
                                 <p class="text-info">You need to subscribe for your active session-term</p>
                                 <div>
-                                    <inertia-link href="/subscription" class="btn btn-success text-white">Subscribe
+                                    <inertia-link href="/subscription" class="btn btn-primary text-white">Subscribe
                                         Now</inertia-link>
 
                                 </div>
@@ -970,5 +971,9 @@ export default {
 
 .popup .alert i:hover {
     color: #28a745;
+}
+
+.wema_color {
+    background-color: #981d87;
 }
 </style>

@@ -198,7 +198,7 @@ class BursaryInvoiceController extends Controller
         $invoice_number = '';
         $due_balance = 0;
 
-        $nomenclature = ResultCommentNomenclature::where(['sub_school_id' => $sub_school_id, 'position_name' => 'Principal'])->first();
+        $nomenclature = ResultCommentNomenclature::where(['sub_school_id' => $sub_school_id, 'id' => 1])->first();
 
 
         $invoices = BursaryInvoice::join('bursary_schedules as bs', 'bursary_invoices.bursary_schedule_id', 'bs.id')
@@ -422,7 +422,7 @@ class BursaryInvoiceController extends Controller
         $sub_school_id = Cookie::get('current_sub_school');
         $subschool_info = SubSchool::where('id', $sub_school_id)->first();
 
-        $nomenclature = ResultCommentNomenclature::where(['sub_school_id' => $sub_school_id, 'position_name' => 'Principal'])->first();
+        $nomenclature = ResultCommentNomenclature::where(['sub_school_id' => $sub_school_id, 'id' => 1])->first();
 
         $student_info =  StudentRegistration::with(['class_description' => function ($class) {
             $class->with('myClass.myClass')

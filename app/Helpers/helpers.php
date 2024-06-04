@@ -312,8 +312,8 @@ function checkPaid($user_id, $scheduleID)
 function UpdateInvoicePayment($user_id, $scheduleID, $amount)
 {
     $invoice = BursaryInvoice::where(['user_id' => $user_id, 'bursary_schedule_id' => $scheduleID])->first();
-    
-    if($invoice) {
+
+    if ($invoice) {
         $newPaidAmount = (is_null($invoice->paid_amount) ? 0 : intval($invoice->paid_amount)) + intval($amount);
         $invoice->paid_amount = $newPaidAmount;
         $invoice->balance = intval($invoice->schedule_amount) - intval($newPaidAmount);
@@ -970,7 +970,11 @@ function studentAnalyticsReport($session_term, $sub_sch_id = null)
 
 
     $first_std_reg = StudentRegistration::orderBy('id', 'ASC')->first();
-    $first_session = SessionTerm::where('id', $first_std_reg->session_term_id)->first();
+    if ($first_std_reg) {
+        $first_session = SessionTerm::where('id', $first_std_reg->session_term_id)->first()->session_id;
+    } else {
+        $first_session = tenant('session_id');
+    }
     // dd($active_sess_term);
     // $student = $event->student;
 
@@ -1090,7 +1094,11 @@ function teacherAnalyticsReport($session_term, $sub_sch_id = null)
 
 
     $first_std_reg = StudentRegistration::orderBy('id', 'ASC')->first();
-    $first_session = SessionTerm::where('id', $first_std_reg->session_term_id)->first();
+    if ($first_std_reg) {
+        $first_session = SessionTerm::where('id', $first_std_reg->session_term_id)->first()->session_id;
+    } else {
+        $first_session = tenant('session_id');
+    }
 
     DB::beginTransaction();
     $school_analytic = SchoolAnalyticReport::firstOrNew([
@@ -1100,7 +1108,7 @@ function teacherAnalyticsReport($session_term, $sub_sch_id = null)
         'session_id' => $active_sess_term->session_id,
         'term_id' => $active_sess_term->term_id
     ]);
-    $school_analytic->created_session = $first_session->session_id;
+    $school_analytic->created_session = $first_session;
     $school_analytic->teacher_total = $teacher_total;
     $school_analytic->admin_total = $admin_total;
     $school_analytic->male_teachers_total = $male_teachers_total;
@@ -1202,7 +1210,11 @@ function parentAnalyticsreport($session_term, $sub_sch_id = null)
     $totalCount = count($parent_student); //+ count($parent_prospective);
 
     $first_std_reg = StudentRegistration::orderBy('id', 'ASC')->first();
-    $first_session = SessionTerm::where('id', $first_std_reg->session_term_id)->first();
+    if ($first_std_reg) {
+        $first_session = SessionTerm::where('id', $first_std_reg->session_term_id)->first()->session_id;
+    } else {
+        $first_session = tenant('session_id');
+    }
 
     DB::beginTransaction();
     $school_analytic = SchoolAnalyticReport::firstOrNew([

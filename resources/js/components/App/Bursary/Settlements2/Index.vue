@@ -14,6 +14,7 @@
               :content="'Allows you to check all settlements made'">
             </b-popover>
           </div>
+
           <!-- <div class="btn-actions-pane-right">
               <button class="btn btn-md btn-focus float-right" type="button" @click="$bvModal.show('add-paynamet')">
                 <i class="fa fa-sliders mr-2" aria-hidden="true"></i>
