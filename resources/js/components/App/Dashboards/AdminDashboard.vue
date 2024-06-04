@@ -134,8 +134,8 @@
                                         Proceed to payment
                                     </inertia-link>
                                     <a href="https://helpdesk.edutams.net/" target="_blank"
-                                        class="btn btn-success px-2 text-white"
-                                        style="font-size:12px; font-weight: 700;" v-else>
+                                        class="btn px-2 text-white wema_color" style="font-size:12px; font-weight: 700;"
+                                        v-else>
                                         Contact Support
                                     </a>
                                 </div>
@@ -971,5 +971,9 @@ export default {
 
 .popup .alert i:hover {
     color: #28a745;
+}
+
+.wema_color {
+    background-color: #981d87;
 }
 </style>
