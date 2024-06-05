@@ -28,10 +28,10 @@ class TenantAdminSeeder extends Seeder
                 'is_admin' => 2
             ),
             array(
-                'email' => "crownbirth@gmail.com",
-                'lname' => 'Crownbirth',
-                'fname' => 'Limited',
-                'address' => 'Igbomokun Ijebu-ife',
+                'email' => "wema@gmail.com",
+                'lname' => 'Wema',
+                'fname' => 'Bank',
+                'address' => '54 Marina, Lagos Island Lagos State, Nigeria',
                 'image' => "https://ik.imagekit.io/edx82gwzy/istockphoto-1332100919-612x612.jpg?updatedAt=1710424155848",
                 'lga_id' => 571,
                 'password' => bcrypt('!Crownbirth2#'),
