@@ -3,7 +3,7 @@
     <div class="main-card mb-4 mt-4 card" v-if="userHasPermission('bursary.paymentname.view')">
         <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
         <div class="card-header">
-          <i class="header-icon pe-7s-ribbon icon-gradient bg-plum-plate"></i>Payment Name  &nbsp; <b-badge href="#" variant="info" id="classManager" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+          <i class="header-icon pe-7s-ribbon icon-gradient bg-primary"></i>Payment Name  &nbsp; <b-badge href="#" variant="primary" id="classManager" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
           <b-popover :target="'classManager'"
               :placement="'right'"
               title="Payment Name"
@@ -167,7 +167,7 @@
         <b-modal id="add-paynamet" hide-footer v-if="userHasPermission('bursary.paymentname.create')">
           <template v-slot:modal-title>
             Add New Payment Name
-            <b-badge href="#" variant="info" id="payname" pill>
+            <b-badge href="#" variant="primary" id="payname" pill>
               <i class="fa fa-question" aria-hidden="true"></i>
             </b-badge>
           </template>
@@ -186,7 +186,7 @@
         <b-modal id="edit-bank-details" hide-footer v-if="userHasPermission('bursary.paymentname.bankedit')">
           <template v-slot:modal-title>
             Edit {{currentPayname.name}} bank details
-            <b-badge href="#" variant="info" id="bankdetails" pill>
+            <b-badge href="#" variant="primary" id="bankdetails" pill>
               <i class="fa fa-question" aria-hidden="true"></i>
             </b-badge>
           </template>

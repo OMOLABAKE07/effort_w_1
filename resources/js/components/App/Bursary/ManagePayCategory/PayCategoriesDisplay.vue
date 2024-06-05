@@ -26,10 +26,10 @@
             class="card-header-title font-size-lg text-capitalize font-weight-normal"
           >
             <i
-              class="header-icon pe-7s-cash icon-gradient bg-plum-plate mr-2"
+              class="header-icon pe-7s-cash icon-gradient bg-primary mr-2"
             ></i>
             View Payment Schedule &nbsp;
-            <b-badge href="#" variant="info" id="sche" pill
+            <b-badge href="#" variant="primary" id="sche" pill
               ><i class="fa fa-question" aria-hidden="true"></i
             ></b-badge>
             <b-popover
@@ -132,7 +132,7 @@
                   class="col-12 col-md-2 btn-large mb-3 d-flex justify-content-center"
                 >
                   <button
-                    class="btn btn-lg btn-success"
+                    class="btn btn-lg btn-primary"
                     type="button"
                     @click="
                       fetchPayCategories(selectedSesTerm, selectedClass),
@@ -293,7 +293,7 @@ export default {
     return {
       heading: "Payment Schedule",
       subheading: "View Payment Schedule",
-      icon: "header-icon pe-7s-piggy icon-gradient bg-tempting-azure",
+      icon: "header-icon pe-7s-piggy icon-gradient bg-primary",
       slickOptions2: {
         slidesToShow: 1,
         dots: true,

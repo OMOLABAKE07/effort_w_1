@@ -4,9 +4,9 @@
           <VueElementLoading :active="weekTermLoading" spinner="line-scale" color="var(--primary)" />
             <div class="card-header-tab card-header">
               <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
-                <i class="header-icon lnr-list icon-gradient bg-amy-crisp"></i>
+                <i class="header-icon lnr-list icon-gradient bg-primary"></i>
                 Manage Weeks
-                <b-badge href="#" variant="info" class="ml-2" id="weekTermI" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+                <b-badge href="#" variant="primary" class="ml-2" id="weekTermI" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
                 <b-popover :target="'weekTermI'"
                            :placement="'right'"
                             title="Week/Term Help"

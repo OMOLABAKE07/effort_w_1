@@ -5,7 +5,7 @@
         <div class="row">  
           <div class="col-12">
               <h5 class="text-muted" style="display:inline;"><b>Position </b></h5>
-              <h5 class="text-muted" style="display:inline; float:right;"><b-badge href="#" variant="info" id="newpos" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+              <h5 class="text-muted" style="display:inline; float:right;"><b-badge href="#" variant="primary" id="newpos" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
                 <b-popover :target="'newpos'"
                         :placement="'right'"
                         title="Add Position"
@@ -132,3 +132,4 @@ export default {
 
 <style scoped>
 </style>
+

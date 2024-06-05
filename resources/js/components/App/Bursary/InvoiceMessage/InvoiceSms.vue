@@ -148,7 +148,7 @@
               </div>
             </div>
             <div class="col-md-6 text-center" v-if="filter.classDescId && filter.progId && filter.sessTermId">
-              <button class="btn btn-success" type="button" @click="populate()">
+              <button class="btn btn-primary" type="button" @click="populate()">
                 Fetch Parent Number
               </button>
             </div>
@@ -278,7 +278,7 @@
                     </tbody>
                   </table>
                   <button v-if="checkedData != null && checkedData.length > 0" type="button"
-                    class="mr-2 btn btn-alternate float-right mt-2" @click="ResendSms">
+                    class="mr-2 btn btn-primary float-right mt-2" @click="ResendSms">
                     Resend Invoice
                   </button>
                 </div>

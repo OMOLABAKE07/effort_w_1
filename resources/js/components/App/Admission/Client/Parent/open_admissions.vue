@@ -74,7 +74,7 @@ export default {
   data () {
     return {
     heading: "Open Admissions",
-    icon: "pe-7s-add icon-gradient bg-tempting-azure",
+    icon: "pe-7s-add icon-gradient bg-primary",
     admLoading:false,
     tenant: {},
     admission: {}

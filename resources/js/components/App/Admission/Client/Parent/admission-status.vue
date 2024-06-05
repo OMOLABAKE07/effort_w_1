@@ -20,7 +20,7 @@
             <div class="col-sm-8">
                 <div class="card-hover-shadow-2x mb-3 card">
                     <div class="card-header font-size-lg text-capitalize font-weight-normal">
-                        <i class="header-icon lnr-menu-circle icon-gradient bg-plum-plate"></i>
+                        <i class="header-icon lnr-menu-circle icon-gradient bg-primary"></i>
                         Basic Information
                     </div>
                     <div class="card-body">
@@ -133,7 +133,7 @@ export default {
   data: () => ({
     heading: "Admission Status",
     // subheading: "Setup ",
-    icon: "pe-7s-users icon-gradient bg-tempting-azure",
+    icon: "pe-7s-users icon-gradient bg-primary",
     loading: false,
     paymentname:{
         name: ''

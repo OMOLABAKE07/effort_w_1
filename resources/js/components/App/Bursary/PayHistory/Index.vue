@@ -13,9 +13,9 @@
       <div class="card-hover-shadow-2x mb-3 card">
         <div class="card-header-tab card-header">
           <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
-            <i class="header-icon pe-7s-cash icon-gradient bg-plum-plate mr-2 "></i>
+            <i class="header-icon pe-7s-cash icon-gradient bg-primary mr-2 "></i>
             Payment History   &nbsp;
-            <b-badge href="#" variant="info" id="hist" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+            <b-badge href="#" variant="primary" id="hist" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
             <b-popover target="hist"
                       :placement="'right'"
                       title="Payment History"

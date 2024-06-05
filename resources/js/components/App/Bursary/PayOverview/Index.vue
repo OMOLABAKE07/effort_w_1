@@ -108,7 +108,7 @@ export default {
     return {
     heading: "Payment Report",
     subheading:"Manage Payment Report",
-    icon: "header-icon pe-7s-piggy icon-gradient bg-tempting-azure",
+    icon: "header-icon pe-7s-piggy icon-gradient bg-primary",
     tabs: TABS,
     currentTab: 'tab1',
     slickOptions2: {

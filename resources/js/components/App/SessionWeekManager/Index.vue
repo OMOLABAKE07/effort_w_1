@@ -15,12 +15,12 @@
                   class="card-header-title font-size-lg text-capitalize font-weight-normal"
                 >
                   <i
-                    class="header-icon lnr-list icon-gradient bg-amy-crisp"
+                    class="header-icon lnr-list icon-gradient bg-primary"
                   ></i>
                   Manage Sessions & Session/Term
                   <b-badge
                     href="#"
-                    variant="info"
+                    variant="primary"
                     class="ml-2"
                     id="sesTerm"
                     pill

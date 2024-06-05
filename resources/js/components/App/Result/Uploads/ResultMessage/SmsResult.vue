@@ -188,7 +188,7 @@
                 </div>
               </div>
               <div class="col-md-6 text-center" v-if="filter.classDescId && filter.progId && filter.sessTermId">
-                <button class="btn btn-success" type="button" @click="populate()">
+                <button class="btn btn-primary" type="button" @click="populate()">
                   Fetch Parent Number
                 </button>
               </div>
@@ -394,7 +394,7 @@
                   https//ademolabadmus-result-jss2.potters-college.net</a>
               </div>
               <div class="mt-3" v-if="loader">
-                <button type="button" class="mr-2 btn btn-success float-right" @click="sendSms">
+                <button type="button" class="mr-2 btn btn-Primary float-right" @click="sendSms">
                   Send Result
                 </button>
               </div>

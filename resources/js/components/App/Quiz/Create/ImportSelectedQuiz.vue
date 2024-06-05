@@ -63,7 +63,7 @@
                         <div class="col-md-6" v-for="(op, index) in JSON.parse(q.options)" :key="index">
                           <button type="button" tabindex="0" class="center-elem dropdown-item">
                             <div v-if="op.status == true" class="ml-0 mr-3">
-                              <b-badge pill variant="success"><i class="pe-7s-check"></i></b-badge>
+                              <b-badge pill variant="primary"><i class="pe-7s-check"></i></b-badge>
                             </div>
                             <div v-if="op.status == false" class="ml-0 mr-3 badge badge-dot badge-dot-xl badge-secondary">
                             </div>
@@ -85,7 +85,7 @@
         <b-modal id="createName" hide-footer size="xl">
           <template v-slot:modal-title>
             Create New Quiz
-            <b-badge href="#" variant="info" id="creatNameHelp" pill><i class="fa fa-question"
+            <b-badge href="#" variant="primary" id="creatNameHelp" pill><i class="fa fa-question"
                 aria-hidden="true"></i></b-badge>
             <b-popover :target="'creatNameHelp'" :placement="'right'" title="Live Class" triggers="hover focus"
               :content="'Here a teacher can set a live class and Students can join a live class for their respective subjects. '">
@@ -154,7 +154,7 @@
                         <div class="col-md-6" v-for="(op, index) in JSON.parse(q.options)" :key="index">
                           <button type="button" tabindex="0" class="center-elem dropdown-item">
                             <div v-if="op.status == true" class="ml-0 mr-3">
-                              <b-badge pill variant="success"><i class="pe-7s-check"></i></b-badge>
+                              <b-badge pill variant="primary"><i class="pe-7s-check"></i></b-badge>
                             </div>
                             <div v-if="op.status == false" class="ml-0 mr-3 badge badge-dot badge-dot-xl badge-secondary">
                             </div>
@@ -176,7 +176,7 @@
         <b-modal id="createName" hide-footer size="xl">
           <template v-slot:modal-title>
             Create New Quiz
-            <b-badge href="#" variant="info" id="creatNameHelp" pill><i class="fa fa-question"
+            <b-badge href="#" variant="primary" id="creatNameHelp" pill><i class="fa fa-question"
                 aria-hidden="true"></i></b-badge>
             <b-popover :target="'creatNameHelp'" :placement="'right'" title="Live Class" triggers="hover focus"
               :content="'Here a teacher can set a live class and Students can join a live class for their respective subjects. '">
@@ -290,7 +290,7 @@ export default {
 
   metaInfo() {
     return {
-      title: "Manage Quiz - EDUTAMS",
+      title: "Manage Quiz - Wedu",
     };
   },
 

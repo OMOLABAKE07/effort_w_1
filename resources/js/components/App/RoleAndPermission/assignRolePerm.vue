@@ -3,7 +3,7 @@
         <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
         <div class="col-md-12">
             <div class="card shadow">
-                <div class="card-header"><i class="header-icon pe-7s-key icon-gradient bg-plum-plate"></i>Manage User Permission/Role             
+                <div class="card-header"><i class="header-icon pe-7s-key icon-gradient bg-primary"></i>Manage User Permission/Role             
                 </div>
                 <div class="card-body">
                     <div class="row">

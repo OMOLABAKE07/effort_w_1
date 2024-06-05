@@ -18,7 +18,7 @@
           All Registered Students
         </div>
         <div class="col-md-4 ml-2" v-if="migrate">
-          <button @click="migrateStudent()" class="btn btn-success">Register All Student to Current Term</button>
+          <button @click="migrateStudent()" class="btn btn-primary">Register All Student to Current Term</button>
 
         </div>
 
@@ -31,7 +31,7 @@
 
         <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
 
-          <a target="_blank" class="btn btn-success mr-2 btn-actions-pane-right" v-if="userHasPermission('setup.registration.student_registration.create')
+          <a target="_blank" class="btn btn-primary mr-2 btn-actions-pane-right" v-if="userHasPermission('setup.registration.student_registration.create')
     ">
 
             <inertia-link style="width: 100% !important" target="_blank" :href="'/academics/manage-courses'"
@@ -44,11 +44,11 @@
             </span>
             <div>
               <button type="button" tabindex="0" class="dropdown-item" @click="$bvModal.show('register-student')">
-                <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
+                <i class="pe-7s-plus icon-gradient bg-primary mr-2"></i>
                 <span>Add Student to class</span>
               </button>
               <button type="button" tabindex="0" class="dropdown-item" @click="$bvModal.show('enrol-student')">
-                <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
+                <i class="pe-7s-plus icon-gradient bg-primary mr-2"></i>
                 <span>Enrol All Students to Term</span>
               </button>
               <!-- <button v-if="
@@ -64,20 +64,20 @@
               </button> -->
               <button type="button" tabindex="0" class="dropdown-item"
                 @click="$bvModal.show('show-class-distribution')">
-                <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
+                <i class="pe-7s-plus icon-gradient bg-primary mr-2"></i>
                 <span>View Class Distribution</span>
               </button>
 
               <button type="button" tabindex="0" class="dropdown-item" v-if="userHasPermission('setup.registration.student_registration.create')
     ">
-                <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
+                <i class="pe-7s-plus icon-gradient bg-primary mr-2"></i>
                 <inertia-link style="width: 100% !important" :href="'/academics/manage-courses'" class="profile">Manage
                   Student courses</inertia-link>
               </button>
 
               <button type="button" tabindex="0" class="dropdown-item" v-if="userHasPermission('setup.registration.student_registration.create')
     ">
-                <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
+                <i class="pe-7s-plus icon-gradient bg-primary mr-2"></i>
                 <inertia-link style="width: 100% !important" :href="'/academics/manage-registration'"
                   class="profile">Manage Student registration</inertia-link>
               </button>
@@ -142,7 +142,7 @@
             </div>
           </div>
           <div class="col-md-1 col-12 text-center" @click="searchRegistered">
-            <button class="btn btn-success">
+            <button class="btn btn-primary">
               Search
             </button>
           </div>
@@ -245,7 +245,7 @@
   )
     ">
                         <button type="button" tabindex="0" class="dropdown-item">
-                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                          <i class="pe-7s-note icon-gradient bg-primary mr-2"></i>
                           <inertia-link style="width: 100% !important"
                             :href="$route('app.profile', { id: reg_std.uuid })" class="profile">View
                             Details</inertia-link>
@@ -257,7 +257,7 @@
     ">
                         <button type="button" tabindex="0" class="dropdown-item"
                           @click="$bvModal.show('edit-class'); setCurrentStudent(reg_std)">
-                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                          <i class="pe-7s-note icon-gradient bg-primary mr-2"></i>
                           <span>Change Class</span>
                         </button>
                       </div>
@@ -269,7 +269,7 @@
     $bvModal.show('attach-parent');
   setCurrentStudent(reg_std);
   ">
-                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                          <i class="pe-7s-note icon-gradient bg-primary mr-2"></i>
                           <span>Attach Parent</span>
                         </button>
                       </div>
@@ -279,7 +279,7 @@
     ">
                         <button type="button" tabindex="0" class="dropdown-item"
                           @click="removeParent(reg_std.uuid, reg_std.parent_id)">
-                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                          <i class="pe-7s-note icon-gradient bg-primary mr-2"></i>
                           <span>Remove Parent</span>
                         </button>
                       </div>
@@ -312,7 +312,7 @@
     $bvModal.show('registered-courses');
   setCurrentStudent(reg_std);
   ">
-                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                          <i class="pe-7s-note icon-gradient bg-primary mr-2"></i>
                           <span>Manage Reg. Course</span>
                         </button>
                       </div>
@@ -322,7 +322,7 @@
     ">
                         <button type="button" tabindex="0" class="dropdown-item"
                           @click="$bvModal.show('change-student-image'); setCurrentStudent(reg_std)">
-                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                          <i class="pe-7s-note icon-gradient bg-primary mr-2"></i>
                           <span>Change Profile Picture</span>
                         </button>
                       </div>
@@ -335,13 +335,13 @@
     $bvModal.show('change-pay-cat');
   setCurrentStudent(reg_std);
   ">
-                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                          <i class="pe-7s-note icon-gradient bg-primary mr-2"></i>
                           <span>Edit Pay Category</span>
                         </button>
                       </div>
                       <div v-if="userHasPermission('setup.registration.student_registration.register_course')">
                         <button type="button" tabindex="0" class="dropdown-item">
-                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                          <i class="pe-7s-note icon-gradient bg-primary mr-2"></i>
                           <inertia-link style="width: 100% !important"
                             :href="'/result/client/reportsheet/' + reg_std.uuid + '/' + filter.sessTermId"
                             class="profile">View Result</inertia-link>
@@ -352,7 +352,7 @@
   )
     ">
                         <button type="button" tabindex="0" class="dropdown-item" @click="deleteStudent(reg_std.uuid)">
-                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                          <i class="pe-7s-note icon-gradient bg-primary mr-2"></i>
                           <span>Remove From Class</span>
                         </button>
                       </div>
@@ -571,7 +571,7 @@ export default {
   },
   metaInfo() {
     return {
-      title: "EDUTAMS - Student Registration",
+      title: "Wedu - Student Registration",
     };
   },
   props: ['migrate', 'prev_ses_term'],

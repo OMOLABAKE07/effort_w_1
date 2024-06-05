@@ -3,7 +3,7 @@
       <div class="main-card mb-4 card">
         <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
         <div class="card-header">
-            <i class="header-icon pe-7s-video icon-gradient bg-plum-plate"></i>Live Class  &nbsp; <b-badge href="#" variant="info" id="liveClass" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+            <i class="header-icon pe-7s-video icon-gradient bg-primary"></i>Live Class  &nbsp; <b-badge href="#" variant="primary" id="liveClass" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
             <b-popover :target="'liveClass'"
                 :placement="'right'"
                 title="Live Class"
@@ -162,7 +162,7 @@
                                        @click="OpenUrl"
                                        v-if="live.status == '1'"
                                   >
-                                      <i class="pe-7s-video icon-gradient bg-happy-itmeo mr-2"></i>
+                                      <i class="pe-7s-video icon-gradient bg-primary mr-2"></i>
                                         <span>Start Class</span>
                                       
                                   </button>
@@ -173,7 +173,7 @@
                                     class="dropdown-item"
                                     @click="setCurrent(live); $bvModal.show('edit-class')"
                                   >
-                                    <i class="pe-7s-switch icon-gradient bg-strong-bliss mr-2"></i>
+                                    <i class="pe-7s-switch icon-gradient bg-primary mr-2"></i>
                                     <span>Edit Class</span>
                                   </button>
 

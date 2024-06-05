@@ -45,7 +45,7 @@ export default {
   data: () => ({
     heading: "My Applications",
     // subheading: "Setup ",
-    icon: "pe-7s-users icon-gradient bg-tempting-azure",
+    icon: "pe-7s-users icon-gradient bg-primary",
     loading: false,
     subSchoolId: Number,
     subschname: String,
