@@ -23,9 +23,9 @@
             <div  v-if="(currentTab === 'tab1') && (userHasPermission('messaging.create_mail'))" class="col-12">
                 <div class="main-card mb-3 card">
                     <div class="card-header">
-                        <i class="header-icon pe-7s-mail icon-gradient bg-plum-plate"></i>
+                        <i class="header-icon pe-7s-mail icon-gradient bg-primary"></i>
                             Mail Box &nbsp;
-                        <b-badge href="#" variant="info" id="mailBox" pill>
+                        <b-badge href="#" variant="primary" id="mailBox" pill>
                             <i class="fa fa-question" aria-hidden="true"></i>
                         </b-badge>
                     </div>
@@ -49,9 +49,9 @@
             <div class="col-12" v-if="(currentTab === 'tab2') && (userHasPermission('messaging.view_chat'))">
                 <div class="main-card mb-3 card">
                     <div class="card-header">
-                        <i class="header-icon pe-7s-comment icon-gradient bg-plum-plate"></i>
+                        <i class="header-icon pe-7s-comment icon-gradient bg-primary"></i>
                             Chats &nbsp;
-                        <b-badge href="#" variant="info" id="chats" pill>
+                        <b-badge href="#" variant="primary" id="chats" pill>
                             <i class="fa fa-question" aria-hidden="true"></i>
                         </b-badge>
                     </div>
@@ -75,9 +75,9 @@
             <div class="col-12" v-if="(currentTab === 'tab3') && userHasPermission('messaging.create_sms')">
                 <div class="main-card mb-3 card">
                     <div class="card-header">
-                        <i class="header-icon pe-7s-comment icon-gradient bg-plum-plate"></i>
+                        <i class="header-icon pe-7s-comment icon-gradient bg-primary"></i>
                             SMS &nbsp;
-                        <b-badge href="#" variant="info" id="sms" pill>
+                        <b-badge href="#" variant="primary" id="sms" pill>
                             <i class="fa fa-question" aria-hidden="true"></i>
                         </b-badge>
                         <div class="btn-actions-pane-right actions-icon-btn">
@@ -162,7 +162,7 @@ export default {
             loading: false,
             heading: "Messaging",
             subheading: "Send messages from here",
-            icon: "pe-7s-mail icon-gradient bg-tempting-azure",
+            icon: "pe-7s-mail icon-gradient bg-primary",
             loading: false,
             my_modal: Object,
             tabs: TABS,

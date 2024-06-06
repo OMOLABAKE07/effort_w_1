@@ -19,7 +19,7 @@
       color="var(--primary)"
     /> -->
       <div class="card-header">
-        <i class="header-icon pe-7s-check icon-gradient bg-plum-plate"></i>Marks Configuration For
+        <i class="header-icon pe-7s-check icon-gradient bg-primary"></i>Marks Configuration For
         {{ configurations.division.div_name }} Division
         <div class="btn-actions-pane-right text-capitalize">
           <button class="btn btn-focus" @click="resetConfig()">Reset</button>
@@ -282,7 +282,7 @@ export default {
   },
   metaInfo() {
     return {
-      title: "EDUTAMS - Mark Configuration",
+      title: "Wedu - Mark Configuration",
     };
   },
   layout: (h, page) => h(Main, [page]),

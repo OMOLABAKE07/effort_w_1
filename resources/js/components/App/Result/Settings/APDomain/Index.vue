@@ -17,7 +17,7 @@
 
     <div class="alert alert-warning" v-else>
       <p>The affective and psychomotor domain keys are yet to be configured , click the <b>Sync Configuration</b> button below to synchronize the configuration.</p>
-      <button class="btn btn-success" @click="syncConfig">Sync Configuration</button>
+      <button class="btn btn-primary" @click="syncConfig">Sync Configuration</button>
     </div>  
 
   </div>

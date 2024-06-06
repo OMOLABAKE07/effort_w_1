@@ -80,7 +80,7 @@
                         </div>
                     </div>
                     <div class="col-sm-3 mb-3" v-if="(form.recipient == 'all') || (form.recipient == 'group')">
-                        <button @click="generateUsers" type="button" class="btn btn-info btn-lg px-4">Generate</button>
+                        <button @click="generateUsers" type="button" class="btn btn-primary btn-lg px-4">Generate</button>
                     </div>
                 </div>
             </div>
@@ -104,7 +104,7 @@
                                 v-model="moreSearch"
                             >
                             <div class="input-group-append">
-                                <button type="button" class="btn btn-alternate btn-sm"><i class="fa fa-plus mr-2"></i> Add More</button>
+                                <button type="button" class="btn btn-primary btn-sm"><i class="fa fa-plus mr-2"></i> Add More</button>
                             </div>
                         </div>
                         <div class="panel-footer bg-light" v-if="moreUsers.length" style="position:absolute; z-index:1000;  cursor:pointer">
@@ -173,7 +173,7 @@ export default {
     },
     metaInfo() {
         return {
-            title: "EDUTAMS - SMS",
+            title: "Wedu - SMS",
         };
     },
     data() {

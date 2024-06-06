@@ -17,13 +17,13 @@
             />
         <div class="card-header">
 
-          <i class="header-icon lnr-checkmark-circle icon-gradient bg-plum-plate"></i>
+          <i class="header-icon lnr-checkmark-circle icon-gradient bg-primary"></i>
             Take Attendance &nbsp;
-          <b-badge href="#" variant="info" id="takeAttendance" pill>
+          <b-badge href="#" variant="primary" id="takeAttendance" pill>
             <i class="fa fa-question" aria-hidden="true"></i>
           </b-badge>
           <div class="btn-actions-pane-right text-capitalize actions-icon-btn" v-if="userHasPermission('attendance.config')">
-            <button class="btn btn-outline-success" @click="$bvModal.show('total-school-open')"><span class="pe-7s-settings"></span> No. of days school opened</button>
+            <button class="btn btn-outline-primary" @click="$bvModal.show('total-school-open')"><span class="pe-7s-settings"></span> No. of days school opened</button>
 
             <!-- <inertia-link :href="$route('result.admin.mark_affective_and_psychomotor')" method="get" class="btn btn-outline-focus"><span class="pe-7s-settings"></span> Rate Student Affective Domain</inertia-link> -->
             <button class="btn btn-outline-focus" @click="$bvModal.show('attendance-config')"><span class="pe-7s-settings"></span> Attendance Config.</button>
@@ -35,12 +35,12 @@
           :placement="'right'"
           title="Take Attendance Help"
           triggers="hover focus"
-          :content="'Here teacher can select week and day from the dialog box below and switch between Morning and Afternoon to take morning or afternoon attendance for each student.'"
+          :content="''"
         ></b-popover>
         <div class="card-body">
           <div class="row justify-content-center">
             <div class="col-md-12">
-                <div class="alert alert-info text-center" v-if="config.length == 0">
+                <div class="alert alert-primary text-center" v-if="config.length == 0">
                  <p>Please click on <b>Attendance Config</b> to setup the attendance module and start taking attendance</p>
                 </div>
                <simple :class_descriptions = "class_descriptions" :weeks = "weeks" v-if="(config.length != 0) && (config.value == 'simple') && userHasPermission('attendance.takeattendance')"/>
@@ -59,7 +59,7 @@
     <b-modal id="attendance-config" hide-footer>
         <template v-slot:modal-title>
           Attendance Configuration
-          <b-badge href="#" variant="info" id="atConfig" pill>
+          <b-badge href="#" variant="primary" id="atConfig" pill>
             <i class="fa fa-question" aria-hidden="true"></i>
           </b-badge>
         </template>
@@ -114,7 +114,7 @@
       data(){
       return {
           heading: "Take Attendance",
-          icon: "pe-7s-check icon-gradient bg-tempting-azure",
+          icon: "pe-7s-check icon-gradient bg-primary",
           attendanceLoading: false,
           config:{},
           class_descriptions:{},

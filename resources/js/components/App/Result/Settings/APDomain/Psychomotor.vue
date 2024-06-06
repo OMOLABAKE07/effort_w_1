@@ -6,7 +6,7 @@
       color="var(--primary)"
     />    
     <div class="card-header">
-      <i class="header-icon pe-7s-check icon-gradient bg-plum-plate"></i>Psychomotor Domain
+      <i class="header-icon pe-7s-check icon-gradient bg-primary"></i>Psychomotor Domain
     </div>
     <div class="card-body">       
           <div class="row">        
@@ -37,7 +37,7 @@
                                 class="dropdown-item"
                                 @click="$bvModal.show('edit-psychomotor'); setCurrent(ps);"
                               >
-                                <i class="pe-7s-note icon-gradient bg-warning mr-2"></i>
+                                <i class="pe-7s-note icon-gradient bg-primary mr-2"></i>
                                 <span>Edit</span>
                               </button>
                             </div>
@@ -66,7 +66,7 @@
     <b-modal :id="'edit-psychomotor'" hide-footer>
         <template v-slot:modal-title>
           Edit
-          <b-badge href="#" variant="info" id="editGradeInfo" pill>
+          <b-badge href="#" variant="primary" id="editGradeInfo" pill>
             <i class="fa fa-question" aria-hidden="true"></i>
           </b-badge>
         </template>

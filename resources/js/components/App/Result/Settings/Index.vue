@@ -28,7 +28,7 @@
           <div class="main-card mb-4 card">
             <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
             <div class="card-header">
-              <i class="header-icon pe-7s-tools icon-gradient bg-plum-plate"></i>Grade Settings &nbsp; <b-badge href="#" variant="info" id="classManager" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+              <i class="header-icon pe-7s-tools icon-gradient bg-primary"></i>Grade Settings &nbsp; <b-badge href="#" variant="primary" id="classManager" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
               <b-popover :target="'classManager'"
                   :placement="'right'"
                   title="Grade Settings"
@@ -54,7 +54,7 @@
           <div class="main-card mb-4 card">
             <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
             <div class="card-header">
-              <i class="header-icon pe-7s-display1 icon-gradient bg-plum-plate"></i>Result Templates &nbsp; <b-badge href="#" variant="info" id="classManager" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+              <i class="header-icon pe-7s-display1 icon-gradient bg-primary"></i>Result Templates &nbsp; <b-badge href="#" variant="primary" id="classManager" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
               <b-popover :target="'classManager'"
                   :placement="'right'"
                   title="RESULT LAYOUTS"
@@ -76,7 +76,7 @@
           <div class="main-card mb-4 card">
             <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
             <div class="card-header">
-              <i class="header-icon pe-7s-check icon-gradient bg-plum-plate"></i>Marks Configuration  &nbsp; <b-badge href="#" variant="info" id="classManager" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+              <i class="header-icon pe-7s-check icon-gradient bg-primary"></i>Marks Configuration  &nbsp; <b-badge href="#" variant="primary" id="classManager" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
               <b-popover :target="'classManager'"
                   :placement="'right'"
                   title="MARKS CONFIGURATION"
@@ -98,7 +98,7 @@
           <div class="main-card mb-4 card">
             <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
             <div class="card-header">
-              <i class="header-icon pe-7s-check icon-gradient bg-plum-plate"></i>Affective & Psychomotor Domain Settings  &nbsp; <b-badge href="#" variant="info" id="classManager" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+              <i class="header-icon pe-7s-check icon-gradient bg-primary"></i>Affective & Psychomotor Domain Settings  &nbsp; <b-badge href="#" variant="primary" id="classManager" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
               <b-popover :target="'classManager'"
                   :placement="'right'"
                   title="AFFECTIVE & PSYCHOMOTOR DOMAIN"
@@ -120,7 +120,7 @@
           <div class="main-card mb-4 card">
             <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
             <div class="card-header">
-              <i class="header-icon pe-7s-check icon-gradient bg-plum-plate"></i>Comment Nomenclature &nbsp; <b-badge href="#" variant="info" id="classManager" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+              <i class="header-icon pe-7s-check icon-gradient bg-primary"></i>Comment Nomenclature &nbsp; <b-badge href="#" variant="primary" id="classManager" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
               <b-popover :target="'classManager'"
                   :placement="'right'"
                   title="Comment Nomenclature"
@@ -142,7 +142,7 @@
           <div class="main-card mb-4 card">
             <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
             <div class="card-header">
-              <i class="header-icon pe-7s-check icon-gradient bg-plum-plate"></i>Promotion Settings &nbsp; <b-badge href="#" variant="info" id="promotion" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+              <i class="header-icon pe-7s-check icon-gradient bg-primary"></i>Promotion Settings &nbsp; <b-badge href="#" variant="primary" id="promotion" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
               <b-popover :target="'promotion'"
                   :placement="'right'"
                   title="Promotion Settings"
@@ -170,7 +170,7 @@
                   <div class="col-md-12"> 
                       <div class="alert alert-warning">
                         <p>Result is not configured yet for this school, click the <b>Sync Configuration</b> button below to synchronize result configurations</p>
-                        <button class="btn btn-success" @click="syncConfig">Sync Configuration</button>
+                        <button class="btn btn-primary" @click="syncConfig">Sync Configuration</button>
                       </div>                              
                   </div>
               </div>      

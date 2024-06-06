@@ -13,7 +13,7 @@
         <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
 
         <div class="card-header">
-          <i class="header-icon lnr-checkmark-circle icon-gradient bg-plum-plate"></i>
+          <i class="header-icon lnr-checkmark-circle icon-gradient bg-primary"></i>
           Rate Students Affective and Psychomotor Level
         </div>
 
@@ -245,7 +245,7 @@ export default {
   layout: (h, page) => h(Main, [page]),
   metaInfo() {
     return {
-      title: "EDUTAMS - Mark Affective & Psychomotor",
+      title: "Wedu - Mark Affective & Psychomotor",
     };
   },
   data() {
