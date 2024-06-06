@@ -4,9 +4,9 @@
     <div class="content">
       <div class="main-card mb-3 card">
         <div class="card-header">
-          <i class="header-icon lnr-laptop-phone icon-gradient bg-plum-plate"></i>
+          <i class="header-icon lnr-laptop-phone icon-gradient bg-primary"></i>
           Subject Bank & Class Subject Manager &nbsp;
-          <b-badge href="#" variant="info" id="classManager" pill>
+          <b-badge href="#" variant="primary" id="classManager" pill>
             <i class="fa fa-question" aria-hidden="true"></i>
           </b-badge>
         </div>
@@ -53,7 +53,7 @@ export default {
   data: () => ({
     heading: "Subject Bank & Class Subject Manager",
     subheading: "Manage Subject Bank & Class Subject",
-    icon: "pe-7s-user icon-gradient bg-tempting-azure",
+    icon: "pe-7s-user icon-gradient bg-primary",
     loading: false,
 
     my_modal: Object,

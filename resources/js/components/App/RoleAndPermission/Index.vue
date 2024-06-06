@@ -108,7 +108,7 @@ export default {
     heading: "Roles & Permission",
     subheading:
       "Manage Roles & Permission.",
-    icon: "pe-7s-lock icon-gradient bg-tempting-azure",
+    icon: "pe-7s-lock icon-gradient bg-primary",
     tabs: TABS,
     currentTab: 'tab1',
   }),

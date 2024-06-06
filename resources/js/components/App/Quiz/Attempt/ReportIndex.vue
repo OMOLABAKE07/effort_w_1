@@ -30,7 +30,7 @@
                     <p class="text-warning" v-if="quizData.view_report == 'no'">Report not enabled for this Quiz</p>
                     <div class="mt-3">
                         <button type="button" v-if="quizData.view_report == 'yes'" @click="$bvModal.show('scoreBreakdown')" class="btn btn-alternate mr-2">View Report</button>
-                        <button type="button" class="btn btn-success" @click=" $bvModal.show('rate-quiz')">Rate Quiz</button>
+                        <button type="button" class="btn btn-primary" @click=" $bvModal.show('rate-quiz')">Rate Quiz</button>
                     </div>
                 </div>
             </div>   
@@ -61,7 +61,7 @@
      <!-- Quiz Report Modal  -->
     <b-modal id="scoreBreakdown" size="lg" hide-footer>
         <template v-slot:modal-title>
-           {{quizData.title}} <b-badge href="#" variant="info" id="quizReportHelp" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+           {{quizData.title}} <b-badge href="#" variant="primary" id="quizReportHelp" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
             <b-popover :target="'quizReportHelp'"
                 :placement="'right'"
                 title="Quiz Report"
@@ -77,7 +77,7 @@
         <b-modal id="rate-quiz" hide-footer size="sm">
           <template v-slot:modal-title>
             Rate Quiz
-            <b-badge href="#" variant="info" id="ratequiz" pill>
+            <b-badge href="#" variant="primary" id="ratequiz" pill>
               <i class="fa fa-question" aria-hidden="true"></i>
             </b-badge>
           </template>
@@ -136,7 +136,7 @@ export default {
 layout: (h, page) => h(Main, [page]),
 metaInfo() {
     return {
-      title: "EDUTAMS - Quiz Success Page" 
+      title: "Wedu - Quiz Success Page" 
     };
   },
   data () {

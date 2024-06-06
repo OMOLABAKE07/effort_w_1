@@ -2,7 +2,7 @@
     <div class="main-card mb-4 mt-4 card" v-if="userHasPermission('bursary.instalment.view')">
         <!-- <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" /> -->
         <div class="card-header">
-          <i class="header-icon pe-7s-timer icon-gradient bg-plum-plate"></i>Payment Installment  &nbsp; <b-badge href="#" variant="info" id="installment" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+          <i class="header-icon pe-7s-timer icon-gradient bg-primary"></i>Payment Installment  &nbsp; <b-badge href="#" variant="primary" id="installment" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
           <b-popover :target="'installment'"
               :placement="'right'"
               title="Payment Installment"
@@ -21,7 +21,7 @@
                 class="dropdown-item"
                 @click="$bvModal.show('add-install')"
               >
-                <i class="pe-7s-edit icon-gradient bg-grow-early mr-2"></i>
+                <i class="pe-7s-edit icon-gradient bg-primary mr-2"></i>
                 <span>Add New</span>
               </button>
             </div>
@@ -62,7 +62,7 @@
                                       v-if="install.is_sys == 'NO' && userHasPermission('bursary.instalment.edit')"
                                       @click="setCurrent(install); $bvModal.show('edit-install')"
                                   >
-                                      <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                                      <i class="pe-7s-note icon-gradient bg-primary mr-2"></i>
                                       <span>Edit Installment</span>
                                   </button>
 
@@ -73,7 +73,7 @@
                                     v-if="install.status == 'inactive' && userHasPermission('bursary.instalment.status')"
                                     @click="changeInstallStatus(install, 'active')"
                                   >
-                                    <i class="pe-7s-switch icon-gradient bg-strong-bliss mr-2"></i>
+                                    <i class="pe-7s-switch icon-gradient bg-primary mr-2"></i>
                                     <span>Activate Installment</span>
                                   </button>
 
@@ -84,7 +84,7 @@
                                     v-if="install.status == 'active' && userHasPermission('bursary.instalment.status')"
                                     @click="changeInstallStatus(install, 'inactive')"
                                   >
-                                    <i class="pe-7s-close-circle icon-gradient bg-strong-bliss mr-2"></i>
+                                    <i class="pe-7s-close-circle icon-gradient bg-primary mr-2"></i>
                                     <span>Deactivate Installment</span>
                                   </button>
                               </b-dropdown>

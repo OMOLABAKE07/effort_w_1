@@ -3,7 +3,7 @@
         <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
         <div class="col-md-12">
             <div class="card shadow">
-                <div class="card-header"><i class="header-icon pe-7s-config icon-gradient bg-plum-plate"></i>Roles
+                <div class="card-header"><i class="header-icon pe-7s-config icon-gradient bg-primary"></i>Roles
                 <div class="btn-actions-pane-right text-capitalize actions-icon-btn" v-if="userHasPermission('setup.alc.role.create')">
                     <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
                         <span slot="button-content">
@@ -25,7 +25,7 @@
                             class="dropdown-item"
                             @click="defaultRolePerm()"
                             >
-                            <i class="pe-7s-refresh icon-gradient bg-grow-early mr-2"></i>
+                            <i class="pe-7s-refresh icon-gradient bg-primary mr-2"></i>
                             <span> Sync Default Permission </span>
                             </button>
                         </div>
@@ -104,7 +104,7 @@
 
         <!-- Manage class modal  -->
         <b-modal id="Add-Role" hide-footer size="md" v-if="userHasPermission('setup.alc.role.create')">
-            <template v-slot:modal-title>Add New Role <b-badge href="#" variant="info" id="addNewRoleModal" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge></template>
+            <template v-slot:modal-title>Add New Role <b-badge href="#" variant="primary" id="addNewRoleModal" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge></template>
                 <b-popover :target="'addNewRoleModal'"
                           :placement="'right'"
                           title="Add New Role"
@@ -116,7 +116,7 @@
 
         <!-- Attach Permission modal  -->
         <b-modal id="Attach-Perm" hide-footer size="xl">
-            <template v-slot:modal-title>Attach Permission to {{selected_role.display_name}} Role <b-badge href="#" variant="info" id="attachPermModal" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge></template>
+            <template v-slot:modal-title>Attach Permission to {{selected_role.display_name}} Role <b-badge href="#" variant="primary" id="attachPermModal" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge></template>
                 <b-popover :target="'attachPermModal'"
                           :placement="'right'"
                           title="Attach Permission"
@@ -129,7 +129,7 @@
 
         <!-- View Permission modal  -->
         <b-modal id="View-Perm" hide-footer size="md">
-            <template v-slot:modal-title>View Permissions attached to {{selected_role.display_name}} Role <b-badge href="#" variant="info" id="viewPermModal" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge></template>
+            <template v-slot:modal-title>View Permissions attached to {{selected_role.display_name}} Role <b-badge href="#" variant="primary" id="viewPermModal" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge></template>
                 <b-popover :target="'viewPermModal'"
                           :placement="'right'"
                           title="View Permissions"

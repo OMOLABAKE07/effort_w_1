@@ -6,7 +6,7 @@
         <div class="row">
             <div class="col-12">
                 <div class="btn-actions-pane-right text-capitalize actions-icon-btn float-right">
-                    <b-badge href="#" variant="info" id="parentCreate" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>            
+                    <b-badge href="#" variant="primary" id="parentCreate" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>            
                     <b-popover :target="'parentCreate'"
                             :placement="'right'"
                             title="Add a single Parent"

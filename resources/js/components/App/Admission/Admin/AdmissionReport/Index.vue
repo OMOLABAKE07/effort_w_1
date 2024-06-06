@@ -23,9 +23,9 @@
             <div  v-if="currentTab === 'tab1'" class="col-12">
                 <div class="main-card mb-3 card">
                     <div class="card-header">
-                        <i class="header-icon lnr-menu-circle icon-gradient bg-plum-plate"></i>
+                        <i class="header-icon lnr-menu-circle icon-gradient bg-primary"></i>
                             Admission Overview &nbsp;
-                        <b-badge href="#" variant="info" id="admissionOverview" pill>
+                        <b-badge href="#" variant="primary" id="admissionOverview" pill>
                             <i class="fa fa-question" aria-hidden="true"></i>
                         </b-badge>
                     </div>
@@ -49,9 +49,9 @@
             <div class="col-12" v-if="currentTab === 'tab2'">
                 <div class="main-card mb-3 card">
                     <div class="card-header">
-                        <i class="header-icon lnr-menu-circle icon-gradient bg-plum-plate"></i>
+                        <i class="header-icon lnr-menu-circle icon-gradient bg-primary"></i>
                             Admission List &nbsp;
-                        <b-badge href="#" variant="info" id="admissionList" pill>
+                        <b-badge href="#" variant="primary" id="admissionList" pill>
                             <i class="fa fa-question" aria-hidden="true"></i>
                         </b-badge>
                     </div>
@@ -116,7 +116,7 @@ export default {
         return {
             heading: "Admission Report",
             subheading: "View all admissions for your school",
-            icon: "pe-7s-user icon-gradient bg-tempting-azure",
+            icon: "pe-7s-user icon-gradient bg-primary",
             loading: false,
             my_modal: Object,
             tabs: TABS,

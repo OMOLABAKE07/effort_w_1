@@ -97,7 +97,7 @@
                                         <button type="button" tabindex="0" class="dropdown-item"
                                             @click="$bvModal.show('attachAmount'); setCurrent(sche)"
                                             v-if="userHasPermission('bursary.payschedule.edit')">
-                                            <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                                            <i class="pe-7s-note icon-gradient bg-primary mr-2"></i>
                                             <b>Set/Edit Amount</b>
                                         </button>
                                     </b-dropdown>
@@ -112,7 +112,7 @@
         <b-modal id="attachAmount" hide-footer size="lg" v-if="userHasPermission('bursary.payschedule.edit')">
             <template v-slot:modal-title>
                 {{ selectedSesterm }} ({{ selectedCategory }}) <b>{{ currentSche.name }}</b>
-                <b-badge href="#" variant="info" id="setamount" pill>
+                <b-badge href="#" variant="primary" id="setamount" pill>
                     <i class="fa fa-question" aria-hidden="true"></i>
                 </b-badge>
                 <b-popover :target="'setamount'" :placement="'right'" title="set pay schedule" triggers="hover focus"

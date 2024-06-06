@@ -486,7 +486,7 @@
       hide-footer>
       <template v-slot:modal-title>
         Add Multiple Students
-        <b-badge href="#" variant="info" id="multiStudent" pill>
+        <b-badge href="#" variant="primary" id="multiStudent" pill>
           <i class="fa fa-question" aria-hidden="true"></i>
         </b-badge>
       </template>

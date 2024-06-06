@@ -5,9 +5,9 @@
             <div class="card-hover-shadow-2x mb-3 card">
                 <div class="card-header-tab card-header">
                     <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
-                        <i class="header-icon pe-7s-cash icon-gradient bg-plum-plate mr-2"></i>
+                        <i class="header-icon pe-7s-cash icon-gradient bg-primary mr-2"></i>
                         Revenue &nbsp;
-                        <b-badge href="#" variant="info" id="sche" pill><i class="fa fa-question"
+                        <b-badge href="#" variant="primary" id="sche" pill><i class="fa fa-question"
                                 aria-hidden="true"></i></b-badge>
                         <b-popover target="sche" :placement="'right'" title="Payment Schedule" triggers="hover focus"
                             :content="'Allows you to check all Revenue'">
@@ -117,7 +117,7 @@
                         </div>
 
                         <div class="col-md-2 col-sm-12 btn-large mb-3 d-flex justify-content-center">
-                            <button class="btn btn-large btn-success" @click="searchAnalytics" style="font-size: 18px">
+                            <button class="btn btn-large btn-primary" @click="searchAnalytics" style="font-size: 18px">
                                 Search
                             </button>
                         </div>
@@ -192,7 +192,7 @@
             setCurrent(revenue);
                 $bvModal.show('revenue_list');
             ">
-                                                        <i class="pe-7s-look icon-gradient bg-happy-itmeo mr-2"></i>
+                                                        <i class="pe-7s-look icon-gradient bg-primary mr-2"></i>
                                                         <span>View Transactions</span>
                                                     </button>
                                                 </div>
@@ -252,7 +252,7 @@ export default {
             loading: false,
             heading: "Revenue",
             subheading: "Manage Online Revenue",
-            icon: "vsm-icon pe-7s-cash icon-gradient bg-tempting-azure",
+            icon: "vsm-icon pe-7s-cash icon-gradient bg-primary",
             slickOptions2: {
                 slidesToShow: 1,
                 dots: true,
