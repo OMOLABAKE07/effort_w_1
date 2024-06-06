@@ -2,7 +2,7 @@
     <div class="main-card mb-4 mt-4 card" v-if="userHasPermission('bursary.paycategory.view')">
         <!-- <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" /> -->
         <div class="card-header">
-          <i class="header-icon pe-7s-keypad icon-gradient bg-plum-plate"></i>Payment Category  &nbsp; <b-badge href="#" variant="info" id="payCategory" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+          <i class="header-icon pe-7s-keypad icon-gradient bg-primary"></i>Payment Category  &nbsp; <b-badge href="#" variant="primary" id="payCategory" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
           <b-popover :target="'payCategory'"
               :placement="'right'"
               title="Payment Category"
@@ -22,7 +22,7 @@
                   class="dropdown-item"
                   @click="$bvModal.show('add-pay-category')"
                 >
-                  <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
+                  <i class="pe-7s-plus icon-gradient bg-primary mr-2"></i>
                   <span>Add New Category</span>
                 </button>
               </div>
@@ -66,7 +66,7 @@
                                       v-if="category.is_sys == 'NO' &&  userHasPermission('bursary.paycategory.edit')"
                                       @click="setCurrent(category); $bvModal.show('edit-category')"
                                   >
-                                      <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                                      <i class="pe-7s-note icon-gradient bg-primary mr-2"></i>
                                       <span>Edit Category</span>
                                   </button>
 

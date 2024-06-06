@@ -5,9 +5,9 @@
         <VueElementLoading :active="Loading" spinner="line-scale" color="var(--primary)" />   
         <div class="card-header-tab card-header">
         <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
-            <i class="header-icon pe-7s-graph3 icon-gradient bg-plum-plate mr-2 "></i>
+            <i class="header-icon pe-7s-graph3 icon-gradient bg-plum-primary mr-2 "></i>
             Payment Overview &nbsp; <b v-if="sessionTermDetails.session != null"> {{sessionTermDetails.session.sesname + " " + sessionTermDetails.term.term_name}}  -  {{PaynameDetails.name}}  </b> &nbsp;
-            <b-badge href="#" variant="info" id="over" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+            <b-badge href="#" variant="primary" id="over" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
             <b-popover target="over"
                     :placement="'right'"
                     title="Payment Overview"

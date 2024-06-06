@@ -13,7 +13,7 @@
       
       <div class="main-card mb-4 card">        
         <div class="card-header">
-            <i class="header-icon pe-7s-note icon-gradient bg-plum-plate"></i>Do Homework   
+            <i class="header-icon pe-7s-note icon-gradient bg-primary"></i>Do Homework   
 			<!-- &nbsp; <b-badge href="#" variant="info" id="liveClass" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
             <b-popover :target="'liveClass'"
                 :placement="'right'"

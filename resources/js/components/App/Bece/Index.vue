@@ -4,9 +4,9 @@
         <div class="content">
             <div class="main-card mb-3 card">
                 <div class="card-header">
-                    <i class="header-icon lnr-laptop-phone icon-gradient bg-plum-plate"></i>
+                    <i class="header-icon lnr-laptop-phone icon-gradient bg-primary"></i>
                     Manage Student Bece Registration &nbsp;
-                    <b-badge href="#" variant="info" id="regManager" pill>
+                    <b-badge href="#" variant="primary" id="regManager" pill>
                         <i class="fa fa-question" aria-hidden="true"></i>
                     </b-badge>
                     <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
@@ -31,7 +31,7 @@
 
                                 <div>
                                     <button type="button" tabindex="0" class="dropdown-item" @click="exportStudent()">
-                                        <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
+                                        <i class="pe-7s-plus icon-gradient bg-primary mr-2"></i>
                                         <span>Export Students</span>
                                     </button>
                                 </div>
@@ -198,7 +198,7 @@ export default {
     data: () => ({
         heading: "Manage Registration",
         subheading: "Manage Student Registration",
-        icon: "pe-7s-user icon-gradient bg-tempting-azure",
+        icon: "pe-7s-user icon-gradient bg-primary",
         loading: false,
         my_modal: Object,
         subSubSchoolInfo: {},

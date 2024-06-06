@@ -14,7 +14,7 @@
       
       <div class="main-card mb-4 card">        
         <div class="card-header">
-            <i class="header-icon pe-7s-note icon-gradient bg-plum-plate"></i>Homework Editor  &nbsp; <b-badge href="#" variant="info" id="liveClass" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+            <i class="header-icon pe-7s-note icon-gradient bg-primary"></i>Homework Editor  &nbsp; <b-badge href="#" variant="info" id="liveClass" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
             <b-popover :target="'liveClass'"
                 :placement="'right'"
                 title="Homework Editor"
@@ -101,7 +101,7 @@
        <!-- create Homework name  -->
     <b-modal id="createName" hide-footer  size="xl">
         <template v-slot:modal-title>
-            Create New Homework <b-badge href="#" variant="info" id="creatNameHelp" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+            Create New Homework <b-badge href="#" variant="primary" id="creatNameHelp" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
             <b-popover :target="'creatNameHelp'"
                 :placement="'right'"
                 title="Live Class"

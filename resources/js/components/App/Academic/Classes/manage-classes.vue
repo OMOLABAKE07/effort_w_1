@@ -4,8 +4,8 @@
     <div class="main-card mb-3 card shadow" v-if="userHasPermission('setup.academics.class.view')">
       <VueElementLoading :active="MCLLoading" spinner="line-scale" color="var(--primary)" />
         <div class="card-header">
-          <i class="header-icon pe-7s-config icon-gradient bg-plum-plate"></i>Manage Classes &nbsp;
-          <b-badge href="#" variant="info" :id="subschid + 'schTwoClassManage'" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+          <i class="header-icon pe-7s-config icon-gradient bg-primary"></i>Manage Classes &nbsp;
+          <b-badge href="#" variant="primary" :id="subschid + 'schTwoClassManage'" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
             <b-popover :target="subschid+'schTwoClassManage'"
                       :placement="'right'"
                       title="Manage Classes"

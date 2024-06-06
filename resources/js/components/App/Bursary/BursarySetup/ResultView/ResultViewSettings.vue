@@ -3,7 +3,7 @@
     <div class="main-card mb-4 mt-4 card" v-if="userHasPermission('bursary.paymentname.view')">
         <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
         <div class="card-header">
-          <i class="header-icon pe-7s-ribbon icon-gradient bg-plum-plate"></i>Result View Settings  &nbsp; <b-badge href="#" variant="info" id="resultView" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+          <i class="header-icon pe-7s-ribbon icon-gradient bg-primary"></i>Result View Settings  &nbsp; <b-badge href="#" variant="primary" id="resultView" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
           <b-popover :target="'resultView'"
               :placement="'right'"
               title="Student Result View Settings"

@@ -11,9 +11,9 @@
     <div class="content">
       <div class="main-card mb-3 card">
         <div class="card-header">
-          <i class="header-icon lnr-menu-circle icon-gradient bg-plum-plate"></i>
+          <i class="header-icon lnr-menu-circle icon-gradient bg-primary"></i>
             Application Processing &nbsp;
-          <b-badge href="#" variant="info" id="admissionProcessing" pill>
+          <b-badge href="#" variant="primary" id="admissionProcessing" pill>
             <i class="fa fa-question" aria-hidden="true"></i>
           </b-badge>
         </div>
@@ -61,7 +61,7 @@ export default {
             return {
                 heading: "Application Processing",
                 subheading: "Process Application for set batches",
-                icon: "pe-7s-user icon-gradient bg-tempting-azure",
+                icon: "pe-7s-user icon-gradient bg-primary",
                 loading: false,
                 my_modal: Object,
             }

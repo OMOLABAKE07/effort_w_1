@@ -2,7 +2,7 @@
   <div class="main-card mb-3 card" v-if="userHasPermission('setup.academics.division.view')">
     <VueElementLoading :active="DLoading" spinner="line-scale" color="var(--primary)" />
     <div class="card-header">
-      <i class="header-icon lnr-laptop-phone icon-gradient bg-plum-plate"></i>
+      <i class="header-icon lnr-laptop-phone icon-gradient bg-primary"></i>
       Divisions Manager
     </div>
     <div class="card-body">
@@ -78,7 +78,7 @@
     <b-modal id="update-division" hide-footer v-if="userHasPermission('setup.academics.division.edit')">
       <template v-slot:modal-title>
         Edit {{selected_division.div_name}}
-        <b-badge href="#" variant="info" id="edit-subschool" pill>
+        <b-badge href="#" variant="primary" id="edit-subschool" pill>
           <i class="fa fa-question" aria-hidden="true"></i>
         </b-badge>
       </template>

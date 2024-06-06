@@ -4,8 +4,8 @@
     <div class="content">
       <div class="main-card mb-3 card">
         <div class="card-header">
-          <i class="header-icon lnr-laptop-phone icon-gradient bg-plum-plate"></i>
-          Class-Teacher Allocation &nbsp; <b-badge href="#" variant="info" id="classtchManager" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+          <i class="header-icon lnr-laptop-phone icon-gradient bg-primary"></i>
+          Class-Teacher Allocation &nbsp; <b-badge href="#" variant="primary" id="classtchManager" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
         </div>
         <b-popover :target="'classtchManager'"
                   :placement="'right'"
@@ -52,7 +52,7 @@ export default {
   data: () => ({
     heading: "Class-Teacher Allocation",
     subheading: "Allocate Teachers to  manage Classes",
-    icon: "pe-7s-user icon-gradient bg-tempting-azure",
+    icon: "pe-7s-user icon-gradient bg-primary",
     loading: false,
 
     my_modal: Object,

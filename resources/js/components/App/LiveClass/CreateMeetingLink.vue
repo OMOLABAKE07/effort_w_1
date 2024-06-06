@@ -3,7 +3,7 @@
       <div class="main-card mb-4 card">
         <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
         <div class="card-header">
-            <i class="header-icon pe-7s-video icon-gradient bg-plum-plate"></i>Live Class  &nbsp; <b-badge href="#" variant="info" id="liveClass" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+            <i class="header-icon pe-7s-video icon-gradient bg-primary"></i>Live Class  &nbsp; <b-badge href="#" variant="primary" id="liveClass" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
             <b-popover :target="'liveClass'"
                 :placement="'right'"
                 title="Live Class"

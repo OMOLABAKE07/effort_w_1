@@ -7,9 +7,9 @@
       <div class="card-hover-shadow-2x mb-3 card">
         <div class="card-header-tab card-header">
           <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
-            <i class="header-icon pe-7s-cash icon-gradient bg-plum-plate mr-2"></i>
+            <i class="header-icon pe-7s-cash icon-gradient bg-primary mr-2"></i>
             Settlement &nbsp;
-            <b-badge variant="info" id="sche" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+            <b-badge variant="primary" id="sche" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
             <b-popover target="sche" :placement="'right'" title="Payment Schedule" triggers="hover focus"
               :content="'Allows you to check all settlements made'">
             </b-popover>
@@ -45,7 +45,7 @@
                 </div>
 
                 <div class="col-md-2 col-sm-12 btn-small mb-3 d-flex justify-content-center">
-                  <button class="btn btn-large btn-success" style="font-size: 18px"
+                  <button class="btn btn-large btn-primary" style="font-size: 18px"
                     @click="searchAnalytics(filter.from, filter.to)">
                     Fetch
                   </button>
@@ -155,7 +155,7 @@
             </div>
 
             <div class="col-md-2 col-sm-12 btn-large mb-3 d-flex justify-content-center">
-              <button class="btn btn-large btn-success" style="font-size: 18px"
+              <button class="btn btn-large btn-primary" style="font-size: 18px"
                 @click="searchAnalytics(filter.from, filter.to)">
                 Search
               </button>

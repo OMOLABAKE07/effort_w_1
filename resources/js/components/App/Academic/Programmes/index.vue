@@ -2,7 +2,7 @@
   <div class="main-card mb-3 card" v-if="userHasPermission('setup.academics.programme.view')">
     <VueElementLoading :active="PLoading" spinner="line-scale" color="var(--primary)" />
     <div class="card-header">
-      <i class="header-icon lnr-laptop-phone icon-gradient bg-plum-plate"></i>
+      <i class="header-icon lnr-laptop-phone icon-gradient bg-primary"></i>
       Programme Manager
       <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
         <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>

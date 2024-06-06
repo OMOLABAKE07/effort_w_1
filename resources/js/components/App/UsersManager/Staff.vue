@@ -4,8 +4,8 @@
     <div class="content">
       <div class="main-card mb-3 card">
         <div class="card-header">
-          <i class="header-icon lnr-laptop-phone icon-gradient bg-plum-plate"></i>
-          Staff Manager &nbsp; <b-badge href="#" variant="info" id="staffManager" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+          <i class="header-icon lnr-laptop-phone icon-gradient bg-primary"></i>
+          Staff Manager &nbsp; <b-badge href="#" variant="primary" id="staffManager" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
         </div>
         <b-popover :target="'staffManager'"
                   :placement="'right'"
@@ -52,7 +52,7 @@ export default {
   data: () => ({
     heading: "Staff Manager",
     subheading: "Manage Staff Information",
-    icon: "pe-7s-user icon-gradient bg-tempting-azure",
+    icon: "pe-7s-user icon-gradient bg-primary",
     loading: false,
 
     my_modal: Object,

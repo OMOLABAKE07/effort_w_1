@@ -45,7 +45,7 @@
                         <b>Question {{ index + 1 }}</b>
                       </h6>
                       &nbsp; &nbsp;
-                      <b-badge pill variant="info"
+                      <b-badge pill variant="primary"
                         >{{ q.mark }} Mark(s)</b-badge
                       >
                       <div
@@ -83,7 +83,7 @@
                           class="center-elem dropdown-item"
                         >
                           <div v-if="op.status == true" class="ml-0 mr-3">
-                            <b-badge pill variant="success"
+                            <b-badge pill variant="primary"
                               ><i class="pe-7s-check"></i
                             ></b-badge>
                           </div>
@@ -110,7 +110,7 @@
       <b-modal id="createName" hide-footer size="xl">
         <template v-slot:modal-title>
           Create New Quiz
-          <b-badge href="#" variant="info" id="creatNameHelp" pill
+          <b-badge href="#" variant="primary" id="creatNameHelp" pill
             ><i class="fa fa-question" aria-hidden="true"></i
           ></b-badge>
           <b-popover
@@ -234,7 +234,7 @@ export default {
 
   metaInfo() {
     return {
-      title: "Manage Quiz - EDUTAMS",
+      title: "Manage Quiz - Wedu",
     };
   },
 
