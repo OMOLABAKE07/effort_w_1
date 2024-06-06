@@ -116,7 +116,7 @@
               </div>
             </div>
             <div class="col-md-6 text-center" v-if="filter.classDescId && filter.progId && filter.sessTermId">
-              <button class="btn btn-success" type="button" @click="fetchData()">
+              <button class="btn btn-primary" type="button" @click="fetchData()">
                 Fetch Parent Number
               </button>
             </div>

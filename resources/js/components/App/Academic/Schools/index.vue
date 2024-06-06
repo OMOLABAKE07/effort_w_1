@@ -3,9 +3,9 @@
     <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
     <div class="main-card mb-3 card">
       <div class="card-header">
-        <i class="header-icon lnr-laptop-phone icon-gradient bg-plum-plate"></i>Registered Information
+        <i class="header-icon lnr-laptop-phone icon-gradient " style="background-color: #981d87;"></i>Registered Information
         <div class="ml-2">
-          <b-badge href="#" variant="info" id="reg" pill>
+          <b-badge href="#" variant="primary" id="reg" pill>
             <i class="fa fa-question" aria-hidden="true"></i>
           </b-badge>
           <b-popover
@@ -53,7 +53,7 @@
                 <span>Change Color Scheme</span>
               </button>
               <button type="button" tabindex="2" class="dropdown-item">
-                <i class="pe-7s-print icon-gradient bg-secondary mr-2"></i>
+                <i class="pe-7s-print icon-gradient bg-primary mr-2"></i>
                 <span>Print Reg. Certificate</span>
               </button>
             </div>
@@ -108,12 +108,12 @@
                 </div>
               </div>
               <div class="col-md-12 mb-2">
-                <div class="ml-1 badge badge-pill badge-success badge-success">Active</div>
+                <div class="ml-1 badge badge-pill badge-primary badge-primary">Active</div>
               </div>
             </div>
           </div>
         </div>
-        <div class="container-fluid bg-success text-white mt-3 px-3 py-1">
+        <div class="container-fluid bg-primary text-white mt-3 px-3 py-1">
           <p style="margin-bottom:0.2rem !important;" class="font-weight-bold">
             <i class="fa fa-info-circle mr-2"></i> OTHER INFORMATION
           </p>
@@ -245,7 +245,7 @@
     <b-modal id="school-color" size="lg" hide-footer v-if="userHasPermission('setup.academics.school.edit')">
       <template v-slot:modal-title>
         Change School Color Scheme.
-        <b-badge href="#" variant="info" id="color-scheme" pill>
+        <b-badge href="#" variant="info" id="color-sc     heme" pill>
           <i class="fa fa-question" aria-hidden="true"></i>
         </b-badge>
       </template>

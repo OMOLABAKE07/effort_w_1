@@ -4,7 +4,7 @@
         <div class="main-card mb-4 card">
             <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
             <div class="card-header">
-                <i class="header-icon pe-7s-plus icon-gradient bg-plum-plate"></i>Create Homework  &nbsp; <b-badge href="#" variant="info" id="Homework" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+                <i class="header-icon pe-7s-plus icon-gradient bg-primary"></i>Create Homework  &nbsp; <b-badge href="#" variant="primary" id="Homework" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
                 <b-popover :target="'Homework'"
                     :placement="'right'"
                     title="Create Homework"
@@ -63,14 +63,14 @@ components: {
 layout: (h, page) => h(Main, [page]),
 metaInfo() {
     return {
-      title: "EDUTAMS - Create Homework"
+      title: "Wedu - Create Homework"
     };
   },
 data () {
 return {
     heading: "Create Homework",
     subheading: "Manage Homework creation",
-    icon: "pe-7s-plus icon-gradient bg-happy-fisher",   
+    icon: "pe-7s-plus icon-gradient bg-primary",   
     loading: false,
 }},
 methods:{

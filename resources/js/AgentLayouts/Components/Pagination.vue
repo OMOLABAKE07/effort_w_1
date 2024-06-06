@@ -4,7 +4,7 @@
       <li class="page-item" v-for="(link, key) in links" :key="key" v-bind:class="isActive(link)">
         <a
           href="javascript:void(0);"
-          class="page-link"
+          class="page-link primary"
           @click="onEmitEvent(link.url)"
           v-if="link.url"
         >{{ link.label }}</a>

@@ -14,9 +14,9 @@
       <div class="card-hover-shadow-2x mb-3 card">
         <div class="card-header-tab card-header">
           <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
-            <i class="header-icon pe-7s-cash icon-gradient bg-plum-plate mr-2 "></i>
+            <i class="header-icon pe-7s-cash icon-gradient bg-primary mr-2 "></i>
             Payment Schedule &nbsp;
-            <b-badge href="#" variant="info" id="sche" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+            <b-badge href="#" variant="primary" id="sche" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
             <b-popover target="sche" :placement="'right'" title="Payment Schedule" triggers="hover focus"
               :content="'Here allows you to set amount for payment name in each category and also to choose installment plan for each payment name.'">
             </b-popover>
@@ -92,7 +92,7 @@ export default {
     return {
       heading: "Payment Schedule",
       subheading: "Manage Payment Schedule",
-      icon: "header-icon pe-7s-piggy icon-gradient bg-tempting-azure",
+      icon: "header-icon pe-7s-piggy icon-gradient bg-primary",
       slickOptions2: {
         slidesToShow: 1,
         dots: true,

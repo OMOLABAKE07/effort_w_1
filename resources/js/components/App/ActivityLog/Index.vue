@@ -5,7 +5,7 @@
       <div class="card-hover-shadow-2x mb-3 card">
         <div class="card-header-tab card-header">
           <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
-            <i class="header-icon lnr-list icon-gradient bg-amy-crisp"></i>
+            <i class="header-icon lnr-list icon-gradient bg-primary"></i>
             Activity Log
           </div>
         </div>
@@ -53,7 +53,7 @@
                                     triggers="hover focus"
                                   ></b-popover>
                           </span> {{activity.description}} </td>
-                        <td><span class="text-success"> {{activity.my_updated_at}}</span></td>
+                        <td><span class="text-primary"> {{activity.my_updated_at}}</span></td>
                         <td>
                             <div class="btn-actions-pane-right text-capitalize actions-icon-btn" v-if="userHasPermission('setup.activitylog.details')">
                             <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>

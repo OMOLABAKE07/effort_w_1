@@ -2,7 +2,7 @@
   <div class="main-card mb-3 card" v-if="userHasPermission('setup.academics.school.view')">
     <VueElementLoading :active="SubSchLoading" spinner="line-scale" color="var(--primary)" />
     <div class="card-header">
-      <i class="header-icon lnr-laptop-phone icon-gradient bg-plum-plate"></i>Sub-Schools Manager
+      <i class="header-icon lnr-laptop-phone icon-gradient" style="background-color: #981d87;"></i>Sub-Schools Manager
       <div class="btn-actions-pane-right text-capitalize actions-icon-btn" v-if="$page.tenant.state != 27">
         <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
           <span slot="button-content">
@@ -60,7 +60,7 @@
             <td v-if="subsch.sub_sch_type == 4">Secondary (COMBINED)</td>
             <td>
               <div
-                class="mb-2 mr-2 badge badge-pill badge-success"
+                class="mb-2 mr-2 badge badge-pill badge-primary"
                 :class="{ 'badge-success': subsch.status == 'active', 'badge-danger':  subsch.status == 'inactive' }"
               >{{subsch.status}}</div>
             </td>
@@ -101,7 +101,7 @@
                       @click="$bvModal.show('changeimage-sub-school'); setCurrent(subsch);"
                       v-if="userHasPermission('setup.academics.school.edit')"
                     >
-                      <i class="pe-7s-airplay icon-gradient bg-secondary mr-2"></i>
+                      <i class="pe-7s-airplay icon-gradient bg-primary mr-2"></i>
                       <span>Change Logo</span>
                     </button>
                   </div>
@@ -148,7 +148,7 @@
         </tbody>
       </table>
     </div>
-    <div class="d-block text-right card-footer">
+    <div class="d-block text-right card-footer" style="color: #981d87;">
       <pagination :links="subschools.links" v-on:fetchDataFrom="getNextPage($event)"></pagination>
     </div>
 

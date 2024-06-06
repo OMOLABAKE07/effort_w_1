@@ -3,9 +3,9 @@
     <div class="card-hover-shadow-2x mb-3 card">
         <div class="card-header-tab card-header">
           <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
-            <i class="header-icon pe-7s-cash icon-gradient bg-plum-plate mr-2 "></i>
+            <i class="header-icon pe-7s-cash icon-gradient bg-primary mr-2 "></i>
             Transpoet Schedule    &nbsp;
-            <b-badge href="#" variant="info" id="sche" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+            <b-badge href="#" variant="primary" id="sche" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
             <b-popover target="sche"
                       :placement="'right'"
                       title="Payment Schedule"
@@ -87,7 +87,7 @@
                                         @click="$bvModal.show('attachAmount'); setCurrent(sche)"
                                         v-if="userHasPermission('bursary.payschedule.edit')"
                                     >
-                                        <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                                        <i class="pe-7s-note icon-gradient bg-primary mr-2"></i>
                                         <b>Set/Edit Amount</b>
                                     </button>
                                 </b-dropdown>

@@ -9,7 +9,7 @@
               <div
                 class="card-header-title font-size-lg text-capitalize font-weight-normal"
               >
-                <i class="header-icon lnr-list icon-gradient bg-amy-crisp"></i>
+                <i class="header-icon lnr-list icon-gradient bg-primary"></i>
                 <span
                   >All Schools in
                   <b>{{ agent.org_name }}</b></span

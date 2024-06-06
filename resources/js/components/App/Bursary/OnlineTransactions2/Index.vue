@@ -13,10 +13,10 @@
             class="card-header-title font-size-lg text-capitalize font-weight-normal"
           >
             <i
-              class="header-icon pe-7s-cash icon-gradient bg-plum-plate mr-2"
+              class="header-icon pe-7s-cash icon-gradient bg-primary mr-2"
             ></i>
             Online Transactions &nbsp;
-            <b-badge href="#" variant="info" id="sche" pill
+            <b-badge href="#" variant="primary" id="sche" pill
               ><i class="fa fa-question" aria-hidden="true"></i
             ></b-badge>
             <b-popover
@@ -208,7 +208,7 @@
                   class="col-md-2 col-sm-12 btn-large mb-3 justify-content-center"
                 >
                   <button
-                    class="btn btn-large btn-success btn-block"
+                    class="btn btn-large btn-primary btn-block"
                     @click="searchAnalytics(filter.from, filter.to)"
                     style="font-size: 18px"
                   >
@@ -291,7 +291,7 @@
                           v-if="data.status == 'APPROVED'"
                         >
                           <i
-                            class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
+                            class="pe-7s-note icon-gradient bg-primary mr-2"
                           ></i>
                           <span>View Reciept</span>
                         </a>
@@ -303,7 +303,7 @@
                           v-if="data.status != 'APPROVED'"
                         >
                           <i
-                            class="pe-7s-right-arrow icon-gradient bg-focus mr-2"
+                            class="pe-7s-right-arrow icon-gradient bg-primary mr-2"
                           ></i>
                           Check Status
                         </button>
@@ -362,7 +362,7 @@ export default {
       loading: false,
       heading: "Online Transactions",
       // subheading:"Manage Online Settlements",
-      icon: "vsm-icon pe-7s-cash icon-gradient bg-tempting-azure",
+      icon: "vsm-icon pe-7s-cash icon-gradient bg-primary",
       slickOptions2: {
         slidesToShow: 1,
         dots: true,

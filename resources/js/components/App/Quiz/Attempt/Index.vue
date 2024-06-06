@@ -11,7 +11,7 @@
     <div class="main-card mb-4 card">
         <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
         <div class="card-header">
-            <i class="header-icon pe-7s-note2 icon-gradient bg-plum-plate"></i> {{quiz.title}} Instructions  &nbsp; <b-badge href="#" variant="info" id="liveClass" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+            <i class="header-icon pe-7s-note2 icon-gradient bg-primary"></i> {{quiz.title}} Instructions  &nbsp; <b-badge href="#" variant="primary" id="liveClass" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
             <b-popover :target="'liveClass'"
                 :placement="'right'"
                 title="Live Class"
@@ -82,14 +82,14 @@ export default {
 layout: (h, page) => h(Main, [page]),
 metaInfo() {
     return {
-      title: "EDUTAMS - Take Quiz"
+      title: "Wedu - Take Quiz"
     };
   },
   data () {
     return {
     heading: "Take Quiz",
     subheading:"",
-    icon: "pe-7s-note2 icon-gradient bg-happy-fisher",
+    icon: "pe-7s-note2 icon-gradient bg-primary",
     loading:false,
     tenant: {},
     loading: false,

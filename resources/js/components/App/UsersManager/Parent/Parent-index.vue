@@ -207,7 +207,7 @@
     <b-modal v-if="userHasPermission('setup.user_management.parents.create')" id="create-multiple-parents" hide-footer>
       <template v-slot:modal-title>
         Add Multiple Parents
-        <b-badge href="#" variant="info" id="multiParent" pill>
+        <b-badge href="#" variant="primary" id="multiParent" pill>
           <i class="fa fa-question" aria-hidden="true"></i>
         </b-badge>
       </template>
