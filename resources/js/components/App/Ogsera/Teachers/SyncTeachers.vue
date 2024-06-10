@@ -36,7 +36,8 @@
           <div class="row">
             <div class="col-md-12">
               <div class="alert alert-danger" v-if="unsyncedStaff.length > 0">
-                <b>Note</b> One or more Staff are yet to be synced to OGSERA
+                <b>Note</b>
+                One or more Staff are yet to be synced to OGSERA
               </div>
             </div>
             <div class="col-md-12">
