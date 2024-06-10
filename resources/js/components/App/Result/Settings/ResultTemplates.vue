@@ -294,7 +294,7 @@ export default {
   },
   metaInfo() {
     return {
-      title: "EDUTAMS - Set Result Templates",
+      title: "Wedu - Set Result Templates",
     };
   },
   data() {

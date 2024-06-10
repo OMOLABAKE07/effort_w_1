@@ -18,7 +18,7 @@
         />    
         
         <div class="card-header">
-        <i class="header-icon pe-7s-tools icon-gradient bg-plum-plate"></i>Room Category Schedule &nbsp; <b-badge href="#" variant="info" id="classManager" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+        <i class="header-icon pe-7s-tools icon-gradient bg-primary"></i>Room Category Schedule &nbsp; <b-badge href="#" variant="primary" id="classManager" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
         <b-popover :target="'classManager'"
                     :placement="'right'"
                     title="Grade Settings"

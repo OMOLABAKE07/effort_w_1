@@ -92,7 +92,7 @@
                   </div>
                   <div
                     style="font-weight: 700; font-size: 21px"
-                    class="text-success"
+                    class="text-primary"
                   >
                     &#8358;
                     {{
@@ -109,7 +109,7 @@
                   </div>
                   <div
                     style="font-weight: 700; font-size: 21px"
-                    class="text-success"
+                    class="text-primary"
                   >
                     &#8358;
                     {{
@@ -128,7 +128,7 @@
                   </div>
                   <div
                     style="font-weight: 700; font-size: 21px"
-                    class="text-success"
+                    class="text-primary"
                   >
                     &#8358;
                     {{
@@ -147,7 +147,7 @@
                   </div>
                   <div
                     style="font-weight: 700; font-size: 21px"
-                    class="text-success"
+                    class="text-primary"
                   >
                     &#8358;
                     {{

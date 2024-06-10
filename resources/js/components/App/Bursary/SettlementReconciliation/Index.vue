@@ -73,7 +73,7 @@
                   <div style="font-weight: 700; font-size: 12px">
                     <i>Today:</i>
                   </div>
-                  <div style="font-weight: 700; font-size: 21px" class="text-success">
+                  <div style="font-weight: 700; font-size: 21px" class="text-primary">
                     &#8358;
                     {{
         Number(settlementValues.today_total).toLocaleString()
@@ -84,7 +84,7 @@
                   <div style="font-weight: 700; font-size: 12px">
                     <i>This Week:</i>
                   </div>
-                  <div style="font-weight: 700; font-size: 21px" class="text-success">
+                  <div style="font-weight: 700; font-size: 21px" class="text-primary">
                     &#8358;
                     {{
           Number(settlementValues.this_week_total).toLocaleString()
@@ -95,7 +95,7 @@
                   <div style="font-weight: 700; font-size: 12px">
                     <i>This Month:</i>
                   </div>
-                  <div style="font-weight: 700; font-size: 21px" class="text-success">
+                  <div style="font-weight: 700; font-size: 21px" class="text-primary">
                     &#8358;
                     {{
           Number(settlementValues.this_month_total).toLocaleString()
@@ -106,7 +106,7 @@
                   <div style="font-weight: 700; font-size: 12px">
                     <i>This Year:</i>
                   </div>
-                  <div style="font-weight: 700; font-size: 21px" class="text-success">
+                  <div style="font-weight: 700; font-size: 21px" class="text-primary">
                     &#8358;
                     {{
           Number(settlementValues.this_year_total).toLocaleString()

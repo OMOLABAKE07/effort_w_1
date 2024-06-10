@@ -31,10 +31,10 @@
                 />
                 <div class="card-header">
                     <i
-                        class="header-icon pe-7s-display1 icon-gradient bg-plum-plate"
+                        class="header-icon pe-7s-display1 icon-gradient bg-primary"
                     ></i
                     >Recorded Class &nbsp;
-                    <b-badge href="#" variant="info" id="classManager" pill
+                    <b-badge href="#" variant="primary" id="classManager" pill
                         ><i class="fa fa-question" aria-hidden="true"></i
                     ></b-badge>
                     <b-popover
@@ -48,7 +48,7 @@
                     <div class="btn-actions-pane-right">
                         <button
                             v-if="userHasPermission('recorded.settings')"
-                            class="btn btn-md btn-alternate float-right"
+                            class="btn btn-md btn-primary float-right"
                             type="button"
                             @click="$bvModal.show('setup')"
                         >
@@ -80,7 +80,7 @@
                                     </div>
                                     <div class="widget-content-right">
                                         <div
-                                            class="widget-numbers text-success"
+                                            class="widget-numbers text-primary"
                                         >
                                             <span>
                                                 {{ stat.totalStudents }}
@@ -104,7 +104,7 @@
                                     </div>
                                     <div class="widget-content-right">
                                         <div
-                                            class="widget-numbers text-success"
+                                            class="widget-numbers text-primary"
                                         >
                                             <span>{{ stat.avgJoined }}</span>
                                         </div>
@@ -126,7 +126,7 @@
                                     </div>
                                     <div class="widget-content-right">
                                         <div
-                                            class="widget-numbers text-success"
+                                            class="widget-numbers text-primary"
                                         >
                                             <span>{{ stat.totalRate }}</span>
                                         </div>
@@ -149,7 +149,7 @@
                                     </div>
                                     <div class="widget-content-right">
                                         <div
-                                            class="widget-numbers text-success"
+                                            class="widget-numbers text-primary"
                                         >
                                             <span> {{ stat.avgRating }} </span>
                                         </div>
@@ -286,7 +286,7 @@
                                                 "
                                             >
                                                 <i
-                                                    class="pe-7s-plus icon-gradient bg-info mr-2"
+                                                    class="pe-7s-plus icon-gradient bg-primary mr-2"
                                                 ></i>
                                                 Add New Content
                                             </button>
@@ -316,7 +316,7 @@
                                                 "
                                             >
                                                 <i
-                                                    class="pe-7s-plus icon-gradient bg-info mr-2"
+                                                    class="pe-7s-plus icon-gradient bg-primary mr-2"
                                                 ></i>
                                                 View/Manage Content
                                             </inertia-link>
@@ -347,7 +347,7 @@
                                                 "
                                             >
                                                 <i
-                                                    class="pe-7s-right-arrow icon-gradient bg-focus mr-2"
+                                                    class="pe-7s-right-arrow icon-gradient bg-primary mr-2"
                                                 ></i>
                                                 Join Class
                                             </inertia-link>
@@ -370,7 +370,7 @@
                                                 "
                                             >
                                                 <i
-                                                    class="pe-7s-star icon-gradient bg-warning mr-2"
+                                                    class="pe-7s-star icon-gradient bg-primary mr-2"
                                                 ></i>
                                                 Rate Class
                                             </button>
@@ -390,7 +390,7 @@
                                                 "
                                             >
                                                 <i
-                                                    class="pe-7s-check icon-gradient bg-success mr-2"
+                                                    class="pe-7s-check icon-gradient bg-primary mr-2"
                                                 ></i>
                                                 Approve
                                             </button>
@@ -411,7 +411,7 @@
             >
                 <template v-slot:modal-title>
                     Add Content
-                    <b-badge href="#" variant="info" id="editpayname" pill>
+                    <b-badge href="#" variant="primary" id="editpayname" pill>
                         <i class="fa fa-question" aria-hidden="true"></i>
                     </b-badge>
                 </template>
@@ -438,7 +438,7 @@
             >
                 <template v-slot:modal-title>
                     Recorded Class
-                    <b-badge href="#" variant="info" id="setupinfo" pill>
+                    <b-badge href="#" variant="primary" id="setupinfo" pill>
                         <i class="fa fa-question" aria-hidden="true"></i>
                     </b-badge>
                 </template>
@@ -461,7 +461,7 @@
             >
                 <template v-slot:modal-title>
                     Rating
-                    <b-badge href="#" variant="info" id="rating" pill>
+                    <b-badge href="#" variant="primary" id="rating" pill>
                         <i class="fa fa-question" aria-hidden="true"></i>
                     </b-badge>
                 </template>
@@ -551,7 +551,7 @@ export default {
     },
     metaInfo() {
         return {
-            title: "E-Learning - EDUTAMS",
+            title: "E-Learning - Wedu",
         };
     },
 

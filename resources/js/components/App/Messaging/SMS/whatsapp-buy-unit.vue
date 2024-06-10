@@ -7,7 +7,7 @@
     />
     <div class="card-body">
       <div class="alert alert-info">
-        <i class="fa fa-info-circle mr-2"></i>
+        <i class="fa fa-primary-circle mr-2"></i>
         WhatsApp sent to a single number is charged at
         <b>&#8358;{{ this.$page.app.WHATSAPP_UNIT_PRICE }}</b>
       </div>
@@ -97,7 +97,7 @@ export default {
   },
   metaInfo() {
     return {
-      title: "EDUTAMS - Buy More Units",
+      title: "Wedu - Buy More Units",
     };
   },
   data() {
