@@ -51,14 +51,14 @@ components: {
 layout: (h, page) => h(Main, [page]),
 metaInfo() {
     return {
-      title: "EDUTAMS - e-resources"
+      title: "Wedu- e-resources"
     };
   },
 data () {
 return {
     heading: "E-Resources",
     subheading:"Manage E-Resources",
-    icon: "pe-7s-monitor icon-gradient bg-mean-fruit",   
+    icon: "pe-7s-monitor icon-gradient bg-primary",   
 }},
 
 mounted(){

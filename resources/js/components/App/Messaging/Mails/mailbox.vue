@@ -213,7 +213,7 @@
             getUserUnreadCount(count){
                 if (this.$page.auth.user.id == count.to){
                     this.getUnreadCount();
-                    toastr["success"]("You have a new mail", "Incoming Message");
+                    toastr["primary"]("You have a new mail", "Incoming Message");
                 }
             },
             toggleLayoutClass(className) {

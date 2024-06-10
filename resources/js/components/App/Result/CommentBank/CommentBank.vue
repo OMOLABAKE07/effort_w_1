@@ -3,7 +3,7 @@
     <div class="main-card mb-4 mt-4 card">
         <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
         <div class="card-header">
-            <i class="header-icon pe-7s-culture icon-gradient bg-plum-plate"></i>Comment Bank   &nbsp; <b-badge href="#" variant="info" id="classManager" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+            <i class="header-icon pe-7s-culture icon-gradient bg-primary"></i>Comment Bank   &nbsp; <b-badge href="#" variant="primary" id="classManager" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
           <b-popover :target="'classManager'"
               :placement="'right'"
               title="Result Comment Bank"

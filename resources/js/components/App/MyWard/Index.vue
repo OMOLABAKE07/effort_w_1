@@ -47,14 +47,14 @@ components: {
 layout: (h, page) => h(Main, [page]),
 metaInfo() {
     return {
-      title: "EDUTAMS - e-resources"
+      title: "Wedu - e-resources"
     };
   },
 data () {
 return {
     heading: "My Wards",
     subheading:"Manage Your Wards",
-    icon: "pe-7s-users icon-gradient bg-mean-fruit",   
+    icon: "pe-7s-users icon-gradient bg-primary",   
 }},
 
 mounted(){

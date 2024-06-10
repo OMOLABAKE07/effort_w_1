@@ -48,7 +48,7 @@
                                     <div style="font-weight: 700; font-size: 12px">
                                         <i>Today:</i>
                                     </div>
-                                    <div style="font-weight: 700; font-size: 21px" class="text-success">
+                                    <div style="font-weight: 700; font-size: 21px" class="text-primary">
                                         &#8358;
                                         {{
                 revenue_result &&
@@ -61,7 +61,7 @@
                                     <div style="font-weight: 700; font-size: 12px">
                                         <i>This Week:</i>
                                     </div>
-                                    <div style="font-weight: 700; font-size: 21px" class="text-success">
+                                    <div style="font-weight: 700; font-size: 21px" class="text-primary">
                                         &#8358;
                                         {{
                     revenue_result &&
@@ -74,7 +74,7 @@
                                     <div style="font-weight: 700; font-size: 12px">
                                         <i>This Month:</i>
                                     </div>
-                                    <div style="font-weight: 700; font-size: 21px" class="text-success">
+                                    <div style="font-weight: 700; font-size: 21px" class="text-primary">
                                         &#8358;
                                         {{
                     revenue_result &&
@@ -87,7 +87,7 @@
                                     <div style="font-weight: 700; font-size: 12px">
                                         <i>This Year:</i>
                                     </div>
-                                    <div style="font-weight: 700; font-size: 21px" class="text-success">
+                                    <div style="font-weight: 700; font-size: 21px" class="text-primary">
                                         &#8358;
                                         {{
                     revenue_result &&

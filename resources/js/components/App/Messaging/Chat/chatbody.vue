@@ -11,7 +11,7 @@
                         </button>
                     </div>
                     <div class="avatar-icon-wrapper mr-2" v-if="clickstatus">
-                        <div class="badge badge-bottom btn-shine badge-success badge-dot badge-dot-lg"></div>
+                        <div class="badge badge-bottom btn-shine badge-primary badge-dot badge-dot-lg"></div>
                         <div class="avatar-icon avatar-icon-xl rounded"><img width="82" :src="userDetails.image" alt=""></div>
                     </div>
                     <h4 class="mb-0 text-nowrap text-capitalize" v-if="clickstatus">{{userName}}
@@ -42,7 +42,7 @@
             <div class="chat-wrapper chat-wrapper2" v-chat-scroll>
                 <div v-if="!clickstatus" class="chat-bg text-center">
                     <img :src="'/images/chat-bg.png'" class="img-fluid">
-                    <h3 class="text-success text-bold">Click on a User to start a chat!</h3>
+                    <h3 class="text-primary text-bold">Click on a User to start a chat!</h3>
                 </div>
                 <div class="chat-box-wrapper"></div>
 
@@ -64,7 +64,7 @@
                             </div>
                             <div>
                                 <div class="avatar-icon-wrapper ml-1">
-                                    <div class="badge badge-bottom btn-shine badge-success badge-dot badge-dot-lg"></div>
+                                    <div class="badge badge-bottom btn-shine badge-primary badge-dot badge-dot-lg"></div>
                                     <div class="avatar-icon avatar-icon-lg rounded"><img :src="userDetails.image" alt=""></div>
                                 </div>
                             </div>
@@ -75,7 +75,7 @@
                     <div class="chat-box-wrapper" v-else>
                         <div>
                             <div class="avatar-icon-wrapper mr-1">
-                                <div class="badge badge-bottom btn-shine badge-success badge-dot badge-dot-lg"></div>
+                                <div class="badge badge-bottom btn-shine badge-primary badge-dot badge-dot-lg"></div>
                                 <div class="avatar-icon avatar-icon-lg rounded"><img :src="userDetails.image" alt=""></div>
                             </div>
                         </div>
@@ -152,7 +152,7 @@ export default {
     },
     metaInfo() {
         return {
-        title: "EDUTAMS - Chat management"
+        title: "Wedu - Chat management"
         };
     },
     mounted: function() {

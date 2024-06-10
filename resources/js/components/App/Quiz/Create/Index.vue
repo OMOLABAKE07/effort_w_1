@@ -12,7 +12,7 @@
                     :content="'Here a teacher can set a live class and Students can join a live class for their respective subjects. '">
                 </b-popover>
                 <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
-                    <button type="submit" class="btn btn-alternate mr-3"
+                    <button type="submit" class="btn btn-primary mr-3"
                         @click="$bvModal.show('create-quiz')"><i class="pe-7s-plus"></i> Add Question 
                     </button>
                 </div>

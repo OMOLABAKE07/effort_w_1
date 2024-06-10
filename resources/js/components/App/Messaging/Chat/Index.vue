@@ -6,7 +6,7 @@
           <div class="card-hover-shadow-2x mb-3 card">
             <div class="card-header-tab card-header">
               <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
-                <i class="header-icon pe-7s-comment icon-gradient bg-amy-crisp"></i>
+                <i class="header-icon pe-7s-comment icon-gradient bg-primary"></i>
                 Available Chats
                 <!-- {{$page.auth.user.id}} -->
               </div>
@@ -47,7 +47,7 @@
                                     <div class="widget-content-wrapper">
                                         <div class="widget-content-left mr-3">
                                             <div class="avatar-icon-wrapper">
-                                                <div class="badge badge-bottom badge-success badge-dot badge-dot-lg"></div>
+                                                <div class="badge badge-bottom badge-primary badge-dot badge-dot-lg"></div>
                                                 <div class="avatar-icon"><img :src="user.image" alt=""></div>
                                             </div>
                                         </div>
@@ -57,7 +57,7 @@
                                             <div v-if="user.guardian" class="widget-subheading">{{'('+user.phone+')'}}</div>
                                         </div>
 
-                                        <span v-if="user.unread" class="badge badge-pill badge-success widget-content-right"
+                                        <span v-if="user.unread" class="badge badge-pill badge-primary widget-content-right"
                                             style="padding: 5px 5px !important; font-size:70% !important">
                                             {{user.unread}}
                                         </span>
@@ -140,7 +140,7 @@ export default {
     },
     metaInfo() {
         return {
-        title: "EDUTAMS - Chat management"
+        title: "Wedu - Chat management"
         };
     },
     mounted() {
