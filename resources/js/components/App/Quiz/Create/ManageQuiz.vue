@@ -15,7 +15,7 @@
       <div class="main-card mb-4 card">
         <div class="card-header">
           <i class="header-icon pe-7s-note icon-gradient bg-primary"></i>Quiz Editor &nbsp; <b-badge href="#"
-            variant="info" id="liveClass" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+            variant="primary" id="liveClass" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
           <b-popover :target="'liveClass'" :placement="'right'" title="Live Class" triggers="hover focus"
             :content="'Here a teacher can set a live class and Students can join a live class for their respective subjects. '">
           </b-popover>
@@ -62,7 +62,7 @@
                     <div class="row mt-3">
                       <div class="col-md-6" v-for="(op, index) in JSON.parse(q.options)" :key="index">
                         <button type="button" tabindex="0" class="center-elem dropdown-item">
-                          <div v-if="op.status == true" class="ml-0 mr-3"><b-badge pill variant="success"><i
+                          <div v-if="op.status == true" class="ml-0 mr-3"><b-badge pill variant="primary"><i
                                 class="pe-7s-check"></i></b-badge></div>
                           <div v-if="op.status == false" class="ml-0 mr-3 badge badge-dot badge-dot-xl badge-secondary">
                           </div>

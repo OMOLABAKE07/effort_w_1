@@ -6,7 +6,7 @@
       color="var(--primary)"
     />    
     <div class="card-header">
-      <i class="header-icon pe-7s-check icon-gradient bg-plum-plate"></i>Affective Domain
+      <i class="header-icon pe-7s-check icon-gradient bg-primary"></i>Affective Domain
     </div>
     <div class="card-body">       
           <div class="row">        
@@ -66,7 +66,7 @@
     <b-modal :id="'edit-affective'" hide-footer>
         <template v-slot:modal-title>
           Edit
-          <b-badge href="#" variant="info" id="editGradeInfo" pill>
+          <b-badge href="#" variant="primary" id="editGradeInfo" pill>
             <i class="fa fa-question" aria-hidden="true"></i>
           </b-badge>
         </template>

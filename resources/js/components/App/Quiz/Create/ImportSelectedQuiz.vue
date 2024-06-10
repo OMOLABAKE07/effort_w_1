@@ -129,7 +129,7 @@
                           <b>Question {{ index + 1 }}</b>
                         </h6>
                         &nbsp; &nbsp;
-                        <b-badge pill variant="info">{{ q.mark }} Mark(s)</b-badge>
+                        <b-badge pill variant="primary">{{ q.mark }} Mark(s)</b-badge>
                         <!-- <div
                           class="form-check btn-actions-pane-right actions-icon-btn mt-1 mr-2"
                         >

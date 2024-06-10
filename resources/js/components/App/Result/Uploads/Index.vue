@@ -11,9 +11,9 @@
     <div class="content">
       <div class="main-card mb-3 card">
         <div class="card-header">
-          <i class="header-icon pe-7s-cloud-upload icon-gradient bg-plum-plate"></i>
+          <i class="header-icon pe-7s-cloud-upload icon-gradient bg-primary"></i>
             Result Upload &nbsp;
-          <b-badge href="#" variant="info" id="resultUploading" pill>
+          <b-badge href="#" variant="primary" id="resultUploading" pill>
             <i class="fa fa-question" aria-hidden="true"></i>
           </b-badge>
         </div>
@@ -61,7 +61,7 @@ export default {
             return {
                 heading: "Result",
                 subheading: "Upload Results for selected classes",
-                icon: "pe-7s-cloud-upload icon-gradient bg-tempting-azure",
+                icon: "pe-7s-cloud-upload icon-gradient bg-primary",
                 loading: false,
                 my_modal: Object,
             }

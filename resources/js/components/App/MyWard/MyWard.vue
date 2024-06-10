@@ -3,7 +3,7 @@
       <div class="main-card mb-4 card">
         <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
         <div class="card-header">
-            <i class="pe-7s-users icon-gradient bg-mean-fruit mr-2"></i>My Wards  &nbsp; <b-badge href="#" variant="info" id="ward" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+            <i class="pe-7s-users icon-gradient bg-primary mr-2"></i>My Wards  &nbsp; <b-badge href="#" variant="primary" id="ward" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
             <b-popover :target="'ward'"
                 :placement="'right'"
                 title="My Wards"
@@ -25,7 +25,7 @@
                                     </div>
                                     <div><h5 class="menu-header-title">{{ward.fullname}}</h5><h6 class="menu-header-subtitle">[{{ward.user_id}}]</h6></div>
                                     <div class="menu-header-btn-pane pt-1">
-                                        <button class="btn-icon btn btn-warning btn-sm" @click="loginAs(ward.id)">Login As</button>
+                                        <button class="btn-icon btn btn-primary btn-sm" @click="loginAs(ward.id)">Login As</button>
                                     </div>
                                 </div>
                             </div>

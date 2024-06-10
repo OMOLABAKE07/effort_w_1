@@ -81,7 +81,7 @@
                   <div style="font-weight: 700; font-size: 12px">
                     <i>Today:</i>
                   </div>
-                  <div style="font-weight: 700; font-size: 21px" class="text-success">
+                  <div style="font-weight: 700; font-size: 21px" class="text-primary">
                     &#8358;
                     {{
         Number(settlementValueData.today_total).toLocaleString()
@@ -92,7 +92,7 @@
                   <div style="font-weight: 700; font-size: 12px">
                     <i>This Week:</i>
                   </div>
-                  <div style="font-weight: 700; font-size: 21px" class="text-success">
+                  <div style="font-weight: 700; font-size: 21px" class="text-primary">
                     &#8358;
                     {{
           Number(
@@ -105,7 +105,7 @@
                   <div style="font-weight: 700; font-size: 12px">
                     <i>This Month:</i>
                   </div>
-                  <div style="font-weight: 700; font-size: 21px" class="text-success">
+                  <div style="font-weight: 700; font-size: 21px" class="text-primary">
                     &#8358;
                     {{
           Number(
@@ -118,7 +118,7 @@
                   <div style="font-weight: 700; font-size: 12px">
                     <i>This Year:</i>
                   </div>
-                  <div style="font-weight: 700; font-size: 21px" class="text-success">
+                  <div style="font-weight: 700; font-size: 21px" class="text-primary">
                     &#8358;
                     {{
           Number(
@@ -337,7 +337,7 @@ export default {
       loading: false,
       heading: "Settlements",
       subheading: "Manage Online Settlements",
-      icon: "vsm-icon pe-7s-cash icon-gradient bg-tempting-azure",
+      icon: "vsm-icon pe-7s-cash icon-gradient bg-primary",
       slickOptions2: {
         slidesToShow: 1,
         dots: true,

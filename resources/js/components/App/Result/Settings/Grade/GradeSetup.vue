@@ -6,7 +6,7 @@
       color="var(--primary)"
     />    
     <div class="card-header">
-      <i class="header-icon pe-7s-check icon-gradient bg-plum-plate"></i>Grade Range
+      <i class="header-icon pe-7s-check icon-gradient bg-primary"></i>Grade Range
        <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
           <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
             <span slot="button-content">
@@ -19,7 +19,7 @@
                 class="dropdown-item"
                  @click="$bvModal.show('set-grade')"
               >
-                <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
+                <i class="pe-7s-plus icon-gradient bg-primary mr-2"></i>
                 <span>Set New Grade</span>
               </button>
               <button
@@ -28,7 +28,7 @@
                 class="dropdown-item"
                  @click="$bvModal.show('set-resumption')"
               >
-                <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
+                <i class="pe-7s-plus icon-gradient bg-primary mr-2"></i>
                 <span>Set Resumption</span>
               </button>
             </div>
@@ -174,7 +174,7 @@
     <b-modal :id="'set-grade'" hide-footer>
         <template v-slot:modal-title>
           Set Grade
-          <b-badge href="#" variant="info" id="sessTermCreate" pill>
+          <b-badge href="#" variant="primary" id="sessTermCreate" pill>
             <i class="fa fa-question" aria-hidden="true"></i>
           </b-badge>
         </template>
@@ -194,7 +194,7 @@
     <b-modal id="set-resumption" hide-footer>
         <template v-slot:modal-title>
           Set resumption And Closing Date
-          <b-badge href="#" variant="info" id="sessTermCreate" pill>
+          <b-badge href="#" variant="primary" id="sessTermCreate" pill>
             <i class="fa fa-question" aria-hidden="true"></i>
           </b-badge>
         </template>
@@ -214,7 +214,7 @@
     <b-modal :id="'edit-grade'" hide-footer>
         <template v-slot:modal-title>
           Edit Grade
-          <b-badge href="#" variant="info" id="editGradeInfo" pill>
+          <b-badge href="#" variant="primary" id="editGradeInfo" pill>
             <i class="fa fa-question" aria-hidden="true"></i>
           </b-badge>
         </template>
