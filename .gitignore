@@ -16,7 +16,7 @@ package-lock.json
 storage/*
 /public/js/*
 /public/css/*
-/resources/views/app.blade.php
+# /resources/views/app.blade.php
 .nvmrc
 .zshrc
 /bootstrap/cache
