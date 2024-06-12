@@ -93,7 +93,7 @@
               </div>
             </div>
             <div class="col-md-3 col-4">
-              <button @click="searchStaff" class="btn btn-success btn-sm px-3 mt-1">
+              <button @click="searchStaff" class="btn btn-primary btn-sm px-3 mt-1">
                 Filter
               </button>
             </div>

@@ -6,7 +6,7 @@
         <div class="row">
           <div class="col-12">
             <div class="btn-actions-pane-right text-capitalize actions-icon-btn float-right">
-              <b-badge href="#" variant="info" id="staffCreate" pill>
+              <b-badge href="#" variant="primary" id="staffCreate" pill>
                 <i class="fa fa-question" aria-hidden="true"></i>
               </b-badge>
               <b-popover :target="'staffCreate'" :placement="'right'" title="Add a single Staff" triggers="hover focus"
@@ -368,7 +368,7 @@ export default {
   },
   metaInfo() {
     return {
-      title: "EDUTAMS - Create Staff",
+      title: "Wedu - Create Staff",
     };
   },
   mounted() {

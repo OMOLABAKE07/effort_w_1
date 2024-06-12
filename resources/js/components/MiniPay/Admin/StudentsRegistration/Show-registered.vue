@@ -9,12 +9,12 @@
     <div class="card-hover-shadow-2x mb-3 card">
       <div class="card-header-tab card-header">
         <div v-if="filter.classDescId != ''" class="card-header-title font-size-lg text-capitalize font-weight-normal">
-          <i class="header-icon lnr-list icon-gradient bg-amy-crisp"></i>
+          <i class="header-icon lnr-list icon-gradient bg-primary"></i>
           All Registered Students for {{ classDescName }}
         </div>
 
         <div v-else class="card-header-title font-size-lg text-capitalize font-weight-normal">
-          <i class="header-icon lnr-list icon-gradient bg-amy-crisp"></i>
+          <i class="header-icon lnr-list icon-gradient bg-primary"></i>
           All Registered Students
         </div>
 
@@ -25,11 +25,11 @@
             </span>
             <div>
               <button type="button" tabindex="0" class="dropdown-item" @click="$bvModal.show('create-single-student')">
-                <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
+                <i class="pe-7s-plus icon-gradient bg-primary mr-2"></i>
                 <span>Add Single Student</span>
               </button>
               <button type="button" tabindex="0" class="dropdown-item" @click="$bvModal.show('create-multiple-students')">
-                <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
+                <i class="pe-7s-plus icon-gradient bg-primary mr-2"></i>
                 <span>Add Multiple Students</span>
               </button>
               <!-- <button
@@ -42,7 +42,7 @@
                 <span>Add Student to class</span>
               </button> -->
               <button type="button" tabindex="0" class="dropdown-item" @click="$bvModal.show('enrol-student')">
-                <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
+                <i class="pe-7s-plus icon-gradient bg-primary mr-2"></i>
                 <span>Enrol All Students to Term</span>
               </button>
               <!-- <button v-if="
@@ -57,7 +57,7 @@
                 <span>Register subjects for all students</span>
               </button> -->
               <button type="button" tabindex="0" class="dropdown-item" @click="$bvModal.show('show-class-distribution')">
-                <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
+                <i class="pe-7s-plus icon-gradient bg-primary mr-2"></i>
                 <span>View Class Distribution</span>
               </button>
             </div>
@@ -216,7 +216,7 @@
                       )
                         ">
                         <button type="button" tabindex="0" class="dropdown-item">
-                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                          <i class="pe-7s-note icon-gradient bg-primary mr-2"></i>
                           <inertia-link style="width: 100% !important"
                             :href="$route('minipay.app.profile', { id: reg_std.id })" class="profile">View
                             Details</inertia-link>
@@ -225,7 +225,7 @@
                       <div v-if="userHasPermission('setup.users_management.students.edit')">
                         <button type="button" tabindex="0" class="dropdown-item"
                           @click="$bvModal.show('edit-student'); setCurrentStudent(reg_std)">
-                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                          <i class="pe-7s-note icon-gradient bg-primary mr-2"></i>
                           <span>Edit Student Details</span>
                         </button>
                       </div>
@@ -235,14 +235,14 @@
                         ">
                         <button type="button" tabindex="0" class="dropdown-item"
                           @click="$bvModal.show('edit-class'); setCurrentStudent(reg_std)">
-                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                          <i class="pe-7s-note icon-gradient bg-primary mr-2"></i>
                           <span>Change Class</span>
                         </button>
                       </div>
                       <div v-if="userHasPermission('setup.users_management.students.edit')">
                         <button type="button" tabindex="0" class="dropdown-item"
                           @click="$bvModal.show('change-student-image'); setCurrentStudent(reg_std)">
-                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                          <i class="pe-7s-note icon-gradient bg-primary mr-2"></i>
                           <span>Change Profile Picture</span>
                         </button>
                       </div>
@@ -338,7 +338,7 @@
                           $bvModal.show('change-pay-cat');
                         setCurrentStudent(reg_std);
                         ">
-                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                          <i class="pe-7s-note icon-gradient bg-primary mr-2"></i>
                           <span>Edit Pay Category</span>
                         </button>
                       </div>
@@ -440,7 +440,7 @@
     <b-modal v-if="userHasPermission('setup.users_management.students.edit')" id="change-student-image" hide-footer>
       <template v-slot:modal-title>
         Change {{ currentStudent.fullname }}'s Picture
-        <b-badge href="#" variant="info" id="changeimage" pill>
+        <b-badge href="#" variant="primary" id="changeimage" pill>
           <i class="fa fa-question" aria-hidden="true"></i>
         </b-badge>
       </template>
@@ -561,7 +561,7 @@ export default {
   },
   metaInfo() {
     return {
-      title: "EDUTAMS - Student Registration",
+      title: "Wedu - Student Registration",
     };
   },
   mounted() {

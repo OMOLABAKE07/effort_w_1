@@ -15,7 +15,7 @@
               <div class="card-hover-shadow-2x mb-3 card">
                 <div class="card-header-tab card-header">
                   <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
-                    <i class="header-icon lnr-list icon-gradient bg-amy-crisp"></i>
+                    <i class="header-icon lnr-list icon-gradient bg-primary"></i>
                     2FA Settings
                   </div>
                 </div>
@@ -146,7 +146,7 @@ props:{
     heading: "Profile ",
     subheading:
       "Manage Profile Information",
-    icon: "pe-7s-user icon-gradient bg-tempting-azure",
+    icon: "pe-7s-user icon-gradient bg-primary",
     loading: false,
     slickOptions2: {
       slidesToShow: 1,
