@@ -1,6 +1,9 @@
 <template>
   <div>
     <VueElementLoading :active="regLoading" spinner="line-scale" color="var(--primary)" />
+    <div class=" btn-actions-pane-right text-capitalize actions-icon-btn" style="text-align: right;">
+      <button @click="downloadExcelButton" class="btn btn-primary ">Download Excel</button>
+    </div>
     <div class="row">
       <div class="col-12">
         <table class="table table-sm table-striped table-bordered table-hover" v-if="settlementDetails.length != 0">
@@ -97,7 +100,41 @@ export default {
           this.regLoading = false;
         });
     },
+    downloadExcelButton(filters = null, url = false) {
+      this.showPrintExcelLoading = true;
+      let uri = url ? url : this.$route("fetch.settlement.excel");
 
+      axios
+        .post(uri, { filters: this.filter, payment_id: this.setSettlement.bursary_payment_id }, { responseType: "blob" })
+        .then((response) => {
+          // Create a blob URL for the Excel file
+          const fileURL = window.URL.createObjectURL(new Blob([response.data]));
+
+          // Create a link element to trigger the download
+          const fileLink = document.createElement("a");
+          fileLink.href = fileURL;
+          fileLink.setAttribute("download", "settlementReconciliation.xlsx");
+          document.body.appendChild(fileLink);
+
+          // Trigger the download
+          fileLink.click();
+
+          // Clean up after download
+          document.body.removeChild(fileLink);
+          window.URL.revokeObjectURL(fileURL);
+
+          // Show success message
+          toastr["success"](this.getMessage('SuccessMessage'), "Success");
+        })
+        .catch((err) => {
+          console.error("Error generating Excel:", err);
+          swal("Error", err.response.data.message || "An error occurred while generating Excel.", "error");
+        })
+        .finally(() => {
+          this.showPrintExcelLoading = false;
+          this.loading = false; // Reset loading state
+        });
+    },
     fetchOutstandingSettlementDetails(filters = null, url = false) {
       this.regLoading = true;
       let uri = url
