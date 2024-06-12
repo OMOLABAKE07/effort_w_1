@@ -42,6 +42,7 @@
                                 </div>
                             </div>
                         </div>
+
                         <div class="col-md-3">
                             <div class="card mb-3 widget-content">
                                 <div class="widget-content-wrapper">

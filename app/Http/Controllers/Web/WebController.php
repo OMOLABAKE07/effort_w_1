@@ -96,7 +96,6 @@ class WebController extends Controller
         $url = url()->current();
         // return view('web.index', compact('states', 'schools', 'users'));
         return Inertia::render('Agent/Wema/Index');
-
     }
 
     public function index2()
@@ -229,17 +228,30 @@ class WebController extends Controller
      */
     public function search_school(Request $request)
     {
-        $input = $request->input('seed');
-        $tenants = Tenant::with('domains')->where('tenant_name', 'LIKE', '%' . $input . '%')
-            ->orWhere('id', 'LIKE', '%' . $input . '%')->limit(7)->get();
 
-        if (count($tenants) > 0) {
+        // dd($request->input('seed'));
+        $input = $request->input('seed');
+
+        $tenants = Tenant::with(['domains', 'agent'])
+            ->whereHas('agent', function ($query) {
+                $query->where('org_title', 'Wema Bank');
+            })
+            ->where(function ($query) use ($input) {
+                $query->where('tenant_name', 'LIKE', '%' . $input . '%')
+                    ->orWhere('id', 'LIKE', '%' . $input . '%');
+            })
+            ->limit(7)
+            ->get();
+
+        if ($tenants->count() > 0) {
             return response()->json(['status' => 1, 'result' => $tenants]);
         } else {
             return response()->json(['status' => 0, 'result' => 'No record found']);
-            //alert()->error('No Record Found ', 'Error')->persistent("Ok");
         }
     }
+
+
+
 
     // Function to remove the spacial
     public function RemoveSpecialChar($str)
