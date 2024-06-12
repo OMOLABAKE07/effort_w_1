@@ -5,7 +5,7 @@
       <div class="card-hover-shadow-2x mb-3 card">
         <div class="card-header-tab card-header">
           <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
-            <i class="header-icon lnr-list icon-gradient bg-amy-crisp"></i>
+            <i class="header-icon lnr-list icon-gradient bg-primary"></i>
             Activity Log for {{username}}
           </div>
         </div>
@@ -38,7 +38,7 @@
                                               class="dropdown-item"
                                               @click="setCurrent(activity); $bvModal.show('activityDetails')"
                                           >
-                                              <i class="pe-7s-info icon-gradient bg-happy-itmeo ml-3 mr-1"></i>
+                                              <i class="pe-7s-info icon-gradient bg-primary ml-3 mr-1"></i>
                                               <span class="">View Details</span>
                                           </button>
                                         </div>
@@ -109,7 +109,7 @@ export default {
     return {
     heading: "Activity Log",
     subheading: "Manage the activities of the users in the application.",
-    icon: "pe-7s-plane icon-gradient bg-tempting-azure",
+    icon: "pe-7s-plane icon-gradient bg-primary",
     activities:[],
     current_activity:"",
     loading:false,

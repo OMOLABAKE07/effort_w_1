@@ -12,7 +12,7 @@
         </nav>  
         <div class="main-card mb-4 mt-4 card" v-if="userHasPermission('homework.admin.view.list')">
           <div class="card-header">
-            <i class="header-icon pe-7s-ribbon icon-gradient bg-plum-plate"></i>My Homework  
+            <i class="header-icon pe-7s-ribbon icon-gradient bg-primary"></i>My Homework  
           </div>
           <div class="card-body">            
                 <NewHomework/>
