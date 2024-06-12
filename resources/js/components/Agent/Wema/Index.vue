@@ -3,16 +3,28 @@
     <div class="body-wrapper">
       <!-- The Navbar -->
       <!-- <div class="container"> -->
-      <div class="topnav" id="myTopnav">
+      <div class="topnav p-0 m-0" id="myTopnav">
         <div class="container">
-          <a href="#home">
-            <img src="https://res.cloudinary.com/crownbirthltd/image/upload/v1656939517/g4ur1qggbctkwdnh19vz.jpg"
-              class="logo-img" alt="" />
-          </a>
-          <button class="helpdesk-btn" @click="helpdesk">Helpdesk</button>
-          <a href="javascript:void(0);" class="icon" @click="myFunction">
-            <i class="fa fa-bars fa-1x"></i>
-          </a>
+          <div class="row">
+            <div class="col-md-6  pt-0">
+
+              <a href="https://wemabank.com/">
+                <img
+                  src="data:image/png;base64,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"
+                  class="logo-img" alt="Logo" />
+              </a>
+            </div>
+
+            <div class="col-md-6 pt-4">
+              <button class="helpdesk-btn" @click="helpdesk">Helpdesk</button>
+              <a href="javascript:void(0);" class="icon" @click="myFunction">
+                <i class="fa fa-bars fa-1x"></i>
+              </a>
+            </div>
+          </div>
+
+
+
         </div>
       </div>
       <!-- </div> -->
@@ -36,8 +48,8 @@
                       v-model="filterSchool.search_school" @keyup="searchSchool(filterSchool.search_school)" />
                     <div class="input-group-append">
                       <button class="btn btn-secondary" type="button" @click="
-                        searchSchool(filterSchool.search_school)
-                        ">
+                searchSchool(filterSchool.search_school)
+                ">
                         <i :class="'bi bi-search' + ' ' + none"></i>
                         <div :class="'spinner-border text-light' + ' ' + none2"></div>
                       </button>
@@ -143,11 +155,14 @@
                       <div class="col-md-6">
                         <input type="text" class="form-control spec-form" name="" id=""
                           placeholder="Administrator First Name" v-model="form.admin_fname" />
-                        <span class="text-danger float-left" v-if="errors.admin_fname">{{ errors.admin_fname[0] }}</span>
+                        <span class="text-danger float-left" v-if="errors.admin_fname">{{ errors.admin_fname[0]
+                          }}</span>
                         <input type="text" class="form-control spec-form mt-3" name="" id=""
                           placeholder="Administrator Phone No" v-model="form.admin_phone" />
-                        <span class="text-danger float-left" v-if="errors.admin_phone">{{ errors.admin_phone[0] }}</span>
-                        <select name="" id="" class="form-control spec-form3 mt-3" v-model="form.state" @change="getLga">
+                        <span class="text-danger float-left" v-if="errors.admin_phone">{{ errors.admin_phone[0]
+                          }}</span>
+                        <select name="" id="" class="form-control spec-form3 mt-3" v-model="form.state"
+                          @change="getLga">
                           <option value="">--Select State--</option>
                           <option :value="s.id" v-for="(s, i) in states" :key="i">
                             {{ s.stname }}
@@ -158,10 +173,12 @@
                       <div class="col-md-6">
                         <input type="text" class="form-control spec-form2" name="" id=""
                           placeholder="Administrator Last Name" v-model="form.admin_lname" />
-                        <span class="text-danger float-left" v-if="errors.admin_lname">{{ errors.admin_lname[0] }}</span>
+                        <span class="text-danger float-left" v-if="errors.admin_lname">{{ errors.admin_lname[0]
+                          }}</span>
                         <input type="email" class="form-control spec-form2 mt-3" name="" id=""
                           placeholder="Administrator Email" v-model="form.admin_email" />
-                        <span class="text-danger float-left " v-if="errors.admin_email">{{ errors.admin_email[0] }}</span>
+                        <span class="text-danger float-left " v-if="errors.admin_email">{{ errors.admin_email[0]
+                          }}</span>
                         <select name="" id="" class="form-control spec-form4 mt-3" v-model="form.lga_id">
                           <option value="">--Select LGA--</option>
                           <option :value="l.id" v-for="(l, i) in lgas" :key="i">
@@ -203,10 +220,10 @@
               </div>
             </div>
           </div>
-          <div class="footer">
+          <!-- <div class="footer">
             <h5>Powered by:</h5>
             <img class="tams-img" src="https://edutams.net/images/tams@2x.png" alt="" />
-          </div>
+          </div> -->
         </div>
       </div>
     </div>

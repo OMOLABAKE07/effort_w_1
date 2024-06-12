@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Agent;
 
 use App\Agent;
+use App\AgentGateway;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Redirect;
@@ -30,7 +31,7 @@ class BankController extends Controller
     {
         /////////////connecting to paystack API to validate account number
         $response = Http::withHeaders([
-            'Authorization' => 'Bearer '.env('PAYSTACK_SEC_KEY', 'sk_test_8c79b469204551198efe58e4415de66b72eca378'),
+            'Authorization' => 'Bearer ' . env('PAYSTACK_SEC_KEY', 'sk_test_8c79b469204551198efe58e4415de66b72eca378'),
             'Cache-Control' => 'no-cache'
         ])->get("https://api.paystack.co/bank/resolve?account_number=" . $request->account_number . "&bank_code=" . $request->bank_code);
 
@@ -41,13 +42,16 @@ class BankController extends Controller
     public function save_account(Request $request)
     {
 
-        ///fing agent
+        // dd($request->id);
         $agent = Agent::without('tenants')->where('id', $request->id)->first();
 
         $curl = curl_init();
 
+        $gateway = AgentGateway::where('agent_id', $request->id)->first();
+        // dd($gateway->gateway_private_key);
+
         curl_setopt_array($curl, array(
-            CURLOPT_URL => env('AUTO_CREDIT_URL2', 'https://live.autocredit.cc') . "/api/revhead",
+            CURLOPT_URL => env('AUTO_CREDIT_URL2', 'https://live.autocredit.cc') . "/api/v1/revhead",
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => "",
             CURLOPT_MAXREDIRS => 10,
@@ -55,12 +59,13 @@ class BankController extends Controller
             CURLOPT_FOLLOWLOCATION => true,
             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
             CURLOPT_CUSTOMREQUEST => "POST",
-            CURLOPT_POSTFIELDS => array('api_token' =>  env('AUTO_CREDIT_API_TOKEN'), 'revname' => $request->input('account_name'), 'account_no' => $request->input('account_number'), 'bank_code' => $request->input('bank_code'), 'merchant_id' =>  env('AUTO_CREDIT_MERCHANT_ID')),
+            CURLOPT_POSTFIELDS => array('api_token' =>  env('AUTO_CREDIT_API_TOKEN'), 'revname' => $request->input('account_name'), 'account_no' => $request->input('account_number'), 'bank_code' => $request->input('bank_code'), 'private_key' => $gateway->gateway_private_key, 'merchant_id' =>  env('AUTO_CREDIT_MERCHANT_ID')),
         ));
 
         $revHead = curl_exec($curl);
         $revHead = json_decode($revHead, true);
         curl_close($curl);
+
 
         //////update the agent database with agent bank details
         $agent->update([
