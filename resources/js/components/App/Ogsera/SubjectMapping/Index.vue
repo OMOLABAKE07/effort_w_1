@@ -24,7 +24,7 @@
             <div class="col-md-6 col-6" v-if="subjects.length== 0">
             
               <!-- <a href="setup_stage_manual/stage4.pdf" target="_blank" class="btn btn-primary btn-sm  float-right" download>Download Manual</a> -->
-              <button  @click="getAllSubjects" target="_blank" class="btn btn-info btn-md  float-right ">Generate Moest Subjects</button>
+              <button  @click="getAllSubjects" target="_blank" class="btn btn-primary btn-md  float-right ">Generate Moest Subjects</button>
             </div>
           </div>
           
