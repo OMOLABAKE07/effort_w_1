@@ -6,7 +6,7 @@
     <div class="card-hover-shadow-2x mb-3 card">
       <div class="card-header-tab card-header">
         <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
-          <i class="header-icon lnr-list icon-gradient bg-amy-crisp"></i>
+          <i class="header-icon lnr-list icon-gradient bg-primary"></i>
           All Students
         </div>
 
@@ -18,18 +18,18 @@
             </span>
             <div>
               <button type="button" tabindex="0" class="dropdown-item" @click="addLearner">
-                <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
+                <i class="pe-7s-plus icon-gradient bg-primary mr-2"></i>
                 <span>Add Single Student</span>
               </button>
               <button type="button" tabindex="0" class="dropdown-item"
                 @click="$bvModal.show('create-multiple-students')">
                 <!-- v-if="$page.tenant.state != 27" -->
-                <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
+                <i class="pe-7s-plus icon-gradient bg-primary mr-2"></i>
                 <span>Add Multiple Students</span>
               </button>
               <button v-if="userHasPermission('setup.users_management.students.create') &&
     $page.tenant.state == 27" type="button" tabindex="0" class="dropdown-item" @click="importStudents">
-                <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
+                <i class="pe-7s-plus icon-gradient bg-primary mr-2"></i>
                 <span>Import Students from OGSERA</span>
               </button>
             </div>
@@ -112,13 +112,13 @@
                       <div v-if="userHasPermission('setup.users_management.students.edit')">
                         <button type="button" tabindex="0" class="dropdown-item"
                           @click="$bvModal.show('edit-student'); setCurrentStudent(student)">
-                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                          <i class="pe-7s-note icon-gradient bg-primary mr-2"></i>
                           <span>Edit Student Details</span>
                         </button>
                       </div>
                       <div v-if="userHasPermission('setup.users_management.students.view')">
                         <button type="button" tabindex="0" class="dropdown-item">
-                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                          <i class="pe-7s-note icon-gradient bg-primary mr-2"></i>
                           <inertia-link style="width: 100% !important" :href="'/app/profile/' + student.id"
                             class="profile">View Details</inertia-link>
                         </button>
@@ -126,14 +126,14 @@
                       <div v-if="userHasPermission('setup.users_management.students.edit')">
                         <button type="button" tabindex="0" class="dropdown-item"
                           @click="$bvModal.show('change-student-image'); setCurrentStudent(student)">
-                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                          <i class="pe-7s-note icon-gradient bg-primary mr-2"></i>
                           <span>Change Profile Picture</span>
                         </button>
                       </div>
                       <div v-if="userHasPermission('setup.user_management.password_reset')">
                         <button type="button" tabindex="0" class="dropdown-item"
                           @click="resetPassword(student.id, student.lname)">
-                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                          <i class="pe-7s-note icon-gradient bg-primary mr-2"></i>
                           <span>Reset Password</span>
                         </button>
                       </div>
@@ -141,7 +141,7 @@
     (student.parent_lname == null)">
                         <button type="button" tabindex="0" class="dropdown-item"
                           @click="$bvModal.show('attach-parent'); setCurrentStudent(student)">
-                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                          <i class="pe-7s-note icon-gradient bg-primary mr-2"></i>
                           <span>Attach Parent</span>
                         </button>
                       </div>
@@ -149,7 +149,7 @@
     (student.parent_lname != null)">
                         <button type="button" tabindex="0" class="dropdown-item"
                           @click="removeParent(student.id, student.parent_id)">
-                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                          <i class="pe-7s-note icon-gradient bg-primary mr-2"></i>
                           <span>Remove Parent</span>
                         </button>
                       </div>
@@ -167,7 +167,7 @@
                       <div v-if="userHasPermission('setup.users_management.students.edit')">
                         <button type="button" tabindex="0" class="dropdown-item"
                           @click="$bvModal.show('edit-parent'); setCurrentParent(parent)">
-                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                          <i class="pe-7s-note icon-gradient bg-primary mr-2"></i>
                           <span>Send Message</span>
                         </button>
                       </div>
@@ -208,7 +208,7 @@
       hide-footer>
       <template v-slot:modal-title>
         Add Multiple Students
-        <b-badge href="#" variant="info" id="multiStudent" pill>
+        <b-badge href="#" variant="primary" id="multiStudent" pill>
           <i class="fa fa-question" aria-hidden="true"></i>
         </b-badge>
       </template>
@@ -229,7 +229,7 @@
 
       <template v-slot:modal-title>
         Change {{ currentStudent.fullname }}'s Picture
-        <b-badge href="#" variant="info" id="changeimage" pill>
+        <b-badge href="#" variant="primary" id="changeimage" pill>
           <i class="fa fa-question" aria-hidden="true"></i>
         </b-badge>
       </template>
@@ -307,7 +307,7 @@ export default {
   },
   metaInfo() {
     return {
-      title: "EDUTAMS - Students Management",
+      title: "Wedu - Students Management",
     };
   },
   layout: (h, page) => h(Main, [page]),

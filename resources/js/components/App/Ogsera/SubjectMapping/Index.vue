@@ -14,7 +14,7 @@
         <div class="main-card mb-4 mt-4 card" >
           <div class="card-header">
             <div class="col-md-6 col-6">
-              <i class="header-icon pe-7s-tools icon-gradient bg-plum-plate"></i>SUBJECT MAPPING
+              <i class="header-icon pe-7s-tools icon-gradient bg-primary"></i>SUBJECT MAPPING
             <!-- <div class="btn-actions-pane-right text-capitalize actions-icon-btn"
                 v-if="userHasPermission('ogsera.admin.learnerid.generate')">
                 <button class="btn btn-info btn-lg">Generate Learners ID</button>

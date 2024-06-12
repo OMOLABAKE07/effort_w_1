@@ -42,9 +42,9 @@
 
             <div class=" mb-3 ">
                 <div class="card-header">
-                    <i class="header-icon lnr-laptop-phone icon-gradient bg-plum-plate"></i>
+                    <i class="header-icon lnr-laptop-phone icon-gradient bg-primary"></i>
                     Transfer &nbsp;
-                    <b-badge href="#" variant="info" id="subTchManager" pill><i class="fa fa-question"
+                    <b-badge href="#" variant="primary" id="subTchManager" pill><i class="fa fa-question"
                             aria-hidden="true"></i></b-badge>
                     <div class="btn-actions-pane-right text-capitalize actions-icon-btn"
                         v-if="userHasPermission('ogsera.student_transfer')">
@@ -221,7 +221,7 @@
                                                             <button type="button" tabindex="0" class="dropdown-item"
                                                                 @click="$bvModal.show('add-student-to-class'), getCurrentInfo(user);">
                                                                 <i
-                                                                    class="pe-7s-note icon-gradient bg-grow-early mr-2"></i>
+                                                                    class="pe-7s-note icon-gradient bg-primary mr-2"></i>
                                                                 <span>Add to class</span>
                                                             </button>
                                                         </div>
@@ -243,7 +243,7 @@
                             $bvModal.show('edit-transfer');
                             ">
                                                                 <i
-                                                                    class="pe-7s-note icon-gradient bg-grow-early mr-2"></i>
+                                                                    class="pe-7s-note icon-gradient bg-primaryß mr-2"></i>
                                                                 <span>Edit class</span>
                                                             </button>
                                                         </div>
