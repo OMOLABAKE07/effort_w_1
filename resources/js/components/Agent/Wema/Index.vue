@@ -331,7 +331,7 @@ export default {
         .get(this.$route("app.states"))
         .then((res) => {
           this.states = res.data;
-          // this.states.splice(26, 1);
+          this.states.splice(26, 1);
           // console.log(this.filteredState);
         })
         .catch((err) => {
@@ -377,7 +377,13 @@ export default {
           if (response.data.status) {
             this.schools = response.data;
           }
-
+          // else {
+          //   swal({
+          //     text: "No Record found",
+          //     title: "Error",
+          //     icon: "error",
+          //   });
+          // }
         })
         .catch((err) => {
           this.none = "";
