@@ -220,10 +220,10 @@
               </div>
             </div>
           </div>
-          <div class="footer">
+          <!-- <div class="footer">
             <h5>Powered by:</h5>
             <img class="tams-img" src="https://edutams.net/images/tams@2x.png" alt="" />
-          </div>
+          </div> -->
         </div>
       </div>
     </div>
