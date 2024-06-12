@@ -68,7 +68,7 @@ export default {
   },
   metaInfo() {
     return {
-      title: "EDUTAMS - Set Grade",
+      title: "Wedu - Set Grade",
     };
   },
   data() {

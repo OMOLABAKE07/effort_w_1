@@ -7,9 +7,9 @@
         color="var(--primary)"
       />
       <div class="card-header">
-        <i class="header-icon pe-7s-calculator icon-gradient bg-plum-plate"></i
+        <i class="header-icon pe-7s-calculator icon-gradient bg-primary"></i
         >Quiz Bank &nbsp;
-        <b-badge href="#" variant="info" id="quizLibrary" pill
+        <b-badge href="#" variant="primary" id="quizLibrary" pill
           ><i class="fa fa-question" aria-hidden="true"></i
         ></b-badge>
         <b-popover
@@ -60,7 +60,7 @@
                   <div class="widget-subheading">Participation</div>
                 </div>
                 <div class="widget-content-right">
-                  <div class="widget-numbers text-success">
+                  <div class="widget-numbers text-primary">
                     <span v-if="filteredQuiz.length > 0">{{
                       averageParticipation
                     }}</span>
@@ -78,7 +78,7 @@
                   <div class="widget-subheading">Quiz / Category</div>
                 </div>
                 <div class="widget-content-right">
-                  <div class="widget-numbers text-success">
+                  <div class="widget-numbers text-primary">
                     <span v-if="filteredQuiz.length > 0">{{ quizCat }}</span>
                     <span v-else>0</span>
                   </div>
@@ -101,7 +101,7 @@
                   </div>
                 </div>
                 <div class="widget-content-right">
-                  <div class="widget-numbers text-success">
+                  <div class="widget-numbers text-primary">
                     <span v-if="filteredQuiz.length > 0">{{ avr }}</span>
                     <span v-else>0</span>
                   </div>
@@ -283,7 +283,7 @@
                               @click="changeQuizStatus(quiz, 'active')"
                             >
                               <i
-                                class="pe-7s-paper-plane icon-gradient bg-success mr-2"
+                                class="pe-7s-paper-plane icon-gradient bg-primary mr-2"
                               ></i>
                               <span>Set to Live</span>
                             </button>
@@ -317,7 +317,7 @@
                               "
                             >
                               <i
-                                class="pe-7s-pen icon-gradient bg-info mr-2"
+                                class="pe-7s-pen icon-gradient bg-primary mr-2"
                               ></i>
                               <span>Edit Quiz</span>
                             </button>
@@ -332,7 +332,7 @@
                               :href="'/quiz/admin/manage/' + quiz.id"
                             >
                               <i
-                                class="pe-7s-note icon-gradient bg-info mr-2"
+                                class="pe-7s-note icon-gradient bg-primary mr-2"
                               ></i>
                               <span>Manage Questions</span>
                             </inertia-link>
@@ -350,7 +350,7 @@
                               "
                             >
                               <i
-                                class="pe-7s-pen icon-gradient bg-info mr-2"
+                                class="pe-7s-pen icon-gradient bg-primary mr-2"
                               ></i>
                               <span>Import Quiz</span>
                             </button>
@@ -430,7 +430,7 @@
     >
       <template v-slot:modal-title>
         Edit Quiz
-        <b-badge href="#" variant="info" id="editQuizHelp" pill
+        <b-badge href="#" variant="primary" id="editQuizHelp" pill
           ><i class="fa fa-question" aria-hidden="true"></i
         ></b-badge>
         <b-popover
@@ -459,7 +459,7 @@
     >
       <template v-slot:modal-title>
         Import Quiz
-        <b-badge href="#" variant="info" id="editQuizHelp" pill
+        <b-badge href="#" variant="primary" id="editQuizHelp" pill
           ><i class="fa fa-question" aria-hidden="true"></i
         ></b-badge>
         <b-popover

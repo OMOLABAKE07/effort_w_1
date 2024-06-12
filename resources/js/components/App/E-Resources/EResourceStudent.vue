@@ -3,7 +3,7 @@
     <div class="main-card mb-4 card">
         <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
         <div class="card-header">
-            <i class="pe-7s-monitor icon-gradient bg-mean-fruit mr-2"></i>E Resources  &nbsp; <b-badge href="#" variant="info" id="eresource" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+            <i class="pe-7s-monitor icon-gradient bg-primary mr-2"></i>E Resources  &nbsp; <b-badge href="#" variant="primary" id="eresource" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
             <b-popover :target="'eresource'"
                 :placement="'right'"
                 title="E Resources"

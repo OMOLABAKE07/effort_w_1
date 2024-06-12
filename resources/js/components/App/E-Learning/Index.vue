@@ -13,7 +13,7 @@
         <div class="main-card mb-3 card shadow" v-if="userHasPermission('elearning.view')">
             <VueElementLoading :active="Loading" spinner="line-scale" color="var(--primary)" />
             <div class="card-header">
-                <i class="header-icon pe-7s-display1 icon-gradient bg-plum-plate"></i>Lessons  &nbsp; <b-badge href="#" variant="info" id="classManager" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+                <i class="header-icon pe-7s-display1 icon-gradient bg-primary"></i>Lessons  &nbsp; <b-badge href="#" variant="primary" id="classManager" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
                 <b-popover :target="'classManager'"
                     :placement="'right'"
                     title="Lesson Note"
@@ -21,7 +21,7 @@
                     :content="'Here, subject teacher can upload their lesson content of their respective subject by making use of the action button for student perusal'">
                 </b-popover> 
                 <div class="btn-actions-pane-right">
-                        <button v-if="userHasPermission('elearning.settings')" class="btn btn-md btn-alternate float-right" type="button" @click="$bvModal.show('setup')">
+                        <button v-if="userHasPermission('elearning.settings')" class="btn btn-md btn-primary float-right" type="button" @click="$bvModal.show('setup')">
                         <i class="fa fa-sliders mr-2" aria-hidden="true"></i>
                             <span>Setup</span>
                         </button>
@@ -37,7 +37,7 @@
                                     <div class="widget-subheading">Students</div>
                                 </div>
                                 <div class="widget-content-right">
-                                    <div class="widget-numbers text-success">
+                                    <div class="widget-numbers text-primary">
                                         <span> {{stat.totalStudents}} </span>
                                     </div>
                                 </div>
@@ -52,7 +52,7 @@
                                     <div class="widget-subheading">Avg. Number of Students Participated</div>
                                 </div>
                                 <div class="widget-content-right">
-                                    <div class="widget-numbers text-success">
+                                    <div class="widget-numbers text-primary">
                                         <span>{{avgJoined}}</span>
                                     </div>
                                 </div>
@@ -67,7 +67,7 @@
                                     <div class="widget-subheading">Week Ratings</div>
                                 </div>
                                 <div class="widget-content-right">
-                                    <div class="widget-numbers text-success">
+                                    <div class="widget-numbers text-primary">
                                         <span>{{stat.totalRate}}</span>
                                     </div>
                                 </div>
@@ -82,7 +82,7 @@
                                     <rate :length="5" :value="stat.avgRating"  :readonly="true" />
                                 </div>
                                 <div class="widget-content-right">
-                                    <div class="widget-numbers text-success">
+                                    <div class="widget-numbers text-primary">
                                         <span> {{stat.avgRating}} </span>
                                     </div>
                                 </div>
@@ -215,7 +215,7 @@
                                             v-if=" userHasPermission('elearning.add.content')"                                      
                                         >
                                         <!-- (ls.wordLength < 5) && -->
-                                            <i class="pe-7s-plus icon-gradient bg-info mr-2"></i>
+                                            <i class="pe-7s-plus icon-gradient bg-primary mr-2"></i>
                                             Add New Content
                                         </button>
                                           <inertia-link
@@ -226,7 +226,7 @@
                                               :href="'/learning/content?st='+ls.staff_subject_id+'&sow='+ls.scheme_of_work_id+'&stid='+filter.selectedSesTerm+'&sid='+filter.selectedSubject+'&cid='+Selectedclassid"                                                                                
                                           >
                                           <!-- filter.selectedClass.split(', ')[1] -->
-                                              <i class="pe-7s-plus icon-gradient bg-info mr-2"></i>
+                                              <i class="pe-7s-plus icon-gradient bg-primary mr-2"></i>
                                             View/Manage Content
                                           </inertia-link>
                                         <inertia-link
@@ -238,7 +238,7 @@
                                             :href="'/learning/classroom?st='+ls.staff_subject_id+'&sow='+ls.scheme_of_work_id+'&stid='+filter.selectedSesTerm+'&sid='+filter.selectedSubject+'&cid='+Selectedclassid"                                          
                                         >
                                         <!-- .split(', ')[1] -->
-                                            <i class="pe-7s-right-arrow icon-gradient bg-focus mr-2"></i>
+                                            <i class="pe-7s-right-arrow icon-gradient bg-primary mr-2"></i>
                                             Join Class
                                         </inertia-link>
                                         <button
@@ -248,7 +248,7 @@
                                             @click="$bvModal.show('rate-lesson'); setCurrent(ls);" 
                                             v-if="$page.auth.user.student && ls.lsid != null && userHasPermission('elearning.rate')"                                        
                                         >
-                                            <i class="pe-7s-star icon-gradient bg-warning mr-2"></i>
+                                            <i class="pe-7s-star icon-gradient bg-primary mr-2"></i>
                                             Rate Class
                                         </button>
                                         <button
@@ -258,7 +258,7 @@
                                              v-if="ls.lsstatus == 'inactive' && ls.lsid != null && userHasPermission('elearning.approve')"
                                             @click="activateLesson(ls, 'active')"                                         
                                         >
-                                            <i class="pe-7s-check icon-gradient bg-success mr-2"></i>
+                                            <i class="pe-7s-check icon-gradient bg-primary mr-2"></i>
                                             Approve
                                         </button>
                                     </b-dropdown>
@@ -275,7 +275,7 @@
         <b-modal id="add-content" hide-footer v-if="userHasPermission('elearning.add.content')">
           <template v-slot:modal-title>
             Add Content
-            <b-badge href="#" variant="info" id="editpayname" pill>
+            <b-badge href="#" variant="primary" id="editpayname" pill>
               <i class="fa fa-question" aria-hidden="true"></i>
             </b-badge>
           </template>
@@ -294,7 +294,7 @@
         <b-modal id="setup" hide-footer v-if="userHasPermission('elearning.settings')">
           <template v-slot:modal-title>
             E-Learning
-            <b-badge href="#" variant="info" id="setupinfo" pill>
+            <b-badge href="#" variant="primary" id="setupinfo" pill>
               <i class="fa fa-question" aria-hidden="true"></i>
             </b-badge>
           </template>
@@ -313,7 +313,7 @@
         <b-modal id="rate-lesson" hide-footer v-if="userHasPermission('elearning.rate')">
           <template v-slot:modal-title>
             Rating
-            <b-badge href="#" variant="info" id="rating" pill>
+            <b-badge href="#" variant="primary" id="rating" pill>
               <i class="fa fa-question" aria-hidden="true"></i>
             </b-badge>
           </template>
@@ -427,7 +427,7 @@ export default {
   }},
   metaInfo() {
     return {
-      title: "E-Learning - EDUTAMS"
+      title: "E-Learning - Wedu"
     };
   },
 

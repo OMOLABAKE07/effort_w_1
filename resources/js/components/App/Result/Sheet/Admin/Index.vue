@@ -12,9 +12,9 @@
     <div class="content">
       <div class="main-card mb-3 card">
         <div class="card-header">
-          <i class="header-icon pe-7s-id icon-gradient bg-plum-plate"></i>
+          <i class="header-icon pe-7s-id icon-gradient bg-primary"></i>
            View Class Student Result  &nbsp;
-          <b-badge href="#" variant="info" id="regManager" pill>
+          <b-badge href="#" variant="primary" id="regManager" pill>
             <i class="fa fa-question" aria-hidden="true"></i>
           </b-badge>
         </div>
@@ -61,7 +61,7 @@ export default {
   data: () => ({
     heading: "Result",
     subheading: "View Class Students and their Results",
-    icon: "pe-7s-id icon-gradient bg-tempting-azure",
+    icon: "pe-7s-id icon-gradient bg-primary",
     loading: false,
     my_modal: Object,
   }),

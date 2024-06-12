@@ -56,7 +56,7 @@
                                 class="dropdown-item"
                                 :href="'/result/admin/setup/marks_configuration/'+cf.id"
                               >
-                                <i class="pe-7s-note icon-gradient bg-grow-early mr-2"></i>
+                                <i class="pe-7s-note icon-gradient bg-primary mr-2"></i>
                                 <span>Adjust Settings</span>
                               </inertia-link>
                             </div>
@@ -68,7 +68,7 @@
               </table>
               <div class="alert alert-warning" v-else>
                 <p>Marks Configuration is not yet set for this school, click the <b>Sync Configuration</b> button below to synchronize default settings.</p>
-                <button class="btn btn-success" @click="syncMarksConfig">Sync Configuration</button>
+                <button class="btn btn-primary" @click="syncMarksConfig">Sync Configuration</button>
               </div>   
           </div>
       <!-- </div> -->
