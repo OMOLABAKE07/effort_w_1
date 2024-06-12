@@ -46,7 +46,7 @@
           </div> 
 
             <div class="col-12">
-                <h5 class="text-muted"><b>Class Arm </b><small>(Note: add class arm) &nbsp; <b-badge href="#" variant="info" id="armHelp" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge> </small></h5><hr>
+                <h5 class="text-muted"><b>Class Arm </b><small>(Note: add class arm) &nbsp; <b-badge href="#" variant="primary" id="armHelp" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge> </small></h5><hr>
                 <b-popover :target="'armHelp'"
                           :placement="'right'"
                           title="Arm Help"
@@ -81,7 +81,7 @@
                 <h5 class="text-muted"><small>(List of arms in {{selected_class.my_class.class_name}} {{selected_class.my_programme.prog_name}}) </small></h5><hr>
             </div>
             
-            <!-- Elements to manage class arms -->
+            <!-- Elements to manage s -->
             <div class="col-md-12" v-if="class_desc_l == 0">
                 <div class="alert alert-warning">
                   You need to specify arms to your class name using alphabet or colour of your preference e.g JSS1A, JSS1B or JSS1Blue, JSS1Yellow etc
