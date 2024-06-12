@@ -24,6 +24,7 @@
                                 <h6 class="menu-header-subtitle">Easy grid navigation inside popovers</h6>
                             </div>
                         </div>
+                        
                     </div>
                     <div class="grid-menu grid-menu-2col">
                         <div class="no-gutters row">

@@ -217,7 +217,7 @@
 
         <!-- Create Multiple Entry  -->
         <b-modal v-if="userHasPermission('setup.user_management.staff.create')" id="create-multiple-staffs" hide-footer>
-          <template v-slot:modal-title>Add Multiple Staff <b-badge href="#" variant="info" id="multiStaff" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge></template>
+          <template v-slot:modal-title><b-badge href="#" variant="primary" id="multiStaff" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge></template>
             <b-popover :target="'multiStaff'"
                         :placement="'right'"
                         title="Add Multiple Staff Help"
@@ -311,7 +311,7 @@ export default {
   },
   metaInfo() {
     return {
-      title: "EDUTAMS - Staff Management"
+      title: "Wedu - Staff Management"
     };
   },
   created(){

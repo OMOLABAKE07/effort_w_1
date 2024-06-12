@@ -100,7 +100,7 @@
             <div class="col-md-12" v-if="currentTab === 'tab1'">
                 <b-card class="mb-3" no-body>
                     <template v-slot:title>
-                        <b-badge href="#" variant="info" id="session-tab" pill>
+                        <b-badge href="#" variant="primary" id="session-tab" pill>
                             <i class="fa fa-question" aria-hidden="true"></i>
                         </b-badge>
                     </template>
@@ -188,7 +188,7 @@ export default {
             MPloading: false,
             heading: "STUDENT TRANSFER",
             subheading: "Transfer Student from one school to the other",
-            icon: "pe-7s-safe icon-gradient bg-tempting-azure",
+            icon: "pe-7s-safe icon-gradient bg-primary",
             current_term: null,
             terms: { data: [] },
             search: "",
