@@ -18,6 +18,15 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
+use PhpOffice\PhpSpreadsheet\Cell\DataValidation;
+use PhpOffice\PhpSpreadsheet\IOFactory;
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Style\Alignment;
+use PhpOffice\PhpSpreadsheet\Style\Border;
+use PhpOffice\PhpSpreadsheet\Style\Color;
+use PhpOffice\PhpSpreadsheet\Style\Fill;
+use PhpOffice\PhpSpreadsheet\Style\Protection;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 class BursaryInvoiceController extends Controller
 {
@@ -320,6 +329,121 @@ class BursaryInvoiceController extends Controller
             ->paginate(40);
 
         return $revenue_amount;
+    }
+
+    public function fetch_settlement_excel(Request $request)
+    {
+        $subschid = Cookie::get('current_sub_school');
+        $paymentId = $request->payment_id;
+
+        $revenueAmount = DB::table('bursary_payment_transactions as bpt')
+            ->join('bursary_schedules as bs', 'bpt.bursary_schedule_id', '=', 'bs.id')
+            ->join('bursary_payment_names as bpn', 'bs.bursary_payment_name_id', '=', 'bpn.id')
+            ->join('program_class as pc', 'pc.class_id', '=', 'bs.class_id')
+            ->join('classes as cls', 'cls.id', '=', 'pc.class_id')
+            ->join('class_descriptions as cd', 'cd.program_class_id', '=', 'pc.id')
+            ->join('users as u', 'u.id', '=', 'bpt.user_id')
+            ->select(
+                'bpt.bulk_orderid',
+                'bpt.description',
+                'bpt.amount_paid',
+                'bpt.trans_date',
+                'bpn.name',
+                'bpt.id',
+                'bpt.orderid',
+                'u.lname',
+                'u.fname',
+                'u.mname',
+                'cls.class_name',
+                'cd.arm_name',
+                'bs.id as schedule_id'
+            )
+            ->where([
+                ['bpt.status', '=', 'APPROVED'],
+                ['bs.sub_school_id', '=', $subschid],
+                ['bpn.id', '=', $paymentId]
+            ])
+            ->groupBy('bpt.orderid')
+            ->get();
+
+        // Create a new Spreadsheet object
+        $spreadsheet = new Spreadsheet();
+
+        // Get the active sheet in the spreadsheet
+        $sheet = $spreadsheet->getActiveSheet();
+
+        // Set column headers
+        $sheet->setCellValue('A1', 'Transaction ID');
+        $sheet->setCellValue('B1', 'Paid By');
+        $sheet->setCellValue('C1', 'Payment Description');
+        $sheet->setCellValue('D1', 'Amount Paid');
+        $sheet->setCellValue('E1', 'Transaction Date');
+
+        $sheet->getColumnDimension('A')->setWidth(50);       //  set column width for column B
+        $sheet->getColumnDimension('B')->setWidth(60);       //  set column width for column B
+        $sheet->getColumnDimension('C')->setWidth(50);       //  set column width for column B
+        $sheet->getColumnDimension('D')->setWidth(20);       //  set column width for column B
+        $sheet->getColumnDimension('E')->setWidth(40);
+
+
+        // Array containing Bold fomatting for defined cells
+        $styleArray = [
+            'font' => [
+                'bold' => true,
+            ]
+        ];
+        $sizeArray = [
+            'font' => [
+                'bold' => true,
+                'size' => 18
+            ]
+        ];
+        //  Array containing border outline for defined cells
+        $outlineArray = [
+            'borders' => [
+                'outline' => [
+                    'borderStyle' => Border::BORDER_THIN,
+                    //'color' => ['argb' => 'FFFF0000'],
+                ],
+            ],
+        ]; //  set column width for column B
+        $sheet->getStyle('A1')->applyFromArray($outlineArray);
+        $sheet->getStyle('B1')->applyFromArray($outlineArray);
+        $sheet->getStyle('C1')->applyFromArray($outlineArray);
+        $sheet->getStyle('D1')->applyFromArray($outlineArray);
+        $sheet->getStyle('E1')->applyFromArray($outlineArray);
+        // Add more column headers as needed
+
+        $sheet->getRowDimension('1')->setRowHeight(20);            //  set row height for row
+        $sheet->getStyle('D')->getAlignment()->setHorizontal('center');            //  set row height for row
+
+
+
+        // Populate the rows with data from the query
+        $row = 2; // Start from the second row (1-based index)
+        foreach ($revenueAmount as $data) {
+            $sheet->setCellValue('A' . $row, $data->bulk_orderid);
+            $sheet->setCellValue('B' . $row, ($data->lname . ' ' . $data->fname . ' ' . $data->mname));
+            $sheet->setCellValue('C' . $row, $data->description);
+            $sheet->setCellValue('D' . $row, $data->amount_paid);
+            $sheet->setCellValue('E' . $row, $data->trans_date);
+            $sheet->getRowDimension($row)->setRowHeight(20);
+
+            // Add more cell values as needed
+            $row++; // Move to the next row
+        }
+
+        // Set response headers for Excel file download
+        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        header('Content-Disposition: attachment;filename="settlement_data.xlsx"');
+        header('Cache-Control: max-age=0');
+
+
+        // Create Excel file and output to browser
+        $writer = new Xlsx($spreadsheet);
+        return $writer->save('php://output');
+
+        // Terminate script after file download
     }
 
     public function outstanding_transaction_details(Request $request)

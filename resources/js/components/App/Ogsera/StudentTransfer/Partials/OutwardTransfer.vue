@@ -42,9 +42,9 @@
 
             <div class=" mb-3 ">
                 <div class="card-header">
-                    <i class="header-icon lnr-laptop-phone icon-gradient bg-plum-plate"></i>
+                    <i class="header-icon lnr-laptop-phone icon-gradient bg-primary"></i>
                     Transfer &nbsp;
-                    <b-badge href="#" variant="info" id="subTchManager" pill><i class="fa fa-question"
+                    <b-badge href="#" variant="primary" id="subTchManager" pill><i class="fa fa-question"
                             aria-hidden="true"></i></b-badge>
                     <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
 

@@ -92,7 +92,7 @@
               <div class="card-hover-shadow-2x mb-3 card">
                 <div class="card-header-tab card-header">
                   <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
-                    <i class="header-icon lnr-list icon-gradient bg-amy-crisp"></i>
+                    <i class="header-icon lnr-list icon-gradient bg-primary"></i>
                     Other Information
                   </div>
 
@@ -462,7 +462,7 @@ export default {
   },
   metaInfo() {
     return {
-      title: "EDUTAMS - Agent Profile"
+      title: "Wedu - Agent Profile"
     };
   },
   layout: (h, page) => h(Main, [page]),
@@ -482,7 +482,7 @@ export default {
       picLoading: false,
       heading: "Profile.",
       subheading: "Manage profile information",
-      icon: "pe-7s-user icon-gradient bg-tempting-azure",
+      icon: "pe-7s-user icon-gradient bg-primary",
       current_agent: null,
       filter: {},
       states: {},
