@@ -22,9 +22,6 @@
               </a>
             </div>
           </div>
-
-
-
         </div>
       </div>
       <!-- </div> -->
@@ -376,13 +373,14 @@ export default {
           this.none2 = "none";
           if (response.data.status) {
             this.schools = response.data;
-          } else {
-            swal({
-              text: "No Record found",
-              title: "Error",
-              icon: "error",
-            });
           }
+          // else {
+          //   swal({
+          //     text: "No Record found",
+          //     title: "Error",
+          //     icon: "error",
+          //   });
+          // }
         })
         .catch((err) => {
           this.none = "";
