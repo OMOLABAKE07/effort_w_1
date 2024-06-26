@@ -6,7 +6,7 @@
         <div class="row">
             <div class="col-12">
                 <div class="btn-actions-pane-right text-capitalize actions-icon-btn float-right">
-                    <b-badge href="#" variant="info" id="studentCreate" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>            
+                    <b-badge href="#" variant="primary" id="studentCreate" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>            
                     <b-popover :target="'studentCreate'"
                             :placement="'right'"
                             title="Add a single Student"
@@ -279,7 +279,7 @@ export default {
     },
     metaInfo() {
         return {
-        title: "EDUTAMS - Create Student"
+        title: "Wedu - Create Student"
         };
     },
     data() {

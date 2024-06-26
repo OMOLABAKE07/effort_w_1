@@ -1,27 +1,22 @@
 <template>
   <div>
+<<<<<<< HEAD
     <div class="h-100  bg-primary">
+=======
+    <div class="h-100 wema_bg">
+>>>>>>> c4073343cb71d327707da05bde5f7f1533eb6d39
       <div class="d-flex h-100 justify-content-center align-items-center">
         <b-col md="8" class="mx-auto app-login-box">
           <!-- <div class="app-logo-inverse mx-auto mb-3" /> -->
           <div class="align-center">
             <center>
-              <img
-                :src="'/webassets2/img/partners/wema-logo.png'"
-                color="white"
-                width="150px"
-                alt
-              />
+              <img :src="'/webassets2/img/partners/wema-logo.png'" color="white" width="150px" alt />
             </center>
           </div>
           <div class="modal-dialog w-100 mx-auto">
 
             <form @submit.prevent="doLogin">
-              <VueElementLoading
-                :active="loading"
-                spinner="line-scale"
-                color="var(--primary)"
-              />
+              <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
               <div class="modal-content">
                 <div class="modal-body">
                   <div class="h5 modal-title text-center">
@@ -31,65 +26,33 @@
                     </h4>
                   </div>
 
-                  <b-form-group
-                    id="exampleInputGroup1"
-                    label-for="email"
-                    description
-                  >
-                    <b-form-input
-                      id="input-email"
-                      class="mt-3"
-                      type="email"
-                      required
-                      placeholder="Enter username or email..."
-                      v-model="form.email"
-                      :class="{ 'is-invalid': form.errors.has('email') }"
-                      name="email"
-                    ></b-form-input>
+                  <b-form-group id="exampleInputGroup1" label-for="email" description>
+                    <b-form-input id="input-email" class="mt-3" type="email" required
+                      placeholder="Enter username or email..." v-model="form.email"
+                      :class="{ 'is-invalid': form.errors.has('email') }" name="email"></b-form-input>
                     <has-error :form="form" field="email"></has-error>
                   </b-form-group>
                   <b-form-group id="exampleInputGroup2" label-for="password">
-                    <b-form-input
-                      id="input-password"
-                      class="mt-3"
-                      type="password"
-                      required
-                      v-model="form.password"
-                      placeholder="Enter password..."
-                      :class="{ 'is-invalid': form.errors.has('password') }"
-                      name="password"
-                    ></b-form-input>
+                    <b-form-input id="input-password" class="mt-3" type="password" required v-model="form.password"
+                      placeholder="Enter password..." :class="{ 'is-invalid': form.errors.has('password') }"
+                      name="password"></b-form-input>
                     <has-error :form="form" field="password"></has-error>
                   </b-form-group>
-                  <b-form-checkbox
-                    v-model="form.remember"
-                    name="remember"
-                    id="exampleCheck"
-                    class="mt-3"
-                    >Keep me logged in</b-form-checkbox
-                  >
+                  <b-form-checkbox v-model="form.remember" name="remember" id="exampleCheck" class="mt-3">Keep me logged
+                    in</b-form-checkbox>
                   <div class="divider m-4" />
                   <h6 class="mb-0">
                     No account?
-                    <a
-                      href="http://mysaas.test/#agent-registration"
-                      class="text-primary"
-                      >Sign-up Now</a
-                    >
+                    <a href="http://mysaas.test/#agent-registration" class="text-primary">Sign-up Now</a>
                   </h6>
                 </div>
                 <div class="modal-footer clearfix">
                   <div class="float-left">
-                    <inertia-link
-                      class="btn-lg btn btn-link"
-                      :href="$route('agent.password.request')"
-                      >Recover Password</inertia-link
-                    >
+                    <inertia-link class="btn-lg btn btn-link" :href="$route('agent.password.request')">Recover
+                      Password</inertia-link>
                   </div>
                   <div class="float-right">
-                    <b-button type="submit" variant="primary" size="lg"
-                      >Login</b-button
-                    >
+                    <b-button type="submit" variant="primary" size="lg">Login</b-button>
                   </div>
                 </div>
               </div>
@@ -161,4 +124,7 @@ export default {
 </script>
 
 <style scoped>
+.wema_bg {
+  background-color: #981d87;
+}
 </style>

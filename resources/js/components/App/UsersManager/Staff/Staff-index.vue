@@ -183,7 +183,7 @@
 
     <!-- Create Multiple Entry  -->
     <b-modal v-if="userHasPermission('setup.user_management.staff.create')" id="create-multiple-staffs" hide-footer>
-      <template v-slot:modal-title>Add Multiple Staff <b-badge href="#" variant="info" id="multiStaff" pill><i
+      <template v-slot:modal-title>Add Multiple Staff <b-badge href="#" variant="primary" id="multiStaff" pill><i
             class="fa fa-question" aria-hidden="true"></i></b-badge></template>
       <b-popover :target="'multiStaff'" :placement="'right'" title="Add Multiple Staff Help" triggers="hover focus"
         :content="'Click on the download sample excel format in step1, fill in your staff details appropriately then upload.'">
@@ -202,7 +202,7 @@
     <b-modal v-if="userHasPermission('setup.user_management.staff.edit')" id="change-staff-image" hide-footer>
       <template v-slot:modal-title>
         Change {{ currentStaff.fullname }}'s Picture
-        <b-badge href="#" variant="info" id="changeimage" pill>
+        <b-badge href="#" variant="primary" id="changeimage" pill>
           <i class="fa fa-question" aria-hidden="true"></i>
         </b-badge>
       </template>

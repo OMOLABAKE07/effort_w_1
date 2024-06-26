@@ -136,7 +136,7 @@ export default {
     return {
     heading: "Activity Log",
     subheading:"Manage the activities of the users in the application.",
-    icon: "pe-7s-plane icon-gradient bg-tempting-azure",
+    icon: "pe-7s-plane icon-gradient bg-primary",
     activities:[],
     current_activity:"",
     query:'',                       //  variable to hold text from search field

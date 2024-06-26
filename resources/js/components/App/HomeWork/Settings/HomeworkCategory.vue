@@ -3,7 +3,7 @@
     <div class="main-card mb-4 mt-4 card">
         <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
         <div class="card-header">
-          <i class="header-icon pe-7s-ribbon icon-gradient bg-plum-plate"></i>Homework Category  &nbsp; <b-badge href="#" variant="info" id="classManager" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+          <i class="header-icon pe-7s-ribbon icon-gradient bg-primary"></i>Homework Category  &nbsp; <b-badge href="#" variant="primary" id="classManager" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
           <b-popover :target="'classManager'"
               :placement="'right'"
               title="Homework Category"
@@ -23,7 +23,7 @@
                   class="dropdown-item"
                   @click="$bvModal.show('add-category')"
                 >
-                  <i class="pe-7s-plus icon-gradient bg-grow-early mr-2"></i>
+                  <i class="pe-7s-plus icon-gradient bg-primary mr-2"></i>
                   <span>Add Homework Category</span>
                 </button>
               </div>

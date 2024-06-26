@@ -60,14 +60,14 @@ components: {
 layout: (h, page) => h(Main, [page]),
 metaInfo() {
     return {
-      title: "EDUTAMS - Live Class"
+      title: "Wedu - Live Class"
     };
   },
 data () {
 return {
     heading: "Live Class",
     subheading:"Manage Live Class",
-    icon: "pe-7s-video icon-gradient bg-happy-fisher",   
+    icon: "pe-7s-video icon-gradient bg-primary",   
 }},
 
 mounted(){

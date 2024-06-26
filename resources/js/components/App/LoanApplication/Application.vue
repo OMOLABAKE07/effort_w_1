@@ -639,7 +639,7 @@ export default {
     return {
       heading: "Welcome To WEMA SCHOOL Loan ",
       subheading: "Manage Profile Information",
-      icon: "pe-7s-user icon-gradient bg-tempting-azure",
+      icon: "pe-7s-user icon-gradient bg-primary",
       loading: false,
       slickOptions2: {
         slidesToShow: 1,

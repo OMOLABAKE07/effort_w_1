@@ -3,7 +3,7 @@
        <div class="main-card mb-4 card">
         <VueElementLoading :active="Loading" spinner="line-scale" color="var(--primary)" />
         <div class="card-header">
-            <i class="header-icon pe-7s-culture icon-gradient bg-plum-plate"></i>Homework Bank  &nbsp; <b-badge href="#" variant="info" id="homeworkLibrary" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+            <i class="header-icon pe-7s-culture icon-gradient bg-primary"></i>Homework Bank  &nbsp; <b-badge href="#" variant="primary" id="homeworkLibrary" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
             <b-popover :target="'homeworkLibrary'"
                 :placement="'right'"
                 title="Homework Bank"
@@ -284,7 +284,7 @@
     <b-modal id="createName" hide-footer size="xl" >
         <!-- v-if="userHasPermission('homework.admin.create.library')" -->
         <template v-slot:modal-title>
-            Create Homework <b-badge href="#" variant="info" id="creatNameHelp" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+            Create Homework <b-badge href="#" variant="primary" id="creatNameHelp" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
             <b-popover :target="'creatNameHelp'"
                 :placement="'right'"
                 title="Create Homework"
@@ -299,7 +299,7 @@
     <b-modal id="edit-homework" hide-footer size="xl" >
         <!-- v-if="userHasPermission('homework.admin.update.library')" -->
         <template v-slot:modal-title>
-            Edit homework <b-badge href="#" variant="info" id="edithomeworkHelp" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+            Edit homework <b-badge href="#" variant="primary" id="edithomeworkHelp" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
             <b-popover :target="'edithomeworkHelp'"
                 :placement="'right'"
                 title="Update homework"
