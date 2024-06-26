@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="h-100 bg-plum-plate bg-animation">
+    <div class="h-100  bg-primary">
       <div class="d-flex h-100 justify-content-center align-items-center">
         <b-col md="8" class="mx-auto app-login-box">
           <!-- <div class="app-logo-inverse mx-auto mb-3" /> -->
@@ -96,7 +96,7 @@
             </form>
           </div>
           <div class="text-center text-white opacity-8 mt-3">
-            &copy; EduTAMS {{ new Date().getFullYear() }}
+            &copy; Wedu {{ new Date().getFullYear() }}
           </div>
         </b-col>
       </div>
