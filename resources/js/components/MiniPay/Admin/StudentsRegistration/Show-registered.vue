@@ -561,7 +561,7 @@ export default {
   },
   metaInfo() {
     return {
-      title: "EDUTAMS - Student Registration",
+      title: "Wedu - Student Registration",
     };
   },
   mounted() {

@@ -439,7 +439,7 @@ export default {
   },
   metaInfo() {
     return {
-      title: "EDUTAMS - Agent management",
+      title: "Wedu - Agent management",
     };
   },
   layout: (h, page) => h(Main, [page]),

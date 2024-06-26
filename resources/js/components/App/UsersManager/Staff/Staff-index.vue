@@ -267,7 +267,7 @@ export default {
   },
   metaInfo() {
     return {
-      title: "EDUTAMS - Staff Management"
+      title: "Wedu - Staff Management"
     };
   },
   created() {

@@ -2,9 +2,9 @@
   <div>
     <div class="main-card mb-4 card">
       <div class="card-header">
-        <i class="header-icon pe-7s-note2 icon-gradient bg-plum-plate"></i>BECE
+        <i class="header-icon pe-7s-note2 icon-gradient bg-primary"></i>BECE
         Result &nbsp;
-        <b-badge href="#" variant="info" id="beceResult" pill><i class="fa fa-question"
+        <b-badge href="#" variant="primary" id="beceResult" pill><i class="fa fa-question"
             aria-hidden="true"></i></b-badge>
         <b-popover :target="'beceResult'" :placement="'right'" title="BECE Result" triggers="hover focus"
           :content="'Fetch, View and Print BECE result for your school from OGSERA'">

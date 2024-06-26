@@ -648,7 +648,7 @@
         </section>
     
         <section class="training text-center mt-4">
-            <h1><b>Watch Refresher Training for HOS and <br> SPA with EduTAMS</b></h1>
+            <h1><b>Watch Refresher Training for HOS and <br> SPA with Wedu</b></h1>
            <a href="https://youtu.be/byEmgooqJCY" target="blank"> <button class="btn mb-4"><h6>Watch Now</h6></button></a>
         </section>
  </div>

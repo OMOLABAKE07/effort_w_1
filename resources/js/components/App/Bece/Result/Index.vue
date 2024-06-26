@@ -85,14 +85,14 @@ components: {
 layout: (h, page) => h(Main, [page]),
 metaInfo() {
     return {
-      title: "EDUTAMS - BECE Result"
+      title: "Wedu - BECE Result"
     };
   },
 data () {
     return {
         heading: "BECE Result",
         subheading:"View and Print BECE Result",
-        icon: "pe-7s-note2 icon-gradient bg-happy-fisher",
+        icon: "pe-7s-note2 icon-gradient bg-primary",
         sessions: {},
         schoolcode: "",
         session_id: '',

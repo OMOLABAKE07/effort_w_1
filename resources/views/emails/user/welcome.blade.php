@@ -12,7 +12,7 @@ Thanks,<br>
 @endcomponent
 <div bgcolor="#F4F4F2">
         <p>Dear @Ahmed Abdulkareem and @Digital Solutions</p>
-        <p>Your customer has requested a business loan on <a href="https://edutams.net/wema.">https://edutams.net/wema.</a>Please see details of the request below:</p>
+        <p>Your customer has requested a business loan on <a href="https://wedu.net/wema.">https://wedu.net/wema.</a>Please see details of the request below:</p>
         <table width="100%" border="0" cellspacing="0" cellpadding="0" bgcolor="#FFFFFF">
            <thead>
              <tr>

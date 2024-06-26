@@ -354,7 +354,7 @@ export default {
   },
   metaInfo() {
     return {
-      title: "EDUTAMS - Students Management",
+      title: "Wedu - Students Management",
     };
   },
   layout: (h, page) => h(Main, [page]),

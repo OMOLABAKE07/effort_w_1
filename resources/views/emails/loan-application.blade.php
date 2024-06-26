@@ -33,7 +33,7 @@
                                                     <div style="padding: 40px 20px 2px;">
                                                         <p style="color: #000000;text-align: left; font-size: 12px">Dear <b>@Ahmed Abdulkareem</b> and <b>@Digital Solutions</b>
                                                         </p>
-                                                        <p style="color: #000000;text-align: left; font-size: 12px">Your customer has requested a business loan on <a href="https://edutams.net/wema">https://edutams.net/wema.</a> Please see details of the request below</p>
+                                                        <p style="color: #000000;text-align: left; font-size: 12px">Your customer has requested a business loan on <a href="https://wedu.net/wema">https://wedu.net/wema.</a> Please see details of the request below</p>
                                                         <p style="color: #000000;text-align: left; font-size: 12px; font-weight: 900">Application Details</p>
                                                     </div>
                                                     <table width="100%" border="0" cellspacing="0" cellpadding="0">

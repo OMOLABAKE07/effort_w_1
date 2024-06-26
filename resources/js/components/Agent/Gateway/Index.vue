@@ -178,7 +178,7 @@ export default {
   },
   metaInfo() {
     return {
-      title: "EDUTAMS - Gateway management"
+      title: "Wedu - Gateway management"
     };
   },
   layout: (h, page) => h(Main, [page]),

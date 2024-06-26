@@ -16,7 +16,7 @@
                                 <p>There are more than 100,000 schools in Nigeria and more than 200 million schools in the world and this number is growing daily. It presents an excellent opportunity for you to expand your business with trusted school management software.
                                     Kindly request an account now!
                                 </p>
-                                <h6>Already have an account?   <a href="https://edutams.net/agent/login"> Login</a> </h6>
+                                <h6>Already have an account?   <a href="https://wedu.net/agent/login"> Login</a> </h6>
 
                             </div>
                           </div>
