@@ -108,7 +108,7 @@ return [
     ],
 
     'admin' => [
-        'address' => env('MAIL_ADMIN_ADDRESS', 'admin@edutams.net'),
-        'name' => env('MAIL_ADMIN_NAME', 'EduTAMS Basic'),
+        'address' => env('MAIL_ADMIN_ADDRESS', 'admin@wedu.net'),
+        'name' => env('MAIL_ADMIN_NAME', 'Wedu Basic'),
     ],
 ];

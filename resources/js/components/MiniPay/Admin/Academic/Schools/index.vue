@@ -3,9 +3,9 @@
     <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
     <div class="main-card mb-3 card">
       <div class="card-header">
-        <i class="header-icon lnr-laptop-phone icon-gradient bg-plum-plate"></i>Registered Information
+        <i class="header-icon lnr-laptop-phone icon-gradient bg-primary"></i>Registered Information
         <div class="ml-2">
-          <b-badge href="#" variant="info" id="reg" pill>
+          <b-badge href="#" variant="primary" id="reg" pill>
             <i class="fa fa-question" aria-hidden="true"></i>
           </b-badge>
           <b-popover
@@ -196,7 +196,7 @@
     <b-modal id="update-school" size="lg" hide-footer v-if="userHasPermission('setup.academics.school.edit')">
       <template v-slot:modal-title>
         Update Registration Info.
-        <b-badge href="#" variant="info" id="edit-school" pill>
+        <b-badge href="#" variant="primary" id="edit-school" pill>
           <i class="fa fa-question" aria-hidden="true"></i>
         </b-badge>
       </template>
@@ -245,7 +245,7 @@
     <b-modal id="school-color" size="lg" hide-footer v-if="userHasPermission('setup.academics.school.edit')">
       <template v-slot:modal-title>
         Change School Color Scheme.
-        <b-badge href="#" variant="info" id="color-scheme" pill>
+        b-badge href="#" variant="primary" id="color-scheme" pill>
           <i class="fa fa-question" aria-hidden="true"></i>
         </b-badge>
       </template>

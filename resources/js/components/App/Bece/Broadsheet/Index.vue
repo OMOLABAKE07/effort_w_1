@@ -88,7 +88,7 @@
                                                         <!-- <td style="font-weight: 600; color: #333333; vertical-align: middle">{{ '-' }}</td> -->
                                                         <td style="background-color: #ffcb15;">
                                                             <!-- <button>Print Result</button> -->
-                                                            <!-- <a class="btn btn-success" target="blank" :href="'https://ogsera.ogunstate.gov.ng/api/bece/edutams_bece_dossier/'+reg_result.applicant_no+'/'+freeSub+'/'+show">
+                                                            <!-- <a class="btn btn-success" target="blank" :href="'https://ogsera.ogunstate.gov.ng/api/bece/wedu_bece_dossier/'+reg_result.applicant_no+'/'+freeSub+'/'+show">
                                                                 Print Result
                                                             </a> -->
                                                             <a 
@@ -167,14 +167,14 @@ components: {
 // layout: (h, page) => h(Main, [page]),
 metaInfo() {
     return {
-      title: "EDUTAMS - BECE Result Broadsheet"
+      title: "Wedu - BECE Result Broadsheet"
     };
   },
 data () {
     return {
         heading: "BECE Result Broadsheet",
         subheading:" ",
-        icon: "pe-7s-note2 icon-gradient bg-happy-fisher",
+        icon: "pe-7s-note2 icon-gradient bg-primary",
         schoolcode: "",
         render_key: 0,
         loading: false,

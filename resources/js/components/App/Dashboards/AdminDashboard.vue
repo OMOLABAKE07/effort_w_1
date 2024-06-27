@@ -133,7 +133,7 @@
                                         v-if="subscription && subscription.status != 'active'">
                                         Proceed to payment
                                     </inertia-link>
-                                    <a href="https://helpdesk.edutams.net/" target="_blank"
+                                    <a href="https://helpdesk.wedu.net/" target="_blank"
                                         class="btn px-2 text-white wema_color" style="font-size:12px; font-weight: 700;"
                                         v-else>
                                         Contact Support

@@ -15,5 +15,5 @@ Dear BICT,</b><br />
 
 
 Thanks,<br>
-EduTAMS - OGMoEST
+Wedu - OGMoEST
 {{-- @endcomponent --}}

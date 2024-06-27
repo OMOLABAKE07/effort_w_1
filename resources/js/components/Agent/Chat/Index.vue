@@ -140,7 +140,7 @@ export default {
     },
     metaInfo() {
         return {
-        title: "EDUTAMS - Chat management"
+        title: "Wedu - Chat management"
         };
     },
     mounted() {
