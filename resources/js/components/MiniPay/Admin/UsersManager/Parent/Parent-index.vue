@@ -313,7 +313,7 @@ export default {
   },
   metaInfo() {
     return {
-      title: "EDUTAMS - Parents Management",
+      title: "Wedu - Parents Management",
     };
   },
   created() {

@@ -28,7 +28,7 @@
                     <th class="baby">AMOUNT (&#8358;)</th>
                 </tr>
                 <tr>
-                    <td class="td1"><b>EDUTAMS school portal ({{ subscription?.my_plans?.display_name }} {{
+                    <td class="td1"><b>Wedu school portal ({{ subscription?.my_plans?.display_name }} {{
                         subscription?.my_plans.plan.data | getLimit }} Students)
                             <br> Subscription Fee ({{ subscription?.sessions?.sesname }} {{
                         subscription?.terms?.term_name
@@ -65,7 +65,7 @@
             <hr>
             <div class="row">
                 <div class="col-6 col-sm-6 mt-2 md-2">
-                    <img src="images/tams@2x.png" alt="image" width="30%">
+                    <img src="http://wedu.test/webassets2/img/partners/wema-logo-text.png" alt="image" width="30%">
                 </div>
                 <div class="col-6 col-sm-6">
                     <table style="width: 100%;">

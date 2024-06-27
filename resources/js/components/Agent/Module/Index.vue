@@ -198,7 +198,7 @@ export default {
   },
   metaInfo() {
     return {
-      title: "EDUTAMS - Module management"
+      title: "Wedu - Module management"
     };
   },
   layout: (h, page) => h(Main, [page]),

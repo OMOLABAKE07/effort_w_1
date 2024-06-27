@@ -98,6 +98,7 @@
                     <input type="text" v-model="search" v-on:keyup.enter="searchData" class="form-control" />
                   </div>
                 </div>
+                
                 <div class="col-md-3 mb-2">
                   <div class="input-group">
                     <div class="input-group-prepend">
@@ -121,6 +122,7 @@
                     @click="clearInputs(); searchData()">Clear</button>
 
                 </div>
+                
               </div>
               <div class="scroll-area-lg">
                 <div class="table-responsive-sm">
@@ -296,11 +298,11 @@
                           </button>
                         </li>
                         <!-- v-if="tenant.status == 'pending'" -->
-                        <li class="nav-item" v-if="$page.auth.user.access_level == 1">
+                        <!-- <li class="nav-item" v-if="$page.auth.user.access_level == 1">
                           <button @click="fixImages(tenant);" class="nav-link">
                             Fix User Images
                           </button>
-                        </li>
+                        </li> -->
                         <li class="nav-item">
                           <button @click="
                             setCurrentTenant(tenant);
@@ -353,13 +355,13 @@
                             Change School Colour Scheme
                           </button>
                         </li>
-                        <li class="nav-item">
+                        <!-- <li class="nav-item">
                           <button @click="
                             uploadAnalytcis(tenant);
                           " class="nav-link">
                             Publish Analytics
                           </button>
-                        </li>
+                        </li> -->
                         <li class="nav-item" v-if="$page.auth.user.access_level == 1">
                           <button @click="deleteTenant(tenant)" class="nav-link">
                             Delete School
@@ -488,7 +490,7 @@ export default {
   },
   metaInfo() {
     return {
-      title: "EDUTAMS - Schools Management",
+      title: "Wedu - Schools Management",
     };
   },
   layout: (h, page) => h(Main, [page]),
