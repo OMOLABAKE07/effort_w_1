@@ -53,12 +53,12 @@ class MenuController extends Controller
             //     'to' => "/agent/dashboard2",
 
             // ],
-            [
-                'title' => "Students Transfer",
-                'icon' => "pe-7s-rocket",
-                'to' => "/agent/transfer",
+            // [
+            //     'title' => "Students Transfer",
+            //     'icon' => "pe-7s-rocket",
+            //     'to' => "/agent/transfer",
 
-            ],
+            // ],
             [
                 'title' => "Schools",
                 'icon' => "pe-7s-culture",
@@ -144,12 +144,12 @@ class MenuController extends Controller
                 'icon' => "pe-7s-mail",
                 'to' => "/agent/mail",
             ],
-            [
-                'title' => "BackedUp Schools",
-                'icon' => "pe-7s-home",
-                'to' => "/agent/backup_schools",
-                'permission' => 'restore_backup'
-            ],
+            // [
+            //     'title' => "BackedUp Schools",
+            //     'icon' => "pe-7s-home",
+            //     'to' => "/agent/backup_schools",
+            //     'permission' => 'restore_backup'
+            // ],
         ];
 
         $menu = [];

@@ -22,7 +22,7 @@ Dear <b>{{ $institution->tenant_name }},</b><br />,
 </p>
 <p>
     If your school is not activated within 48 hours, please contact support on 
-    <a href="support@edutams.net">support@edutams.net</a>
+    <a href="support@Wedu.net">support@Wedu.net</a>
 </p>
 
 

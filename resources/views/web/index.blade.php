@@ -9,7 +9,7 @@ Home
             <div class="col-md-6">
                 <div class="first-section-contents"></div>
                 <div class="first-section-content pl-4">
-                    <h1><span>EduTAMS</span> <br> School Management <br> Solution</h1>
+                    <h1><span>Wedu</span> <br> School Management <br> Solution</h1>
                     <p class="pt-3">
                         A one-stop cloud platform for digitizing education processes and enhancing delivery across school sectors...
                     </p>
@@ -706,7 +706,7 @@ Home
                         Portal?<i class="bx bx-chevron-down icon-show"></i><i class="bx bx-chevron-up icon-close"></i></a>
                     <div id="faq-list-3" class="collapse" data-bs-parent=".faq-list">
                         <p>
-                            Go to https://EduTAMS.net/sign-up and register your school to get started.
+                            Go to https://Wedu.net/sign-up and register your school to get started.
                         </p>
                     </div>
                 </li>
@@ -716,9 +716,9 @@ Home
                         School Portal? <i class="bx bx-chevron-down icon-show"></i><i class="bx bx-chevron-up icon-close"></i></a>
                     <div id="faq-list-4" class="collapse" data-bs-parent=".faq-list">
                         <p>
-                            Your data on the EduTAMS School Portal is safe, secured and also protected by our data
+                            Your data on the Wedu School Portal is safe, secured and also protected by our data
                             protection policy. Everything
-                            about your school are stored and stays on your school cloud account on EduTAMS server
+                            about your school are stored and stays on your school cloud account on Wedu server
                         </p>
                     </div>
                 </li>
@@ -731,18 +731,18 @@ Home
                         <p>
                             Your data is not stored on your system but in the cloud. So, if your system crashes it does
                             not affect the data stored
-                            on EduTAMS.
+                            on Wedu.
                         </p>
                     </div>
                 </li>
 
                 <li>
                     <i class="bx bx-help-circle icon-help"></i> <a data-bs-toggle="collapse" data-bs-target="#faq-list-6" class="collapsed">Does Parents, Staff and Student requires
-                        Laptops/system to access EduTAMS Portal?
+                        Laptops/system to access Wedu Portal?
                         <i class="bx bx-chevron-down icon-show"></i><i class="bx bx-chevron-up icon-close"></i></a>
                     <div id="faq-list-6" class="collapse" data-bs-parent=".faq-list">
                         <p>
-                            No, EduTAMS Portal is 100% mobile compatible, so you have got no worries, it works just fine
+                            No, Wedu Portal is 100% mobile compatible, so you have got no worries, it works just fine
                             on mobile devices
                         </p>
                     </div>
@@ -753,7 +753,7 @@ Home
                         <i class="bx bx-chevron-down icon-show"></i><i class="bx bx-chevron-up icon-close"></i></a>
                     <div id="faq-list-7" class="collapse" data-bs-parent=".faq-list">
                         <p>
-                            Subscription is termly on the EduTAMS School Portal
+                            Subscription is termly on the Wedu School Portal
 
                         </p>
                     </div>
@@ -761,12 +761,12 @@ Home
 
                 <li>
                     <i class="bx bx-help-circle icon-help"></i> <a data-bs-toggle="collapse" data-bs-target="#faq-list-8" class="collapsed">Can Parent make payments
-                        via EduTAMS Portal?
+                        via Wedu Portal?
 
                         <i class="bx bx-chevron-down icon-show"></i><i class="bx bx-chevron-up icon-close"></i></a>
                     <div id="faq-list-8" class="collapse" data-bs-parent=".faq-list">
                         <p>
-                            Yes, Parents can make conveniently make payment and get instant receipt via EduTAMS Portal,
+                            Yes, Parents can make conveniently make payment and get instant receipt via Wedu Portal,
                             using their mobile devices
                             and the payment will reflect in the school account.
 

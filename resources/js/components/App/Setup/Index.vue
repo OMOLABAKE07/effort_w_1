@@ -22,8 +22,8 @@
                   <div class="main-card mb-3 card shadow">
                     <div class="card-header">
                       <div class="col-md-6">
-                        <i class="header-icon lnr-laptop-phone icon-gradient bg-plum-plate"></i>Institution Information &nbsp;
-                        <b-badge href="#" variant="info" :id="'insthelp'" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+                        <i class="header-icon lnr-laptop-phone icon-gradient bg-primary"></i>Institution Information &nbsp;
+                        <b-badge href="#" variant="primary" :id="'insthelp'" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
                           <b-popover :target="'insthelp'"
                                     :placement="'right'"
                                     :title="' Institution Setup'"

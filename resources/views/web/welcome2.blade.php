@@ -19,7 +19,7 @@
                 </p>
             </div>
             <div class="" style="margin:auto;">
-                <img src="{{ asset('webasset/images/tams-dashboard-.png') }}" class="img-fluid img" alt="">
+                <img src="{{ asset('webasset/http://wedu.test/webassets2/img/partners/wema-logo-text.png') }}" class="img-fluid img" alt="">
             </div>
         </div>
     </div>
@@ -70,7 +70,7 @@
         </div>
         <div class="row d-md-flex" style="margin-top:-20px;">
             <div class="col-md-6 img ftco-animate">
-                <img src="webasset/images/tams-live-class.png" alt="" class="img-fluid">
+                <img src="webasset/http://wedu.test/webassets2/img/partners/wema-logo-text.png" alt="" class="img-fluid">
             </div>
             <div class="col-md-6 d-flex">
                 <div class="services-wrap">
@@ -312,7 +312,7 @@
     <div class="container">
         <div class="row justify-content-center mb-5">
             <div class="col-md-7 text-center heading-section ftco-animate">
-                <h1 class="mb-2">EDUTAMS Features</h1>
+                <h1 class="mb-2">Wedu Features</h1>
             </div>
         </div>
         <div class="row">
@@ -462,7 +462,7 @@
                     <div class="col-md-6 col-12">
                         <div class="text-light pt-3">
                             <h1 class="text-light">Get Started With Our Integrated School Management Software.</h1>
-                            <p class="pt-2">Learn more about EDUTAMS features and functionalities</p>
+                            <p class="pt-2">Learn more about Wedu features and functionalities</p>
                         </div>
                         <div class="mt-5">
                             <a href="#" class="btn btn-light px-4 py-3 mr-1">Request Demo</a>
@@ -572,7 +572,7 @@
                         <div class="text-light pt-0">
                             <h1 class="text-light">Join the league of schools</h1>
                             <p class="pt-2">
-                                Register your school on EDUTAMS and experience the administration of teaching and learning activities
+                                Register your school on Wedu and experience the administration of teaching and learning activities
                                 in the digital space.
                             </p>
                             <hr>
@@ -709,7 +709,7 @@
                             </div>
                             <div class="text text-center">
                                 <p class="mb-5">
-                                    "TAMS has yielded maximum benefits to students, teachers and the management alike with
+                                    "Wedu has yielded maximum benefits to students, teachers and the management alike with
                                     its capacity to gather, organize and store data coupled with its ease of generating various reports."
                                 </p>
                                 <p class="name" style="font-size: 18px; font-weight:bolder;">Prof. 'Niran Adetoro</p>
@@ -727,7 +727,7 @@
                             <div class="text text-center">
                                 <p class="mb-5">
                                     "The automation of every unit/department in virtually all educational institutions is achievable in an
-                                    unambiguous manner through TAMS portal."
+                                    unambiguous manner through Wedu portal."
                                 </p>
                                 <p class="name" style="font-size: 18px; font-weight:bolder;">Prof. Olufemi Fatade</p>
                                 <span class="position" style="font-size: 15px;">Former Rector, DS Adegbenro Polytechnic</span>
