@@ -1,6 +1,6 @@
 <?php
 
-
+use Database\Seeders\SchemeOfWorkSeeder;
 use Illuminate\Database\Seeder;
 
 

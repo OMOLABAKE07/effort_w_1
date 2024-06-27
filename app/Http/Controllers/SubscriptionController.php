@@ -215,20 +215,20 @@ class SubscriptionController extends Controller
             return true;
         }
     }
-        //to delete a subscription
-        public function deleteSubscription($subscriptionId)
-        {
-            try {
-    
-                $subscription = SubscriptionTransaction::where('subscription_id', $subscriptionId)->delete();
-                $subscription = Subscription::where('id', $subscriptionId)->delete();
-    
-    
-                return response()->json(['message' => 'Subscription plan deleted successfully'], 200);
-            } catch (\Exception $e) {
-                return response()->json(['error' => 'Failed to delete subscription plan', 'exception' => $e->getMessage()], 500);
-            }
+    //to delete a subscription
+    public function deleteSubscription($subscriptionId)
+    {
+        try {
+
+            $subscription = SubscriptionTransaction::where('subscription_id', $subscriptionId)->delete();
+            $subscription = Subscription::where('id', $subscriptionId)->delete();
+
+
+            return response()->json(['message' => 'Subscription plan deleted successfully'], 200);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Failed to delete subscription plan', 'exception' => $e->getMessage()], 500);
         }
+    }
 
     public function import_previous_subscription(Request $request)
     {
@@ -586,10 +586,10 @@ class SubscriptionController extends Controller
             $crownbirth_commission = $amt - $expected_agent_two_commission;
             $expected_crownbirth_commission_percentage = $this->calculate_agent_commission_percentage($amt, $crownbirth_commission);
 
-            $receiver[0]['subAccountCode'] = $agent_two_rev_code;
-            $receiver[0]['feePercentage'] = $expected_agent_two_commission_percentage;
-            $receiver[1]['subAccountCode'] = env('AUTO_CREDIT_REVENUE_ID');
-            $receiver[1]['feePercentage'] = $expected_crownbirth_commission_percentage;
+            $receiver[0]['subAccountCode'] = env('AUTO_CREDIT_REVENUE_ID');
+            $receiver[0]['feePercentage'] = $expected_crownbirth_commission_percentage;
+            $receiver[1]['subAccountCode'] = $agent_two_rev_code;
+            $receiver[1]['feePercentage'] = $expected_agent_two_commission_percentage;
             if ($request->mode == 'per_term') {
                 $random = Str::random(11);
                 $create = SubscriptionTransaction::create([
@@ -635,12 +635,12 @@ class SubscriptionController extends Controller
             $expected_agent_two_commission_percentage = $this->calculate_agent_commission_percentage($amt, $commission_balance);
 
 
-            $receiver[0]['subAccountCode'] = $agent_three_rev_code;
-            $receiver[0]['feePercentage'] = $expected_agent_three_commission_percentage;
+            $receiver[0]['subAccountCode'] = env('AUTO_CREDIT_REVENUE_ID');
+            $receiver[0]['feePercentage'] = $expected_crownbirth_commission_percentage;
             $receiver[1]['subAccountCode'] = $agent_two_rev_code;
             $receiver[1]['feePercentage'] = $expected_agent_two_commission_percentage;
-            $receiver[2]['subAccountCode'] = env('AUTO_CREDIT_REVENUE_ID');
-            $receiver[2]['feePercentage'] = $expected_crownbirth_commission_percentage;
+            $receiver[2]['subAccountCode'] = $agent_three_rev_code;
+            $receiver[2]['feePercentage'] = $expected_agent_three_commission_percentage;
 
             if ($request->mode == 'per_term') {
                 $random = Str::random(11);
