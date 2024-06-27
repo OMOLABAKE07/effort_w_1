@@ -179,7 +179,7 @@ export default {
   },
   metaInfo() {
     return {
-      title: "EDUTAMS - Sessions Management",
+      title: "Wedu - Sessions Management",
     };
   },
   layout: (h, page) => h(Main, [page]),

@@ -1,10 +1,6 @@
 <template>
   <div>
-<<<<<<< HEAD
-    <div class="h-100  bg-primary">
-=======
     <div class="h-100 wema_bg">
->>>>>>> c4073343cb71d327707da05bde5f7f1533eb6d39
       <div class="d-flex h-100 justify-content-center align-items-center">
         <b-col md="8" class="mx-auto app-login-box">
           <!-- <div class="app-logo-inverse mx-auto mb-3" /> -->
