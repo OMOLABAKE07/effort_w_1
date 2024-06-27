@@ -10,6 +10,7 @@ use App\GuardianWard;
 use App\Http\Controllers\Controller;
 use App\Tenant\Attendance\Attendance;
 use App\Tenant\Bursary\BursaryPaymentCategory;
+use App\Tenant\Bursary\InvoiceMessaging;
 use App\Tenant\ClassDescription;
 use App\Tenant\Classes;
 use App\Tenant\CourseRegistration;
@@ -17,6 +18,7 @@ use App\Tenant\Curriculum;
 use App\Tenant\Division;
 use App\Tenant\Guardian;
 use App\Tenant\Result\Result;
+use App\Tenant\Result\ResultMessaging;
 use App\Tenant\Role;
 use App\Tenant\Session;
 use App\Tenant\SessionTerm;
@@ -538,12 +540,14 @@ class StudentRegistrationController extends Controller
         $subschid = Cookie::get('current_sub_school');
 
         $ses_term = getActiveTerm($subschid);
-
         $student = StudentRegistration::where(['user_id' => $request->get('id'), 'session_term_id' => $ses_term->id]);
+        $student_reg = $student->first();
         // dd($student->first()->id);
         $course_reg = CourseRegistration::where(['user_id' => $request->get('id'), 'session_term_id' => $ses_term->id]);
         $attendance = Attendance::join('student_registrations as st', 'st.id', 'attendances.student_id')->where('st.user_id', $request->get('id'));
         $result = Result::where(['user_id' => $request->get('id'), 'session_term_id' => $ses_term->id])->delete();
+        $invoice_messaging = InvoiceMessaging::where(['student_reg_id' => $student_reg->id, 'session_term_id' => $ses_term->id])->delete();
+        $invoice_messaging = ResultMessaging::where(['student_reg_id' => $student_reg->id, 'session_term_id' => $ses_term->id])->delete();
 
         // $result->delete();
         $attendance->delete();
