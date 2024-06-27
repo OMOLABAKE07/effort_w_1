@@ -4,7 +4,7 @@
 Dear <b>{{ $agent['name'] }},</b><br />
 
 <p>
-    Your request for being an agent on EDUTAMS Portal is received, find your login details below :<br />
+    Your request for being an agent on Wedu Portal is received, find your login details below :<br />
 </p>
 <p>
     URL: {{ config('app.url') }}/agent<br />

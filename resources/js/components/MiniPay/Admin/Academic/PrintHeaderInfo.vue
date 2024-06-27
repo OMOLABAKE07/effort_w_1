@@ -28,7 +28,7 @@ export default {
   },
   layout: (h, page) => h(Main, [page]),
   data: () => ({
-    icon: "pe-7s-user icon-gradient bg-tempting-azure",
+    icon: "pe-7s-user icon-gradient bg-primary",
     loading: false,
     subschool: {},
   }),

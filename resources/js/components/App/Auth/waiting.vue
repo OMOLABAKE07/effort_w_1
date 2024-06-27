@@ -24,12 +24,12 @@
                 <div class="social-medias">
                   <ul>
                     <li>
-                      <a target="_blank" href="https://www.facebook.com/edutams"
+                      <a target="_blank" href="https://www.facebook.com/Wedu"
                         ><i style="color: #1877f2" class="fa fa-facebook"></i
                       ></a>
                     </li>
                     <li>
-                      <a target="_blank" href="https://t.me/EduTAMSconnect">
+                      <a target="_blank" href="https://t.me/Weduconnect">
                         <i style="color: #0088cc" class="fa fa-telegram"></i
                       ></a>
                     </li>
@@ -42,7 +42,7 @@
                       ></a>
                     </li>
                     <li>
-                      <a target="_blank" href="mailto:sales@edutams.net.com">
+                      <a target="_blank" href="mailto:sales@Wedu.net.com">
                         <i style="color: #fa7e1e" class="fa fa-envelope"></i
                       ></a>
                     </li>
@@ -61,7 +61,7 @@
             </div>
           </div>
           <div class="text-center text-white opacity-8 mt-3">
-            Copyright &copy; EduTAMS {{ new Date().getFullYear() }}
+            Copyright &copy; Wedu {{ new Date().getFullYear() }}
           </div>
         </b-col>
       </div>

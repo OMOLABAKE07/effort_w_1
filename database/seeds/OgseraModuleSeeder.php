@@ -42,7 +42,7 @@ class OgseraModuleSeeder extends Seeder
                     ['name' => 'ogsera.admin.registration.sync', 'description' => 'View and sync student registrations to OGSERA', 'roles' => ['admin']],
                 ],
                 'mod_links' => json_encode(['link' => 'ogsera.registration.sync', 'permission' => 'ogsera.admin.registration.sync']),
-                'mod_description' => 'Sync registered students from EduTAMS Basic to EduTAMS Essential via API',
+                'mod_description' => 'Sync registered students from Wedu Basic to Wedu Essential via API',
                 'is_sidebar' => 'YES',
                 'mod_icon' => 'pe-7s-keypad',
                 'children' => [],
