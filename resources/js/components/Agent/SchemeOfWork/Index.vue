@@ -4,7 +4,7 @@
         <div class="card-hover-shadow-2x mb-3 card">
             <div class="card-header-tab card-header">
                 <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
-                    <i class="header-icon lnr-list icon-gradient bg-amy-crisp"></i>
+                    <i class="header-icon lnr-list icon-gradient bg-primary"></i>
                     Scheme of Work for
                     <!-- <span v-if="selectedTerm && selectedClass && selectedProg && selectedSubj"
                         class="ml-1 font-weight-bold">

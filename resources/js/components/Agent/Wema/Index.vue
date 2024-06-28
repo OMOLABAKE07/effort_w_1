@@ -96,7 +96,7 @@
                     </h6>
                     <p class="special-p pt-2">
                       Note: This will be used as your school domain name e.g
-                      https://shortname.edutams.net
+                      https://shortname.wedu.net
                     </p>
                     <div class="row col-md-12 col-12 ">
                       <textarea class="form-control mt-3 special-text" name="" id="" cols="30" rows="10"
@@ -388,7 +388,7 @@ export default {
         });
     },
     helpdesk() {
-      window.open('https://helpdesk.edutams.net', '_blank');
+      window.open('https://helpdesk.wedu.net', '_blank');
     },
     verifyAccount() {
       if (this.form.wema_account_number.length == 10) {

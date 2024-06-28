@@ -279,7 +279,7 @@ export default {
   },
   metaInfo() {
     return {
-      title: "EDUTAMS - Sub-Schools",
+      title: "Wedu - Sub-Schools",
     };
   },
   layout: (h, page) => h(Main, [page]),

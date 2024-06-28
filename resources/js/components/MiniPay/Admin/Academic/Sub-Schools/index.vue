@@ -175,7 +175,7 @@
     <b-modal id="update-sub-school" hide-footer v-if="userHasPermission('setup.academics.school.edit')">
       <template v-slot:modal-title>
         Edit {{currentsubschName}}
-        <b-badge href="#" variant="info" id="edit-subschool" pill>
+        <b-badge href="#" variant="primary" id="edit-subschool" pill>
           <i class="fa fa-question" aria-hidden="true"></i>
         </b-badge>
       </template>
