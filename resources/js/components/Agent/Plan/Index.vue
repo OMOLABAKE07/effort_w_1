@@ -233,7 +233,7 @@ export default {
   },
   metaInfo() {
     return {
-      title: "EDUTAMS - Plans Management"
+      title: "Wedu - Plans Management"
     };
   },
   layout: (h, page) => h(Main, [page]),
@@ -253,7 +253,7 @@ export default {
       PPloading: false,
       heading: "Plan",
       subheading: "Manage all plans",
-      icon: "pe-7s-plugin icon-gradient bg-tempting-azure",
+      icon: "pe-7s-plugin icon-gradient bg-primary",
       current_plan: null,
       filter: {},
       packages: {},

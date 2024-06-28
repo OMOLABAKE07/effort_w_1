@@ -135,7 +135,7 @@
     <b-modal id="update-program" hide-footer  v-if="userHasPermission('setup.academics.programme.edit')">
       <template v-slot:modal-title>
         Edit {{selected_program.prog_name}}
-        <b-badge href="#" variant="info" id="edit-subschool" pill>
+        <b-badge href="#" variant="primary" id="edit-subschool" pill>
           <i class="fa fa-question" aria-hidden="true"></i>
         </b-badge>
       </template>
@@ -158,7 +158,7 @@
     <b-modal id="add-program" hide-footer  v-if="userHasPermission('setup.academics.programme.create')">
       <template v-slot:modal-title>
         Add New Program
-        <b-badge href="#" variant="info" id="add-proghelp" pill>
+        <b-badge href="#" variant="primary" id="add-proghelp" pill>
           <i class="fa fa-question" aria-hidden="true"></i>
         </b-badge>
       </template>

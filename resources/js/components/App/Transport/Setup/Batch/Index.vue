@@ -2,7 +2,7 @@
     <div class="main-card mb-4 mt-4 card">
         <!-- <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" /> -->
         <div class="card-header">
-          <i class="header-icon pe-7s-bookmarks icon-gradient bg-plum-plate"></i>Batch  &nbsp; <b-badge href="#" variant="info" id="payCategory" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+          <i class="header-icon pe-7s-bookmarks icon-gradient bg-primary"></i>Batch  &nbsp; <b-badge href="#" variant="primary" id="payCategory" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
           <b-popover :target="'payCategory'"
               :placement="'right'"
               title="Payment Category"
@@ -111,7 +111,7 @@
           <b-modal id="add-vehicle" hide-footer>
             <template v-slot:modal-title>
               Add New Vehicle
-              <b-badge href="#" variant="info" id="paycategory" pill>
+              <b-badge href="#" variant="primary" id="paycategory" pill>
                 <i class="fa fa-question" aria-hidden="true"></i>
               </b-badge>
             </template>

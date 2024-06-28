@@ -207,8 +207,8 @@
                 <tr>
                     <td style="padding-left:530px;">
                         <img style="width:150px; margin-top:50px !important; height:150px !important;"
-                        src="https://res.cloudinary.com/tamss/image/upload/v1660918079/Powered_by__ysanoc.jpg"
-                            alt="EDUTAMS logo"
+                        src="http://wedu.test/webassets2/img/partners/wema-logo-text.png"
+                            alt="Wedu logo"
                         />
                     </td>
                 </tr>

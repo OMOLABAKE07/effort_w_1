@@ -8,7 +8,7 @@
           <b-badge href="#" variant="info" :id="subschid + 'schTwoClassManage'" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
             <b-popover :target="subschid+'schTwoClassManage'"
                       :placement="'right'"
-                      title="Manage Classes"
+                      title=""
                       triggers="hover focus"
                       :content="'Here is where you edit, and add classes of your choice.'">
             </b-popover>
