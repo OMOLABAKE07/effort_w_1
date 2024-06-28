@@ -412,7 +412,7 @@ export default {
         Object.assign(sche, {lname: this.$page.auth.user.lname})
         Object.assign(sche, {tenant_id: this.$page.tenant.id})
         Object.assign(sche, {pub_key: this.$page.gateway.gateway_public_key})
-        Object.assign(sche, {admin_email: this.$page.auth.user.user_id.replace(/\\/g, '') + '@edutams.net'})
+        Object.assign(sche, {admin_email: this.$page.auth.user.user_id.replace(/\\/g, '') + '@wedu.net'})
         Object.assign(sche, {admin_phone: this.$page.tenant.admin_phone})
         Object.assign(sche, {base_url: 'http://'+this.$page.app.url})
         Object.assign(sche, {payment_type: payChannel})

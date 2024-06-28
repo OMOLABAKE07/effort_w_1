@@ -5,7 +5,7 @@
       style="background: rgba(255, 255, 255, 0.45)"
     >
         <div class="floating-helpdesk">
-            <a href="https://helpdesk.edutams.net" title="helpdesk" target="blank"><div class="floating-helpdesk-button">
+            <a href="https://helpdesk.wedu.net" title="helpdesk" target="blank"><div class="floating-helpdesk-button">
                 <img src="https://www.freeiconspng.com/thumbs/help-desk-icon/helpdesk-icon-6.png" alt="">
             </div></a>
         </div>
