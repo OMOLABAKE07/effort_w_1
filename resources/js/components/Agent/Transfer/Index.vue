@@ -347,7 +347,7 @@ export default {
   },
   metaInfo() {
     return {
-      title: "EDUTAMS - Terms Management",
+      title: "Wedu - Terms Management",
     };
   },
   layout: (h, page) => h(Main, [page]),

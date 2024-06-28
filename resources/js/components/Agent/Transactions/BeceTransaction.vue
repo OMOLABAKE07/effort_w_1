@@ -174,7 +174,7 @@ export default {
   },
   metaInfo() {
     return {
-      title: "EDUTAMS -Subscription Transaction Details",
+      title: "Wedu -Subscription Transaction Details",
     };
   },
   layout: (h, page) => h(Main, [page]),
