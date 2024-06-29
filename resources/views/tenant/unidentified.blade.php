@@ -19010,9 +19010,9 @@ http://flickity.metafizzy.co
                         <i class="mdi mdi-phone-in-talk-outline mr-2"></i>
                         <span>+2349039855429</span>
                     </a>
-                    <a class="d-flex" href="mailto: sales@edutams.net">
+                    <a class="d-flex" href="mailto: sales@wedu.net">
                         <i class="mdi mdi-email-multiple-outline mr-2"></i>
-                        <span>enquiry@edutams.net</span>
+                        <span>enquiry@wedu.net</span>
                     </a>
                 </h2>
             </div>

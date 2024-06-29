@@ -51,7 +51,7 @@ export default {
   data: () => ({
     heading: "Class Manager",
     subheading: "Manage Classes",
-    icon: "pe-7s-user icon-gradient bg-tempting-azure",
+    icon: "pe-7s-user icon-gradient bg-primary",
     loading: false,
 
     my_modal: Object,

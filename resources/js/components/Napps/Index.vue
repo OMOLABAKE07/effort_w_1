@@ -38,11 +38,11 @@
                       >
                         <div class="modal-title text-center text-white">
                           <div class="mb-3 h4">
-                            <h2 class="font-weight-bold"> EDUTAMS School Registration Form for NAPPS</h2>
+                            <h2 class="font-weight-bold"> Wedu School Registration Form for NAPPS</h2>
                           </div>
                           <div class="mb-2">
                             <div class="alert alert-warning">
-                                This registration form is for private schools in Ogun State to kick-start the onboarding of interested private schools on the EDUTAMS platform. It is a demonstration of the  partnership with the Ogun State Chapter of NAPPS to promote quality and functional education at highly subsidised and competitive rate.
+                                This registration form is for private schools in Ogun State to kick-start the onboarding of interested private schools on the Wedu platform. It is a demonstration of the  partnership with the Ogun State Chapter of NAPPS to promote quality and functional education at highly subsidised and competitive rate.
                             </div>
                           </div>
                         </div>
@@ -110,7 +110,7 @@
                                         <p class="text-dark">
                                           Enter a unique shortname for your school. 
                                           It will be used to set account and web address 
-                                          for your school on the EDUTAMS platform. 
+                                          for your school on the Wedu platform. 
                                           Please use single word or abbreviations with no space or special characters.
                                         </p>
                                         <b-form-group
@@ -139,7 +139,7 @@
                                                 />
                                                 <div class="input-group-append">
                                                 <span class="input-group-text">
-                                                    <i class="">.edutams.net</i>
+                                                    <i class="">.wedu.net</i>
                                                 </span>
                                                 </div>
                                                 <has-error :form="form" field="email"></has-error>
@@ -351,7 +351,7 @@
                                                             <td>
                                                               <i class="text-info">
                                                               <inertia-link :href="'/napps_create_success/'+sch.id">
-                                                                 https://{{ sch.id }}.edutams.net
+                                                                 https://{{ sch.id }}.wedu.net
                                                               </inertia-link>
                                                               </i>
                                                             </td>
@@ -456,7 +456,7 @@ export default {
   },
   metaInfo() {
     return {
-      title: "EDUTAMS School Registration",
+      title: "Wedu School Registration",
     };
   },
   layout: (h, page) => h(Layout, [page]),

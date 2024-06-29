@@ -23,7 +23,7 @@
                     <h3 class="font-italic font-weight-bold text-uppercase text-center ">{{ school.tenant_name }}</h3>
                     <div class="text-center">
                       <div class="alert alert-info">
-                        A School account has been created for you on the EDUTAMS Platform.
+                        A School account has been created for you on the Wedu Platform.
                         also a welcome email has been sent to you
                       </div>
                       <i>Your school Infomation is listed below</i>
@@ -64,7 +64,7 @@
               </div>
             </div>
           </div>
-          <div class="text-center text-white opacity-8 mt-3">Copyright &copy; EDUTAMS {{ new Date().getFullYear() }}</div>
+          <div class="text-center text-white opacity-8 mt-3">Copyright &copy; Wedu {{ new Date().getFullYear() }}</div>
         </b-col>
       </div>
     </div>

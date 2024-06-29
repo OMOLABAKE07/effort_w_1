@@ -110,7 +110,7 @@
           <b-modal id="add-pay-category" hide-footer v-if="userHasPermission('bursary.paycategory.create')">
             <template v-slot:modal-title>
               Add New Pay Category
-              <b-badge href="#" variant="info" id="paycategory" pill>
+              <b-badge href="#" variant="primary" id="paycategory" pill>
                 <i class="fa fa-question" aria-hidden="true"></i>
               </b-badge>
             </template>

@@ -182,7 +182,7 @@ export default {
   },
   metaInfo() {
     return {
-      title: "EDUTAMS - Plans Management"
+      title: "Wedu - Plans Management"
     };
   },
   layout: (h, page) => h(Main, [page]),

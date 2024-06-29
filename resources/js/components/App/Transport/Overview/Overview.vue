@@ -2,7 +2,7 @@
     <div class="main-card mb-4 mt-4 card">
         <!-- <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" /> -->
         <div class="card-header">
-          <i class="header-icon pe-7s-graph3 icon-gradient bg-plum-plate"></i>Overview  &nbsp; <b-badge href="#" variant="info" id="payCategory" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+          <i class="header-icon pe-7s-graph3 icon-gradient bg-primary"></i>Overview  &nbsp; <b-badge href="#" variant="primary" id="payCategory" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
           <b-popover :target="'payCategory'"
               :placement="'right'"
               title="Payment Category"
