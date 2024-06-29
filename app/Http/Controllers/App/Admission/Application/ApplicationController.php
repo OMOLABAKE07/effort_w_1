@@ -9,6 +9,7 @@ use App\Tenant\Admission\Admission;
 use App\Tenant\Admission\AdmissionBatch;
 use App\Tenant\Admission\Prospective;
 use App\Tenant\Bursary\BursaryPaymentCategory;
+use App\Tenant\Bursary\BursaryPaymentTransaction;
 use App\Tenant\Bursary\BursarySchedule;
 use App\Tenant\User;
 use App\Tenant\Guardian;
@@ -714,6 +715,18 @@ class ApplicationController extends Controller
 
         $prospective = Prospective::where('user_id', $request->input('uuid'))->first();
 
+        $check_payment = BursaryPaymentTransaction::join('adm_pay_schedules as aps', 'aps.payment_schedule_id', 'bursary_payment_transactions.bursary_schedule_id')
+            ->where([
+                'aps.admission_batch_id' => $prospective->admission_batch_id,
+                'aps.pay_stage' => '0',
+                'bursary_payment_transactions.status' => 'APPROVED',
+                'bursary_payment_transactions.user_id' => $prospective->user_id
+            ])->first();
+
+        if (is_null($check_payment)) {
+            return response()->json(['status' => 'error', 'message' => 'Application fee not paid'], 404);
+        }
+
         $prospective->update(['form_submit' => 'yes']);
 
         activity()->log('Applicant Succesfully Submitted Form');
@@ -727,6 +740,18 @@ class ApplicationController extends Controller
         $id = $request->get('id');
 
         $prospective = Prospective::where('user_id', $request->input('uuid'))->first();
+
+        $check_payment = BursaryPaymentTransaction::join('adm_pay_schedules as aps', 'aps.payment_schedule_id', 'bursary_payment_transactions.bursary_schedule_id')
+            ->where([
+                'aps.admission_batch_id' => $prospective->admission_batch_id,
+                'aps.pay_stage' => '0',
+                'bursary_payment_transactions.status' => 'APPROVED',
+                'bursary_payment_transactions.user_id' => $prospective->user_id
+            ])->first();
+
+        if (is_null($check_payment)) {
+            return response()->json(['status' => 'error', 'message' => 'Application fee not paid'], 404);
+        }
 
         $prospective->update(['form_submit' => 'yes']);
 
