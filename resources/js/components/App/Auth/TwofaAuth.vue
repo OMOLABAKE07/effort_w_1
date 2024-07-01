@@ -70,7 +70,7 @@
 
                 <div class="text-center text-white opacity-8 mt-3">
                     Powered by &nbsp;
-                    <a href="https://edutams.net/" target="_blank"
+                    <a href="https://wedu.net/" target="_blank"
                     ><img
                         class="img-fluid"
                         src="/images/tams@2x.png"
