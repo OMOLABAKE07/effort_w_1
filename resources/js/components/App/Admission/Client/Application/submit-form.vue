@@ -1,8 +1,10 @@
 <template>
-        <div class="text-right">
-            <button type="submit" class="btn btn-lg btn-primary" v-if="submitLoading == true"><span><i class="fa fa-spinner fa-pulse fa-2x"></i></span></button>
-            <button type="submit" class="btn-shadow btn-lg btn-primary" :disabled = "$page.appform.stage4 == false" v-if="submitLoading == false" @click="submitForm()"> Submit Form</button>
-        </div>
+  <div class="text-right">
+    <button type="submit" class="btn btn-lg btn-primary" v-if="submitLoading == true"><span><i
+          class="fa fa-spinner fa-pulse fa-2x"></i></span></button>
+    <button type="submit" class="btn-shadow btn-lg btn-primary" :disabled="$page.appform.stage4 == false"
+      v-if="submitLoading == false" @click="submitForm()"> Submit Form</button>
+  </div>
 </template>
 <script>
 import VueElementLoading from "vue-element-loading";
@@ -34,7 +36,7 @@ library.add(
 
 export default {
   props: {
-    batch:{}
+    batch: {}
   },
   components: {
     VuePerfectScrollbar,
@@ -42,36 +44,44 @@ export default {
     Spinner,
     VueElementLoading,
   },
-  data () {
+  data() {
     return {
       submitLoading: false,
       prospective: {},
       form: {}
-  }},
+    }
+  },
   methods: {
     submitForm() {
       this.submitLoading = true;
-      this.form = new Form (this.prospective);
-
-    this.$inertia.post("/admission/application/submit_form?id="+this.batch.batchid, this.form)
-    .finally(() => {
-         this.submitLoading = false;
-         eventBus.$emit("submitForm");
+      this.form = new Form(this.prospective);
+      axios
+        .post("/admission/application/submit_form?id=" + this.batch.batchid, this.form)
+        .then(res => {
+          eventBus.$emit("submitForm");
           toastr["success"](
             this.getMessage("formSubmitSuccess"),
             "Success"
           );
-      });
-    },
-    getProspective(){
-      // this.AdmLoading = true;
-      axios
-        .get(this.$route("app.admission.application.prospective_details" , this.batch.batchid))
-        .then(res => {
-              this.prospective = res.data;
         })
         .catch((err) => {
-          
+          swal("Error", err.response.data.message, "error");
+
+        })
+        .finally(() => {
+          this.submitLoading = false;
+
+        });
+    },
+    getProspective() {
+      // this.AdmLoading = true;
+      axios
+        .get(this.$route("app.admission.application.prospective_details", this.batch.batchid))
+        .then(res => {
+          this.prospective = res.data;
+        })
+        .catch((err) => {
+
         })
         .finally(() => {
           // this.AdmLoading = false;
@@ -80,11 +90,10 @@ export default {
   },
   mounted: function () {
     this.getProspective();
-    eventBus.$on('updateDetails', ()=>{
+    eventBus.$on('updateDetails', () => {
       this.getProspective();
-    });  
+    });
   },
 };
 </script>
-<style scoped>
-</style>
+<style scoped></style>
