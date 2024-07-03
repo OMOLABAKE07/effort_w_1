@@ -579,7 +579,7 @@
         </div>
 
 
-        <!-- <div v-if="term_ended !== null" class="modalDashboard">
+        <div v-if="term_ended !== null" class="modalDashboard">
             <b-modal class="custom-modal" v-model="showSessTermModal" hide-footer :no-close-on-backdrop="true"
                 hide-header :hide-header-close="true">
                 <div class="popup">
@@ -601,7 +601,7 @@
                     </div>
                 </div>
             </b-modal>
-        </div> -->
+        </div>
 
         <div v-if="subscription === null" class="subscription_popup">
             <b-modal class="custom-modal" v-model="showModal" hide-footer :no-close-on-backdrop="true" hide-header
@@ -698,7 +698,7 @@ export default {
             showPopup: false,
             showModal: true,
             sessionTerm: '',
-            // term_ended: null,
+            term_ended: null,
             next_term: '',
             next_session: '',
             previous_term: '',
@@ -726,18 +726,18 @@ export default {
                     this.subLoading = false;
                 });
         },
-        // endedTerm() {
-        //     axios
-        //         .get(this.$route("app.activeterm"))
-        //         .then(res => {
-        //             if (res.data.session) {
-        //                 this.term_ended = res.data.term_ended
-        //                 if (this.term_ended) {
-        //                     this.showSessTermModal = true
-        //                 }
-        //             }
-        //         });
-        // },
+        endedTerm() {
+            axios
+                .get(this.$route("app.activeterm"))
+                .then(res => {
+                    if (res.data.session) {
+                        this.term_ended = res.data.term_ended
+                        if (this.term_ended) {
+                            this.showSessTermModal = true
+                        }
+                    }
+                });
+        },
         dismiss() {
             this.showPopup = false;
             this.showModal = false
@@ -888,7 +888,7 @@ export default {
         this.getAllActivities();
         this.getSubSchool();
         this.checkSchoolSubscription();
-        // this.endedTerm();
+        this.endedTerm();
         //   this.subscriptionDetails();
     },
     beforeCreate() {
