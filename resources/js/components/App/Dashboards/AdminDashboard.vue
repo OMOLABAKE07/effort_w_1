@@ -1,7 +1,7 @@
 <template>
     <div>
         <div class="row">
-            <div :class="subscription && subscription.status != 'active' || !sub_error ? 'col-md-7' : 'col-md-12'">
+            <div :class="subscription && subscription.status != 'active' || !sub_error ? 'col-md-12' : 'col-md-12'">
                 <div class="card mb-3 shadow-lg">
 
                     <div class="row p-4" v-if="subscription && (subscription.my_plans.plan_id != 22 && subscription.my_plans.plan_id != 29
@@ -68,7 +68,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-5" v-if="(subscription && subscription.status != 'active') || !sub_error">
+            <!-- <div class="col-md-5" v-if="(subscription && subscription.status != 'active') || !sub_error">
 
                 <div class="row">
                     <div :class="{
@@ -143,7 +143,7 @@
                         </div>
                     </div>
                 </div>
-            </div>
+            </div> -->
         </div>
 
         <div class="row">
@@ -579,7 +579,7 @@
         </div>
 
 
-        <div v-if="term_ended !== null" class="modalDashboard">
+        <!-- <div v-if="term_ended !== null" class="modalDashboard">
             <b-modal class="custom-modal" v-model="showSessTermModal" hide-footer :no-close-on-backdrop="true"
                 hide-header :hide-header-close="true">
                 <div class="popup">
@@ -591,7 +591,7 @@
                                 <h3>Your {{ previous_term.term_name + ' for ' + previous_session.sesname }} session has
                                     ended !!!</h3>
                                 <p class="text-info">You need to create {{ next_term.term_name }} for {{
-                                    next_session.sesname }} session</p>
+                next_session.sesname }} session</p>
                                 <div>
                                     <inertia-link href="/academics/session-term-week"
                                         class="btn btn-primary text-white">Create Term</inertia-link>
@@ -601,7 +601,7 @@
                     </div>
                 </div>
             </b-modal>
-        </div>
+        </div> -->
 
         <div v-if="subscription === null" class="subscription_popup">
             <b-modal class="custom-modal" v-model="showModal" hide-footer :no-close-on-backdrop="true" hide-header
@@ -698,7 +698,7 @@ export default {
             showPopup: false,
             showModal: true,
             sessionTerm: '',
-            term_ended: null,
+            // term_ended: null,
             next_term: '',
             next_session: '',
             previous_term: '',
@@ -726,18 +726,18 @@ export default {
                     this.subLoading = false;
                 });
         },
-        endedTerm() {
-            axios
-                .get(this.$route("app.activeterm"))
-                .then(res => {
-                    if (res.data.session) {
-                        this.term_ended = res.data.term_ended
-                        if (this.term_ended) {
-                            this.showSessTermModal = true
-                        }
-                    }
-                });
-        },
+        // endedTerm() {
+        //     axios
+        //         .get(this.$route("app.activeterm"))
+        //         .then(res => {
+        //             if (res.data.session) {
+        //                 this.term_ended = res.data.term_ended
+        //                 if (this.term_ended) {
+        //                     this.showSessTermModal = true
+        //                 }
+        //             }
+        //         });
+        // },
         dismiss() {
             this.showPopup = false;
             this.showModal = false
@@ -888,7 +888,7 @@ export default {
         this.getAllActivities();
         this.getSubSchool();
         this.checkSchoolSubscription();
-        this.endedTerm();
+        // this.endedTerm();
         //   this.subscriptionDetails();
     },
     beforeCreate() {

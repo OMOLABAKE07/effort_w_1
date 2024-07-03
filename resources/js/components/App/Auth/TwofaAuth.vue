@@ -2,85 +2,56 @@
   <div>
     <title>{{ tenant.sch_name }}</title>
     <transition name="fade" mode="out-in" appear>
-        <div class="h-100 bg-plum-plate bg-animation">
-            <div class="d-flex h-100 justify-content-center align-items-center">
-                <b-col md="8" class="mx-auto app-login-box">
-                <!-- <div class="app-logo-inverse mx-auto mb-3" /> -->
-                <div class="align-center">
-                    <center>
-                    <img
-                        v-if="tenant.image != ''"
-                        :src="tenant.image"
-                        width="100px"
-                        height="100px"
-                        alt
-                        />
-                        <img
-                        v-else
-                        :src="agent.image"
-                        width="100px"
-                        alt
-                        />
-                    </center>
-                </div>
-                <b-form @submit.prevent="authenticate">
-                    <div class="modal-dialog w-100 mx-auto">
-                    <div class="modal-content">
-                        <div class="modal-body">
-                        <div class="h5 modal-title text-center">
-                            <h4 class="mt-2">
-                            <div>Welcome back</div>
-                            <span>Two Factor Authentication.</span>
-                            </h4>
-                        </div>
-                        <b-form-group
-                            id="authEmailInputGroup"
-                            label-for="authEmailInput"
-                           
-                        >
-                            <b-form-input
-                            id="authEmailInput"
-                             style="width:100%;"
-                            type="number"
-                            v-model="form.token"
-                            required
-                            placeholder="Enter Token..."
-                            :class="{
-                                'is-invalid': form.errors.has('token'),
-                              }"
-                            aria-describedby="authEmailInputFeedback"
-                            >
-                            </b-form-input>
-                        </b-form-group>
-
-                        </div>
-                        <div class="modal-footer" style="display:block !important;">
-                            <div class="row">
-                                <div class=" col-12 text-center">
-                                    <b-button variant="primary" type="submit" size="lg"
-                                    >
-                                    <i class="fa fa-fw fa-sign-in-alt mr-1"></i>
-                                    Authenticate</b-button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    </div>
-                </b-form>
-
-                <div class="text-center text-white opacity-8 mt-3">
-                    Powered by &nbsp;
-                    <a href="https://wedu.net/" target="_blank"
-                    ><img
-                        class="img-fluid"
-                        src="/images/tams@2x.png"
-                        alt="logo"
-                        width="120"
-                    /></a>
-                </div>
-                </b-col>
+      <div class="h-100 bg-plum-plate bg-animation">
+        <div class="d-flex h-100 justify-content-center align-items-center">
+          <b-col md="8" class="mx-auto app-login-box">
+            <!-- <div class="app-logo-inverse mx-auto mb-3" /> -->
+            <div class="align-center">
+              <center>
+                <img v-if="tenant.image != ''" :src="tenant.image" width="100px" height="100px" alt />
+                <img v-else :src="agent.image" width="100px" alt />
+              </center>
             </div>
+            <b-form @submit.prevent="authenticate">
+              <div class="modal-dialog w-100 mx-auto">
+                <div class="modal-content">
+                  <div class="modal-body">
+                    <div class="h5 modal-title text-center">
+                      <h4 class="mt-2">
+                        <div>Welcome back</div>
+                        <span>Two Factor Authentication.</span>
+                      </h4>
+                    </div>
+                    <b-form-group id="authEmailInputGroup" label-for="authEmailInput">
+                      <b-form-input id="authEmailInput" style="width:100%;" type="number" v-model="form.token" required
+                        placeholder="Enter Token..." :class="{
+      'is-invalid': form.errors.has('token'),
+    }" aria-describedby="authEmailInputFeedback">
+                      </b-form-input>
+                    </b-form-group>
+
+                  </div>
+                  <div class="modal-footer" style="display:block !important;">
+                    <div class="row">
+                      <div class=" col-12 text-center">
+                        <b-button variant="primary" type="submit" size="lg">
+                          <i class="fa fa-fw fa-sign-in-alt mr-1"></i>
+                          Authenticate</b-button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </b-form>
+
+            <div class="text-center text-white opacity-8 mt-3">
+              Powered by &nbsp;
+              <a href="https://wedu.net/" target="_blank"><img class="img-fluid" src="/images/tams@2x.png" alt="logo"
+                  width="120" /></a>
+            </div>
+          </b-col>
         </div>
+      </div>
     </transition>
   </div>
 </template>
@@ -135,15 +106,15 @@ export default {
   layout: (h, page) => h(Layout, [page]),
   methods: {
     authenticate() {
-    //   this.$cookies.remove("current_sub_school");
+      //   this.$cookies.remove("current_sub_school");
       this.loading = true;
       this.form
         .post("/2fa/authenticate", this.form)
         .then(({ data }) => {
           this.loading = false;
-           
+
           // this will add record to the users table
-            toastr["success"]("User Authenticated", "Success");
+          toastr["success"]("User Authenticated", "Success");
           this.$inertia.visit("/", {
             replace: false,
             preserveState: false,
@@ -214,9 +185,11 @@ export default {
   overflow-y: scroll;
   overflow-x: hidden;
 }
+
 .fa {
   font-size: 20px !important;
 }
+
 /* width */
 ::-webkit-scrollbar {
   width: 10px;
@@ -238,9 +211,11 @@ export default {
 ::-webkit-scrollbar-thumb:hover {
   background: grey;
 }
+
 .hiddenText {
   display: none;
 }
+
 @media (max-width: 576px) {
   .hiddenText {
     display: block;
@@ -255,12 +230,13 @@ export default {
   color: #000;
 }
 
-#authEmailInput{
-    padding : 15px !important;
-    text-align: center;
+#authEmailInput {
+  padding: 15px !important;
+  text-align: center;
 }
-#authEmailInput::placeholder{
-    text-align: center;
+
+#authEmailInput::placeholder {
+  text-align: center;
 
 }
 </style>
