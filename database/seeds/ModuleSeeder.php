@@ -1,5 +1,6 @@
 <?php
 
+use Database\Seeders\NewBursaryModuleSeeder;
 use Illuminate\Database\Seeder;
 
 
@@ -15,17 +16,18 @@ class ModuleSeeder extends Seeder
         $this->call([
             DashboardModuleSeeder::class,
             CoreModuleSeeder::class,
-            BursaryModuleSeeder::class, 
+            // BursaryModuleSeeder::class, 
             AdmissionModuleSeeder::class,
-            LiveClassModuleSeeder::class, 
+            LiveClassModuleSeeder::class,
             ForumModuleSeeder::class,
             AttendanceModuleSeeder::class,
             EResourcesModuleSeeder::class,
             MessagingSeeder::class,
-            MyWardSeeder::class, 
+            MyWardSeeder::class,
             ResultModuleSeeder::class,
             QuizModuleSeeder::class,
             HomeworkModuleSeeder::class,
+            NewBursaryModuleSeeder::class
         ]);
     }
 }

@@ -35,6 +35,8 @@
             </div>
         </div>
 
+        
+
         <!-- Cash pay modal  -->
         <b-modal size="md" id="pay-cash" hide-footer :title="'Pay with Cash'">
           <div class="card">
