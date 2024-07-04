@@ -204,7 +204,7 @@ export default {
   },
   metaInfo() {
     return {
-      title: "EDUTAMS - Admission List",
+      title: "Wedu - Admission List",
     };
   },
   created() {

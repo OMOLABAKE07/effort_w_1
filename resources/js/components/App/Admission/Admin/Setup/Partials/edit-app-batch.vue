@@ -252,7 +252,7 @@ export default {
   },
   metaInfo() {
     return {
-      title: "EDUTAMS - Update Admission Batch details",
+      title: "Wedu - Update Admission Batch details",
     };
   },
   data() {
