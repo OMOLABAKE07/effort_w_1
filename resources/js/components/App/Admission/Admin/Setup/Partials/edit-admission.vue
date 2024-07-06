@@ -120,7 +120,7 @@ export default {
   },
   metaInfo() {
     return {
-      title: "EDUTAMS -Update Admission",
+      title: "Wedu -Update Admission",
     };
   },
   data() {
