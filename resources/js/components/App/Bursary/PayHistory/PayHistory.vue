@@ -121,7 +121,7 @@
                                         tabindex="0"
                                         class="dropdown-item"
                                         @click="setCurrent(paytran); $bvModal.show('pay-schedule')"
-                                        v-if="userHasPermission('bursary.report.view')"
+                                        v-if="userHasPermission('bursary.report.view.new')"
                                     >
                                     <!-- v-if="userHasPermission('bursary.payhistory.details')" -->
                                         <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
@@ -133,7 +133,7 @@
                                         tabindex="0"
                                         class="dropdown-item"
                                         @click="deleteTransaction(paytran.id);"
-                                        v-if="userHasPermission('bursary.report.view') && paytran.payment_type === 'CASH'"
+                                        v-if="userHasPermission('bursary.report.view.new') && paytran.payment_type === 'CASH'"
                                     >
                                         <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                                         <span>Delete</span>

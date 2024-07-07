@@ -1,5 +1,5 @@
 <template>
-  <div v-if="userHasPermission('bursary.report.view')">
+  <div v-if="userHasPermission('bursary.report.view.new')">
     <!-- pay overview -->
     <div class="card-hover-shadow-2x mb-3 card">
         <VueElementLoading :active="Loading" spinner="line-scale" color="var(--primary)" />
