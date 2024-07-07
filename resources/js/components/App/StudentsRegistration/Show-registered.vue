@@ -173,7 +173,7 @@
                 <th width="6%">Class</th>
                 <th width="7%">Study Mode</th>
                 <th width="5%">Gender</th>
-                <th v-if="userHasPermission('bursary.report.view')">Bursary Pay Category</th>
+                <th v-if="userHasPermission('bursary.report.view.new')">Bursary Pay Category</th>
                 <th>Registered Subjects</th>
                 <th width="20%">Parent</th>
                 <th width="5%">Action</th>
@@ -211,7 +211,7 @@
                 <td>
                   {{ reg_std.sex }}
                 </td>
-                <td v-if="userHasPermission('bursary.report.view')">
+                <td v-if="userHasPermission('bursary.report.view.new')">
                   {{ reg_std.pay_category }}
                 </td>
                 <td>
