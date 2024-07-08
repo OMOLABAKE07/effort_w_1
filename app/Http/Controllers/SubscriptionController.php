@@ -720,7 +720,7 @@ class SubscriptionController extends Controller
         $gateway = TenantGateway::where('tenant_id', tenant('id'))->with('gateway')->first()->gateway->code;
         // activity()->log('New payment transaction created');
 
-        if ($gateway == 'auto_credit') {
+        if ($gateway == 'credit_pay') {
             return response()->json(['data' => $data]);
         } elseif ($gateway == 'xpress_pay') {
             return response()->json(['data' => $options, 'hash' => $hash]);
