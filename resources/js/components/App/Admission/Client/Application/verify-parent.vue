@@ -148,6 +148,7 @@ export default {
       }).then((result) => {
         if (result.value) {
           this.verifyLoading = true;
+          // console.log(this.parent);
           this.form = new Form(this.parent);
           this.$inertia.post("/admission/application/form/"+this.batchid, this.form)
           .finally(() => {
