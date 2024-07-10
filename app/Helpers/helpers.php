@@ -192,7 +192,7 @@ function getActiveSubscription($sub_school_id)
     $sesterm = getActiveterm($sub_school_id);
     $activeweek = getActiveWeek($sub_school_id);
     $activeweek_id = $activeweek == null ? 1 : $activeweek['week_id'];
-    $free_sub_ids = [22, 29, 30, 50];
+    $free_sub_ids = [10];
 
 
     $active_subscription = Subscription::where([

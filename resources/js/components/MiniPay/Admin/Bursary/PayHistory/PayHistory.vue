@@ -1,5 +1,5 @@
 <template>
-  <div v-if="userHasPermission('bursary.payhistory.view')">
+  <div v-if="userHasPermission('bursary.payhistory.view.new')">
     <!-- pay history -->
     <div class="main-card mb-3 card shadow">
         <div class="card-body">
@@ -116,7 +116,7 @@
                                         tabindex="0"
                                         class="dropdown-item"
                                         @click="deleteTransaction(paytran.id);"
-                                        v-if="userHasPermission('bursary.report.view') && paytran.payment_type === 'CASH'"
+                                        v-if="userHasPermission('bursary.report.view.new') && paytran.payment_type === 'CASH'"
                                     >
                                         <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                                         <span>Delete</span>
