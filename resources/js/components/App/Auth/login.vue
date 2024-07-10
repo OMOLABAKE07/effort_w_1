@@ -9,7 +9,7 @@
             lg="12"
             md="12"
             sm="12"
-            class="h-100 d-flex bg-animation justify-content-center align-items-center"
+            class="h-100 d-flex bg-primary justify-content-center align-items-center"
             :class="colorScheme.sidecolor"
           >
             <b-col
