@@ -1,7 +1,7 @@
 <template>
   <div>
     <!-- pay history -->
-    <div class="main-card mb-3 card shadow"  v-if="userHasPermission('bursary.payschedule.view')">
+    <div class="main-card mb-3 card shadow"  v-if="userHasPermission('bursary.payschedule.view.new')">
         <div class="card-body">
             <VueElementLoading :active="Loading" spinner="line-scale" color="var(--primary)" />
             <div class="row">                
@@ -74,7 +74,7 @@
                                         tabindex="0"
                                         class="dropdown-item"
                                         @click="$bvModal.show('attachAmount'); setCurrent(sche)"
-                                          v-if="userHasPermission('bursary.payschedule.edit')"
+                                          v-if="userHasPermission('bursary.payschedule.edit.new')"
                                     >
                                         <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                                         <b>Set/Edit Amount</b>
@@ -88,7 +88,7 @@
         </div>
     </div>
     <!-- modal to attach amount  -->
-      <b-modal id="attachAmount" hide-footer size="lg"   v-if="userHasPermission('bursary.payschedule.edit')">
+      <b-modal id="attachAmount" hide-footer size="lg"   v-if="userHasPermission('bursary.payschedule.edit.new')">
         <template v-slot:modal-title>
             {{selectedSesterm}} ({{selectedCategory}}) <b>{{currentSche.name}}</b>
             <b-badge href="#" variant="info" id="setamount" pill>
@@ -105,7 +105,7 @@
         <attach :my_modal="this.$bvModal" :paynameDetails="currentSche" :selectedSesTerm="selectedSesTerm" :selectedCat="selectedCat" @amountAttached="getPayschedules"/>
       </b-modal>
       <!-- modal to import schedule  -->
-      <b-modal id="import-modal" hide-footer v-if="userHasPermission('bursary.payschedule.edit')">
+      <b-modal id="import-modal" hide-footer v-if="userHasPermission('bursary.payschedule.edit.new')">
         <template v-slot:modal-title>
             Import Schedule for {{selectedSesterm}} ({{selectedCategory}})
         </template>

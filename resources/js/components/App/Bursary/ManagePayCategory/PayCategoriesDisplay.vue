@@ -62,7 +62,7 @@
           <!-- pay history -->
           <div
             class="main-card mb-3 card shadow"
-            v-if="userHasPermission('bursary.payschedule.view')"
+            v-if="userHasPermission('bursary.payschedule.view.new')"
           >
             <div class="row justify-content-around">
               <div

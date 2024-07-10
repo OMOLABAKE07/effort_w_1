@@ -5,70 +5,38 @@
       <div class="h-100 bg-light">
         <b-row class="h-100 no-gutters">
           <!-- this is the log in page code below -->
-          <b-col
-            lg="12"
-            md="12"
-            sm="12"
-            class="h-100 d-flex bg-primary justify-content-center align-items-center"
-            :class="colorScheme.sidecolor"
-          >
-            <b-col
-              :lg="admission != 0 ? '8' : '4'"
-              md="12"
-              sm="12"
-              class="mx-auto app-login-box p-4"
-              style="
+          <b-col lg="12" md="12" sm="12" class="h-100 d-flex bg-animation justify-content-center align-items-center"
+            :class="colorScheme.sidecolor">
+            <b-col :lg="admission != 0 ? '8' : '4'" md="12" sm="12" class="mx-auto app-login-box p-4" style="
                 background-color: hsla(120, 2%, 1%, 0.2);
                 border-radius: 4px;
                 box-shadow: 0px 0px 20px white;
-              "
-            >
+              ">
               <b-row class="">
-                <b-col
-                  lg="6"
-                  md="12"
-                  sm="12"
-                  class="align-self-center pl-5 pr-5 pb-5 pt-2"
-                  v-if="admission != 0"
-                >
+                <b-col lg="6" md="12" sm="12" class="align-self-center pl-5 pr-5 pb-5 pt-2" v-if="admission != 0">
                   <div class="text-center text-admission">
                     <h1 class="text-bolder">
                       {{ activeSessionTerm }}
                     </h1>
                     <h3 class="mt-4">Online Application</h3>
-                    <h1
-                      class="display"
-                      style="font-size: 80px; font-family: rockwell extrabold"
-                    >
+                    <h1 class="display" style="font-size: 80px; font-family: rockwell extrabold">
                       {{ adm_batch != 0 ? "NOW OPEN" : "CLOSED" }}
                     </h1>
                   </div>
                   <b-row class="text-center mt-5">
                     <b-col md="6" sm="12" v-if="adm_batch != 0">
-                      <inertia-link
-                        class="btn-lg btn btn-primary btn-block"
-                        variant="primary"
-                        href="/admission/open-admission"
-                        >Apply Now</inertia-link
-                      >
+                      <inertia-link class="btn-lg btn btn-primary btn-block" variant="primary"
+                        href="/admission/open-admission">Apply Now</inertia-link>
                     </b-col>
                     <b-col md="6" sm="12" v-if="adm_batch != 0">
-                      <button
-                        class="btn-lg btn btn-warning btn-block"
-                        variant="primary"
-                        href=""
-                        @click.prevent="$bvModal.show('parent_verify')"
-                      >
+                      <button class="btn-lg btn btn-warning btn-block" variant="primary" href=""
+                        @click.prevent="$bvModal.show('parent_verify')">
                         Continue Application
                       </button>
                     </b-col>
                     <b-col md="12" sm="12" class="mt-3">
-                      <button
-                        class="btn-lg btn btn-info w-100"
-                        variant="primary"
-                        href="/admission/open-admission"
-                        @click="$bvModal.show('admission_status')"
-                      >
+                      <button class="btn-lg btn btn-info w-100" variant="primary" href="/admission/open-admission"
+                        @click="$bvModal.show('admission_status')">
                         Check Admission Status
                       </button>
                     </b-col>
@@ -77,27 +45,14 @@
                 <b-col :lg="admission != 0 ? '6' : '12'" md="12" sm="12">
                   <div class="align-center mt-4">
                     <center>
-                      <img
-                        v-if="tenant.image != ''"
-                        :src="tenant.image"
-                        width="100px"
-                        height="100px"
-                        alt
-                      />
+                      <img v-if="tenant.image != ''" :src="tenant.image" width="100px" height="100px" alt />
                       <img v-else :src="agent.image" width="100px" alt />
                     </center>
                   </div>
                   <div class="mx-auto p-3">
                     <form @submit.prevent="doLogin">
-                      <VueElementLoading
-                        :active="loading"
-                        spinner="line-scale"
-                        color="var(--primary)"
-                      />
-                      <div
-                        class="  "
-                        :class="admission != 0 ? 'border-left pl-5' : ''"
-                      >
+                      <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
+                      <div class="  " :class="admission != 0 ? 'border-left pl-5' : ''">
                         <div class="modal-title text-center text-white">
                           <div class="mb-3 h4">
                             {{ tenant.sch_name }}
@@ -107,71 +62,39 @@
                             Parent)
                           </div>
                         </div>
-                        <b-form-group
-                          id="exampleInputGroup1"
-                          label-for="email"
-                          class="mb-4"
-                        >
+                        <b-form-group id="exampleInputGroup1" label-for="email" class="mb-4">
                           <div class="input-group">
                             <div class="input-group-prepend">
                               <span class="input-group-text">
                                 <i class="fa fa-user"></i>
                               </span>
                             </div>
-                            <input
-                              id="email"
-                              style="padding: 1.4rem 0.99rem"
-                              type="text"
-                              required
-                              class="form-control"
-                              placeholder="Enter email, Userid or Phone Number"
-                              v-model="form.email"
-                              :class="{
-                                'is-invalid': form.errors.has('email'),
-                              }"
-                              name="email"
-                            />
+                            <input id="email" style="padding: 1.4rem 0.99rem" type="text" required class="form-control"
+                              placeholder="Enter email, Userid or Phone Number" v-model="form.email" :class="{
+      'is-invalid': form.errors.has('email'),
+    }" name="email" />
                             <has-error :form="form" field="email"></has-error>
                           </div>
                         </b-form-group>
-                        <b-form-group
-                          id="exampleInputGroup2"
-                          label-for="password"
-                          class="mb-4"
-                        >
+                        <b-form-group id="exampleInputGroup2" label-for="password" class="mb-4">
                           <div class="input-group">
                             <div class="input-group-prepend">
                               <span class="input-group-text">
                                 <i class="fa fa-lock"></i>
                               </span>
                             </div>
-                            <input
-                              id="password"
-                              style="padding: 1.4rem 0.99rem"
-                              type="password"
-                              required
-                              class="form-control"
-                              placeholder="Enter Password..."
-                              v-model="form.password"
-                              :class="{
-                                'is-invalid': form.errors.has('password'),
-                              }"
-                              name="email"
-                            />
-                            <has-error
-                              :form="form"
-                              field="password"
-                            ></has-error>
+                            <input id="password" style="padding: 1.4rem 0.99rem" type="password" required
+                              class="form-control" placeholder="Enter Password..." v-model="form.password" :class="{
+      'is-invalid': form.errors.has('password'),
+    }" name="email" />
+                            <has-error :form="form" field="password"></has-error>
                           </div>
                         </b-form-group>
 
                         <div class="divider mb-4" />
                         <div class="row">
                           <div class="col-md-7">
-                            <div
-                              class="form-group text-white"
-                              style="font-size: 15px"
-                            >
+                            <div class="form-group text-white" style="font-size: 15px">
                               Forgot Password?
                               <inertia-link class=" " href="password/reset">
                                 <!-- <i class="fa fa-fw fa-exclamation-triangle mr-2"></i> -->
@@ -181,12 +104,7 @@
                           </div>
                           <div class="col-md-5">
                             <div class="form-group">
-                              <b-button
-                                type="submit"
-                                class="mb-4 w-100"
-                                variant="primary"
-                                size="lg"
-                              >
+                              <b-button type="submit" class="mb-4 w-100" variant="primary" size="lg">
                                 <i class="fa fa-sign-in mr-2"></i>
                                 Login
                               </b-button>
@@ -195,13 +113,7 @@
                         </div>
                       </div>
                       <b-row class="mt-4">
-                        <b-col
-                          md="12"
-                          sm="12"
-                          lg="12"
-                          style="height: 80px; visibility: hidden"
-                          class="hiddenText"
-                        >
+                        <b-col md="12" sm="12" lg="12" style="height: 80px; visibility: hidden" class="hiddenText">
                           Lorem ipsum dolor sit, amet consectetur adipisicing
                           elit. Voluptatibus, est ab earum vitae molestiae
                           aspernatur natus dolorem. Exercitationem voluptate,
@@ -216,13 +128,7 @@
 
               <div class="text-center text-white opacity-8">
                 <span style="font-size: 10px">Powered By </span> <br />
-                <img
-                  :src="agent.image"
-                  height="30px"
-                  width="30px"
-                  style="border-radius: 50%"
-                  class="mr-2 ml-2"
-                />
+                <img src="/images/wema_logo.png" height="30px" width="60px" style="border-radius: 50%" class=" ml-2" />
                 {{ agent.org_name }}
               </div>
             </b-col>
@@ -238,13 +144,8 @@
           <i class="fa fa-question" aria-hidden="true"></i>
         </b-badge>
       </template>
-      <b-popover
-        :target="'editAdmission'"
-        :placement="'right'"
-        title="Edit Admission Details"
-        triggers="hover focus"
-        :content="'Here you can edit already created admission to your preference.'"
-      ></b-popover>
+      <b-popover :target="'editAdmission'" :placement="'right'" title="Edit Admission Details" triggers="hover focus"
+        :content="'Here you can edit already created admission to your preference.'"></b-popover>
       <AdmissionStatus :my_modal="this.$bvModal" />
     </b-modal>
     <!-- end modal -->
@@ -256,13 +157,8 @@
           <i class="fa fa-question" aria-hidden="true"></i>
         </b-badge>
       </template>
-      <b-popover
-        :target="'editAdmission'"
-        :placement="'right'"
-        title="Edit Admission Details"
-        triggers="hover focus"
-        :content="'Here you can edit already created admission to your preference.'"
-      ></b-popover>
+      <b-popover :target="'editAdmission'" :placement="'right'" title="Edit Admission Details" triggers="hover focus"
+        :content="'Here you can edit already created admission to your preference.'"></b-popover>
 
       <div class="card-body">
         <div class="row">
@@ -270,33 +166,19 @@
             <form @submit.prevent="processParent">
               <div class="row">
                 <div class="col-12">
-                  <b-form-group
-                    id="exampleInputGroup1"
-                    label-for="email"
-                    class="mb-4"
-                  >
+                  <b-form-group id="exampleInputGroup1" label-for="email" class="mb-4">
                     <div class="input-group">
                       <div class="input-group-prepend">
                         <span class="input-group-text">
                           Open Applications
                         </span>
                       </div>
-                      <select
-                        name=""
-                        class="form-control"
-                        id=""
-                        v-model="admid"
-                        required
-                      >
+                      <select name="" class="form-control" id="" v-model="admid" required>
                         <option value="">--Choose Admissions--</option>
-                        <option
-                          :value="add.id"
-                          v-for="(add, index) in admissionBatchDetails"
-                          :key="index"
-                        >
+                        <option :value="add.id" v-for="(add, index) in admissionBatchDetails" :key="index">
                           {{ add.sub_sch_name }}/{{ add.batchname }}/{{
-                            add.sesname
-                          }}
+      add.sesname
+    }}
                         </option>
                       </select>
                       <has-error :form="form" field="email"></has-error>
@@ -308,12 +190,7 @@
                     <div class="input-group-prepend">
                       <span class="input-group-text">Surname</span>
                     </div>
-                    <input
-                      type="text"
-                      class="form-control"
-                      v-model="parent.lname"
-                      required
-                    />
+                    <input type="text" class="form-control" v-model="parent.lname" required />
                     <b class="text-danger">*</b>
                   </div>
                 </div>
@@ -323,12 +200,7 @@
                     <div class="input-group-prepend">
                       <span class="input-group-text">Firstname</span>
                     </div>
-                    <input
-                      type="text"
-                      class="form-control"
-                      v-model="parent.fname"
-                      required
-                    />
+                    <input type="text" class="form-control" v-model="parent.fname" required />
                     <b class="text-danger">*</b>
                   </div>
                 </div>
@@ -337,14 +209,8 @@
                     <div class="input-group-prepend">
                       <span class="input-group-text">Phone</span>
                     </div>
-                    <input
-                      type="text"
-                      class="form-control"
-                      v-model="parent.phone"
-                      placeholder="(e.g. 08051111111)"
-                      v-mask="'###########'"
-                      required
-                    />
+                    <input type="text" class="form-control" v-model="parent.phone" placeholder="(e.g. 08051111111)"
+                      v-mask="'###########'" required />
                     <b class="text-danger">*</b>
                   </div>
                 </div>
@@ -353,11 +219,7 @@
                     <div class="input-group-prepend">
                       <span class="input-group-text">Gender</span>
                     </div>
-                    <select
-                      class="form-control custom-select"
-                      v-model="parent.sex"
-                      required
-                    >
+                    <select class="form-control custom-select" v-model="parent.sex" required>
                       <option value="male">Male</option>
                       <option value="female">Female</option>
                     </select>
@@ -533,9 +395,11 @@ export default {
   overflow-y: scroll;
   overflow-x: hidden;
 }
+
 .fa {
   font-size: 20px !important;
 }
+
 /* width */
 ::-webkit-scrollbar {
   width: 10px;
@@ -557,9 +421,11 @@ export default {
 ::-webkit-scrollbar-thumb:hover {
   background: grey;
 }
+
 .hiddenText {
   display: none;
 }
+
 @media (max-width: 576px) {
   .hiddenText {
     display: block;

@@ -1,5 +1,7 @@
 <?php
 
+namespace Database\Seeders;
+
 use App\Module;
 use App\Package;
 use App\Permission;
@@ -18,7 +20,8 @@ class WemaLoanApplicationSeeder extends Seeder
         $this->seedData();
     }
 
-    private function seedData(){
+    private function seedData()
+    {
 
         /***************************
          * create list of modules and its permission
@@ -40,7 +43,7 @@ class WemaLoanApplicationSeeder extends Seeder
 
         /*********************
          * Insert into package and module database
-        */
+         */
 
         $package = Package::firstOrCreate([
             'pac_name' => 'WEMA Loans',
@@ -52,12 +55,12 @@ class WemaLoanApplicationSeeder extends Seeder
 
         foreach ($modules as $modkey => $module) {
             $moduleCreated = Module::firstOrCreate([
-                 'mod_name' => $module['mod_name'],
-                 'mod_links' => $module['mod_links'],
-                 'mod_description' => $module['mod_description'],
-                 'is_sidebar' => $module['is_sidebar'],
-                 'mod_icon' => $module['mod_icon']
-             ]);
+                'mod_name' => $module['mod_name'],
+                'mod_links' => $module['mod_links'],
+                'mod_description' => $module['mod_description'],
+                'is_sidebar' => $module['is_sidebar'],
+                'mod_icon' => $module['mod_icon']
+            ]);
 
             if (count($module['children']) > 0) {
                 foreach ($module['children'] as $childkey => $modchild) {
@@ -68,7 +71,7 @@ class WemaLoanApplicationSeeder extends Seeder
                         'mod_links' => $modchild['mod_links'],
                         'is_sidebar' => $modchild['is_sidebar'],
                         'mod_icon' => $modchild['mod_icon']
-                        ]);
+                    ]);
 
                     ///////add data to package_module table
                     $package->modules()->syncWithoutDetaching([$moduleChildCreated->id]);
@@ -86,7 +89,7 @@ class WemaLoanApplicationSeeder extends Seeder
 
             /*********************
              * Insert into permission database
-            */
+             */
 
             foreach ($module['permissions'] as $key => $perm) {
                 $permission = Permission::firstOrNew([
@@ -97,8 +100,6 @@ class WemaLoanApplicationSeeder extends Seeder
                 $permission->roles = json_encode($perm['roles']);
                 $permission->save();
             }
-
         }
-
     }
 }
