@@ -5,7 +5,8 @@
             lg="12"
             md="12"
             sm="12"
-            class="h-100 d-flex bg-plum-plate bg-animation justify-content-center align-items-center"
+            class="h-100 d-flex bg-primary justify-content-center align-items-center"
+            :class="colorScheme.sidecolor"
           >
           <b-col lg="9" md="10" sm="12" class="mx-auto app-login-box">
             <div class="text-center">
@@ -66,6 +67,7 @@ export default {
     return {
     admLoading:false,
     tenant: {},
+    colorScheme: "",
     admission: {}
   }},
   methods: {
@@ -73,6 +75,7 @@ export default {
       axios
         .get(this.$route("app.tenant.details"))
         .then(res => {
+             this.colorScheme = JSON.parse(res.data.colorScheme);
               this.tenant = res.data;
         }) 
     },
