@@ -5,7 +5,8 @@
             lg="12"
             md="12"
             sm="12"
-            class="h-300 d-flex bg-plum-plate bg-animation justify-content-center"
+            class="h-300 d-flex bg-animation justify-content-center"
+            :class="colorScheme.sidecolor"
           >
           <b-col lg="9" md="10" sm="12" class="">
              <application-form :batch_data="batch_data" :applicants="applicants"/>
@@ -31,17 +32,20 @@ export default {
   data () {
     return {
     tenant: {},
+    colorScheme: "",
     AdmLoading: false,
     showForm:false
   }},
   methods: {
+    getTenant() {
+      axios.get(this.$route("app.tenant.details")).then((res) => {
+        this.colorScheme = JSON.parse(res.data.colorScheme);
+      });  
+    }
+  },
 
-  },
-  created() {
-    //  console.log(this.batch_data)
-  },
   mounted: function () {
-
+    this.getTenant()
   },
 
 }
