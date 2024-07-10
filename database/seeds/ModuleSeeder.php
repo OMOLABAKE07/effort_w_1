@@ -1,6 +1,7 @@
 <?php
 
 use Database\Seeders\NewBursaryModuleSeeder;
+use Database\Seeders\WemaLoanApplicationSeeder;
 use Illuminate\Database\Seeder;
 
 
@@ -27,7 +28,8 @@ class ModuleSeeder extends Seeder
             ResultModuleSeeder::class,
             QuizModuleSeeder::class,
             HomeworkModuleSeeder::class,
-            NewBursaryModuleSeeder::class
+            NewBursaryModuleSeeder::class,
+            WemaLoanApplicationSeeder::class
         ]);
     }
 }

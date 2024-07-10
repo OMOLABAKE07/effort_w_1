@@ -8,27 +8,28 @@
       <div class="card-body">
         <div class="row">
           <div class="col-sm-12">
-          <form @submit.prevent="processParent">
-            <div class="row">          
-              <div class="col-sm-6">
+            <form @submit.prevent="processParent">
+              <div class="row">          
+                <div class="col-sm-6">
                   <div class="input-group mb-3">
                       <div class="input-group-prepend">
                         <span class="input-group-text">Surname</span>
                       </div>
                       <input type="text" class="form-control" v-model="parent.lname" required> <b class="text-danger">*</b>
                   </div>
-              </div>
+                </div>
 
-              <div class="col-sm-6">
+                <div class="col-sm-6">
                   <div class="input-group mb-3">
                       <div class="input-group-prepend">
                         <span class="input-group-text">Firstname</span>
                       </div>
                       <input type="text" class="form-control" v-model="parent.fname" required> <b class="text-danger">*</b>
                   </div>
+                </div>
               </div>
-
-              <div class="col-sm-6">
+              <div class="row">
+                <div class="col-sm-6">
                   <div class="input-group mb-3">
                       <div class="input-group-prepend">
                         <span class="input-group-text">Middlename</span>
@@ -46,17 +47,18 @@
                         v-mask="'###########'" required> <b class="text-danger">*</b>
                   </div>
               </div>
-
-              <div class="col-sm-6">
+              </div>
+              <div class="row">
+                <div class="col-sm-6">
                   <div class="input-group mb-3">
                       <div class="input-group-prepend">
                         <span class="input-group-text">Email</span>
                       </div>
                       <input type="email" class="form-control" v-model="parent.email">
                   </div>
-              </div>
+                </div>
 
-              <div class="col-sm-6">
+                <div class="col-sm-6">
                   <div class="input-group mb-3">
                       <div class="input-group-prepend">
                         <span class="input-group-text">Gender</span>
@@ -70,16 +72,26 @@
                       <option value="female">Female</option>
                       </select> <b class="text-danger">*</b>
                   </div>
+                </div>
               </div>
+              <div class="row">
+                <div class="col-sm-6">
+                  <div class="input-group mb-3">
+                    <div class="input-group-prepend">
+                      <span class="input-group-text">Address</span>
+                    </div>
+                    <textarea name="" class="form-control" v-model="parent.address"></textarea>
+                  </div>
+                </div>
               </div>
               <div class="text-right">
-                  <button type="submit" class="btn-shadow btn-lg btn-primary">Save & Continue</button>
+                <button type="submit" class="btn-shadow btn-lg btn-primary">Save & Continue</button>
               </div>
-           </form>
-          </div>
+            </form>
         </div>
       </div>
-  </div>
+    </div>
+    </div>
 </template>
 <script>
 import VueElementLoading from "vue-element-loading";
