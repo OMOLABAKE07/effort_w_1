@@ -470,6 +470,7 @@ class ApplicationController extends Controller
      */
     public function process_parent(Request $request, $id)
     {
+
         //get application batch details
         $batch_details = $this->application_batch_details($id);
         $applicants = [];
@@ -501,6 +502,7 @@ class ApplicationController extends Controller
                 'mname' => $request->input('mname'),
                 'phone' => $request->input('phone'),
                 'sex' => $request->input('sex'),
+                'address' => $request->input('address'),
                 'image' => 'https://ik.imagekit.io/edx82gwzy/istockphoto-1332100919-612x612.jpg?updatedAt=1710424155848',
                 'password' => bcrypt('12345'),
             );
@@ -869,7 +871,7 @@ class ApplicationController extends Controller
 
         if (Auth::user()) {
             $auth_user = Auth::user();
-            $parent = User::select('users.lname', 'users.mname', 'users.fname', 'users.email', 'users.sex', 'users.phone')->where('id', $auth_user->id)->first();
+            $parent = User::select('users.lname', 'users.mname', 'users.fname', 'users.email', 'users.sex', 'users.phone', 'users.address')->where('id', $auth_user->id)->first();
         } else {
             $parent = [
                 'lname' => '',

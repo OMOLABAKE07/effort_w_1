@@ -1,7 +1,7 @@
 <template>
   <div>
     <!-- pay history -->
-    <div class="main-card mb-3 card shadow"  v-if="userHasPermission('bursary.paycash.admin')">
+    <div class="main-card mb-3 card shadow"  v-if="userHasPermission('bursary.paycash.admin.new')">
         <div class="card-body">
             <div class="row justify-content-center">
                 <div class="col-md-12 mb-3">

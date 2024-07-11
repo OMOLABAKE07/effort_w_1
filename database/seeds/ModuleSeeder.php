@@ -1,6 +1,7 @@
 <?php
 
 use Database\Seeders\NewBursaryModuleSeeder;
+use Database\Seeders\WemaLoanApplicationSeeder;
 use Illuminate\Database\Seeder;
 
 

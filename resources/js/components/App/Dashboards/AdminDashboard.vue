@@ -1,7 +1,7 @@
 <template>
     <div>
         <div class="row">
-            <div :class="subscription && subscription.status != 'active' || !sub_error ? 'col-md-7' : 'col-md-12'">
+            <div :class="subscription && subscription.status != 'active' || !sub_error ? 'col-md-12' : 'col-md-12'">
                 <div class="card mb-3 shadow-lg">
 
                     <div class="row p-4" v-if="subscription && (subscription.my_plans.plan_id != 22 && subscription.my_plans.plan_id != 29
@@ -68,7 +68,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-5" v-if="(subscription && subscription.status != 'active') || !sub_error">
+            <!-- <div class="col-md-5" v-if="(subscription && subscription.status != 'active') || !sub_error">
 
                 <div class="row">
                     <div :class="{
@@ -143,7 +143,7 @@
                         </div>
                     </div>
                 </div>
-            </div>
+            </div> -->
         </div>
 
         <div class="row">
@@ -591,7 +591,7 @@
                                 <h3>Your {{ previous_term.term_name + ' for ' + previous_session.sesname }} session has
                                     ended !!!</h3>
                                 <p class="text-info">You need to create {{ next_term.term_name }} for {{
-                                    next_session.sesname }} session</p>
+                next_session.sesname }} session</p>
                                 <div>
                                     <inertia-link href="/academics/session-term-week"
                                         class="btn btn-primary text-white">Create Term</inertia-link>

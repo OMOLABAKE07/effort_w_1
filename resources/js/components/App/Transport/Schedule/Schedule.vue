@@ -85,7 +85,7 @@
                                         tabindex="0"
                                         class="dropdown-item"
                                         @click="$bvModal.show('attachAmount'); setCurrent(sche)"
-                                        v-if="userHasPermission('bursary.payschedule.edit')"
+                                        v-if="userHasPermission('bursary.payschedule.edit.new')"
                                     >
                                         <i class="pe-7s-note icon-gradient bg-primary mr-2"></i>
                                         <b>Set/Edit Amount</b>
@@ -99,7 +99,7 @@
         </div>
       </div>
     <!-- modal to attach amount  -->
-      <b-modal id="attachAmount" hide-footer size="lg"   v-if="userHasPermission('bursary.payschedule.edit')">
+      <b-modal id="attachAmount" hide-footer size="lg"   v-if="userHasPermission('bursary.payschedule.edit.new')">
         <template v-slot:modal-title>
             {{selectedSesterm}} ({{selectedCategory}}) <b>{{currentSche.name}}</b>
             <b-badge href="#" variant="info" id="setamount" pill>

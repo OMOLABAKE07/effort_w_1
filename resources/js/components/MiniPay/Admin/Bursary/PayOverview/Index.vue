@@ -22,7 +22,7 @@
         />
       </div>
       <div class="col-md-12" v-if="currentTab === 'tab1'">        
-          <payoverview v-if="userHasPermission('bursary.report.view')"/>          
+          <payoverview v-if="userHasPermission('bursary.report.view.new')"/>          
       </div>
       <div class="col-md-12" v-if="currentTab === 'tab2'">
         <paylist v-if="userHasPermission('bursary.paylist.view')"/>
