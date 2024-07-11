@@ -157,7 +157,7 @@ export default {
         customer: {
           first_name: '"' + this.trans_data["fname"] + '"',
           last_name: '"' + this.trans_data["lname"] + '"',
-          email: '"' + this.trans_data["email"] + '"',
+          email: this.trans_data["email"],
           phone: '"' + this.trans_data["phone_no"] + '"',
         },
         due_date: "12/30/2016",
@@ -166,6 +166,7 @@ export default {
           {
             item: "SMS Units Payment",
             unit_cost: this.trans_data["amount"],
+            revenue_head_code: this.trans_data['revenue_code']
           },
         ],
         callback: function (response) {

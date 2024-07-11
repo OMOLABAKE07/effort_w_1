@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\App\Messaging;
 
 use App\Http\Controllers\Controller;
+use App\PaymentRevenueHead;
 use App\Tenant\Guardian;
 use App\Tenant\School;
 use App\Tenant\smsMessage;
@@ -349,6 +350,8 @@ class SmsController extends Controller
 
         $school_name = $school[0]->sch_name;
 
+        $sms_revenue_code = PaymentRevenueHead::where('id', 4)->first();
+
         $data = [
             'fname' => $school_name,
             'lname' => $subsch->sub_sch_name,
@@ -356,7 +359,8 @@ class SmsController extends Controller
             'phone_no' => $subsch->sub_sch_phone,
             'trans_id' => $new_transaction->trans_id,
             'amount' => $amount,
-            'units' => $units
+            'units' => $units,
+            'revenue_code' => $sms_revenue_code->code
         ];
         activity()->log('New payment transaction created');
         return  $data;
