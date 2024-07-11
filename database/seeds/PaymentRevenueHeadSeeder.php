@@ -1,4 +1,5 @@
 <?php
+namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
@@ -34,6 +35,14 @@ class PaymentRevenueHeadSeeder extends Seeder
                 'name' => 'BECE Result',
                 'status' => 'active',
                 'code' => 'REV_184745082686',
+                'created_at' => now(),
+                'updated_at' => now()
+            ),
+            array(
+                'id' => 4,
+                'name' => 'SMS Unit',
+                'status' => 'active',
+                'code' => 'REV668fabca6b547',
                 'created_at' => now(),
                 'updated_at' => now()
             ),
