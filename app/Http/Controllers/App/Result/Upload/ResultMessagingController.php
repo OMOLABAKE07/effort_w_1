@@ -35,12 +35,12 @@ class ResultMessagingController extends Controller
     }
     public function result_message_index()
     {
-        return Inertia::render('App/Result/Uploads/ResultMessage/Index');
+        return Inertia::render('App/ResultMessage/Index');
     }
-    public function result_message()
-    {
-        return Inertia::render('App/Result/Uploads/ResultMessage/MailResult');
-    }
+    // public function result_message()
+    // {
+    //     return Inertia::render('App/Result/Uploads/ResultMessage/MailResult');
+    // }
 
 
     //  function to get programme
