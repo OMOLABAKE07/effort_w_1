@@ -361,6 +361,7 @@ Route::middleware([
 
                 Route::group(['prefix' => '/teacher_lesson_note'], function () {
                     Route::get('/', [LessonNoteController::class, 'teacher_index'])->name('lesson_note.index');
+                    Route::get('/assessment', [LessonNoteController::class, 'assessment'])->name('lesson_note.assessment');
                 });
             });
 

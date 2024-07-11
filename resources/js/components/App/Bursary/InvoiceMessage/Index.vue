@@ -43,7 +43,7 @@
             </div>
           </div>
         </div> -->
-        <div class="col-md-12" v-if="currentTab === 'tab2'">
+        <div class="col-md-12" v-if="currentTab === 'tab1'">
           <div class="main-card mb-4 card">
             <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
             <div class="card-header">
@@ -73,7 +73,7 @@
           </div>
         </div>
 
-        <div class="col-md-12" v-if="currentTab === 'tab3'">
+        <div class="col-md-12" v-if="currentTab === 'tab2'">
           <div class="main-card mb-4 card">
             <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
             <div class="card-header">
@@ -132,13 +132,13 @@ const TABS = [
   //   disabled: false,
   // },
   {
-    title: '<i class="badge badge-pill badge-primary mr-1">2</i>Invoice by SMS ',
-    value: "tab2",
+    title: '<i class="badge badge-pill badge-primary mr-1">1</i>Invoice by SMS ',
+    value: "tab1",
     disabled: false,
   },
   {
-    title: '<i class="badge badge-pill badge-primary mr-1">3</i>Invoice by Mail',
-    value: "tab3",
+    title: '<i class="badge badge-pill badge-primary mr-1">2</i>Invoice by Mail',
+    value: "tab2",
     disabled: false,
   },
 ];
@@ -196,10 +196,10 @@ export default {
       // if (tab == "1") {
       //   this.currentTab = newTab;
       // }
-      if (tab == "2") {
+      if (tab == "1") {
         this.currentTab = newTab;
       }
-      if (tab == "3") {
+      if (tab == "2") {
         this.currentTab = newTab;
       }
     },
