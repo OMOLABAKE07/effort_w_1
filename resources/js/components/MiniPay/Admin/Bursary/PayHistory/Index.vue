@@ -1,6 +1,6 @@
 <template>
   <transition name="fade" mode="out-in">
-  <div  v-if="userHasPermission('bursary.payhistory.view')">
+  <div  v-if="userHasPermission('bursary.payhistory.view.new')">
     
       <page-title :heading="heading" :subheading="subheading" :icon="icon"></page-title>
       <nav aria-label="breadcrumb">

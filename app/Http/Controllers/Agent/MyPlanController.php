@@ -66,9 +66,9 @@ class MyPlanController extends Controller
     public function seed_agent_plans()
     {
 
-        // $agents = Agent::without('tenants')->where('status','active')->get();
-        $agents = Agent::without('tenants')->where(['org_title' => 'Wema Bank', 'status' => 'active'])->get();
-        $plans = Plan::all();
+        $agents = Agent::without('tenants')->where('status','active')->get();
+        // $agents = Agent::without('tenants')->where(['org_title' => 'Wema Bank', 'status' => 'active'])->get();
+        $plans = Plan::where('status', 'active')->get();
 
         foreach ($agents as $agent) {
             foreach ($plans as $plan) {
@@ -83,6 +83,8 @@ class MyPlanController extends Controller
                 $my_plan->save();
             }
         }
+        
+        dd("Process completed");
     }
 
     public function manage_status(Request $request)
