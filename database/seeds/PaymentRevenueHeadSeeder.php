@@ -42,7 +42,7 @@ class PaymentRevenueHeadSeeder extends Seeder
                 'id' => 4,
                 'name' => 'SMS Unit',
                 'status' => 'active',
-                'code' => 'REV668fabca6b547',
+                'code' => 'REV668ec376321e0',
                 'created_at' => now(),
                 'updated_at' => now()
             ),
