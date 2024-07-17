@@ -470,9 +470,6 @@ class ApplicationController extends Controller
      */
     public function process_parent(Request $request, $id)
     {
-
-        // dd(222);
-
         //get application batch details
         $batch_details = $this->application_batch_details($id);
         $applicants = [];
