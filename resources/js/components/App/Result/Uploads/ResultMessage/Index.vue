@@ -33,7 +33,7 @@
             @onClick="handleClick"
           />
         </div>
-        <div class="col-md-12" v-if="currentTab === 'tab1'">
+        <!-- <div class="col-md-12" v-if="currentTab === 'tab1'">
           <div class="main-card mb-4 card">
             <VueElementLoading
               :active="loading"
@@ -63,10 +63,10 @@
                 >
                   <i class="fa fa-money mr-2"></i>Buy More Units
                 </button>
-                <!-- <button class="btn btn-alternate btn-lg">
+                <button class="btn btn-alternate btn-lg">
                   <span class="badge badge-light mr-2">{{ unitBought }}</span>
                   Remaining Unit
-                </button> -->
+                </button>
               </div>
             </div>
             <div class="card-body">
@@ -80,8 +80,8 @@
               </div>
             </div>
           </div>
-        </div>
-        <div class="col-md-12" v-if="currentTab === 'tab2'">
+        </div> -->
+        <div class="col-md-12" v-if="currentTab === 'tab1'">
           <div class="main-card mb-4 card">
             <VueElementLoading
               :active="loading"
@@ -128,7 +128,7 @@
           </div>
         </div>
 
-        <div class="col-md-12" v-if="currentTab === 'tab3'">
+        <div class="col-md-12" v-if="currentTab === 'tab2'">
           <div class="main-card mb-4 card">
             <VueElementLoading
               :active="loading"
@@ -176,7 +176,7 @@ import Spinner from "vue-spinkit";
 import toastr from "toastr";
 import ResultBySms from "./SmsResult.vue";
 import ResultByMail from "./MailResult.vue";
-import ResultByWhatApp from "./WhatsappMessage.vue";
+// import ResultByWhatApp from "./WhatsappMessage.vue";
 
 import Trend from "vuetrend";
 import Tabs from "vue-tabs-with-active-line";
@@ -194,18 +194,18 @@ import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 library.add(faTrashAlt, faCheck, faAngleDown, faAngleUp, faTh, faCalendarAlt);
 const TABS = [
   {
-    title: '<i class="badge badge-pill badge-primary">1</i> WHATSAPP  ',
+    // title: '<i class="badge badge-pill badge-primary">1</i> WHATSAPP  ',
+    // value: "tab1",
+    // disabled: false,
+  },
+  {
+    title: '<i class="badge badge-pill badge-primary">1</i> SMS ',
     value: "tab1",
     disabled: false,
   },
   {
-    title: '<i class="badge badge-pill badge-primary">2</i> SMS ',
+    title: '<i class="badge badge-pill badge-primary">2</i> MAIL',
     value: "tab2",
-    disabled: false,
-  },
-  {
-    title: '<i class="badge badge-pill badge-primary">3</i> MAIL',
-    value: "tab3",
     disabled: false,
   },
 ];
@@ -223,7 +223,7 @@ export default {
     Tabs,
     ResultBySms,
     ResultByMail,
-    ResultByWhatApp,
+    // ResultByWhatApp,
   },
   layout: (h, page) => h(Main, [page]),
   data() {
@@ -239,7 +239,7 @@ export default {
       value: Boolean,
       setup: String,
       unitBought: 0,
-      whatsappunitBought: 0,
+      // whatsappunitBought: 0,
     };
   },
 
@@ -259,22 +259,22 @@ export default {
           this.loading = false;
         });
     },
-    getWhatsappSubscription() {
-      this.loading = true;
-      axios
-        .get(this.$route("messaging.sms.subscription"))
-        .then((res) => {
-          // this.subscription = res.data;
-          this.whatsappunitBought =
-            res.data.length > 0 ? res.data[0].sms_units : 0;
-        })
-        .catch((err) => {
-          swal("Error", "Unable to fetch SMS Subscription ", "error");
-        })
-        .finally(() => {
-          this.loading = false;
-        });
-    },
+    // getWhatsappSubscription() {
+    //   this.loading = true;
+    //   axios
+    //     .get(this.$route("messaging.sms.subscription"))
+    //     .then((res) => {
+    //       // this.subscription = res.data;
+    //       this.whatsappunitBought =
+    //         res.data.length > 0 ? res.data[0].sms_units : 0;
+    //     })
+    //     .catch((err) => {
+    //       swal("Error", "Unable to fetch SMS Subscription ", "error");
+    //     })
+    //     .finally(() => {
+    //       this.loading = false;
+    //     });
+    // },
     handleClick(newTab) {
       var tab = newTab.replace("tab", "");
       if (tab == "1") {
@@ -283,9 +283,9 @@ export default {
       if (tab == "2") {
         this.currentTab = newTab;
       }
-      if (tab == "3") {
-        this.currentTab = newTab;
-      }
+      // if (tab == "3") {
+      //   this.currentTab = newTab;
+      // }
     },
   },
 
