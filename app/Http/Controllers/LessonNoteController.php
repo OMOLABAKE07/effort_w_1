@@ -120,5 +120,22 @@ class LessonNoteController extends Controller
         );
         // }
     }
-    
+    // function to render assessment
+    public function assessment(Request $request)
+    {
+        $week_id = $request->get('weekId');
+        $sess_term_id = $request->get('sessTermId');
+        $class_prog_id= $request->get('class_prog_id');
+        $subject_id = $request->get('subjectId');
+        $topic_ref_id = $request->get('topic_reference_id');
+        // dd( $topic_ref_id);
+        return Inertia::render('App/StudentLessonNote/Teacher/ShowQuizReport', [
+            "weekId" =>  $week_id,
+            "subjectId" => $subject_id,
+            "class_prog_id" =>  $class_prog_id,
+            "sessTermId" => $sess_term_id,
+            "topic_reference_id" => $topic_ref_id
+        ]);
+    }
+
 }

@@ -7,6 +7,7 @@ use App\Http\Controllers\App\SchemeOfWorkController;
 use App\Http\Controllers\App\SessionTermController;
 use App\Http\Controllers\LessonNoteController;
 use App\Http\Controllers\StudentLessonNoteController;
+use App\Http\Controllers\TeacherLessonNoteController;
 use Carbon\Carbon;
 use App\Tenant\User;
 use Illuminate\Support\Facades\Auth;
@@ -344,23 +345,34 @@ Route::middleware([
 
                 Route::group(['prefix' => '/student_lesson_note'], function () {
                     Route::get('/', [LessonNoteController::class, 'Index'])->name('lesson_note.index');
-                    Route::get('/subject_assessment/{subject_id}/{class_prog_id}', [LessonNoteController::class, 'subjectAssessment'])->name('subject_assessment');
+                    Route::get('/subject_assessment/{subject_id}', [LessonNoteController::class, 'subjectAssessment'])->name('subject_assessment');
+                    Route::post('/api/subject_assessment', [LessonNoteController::class, 'api_subject_assessment'])->name('api_subject_assessment');
                     Route::get('/subject_assessment/lesson/{subject_id}', [LessonNoteController::class, 'getSubjectLesson'])->name('digital_class.subject_assessment');
                     Route::get('/lesson_note_content/{scheme_of_work_id}', [LessonNoteController::class, 'Lesson_note_content'])->name('lesson_note_content');
-                    Route::get('/student_assessment/{scheme_of_work_id}', [LessonNoteController::class, 'student_assessment'])->name('student_assessment');
-                    Route::get('/end_exam', [LessonNoteController::class, 'end_exam'])->name('end_exam');
-
-
-                    Route::get('/student_lesson_note/lesson_note', [LessonNoteController::class, 'LessonNote'])->name('student_lesson_note.lesson_note');
-                    Route::get('/student_lesson_note/weeks', [LessonNoteController::class, 'fetchWeek'])->name('student_lesson_note.weeks');
+                    Route::get('/student_lesson_note/{next_lesson_scheme_of_work_id}', [LessonNoteController::class, 'student_assessment'])->name('student_assessment');
+                    Route::get('/student_assessment/{scheme_of_work_id}/{week_id}', [LessonNoteController::class, 'student_assessment'])->name('student_assessment');
+                    // Route::get('/end_exam', [LessonNoteController::class, 'end_exam'])->name('end_exam');
+                    // Route::get('/student_lesson_note/lesson_note', [LessonNoteController::class, 'LessonNote'])->name('student_lesson_note.lesson_note');
+                    // Route::get('/student_lesson_note/weeks', [LessonNoteController::class, 'fetchWeek'])->name('student_lesson_note.weeks');
+                    Route::get('/attempt/{id}', [LessonNoteController::class, 'attemptQuiz'])->name('student_lesson_note.attempt');
 
                     Route::group(['prefix' => '/api'], function () {
                         Route::post('/fetchSubjectTopic', [StudentLessonNoteController::class, 'fetchSubjectTopic'])->name('student_lesson_note.fetchSubjectTopic');
+                        Route::post('/save_reading_mode', [StudentLessonNoteController::class, 'save_reading_mode'])->name('student_lesson_note.save_reading_mode');
+                        Route::post('/save_answer', [StudentLessonNoteController::class, 'save_answer'])->name('student_lesson_note.save_answer');
+                        Route::post('/save_time', [StudentLessonNoteController::class, 'save_time'])->name('student_lesson_note.save_time');
                     });
                 });
 
                 Route::group(['prefix' => '/teacher_lesson_note'], function () {
-                    Route::get('/', [LessonNoteController::class, 'teacher_index'])->name('lesson_note.index');
+                    Route::get('/', [TeacherLessonNoteController::class, 'teacher_index'])->name('lesson_note.index');
+                    Route::match(['get', 'post'], '/term/', [TeacherLessonNoteController::class, 'getTerm'])->name('app.terms.teachers');
+                    Route::match(['get', 'post'], '/program/{id}', [TeacherLessonNoteController::class, 'getProgram'])->name('academics.subschool.programs.teachers');
+                    Route::get('/program/classes/{id}', [TeacherLessonNoteController::class, 'getClassesWithProg'])->name('academics.subschool.program.classes.teachers');
+                    Route::post('/prog/class', [TeacherLessonNoteController::class, 'getApiProgWithClasses'])->name('api.digital_lesson_note.for.teacher');
+                    Route::get('/get_topic', [TeacherLessonNoteController::class, 'getTopic'])->name('api.digital_lesson_note.get_topic');
+                    Route::get('/view_content/{scheme_of_work}', [TeacherLessonNoteController::class, 'viewContent'])->name('api.digital_lesson_note.view_content');
+                    Route::get('/assessment', [LessonNoteController::class, 'assessment'])->name('lesson_note.assessment');
                 });
             });
 
@@ -518,16 +530,16 @@ Route::middleware([
                 Route::get('/setup', 'App\BursaryController@showSetup')->name('bursary.setup')->middleware(['can:bursary.setup', 'setup.stage', 'is_school_subscribed']);
                 Route::get('/setup/config', 'App\BursaryController@config')->name('bursary.setup.config')->middleware(['can:bursary.setup', 'setup.stage']);
                 Route::get('/payment/history/{id?}', 'App\BursaryController@payment_history')->name('bursary.payment.history')->middleware('is_school_subscribed');
-                // ->middleware(['can:bursary.payhistory.view.new', 'setup.stage'])
-                Route::get('/overview', 'App\BursaryController@payment_overview')->name('bursary.payment.overview')->middleware(['can:bursary.report.view.new', 'setup.stage', 'is_school_subscribed']);
+                // ->middleware(['can:bursary.payhistory.view', 'setup.stage'])
+                Route::get('/overview', 'App\BursaryController@payment_overview')->name('bursary.payment.overview')->middleware(['can:bursary.report.view', 'setup.stage', 'is_school_subscribed']);
                 Route::get('/class_ledger', 'App\BursaryController@class_ledger')->name('bursary.class_ledger');
                 Route::post('/class_ledger/pay_online', 'App\BursaryController@bursarPayforStudentOnline')->name('bursary.class_ledger.pay_online');
                 Route::get('/payment/list', 'App\BursaryController@payment_list')->name('bursary.payment.list')->middleware(['can:bursary.paylist.view', 'setup.stage']);
                 Route::get('/debtor/list', 'App\BursaryController@debtor_list')->name('bursary.debtor.list')->middleware(['can:bursary.debtorlist.view', 'setup.stage']);
-                Route::get('/payment/schedule/{sessTerm?}/{payCatId?}', 'App\BursaryController@pay_schedule')->name('bursary.payment.schedule')->middleware(['can:bursary.payschedule.view.new', 'setup.stage', 'is_school_subscribed']);
-                Route::get('/payment/cash/{studentId?}', 'App\BursaryController@pay_cash')->name('bursary.payment.cash')->middleware(['can:bursary.paycash.admin.new.new', 'setup.stage', 'is_school_subscribed']);
-                Route::get('/print/receipt', 'App\BursaryController@printReceipt')->name('bursary.print.receipt')->middleware(['can:bursary.payhistory.view.new', 'setup.stage']);
-                Route::get('/print/bulk/receipt', 'App\BursaryController@printBulkReceipt')->name('bursary.print.bulk.receipt')->middleware(['can:bursary.payhistory.view.new', 'setup.stage']);
+                Route::get('/payment/schedule/{sessTerm?}/{payCatId?}', 'App\BursaryController@pay_schedule')->name('bursary.payment.schedule')->middleware(['can:bursary.payschedule.view', 'setup.stage', 'is_school_subscribed']);
+                Route::get('/payment/cash/{studentId?}', 'App\BursaryController@pay_cash')->name('bursary.payment.cash')->middleware(['can:bursary.paycash.admin.new', 'setup.stage', 'is_school_subscribed']);
+                Route::get('/print/receipt', 'App\BursaryController@printReceipt')->name('bursary.print.receipt')->middleware(['can:bursary.payhistory.view', 'setup.stage']);
+                Route::get('/print/bulk/receipt', 'App\BursaryController@printBulkReceipt')->name('bursary.print.bulk.receipt')->middleware(['can:bursary.payhistory.view', 'setup.stage']);
                 Route::get('/registration/payCategory', 'App\BursaryController@bursary_pay_category')->name('bursary.registration.payCategory');
                 Route::post('/registration/students', 'App\Bursary\PayCategoryController@show_students')->name('bursary.registration.students');
                 Route::post('/registration/classes', 'App\Bursary\PayCategoryController@get_classes')->name('bursary.registration.classes');
@@ -1099,9 +1111,9 @@ Route::middleware([
                 ///////////payment schedule
                 Route::get('/get/all-ses-term', 'App\Bursary\PaySchedule@getAllSesTerm')->name('bursary.get.all-ses-term');
                 Route::get('/get/all-pay-category', 'App\Bursary\PaySchedule@getAllPayCategory')->name('bursary.get.all-pay-category');
-                Route::post('/get/pay-schedules', 'App\Bursary\PaySchedule@getAllPaySchedules')->name('bursary.get.pay-schedules')->middleware(['can:bursary.payschedule.view.new']);
-                Route::get('/get/attach-schedule-data', 'App\Bursary\PaySchedule@getAttachScheduleData')->name('bursary.get.attach-schedule-data')->middleware(['can:bursary.payschedule.view.new']);
-                Route::post('/attach/amount', 'App\Bursary\PaySchedule@attachAmount')->name('bursary.attach.amount')->middleware(['can:bursary.payschedule.edit.new']);
+                Route::post('/get/pay-schedules', 'App\Bursary\PaySchedule@getAllPaySchedules')->name('bursary.get.pay-schedules')->middleware(['can:bursary.payschedule.view']);
+                Route::get('/get/attach-schedule-data', 'App\Bursary\PaySchedule@getAttachScheduleData')->name('bursary.get.attach-schedule-data')->middleware(['can:bursary.payschedule.view']);
+                Route::post('/attach/amount', 'App\Bursary\PaySchedule@attachAmount')->name('bursary.attach.amount')->middleware(['can:bursary.payschedule.edit']);
                 Route::get('/get/inst-setting', 'App\Bursary\PaySchedule@getBursaryInstSetting')->name('bursary.get.inst-setting');
                 Route::get('/get/feecollect-setting', 'App\Bursary\PaySchedule@getBursaryFeeCollectSetting')->name('bursary.get.feecollect-setting');
                 Route::get('/payschedule/delete', 'App\Bursary\PaySchedule@deleteSchedule')->name('bursary.payschedule.delete');
@@ -1111,14 +1123,14 @@ Route::middleware([
                 Route::get('/payment/name/get', 'App\Bursary\PayHistoryController@getPayName')->name('bursary.get.payname');
                 Route::get('/check/status', 'App\Bursary\PayHistoryController@updateStatus')->name('bursary.check.status');
                 Route::post('/search-student', 'App\Bursary\PayHistoryController@searchStudent')->name('bursary.filter');
-                Route::post('/transaction/edit', 'App\Bursary\PayHistoryController@editTransaction')->name('bursary.edit.paytransaction')->middleware(['can:bursary.payhistory.details.new']);
-                Route::post('/payment/resolve', 'App\Bursary\PayHistoryController@resolveDispute')->name('bursary.payment.resolve')->middleware(['can:bursary.payhistory.status.new']);
-                Route::get('/transaction/delete', 'App\Bursary\PayHistoryController@deleteTransaction')->name('bursary.payment.delete')->middleware(['can:bursary.payhistory.status.new']);
+                Route::post('/transaction/edit', 'App\Bursary\PayHistoryController@editTransaction')->name('bursary.edit.paytransaction')->middleware(['can:bursary.payhistory.details']);
+                Route::post('/payment/resolve', 'App\Bursary\PayHistoryController@resolveDispute')->name('bursary.payment.resolve')->middleware(['can:bursary.payhistory.status']);
+                Route::get('/transaction/delete', 'App\Bursary\PayHistoryController@deleteTransaction')->name('bursary.payment.delete')->middleware(['can:bursary.payhistory.status']);
 
                 //////Payment Info
                 Route::post('/get/student-schedule', 'App\Bursary\PayInfo@getStudentSchedule')->name('bursary.get.student-schedule');
-                Route::post('/register/cashpay', 'App\Bursary\PayInfo@registerCashpay')->name('bursary.register.cashpay')->middleware(['can:bursary.paycash.admin.new']);
-                Route::post('/register/cashpay-gross', 'App\Bursary\PayInfo@registerCashpayBulk')->name('bursary.register.cashpay-gross')->middleware(['can:bursary.paycash.admin.new']);
+                Route::post('/register/cashpay', 'App\Bursary\PayInfo@registerCashpay')->name('bursary.register.cashpay')->middleware(['can:bursary.paycash.admin']);
+                Route::post('/register/cashpay-gross', 'App\Bursary\PayInfo@registerCashpayBulk')->name('bursary.register.cashpay-gross')->middleware(['can:bursary.paycash.admin']);
                 Route::post('/pending/payment', 'App\Bursary\PayInfo@pendingPayment')->name('bursary.pending.payment');
                 Route::post('/remove-invoice', 'App\Bursary\PayInfo@removeInvoice')->name('bursary.remove-invoice');
                 Route::post('/optional-invoice-payment', 'App\Bursary\PayInfo@BursaryInvoicePaymentForOptional')->name('bursary.optional-invoice-payment');
@@ -1136,18 +1148,18 @@ Route::middleware([
 
                 //Bursary Report
                 Route::post('/get/debtor-list', 'App\Bursary\BursaryReportController@debtorList')->name('bursary.get.debtor-list')->middleware(['can:bursary.debtorlist.view']);
-                Route::get('/get/paymentnamereport', 'App\Bursary\BursaryReportController@getReportPayName')->name('bursary.get.payname.report')->middleware(['can:bursary.report.view.new']);
-                Route::get('/summary/fees/all', 'App\Bursary\BursaryReportController@summaryOFAllFees')->name('bursary.summary.fees.all')->middleware(['can:bursary.report.view.new']);
-                Route::get('/summary/fee/{id}', 'App\Bursary\BursaryReportController@summaryOFFee')->name('bursary.summary.fee')->middleware(['can:bursary.report.view.new']);
-                Route::post('/report/filter-details', 'App\Bursary\BursaryReportController@filterDetails')->name('bursary.report.filter-details')->middleware(['can:bursary.report.view.new']);
-                Route::post('/report/table', 'App\Bursary\BursaryReportController@getDivisionTableRecord')->name('bursary.report.table')->middleware(['can:bursary.report.view.new']);
-                Route::get('/overview/term/{id}', 'App\Bursary\BursaryReportController@getTermOveriew')->name('bursary.overview.term')->middleware(['can:bursary.report.view.new']);
-                Route::get('/overview/year/{id}', 'App\Bursary\BursaryReportController@getYearOveriew')->name('bursary.overview.year')->middleware(['can:bursary.report.view.new']);
-                Route::get('/overview/all_report/{id}/{payname}', 'App\Bursary\BursaryReportController@getAllOverview')->name('bursary.overview.all')->middleware(['can:bursary.report.view.new']);
-                Route::get('/dashboard/overview/year/{id}', 'App\Bursary\BursaryReportController@getYearDashboardOveriew')->name('bursary.dashboard.overview.year')->middleware(['can:bursary.report.view.new']);
-                Route::post('/class/overview', 'App\Bursary\BursaryReportController@classOverview')->name('bursary.class.overview')->middleware(['can:bursary.report.view.new']);
-                Route::get('student/registrationCategory', 'App\Bursary\BursaryReportController@studentRegistrationCategory')->name('bursary.summary.registrationCategory')->middleware(['can:bursary.report.view.new']);
-                Route::get('student/settlements', 'App\Bursary\BursaryReportController@settlements')->name('bursary.summary.settlements')->middleware(['can:bursary.report.view.new']);
+                Route::get('/get/paymentnamereport', 'App\Bursary\BursaryReportController@getReportPayName')->name('bursary.get.payname.report')->middleware(['can:bursary.report.view']);
+                Route::get('/summary/fees/all', 'App\Bursary\BursaryReportController@summaryOFAllFees')->name('bursary.summary.fees.all')->middleware(['can:bursary.report.view']);
+                Route::get('/summary/fee/{id}', 'App\Bursary\BursaryReportController@summaryOFFee')->name('bursary.summary.fee')->middleware(['can:bursary.report.view']);
+                Route::post('/report/filter-details', 'App\Bursary\BursaryReportController@filterDetails')->name('bursary.report.filter-details')->middleware(['can:bursary.report.view']);
+                Route::post('/report/table', 'App\Bursary\BursaryReportController@getDivisionTableRecord')->name('bursary.report.table')->middleware(['can:bursary.report.view']);
+                Route::get('/overview/term/{id}', 'App\Bursary\BursaryReportController@getTermOveriew')->name('bursary.overview.term')->middleware(['can:bursary.report.view']);
+                Route::get('/overview/year/{id}', 'App\Bursary\BursaryReportController@getYearOveriew')->name('bursary.overview.year')->middleware(['can:bursary.report.view']);
+                Route::get('/overview/all_report/{id}/{payname}', 'App\Bursary\BursaryReportController@getAllOverview')->name('bursary.overview.all')->middleware(['can:bursary.report.view']);
+                Route::get('/dashboard/overview/year/{id}', 'App\Bursary\BursaryReportController@getYearDashboardOveriew')->name('bursary.dashboard.overview.year')->middleware(['can:bursary.report.view']);
+                Route::post('/class/overview', 'App\Bursary\BursaryReportController@classOverview')->name('bursary.class.overview')->middleware(['can:bursary.report.view']);
+                Route::get('student/registrationCategory', 'App\Bursary\BursaryReportController@studentRegistrationCategory')->name('bursary.summary.registrationCategory')->middleware(['can:bursary.report.view']);
+                Route::get('student/settlements', 'App\Bursary\BursaryReportController@settlements')->name('bursary.summary.settlements')->middleware(['can:bursary.report.view']);
 
                 ///get all students
                 Route::post('/students', 'App\Bursary\Setup\BusarySettingsController@showStudents')->name('bursary.students');
@@ -1211,7 +1223,7 @@ Route::middleware([
                 Route::post('/save-changed-schedule', 'App\Bursary\BursaryReportController@saveChangedSchedule')->name('bursary.save.changed.schedule');
 
                 //wallet route
-                Route::get('/wallet', 'App\Bursary\WalletController@index')->name('bursary.student.wallet');
+                Route::get('/wallet/{studentId?}', 'App\Bursary\WalletController@index')->name('bursary.student.wallet');
                 Route::get('/school/wallet', 'App\Bursary\WalletController@school_index')->name('bursary.school.wallet');
                 Route::post('/myward/login_as/{id}', 'App\Bursary\WalletController@loginAs')->name('bursary.wallet.login-as');
 
@@ -1225,6 +1237,7 @@ Route::middleware([
                     Route::group(['prefix' => '/revenue'], function () {
 
                         Route::post('/revenue-amount-details', 'App\Bursary\BursaryInvoiceController@bursaryTransDetails')->name('bursary.revenue.revenue.revenue-amount-details');
+                        Route::post('/fetch_settlement_excel', 'App\Bursary\BursaryInvoiceController@fetch_settlement_excel')->name('fetch.settlement.excel');
                         Route::post('/revenue-amount', 'App\Bursary\BursaryInvoiceController@revenue_amount')->name('bursary.revenue.revenue-amount');
                         Route::get('/revenue_summary', 'App\Bursary\BursaryInvoiceController@revenue_summary')->name('bursary.generate.revenue_summary');
                         Route::post('/chart_data', 'App\Bursary\BursaryInvoiceController@RevenueChartData')->name('bursary.generate.renevue.chart_data');
@@ -1235,6 +1248,7 @@ Route::middleware([
                         Route::get('/view', 'App\Bursary\BursaryInvoiceController@view_pay_schedule')->name('bursary.view_pay_schedule');
                         Route::post('/fetch', 'App\Bursary\BursaryInvoiceController@fetch_schedule')->name('bursary.fetch_schedule');
                         Route::post('/set_schedule', 'App\Bursary\BursaryInvoiceController@get_users')->name('bursary.set_schedule');
+                        Route::get('/invoice', 'App\Bursary\BursaryInvoiceController@school_invoice')->name('bursary.invoice');
                         // Route::get('/fetch_invoice/{user_id}/{sessTermId}', 'App\Bursary\BursaryInvoiceController@fetch_invoice')->name('bursary.invoice');
                         // Route::get('/invoice', 'App\Bursary\BursaryInvoiceController@school_invoice')->name('bursary.invoice');
                     });
@@ -1261,7 +1275,7 @@ Route::middleware([
                     Route::post('/settlementReconciliation_fetch', 'App\BursaryController@settlementReconciliationData')->name('bursary.settlement_reconciliation.fetch');
                     Route::get('/settlementReconciliationValues', 'App\BursaryController@settlementReconciliationValues')->name('bursary.settlement_reconciliation.values');
                     Route::post('/settlementReconciliation/chart', 'App\BursaryController@settlementReconciliationChartData')->name('bursary.settlement_reconciliation_transactions_chart.fetch');
-                    Route::post('/get_settlement_reconciliation_data', 'App\BursaryController@get_settlement_reconciliation_data')->name('get_settlement_reconciliation_data');
+                    Route::post('/fetch_settlement_data_from_gateway', 'App\BursaryController@fetch_settlement_data_from_gateway')->name('fetch_settlement_data_from_gateway');
                 });
             });
             //bursary module
