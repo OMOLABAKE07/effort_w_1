@@ -60,6 +60,7 @@ class StudentController extends Controller
                 'u.lga_id',
                 'u.religion',
                 'u.user_id',
+                'u.id as uuid',
                 'students.status',
                 'gu.fname as parent_fname',
                 'gu.lname as parent_lname',
@@ -198,7 +199,7 @@ class StudentController extends Controller
             ]);
 
             DB::commit();
-            
+
             activity()
                 ->performedOn($created_user)
                 ->withProperties([

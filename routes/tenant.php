@@ -1032,7 +1032,7 @@ Route::middleware([
                 Route::post('/class/programs', 'App\StudentRegistrationController@get_class_programs')->name('registration.class.programs');
                 Route::post('/class/save', 'App\StudentRegistrationController@save_class_students')->name('registration.class.save');
                 Route::post('/attach_parent', 'App\StudentRegistrationController@save_parent')->name('registration.attach_parent');
-                Route::post('/remove_parent', 'App\StudentRegistrationController@delete_parent')->name('registrationNaNpxove_parent');
+                Route::post('/remove_parent', 'App\StudentRegistrationController@delete_parent')->name('registration.remove_parent');
                 Route::get('/delete_student', 'App\StudentRegistrationController@delete_student')->name('registration.delete_student');
                 Route::post('/edit_class', 'App\StudentRegistrationController@change_class')->name('registration.edit_class');
                 Route::get('/registerAllCourse', 'App\StudentRegistrationController@registerAllCourse')->name('registration.registerAllCourse');
