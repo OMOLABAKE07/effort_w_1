@@ -60,7 +60,6 @@ class StudentController extends Controller
                 'u.lga_id',
                 'u.religion',
                 'u.user_id',
-                'u.id as uuid',
                 'students.status',
                 'gu.fname as parent_fname',
                 'gu.lname as parent_lname',
