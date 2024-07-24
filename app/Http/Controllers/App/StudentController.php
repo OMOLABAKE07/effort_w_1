@@ -199,7 +199,7 @@ class StudentController extends Controller
             ]);
 
             DB::commit();
-            
+
             activity()
                 ->performedOn($created_user)
                 ->withProperties([
