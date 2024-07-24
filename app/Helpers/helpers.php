@@ -1224,7 +1224,7 @@ function parentAnalyticsreport($session_term, $sub_sch_id = null)
         'session_id' => $active_sess_term->session_id,
         'term_id' => $active_sess_term->term_id
     ]);
-    $school_analytic->created_session = $first_session->session_id;
+    $school_analytic->created_session = $first_session;
     $school_analytic->parent_total = $totalCount;
 
     $school_analytic->save();
