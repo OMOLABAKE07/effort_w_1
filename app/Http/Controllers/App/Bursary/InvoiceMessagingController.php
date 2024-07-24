@@ -345,7 +345,7 @@ class InvoiceMessagingController extends Controller
                 'reg_users.fname as fname',
                 'reg_users.lname as lname',
                 'reg_users.mname as mname',
-                'reg_users.user_id as user_id'
+                'reg_users.user_id as user_id',
             );
         $student_reg = $student_reg->get();
 
@@ -406,7 +406,8 @@ class InvoiceMessagingController extends Controller
                 'reg_users.user_id as user_id',
                 'reg_users.id as userid',
                 'term.term_name',
-                's.sesname'
+                's.sesname',
+                'student_registrations.session_term_id as sess_term_id'
             );
         $data =  $student_reg->get();
 
@@ -438,7 +439,7 @@ class InvoiceMessagingController extends Controller
             foreach ($parent_details as $key => $value) {
                 if (!is_null($value['res_email'])) {
                     // dd($value['res_email']);
-                    $value['result_url'] = env('APP_URL') . '/verifyresult/' . tenant('id') . '/' . $value['reg_id'];
+                    $value['result_url'] = env('APP_URL') . '/bursary/invoice/' . tenant('id') . '/' . $value['userid'] . '/' . $value['sess_term_id'];
                     Mail::to($value['res_email'])->send(new sendInvoiceByMail($value, $school_details));
 
                     $email_update_status = InvoiceMessaging::where(['student_reg_id' => $value['reg_id'], 'id' => $value['res_msg_id']])->update(['status' => 'sent']);

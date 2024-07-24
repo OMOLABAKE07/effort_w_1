@@ -610,7 +610,7 @@ export default {
     // search_email(){
     //   this.fetchMailData();
     // },
-    sendResultByEmail() {
+    sendInvoiceByEmail() {
       this.loading = true;
       axios
         .post(

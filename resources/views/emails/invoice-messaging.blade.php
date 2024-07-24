@@ -31,7 +31,7 @@
                 </div>
                 <p class="p-1"> <b>{{$parentEmail['fname']}} {{$parentEmail['lname']}}</b> Result for the <b> {{$parentEmail['term_name']}} {{$parentEmail['sesname']}}</b> Academic Session
                 </p>
-                <p class="p-1 ">Download Result here:</p>
+                <p class="p-1 ">Download Invoice here:</p>
                 <a href="{{$parentEmail['result_url']}}">{{$parentEmail['result_url']}}</a>
                 <div class="p-1 mt-5 mb-4">
                     <p>You can login to the School portal to download your ward's Invoice</p>
