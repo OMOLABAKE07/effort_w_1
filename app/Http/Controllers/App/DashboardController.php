@@ -308,7 +308,7 @@ class DashboardController extends Controller
                                 })
                                 ->select('adm_prospectives.*','u.*','gw.guardian_user_id' , 'adm_prospectives.user_id as pr_userid' ,
                                 'u.id as uuid' ,'bh.status as batch_status','adm_schedule.pay_stage','bpt.status as pay_status',
-                                'bs.amount' ,'pn.name', 'pn.rev_code', 'bs.session_term_id','bs.id as bursary_schedule_id')
+                                'bs.amount' ,'pn.name', 'pn.rev_code', 'bs.session_term_id','bs.id as bursary_schedule_id', 'adm.curriculum_id')
                                 ->where(['adm.sub_school_id' => $subschool_id,
                                         'bh.status' => 'open' , 
                                         'gw.guardian_user_id' =>  $authUserId])
