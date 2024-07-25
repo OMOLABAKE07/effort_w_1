@@ -75,7 +75,8 @@ class ProcessBursaryInvoices implements ShouldQueue
                     // Retrieve or create a new bursary invoice
                     $bursaryInvoice = TenantBursaryInvoice::firstOrNew([
                         'session_term_id' => $this->selectedSessterm,
-                        'bursary_schedule_id' => $category['schedule_id']
+                        'bursary_schedule_id' => $category['schedule_id'],
+                        'user_id' => $student['user_id']
                     ]);
 
                     if ($bursaryInvoice->isDirty()) {
@@ -85,7 +86,6 @@ class ProcessBursaryInvoices implements ShouldQueue
 
                     // Assign other values to the bursary invoice attributes
                     $bursaryInvoice->bursary_schedule_id = $category['schedule_id'];
-                    $bursaryInvoice->user_id = $student['user_id'];
                     $bursaryInvoice->schedule_amount = $category['scheduleAmount'];
                     $bursaryInvoice->paid_amount = $TransAmount;
                     $bursaryInvoice->balance = $category['scheduleAmount'] - $TransAmount;

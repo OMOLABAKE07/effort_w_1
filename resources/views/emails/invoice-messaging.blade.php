@@ -29,7 +29,7 @@
                 <div class="pt-5">
                     <p>Dear Parent</p>
                 </div>
-                <p class="p-1"> <b>{{$parentEmail['fname']}} {{$parentEmail['lname']}}</b> Result for the <b> {{$parentEmail['term_name']}} {{$parentEmail['sesname']}}</b> Academic Session
+                <p class="p-1"> <b>{{$parentEmail['fname']}} {{$parentEmail['lname']}}</b> Invoice for the <b> {{$parentEmail['term_name']}} {{$parentEmail['sesname']}}</b> Academic Session
                 </p>
                 <p class="p-1 ">Download Invoice here:</p>
                 <a href="{{$parentEmail['result_url']}}">{{$parentEmail['result_url']}}</a>
