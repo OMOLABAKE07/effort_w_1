@@ -1,11 +1,7 @@
 <template>
   <transition name="fade" mode="out-in">
     <div>
-      <page-title
-        :heading="heading"
-        :subheading="subheading"
-        :icon="icon"
-      ></page-title>
+      <page-title :heading="heading" :subheading="subheading" :icon="icon"></page-title>
       <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
@@ -22,37 +18,21 @@
 
       <div class="card-hover-shadow-2x mb-3 card">
         <div class="card-header-tab card-header">
-          <div
-            class="card-header-title font-size-lg text-capitalize font-weight-normal"
-          >
-            <i
-              class="header-icon pe-7s-cash icon-gradient bg-primary mr-2"
-            ></i>
+          <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
+            <i class="header-icon pe-7s-cash icon-gradient bg-primary mr-2"></i>
             View Payment Schedule &nbsp;
-            <b-badge href="#" variant="primary" id="sche" pill
-              ><i class="fa fa-question" aria-hidden="true"></i
-            ></b-badge>
-            <b-popover
-              target="sche"
-              :placement="'right'"
-              title="Payment Schedule"
-              triggers="hover focus"
-              :content="'Here allows you to set amount for payment name in each category and also to choose installment plan for each payment name.'"
-            >
+            <b-badge href="#" variant="primary" id="sche" pill><i class="fa fa-question"
+                aria-hidden="true"></i></b-badge>
+            <b-popover target="sche" :placement="'right'" title="Payment Schedule" triggers="hover focus"
+              :content="'Here allows you to set amount for payment name in each category and also to choose installment plan for each payment name.'">
             </b-popover>
           </div>
           <div class="btn-actions-pane-right text-capitalize">
-            <button
-              class="btn btn-alternate mr-3 text-light"
-              @click="generateInvoice(selectedSesTerm, selectedClass)"
-            >
+            <button class="btn btn-alternate mr-3 text-light" @click="generateInvoice(selectedSesTerm, selectedClass)">
               Generate Invoice
             </button>
-            <a
-              class="btn btn-dark mr-3 text-light"
-              :href="`/bursary/generate_invoice/class_invoice/${selectedClass}/${selectedSesTerm}`"
-              target="_blank"
-            >
+            <a class="btn btn-dark mr-3 text-light"
+              :href="`/bursary/generate_invoice/class_invoice/${selectedClass}/${selectedSesTerm}`" target="_blank">
               View Class Invoice
             </a>
           </div>
@@ -60,30 +40,17 @@
 
         <div>
           <!-- pay history -->
-          <div
-            class="main-card mb-3 card shadow"
-            v-if="userHasPermission('bursary.payschedule.view.new')"
-          >
+          <div class="main-card mb-3 card shadow" v-if="userHasPermission('bursary.payschedule.view.new')">
             <div class="row justify-content-around">
-              <div
-                class="col-sm-1 card mt-3 ml-1 widget-content"
-                v-for="st in classes"
-                :key="st.id"
-              >
+              <div class="col-sm-1 card mt-3 ml-1 widget-content" v-for="st in classes" :key="st.id">
                 <div class="widget-content-wrapper">
                   <div class="widget-content-left">
                     <div class="widget-heading">{{ st.class_name }}</div>
                   </div>
                   <div class="widget-content-right">
                     <div class="widget-numbers text-success">
-                      <span
-                        v-if="st && st.invoice_status == 'yes'"
-                        class="fa fa-check"
-                      ></span>
-                      <span
-                        v-if="st && st.invoice_status == 'no'"
-                        class="fa fa-times text-danger"
-                      ></span>
+                      <span v-if="st && st.invoice_status == 'yes'" class="fa fa-check"></span>
+                      <span v-if="st && st.invoice_status == 'no'" class="fa fa-times text-danger"></span>
                     </div>
                   </div>
                 </div>
@@ -91,21 +58,14 @@
             </div>
 
             <div class="card-body mt-3">
-              <VueElementLoading
-                :active="Loading"
-                spinner="line-scale"
-                color="var(--primary)"
-              />
+              <VueElementLoading :active="Loading" spinner="line-scale" color="var(--primary)" />
               <div class="row">
                 <div class="col-12 col-md-5 mb-3">
                   <div class="input-group">
                     <div class="input-group-prepend">
                       <span class="input-group-text">Session Term</span>
                     </div>
-                    <select
-                      class="form-control custom-select"
-                      v-model="selectedSesTerm"
-                    >
+                    <select class="form-control custom-select" v-model="selectedSesTerm">
                       <option v-for="st in sesterm" :value="st.id" :key="st.id">
                         {{ st.session.sesname + " " + st.term.term_name }}
                       </option>
@@ -117,40 +77,26 @@
                     <div class="input-group-prepend">
                       <span class="input-group-text">Class</span>
                     </div>
-                    <select
-                      class="form-control custom-select"
-                      v-model="selectedClass"
-                    >
+                    <select class="form-control custom-select" v-model="selectedClass">
                       <option v-for="cl in classes" :key="cl.id" :value="cl.id">
                         {{ cl.class_name }}
                       </option>
                     </select>
                   </div>
                 </div>
-                <div
-                  v-if="selectedClass && selectedSesTerm"
-                  class="col-12 col-md-2 btn-large mb-3 d-flex justify-content-center"
-                >
-                  <button
-                    class="btn btn-lg btn-primary"
-                    type="button"
-                    @click="
-                      fetchPayCategories(selectedSesTerm, selectedClass),
-                        fetchAnalytics(selectedSesTerm)
-                    "
-                  >
+                <div v-if="selectedClass && selectedSesTerm"
+                  class="col-12 col-md-2 btn-large mb-3 d-flex justify-content-center">
+                  <button class="btn btn-lg btn-primary" type="button" @click="
+        fetchPayCategories(selectedSesTerm, selectedClass),
+        fetchAnalytics(selectedSesTerm)
+        ">
                     <i class="" aria-hidden="true"></i>
                     <span>Fetch</span>
                   </button>
                 </div>
               </div>
               <br />
-              <div
-                role="alert"
-                aria-live="polite"
-                aria-atomic="true"
-                class="alert alert-info"
-              >
+              <div role="alert" aria-live="polite" aria-atomic="true" class="alert alert-info">
                 <div class="col-sm-12">
                   <div class="text-center bg-body-light py-2 mb-2">
                     <h4>
@@ -171,17 +117,11 @@
               </div> -->
               <!-- <VueElementLoading :active="Loading" spinner="line-scale" color="var(--primary)" /> -->
 
-              <table
-                class="table table-lg table-striped table-bordered table-hover table-responsive-sm"
-              >
+              <table class="table table-lg table-striped table-bordered table-hover table-responsive-sm">
                 <thead>
                   <tr>
                     <th rowspan="2" width="1%">#</th>
-                    <th
-                      width="20%"
-                      rowspan="2"
-                      class="text-center align-middle"
-                    >
+                    <th width="20%" rowspan="2" class="text-center align-middle">
                       Payment Name
                     </th>
                     <th colspan="7" class="text-center">Payment Categories</th>
@@ -191,33 +131,26 @@
                       <td :key="categoryName.id" class="slant align-middle">
                         {{ categoryName.name }}
                         <p>
-                          <a
-                            target="_blank"
-                            :href="`/bursary/payment/schedule/${selectedSesTerm}/${categoryName.id}`"
-                            class="btn btn-sm btn-alternate"
-                            style="padding: 0.3rem 0rem; font-size: 0.8rem"
-                          >
+                          <a target="_blank" :href="`/bursary/payment/schedule/${selectedSesTerm}/${categoryName.id}`"
+                            class="btn btn-sm btn-alternate" style="padding: 0.3rem 0rem; font-size: 0.8rem">
                             Update
                           </a>
                         </p>
                       </td>
                     </template>
                   </tr>
-                  <tr
-                    v-for="(paymentName, index) in bursaryPaymentNames"
-                    :key="index"
-                  >
+                  <tr v-for="(paymentName, index) in bursaryPaymentNames" :key="index">
                     <td>{{ index + 1 }}</td>
                     <td>{{ paymentName.name }}</td>
                     <template v-for="paymentNameAmount in paymentName.category">
                       <td class="text-center" :key="paymentNameAmount.id">
                         {{
-                          paymentNameAmount.schedule_amount == "-"
-                            ? "-"
-                            : Number(
-                                paymentNameAmount.schedule_amount
-                              ).toLocaleString()
-                        }}
+        paymentNameAmount.schedule_amount == "-"
+          ? "-"
+          : Number(
+            paymentNameAmount.schedule_amount
+          ).toLocaleString()
+      }}
                       </td>
                     </template>
                   </tr>
@@ -239,13 +172,8 @@
             <i class="fa fa-question" aria-hidden="true"></i>
           </b-badge>
         </template>
-        <b-popover
-          :target="'payname'"
-          :placement="'right'"
-          title="Create School"
-          triggers="hover focus"
-          :content="'Lorem ipsum, dolor sit amet consectetur adipisicing elit. Molestiae, esse. Minima labore doloribus quaerat aspernatur repudiandae quo laudantium veniam aperiam itaque delectus, ipsam excepturi vel saepe earum, voluptates aut error.'"
-        ></b-popover>
+        <b-popover :target="'payname'" :placement="'right'" title="Create School" triggers="hover focus"
+          :content="'Lorem ipsum, dolor sit amet consectetur adipisicing elit. Molestiae, esse. Minima labore doloribus quaerat aspernatur repudiandae quo laudantium veniam aperiam itaque delectus, ipsam excepturi vel saepe earum, voluptates aut error.'"></b-popover>
 
         <AddPayName :my_modal="this.$bvModal" />
       </b-modal>
@@ -354,6 +282,7 @@ export default {
 
     fetchPayCategories(selectedSesTerm, selectedClass) {
       this.Loading = true;
+      this.categoryData = []
 
       axios
         .post("/bursary/generate_invoice/schedule/fetch", {
@@ -453,7 +382,7 @@ export default {
               });
               this.getLesson();
             })
-            .catch((error) => {});
+            .catch((error) => { });
         } else {
           this.$swal("Cancelled", "Operation Cancelled", "info");
         }
