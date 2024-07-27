@@ -235,7 +235,7 @@ export default {
       class_descriptions: "",
       classes: [],
       bursaryPaymentNames: {},
-      bursaryPaymentArray: {},
+      bursaryPaymentArray: [],
       bursaryPaymentCategories: {},
       categoryData: [],
       analytics: [],
@@ -282,7 +282,7 @@ export default {
 
     fetchPayCategories(selectedSesTerm, selectedClass) {
       this.Loading = true;
-      this.categoryData = []
+      this.bursaryPaymentArray = []
 
       axios
         .post("/bursary/generate_invoice/schedule/fetch", {
@@ -293,19 +293,19 @@ export default {
           this.bursaryPaymentNames = res.data.payment_names;
           this.bursaryPaymentArray = res.data.payment_names;
 
-          this.bursaryPaymentArray.forEach((paymentName) => {
-            if (paymentName.pay_option === "COMPULSORY") {
-              paymentName.category.forEach((category) => {
-                this.categoryData.push({
-                  paymentId: paymentName.id,
-                  // paymentName: paymentName.name,
-                  categoryId: category.category_id,
-                  schedule_id: category.schedule_id,
-                  scheduleAmount: category.schedule_amount,
-                });
-              });
-            }
-          });
+        //   this.bursaryPaymentArray.forEach((paymentName) => {
+        //     if (paymentName.pay_option === "COMPULSORY") {
+        //       paymentName.category.forEach((category) => {
+        //         this.categoryData.push({
+        //           paymentId: paymentName.id,
+        //           // paymentName: paymentName.name,
+        //           categoryId: category.category_id,
+        //           schedule_id: category.schedule_id,
+        //           scheduleAmount: category.schedule_amount,
+        //         });
+        //       });
+        //     }
+        //   });
 
           this.bursaryPaymentCategories = res.data.payment_categories;
           this.bursaryPaymentNames.category =
@@ -365,11 +365,27 @@ export default {
         showLoaderOnConfirm: true,
       }).then((result) => {
         if (result.value) {
+            let categoryData = [];
+            
+         this.bursaryPaymentArray.forEach((paymentName) => {
+            if (paymentName.pay_option === "COMPULSORY") {
+              paymentName.category.forEach((category) => {
+                categoryData.push({
+                  paymentId: paymentName.id,
+                  // paymentName: paymentName.name,
+                  categoryId: category.category_id,
+                  schedule_id: category.schedule_id,
+                  scheduleAmount: category.schedule_amount,
+                });
+              });
+            }
+          });
+          
           axios
             .post("/bursary/generate_invoice/generate", {
               selectedSessterm: selectedSesTerm,
               selectedClass: selectedClass,
-              categoryData: this.categoryData,
+              categoryData: categoryData,
             })
             .then((data) => {
               this.$swal({

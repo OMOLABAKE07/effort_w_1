@@ -124,6 +124,7 @@ Route::middleware([
     Route::middleware(['mini_pay', 'tenant.active'])->group(function () {
         Auth::routes(['verify' => true]);
 
+Route::get('/fix_invoice', 'App\MenuController@fixInvoice');
         // Route::get('/reset_admin_password', function () {
         //     $user = User::where('is_admin', 2)->first();
 

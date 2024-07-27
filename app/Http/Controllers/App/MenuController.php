@@ -14,6 +14,10 @@ use App\Tenant\SubSchool;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
+use Illuminate\Support\Facades\DB;
+use App\Tenant\BursaryInvoice;
+use App\Tenant\StudentRegistration;
+
 
 class MenuController extends Controller
 {
@@ -313,5 +317,22 @@ class MenuController extends Controller
         // }
 
         return $menus;
+    }
+    public function fixInvoice()
+    {
+        $invoice = StudentRegistration::where('session_term_id', 2)->get();
+
+        foreach($invoice as $inv) {
+            $student_schedule = DB::table('bursary_schedules as bs')
+                                    ->join('program_class as pc', 'pc.class_id', 'bs.class_id')
+                                    ->join('class_descriptions as cd', 'cd.program_class_id', 'pc.id')
+                                    ->join('student_registrations as sr', 'sr.class_description_id', 'cd.id')
+                                    ->where(['sr.user_id' => $inv->user_id, 'sr.session_term_id' => 2])
+                                    ->pluck('bs.id')->toArray();
+            // dd($student_schedule);
+            $inv_c = BursaryInvoice::where('user_id', $inv->user_id)->whereNotIn('bursary_schedule_id', $student_schedule)->delete();
+        }
+        
+        return 'done';
     }
 }
