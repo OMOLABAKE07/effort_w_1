@@ -140,7 +140,7 @@
                       <div v-if="(userHasPermission('setup.users_management.students.edit')) &&
     (student.parent_lname == null)">
                         <button type="button" tabindex="0" class="dropdown-item"
-                          @click="$bvModal.show('attach-parent'); setCurrentStudent(student)">
+                          @click="setCurrentStudent(student); $bvModal.show('attach-parent')">
                           <i class="pe-7s-note icon-gradient bg-primary mr-2"></i>
                           <span>Attach Parent</span>
                         </button>
@@ -376,6 +376,7 @@ export default {
         .post(uri, { filters: filters })
         .then((res) => {
           this.students = res.data;
+          console.log(this.students, 12345);
           res.data.data.forEach((student) => {
             if (student.mname == null) {
               Object.assign(student, {

@@ -470,7 +470,6 @@ class ApplicationController extends Controller
      */
     public function process_parent(Request $request, $id)
     {
-
         //get application batch details
         $batch_details = $this->application_batch_details($id);
         $applicants = [];
@@ -562,7 +561,7 @@ class ApplicationController extends Controller
             $validatedData = $request->validate([
                 'fname' => 'required',
                 'lname' => 'required',
-                'mname' => 'required',
+                // 'mname' => 'required',
                 'dob' => 'required',
                 'sex' => 'required',
 
@@ -716,6 +715,7 @@ class ApplicationController extends Controller
         $id = $request->get('id');
 
         $prospective = Prospective::where('user_id', $request->input('uuid'))->first();
+        $admission = AdmissionBatch::where('id', $prospective->admission_batch_id)->first();
 
         $check_payment = BursaryPaymentTransaction::join('adm_pay_schedules as aps', 'aps.payment_schedule_id', 'bursary_payment_transactions.bursary_schedule_id')
             ->where([
@@ -725,7 +725,7 @@ class ApplicationController extends Controller
                 'bursary_payment_transactions.user_id' => $prospective->user_id
             ])->first();
 
-        if (is_null($check_payment)) {
+        if ($admission->require_payment == 'yes' && is_null($check_payment)) {
             return response()->json(['status' => 'error', 'message' => 'Application fee not paid'], 404);
         }
 
@@ -742,6 +742,7 @@ class ApplicationController extends Controller
         $id = $request->get('id');
 
         $prospective = Prospective::where('user_id', $request->input('uuid'))->first();
+        $admission = AdmissionBatch::where('id', $prospective->admission_batch_id)->first();
 
         $check_payment = BursaryPaymentTransaction::join('adm_pay_schedules as aps', 'aps.payment_schedule_id', 'bursary_payment_transactions.bursary_schedule_id')
             ->where([
@@ -751,7 +752,7 @@ class ApplicationController extends Controller
                 'bursary_payment_transactions.user_id' => $prospective->user_id
             ])->first();
 
-        if (is_null($check_payment)) {
+        if ($admission->require_payment == 'yes' && is_null($check_payment)) {
             return response()->json(['status' => 'error', 'message' => 'Application fee not paid'], 404);
         }
 
@@ -759,7 +760,7 @@ class ApplicationController extends Controller
 
         activity()->log('Applicant Succesfully Submitted Form');
 
-        return Redirect::route('app.admission.my_application');
+        return Redirect::route('app.admission.my_application', $id);
     }
 
     /**

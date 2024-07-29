@@ -360,7 +360,7 @@
                     </table>
                     <button v-if="checkedData != null && checkedData.length > 0" type="button"
                       class="mr-2 btn btn-alternate float-right mt-2" @click="ResendSms">
-                      Resendasdfgjklk Result
+                      Resend Result
                     </button>
                   </div>
                 </div>
@@ -374,7 +374,7 @@
               <div class="row" v-else>
                 <div class="col-md-12">
                   <div class="alert alert-warning text-center p-3 my-5">
-                    <h4>No Student For the class Select</h4>
+                    <h4>No Student For the class Selected</h4>
                   </div>
                 </div>
               </div>
