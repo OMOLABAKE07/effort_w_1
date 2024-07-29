@@ -293,20 +293,6 @@ export default {
           this.bursaryPaymentNames = res.data.payment_names;
           this.bursaryPaymentArray = res.data.payment_names;
 
-        //   this.bursaryPaymentArray.forEach((paymentName) => {
-        //     if (paymentName.pay_option === "COMPULSORY") {
-        //       paymentName.category.forEach((category) => {
-        //         this.categoryData.push({
-        //           paymentId: paymentName.id,
-        //           // paymentName: paymentName.name,
-        //           categoryId: category.category_id,
-        //           schedule_id: category.schedule_id,
-        //           scheduleAmount: category.schedule_amount,
-        //         });
-        //       });
-        //     }
-        //   });
-
           this.bursaryPaymentCategories = res.data.payment_categories;
           this.bursaryPaymentNames.category =
             res.data.payment_names.category.schedule_amount;
@@ -318,38 +304,6 @@ export default {
         })
         .finally(() => (this.Loading = false));
     },
-
-    // generateInvoice(selectedSesTerm, selectedClass) {
-    //   this.$swal({
-    //     icon: "warning",
-    //     title: "Generate Invoice",
-    //     text: "Are you sure you want to perform this operation?",
-    //     type: "warning",
-    //     showCancelButton: true,
-    //     confirmButtonText: "Yes Continue!",
-    //     cancelButtonText: "No, Exit!",
-    //     cancelButtonColor: "#d92550",
-    //     showCloseButton: true,
-    //     showLoaderOnConfirm: true,
-    //   }).then((result) => {
-    //     if (result.value) {
-    //       axios
-    //         .post("/bursary/generate_invoice/generate", {
-    //           selectedSessterm: selectedSesTerm,
-    //           selectedClass: selectedClass,
-    //           categoryData: this.categoryData,
-    //         })
-
-    //         .then((data) => {
-    //           toastr["success"](this.getMessage("SuccessMessage"), "Success");
-    //           this.getLesson();
-    //         })
-    //         .catch((error) => {});
-    //     } else {
-    //       this.$swal("Cancelled", "Operation Cancelled", "info");
-    //     }
-    //   });
-    // },
 
     generateInvoice(selectedSesTerm, selectedClass) {
       this.$swal({
@@ -365,27 +319,10 @@ export default {
         showLoaderOnConfirm: true,
       }).then((result) => {
         if (result.value) {
-            let categoryData = [];
-            
-         this.bursaryPaymentArray.forEach((paymentName) => {
-            if (paymentName.pay_option === "COMPULSORY") {
-              paymentName.category.forEach((category) => {
-                categoryData.push({
-                  paymentId: paymentName.id,
-                  // paymentName: paymentName.name,
-                  categoryId: category.category_id,
-                  schedule_id: category.schedule_id,
-                  scheduleAmount: category.schedule_amount,
-                });
-              });
-            }
-          });
-          
           axios
             .post("/bursary/generate_invoice/generate", {
               selectedSessterm: selectedSesTerm,
               selectedClass: selectedClass,
-              categoryData: categoryData,
             })
             .then((data) => {
               this.$swal({

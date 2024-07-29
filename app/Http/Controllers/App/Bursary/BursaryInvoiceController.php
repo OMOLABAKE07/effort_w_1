@@ -151,8 +151,24 @@ class BursaryInvoiceController extends Controller
     {
         $selectedSessterm = $request->selectedSessterm;
         $selectedClass = $request->selectedClass;
-        $categoryData = $request->categoryData;
-        return $categoryData;
+        $categoryData = [];
+
+        $invoice_data = $this->fetch_schedule($request);
+
+        foreach ($invoice_data['payment_names'] as $pay_name) {
+            if($pay_name['pay_option'] === "COMPULSORY") {
+                foreach ($pay_name['category'] as $category) {
+                    if(isset($category['schedule_id'])) {
+                        $categoryData[] = [
+                            "paymentId" => $pay_name['id'],
+                            "categoryId" => $category['category_id'],
+                            "schedule_id" => $category['schedule_id'],
+                            "scheduleAmount" => $category['schedule_amount'],
+                        ];
+                    }
+                }
+            }
+        }
 
         $student_registration = StudentRegistration::join('class_descriptions as cd', 'student_registrations.class_description_id', 'cd.id')
             ->join('program_class as pc', 'pc.program_id', 'student_registrations.programme_id')
