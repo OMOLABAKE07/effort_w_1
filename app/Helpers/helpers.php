@@ -987,7 +987,7 @@ function studentAnalyticsReport($session_term, $sub_sch_id = null)
         'session_id' => $active_sess_term->session_id,
         'term_id' => $active_sess_term->term_id
     ]);
-    $school_analytic->created_session = $first_session->session_id;
+    $school_analytic->created_session = $first_session;
     $school_analytic->student_total = $total_reg_students;
     $school_analytic->male_students_total = $total_male_registered_students;
     $school_analytic->female_students_total = $total_female_registered_students;
