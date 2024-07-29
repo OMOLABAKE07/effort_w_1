@@ -33,7 +33,7 @@
             @onClick="handleClick"
           />
         </div>
-        <div class="col-md-12" v-if="currentTab === 'tab1'">
+        <div class="col-md-12" v-if="currentTab === 'tab3'">
           <div class="main-card mb-4 card">
             <VueElementLoading
               :active="loading"
@@ -67,6 +67,7 @@
                   <span class="badge badge-light mr-2">{{ unitBought }}</span>
                   Remaining Unit
                 </button> -->
+
               </div>
             </div>
             <div class="card-body">
@@ -81,7 +82,7 @@
             </div>
           </div>
         </div>
-        <div class="col-md-12" v-if="currentTab === 'tab2'">
+        <div class="col-md-12" v-if="currentTab === 'tab1'">
           <div class="main-card mb-4 card">
             <VueElementLoading
               :active="loading"
@@ -113,6 +114,7 @@
                   <span class="badge badge-light mr-2">{{ unitBought }}</span>
                   Remaining Unit
                 </button> -->
+                <button class="btn btn-dark btn-lg mr-2" @click="$bvModal.show('transaction-history')"><i class="fa fa-money mr-2"></i>Transaction History</button>
               </div>
             </div>
             <div class="card-body shadow-none">
@@ -128,7 +130,7 @@
           </div>
         </div>
 
-        <div class="col-md-12" v-if="currentTab === 'tab3'">
+        <div class="col-md-12" v-if="currentTab === 'tab2'">
           <div class="main-card mb-4 card">
             <VueElementLoading
               :active="loading"
@@ -200,12 +202,12 @@ const TABS = [
  // },
   {
     title: '<i class="badge badge-pill badge-primary">2</i> SMS ',
-    value: "tab2",
+    value: "tab1",
     disabled: false,
   },
   {
     title: '<i class="badge badge-pill badge-primary">3</i> MAIL',
-    value: "tab3",
+    value: "tab2",
     disabled: false,
   },
 ];

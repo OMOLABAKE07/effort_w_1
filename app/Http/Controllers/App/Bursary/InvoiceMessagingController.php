@@ -37,10 +37,10 @@ class InvoiceMessagingController extends Controller
     {
         return Inertia::render('App/Bursary/InvoiceMessage/Index');
     }
-    public function invoice_message()
-    {
-        return Inertia::render('App/Bursary/InvoiceMessage/InvoiceMail');
-    }
+    // public function invoice_message()
+    // {
+    //     return Inertia::render('App/Bursary/InvoiceMessage/InvoiceMail');
+    // }
 
     //  function to get programme
     public function get_programme_invoice_message()

@@ -152,6 +152,7 @@ class BursaryInvoiceController extends Controller
         $selectedSessterm = $request->selectedSessterm;
         $selectedClass = $request->selectedClass;
         $categoryData = $request->categoryData;
+        return $categoryData;
 
         $student_registration = StudentRegistration::join('class_descriptions as cd', 'student_registrations.class_description_id', 'cd.id')
             ->join('program_class as pc', 'pc.program_id', 'student_registrations.programme_id')
