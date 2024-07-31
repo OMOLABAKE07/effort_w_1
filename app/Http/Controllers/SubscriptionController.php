@@ -205,6 +205,7 @@ class SubscriptionController extends Controller
                 'discount' => 0,
                 'status' => 'pending',
                 'subscription_mode' => $request->input('createSubscription'),
+                // 'sub_sch_type' =>$subschool->sub_sch_type
             ]);
 
             $session = Session::where('id', $request->input('session_id'))->first();

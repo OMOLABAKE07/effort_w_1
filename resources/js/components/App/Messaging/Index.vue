@@ -81,6 +81,7 @@
                             <i class="fa fa-question" aria-hidden="true"></i>
                         </b-badge>
                         <div class="btn-actions-pane-right actions-icon-btn">
+                            <button class="btn btn-dark btn-lg mr-2" @click="$bvModal.show('transaction-history')"><i class="fa fa-money mr-2"></i>Transaction History</button>
                             <button class="btn btn-primary btn-lg mr-2" @click="$bvModal.show('buy-unit')"><i class="fa fa-money mr-2"></i>Buy More Units</button>
                             <button class="btn btn-alternate btn-lg"><span class="badge badge-light mr-2">{{unitBought}}</span> Remaining Unit</button>  
                         </div>
@@ -104,6 +105,11 @@
             </div>
         </div>
 
+        <!-- Transaction History Modal  -->
+        <b-modal size="xl" hide-header-close no-close-on-backdrop id="transaction-history" hide-footer :title="'Sms Transaction History'">
+            <transaction-history :sms_modal="this.$bvModal"/>
+        </b-modal>
+
         <!-- Buy More Units Modal  -->
         <b-modal size="md" id="buy-unit" hide-footer :title="'Buy More SMS Units'">
             <buy-unit :my_modal="this.$bvModal"/>
@@ -125,6 +131,8 @@ import mailbox from '@/components/App/Messaging/Mails/mailbox';
 import Index from '@/components/App/Messaging/Chat/Index';
 import showSms from '@/components/App/Messaging/SMS/show-sms';
 import buyUnit from '@/components/App/Messaging/SMS/buy-unit';
+import transactionHistory from '@/components/App/Messaging/SMS/transactionHistory';
+
 
 library.add(faTh);
 
@@ -151,6 +159,7 @@ export default {
     "font-awesome-icon": FontAwesomeIcon,
     "chat-index": Index,
     "show-sms": showSms,
+    "transaction-history": transactionHistory,
     "buy-unit": buyUnit,
     Tabs,
     Slick,
@@ -165,6 +174,7 @@ export default {
             icon: "pe-7s-mail icon-gradient bg-primary",
             loading: false,
             my_modal: Object,
+            sms_modal: Object,
             tabs: TABS,
             currentTab: 'tab1',
             slickOptions2: {

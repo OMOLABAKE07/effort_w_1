@@ -446,6 +446,12 @@
     <b-modal size="md" id="buy-unit" hide-footer :title="'Buy More SMS Units'">
       <buy-unit :my_modal="this.$bvModal" />
     </b-modal>
+
+    <!-- // transaction History Modal // -->
+
+    <b-modal size="xl" hide-header-close no-close-on-backdrop id="transaction-history" hide-footer :title="'Sms Transaction History'">
+      <transaction-history :sms_modal="this.$bvModal"/>
+    </b-modal>
   </div>
 </template>
 
@@ -461,6 +467,7 @@ import { library } from "@fortawesome/fontawesome-svg-core";
 import Pagination from "@/AgentLayouts/Components/Pagination.vue";
 import toastr from "toastr";
 import buyUnit from "@/components/App/Messaging/SMS/buy-unit";
+import transactionHistory from '@/components/App/Messaging/SMS/transactionHistory';
 
 import {
   faTrashAlt,
@@ -520,6 +527,8 @@ export default {
     Spinner,
     Pagination,
     "buy-unit": buyUnit,
+    "transaction-history": transactionHistory,
+
   },
   computed: {
     selectAll: {

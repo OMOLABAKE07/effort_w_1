@@ -436,4 +436,76 @@ class SmsController extends Controller
         });
         return 'success';
     }
+
+    public function transactionHistory(Request $request)
+    {
+        // $searchData = $request->input('filters.search');
+
+        $transactions = SmsSubscriptionTransaction::join('sms_pricings', 'sms_pricings.id', 'sms_subscription_transactions.pricing_id')
+        ->select('trans_id', 'sms_subscription_transactions.amount', 'units', 'sms_subscription_transactions.trans_status', 'trans_date');
+       
+        if ($request->has('filters')) {
+            if(!is_null($request->input("filters.search"))) {
+               $transactions->where('trans_id', $request->input("filters.search"));
+            }
+            if(!is_null($request->input("filters.status"))) {
+               $transactions->where('sms_subscription_transactions.trans_status', $request->input("filters.status"));
+            }
+        }
+       
+        $transactions = $transactions->paginate(1);
+        return response()->json(['data' => $transactions], 200);
+    }
+
+    // public function create_sms_transaction_history_response(Request $request)
+    // {
+    //     return $this->get_sms_transaction_history_status($request->get('transref'), env('AUTO_CREDIT_PRI_KEY'));
+
+    // }
+    // private function get_sms_transaction_history_status($transref, $private_key)
+    // {
+    //     $curl = curl_init();
+
+    //     curl_setopt_array($curl, array(
+    //         CURLOPT_URL => env('AUTO_CREDIT_URL2', 'http://autocredit.cc') . "/payments/$transref?token=$private_key",
+    //         CURLOPT_RETURNTRANSFER => true,
+    //         CURLOPT_FOLLOWLOCATION => true,
+    //         CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+    //         CURLOPT_CUSTOMREQUEST => "GET"
+    //     ));
+
+    //     $response = curl_exec($curl);
+    //     $result = json_decode($response, true);
+
+    //     $status = $result['status'] ?? false;
+    //     if ($status == 'success') {
+    //         $data= SmsSubscriptionTransaction::where([
+    //             'trans_id'=> $transref,
+    //         ])
+    //         ->update([
+    //             'trans_status' => 'approved', 'trans_response' => $response
+    //         ]);
+
+    //     }
+    //     else if($status ==false){
+    //         return SmsSubscriptionTransaction::where([
+    //             'trans_id'=> $transref,
+    //         ])
+    //         ->update([
+    //             'trans_status' => 'failed', 'trans_response' => $response
+    //         ]);
+
+    //         return response('Action not successful', 500);
+    //     }
+    //     else {
+    //         return SmsSubscriptionTransaction::where('trans_id', $transref)
+    //             ->update([
+    //                 'trans_status' => 'pending', 'trans_response' => $response
+    //         ]);
+    //     }
+    //     curl_close($curl);
+
+    //     return true;
+    // }
+
 }

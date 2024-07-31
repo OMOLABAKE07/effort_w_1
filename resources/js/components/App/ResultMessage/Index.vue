@@ -113,6 +113,7 @@
                   <span class="badge badge-light mr-2">{{ unitBought }}</span>
                   Remaining Unit
                 </button> -->
+                <button class="btn btn-dark btn-lg mr-2" @click="$bvModal.show('transaction-history')"><i class="fa fa-money mr-2"></i>Transaction History</button>
               </div>
             </div>
             <div class="card-body shadow-none">
