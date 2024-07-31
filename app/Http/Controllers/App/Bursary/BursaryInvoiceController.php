@@ -237,10 +237,6 @@ class BursaryInvoiceController extends Controller
             ->where('bursary_invoices.session_term_id', '!=', $request->session_term_id)
             ->sum('balance');
 
-        // return $invoices;
-
-
-
         foreach ($invoices as $invoice) {
 
             if (isset($invoice->scheduleInfo) && isset($invoice->scheduleInfo['paymentname'])) {
