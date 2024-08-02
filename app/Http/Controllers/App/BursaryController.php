@@ -1272,4 +1272,170 @@ class BursaryController extends Controller
         $api_response = $response->json();
         return $api_response;
     }
+
+    public function fetch_settlement_data_from_gateway(Request $request)
+    {
+        try {
+            $settlements = $this->fetch_settlements($request);
+
+
+            if ($settlements && $settlements['data']) {
+                foreach ($settlements['data'] as $settlement) {
+                    if ($settlement['id']) {
+                        $store_settlement = BursarySettlement::firstOrNew(['settlement_id' => $settlement['id']]);
+                        $store_settlement->bank_name = $settlement['settlement_bank']['bank_name'];
+                        $store_settlement->account_number = $settlement['settlement_bank']['account_no'];
+                        $store_settlement->amount = $settlement['amount'];
+                        $store_settlement->date_paid = $settlement['date_paid'];
+                        $store_settlement->status = $settlement['status'] == 'PAID' ? 'approved' : 'pending';
+                        $store_settlement->save();
+
+                        $transactions = $this->fetch_settlement_transactions($settlement['id']);
+                        // dd(BursaryPaymentTransaction::where('bulk_orderid', $transactions['data'][0]['order_id'])->get());
+                        // BursaryPaymentTransaction::where('bulk_orderid', $transactions['data'][0]['order_id'])->update([
+                        //     'settlement_id' => $settlement['id'],
+                        //     'settlement_status' => 'approved'
+                        // ]);
+
+                        if ($transactions && $transactions['data']) {
+                            dispatch(function () use ($transactions, $settlement) {
+                                foreach ($transactions['data'] as $transaction) {
+                                    BursaryPaymentTransaction::where('bulk_orderid', $transaction['order_id'])->update([
+                                        'settlement_id' => $settlement['id'],
+                                        'settlement_status' => 'approved'
+                                    ]);
+                                }
+                            });
+
+                            // foreach ($transactions['data'] as $transaction) {
+                            //     BursaryPaymentTransaction::where('bulk_orderid', $transaction['order_id'])->update([
+                            //         'settlement_id' => $settlement['id'],
+                            //         'settlement_status' => 'approved'
+                            //     ]);
+                            // }
+                        }
+                    }
+                }
+            }
+
+            // if ($settlements && $settlements['data']) {
+            //     $chunkSize = 100;
+            //     $transactionChunkSize = 200; // Adjust this value for transactions
+
+            //     foreach (array_chunk($settlements['data'], $chunkSize) as $settlementChunk) {
+            //         dispatch(function () use ($settlementChunk, $transactionChunkSize) {
+            //           foreach ($settlementChunk as $settlement) {
+            //             // Process settlement data here as before...
+            //             $store_settlement = BursarySettlement::firstOrNew(['settlement_id' => $settlement['id']]);
+            //             // ... (rest of the processing logic)
+            //             $store_settlement->bank_name = $settlement['settlement_bank']['bank_name'];
+            //             $store_settlement->account_number = $settlement['settlement_bank']['account_no'];
+            //             $store_settlement->amount = $settlement['amount'];
+            //             $store_settlement->date_paid = $settlement['date_paid'];
+            //             $store_settlement->status = $settlement['status'] == 'PAID' ? 'approved' : 'pending';
+            //             $store_settlement->save();
+
+            //             $transactions = $this->fetch_settlement_transactions($settlement['id']);
+
+            //             if ($transactions && $transactions['data']) {
+            //                 // Chunk transactions for processing
+            //                 foreach (array_chunk($transactions['data'], $transactionChunkSize) as $transactionChunk) {
+            //                     BursaryPaymentTransaction::whereIn('bulk_orderid', array_column($transactionChunk, 'order_id'))
+            //                     ->update([
+            //                         'settlement_id' => $settlement['id'],
+            //                         'settlement_status' => 'approved'
+            //                     ]);
+            //                 }
+            //             //   foreach ($transactions['data'] as $transaction) {
+            //             //     BursaryPaymentTransaction::where('bulk_orderid', $transaction['order_id'])->update([
+            //             //         'settlement_id' => $settlement['id'],
+            //             //         'settlement_status' => 'approved'
+            //             //     ]);
+            //             //   }
+            //             }
+            //           }
+            //         });
+            //     }
+
+            //     // dispatch(function () use ($settlements) {
+            //     //     foreach ($settlements['data'] as $settlement) {
+            //     //         if ($settlement['id']) {
+            //     //             $store_settlement = BursarySettlement::firstOrNew(['settlement_id' => $settlement['id']]);
+            //     //             $store_settlement->bank_name = $settlement['settlement_bank']['bank_name'];
+            //     //             $store_settlement->account_number = $settlement['settlement_bank']['account_no'];
+            //     //             $store_settlement->amount = $settlement['amount'];
+            //     //             $store_settlement->date_paid = $settlement['date_paid'];
+            //     //             $store_settlement->status = $settlement['status'] == 'PAID' ? 'approved' : 'pending';
+            //     //             $store_settlement->save();
+
+            //     //             $transactions = $this->fetch_settlement_transactions($settlement['id']);
+
+            //     //             if ($transactions && $transactions['data']) {
+            //     //                 foreach ($transactions['data'] as $transaction) {
+            //     //                     BursaryPaymentTransaction::where('bulk_orderid', $transaction['order_id'])->update([
+            //     //                         'settlement_id' => $settlement['id'],
+            //     //                         'settlement_status' => 'approved'
+            //     //                     ]);
+            //     //                 }
+            //     //                 // dispatch(function () use ($transactions, $settlement) {
+            //     //                 //     foreach ($transactions['data'] as $transaction) {
+            //     //                 //         BursaryPaymentTransaction::where('bulk_orderid', $transaction['order_id'])->update([
+            //     //                 //             'settlement_id' => $settlement['id'],
+            //     //                 //             'settlement_status' => 'approved'
+            //     //                 //         ]);
+            //     //                 //     }
+            //     //                 // });
+            //     //             }
+            //     //         }
+            //     //     }
+            //     // });
+
+            //     return response()->json(['status' => 'success', 'message' => 'Settlement update processing...']);
+            // }
+        } catch (\Throwable $th) {
+            return $th->getMessage();
+        }
+    }
+
+    public function fetch_settlements($request)
+    {
+        $tenant_id = $request->tenantId;
+
+        $merchantId = TenantGateway::where('tenant_id', $tenant_id)->first()->gateway_merchant_id;
+
+        $response = Http::withHeaders([
+            "access-control-allow-credentials" => "false",
+            "access-control-allow-headers" => "status,content-type,server,x-powered-by,access-control-allow-origin,date",
+            "access-control-allow-methods" => "GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE, PATCH",
+            "access-control-allow-origin" => "*",
+            "accept" => 'application/json'
+        ])
+            ->get(env('AUTO_CREDIT_SETTLEMENT_URL') . '/merchant-settlement',  [
+                'merchant_id' => $merchantId,
+                'date_from' => $request->from,
+                'date_to' => $request->to
+            ]);
+
+        return $response->json();
+    }
+
+    public function fetch_settlement_transactions($settlementId)
+    {
+        try {
+            $response = Http::withHeaders([
+                "access-control-allow-credentials" => "false",
+                "access-control-allow-headers" => "status,content-type,server,x-powered-by,access-control-allow-origin,date",
+                "access-control-allow-methods" => "GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE, PATCH",
+                "access-control-allow-origin" => "*",
+                "accept" => 'application/json'
+            ])
+                ->get(env('AUTO_CREDIT_SETTLEMENT_URL') . '/settlement-transactions', [
+                    'settlement_id' => $settlementId
+                ]);
+
+            return  $response->json();
+        } catch (\Throwable $th) {
+            return $th->getMessage();
+        }
+    }
 }
