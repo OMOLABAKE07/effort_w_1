@@ -65,6 +65,15 @@ class ProcessBursaryInvoices implements ShouldQueue
                     $bursaryInvoice->save();
                 }
             }
+            
+            $student_schedule = DB::table('bursary_schedules as bs')
+                                    ->join('program_class as pc', 'pc.class_id', 'bs.class_id')
+                                    ->join('class_descriptions as cd', 'cd.program_class_id', 'pc.id')
+                                    ->join('student_registrations as sr', 'sr.class_description_id', 'cd.id')
+                                    ->where(['sr.user_id' => $student['user_id'], 'sr.session_term_id' => $this->selectedSessterm])
+                                    ->pluck('bs.id')->toArray();
+            // dd($student_schedule);
+            $inv_c = BursaryInvoice::where('user_id', $student['user_id'])->whereNotIn('bursary_schedule_id', $student_schedule)->delete();
         }
     }
 }
