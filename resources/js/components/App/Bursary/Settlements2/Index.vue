@@ -35,18 +35,18 @@
                   <div style="position: absolute; top: -18px; font-weight: 700">
                     <i>From:</i>
                   </div>
-                  <input type="date" class="form-control" v-model="filter.from" />
+                  <input type="date" class="form-control" v-model="settlementFilter.from" />
                 </div>
                 <div class="col-md-2 d-flex flex-column mb-3">
                   <div style="position: absolute; top: -18px; font-weight: 700">
                     <i>To:</i>
                   </div>
-                  <input type="date" class="form-control" v-model="filter.to" />
+                  <input type="date" class="form-control" v-model="settlementFilter.to" />
                 </div>
 
                 <div class="col-md-2 col-sm-12 btn-small mb-3 d-flex justify-content-center">
                   <button class="btn btn-large btn-primary" style="font-size: 18px"
-                    @click="searchAnalytics(filter.from, filter.to)">
+                    @click="settlementReconciliationDataFromGateway">
                     Fetch
                   </button>
                 </div>
@@ -354,6 +354,11 @@ export default {
       settlementChart: {},
       currentSettlement: "",
       currentRevenue: "",
+      settlementFilter: {
+        from: "",
+        to: "",
+        tenantId: this.$page.tenant.id,
+      },
     };
   },
   methods: {
@@ -422,6 +427,24 @@ export default {
           this.settlementChart = res.data;
         })
         .finally(() => (this.loading = false));
+    },
+
+    settlementReconciliationDataFromGateway() {
+      this.loading = true;
+      console.log(this.settlementFilter, 12345);
+      axios
+        .post("/bursary/generate_invoice/fetch_settlement_data_from_gateway", this.settlementFilter)
+        .then((res) => {
+          this.$swal("Info", "This action takes time to  complete. You  can continue with other  stuffs while it processes in the background", "Operation processing...");
+        })
+        .catch((err) => {
+          this.loading = false;
+          this.$swal("Info", "This action takes time to  complete. You  can continue with other  stuffs while it processes in the background", "Operation processing...");
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+      // }
     },
 
     clearAll() {

@@ -35,7 +35,7 @@
         </div>
         <div class="text-center mt-3 mediaTerm">
           <h1>
-            <b>{{ student.sesname }} {{ student.term_name }} Invoice</b>
+            <b>{{ student.sesname }} {{ student.term_name }} Bill</b>
           </h1>
         </div>
 
@@ -55,7 +55,7 @@
             <div class="col-md-2 col-sm-3"></div>
             <div class="col-md-4 col-sm-4">
               <h3>
-                <b>Invoice Number:</b>
+                <b>Bill Number:</b>
                 {{ invoice_number != "" ? invoice_number : "-" }}
               </h3>
               <!-- <h4><b>Issue Date:</b> {{ currentDate }}</h4>
