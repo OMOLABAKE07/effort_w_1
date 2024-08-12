@@ -35,7 +35,7 @@
         </div>
         <div class="text-center mt-3 mediaTerm">
           <h1>
-            <b>{{ student.sesname }} {{ student.term_name }} Invoice</b>
+            <b>{{ student.sesname }} {{ student.term_name }} Bill</b>
           </h1>
         </div>
 
@@ -55,7 +55,7 @@
             <div class="col-md-2 col-sm-3"></div>
             <div class="col-md-4 col-sm-4">
               <h3>
-                <b>Invoice Number:</b>
+                <b>Bill Number:</b>
                 {{ invoice_number != "" ? invoice_number : "-" }}
               </h3>
               <!-- <h4><b>Issue Date:</b> {{ currentDate }}</h4>
@@ -72,7 +72,7 @@
         <div class="container">
           <div class="row mb-4">
             <div class="col-md-6 col-sm-7">
-              <a :href="`https://${tenantId}.wedu.net/bursary/payment/info`" target="_blank"
+              <a :href="`https://${tenantId}.wedu.ng/bursary/payment/info`" target="_blank"
                 class="btn btn-primary btn-lg hide-on-print">
                 <b>PROCEED TO PAY</b>
               </a>
@@ -84,7 +84,7 @@
             </div>
             <div class="col-md-4 col-sm-1"></div>
             <div class="col-md-2 col-sm-4">
-              <a :href="`https://${tenantId}.wedu.net/bursary/payment/info`" target="_blank"
+              <a :href="`https://${tenantId}.wedu.ng/bursary/payment/info`" target="_blank"
                 class="btn btn-primary btn-lg hide-on-print">
                 <b>UPDATE INVOICE</b>
               </a>
@@ -260,14 +260,14 @@
       <div class="container">
         <div class="row">
           <div class="col-md-2 col-sm-4">
-            <a :href="`https://${tenantId}.wedu.net/bursary/payment/info`" target="_blank"
+            <a :href="`https://${tenantId}.wedu.ng/bursary/payment/info`" target="_blank"
               class="btn btn-primary btn-lg">
               <b>UPDATE INVOICE</b>
             </a>
           </div>
           <div class="col-md-4 col-sm-1"></div>
           <div class="col-md-6 text-md-right col-sm-7">
-            <a :href="`https://${tenantId}.wedu.net/bursary/payment/info`" target="_blank"
+            <a :href="`https://${tenantId}.wedu.ng/bursary/payment/info`" target="_blank"
               class="btn btn-primary btn-lg">
               <b>PROCEED TO PAY</b>
             </a>
