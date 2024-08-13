@@ -134,6 +134,7 @@
           <div class="row mt-5">
             <div class="col-md-2 d-flex flex-column mb-3">
               <div style="position: absolute; top: -18px; font-weight: 700">
+
                 <i>From:</i>
               </div>
               <input type="date" class="form-control" v-model="filter.from" />
@@ -431,7 +432,6 @@ export default {
 
     settlementReconciliationDataFromGateway() {
       this.loading = true;
-      console.log(this.settlementFilter, 12345);
       axios
         .post("/bursary/generate_invoice/fetch_settlement_data_from_gateway", this.settlementFilter)
         .then((res) => {
