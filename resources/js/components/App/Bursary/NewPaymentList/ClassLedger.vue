@@ -23,7 +23,8 @@
           <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
             <i class="header-icon pe-7s-cash icon-gradient bg-primary mr-2"></i>
             View Class Ledger &nbsp;
-            <b-badge href="#" variant="primary" id="sche" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+            <b-badge href="#" variant="primary" id="sche" pill><i class="fa fa-question"
+                aria-hidden="true"></i></b-badge>
             <b-popover target="sche" :placement="'right'" title="Class Ledger" triggers="hover focus"
               :content="'Here allows you to view amount paid by each student for each payment name.'">
             </b-popover>
@@ -541,10 +542,10 @@ export default {
     getClasses() {
       this.getClassesLoading = true;
       axios
-        .get("/bursary/getClassesForClassLedger")
+        .post("/registration/classes", this.filter)
         .then((res) => {
-          this.class_descriptions = res.data.classes;
-
+          this.class_descriptions = res.data;
+          console.log(this.class_descriptions);
           this.class_descriptions.forEach((class_description) => {
             Object.assign(class_description, {
               className:
