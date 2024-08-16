@@ -485,6 +485,7 @@ export default {
             schoolName: "Tai Solanrin University of Education Secondary School",
             selectedClass: "Selected Class",
             searchPaymentList: "",
+            paymentStatus: "",
         };
     },
     filters: {
@@ -794,6 +795,9 @@ export default {
         "filter.classDescId": function () {
             this.fetchAnalytics(this.filter.classDescId);
         },
+        "filter.paymentStatus": function () {
+            this.newClassPayment();
+        }
     },
 };
 </script>
