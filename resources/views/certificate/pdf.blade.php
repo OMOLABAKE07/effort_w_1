@@ -175,7 +175,7 @@ table {
                 </div>
 
                 <div class="all-p d-flex" >
-                    @if($studentcount) 
+                    @if($studentcount)
                         <table class="ml-2" id="customers">
                             <tr>
                                 @foreach ($studentcount as $value)
@@ -199,7 +199,7 @@ table {
                     <p>Many thanks.</p>
                 </div>
                 <div class="all-p" style="margin-top: 10px">
-                    <p style="margin-bottom: 2px !important; font-size: 16px">Lasilo T.T. (Mr)</p>
+                    <p style="margin-bottom: 2px !important; font-size: 16px">Akindele, O. S. (Mr)</p>
                     <p style="margin-bottom: 2px !important; font-size: 16px">DE, PRS</p>
                 </div>
             </div>
