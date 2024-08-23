@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class BursarySettlement extends Model
 {
-    protected $fillable  = [];
+    protected $fillable  = ['settlement_id'];
     
     public function transactions()
     {

@@ -481,7 +481,6 @@ class BursaryController extends Controller
             ->where('bur.user_id', $user_id)
             ->where('bsc.sub_school_id', $subschid)
             ->get();
-
         return $class_ledger;
     }
     public function settlementReconciliationData(Request $request)
