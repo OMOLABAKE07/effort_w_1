@@ -133,8 +133,10 @@ function saveGatewayResponse($gatewayResponse)
     $transaction->trans_date = $gatewayResponse['trans_date'];
     // $transaction->amount_paid = $gatewayResponse['amount_paid'];
 
-    // Call UpdateInvoicePayment function to update paid_amount in BursaryInvoice
-    UpdateInvoicePayment($transaction->user_id, $transaction->bursary_schedule_id, $transaction->amount_paid);
+    if ($transaction->status = 'APPROVED') {
+      // Call UpdateInvoicePayment function to update paid_amount in BursaryInvoice
+      UpdateInvoicePayment($transaction->user_id, $transaction->bursary_schedule_id, $transaction->amount_paid);
+    }
 
 
     $transaction->save();

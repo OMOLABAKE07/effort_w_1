@@ -178,6 +178,7 @@ class BursaryController extends Controller
         $progId = $request->filters['progId'];
         $subschool_details = $request->get('sub_sch_name');
         $searchData = $request->input('filters.searchData');
+        $paymentStatus = $request->input('filters.paymentStatus');
         $activesessionTermID = $request['filters']['activesessionTermID'];
 
 
@@ -252,13 +253,37 @@ class BursaryController extends Controller
             $student_registration[$key]['total_payable'] = $optional_invoice->sum('schedule_amount') + $compulsory_invoice->sum('schedule_amount');
             $student_registration[$key]['total_balance'] = $optional_invoice->sum('balance') + $compulsory_invoice->sum('balance');
             $student_registration[$key]['total_paid'] = $optional_invoice->sum('paid_amount') + $compulsory_invoice->sum('paid_amount');
+
+
         }
-        $subschool_details = SubSchool::where('id', $subschool_id)->first();
-
         $student = $student_registration->toArray();
-        return response()->json(['students' => $student, 'subschool_details' => $subschool_details->sub_sch_name, 'class_name' =>  $classes->class_name, 'arm_name' => $classes->arm_name]);
-    }
 
+            if (!is_null($paymentStatus)) {
+                if ($request->input('filters.paymentStatus') == 'owing') {
+
+                    $student =["data" => $student_registration->filter(function ($student) {
+                        return $student['total_balance'] > 0;
+                    })->values()->toArray()];
+
+
+                }
+
+                if ($request->input('filters.paymentStatus') == 'cleared') {
+                    // Filter those who have cleared their payments
+                    $student = ["data" =>$student_registration->filter(function ($student) {
+                        return $student['total_balance'] == 0;
+                    })->values()->toArray()];
+            }
+
+            }
+
+        $subschool_details = SubSchool::where('id', $subschool_id)->first();
+        return response()->json(
+            [
+                'students' => $student, 'subschool_details' => $subschool_details->sub_sch_name,
+                'class_name' =>  $classes->class_name, 'arm_name' => $classes->arm_name,
+            ]);
+    }
 
     // ----------------------------------------------------------
     // Funtion to generate Class Ledger Excel.              //
@@ -480,6 +505,7 @@ class BursaryController extends Controller
             )
             ->where('bur.user_id', $user_id)
             ->where('bsc.sub_school_id', $subschid)
+            ->distinct()
             ->get();
 
         return $class_ledger;
@@ -811,7 +837,9 @@ class BursaryController extends Controller
 
         return Inertia::render('App/Bursary/PayHistory/PrintReceipt', [
             'getTransaction' => $getTransaction,
-            'user' => $user, 'session' => $sessionDetails, 'total_paid' => $total
+            'user' => $user,
+            'session' => $sessionDetails,
+            'total_paid' => $total
         ]);
     }
 
@@ -846,7 +874,9 @@ class BursaryController extends Controller
         $sessionDetails = getSessionTermDetails($subschid, $stid);
 
         return Inertia::render('App/Bursary/PayHistory/PrintBulkReceipt', [
-            'getTransaction' => $getTransaction, 'user' => $user, 'session' => $sessionDetails,
+            'getTransaction' => $getTransaction,
+            'user' => $user,
+            'session' => $sessionDetails,
             'total_paid' => $total
         ]);
     }
