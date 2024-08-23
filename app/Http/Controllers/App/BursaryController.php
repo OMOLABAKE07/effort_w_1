@@ -505,6 +505,7 @@ class BursaryController extends Controller
             )
             ->where('bur.user_id', $user_id)
             ->where('bsc.sub_school_id', $subschid)
+            ->distinct()
             ->get();
 
         return $class_ledger;
@@ -836,7 +837,9 @@ class BursaryController extends Controller
 
         return Inertia::render('App/Bursary/PayHistory/PrintReceipt', [
             'getTransaction' => $getTransaction,
-            'user' => $user, 'session' => $sessionDetails, 'total_paid' => $total
+            'user' => $user,
+            'session' => $sessionDetails,
+            'total_paid' => $total
         ]);
     }
 
@@ -871,7 +874,9 @@ class BursaryController extends Controller
         $sessionDetails = getSessionTermDetails($subschid, $stid);
 
         return Inertia::render('App/Bursary/PayHistory/PrintBulkReceipt', [
-            'getTransaction' => $getTransaction, 'user' => $user, 'session' => $sessionDetails,
+            'getTransaction' => $getTransaction,
+            'user' => $user,
+            'session' => $sessionDetails,
             'total_paid' => $total
         ]);
     }

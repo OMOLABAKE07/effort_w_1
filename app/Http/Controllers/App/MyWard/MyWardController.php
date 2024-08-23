@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\App\MyWard;
 
 use App\Http\Controllers\Controller;
+use App\Tenant\BursaryInvoice;
 use App\Tenant\User;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Http\Request;
@@ -22,11 +23,11 @@ class MyWardController extends Controller
     public function getMyWard()
     {
         $wards = DB::table('guardian_wards as gw')
-                        ->join('users as u','u.id','=','gw.ward_user_id')
-                        ->select('u.user_id','u.fname','u.lname','u.mname','u.phone','u.image','u.id')
-                        ->where(['gw.guardian_user_id' => Auth::user()->id])
-                        ->get();
-        
+            ->join('users as u', 'u.id', '=', 'gw.ward_user_id')
+            ->select('u.user_id', 'u.fname', 'u.lname', 'u.mname', 'u.phone', 'u.image', 'u.id')
+            ->where(['gw.guardian_user_id' => Auth::user()->id])
+            ->get();
+
         return $wards;
     }
 
@@ -38,9 +39,8 @@ class MyWardController extends Controller
         Auth::loginUsingId($id, true);
 
         activity()
-                ->log('Account was Logged In to by ' .$user->lname .' '.$user->fname );
+            ->log('Account was Logged In to by ' . $user->lname . ' ' . $user->fname);
         return true;
-
     }
 
     //login back to account
@@ -60,4 +60,16 @@ class MyWardController extends Controller
         return session('previous_user');
     }
 
+    function fixBursaryInvoice(Request $request)
+    {
+        // dd(333);
+        BursaryInvoice::whereNull('balance')
+            ->update(['balance' => DB::raw('schedule_amount')]);
+
+        BursaryInvoice::whereRaw('CAST(paid_amount AS UNSIGNED) > CAST(schedule_amount AS UNSIGNED)')
+            ->where('status', 'complete')
+            ->update(['paid_amount' => DB::raw('schedule_amount')]);
+
+        return true;
+    }
 }

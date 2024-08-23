@@ -52,28 +52,28 @@ class ProcessBursaryInvoices implements ShouldQueue
 
                     if ($bursaryInvoice->isDirty()) {
                         // Generate a random invoice number
-                        $bursaryInvoice->invoice_number = $randomInvoiceNumber;
+                        $bursaryInvoice->invoice_number = intval($randomInvoiceNumber);
                     }
 
                     // Assign other values to the bursary invoice attributes
                     $bursaryInvoice->bursary_schedule_id = $category['schedule_id'];
                     $bursaryInvoice->schedule_amount = $category['scheduleAmount'];
                     $bursaryInvoice->paid_amount = $TransAmount;
-                    $bursaryInvoice->balance = $category['scheduleAmount'] - $TransAmount;
+                    $bursaryInvoice->balance = intval($category['scheduleAmount']) - intval($TransAmount);
 
                     // Save the bursary invoice
                     $bursaryInvoice->save();
                 }
             }
-            
+
             $student_schedule = DB::table('bursary_schedules as bs')
-                                    ->join('program_class as pc', 'pc.class_id', 'bs.class_id')
-                                    ->join('class_descriptions as cd', 'cd.program_class_id', 'pc.id')
-                                    ->join('student_registrations as sr', 'sr.class_description_id', 'cd.id')
-                                    ->where(['sr.user_id' => $student['user_id'], 'sr.session_term_id' => $this->selectedSessterm])
-                                    ->pluck('bs.id')->toArray();
+                ->join('program_class as pc', 'pc.class_id', 'bs.class_id')
+                ->join('class_descriptions as cd', 'cd.program_class_id', 'pc.id')
+                ->join('student_registrations as sr', 'sr.class_description_id', 'cd.id')
+                ->where(['sr.user_id' => $student['user_id'], 'sr.session_term_id' => $this->selectedSessterm])
+                ->pluck('bs.id')->toArray();
             // dd($student_schedule);
-            $inv_c = BursaryInvoice::where('user_id', $student['user_id'])->whereNotIn('bursary_schedule_id', $student_schedule)->delete();
+            $inv_c = TenantBursaryInvoice::where('user_id', $student['user_id'])->whereNotIn('bursary_schedule_id', $student_schedule)->delete();
         }
     }
 }
