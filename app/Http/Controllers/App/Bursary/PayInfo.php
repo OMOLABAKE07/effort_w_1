@@ -286,7 +286,6 @@ class PayInfo extends Controller
                     'bursary_schedule_id' => $datas['id'],
                     'schedule_amount' => $datas['amount'],
                     'session_term_id' => $datas['session_term_id'],
-                    'balance' => $datas['amount'],
                     'invoice_number' => is_null($checkExistingCompulsoryInvoiceNumber) ? 0 : $checkExistingCompulsoryInvoiceNumber->invoice_number,
 
                 ]);
@@ -391,7 +390,6 @@ class PayInfo extends Controller
                 'bursary_schedule_id' => $createdTransaction['bursary_schedule_id'],
                 'schedule_amount' => $createdTransaction['amount_paid'],
                 'session_term_id' => $createdTransaction['session_term_id'],
-                'balance' => $createdTransaction['amount'],
                 'invoice_number' => is_null($checkExistingCompulsoryInvoiceNumber) ? 0 : $checkExistingCompulsoryInvoiceNumber->invoice_number,
 
             ]);
