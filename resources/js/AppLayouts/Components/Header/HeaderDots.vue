@@ -310,7 +310,9 @@
         </ul>
       </div>
     </b-dropdown> -->
-    <div v-show="show" class="sch-name sch-name-hide" style="padding-right:10px; text-transform: capitalize !important;">Active Term: <br> <small>{{session + ' | ' + term + ' | ' + week + '' + end}}</small></div>
+    <div v-show="show" class="sch-name sch-name-hide"
+      style="padding-right:10px; text-transform: capitalize !important;">Active Term: <br> <small>{{ session + ' | ' +
+      term + ' | ' + week + '' + end}}</small></div>
 
     <!-- <b-dropdown toggle-class="p-0 mr-2" variant="link" no-caret right>
       <span slot="button-content">
@@ -430,25 +432,24 @@ export default {
     };
   },
   methods: {
-      
-  },
-  mounted(){
-     
-  }, 
-  beforeCreate(){
-          axios
-          .get(this.$route("app.activeterm"))
-          .then(res => {
-              if (res.data.session) {
-                  this.show = true
 
-                  this.session = res.data.session
-                  this.term = res.data.term
-                  this.week = res.data.week
-                  this.end = res.data.end
-              }                                       
-          });
+  },
+  mounted() {
+
+  },
+  beforeCreate() {
+    axios
+      .get(this.$route("app.activeterm"))
+      .then(res => {
+        if (res.data.session) {
+          this.show = true
+
+          this.session = res.data.session
+          this.term = res.data.term
+          this.week = res.data.week
+          this.end = res.data.end
+        }
+      });
   }
 };
 </script>
-

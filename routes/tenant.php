@@ -124,7 +124,7 @@ Route::middleware([
     Route::middleware(['mini_pay', 'tenant.active'])->group(function () {
         Auth::routes(['verify' => true]);
 
-Route::get('/fix_invoice', 'App\MenuController@fixInvoice');
+        Route::get('/fix_invoice', 'App\MenuController@fixInvoice');
         // Route::get('/reset_admin_password', function () {
         //     $user = User::where('is_admin', 2)->first();
 
@@ -271,6 +271,7 @@ Route::get('/fix_invoice', 'App\MenuController@fixInvoice');
                 Route::get('/previous-logged-in-user', 'App\MyWard\MyWardController@previousLoggedUser')->name('previous.user');
                 //return to previous logged in user account
                 Route::post('/return-previous-log-in', 'App\MyWard\MyWardController@dologinback')->name('dologinback');
+                Route::get('/fixBursaryInvoice', 'App\MyWard\MyWardController@fixBursaryInvoice')->name('dologinback');
 
                 //vendor route
                 Route::get('/vendor', 'App\Vendor\VendorController@index')->name('vendor')->middleware('is_school_subscribed');
