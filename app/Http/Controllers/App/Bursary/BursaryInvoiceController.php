@@ -537,7 +537,7 @@ class BursaryInvoiceController extends Controller
             JOIN bursary_schedules bs ON bs.id = bpt.bursary_schedule_id
             JOIN bursary_payment_names bpn ON bpn.id = bs.bursary_payment_name_id
             WHERE bpt.status = 'APPROVED' $duration_check
-            GROUP BY bpn.id 
+            GROUP BY bpn.id
         ");
 
         foreach ($payment_names as $key => $payment) {

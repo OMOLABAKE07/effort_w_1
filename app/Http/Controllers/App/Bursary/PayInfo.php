@@ -22,9 +22,7 @@ use Inertia\Inertia;
 class PayInfo extends Controller
 {
 
-    public function __construct()
-    {
-    }
+    public function __construct() {}
 
 
     /*************************************
@@ -281,7 +279,7 @@ class PayInfo extends Controller
                 if ($datas['instValue'] < 0) {
                     return response()->json(['message' => 'You can not pay less than 50 NGN'], 422);
                 }
-                
+
                 creatPendingTransaction($datas);
                 BursaryInvoice::updateOrCreate([
                     'user_id' => $datas['user_id'],
@@ -289,7 +287,7 @@ class PayInfo extends Controller
                     'schedule_amount' => $datas['amount'],
                     'session_term_id' => $datas['session_term_id'],
                     'invoice_number' => is_null($checkExistingCompulsoryInvoiceNumber) ? 0 : $checkExistingCompulsoryInvoiceNumber->invoice_number,
-    
+
                 ]);
             } else {
                 return response()->json(['message' => 'You do not owe'], 422);
@@ -311,7 +309,7 @@ class PayInfo extends Controller
         foreach ($checkedPayload as $item) {
             // Create a new record
             $checkExistingCompulsoryInvoiceNumber = BursaryInvoice::where(['user_id' => $item['user_id'], 'session_term_id' => $item['session_term_id']])->first();
-            
+
             BursaryInvoice::updateOrCreate([
                 'user_id' => $item['user_id'],
                 'bursary_schedule_id' => $item['schedule_id'],
@@ -340,8 +338,8 @@ class PayInfo extends Controller
         $session_term_id = $request->session_Id;
 
         BursaryInvoice::where('session_term_id', $session_term_id)
-        ->where('bursary_schedule_id',$schedule_Id)
-        ->delete();
+            ->where('bursary_schedule_id', $schedule_Id)
+            ->delete();
     }
 
     /***********************
@@ -405,7 +403,6 @@ class PayInfo extends Controller
             $transaction->save();
 
             UpdateInvoicePayment($transaction->user_id, $transaction->bursary_schedule_id, $transaction->amount_paid);
-
         }
 
         $user = User::where('id', $request->input('user_id'))->first();
@@ -432,7 +429,7 @@ class PayInfo extends Controller
                     'schedule_amount' => $datas['amount'],
                     'session_term_id' => $datas['session_term_id'],
                     'invoice_number' => is_null($checkExistingCompulsoryInvoiceNumber) ? 0 : $checkExistingCompulsoryInvoiceNumber->invoice_number,
-    
+
                 ]);
             }
 

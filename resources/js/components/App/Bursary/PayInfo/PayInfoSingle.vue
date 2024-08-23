@@ -14,9 +14,9 @@
         </div>
         <div class="btn-actions-pane-right actions-icon-btn">
           <a :href="`${$page.app.web_url}/bursary/invoice/${$page.tenant.id}/${studentID}/${burActiveSesTerm.value}`"
-              target="_blank" type="button" tabindex="0" class="btn btn-alternate btn-lg">
-              <i class="pe-7s-print mr-2"></i>
-              <b>Print  Invoice</b>
+            target="_blank" type="button" tabindex="0" class="btn btn-alternate btn-lg">
+            <i class="pe-7s-print mr-2"></i>
+            <b>Print Invoice</b>
           </a>
         </div>
       </div>
@@ -56,7 +56,7 @@
               <table class="table table-sm table-striped table-bordered table-hover table-responsive-sm">
                 <thead>
                   <th>#</th>
-                  <th>Pay Description</th>
+                  <th>Pay Descriptionee</th>
                   <th>Amount (NGN)</th>
                   <th>Paid (NGN)</th>
                   <th>Installment</th>
