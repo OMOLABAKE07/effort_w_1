@@ -156,9 +156,8 @@ export default {
       }
     },
 
-    FixBursaryInvoiceBalanceNullIssue() {
+    fixBursaryInvoiceBalanceNull() {
 
-      alert('hiiii')
       axios
         .get("/fixBursaryInvoice")
         .then((res) => {
@@ -194,7 +193,7 @@ export default {
   },
 
   mounted() {
-    this.FixBursaryInvoiceBalanceNullIssue();
+    this.fixBursaryInvoiceBalanceNull();
   }
 
 };
