@@ -8,7 +8,8 @@
           <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
             <i class="header-icon pe-7s-cash icon-gradient bg-primary mr-2"></i>
             Settlement Reconciliation &nbsp;
-            <b-badge href="#" variant="primary" id="sche" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+            <b-badge href="#" variant="primary" id="sche" pill><i class="fa fa-question"
+                aria-hidden="true"></i></b-badge>
             <b-popover target="sche" :placement="'right'" title="Settlement Reconciliation" triggers="hover focus"
               :content="'Allows you to reconcile all settlements made'">
             </b-popover>
@@ -413,40 +414,17 @@ export default {
         .finally(() => (this.loading = false));
     },
 
-    settlementReconciliationApiFetch(filters = null, url = false) {
+    settlementReconciliationDataFromGateway() {
       this.loading = true;
 
-      let endpoint = url ? url : "/ogsera/get_inward_transfer_history";
-
-      // axios
-      //     .post("/ogsera/get_inward_transfer_history",
-      //         {
-      //             school_code: this.$page.tenant.school_code,
-      //             filters: this.filters
-      //         }, {
-      //         headers: {
-      //             "Content-Type": "application/json",
-      //             "Accept": "application/json",
-      //         }
-      //     })
-
-      axios.post(endpoint, {
-        school_code: this.$page.tenant.school_code,
-        filters: filters
-      }, {
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json",
-        }
-      })
+      axios
+        .post("/bursary/generate_invoice/fetch_settlement_data_from_gateway", this.settlementFilter)
         .then((res) => {
-          console.log(this.quickTransfer, 11);
-          this.quickTransfer = res.data.data;
-          this.loading = false;
+          this.$swal("Info", "This action takes time to  complete. You  can continue with other  stuffs while it processes in the background", "Operation processing...");
         })
         .catch((err) => {
           this.loading = false;
-          toastr.error("Unable to Fetch Transfer History");
+          this.$swal("Info", "This action takes time to  complete. You  can continue with other  stuffs while it processes in the background", "Operation processing...");
         })
         .finally(() => {
           this.loading = false;
