@@ -36,7 +36,7 @@
 
                 <div class="col-md-2 col-sm-12 btn-small mb-3 d-flex justify-content-center">
                   <button class="btn btn-large btn-primary" style="font-size: 18px"
-                    @click="settlementReconciliationApiFetch(filter.from, filter.to)">
+                    @click="settlementReconciliationDataFromGateway(filter.from, filter.to)">
                     Fetch
                   </button>
                 </div>
