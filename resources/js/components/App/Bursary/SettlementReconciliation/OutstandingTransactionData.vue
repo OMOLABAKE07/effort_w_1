@@ -54,6 +54,7 @@ import Pagination from "@/AppLayouts/Components/Pagination.vue";
 
 export default {
     props: {
+
         student: {},
         my_modal: Object,
         OutstandingTransaction: {},
