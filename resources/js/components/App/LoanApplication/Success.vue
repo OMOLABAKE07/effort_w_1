@@ -1,8 +1,16 @@
 <template>
   <div>
-    <page-title :heading="heading" :subheading="subheading" :icon="icon"></page-title>
+    <page-title
+      :heading="heading"
+      :subheading="subheading"
+      :icon="icon"
+    ></page-title>
     <div class="content">
-      <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
+      <VueElementLoading
+        :active="loading"
+        spinner="line-scale"
+        color="var(--primary)"
+      />
       <div class="main-card mt-5 card mb-5">
         <div class="card-body">
           <div class="row">
@@ -11,54 +19,41 @@
                 <div class="col-md-12">
                   <div class="row">
                     <div class="col-md-4 mb-3">
-                      <div class="
-                      rounded
-                      detail-div
-                      d-flex
-                      justify-content-between
-                      py-2
-                      px-2
-                    ">
+                      <div
+                        class="rounded detail-div d-flex justify-content-between py-2 px-2"
+                      >
                         <div class="">
                           <span class="rounded-circle"></span>
                         </div>
                         <div class="ml-2">
                           <h3 class="wema-heading">Review FAQ</h3>
                           <div class="wema-text">
-                            Check through the FAQ for details about the Keystone School Support Loan, Eligibility e.t.c
+                            Check through the FAQ for details about the Wema
+                            School Support Loan, Eligibility e.t.c
                           </div>
                         </div>
                       </div>
                     </div>
                     <div class="col-md-4 mb-3">
-                      <div class="
-                      rounded
-                      detail-div
-                      d-flex
-                      justify-content-between
-                      py-2
-                      px-2
-                    ">
+                      <div
+                        class="rounded detail-div d-flex justify-content-between py-2 px-2"
+                      >
                         <div class="">
                           <span class="rounded-circle"></span>
                         </div>
                         <div class="ml-2">
                           <h3 class="wema-heading">Apply</h3>
                           <div class="wema-text">
-                            Apply by filling the information to request for the Support Loan
+                            Apply by filling the information to request for the
+                            Support Loan
                           </div>
                         </div>
                       </div>
                     </div>
                     <div class="col-md-4 mb-3">
-                      <div class="
-                      rounded
-                      detail-div-colored
-                      d-flex
-                      justify-content-between
-                      py-2
-                      px-2
-                    ">
+                      <div
+                        class="rounded detail-div-colored d-flex justify-content-between py-2 px-2"
+                      >
                         <div class="">
                           <span class="rounded-circle-colored"></span>
                         </div>
@@ -67,13 +62,12 @@
                             Feedback
                           </h3>
                           <div style="color: #ffffff" class="wema-text">
-                            Once you application is completed, our loan officer would review and get back to you for
-                            further details
+                            Once you application is completed, our loan officer
+                            would review and get back to you for further details
                           </div>
                         </div>
                       </div>
                     </div>
-
                   </div>
                 </div>
               </div>
@@ -87,20 +81,30 @@
             <div class="card-body">
               <!-- <font-awesome-icon :icon="['fasl', 'circle-xmark']" /> -->
               <div>
-                <div id="bg-success-wema" class="text-center px-3 py-3" style="position: relative;">
+                <div
+                  id="bg-success-wema"
+                  class="text-center px-3 py-3"
+                  style="position: relative"
+                >
                   <!-- <i style="">X</i> -->
                   <div class="img-fluid img-container">
                     <img class="img-fluid" src="./image/wemalogo.png" alt="" />
                   </div>
                   <div class="">
-                    <span class="text-dark font-weight-bold">Your Application is under verification. please we will
-                      get feedback to you.</span>
+                    <span class="text-dark font-weight-bold"
+                      >Your Application is under verification. please we will
+                      get feedback to you.</span
+                    >
                   </div>
                 </div>
               </div>
 
               <div class="text-center mt-4">
-                <inertia-link type="submit" class="btn btn submit-btn" href="/wema/loans">
+                <inertia-link
+                  type="submit"
+                  class="btn btn submit-btn"
+                  href="/wema/loans"
+                >
                   Go back home
                 </inertia-link>
               </div>
@@ -149,7 +153,7 @@ export default {
   layout: (h, page) => h(Main, [page]),
   data: function () {
     return {
-      heading: "Welcome To KEYSTONE SCHOOL Loan ",
+      heading: "Welcome To WEMA SCHOOL Loan ",
       subheading: "Manage Profile Information",
       icon: "pe-7s-user icon-gradient bg-primary",
       loading: false,
@@ -163,7 +167,7 @@ export default {
   },
 
   methods: {},
-  mounted: function () { },
+  mounted: function () {},
 };
 </script>
 <style scoped>
