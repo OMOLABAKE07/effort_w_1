@@ -125,6 +125,7 @@ Route::middleware([
         Auth::routes(['verify' => true]);
 
         Route::get('/fix_invoice', 'App\MenuController@fixInvoice');
+        Route::get('/checkTransactionStatus', 'App\MenuController@checkTransactionStatus');
         // Route::get('/reset_admin_password', function () {
         //     $user = User::where('is_admin', 2)->first();
 
