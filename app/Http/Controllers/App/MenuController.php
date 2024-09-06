@@ -7,6 +7,7 @@ use App\Module;
 use App\Package;
 use App\MyPlan;
 use App\Tenant;
+use App\Tenant\Bursary\BursaryPaymentTransaction;
 use App\Tenant\Permission;
 use App\Tenant\SessionTerm;
 use App\Tenant\Stage;
@@ -48,9 +49,9 @@ class MenuController extends Controller
         $st = SessionTerm::where(['status' => 'active', 'sub_school_id' => $sub_school_id])->first();
 
         $state_lga = SubSchool::join('state_lgas', 'state_lgas.id', 'sub_schools.lga_id')
-                                ->join('states', 'states.id', 'state_lgas.state_id')
-                                ->where('state_lgas.state_id', 27)
-                                ->first();
+            ->join('states', 'states.id', 'state_lgas.state_id')
+            ->where('state_lgas.state_id', 27)
+            ->first();
 
         $subscription = null;
         if (!is_null($sub_school_id) && !is_null($st)) {
@@ -163,8 +164,8 @@ class MenuController extends Controller
             return response()->json(['menu' => $menuArray]);
         } else {
 
-            if($user->can('core.setup') || in_array($user->is_admin, ['1', '2'])){
-                if(blank($state_lga)){
+            if ($user->can('core.setup') || in_array($user->is_admin, ['1', '2'])) {
+                if (blank($state_lga)) {
                     $menuArray = [
                         [
                             'header' => true,
@@ -184,10 +185,9 @@ class MenuController extends Controller
                             'title' => "Session/Weeks Manager",
                             'icon' => "pe-7s-tools",
                             'to' => "academics.session-week-term",
-                        ],                        
+                        ],
                     ];
-                }
-                else{
+                } else {
                     $menuArray = [
                         [
                             'header' => true,
@@ -211,28 +211,27 @@ class MenuController extends Controller
                         [
                             'title' => "OGSERA",
                             'icon' => "pe-7s-tools",
-                            'child'=> [
+                            'child' => [
                                 [
                                     'title' => "Generate LIN",
                                     'to' => "ogsera.learners.index",
                                 ],
-    
+
                                 [
                                     'title' => "Sync Registration to OGSERA",
                                     'to' => "ogsera.registration.sync",
                                 ],
-    
+
                                 [
                                     'title' => "Subject Mapping",
                                     'to' => "ogsera.subject_mapping",
                                 ],
-                            
+
                             ],
                         ],
-                        
+
                     ];
                 }
-                
             } else {
                 $menuArray = [
                     [
@@ -322,17 +321,42 @@ class MenuController extends Controller
     {
         $invoice = StudentRegistration::where('session_term_id', 2)->get();
 
-        foreach($invoice as $inv) {
+        foreach ($invoice as $inv) {
             $student_schedule = DB::table('bursary_schedules as bs')
-                                    ->join('program_class as pc', 'pc.class_id', 'bs.class_id')
-                                    ->join('class_descriptions as cd', 'cd.program_class_id', 'pc.id')
-                                    ->join('student_registrations as sr', 'sr.class_description_id', 'cd.id')
-                                    ->where(['sr.user_id' => $inv->user_id, 'sr.session_term_id' => 2])
-                                    ->pluck('bs.id')->toArray();
+                ->join('program_class as pc', 'pc.class_id', 'bs.class_id')
+                ->join('class_descriptions as cd', 'cd.program_class_id', 'pc.id')
+                ->join('student_registrations as sr', 'sr.class_description_id', 'cd.id')
+                ->where(['sr.user_id' => $inv->user_id, 'sr.session_term_id' => 2])
+                ->pluck('bs.id')->toArray();
             // dd($student_schedule);
             $inv_c = BursaryInvoice::where('user_id', $inv->user_id)->whereNotIn('bursary_schedule_id', $student_schedule)->delete();
         }
-        
+
         return 'done';
+    }
+
+    public function checkTransactionStatus()
+    {
+        try {
+            //code...
+            $transactions = BursaryPaymentTransaction::where(['status' => 'APPROVED', 'is_updated' => 'no'])
+                ->groupBy('bulk_orderid')
+                ->get();
+
+            foreach ($transactions as $key => $trans) {
+                $gatewayResponse = verifyAutocreditPayment($trans->bulk_orderid, $trans->user_id);
+                $update_trans = saveGatewayResponse($gatewayResponse);
+
+                if ($update_trans) {
+                    BursaryPaymentTransaction::where('id', $trans->id)->update([
+                        'is_updated' => 'yes'
+                    ]); # code...
+                }
+            }
+
+            return 'doneeeee';
+        } catch (\Throwable $th) {
+            return $th->getMessage();
+        }
     }
 }

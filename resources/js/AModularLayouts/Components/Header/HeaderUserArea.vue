@@ -59,7 +59,9 @@
                     <li class="nav-item">
                       <inertia-link
                         :href="
-                          $route('minipay.app.profile', { id: $page.auth.user.id })
+                          $route('minipay.app.profile', {
+                            id: $page.auth.user.id,
+                          })
                         "
                         class="nav-link"
                         @click="closeDropdown"
@@ -145,11 +147,13 @@
               {{
                 $page.auth.user.staff || $page.auth.roles.includes("staff")
                   ? "Staff"
-                  : $page.auth.user.student || $page.auth.roles.includes("student")
+                  : $page.auth.user.student ||
+                    $page.auth.roles.includes("student")
                   ? "Student"
-                  : $page.auth.user.guardian || $page.auth.roles.includes("parent")
+                  : $page.auth.user.guardian ||
+                    $page.auth.roles.includes("parent")
                   ? "Parent"
-                  :$page.auth.roles.includes("prospective")
+                  : $page.auth.roles.includes("prospective")
                   ? "Prospective"
                   : "Admin"
               }}
@@ -749,16 +753,15 @@ export default {
     fill2: { gradient: ["#ff0844", "#ffb199"] },
     fill3: { gradient: ["#f6d365", "#fda085"] },
     showDrawerSection: false,
-    Quizs:[],
-    homeworks:[],
+    Quizs: [],
+    homeworks: [],
   }),
 
   methods: {
     doLogout() {
       this.$cookies.remove("current_sub_school");
       // this.$cookies.remove("current_sub_school");
-      this.$inertia.post(this.$route("minipay.logout"))
-      .then(() => {
+      this.$inertia.post(this.$route("minipay.logout")).then(() => {
         this.$inertia.visit("/minipay", {
           replace: false,
           preserveState: false,
@@ -766,14 +769,12 @@ export default {
           only: [],
         });
         window.location = "/minipay";
-      })
+      });
     },
     closeDropdown() {
       this.$refs.dropdown.visible = false;
     },
   },
-  mounted() {
-
-  },
+  mounted() {},
 };
 </script>
