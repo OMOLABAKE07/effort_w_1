@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 class BursaryPaymentTransaction extends Model
 {
     protected $table = 'bursary_payment_transactions';
-    protected $guarded = ['id'];
+    protected $guarded = [];
 
     public function student()
     {

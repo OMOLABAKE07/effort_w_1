@@ -28,7 +28,7 @@ function verifyAutocreditPayment($transref, $user_id)
       'resp_desc' => $response['data']['orderid'],
       'pan' => $response['data']['orderid'],
       'raw_response' => json_encode($response['data']),
-      'status' => strtolower($response['data']['status']) == 'approved' ? 'APPROVED' : 'DECLINED',
+      'status' => strtolower($response['data']['status']) == 'APPROVED' ? 'APPROVED' : 'DECLINED',
       'trans_date' => $response['data']['date_paid'],
       // 'amount_paid' => $result['data']['payment']['chargedAmount'],
     ];
@@ -121,7 +121,6 @@ function verifyXpressPay($transref, $user_id)
  */
 function saveGatewayResponse($gatewayResponse)
 {
-
   $transaction = BursaryPaymentTransaction::where('bulk_orderid', $gatewayResponse['transref'])->where('user_id', $gatewayResponse['user_id'])->get();
 
   foreach ($transaction as $key => $transaction) {
@@ -132,14 +131,13 @@ function saveGatewayResponse($gatewayResponse)
     $transaction->status = $gatewayResponse['status'];
     $transaction->trans_date = $gatewayResponse['trans_date'];
     // $transaction->amount_paid = $gatewayResponse['amount_paid'];
-
+    $transaction->save();
+    
     if ($transaction->status = 'APPROVED') {
       // Call UpdateInvoicePayment function to update paid_amount in BursaryInvoice
       UpdateInvoicePayment($transaction->user_id, $transaction->bursary_schedule_id, $transaction->amount_paid);
     }
 
-
-    $transaction->save();
 
     activity()
       ->withProperties($transaction)->log($transaction->status . ' transaction created for ' . $transaction->description);
