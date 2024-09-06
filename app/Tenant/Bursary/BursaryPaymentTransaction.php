@@ -2,6 +2,7 @@
 
 namespace App\Tenant\Bursary;
 
+use App\Tenant\SessionTerm;
 use App\Tenant\Student;
 use App\Tenant\User;
 use Illuminate\Database\Eloquent\Model;
@@ -36,5 +37,16 @@ class BursaryPaymentTransaction extends Model
         return $this->belongsTo(BursarySchedule::class, 'bursary_schedule_id', 'id');
     }
 
-    
+    public static function boot()
+    {
+        parent::boot();
+        static::updated(function ($transaction) {
+            dispatch(function () use ($transaction) {
+                if ($transaction->status = 'APPROVED') {
+                    // Call UpdateInvoicePayment function to update paid_amount in BursaryInvoice
+                    UpdateInvoicePayment($transaction->user_id, $transaction->bursary_schedule_id, $transaction->amount_paid);
+                }
+            });
+        });
+    }
 }
