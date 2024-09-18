@@ -19,7 +19,7 @@ class BursaryPaymentTransaction extends Model
 
     public function sesterm()
     {
-        return $this->belongsTo(SessionTerm::class,);
+        return $this->belongsTo(SessionTerm::class);
     }
 
     public function payschedule()
@@ -42,7 +42,7 @@ class BursaryPaymentTransaction extends Model
         parent::boot();
         static::updated(function ($transaction) {
             dispatch(function () use ($transaction) {
-                if ($transaction->status = 'APPROVED') {
+                if ($transaction->status == 'APPROVED') {
                     // Call UpdateInvoicePayment function to update paid_amount in BursaryInvoice
                     UpdateInvoicePayment($transaction->user_id, $transaction->bursary_schedule_id, $transaction->amount_paid);
                 }
