@@ -245,7 +245,7 @@ export default {
   components: {
     Spinner,
     VueElementLoading,
-    PlansModal
+    PlansModal,
   },
   data() {
     return {
@@ -264,8 +264,8 @@ export default {
         remember: null,
         lga_id: "",
         state: "",
-        wema_account_number: '',
-        wemaAccount: 'yes'
+        wema_account_number: "",
+        wemaAccount: "yes",
       },
       verifiedAccount: null,
       schools: {},
@@ -326,7 +326,7 @@ export default {
         .get(this.$route("app.states"))
         .then((res) => {
           this.states = res.data;
-          this.states.splice(26, 1);
+          // this.states.splice(26, 1);
           // console.log(this.filteredState);
         })
         .catch((err) => {
@@ -386,18 +386,21 @@ export default {
         });
     },
     helpdesk() {
-      window.open('https://helpdesk.wedu.net', '_blank');
+      window.open("https://helpdesk.wedu.net", "_blank");
     },
     verifyAccount() {
       if (this.form.wema_account_number.length == 10) {
-        this.verifyLoading = true
-        axios.post("/wema/verify_account", this.form)
-          .then(res => {
-            this.verifiedAccount = res.data.response
+        this.verifyLoading = true;
+        axios
+          .post("/wema/verify_account", this.form)
+          .then((res) => {
+            this.verifiedAccount = res.data.response;
           })
-          .finally(() => { this.verifyLoading = false })
+          .finally(() => {
+            this.verifyLoading = false;
+          });
       }
-    }
+    },
   },
   mounted() {
     this.getAllState();

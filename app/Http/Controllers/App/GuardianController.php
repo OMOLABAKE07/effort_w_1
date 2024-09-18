@@ -42,7 +42,7 @@ class GuardianController extends Controller
         // parent creation form field validation
         $validatedData = $request->validate([
             'firstName' => 'required',
-            'lastName' => 'required',
+            // 'lastName' => 'required',
             $request->input('email') == '' ? '' : 'email' => 'unique:users|max:255',
             'phone' => 'required|unique:users|max:255',
             'sex' => 'required'
@@ -221,18 +221,30 @@ class GuardianController extends Controller
         activity()
             ->performedOn($user)
             ->withProperties([
-                'Previous firstname' => $users->fname, 'New firstname' => $request->input('fname'),
-                'Previous lastname' => $users->lname, 'New lastname' => $request->input('lname'),
-                'Previous middlename' => $users->mname, 'New middlename' => $request->input('mname'),
-                'Previous email' => $users->email, 'New email' => $request->input('email'),
-                'Previous phone' => $users->phone, 'New phone' => $request->input('phone'),
-                'Previous sex' => $users->sex, 'New sex' => $request->input('sex'),
-                'Previous D.O.B' => $users->dob, 'New D.O.B' => $request->input('dob'),
-                'Previous address' => $users->address, 'New address' => $request->input('address'),
-                'Previous State' => $old_lga == null ? '' : $old_lga[0]->stname, 'New State' => $new_lga == null ? '' : $new_lga[0]->stname,
-                'Previous lga' => $old_lga == null ? '' : $old_lga[0]->lganame, 'New lga' => $new_lga == null ? '' : $new_lga[0]->lganame,
-                'Previous religion' => $users->religion, 'New religion' => $request->input('religion'),
-                'Previous occupation' => $guardians->occupation, 'New occupation' => $request->input('occupation')
+                'Previous firstname' => $users->fname,
+                'New firstname' => $request->input('fname'),
+                'Previous lastname' => $users->lname,
+                'New lastname' => $request->input('lname'),
+                'Previous middlename' => $users->mname,
+                'New middlename' => $request->input('mname'),
+                'Previous email' => $users->email,
+                'New email' => $request->input('email'),
+                'Previous phone' => $users->phone,
+                'New phone' => $request->input('phone'),
+                'Previous sex' => $users->sex,
+                'New sex' => $request->input('sex'),
+                'Previous D.O.B' => $users->dob,
+                'New D.O.B' => $request->input('dob'),
+                'Previous address' => $users->address,
+                'New address' => $request->input('address'),
+                'Previous State' => $old_lga == null ? '' : $old_lga[0]->stname,
+                'New State' => $new_lga == null ? '' : $new_lga[0]->stname,
+                'Previous lga' => $old_lga == null ? '' : $old_lga[0]->lganame,
+                'New lga' => $new_lga == null ? '' : $new_lga[0]->lganame,
+                'Previous religion' => $users->religion,
+                'New religion' => $request->input('religion'),
+                'Previous occupation' => $guardians->occupation,
+                'New occupation' => $request->input('occupation')
             ])
             ->log('Updated a Parent\'s details at ' . $school_name);
 
