@@ -70,6 +70,8 @@ class MyWardController extends Controller
             ->where('status', 'complete')
             ->update(['paid_amount' => DB::raw('schedule_amount')]);
 
+        BursaryInvoice::where('status', 'complete')
+            ->update(['balance' => DB::raw(0)]);
         return true;
     }
 }
