@@ -147,7 +147,6 @@ class PayInfo extends Controller
                      */
                     $scheTrans = checkPaid($user_id, $sche->id);
 
-                    // dd($scheTrans, $sche->amount);
                     //get session term of all required variables
                     $owingSes = SessionTerm::where('id', $owingST)->first();
                     $regSes = SessionTerm::where('id', $reg->session_term_id)->first();
@@ -163,7 +162,6 @@ class PayInfo extends Controller
                      */
                     if ($scheTrans < $sche->amount) {
 
-                        // dd($owingSes->term_id > $regSes->term_id, $owingSes->session_id > $regSes->session_id);
                         if ($owingSes->term_id > $regSes->term_id || $owingSes->session_id > $regSes->session_id) {
                             $owingStatus = 'owing';
                         }
@@ -171,7 +169,6 @@ class PayInfo extends Controller
                         $class_id =  $reg->class_description->myClass->class_id;
                         $pay_cat =  $reg->bursary_payment_category_id;
 
-                        // dd($owingST, $class_id, $pay_cat);
                         break 2;
                     } else {
                         //$owingST = $reg->session_term_id;
@@ -179,7 +176,6 @@ class PayInfo extends Controller
                         $pay_cat =  $reg->bursary_payment_category_id;
                         //break;
 
-                        // dd($class_id, $pay_cat);
                     }
 
                     // if (($owingSes->session_id != $regSes->session_id) && ($scheTrans < $sche->amount)) {
@@ -223,7 +219,6 @@ class PayInfo extends Controller
              */
             $stuReg = StudentRegistration::where('session_term_id', $owingST)->where('user_id', $user_id)->first();
 
-            // dd($stuReg);
             $class_id =  $stuReg->class_description->myClass->class_id;
             $pay_cat =  $stuReg->bursary_payment_category_id;
 

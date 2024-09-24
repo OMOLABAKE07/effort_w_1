@@ -372,7 +372,6 @@ function getSchedule($subschool_id, $class_id, $owingST, $pay_cat, $pay_option, 
         if ($scheTransAmount < $Sche['amount']) {
             $Sche['paid'] = $scheTransAmount;
 
-            dd($Sche);
             array_push($scheduleData, $Sche);
         }
     }
