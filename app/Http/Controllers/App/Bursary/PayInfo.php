@@ -135,7 +135,6 @@ class PayInfo extends Controller
                     })
                     ->get();
 
-
                 /*******************
                  * ///for each of the schedule, check if the student is not owing
                  ////declear the default owing session term as the bursary active paymant term
@@ -162,18 +161,21 @@ class PayInfo extends Controller
                      * /////if the amount paid is less than the schedule amount, then the student is still owing. break the loop
                      */
                     if ($scheTrans < $sche->amount) {
+
                         if ($owingSes->term_id > $regSes->term_id || $owingSes->session_id > $regSes->session_id) {
                             $owingStatus = 'owing';
                         }
                         $owingST = $reg->session_term_id;
                         $class_id =  $reg->class_description->myClass->class_id;
                         $pay_cat =  $reg->bursary_payment_category_id;
+
                         break 2;
                     } else {
                         //$owingST = $reg->session_term_id;
                         $class_id =  $reg->class_description->myClass->class_id;
                         $pay_cat =  $reg->bursary_payment_category_id;
                         //break;
+
                     }
 
                     // if (($owingSes->session_id != $regSes->session_id) && ($scheTrans < $sche->amount)) {
@@ -216,6 +218,7 @@ class PayInfo extends Controller
              * check if student is registered for the owing bursary term
              */
             $stuReg = StudentRegistration::where('session_term_id', $owingST)->where('user_id', $user_id)->first();
+
             $class_id =  $stuReg->class_description->myClass->class_id;
             $pay_cat =  $stuReg->bursary_payment_category_id;
 
@@ -223,8 +226,12 @@ class PayInfo extends Controller
                 /**************
                  * ////now that you have gotten the owing session term, get the payment scheduled for that session term
                  */
+
+                // dd($subschool_id, $class_id, $owingST, $pay_cat, 'COMPULSORY', $user_id);
                 $compulsorySchedule =  getSchedule($subschool_id, $class_id, $owingST, $pay_cat, 'COMPULSORY', $user_id);
+
                 $optionalSche =  getSchedule($subschool_id, $class_id, $owingST, $pay_cat, 'OPTIONAL', $user_id);
+                dd($compulsorySchedule, $optionalSche);
             } else {
                 /*****************
                  * return that student is not registeres for the owing session term
@@ -240,9 +247,11 @@ class PayInfo extends Controller
      */
     public function pendingPayment(Request $request)
     {
-        $public_key = TenantGateway::where('tenant_id', tenant('id'))->with('gateway')->first()->gateway_public_key;
+        $tenant_gateway = TenantGateway::where('tenant_id', tenant('id'))->with('gateway')->first();
+        $public_key = $tenant_gateway->gateway_public_key;
 
         $data = $request->all();
+        $data[0]['merchant_id'] = $tenant_gateway->gateway_merchant_id;
         ///generate hash value for express
         $options = array(
             "amount" => $data[0]['instValue'],
@@ -269,6 +278,9 @@ class PayInfo extends Controller
             $user = User::where('id', $data[0]['user_id'])->first();
             $payment_email = createPaymentEmail($user);
             $data[0]['admin_email'] = $payment_email;
+        }
+        if (request()->user()->phone) {
+            $data[0]['admin_phone'] = request()->user()->phone;
         }
         foreach ($request->all() as $key => $datas) {
             /////first check if user has made complete payment previously
@@ -351,6 +363,9 @@ class PayInfo extends Controller
         switch ($gatewayname) {
             case 'auto_credit':
                 $gatewayResponse = verifyAutocreditPayment($request->get('transref'), $request->get('user_id'));
+                break;
+            case 'skoolpay':
+                $gatewayResponse = verifySkoolPayPayment($request->get('transref'), $request->get('user_id'));
                 break;
             case 'xpress_pay':
                 $gatewayResponse = verifyXpressPay($request->get('transref'), $request->get('user_id'));

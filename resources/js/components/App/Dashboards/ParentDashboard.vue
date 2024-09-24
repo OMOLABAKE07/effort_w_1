@@ -635,7 +635,7 @@ export default {
         .post("/bursary/pending/payment")
         .then(({ data }) => {
           eventBus.$emit("pendingAcceptanceFee", {
-            data: arr,
+            data: data.data,
             hash: data.xpress,
           });
         })
