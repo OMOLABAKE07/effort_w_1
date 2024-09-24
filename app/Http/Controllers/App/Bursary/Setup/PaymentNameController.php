@@ -24,47 +24,46 @@ class PaymentNameController extends Controller
             'bank' => 'required',
             'fee_bearer' => 'required',
         ]);
-        
+
 
         $agent = Agent::where('id', tenant('agent_id'))->first();
-        
+
         $bankDetail = explode(", ", $request->input('bank'));
-        
+
         $accountName =  '';
-        
-        if($agent->org_name == 'WEMA BANK') {
-            $url = "http://wema-alatdev-apimgt.azure-api.net/alat-faith-tems/api/v1/Customer/TamsCustomerDetails/".$request->input('account_number');
+
+        if ($agent->org_name == 'WEMA BANK') {
+            $url = "http://wema-alatdev-apimgt.azure-api.net/alat-faith-tems/api/v1/Customer/TamsCustomerDetails/" . $request->input('account_number');
             $curl = curl_init($url);
-    
+
             curl_setopt($curl, CURLOPT_CUSTOMREQUEST, "GET");
             curl_setopt($curl, CURLOPT_URL, $url);
             curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
-    
+
             # Request headers
             $headers = array(
                 'Cache-Control: no-cache',
-                'Ocp-Apim-Subscription-Key: eb21d081eb024bfbb85b82d483993ee7',);
+                'Ocp-Apim-Subscription-Key: eb21d081eb024bfbb85b82d483993ee7',
+            );
             curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
-    
+
             $resp = curl_exec($curl);
             curl_close($curl);
-            
+
             $res = json_decode($resp);
             $accountName = $res->response->name;
-            
         } else {
             /////////////connecting to paystack API to validate account number
             $response = Http::withHeaders([
                 'Authorization' => 'Bearer sk_test_0d6f9bd91b2f78af2f23d1198ab8dbcd2fc6a9a9',
                 'Cache-Control' => 'no-cache'
             ])->get("https://api.paystack.co/bank/resolve?account_number=" . $request->input('account_number') . "&bank_code=" . $bankDetail[0]);
-    
+
             if ($response['status'] == false) {
                 return response()->json(['message' => $response['message']], 422);
             }
-            
+
             $accountName = $response['data']['account_name'];
-            
         }
 
         // $response = Http::post('https://www.autocredit.cc/api/revhead', [
@@ -122,7 +121,7 @@ class PaymentNameController extends Controller
             ]);
 
             $tenant = Tenant::where('id', tenant('id'))->first();
-            if(is_null($tenant->settlement_account)) {
+            if (is_null($tenant->settlement_account)) {
                 $tenant->settlement_account = $request->input('account_number');
                 $tenant->bank_name = $bankDetail[1];
                 $tenant->save();
@@ -172,6 +171,58 @@ class PaymentNameController extends Controller
         return $this->switch_module_status($request->get('id'), $request->get('status'));
     }
 
+    public function updateRevenueCode(Request $request)
+    {
+        $tenant_id = tenant('id');
+
+        $tenantGatewayData = TenantGateway::where('tenant_id', $tenant_id)
+            ->select('gateway_merchant_id', 'gateway_public_key', 'gateway_private_key')
+            ->first();
+
+        $merchantId = $tenantGatewayData->gateway_merchant_id;
+
+        $response = Http::withHeaders([
+            "access-control-allow-credentials" => "false",
+            "access-control-allow-headers" => "status,content-type,server,x-powered-by,access-control-allow-origin,date",
+            "access-control-allow-methods" => "GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE, PATCH",
+            "access-control-allow-origin" => "*",
+            "accept" => 'application/json',
+            'publicKey' => $tenantGatewayData->gateway_public_key, // Include publicKey in headers
+            'privateKey' => $tenantGatewayData->gateway_private_key, // Include privateKey in headers
+        ])
+
+            ->post('https://live.skoolpay.ng/api/update_revenue/' . $merchantId, [
+
+                'revenue_name' => $request->paydata['name'],
+                'bank_name' => $request->paydata['bank_name'],
+                'bank_code' => $request->paydata['bank_code'],
+                'bank_account_number' => $request->paydata['account_number'],
+                'bank_account_name' => $request->paydata['account_name'],
+                'publicKey' => $tenantGatewayData->gateway_public_key,
+                'privateKey' => $tenantGatewayData->gateway_private_key,
+
+            ]);
+
+
+        $api_response = $response->json();
+
+        if ($api_response['status'] === "success") {
+
+            $updateMerchantId = BursaryPaymentName::where('id', $request->paydata['id'])->first();
+
+            if ($updateMerchantId) {
+                $updateMerchantId->update([
+                    'old_revenue_code' => $request->paydata['rev_code'],
+                    'rev_code' => $api_response['data']['revenue_code'],
+                ]);
+            }
+
+            return response()->json(['message' => 'Revenue code updated successfully.']);
+        } else {
+            return response()->json(['message' => 'Record not found.'], 404);
+        }
+    }
+
 
     /**
      * 
@@ -210,16 +261,15 @@ class PaymentNameController extends Controller
 
         $bankDetail = explode(", ", $request->input('bank'));
         $agent = Agent::where('id', tenant('agent_id'))->first();
-        
-        if($agent->org_name != 'WEMA BANK') {
+
+        if ($agent->org_name != 'WEMA BANK') {
             /////////////connecting to paystack API to validate account number
             $response = Http::withHeaders([
                 'Authorization' => 'Bearer sk_test_0d6f9bd91b2f78af2f23d1198ab8dbcd2fc6a9a9',
                 'Cache-Control' => 'no-cache'
             ])->get("https://api.paystack.co/bank/resolve?account_number=" . $request->input('account_number') . "&bank_code=" . $bankDetail[0]);
-    
+
             return $response;
-            
         }
     }
 
@@ -233,45 +283,44 @@ class PaymentNameController extends Controller
 
         $bankDetail = explode(", ", $request->input('bank'));
         $agent = Agent::where('id', tenant('agent_id'))->first();
-        
+
         $accountName =  '';
-        
-        if($agent->org_name == 'WEMA BANK') {
-            $url = "http://wema-alatdev-apimgt.azure-api.net/alat-faith-tems/api/v1/Customer/TamsCustomerDetails/".$request->input('account_number');
+
+        if ($agent->org_name == 'WEMA BANK') {
+            $url = "http://wema-alatdev-apimgt.azure-api.net/alat-faith-tems/api/v1/Customer/TamsCustomerDetails/" . $request->input('account_number');
             $curl = curl_init($url);
-    
+
             curl_setopt($curl, CURLOPT_CUSTOMREQUEST, "GET");
             curl_setopt($curl, CURLOPT_URL, $url);
             curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
-    
+
             # Request headers
             $headers = array(
                 'Cache-Control: no-cache',
-                'Ocp-Apim-Subscription-Key: eb21d081eb024bfbb85b82d483993ee7',);
+                'Ocp-Apim-Subscription-Key: eb21d081eb024bfbb85b82d483993ee7',
+            );
             curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
-    
+
             $resp = curl_exec($curl);
             curl_close($curl);
-    
+
             $res = json_decode($resp);
             $accountName = $res->response->name;
-            
         } else {
             /////////////connecting to paystack API to validate account number
             $response = Http::withHeaders([
                 'Authorization' => 'Bearer sk_test_0d6f9bd91b2f78af2f23d1198ab8dbcd2fc6a9a9',
                 'Cache-Control' => 'no-cache'
             ])->get("https://api.paystack.co/bank/resolve?account_number=" . $request->input('account_number') . "&bank_code=" . $bankDetail[0]);
-    
+
             if ($response['status'] == false) {
                 return response()->json(['message' => $response['message']], 422);
             }
-            
+
             $accountName = $response['data']['account_name'];
-            
         }
 
-        
+
 
         $rev_code =  strtoupper(mb_substr($bankDetail[1], 0, 2)) . substr(str_shuffle("0123456789"), 0, 5);
         $payname = BursaryPaymentName::find($request->input('id'));
@@ -284,7 +333,7 @@ class PaymentNameController extends Controller
         $payname->save();
 
         $tenant = Tenant::where('id', tenant('id'))->first();
-        if(is_null($tenant->settlement_account)) {
+        if (is_null($tenant->settlement_account)) {
             $tenant->settlement_account = $request->input('account_number');
             $tenant->bank_name = $bankDetail[1];
             $tenant->save();
