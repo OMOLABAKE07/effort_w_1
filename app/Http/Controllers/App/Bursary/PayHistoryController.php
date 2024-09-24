@@ -158,62 +158,39 @@ class PayHistoryController extends Controller
     //func to get student pay stats for admin
     public function getPayStats(Request $request)
     {
-        $subschool_id = Cookie::get('current_sub_school');
-        $user_id = $request->input('studentID');
-        $ses_term = $request->input('sesTermID');
+        $id = $request->get('id');
+        $trans = BursaryPaymentTransaction::where('id', $id)->first();
+        $user = User::where('id', $trans->user_id)->first();
 
-        $registration = StudentRegistration::where('user_id', $user_id)->whereHas('class_description.myClass.myProgramme.division', function (Builder $query) use ($subschool_id, $ses_term) {
-            // $registration = StudentRegistration::where('user_id', $user_id)->whereHas('class_description.myClass.division', function(Builder $query) use ($subschool_id, $ses_term){
-            $query->where(['sub_school_id' => $subschool_id, 'session_term_id' => $ses_term]);
-        })->first();
+        $gatewayname = TenantGateway::where('tenant_id', tenant('id'))->with('gateway')->first()->gateway->code;
+        switch ($gatewayname) {
+            case 'skoolpay':
+                $gatewayResponse = verifySkoolPayPayment($trans->bulk_orderid, $trans->user_id);
+                break;
+            case 'xpress_pay':
+                $gatewayResponse = verifyXpressPay($trans->bulk_orderid, $trans->user_id);
+                break;
+            default:
+                $gatewayResponse = verifySkoolPayPayment($trans->bulk_orderid, $trans->user_id);
+        }
 
-        /***********
-         * //////get the compulsory schedule
-         */
-        $Compschedule = BursarySchedule::where([['sub_school_id', $subschool_id], ['status', 'active'], ['class_id', $registration->class_description->myClass->class_id], ['session_term_id', $registration->session_term_id], ['bursary_payment_category_id', $registration->bursary_payment_category_id]])->whereHas('paymentname', function (Builder $query) {
-            // $Compschedule = BursarySchedule::where([['sub_school_id', $subschool_id], ['class_id', $registration->class_description->myClass->class_id], ['session_term_id', $registration->session_term_id], ['bursary_payment_category_id', $registration->bursary_payment_category_id]])->whereHas('paymentname', function (Builder $query){
-            $query->where(['pay_option' => 'COMPULSORY', 'status' => 'active']);
-        })->sum('amount');
+        saveGatewayResponse($gatewayResponse);
 
-        /***********
-         * //////get the optional schedule
-         */
-        $Optionschedule = BursarySchedule::where([['sub_school_id', $subschool_id], ['status', 'active'], ['class_id', $registration->class_description->myClass->class_id], ['session_term_id', $registration->session_term_id], ['bursary_payment_category_id', $registration->bursary_payment_category_id]])->whereHas('paymentname', function (Builder $query) {
-            $query->where(['pay_option' => 'OPTIONAL', 'status' => 'active']);
-        })->sum('amount');
+        activity()->performedOn($trans)->withProperties($trans)->log('Updated Payment Status for ' . $user->fname . ' ' . $user->lname);
 
-        //get student compulsory transactions
-        $Comptransaction = DB::table('bursary_payment_transactions')
-            ->join('bursary_schedules', 'bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
-            ->join('bursary_payment_names', 'bursary_payment_names.id', '=', 'bursary_schedules.bursary_payment_name_id')
-            ->where([
-                'bursary_schedules.sub_school_id' => $subschool_id, 'bursary_payment_names.pay_option' => 'COMPULSORY',
-                'bursary_payment_transactions.session_term_id' => $ses_term
-            ])
-            ->where(['bursary_payment_transactions.user_id' => $user_id, 'bursary_payment_transactions.status' => 'APPROVED'])
-            ->select('bursary_payment_transactions.*', 'bursary_payment_names.name', 'bursary_payment_names.id as pnid')->sum('amount_paid');
+        return true;
 
-        //get student optional transactions
-        $Optransaction = DB::table('bursary_payment_transactions')
-            ->join('bursary_schedules', 'bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
-            ->join('bursary_payment_names', 'bursary_payment_names.id', '=', 'bursary_schedules.bursary_payment_name_id')
-            ->where([
-                'bursary_schedules.sub_school_id' => $subschool_id, 'bursary_payment_names.pay_option' => 'OPTIONAL',
-                'bursary_payment_transactions.session_term_id' => $ses_term
-            ])
-            ->where(['bursary_payment_transactions.user_id' => $user_id, 'bursary_payment_transactions.status' => 'APPROVED'])
-            ->select('bursary_payment_transactions.*', 'bursary_payment_names.name', 'bursary_payment_names.id as pnid')->sum('amount_paid');
+        // $response = Http::withHeaders([
+        //     'Cache-Control' => 'no-cache'
+        // ])->get(env('AUTO_CREDIT_URL2', 'https://live.autocredit.cc')."/payments/$trans->bulk_orderid?token=$private_key");                              
 
-        //get compulsory balance
-        $Compbalance = $Compschedule - $Comptransaction;
+        // if($response['status'] == 'success'){
+        //     $trans->status = $response['data']['status'] == 'approved' ? 'APPROVED' : 'DECLINED';
+        //     $trans->save();
+        // } else {
+        //     return response()->json(['message' =>'Transaction not found.'], 422);
+        // }       
 
-        //get option balance
-        $Optbalance = $Optionschedule - $Optransaction;
-
-        return response()->json([
-            'Compschedule' => $Compschedule, 'Optionschedule' => $Optionschedule, 'Comptransaction' => $Comptransaction,
-            'Optransaction' => $Optransaction, 'Compbalance' => $Compbalance, 'Optbalance' => $Optbalance
-        ]);
     }
 
     //get fee breakdown for admin
@@ -233,8 +210,11 @@ class PayHistoryController extends Controller
              * //////get the compulsory schedule
              */
             $Compschedule = BursarySchedule::where([
-                ['sub_school_id', $subschool_id], ['class_id', $registration->class_description->myClass->class_id],
-                ['session_term_id', $registration->session_term_id], ['status', 'active'], ['bursary_payment_category_id', $registration->bursary_payment_category_id]
+                ['sub_school_id', $subschool_id],
+                ['class_id', $registration->class_description->myClass->class_id],
+                ['session_term_id', $registration->session_term_id],
+                ['status', 'active'],
+                ['bursary_payment_category_id', $registration->bursary_payment_category_id]
             ])
                 ->whereHas('paymentname', function (Builder $query) {
                     $query->where(['pay_option' => 'COMPULSORY', 'status' => 'active']);
@@ -248,8 +228,10 @@ class PayHistoryController extends Controller
                     ->join('bursary_schedules', 'bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
                     ->join('bursary_payment_names', 'bursary_payment_names.id', '=', 'bursary_schedules.bursary_payment_name_id')
                     ->where([
-                        'bursary_schedules.sub_school_id' => $subschool_id, 'bursary_payment_names.pay_option' => 'COMPULSORY',
-                        'bursary_payment_transactions.session_term_id' => $ses_term, 'bursary_payment_transactions.bursary_schedule_id' => $Compsche->id,
+                        'bursary_schedules.sub_school_id' => $subschool_id,
+                        'bursary_payment_names.pay_option' => 'COMPULSORY',
+                        'bursary_payment_transactions.session_term_id' => $ses_term,
+                        'bursary_payment_transactions.bursary_schedule_id' => $Compsche->id,
                         'bursary_payment_transactions.status' => 'APPROVED'
                     ])
                     ->where(['bursary_payment_transactions.user_id' => $user_id, 'bursary_payment_transactions.status' => 'APPROVED'])
@@ -276,8 +258,11 @@ class PayHistoryController extends Controller
              * //////get the optional schedule
              */
             $Optionschedule = BursarySchedule::where([
-                ['sub_school_id', $subschool_id], ['class_id', $registration->class_description->myClass->class_id], ['status', 'active'],
-                ['session_term_id', $registration->session_term_id], ['bursary_payment_category_id', $registration->bursary_payment_category_id]
+                ['sub_school_id', $subschool_id],
+                ['class_id', $registration->class_description->myClass->class_id],
+                ['status', 'active'],
+                ['session_term_id', $registration->session_term_id],
+                ['bursary_payment_category_id', $registration->bursary_payment_category_id]
             ])
                 ->whereHas('paymentname', function (Builder $query) {
                     $query->where(['pay_option' => 'OPTIONAL', 'status' => 'active']);
@@ -291,8 +276,10 @@ class PayHistoryController extends Controller
                     ->join('bursary_schedules', 'bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
                     ->join('bursary_payment_names', 'bursary_payment_names.id', '=', 'bursary_schedules.bursary_payment_name_id')
                     ->where([
-                        'bursary_schedules.sub_school_id' => $subschool_id, 'bursary_payment_names.pay_option' => 'OPTIONAL',
-                        'bursary_payment_transactions.session_term_id' => $ses_term, 'bursary_payment_transactions.bursary_schedule_id' => $Compsche->id,
+                        'bursary_schedules.sub_school_id' => $subschool_id,
+                        'bursary_payment_names.pay_option' => 'OPTIONAL',
+                        'bursary_payment_transactions.session_term_id' => $ses_term,
+                        'bursary_payment_transactions.bursary_schedule_id' => $Compsche->id,
                         'bursary_payment_transactions.status' => 'APPROVED'
                     ])
                     ->where(['bursary_payment_transactions.user_id' => $user_id, 'bursary_payment_transactions.status' => 'APPROVED'])

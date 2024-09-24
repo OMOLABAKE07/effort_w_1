@@ -1,20 +1,43 @@
 <template>
   <div>
     <div class="card-hover-shadow-2x mb-3 card">
-      <VueElementLoading :active="Loading" spinner="line-scale" color="var(--primary)" />
+      <VueElementLoading
+        :active="Loading"
+        spinner="line-scale"
+        color="var(--primary)"
+      />
       <div class="card-header-tab card-header">
-        <div v-if="purpose !== 'admission'" class="card-header-title font-size-lg text-capitalize font-weight-normal">
-          <i class="header-icon pe-7s-cash icon-gradient bg-plum-plate mr-2 "></i>
-          Payment Information <b v-if="sessionTerm != ''"> ({{ sessionTerm.session.sesname + " " +
-        sessionTerm.term.term_name }}) </b>
+        <div
+          v-if="purpose !== 'admission'"
+          class="card-header-title font-size-lg text-capitalize font-weight-normal"
+        >
+          <i
+            class="header-icon pe-7s-cash icon-gradient bg-plum-plate mr-2"
+          ></i>
+          Payment Information
+          <b v-if="sessionTerm != ''">
+            ({{
+              sessionTerm.session.sesname + " " + sessionTerm.term.term_name
+            }})
+          </b>
         </div>
-        <div v-else class="card-header-title font-size-lg text-capitalize font-weight-normal">
-          <i class="header-icon pe-7s-cash icon-gradient bg-plum-plate mr-2 "></i>
+        <div
+          v-else
+          class="card-header-title font-size-lg text-capitalize font-weight-normal"
+        >
+          <i
+            class="header-icon pe-7s-cash icon-gradient bg-plum-plate mr-2"
+          ></i>
           Payment Information for admission
         </div>
         <div class="btn-actions-pane-right actions-icon-btn">
-          <a :href="`${$page.app.web_url}/bursary/invoice/${$page.tenant.id}/${studentID}/${burActiveSesTerm.value}`"
-            target="_blank" type="button" tabindex="0" class="btn btn-alternate btn-lg">
+          <a
+            :href="`${$page.app.web_url}/bursary/invoice/${$page.tenant.id}/${studentID}/${burActiveSesTerm.value}`"
+            target="_blank"
+            type="button"
+            tabindex="0"
+            class="btn btn-alternate btn-lg"
+          >
             <i class="pe-7s-print mr-2"></i>
             <b>Print Invoice</b>
           </a>
@@ -26,15 +49,20 @@
             <div class="input-group-prepend">
               <span class="input-group-text">Session & Term</span>
             </div>
-            <select class="form-control custom-select" v-model="selectedSesTerm" @change="getStudentSchedules()">
-              <option v-for="st in sesterm" :value="st.id" :key="st.id">{{ st.session.sesname + " " + st.term.term_name
-                }}
+            <select
+              class="form-control custom-select"
+              v-model="selectedSesTerm"
+              @change="getStudentSchedules()"
+            >
+              <option v-for="st in sesterm" :value="st.id" :key="st.id">
+                {{ st.session.sesname + " " + st.term.term_name }}
               </option>
             </select>
           </div>
         </div>
         <div class="alert alert-warning" v-if="owingStatus == 'owing'">
-          Note: You need to pay for the previous term you owe before you can pay for this term.
+          Note: You need to pay for the previous term you owe before you can pay
+          for this term.
         </div>
         <div v-if="owingStatus == 'not_registered'">
           <div class="alert alert-warning">
@@ -43,17 +71,29 @@
         </div>
         <div v-else>
           <!-- compulsory pay single -->
-          <div class="main-card mb-1 card shadow-none" v-if="compulsorySchedule.length > 0">
+          <div
+            class="main-card mb-1 card shadow-none"
+            v-if="compulsorySchedule.length > 0"
+          >
             <div class="card-header">
-              <i class="header-icon pe-7s-cash icon-gradient bg-plum-plate"></i>Compulsory Payment &nbsp;
-              <b-badge href="#" variant="info" id="comp" pill><i class="fa fa-question"
-                  aria-hidden="true"></i></b-badge>
-              <b-popover target="comp" :placement="'right'" title="Compulsory Pay" triggers="hover focus"
-                :content="'Here show the lists of required fee you need to pay.'">
+              <i class="header-icon pe-7s-cash icon-gradient bg-plum-plate"></i
+              >Compulsory Payment &nbsp;
+              <b-badge href="#" variant="info" id="comp" pill
+                ><i class="fa fa-question" aria-hidden="true"></i
+              ></b-badge>
+              <b-popover
+                target="comp"
+                :placement="'right'"
+                title="Compulsory Pay"
+                triggers="hover focus"
+                :content="'Here show the lists of required fee you need to pay.'"
+              >
               </b-popover>
             </div>
             <div class="card-body table-responsive">
-              <table class="table table-sm table-striped table-bordered table-hover table-responsive-sm">
+              <table
+                class="table table-sm table-striped table-bordered table-hover table-responsive-sm"
+              >
                 <thead>
                   <th>#</th>
                   <th>Pay Descriptionee</th>
@@ -61,30 +101,45 @@
                   <th>Paid (NGN)</th>
                   <th>Installment</th>
                   <th>Payable (NGN)</th>
-                  <th width="8%">Action </th>
+                  <th width="8%">Action</th>
                 </thead>
                 <tbody>
-                  <tr v-for="(sche, index) in compulsorySchedule" :key="sche.id">
+                  <tr
+                    v-for="(sche, index) in compulsorySchedule"
+                    :key="sche.id"
+                  >
                     <td>{{ index + 1 }}</td>
                     <td>{{ sche.paymentname.name }}</td>
                     <td>{{ sche.amount }}</td>
-                    <td> {{ sche.paid }} </td>
+                    <td>{{ sche.paid }}</td>
                     <td>
-                      <InstInput :instSetting="instSetting" :paid="sche.paid" :scheID="sche.id"
-                        :installment="sche.payinstalment" :payOption="'COMPULSORY'" @instData="getInstData($event)" />
+                      <InstInput
+                        :instSetting="instSetting"
+                        :paid="sche.paid"
+                        :scheID="sche.id"
+                        :installment="sche.payinstalment"
+                        :payOption="'COMPULSORY'"
+                        @instData="getInstData($event)"
+                      />
                     </td>
-                    <td :key="dataChange"> {{ sche.instValue | toCurrency }} </td>
+                    <td :key="dataChange">{{ sche.instValue | toCurrency }}</td>
                     <td>
-                      <button class="btn btn-primary btn-sm" @click="payNow(sche, payChannel)">Pay Now</button>
+                      <button
+                        class="btn btn-primary btn-sm"
+                        @click="payNow(sche, payChannel)"
+                      >
+                        Pay Now
+                      </button>
                     </td>
                   </tr>
                   <tr>
                     <td colspan="5"></td>
-                    <td colspan="2"><b>TOTAL(NGN) {{ compulsorySum | toCurrency }} </b></td>
+                    <td colspan="2">
+                      <b>TOTAL(NGN) {{ compulsorySum | toCurrency }} </b>
+                    </td>
                   </tr>
                 </tbody>
               </table>
-
             </div>
           </div>
           <div v-else>
@@ -93,17 +148,29 @@
             </div>
           </div>
           <!-- optional pay single -->
-          <div class="main-card mb-1 card shadow-none" v-if="optionalSchedule.length > 0">
+          <div
+            class="main-card mb-1 card shadow-none"
+            v-if="optionalSchedule.length > 0"
+          >
             <div class="card-header">
-              <i class="header-icon pe-7s-cash icon-gradient bg-plum-plate"></i> Optional Payments &nbsp;
-              <b-badge href="#" variant="info" id="optn" pill><i class="fa fa-question"
-                  aria-hidden="true"></i></b-badge>
-              <b-popover target="optn" :placement="'right'" title="Optional Pay" triggers="hover focus"
-                :content="'Here shows the list of elective fee you need to pay.'">
+              <i class="header-icon pe-7s-cash icon-gradient bg-plum-plate"></i>
+              Optional Payments &nbsp;
+              <b-badge href="#" variant="info" id="optn" pill
+                ><i class="fa fa-question" aria-hidden="true"></i
+              ></b-badge>
+              <b-popover
+                target="optn"
+                :placement="'right'"
+                title="Optional Pay"
+                triggers="hover focus"
+                :content="'Here shows the list of elective fee you need to pay.'"
+              >
               </b-popover>
             </div>
             <div class="card-body table-responsive">
-              <table class="table table-sm table-striped table-bordered table-hover table-responsive-sm">
+              <table
+                class="table table-sm table-striped table-bordered table-hover table-responsive-sm"
+              >
                 <thead>
                   <th>#</th>
                   <th>Pay Description</th>
@@ -111,27 +178,36 @@
                   <th>Paid (NGN)</th>
                   <th>Installment</th>
                   <th>Payable (NGN)</th>
-                  <th width="8%">Action </th>
+                  <th width="8%">Action</th>
                 </thead>
                 <tbody>
                   <tr v-for="(sche, index) in optionalSchedule" :key="sche.id">
                     <td>{{ index + 1 }}</td>
                     <td>{{ sche.paymentname.name }}</td>
                     <td>{{ sche.amount }}</td>
-                    <td> {{ sche.paid }} </td>
+                    <td>{{ sche.paid }}</td>
                     <td>
-                      <InstInput :instSetting="instSetting" :paid="sche.paid" :scheID="sche.id"
-                        :installment="sche.payinstalment" :payOption="'OPTIONAL'" @instData="getInstData($event)" />
+                      <InstInput
+                        :instSetting="instSetting"
+                        :paid="sche.paid"
+                        :scheID="sche.id"
+                        :installment="sche.payinstalment"
+                        :payOption="'OPTIONAL'"
+                        @instData="getInstData($event)"
+                      />
                     </td>
-                    <td :key="dataChange"> {{ sche.instValue | toCurrency }} </td>
+                    <td :key="dataChange">{{ sche.instValue | toCurrency }}</td>
                     <!-- <td>
                                       <center class="checkbox">
                                           <b-form-checkbox size="lg" v-model="sche.checked" @change="optionalCheckFunc($event, sche.id)"></b-form-checkbox>
                                       </center>
                                   </td> -->
                     <td>
-                      <button class="btn btn-primary btn-sm" @click="payNow(sche, payChannel)">
-                        {{ payChannel == 'cash' ? 'Post Cash' : 'Pay Now' }}
+                      <button
+                        class="btn btn-primary btn-sm"
+                        @click="payNow(sche, payChannel)"
+                      >
+                        {{ payChannel == "cash" ? "Post Cash" : "Pay Now" }}
                       </button>
                       <!-- <button class="btn btn-alternate btn-lg mt-2 mr-2" @click="removeInvoice(sche)">
                         <h4>Remove</h4>
@@ -140,13 +216,13 @@
                   </tr>
                   <tr>
                     <td colspan="5"></td>
-                    <td colspan="2"><b>TOTAL (NGN) {{ optionalSum | toCurrency }} </b></td>
+                    <td colspan="2">
+                      <b>TOTAL (NGN) {{ optionalSum | toCurrency }} </b>
+                    </td>
                   </tr>
                 </tbody>
               </table>
-
             </div>
-
           </div>
           <div v-else>
             <div class="alert alert-info" v-if="purpose !== 'admission'">
@@ -160,11 +236,10 @@
 </template>
 
 <script>
-
 import VuePerfectScrollbar from "vue-perfect-scrollbar";
 import VueElementLoading from "vue-element-loading";
 import { library } from "@fortawesome/fontawesome-svg-core";
-import InstInput from "./InstSettingsInput"
+import InstInput from "./InstSettingsInput";
 import {
   faTrashAlt,
   faCheck,
@@ -178,7 +253,6 @@ import toastr from "toastr";
 
 library.add(faTrashAlt, faCheck, faAngleDown, faAngleUp, faTh, faCalendarAlt);
 export default {
-
   components: {
     VueElementLoading,
     "font-awesome-icon": FontAwesomeIcon,
@@ -195,17 +269,17 @@ export default {
       Loading: false,
       compulsorySchedule: [],
       optionalSchedule: [],
-      sessionTerm: '',
-      instSetting: '',
+      sessionTerm: "",
+      instSetting: "",
       optionalSum: 0,
       compulsorySum: 0,
-      checkedOptional: '',
-      owingStatus: '',
+      checkedOptional: "",
+      owingStatus: "",
       dataChange: Math.random(),
       sesterm: [],
-      selectedSesTerm: '',
-      burActiveSesTerm: '',
-    }
+      selectedSesTerm: "",
+      burActiveSesTerm: "",
+    };
   },
   filters: {
     toCurrency(value) {
@@ -218,61 +292,38 @@ export default {
       this.Loading = true;
       axios
         .get(this.$route("bursary.get.all-ses-term"))
-        .then(res => {
+        .then((res) => {
           this.sesterm = res.data.sesterm;
           this.burActiveSesTerm = res.data.burActiveSesTerm;
-          this.selectedSesTerm = res.data.burActiveSesTerm.value
+          this.selectedSesTerm = res.data.burActiveSesTerm.value;
         })
-        .catch(err => {
+        .catch((err) => {
           // swal("Error", "Unable to fetch Data ", "error");
         })
-        .finally(er => {
+        .finally((er) => {
           this.Loading = false;
         });
     },
     getStudentSchedules() {
-
-      if (this.purpose == 'admission') {
+      if (this.purpose == "admission") {
         this.Loading = true;
-        axios.post(this.$route("bursary.get.student-schedule"), {
-          id: this.studentID, sesTermID: this.selectedSesTerm,
-          purpose: this.purpose, batchId: this.batchId
-        })
-          .then(res => {
+        axios
+          .post(this.$route("bursary.get.student-schedule"), {
+            id: this.studentID,
+            sesTermID: this.selectedSesTerm,
+            purpose: this.purpose,
+            batchId: this.batchId,
+          })
+          .then((res) => {
             this.compulsorySchedule = res.data.compulsorySchedule;
             this.optionalSchedule = res.data.optionalSchedule;
-            this.optionalSchedule.forEach(sche => {
-              Object.assign(sche, { checked: false })
-              Object.assign(sche, { instValue: sche.payable })
+            this.optionalSchedule.forEach((sche) => {
+              Object.assign(sche, { checked: false });
+              Object.assign(sche, { instValue: sche.payable });
             });
-            this.compulsorySchedule.forEach(sche => {
-              Object.assign(sche, { checked: false })
-              Object.assign(sche, { instValue: sche.payable })
-            });
-            this.sessionTerm = res.data.sessionTerm;
-            this.instSetting = res.data.instSetting
-            this.owingStatus = res.data.owingStatus;
-          })
-          .catch((err) => {
-            swal("Error", err.response.data.message, "error");
-          })
-          .finally(er => {
-            this.Loading = false;
-          });
-
-      } else {
-        this.Loading = true;
-        axios.post(this.$route("bursary.get.student-schedule"), { id: this.studentID, sesTermID: this.selectedSesTerm })
-          .then(res => {
-            this.compulsorySchedule = res.data.compulsorySchedule;
-            this.optionalSchedule = res.data.optionalSchedule;
-            this.optionalSchedule.forEach(sche => {
-              Object.assign(sche, { checked: true })
-              Object.assign(sche, { instValue: sche.payable })
-            });
-            this.compulsorySchedule.forEach(sche => {
-              Object.assign(sche, { checked: true })
-              Object.assign(sche, { instValue: sche.payable })
+            this.compulsorySchedule.forEach((sche) => {
+              Object.assign(sche, { checked: false });
+              Object.assign(sche, { instValue: sche.payable });
             });
             this.sessionTerm = res.data.sessionTerm;
             this.instSetting = res.data.instSetting;
@@ -281,90 +332,125 @@ export default {
           .catch((err) => {
             swal("Error", err.response.data.message, "error");
           })
-          .finally(er => {
+          .finally((er) => {
+            this.Loading = false;
+          });
+      } else {
+        this.Loading = true;
+        axios
+          .post(this.$route("bursary.get.student-schedule"), {
+            id: this.studentID,
+            sesTermID: this.selectedSesTerm,
+          })
+          .then((res) => {
+            this.compulsorySchedule = res.data.compulsorySchedule;
+            this.optionalSchedule = res.data.optionalSchedule;
+            this.optionalSchedule.forEach((sche) => {
+              Object.assign(sche, { checked: true });
+              Object.assign(sche, { instValue: sche.payable });
+            });
+            this.compulsorySchedule.forEach((sche) => {
+              Object.assign(sche, { checked: true });
+              Object.assign(sche, { instValue: sche.payable });
+            });
+            this.sessionTerm = res.data.sessionTerm;
+            this.instSetting = res.data.instSetting;
+            this.owingStatus = res.data.owingStatus;
+          })
+          .catch((err) => {
+            swal("Error", err.response.data.message, "error");
+          })
+          .finally((er) => {
             this.Loading = false;
           });
       }
     },
     optionalCheckFunc(value, scheID) {
-      this.optionalSchedule.forEach(sche => {
+      this.optionalSchedule.forEach((sche) => {
         if (sche.id == scheID) {
           if (value == true) {
-            this.optionalSum = sche.payable + this.optionalSum
+            this.optionalSum = sche.payable + this.optionalSum;
           }
           if (value == false) {
-            this.optionalSum = this.optionalSum - sche.payable
+            this.optionalSum = this.optionalSum - sche.payable;
           }
         }
       });
-
     },
     getInstData(data) {
-      if (data.paynameOption == 'COMPULSORY') {
-        this.compulsorySchedule.forEach(sche => {
-          let amount
+      if (data.paynameOption == "COMPULSORY") {
+        this.compulsorySchedule.forEach((sche) => {
+          let amount;
           if (sche.id == data.scheduleID) {
             if (sche.checked == true) {
-              this.compulsorySum = this.compulsorySum - sche.instValue
+              this.compulsorySum = this.compulsorySum - sche.instValue;
             }
-            this.instSetting == "percentage" ? amount = Number(data.value / 100) * Number(sche.payable) : amount = Number(data.value)
-            Object.assign(sche, { instValue: amount })
-            Object.assign(sche, { instType: data.type })
+            this.instSetting == "percentage"
+              ? (amount = Number(data.value / 100) * Number(sche.payable))
+              : (amount = Number(data.value));
+            Object.assign(sche, { instValue: amount });
+            Object.assign(sche, { instType: data.type });
             if (sche.checked == true) {
-              this.compulsorySum = sche.instValue + this.compulsorySum
+              this.compulsorySum = sche.instValue + this.compulsorySum;
             }
           }
         });
       }
 
-      if (data.paynameOption == 'OPTIONAL') {
-        this.optionalSchedule.forEach(sche => {
-          let amount
+      if (data.paynameOption == "OPTIONAL") {
+        this.optionalSchedule.forEach((sche) => {
+          let amount;
           if (sche.id == data.scheduleID) {
             if (sche.checked == true) {
-              this.optionalSum = this.optionalSum - sche.instValue
+              this.optionalSum = this.optionalSum - sche.instValue;
             }
-            this.instSetting == "percentage" ? amount = Number(data.value / 100) * Number(sche.payable) : amount = Number(data.value)
-            Object.assign(sche, { instValue: amount })
-            Object.assign(sche, { instType: data.type })
+            this.instSetting == "percentage"
+              ? (amount = Number(data.value / 100) * Number(sche.payable))
+              : (amount = Number(data.value));
+            Object.assign(sche, { instValue: amount });
+            Object.assign(sche, { instType: data.type });
             if (sche.checked == true) {
-              this.optionalSum = sche.instValue + this.optionalSum
+              this.optionalSum = sche.instValue + this.optionalSum;
             }
           }
         });
       }
 
-      this.dataChange = Math.random()
-
+      this.dataChange = Math.random();
     },
 
     removeInvoice(sche) {
       // const checkedData = this.optionalSchedule.filter(sche => sche.checked);
       // console.log(sche, 222);
 
-
-
-      axios.post(this.$route("bursary.remove-invoice", { schedule_Id: sche.id, session_Id: sche.session_term_id }))
-        .then(response => {
-          console.log('Data updated successfully');
+      axios
+        .post(
+          this.$route("bursary.remove-invoice", {
+            schedule_Id: sche.id,
+            session_Id: sche.session_term_id,
+          })
+        )
+        .then((response) => {
+          console.log("Data updated successfully");
         })
-        .catch(error => {
+        .catch((error) => {
           // Handle errors
-          console.error('Error updating data:', error);
+          console.error("Error updating data:", error);
         });
     },
 
-
     payNow(sche, payChannel) {
       if (!sche.instValue) {
-        this.instSetting == "percentage" ? swal("Error", "Select an instalment option", "error") : swal("Error", "Enter amount", "error")
+        this.instSetting == "percentage"
+          ? swal("Error", "Select an instalment option", "error")
+          : swal("Error", "Enter amount", "error");
       } else {
-        let amount
-        amount = Number(sche.instValue)
-        sche.instValue = amount
-        if (payChannel === 'card') {
+        let amount;
+        amount = Number(sche.instValue);
+        sche.instValue = amount;
+        if (payChannel === "card") {
           if (Number(amount) < 50 || Number(amount) > Number(sche.payable)) {
-            swal("Error", "Enter amount between 50 - " + sche.payable, "error")
+            swal("Error", "Enter amount between 50 - " + sche.payable, "error");
           } else {
             this.Loading = true;
             this.$swal({
@@ -378,7 +464,9 @@ export default {
               showCloseButton: true,
             }).then((result) => {
               if (result.value) {
-                payChannel == 'cash' ? this.payNowCash(sche, payChannel) : this.payNowCard(sche, payChannel)
+                payChannel == "cash"
+                  ? this.payNowCash(sche, payChannel)
+                  : this.payNowCard(sche, payChannel);
               } else {
                 this.$swal("Cancelled", "Operation Cancelled", "info");
                 this.Loading = false;
@@ -387,7 +475,7 @@ export default {
           }
         } else {
           if (Number(amount) < 0 || Number(amount) > Number(sche.payable)) {
-            swal("Error", "Enter amount between 0 - " + sche.payable, "error")
+            swal("Error", "Enter amount between 0 - " + sche.payable, "error");
           } else {
             this.Loading = true;
             this.$swal({
@@ -401,35 +489,42 @@ export default {
               showCloseButton: true,
             }).then((result) => {
               if (result.value) {
-                payChannel == 'cash' ? this.payNowCash(sche, payChannel) : this.payNowCard(sche, payChannel)
+                payChannel == "cash"
+                  ? this.payNowCash(sche, payChannel)
+                  : this.payNowCard(sche, payChannel);
               } else {
                 this.$swal("Cancelled", "Operation Cancelled", "info");
                 this.Loading = false;
               }
             });
           }
-
         }
-
 
         // if(Number(amount) < 50 || Number(amount) > Number(sche.payable)){
         //     swal("Error", "Enter amount between 50 - " + sche.payable, "error")
-        // }                         
+        // }
       }
     },
     payNowCash(sche, payChannel) {
       var d = new Date();
-      Object.assign(sche, { user_id: this.studentID })
-      Object.assign(sche, { orderid: this.studentID + d.getTime() + Math.floor((Math.random() * 100) + 1) })
-      Object.assign(sche, { bulk_orderid: this.studentID + d.getTime() + Math.floor((Math.random() * 100) + 1) })
-      Object.assign(sche, { payment_type: payChannel })
+      Object.assign(sche, { user_id: this.studentID });
+      Object.assign(sche, {
+        orderid:
+          this.studentID + d.getTime() + Math.floor(Math.random() * 100 + 1),
+      });
+      Object.assign(sche, {
+        bulk_orderid:
+          this.studentID + d.getTime() + Math.floor(Math.random() * 100 + 1),
+      });
+      Object.assign(sche, { payment_type: payChannel });
       let formData = new Form(sche);
-      formData.post("/bursary/register/cashpay")
+      formData
+        .post("/bursary/register/cashpay")
         .then(({ data }) => {
           this.Loading = false;
           toastr["success"](this.getMessage("SuccessMessage"), "Success");
-          eventBus.$emit('feePaymentCompleted')
-          this.getStudentSchedules()
+          eventBus.$emit("feePaymentCompleted");
+          this.getStudentSchedules();
         })
         .catch((err) => {
           this.Loading = false;
@@ -438,73 +533,77 @@ export default {
     },
     payNowCard(sche, payChannel) {
       var d = new Date();
-      Object.assign(sche, { user_id: this.studentID })
-      Object.assign(sche, { orderid: d.getTime() + Math.floor((Math.random() * 100) + 1) })
-      Object.assign(sche, { bulk_orderid: d.getTime() + Math.floor((Math.random() * 100) + 1) })
-      Object.assign(sche, { fname: this.$page.auth.user.fname })
-      Object.assign(sche, { lname: this.$page.auth.user.lname })
-      Object.assign(sche, { tenant_id: this.$page.tenant.id })
-      Object.assign(sche, { pub_key: this.$page.gateway.gateway_public_key })
+      Object.assign(sche, { user_id: this.studentID });
+      Object.assign(sche, {
+        orderid: d.getTime() + Math.floor(Math.random() * 100 + 1),
+      });
+      Object.assign(sche, {
+        bulk_orderid: d.getTime() + Math.floor(Math.random() * 100 + 1),
+      });
+      Object.assign(sche, { fname: this.$page.auth.user.fname });
+      Object.assign(sche, { lname: this.$page.auth.user.lname });
+      Object.assign(sche, { tenant_id: this.$page.tenant.id });
+      Object.assign(sche, { pub_key: this.$page.gateway.gateway_public_key });
       // Object.assign(sche, {admin_email: this.$page.auth.user.user_id.replace(/\\/g, '') + '@edutams.net'})
-      Object.assign(sche, { admin_email: this.$page.auth.user.payment_email })
-      Object.assign(sche, { admin_phone: this.$page.tenant.admin_phone })
-      Object.assign(sche, { base_url: 'http://' + this.$page.app.url })
-      Object.assign(sche, { payment_type: payChannel })
+      Object.assign(sche, { admin_email: this.$page.auth.user.payment_email });
+      Object.assign(sche, { admin_phone: this.$page.tenant.admin_phone });
+      Object.assign(sche, { base_url: "http://" + this.$page.app.url });
+      Object.assign(sche, { payment_type: payChannel });
       var arr = [];
-      arr.push(sche)
+      arr.push(sche);
       let formData = new Form(arr);
-      formData.post("/bursary/pending/payment")
+      formData
+        .post("/bursary/pending/payment")
         .then(({ data }) => {
-          return console.log('single:' + data)
-          eventBus.$emit('pendingPayRegistered', { 'data': data.data, 'hash': data.xpress })
+          return console.log("single:" + data);
+          eventBus.$emit("pendingPayRegistered", {
+            data: data.data,
+            hash: data.xpress,
+          });
         })
         .catch((err) => {
           this.Loading = false;
           this.$swal("Error", err.response.data.message, "error");
         });
-    }
+    },
   },
   mounted() {
     this.getAllSesterm();
     this.getStudentSchedules();
-    eventBus.$on('pendingPayRegistered', (data) => {
-      this.makePayment(this.$page.gateway.gateway.code, data.data, data.hash)
-    })
-    eventBus.$on('PaymentSuccess', (data) => {
+    eventBus.$on("pendingPayRegistered", (data) => {
+      this.makePayment(this.$page.gateway.gateway.code, data.data, data.hash);
+    });
+    eventBus.$on("PaymentSuccess", (data) => {
       this.Loading = false;
       toastr["success"](this.getMessage("SuccessMessage"), "Success");
-      eventBus.$emit('feePaymentCompleted')
-      this.getStudentSchedules()
-    })
-    eventBus.$on('PaymentFailed', (data) => {
+      eventBus.$emit("feePaymentCompleted");
+      this.getStudentSchedules();
+    });
+    eventBus.$on("PaymentFailed", (data) => {
       this.Loading = false;
-      this.$swal("Error", 'Payment Failed', "error");
-    })
+      this.$swal("Error", "Payment Failed", "error");
+    });
   },
   watch: {
     optionalSchedule: function () {
-      let sum = 0
-      this.optionalSchedule.forEach(sche => {
+      let sum = 0;
+      this.optionalSchedule.forEach((sche) => {
         if (sche.checked == true) {
-          sum = Number(sum) + Number(sche.payable)
+          sum = Number(sum) + Number(sche.payable);
         }
       });
-      this.optionalSum = sum
+      this.optionalSum = sum;
     },
     compulsorySchedule: function () {
-      let sum = 0
-      this.compulsorySchedule.forEach(sche => {
-        sum = Number(sum) + Number(sche.payable)
+      let sum = 0;
+      this.compulsorySchedule.forEach((sche) => {
+        sum = Number(sum) + Number(sche.payable);
       });
-      this.compulsorySum = sum
+      this.compulsorySum = sum;
     },
   },
-  computed: {
-
-
-  }
-
-}
+  computed: {},
+};
 </script>
 
 <style scoped></style>
