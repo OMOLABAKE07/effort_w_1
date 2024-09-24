@@ -1111,6 +1111,8 @@ Route::middleware([
                 Route::post('/payment-name/update', 'App\Bursary\Setup\PaymentNameController@updatePaymentName')->name('bursary.payment-name.update')->middleware(['can:bursary.paymentname.edit']);
                 Route::post('/payment/term', 'App\Bursary\Setup\BusarySettingsController@setActivePayTerm')->name('bursary.payment.term');
                 Route::get('/payment/term/get', 'App\Bursary\Setup\BusarySettingsController@getActivePayTerm')->name('bursary.payment.term.get');
+                Route::post('/payname/updateRevenueCode', 'App\Bursary\Setup\PaymentNameController@updateRevenueCode')->name('app.payname.update_revenue_code')->middleware(['can:bursary.paymentname.status']);
+
                 ///////////payment schedule
                 Route::get('/get/all-ses-term', 'App\Bursary\PaySchedule@getAllSesTerm')->name('bursary.get.all-ses-term');
                 Route::get('/get/all-pay-category', 'App\Bursary\PaySchedule@getAllPayCategory')->name('bursary.get.all-pay-category');
