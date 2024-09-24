@@ -49,6 +49,45 @@ function verifyAutocreditPayment($transref, $user_id)
   return $data;
 }
 
+function verifySkoolPayPayment($transref, $user_id)
+{
+
+  $public_key = TenantGateway::where('tenant_id', tenant('id'))->with('gateway')->first()->gateway_public_key;
+
+  $url = config('skoolpay.url') . "/api/verify_transaction/" . $transref;
+
+  $res = Http::withHeaders(['publicKey' => $public_key])->get($url);
+  $response = $res->json();
+
+  if ($response['status'] == 'success') {
+    $data = [
+      'user_id' => $user_id,
+      'transref' => $transref,
+      'resp_code' => 200,
+      //   'resp_desc' => $response['data'][''],
+      //   'pan' => $response['data']['security_info'],
+      'raw_response' => json_encode($response['data']),
+      'status' => strtolower($response['data']['transaction_status']) == 'approved' ? 'APPROVED' : 'DECLINED',
+      'trans_date' => $response['data']['initiated_at'],
+      // 'amount_paid' => $result['data']['payment']['chargedAmount'],
+    ];
+  } else {
+    $data = [
+      'user_id' => $user_id,
+      'transref' => $transref,
+      'resp_code' => $response['message'],
+      'resp_desc' => $response['message'],
+      'pan' => $response['message'],
+      'raw_response' => $response['message'],
+      'status' => 'DECLINED',
+      'trans_date' => date('Y-m-d H:i:s'),
+      // 'amount_paid' => $result['data']['payment']['chargedAmount'],
+    ];
+  }
+
+  return $data;
+}
+
 /**************************
  * function to verify express payment 
  */

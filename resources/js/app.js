@@ -136,14 +136,14 @@ Vue.mixin({
 
         makePayment(gatewayname, data, hash = null) {
             switch (gatewayname) {
-                case 'auto_credit':
-                    paymentGateway.auto_credit(data)
+                case 'SkoolPay':
+                    paymentGateway.skoolpay(data)
                     break;
                 case 'xpress_pay':
                     paymentGateway.xpress_pay(data, hash)
                     break;
                 default:
-                    paymentGateway.auto_credit(data)
+                    paymentGateway.skoolpay(data)
             }
         },
 

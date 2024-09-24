@@ -5,93 +5,127 @@
       spinner="line-scale"
       color="var(--primary)"
     />
-      <div class="card-body">
-        <div class="row">
-          <div class="col-sm-12">
-            <form @submit.prevent="processParent">
-              <div class="row">          
-                <div class="col-sm-6">
-                  <div class="input-group mb-3">
-                      <div class="input-group-prepend">
-                        <span class="input-group-text">Surname</span>
-                      </div>
-                      <input type="text" class="form-control" v-model="parent.lname" required> <b class="text-danger">*</b>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-sm-12">
+          <form @submit.prevent="processParent">
+            <div class="row">
+              <div class="col-sm-6">
+                <div class="input-group mb-3">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text">Surname</span>
                   </div>
+                  <input
+                    type="text"
+                    class="form-control"
+                    v-model="parent.lname"
+                    required
+                  />
+                  <b class="text-danger">*</b>
                 </div>
-
-                <div class="col-sm-6">
-                  <div class="input-group mb-3">
-                      <div class="input-group-prepend">
-                        <span class="input-group-text">Firstname</span>
-                      </div>
-                      <input type="text" class="form-control" v-model="parent.fname" required> <b class="text-danger">*</b>
-                  </div>
-                </div>
-              </div>
-              <div class="row">
-                <div class="col-sm-6">
-                  <div class="input-group mb-3">
-                      <div class="input-group-prepend">
-                        <span class="input-group-text">Middlename</span>
-                      </div>
-                      <input type="text" class="form-control" v-model="parent.mname" >
-                  </div>
               </div>
 
               <div class="col-sm-6">
-                  <div class="input-group mb-3">
-                      <div class="input-group-prepend">
-                        <span class="input-group-text">Phone</span>
-                      </div>
-                      <input type="text" class="form-control" v-model="parent.phone" placeholder="(e.g. 08051111111)" 
-                        v-mask="'###########'" required> <b class="text-danger">*</b>
+                <div class="input-group mb-3">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text">Firstname</span>
                   </div>
-              </div>
-              </div>
-              <div class="row">
-                <div class="col-sm-6">
-                  <div class="input-group mb-3">
-                      <div class="input-group-prepend">
-                        <span class="input-group-text">Email</span>
-                      </div>
-                      <input type="email" class="form-control" v-model="parent.email">
-                  </div>
+                  <input
+                    type="text"
+                    class="form-control"
+                    v-model="parent.fname"
+                    required
+                  />
+                  <b class="text-danger">*</b>
                 </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-sm-6">
+                <div class="input-group mb-3">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text">Middlename</span>
+                  </div>
+                  <input
+                    type="text"
+                    class="form-control"
+                    v-model="parent.mname"
+                  />
+                </div>
+              </div>
 
-                <div class="col-sm-6">
-                  <div class="input-group mb-3">
-                      <div class="input-group-prepend">
-                        <span class="input-group-text">Gender</span>
-                      </div>
-                      <select
-                      class="form-control custom-select"
-                      v-model="parent.sex"
-                       required
-                      >
-                      <option value="male">Male</option>
-                      <option value="female">Female</option>
-                      </select> <b class="text-danger">*</b>
+              <div class="col-sm-6">
+                <div class="input-group mb-3">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text">Phone</span>
                   </div>
+                  <input
+                    type="text"
+                    class="form-control"
+                    v-model="parent.phone"
+                    placeholder="(e.g. 08051111111)"
+                    v-mask="'###########'"
+                    required
+                  />
+                  <b class="text-danger">*</b>
                 </div>
               </div>
-              <div class="row">
-                <div class="col-sm-6">
-                  <div class="input-group mb-3">
-                    <div class="input-group-prepend">
-                      <span class="input-group-text">Address</span>
-                    </div>
-                    <textarea name="" class="form-control" v-model="parent.address"></textarea>
+            </div>
+            <div class="row">
+              <div class="col-sm-6">
+                <div class="input-group mb-3">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text">Email</span>
                   </div>
+                  <input
+                    type="email"
+                    class="form-control"
+                    v-model="parent.email"
+                  />
                 </div>
               </div>
-              <div class="text-right">
-                <button type="submit" class="btn-shadow btn-lg btn-primary">Save & Continue</button>
+
+              <div class="col-sm-6">
+                <div class="input-group mb-3">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text">Gender</span>
+                  </div>
+                  <select
+                    class="form-control custom-select"
+                    v-model="parent.sex"
+                    required
+                  >
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                  </select>
+                  <b class="text-danger">*</b>
+                </div>
               </div>
-            </form>
+            </div>
+            <div class="row">
+              <div class="col-sm-6">
+                <div class="input-group mb-3">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text">Address</span>
+                  </div>
+                  <textarea
+                    name=""
+                    class="form-control"
+                    v-model="parent.address"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+            <div class="text-right">
+              <button type="submit" class="btn-shadow btn-lg btn-primary">
+                Save & Continue
+              </button>
+            </div>
+          </form>
         </div>
       </div>
     </div>
-    </div>
+  </div>
 </template>
 <script>
 import VueElementLoading from "vue-element-loading";
@@ -123,7 +157,7 @@ library.add(
 
 export default {
   props: {
-    batchid: ''
+    batchid: "",
   },
   components: {
     VuePerfectScrollbar,
@@ -132,14 +166,13 @@ export default {
     VueElementLoading,
   },
   metaInfo() {
-    return {
-    };
+    return {};
   },
   data() {
     return {
       verifyLoading: false,
       parent: {},
-      form: {}
+      form: {},
     };
   },
   methods: {
@@ -148,8 +181,15 @@ export default {
       await this.$swal({
         icon: "warning",
         title: "Submit Details",
-        html: "<b>Are you sure the following information supplied are correct?<br><b>Name: </b>" + 
-                this.parent.lname +" "+this.parent.fname+" "+this.parent.mname + "<br><b>Phone Number: </b>" + this.parent.phone,
+        html:
+          "<b>Are you sure the following information supplied are correct?<br><b>Name: </b>" +
+          this.parent.lname +
+          " " +
+          this.parent.fname +
+          " " +
+          this.parent.mname +
+          "<br><b>Phone Number: </b>" +
+          this.parent.phone,
         type: "warning",
         showCancelButton: true,
         confirmButtonText: "Yes Continue!",
@@ -162,14 +202,15 @@ export default {
           this.verifyLoading = true;
           // console.log(this.parent);
           this.form = new Form(this.parent);
-          this.$inertia.post("/admission/application/form/"+this.batchid, this.form)
-          .finally(() => {
+          this.$inertia
+            .post("/admission/application/form/" + this.batchid, this.form)
+            .finally(() => {
               this.verifyLoading = false;
               eventBus.$emit("verifyParent");
-                toastr["success"](
-                  this.getMessage("processParentSuccess"),
-                  "Success"
-                );
+              toastr["success"](
+                this.getMessage("processParentSuccess"),
+                "Success"
+              );
             });
         } else {
           this.$swal("Cancelled", "Operation Cancelled", "info");
@@ -180,39 +221,30 @@ export default {
     parentDetails() {
       axios
         .get(this.$route("admission.application.parent_details"))
-        .then(res => {
-              this.parent = res.data;   
+        .then((res) => {
+          this.parent = res.data;
         })
-        .catch((err) => {
-          
-        })
-        .finally(() => {
-         
-        });
+        .catch((err) => {})
+        .finally(() => {});
     },
     async parentDetailsByPhone() {
       await axios
-        .post(this.$route("admission.application.verify_parent"), {phone: this.parent.phone})
-        .then(res => {
-            if (res.data) {
-              this.parent = res.data;
-            }   
+        .post(this.$route("admission.application.verify_parent"), {
+          phone: this.parent.phone,
         })
-        .catch((err) => {
-          
+        .then((res) => {
+          if (res.data) {
+            this.parent = res.data;
+          }
         })
-        .finally(() => {
-         
-        });
-    }
+        .catch((err) => {})
+        .finally(() => {});
+    },
   },
   created() {
-    this.parentDetails()
+    this.parentDetails();
   },
-  mounted: function () {
-    
-    
-  },
+  mounted: function () {},
 };
 </script>
 <style scoped>

@@ -346,6 +346,7 @@ function UpdateInvoicePayment($user_id, $scheduleID, $amount)
  */
 function getSchedule($subschool_id, $class_id, $owingST, $pay_cat, $pay_option, $user_id)
 {
+    // dd($subschool_id, $class_id, $owingST, $pay_cat, $pay_option, $user_id);
 
     $fee_bearer = bursaryFeeBearerSetting();
 
@@ -353,21 +354,25 @@ function getSchedule($subschool_id, $class_id, $owingST, $pay_cat, $pay_option, 
     $schedules = BursarySchedule::where([
         ['sub_school_id', $subschool_id],
         ['status', 'active'],
-        ['class_id', $class_id], ['session_term_id', $owingST],
+        ['class_id', $class_id],
+        ['session_term_id', $owingST],
         ['bursary_payment_category_id', $pay_cat]
     ])->whereHas('paymentname', function (Builder $query) use ($pay_option) {
         $query->where('pay_option', $pay_option)->where('status', 'active')->whereNotNull(['account_number', 'rev_code', 'bank_name']);
     })->with(['paymentname', 'payinstalment'])->get()->toArray();
 
+    // dd($schedules);
     foreach ($schedules as $key => $Sche) {
         $scheTransAmount = checkPaid($user_id, $Sche['id']);
 
         $Sche['payable'] = $Sche['amount'] - $scheTransAmount;
+
         $Sche['bulk_fee_bearer'] = $fee_bearer;
 
         if ($scheTransAmount < $Sche['amount']) {
             $Sche['paid'] = $scheTransAmount;
 
+            dd($Sche);
             array_push($scheduleData, $Sche);
         }
     }
@@ -638,7 +643,8 @@ function getPayStats($user_id, $ses_term)
         ->join('divisions as div', 'div.id', 'prog.division_id')
         ->select('student_registrations.*', 'cls.id as class_id')
         ->where([
-            'div.sub_school_id' => $subschool_id, 'user_id' => $user_id,
+            'div.sub_school_id' => $subschool_id,
+            'user_id' => $user_id,
             'student_registrations.session_term_id' => $ses_term
         ])
         ->first();
@@ -662,7 +668,8 @@ function getPayStats($user_id, $ses_term)
         ->join('bursary_schedules', 'bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
         ->join('bursary_payment_names', 'bursary_payment_names.id', '=', 'bursary_schedules.bursary_payment_name_id')
         ->where([
-            'bursary_schedules.sub_school_id' => $subschool_id, 'bursary_payment_names.pay_option' => 'COMPULSORY',
+            'bursary_schedules.sub_school_id' => $subschool_id,
+            'bursary_payment_names.pay_option' => 'COMPULSORY',
             'bursary_payment_transactions.session_term_id' => $ses_term
         ])
         ->where(['bursary_payment_transactions.user_id' => $user_id, 'bursary_payment_transactions.status' => 'APPROVED'])
@@ -673,7 +680,8 @@ function getPayStats($user_id, $ses_term)
         ->join('bursary_schedules', 'bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
         ->join('bursary_payment_names', 'bursary_payment_names.id', '=', 'bursary_schedules.bursary_payment_name_id')
         ->where([
-            'bursary_schedules.sub_school_id' => $subschool_id, 'bursary_payment_names.pay_option' => 'OPTIONAL',
+            'bursary_schedules.sub_school_id' => $subschool_id,
+            'bursary_payment_names.pay_option' => 'OPTIONAL',
             'bursary_payment_transactions.session_term_id' => $ses_term
         ])
         ->where(['bursary_payment_transactions.user_id' => $user_id, 'bursary_payment_transactions.status' => 'APPROVED'])
@@ -686,8 +694,12 @@ function getPayStats($user_id, $ses_term)
     $Optbalance = $Optionschedule - $Optransaction;
 
     $data = [
-        'Compschedule' => $Compschedule, 'Optionschedule' => $Optionschedule, 'Comptransaction' => $Comptransaction,
-        'Optransaction' => $Optransaction, 'Compbalance' => $Compbalance, 'Optbalance' => $Optbalance
+        'Compschedule' => $Compschedule,
+        'Optionschedule' => $Optionschedule,
+        'Comptransaction' => $Comptransaction,
+        'Optransaction' => $Optransaction,
+        'Compbalance' => $Compbalance,
+        'Optbalance' => $Optbalance
     ];
 
     return $data;
