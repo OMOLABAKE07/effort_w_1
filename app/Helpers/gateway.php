@@ -164,8 +164,8 @@ function saveGatewayResponse($gatewayResponse)
 
   foreach ($transaction as $key => $transaction) {
     $transaction->resp_code = $gatewayResponse['resp_code'];
-    $transaction->resp_desc = $gatewayResponse['resp_desc'];
-    $transaction->pan = $gatewayResponse['pan'];
+    // $transaction->resp_desc = $gatewayResponse['resp_desc'];
+    // $transaction->pan = $gatewayResponse['pan'];
     $transaction->raw_response = $gatewayResponse['raw_response'];
     $transaction->status = $gatewayResponse['status'];
     $transaction->trans_date = $gatewayResponse['trans_date'];

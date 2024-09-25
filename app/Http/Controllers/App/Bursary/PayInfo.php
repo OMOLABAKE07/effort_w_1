@@ -227,11 +227,10 @@ class PayInfo extends Controller
                  * ////now that you have gotten the owing session term, get the payment scheduled for that session term
                  */
 
-                // dd($subschool_id, $class_id, $owingST, $pay_cat, 'COMPULSORY', $user_id);
                 $compulsorySchedule =  getSchedule($subschool_id, $class_id, $owingST, $pay_cat, 'COMPULSORY', $user_id);
 
                 $optionalSche =  getSchedule($subschool_id, $class_id, $owingST, $pay_cat, 'OPTIONAL', $user_id);
-                dd($compulsorySchedule, $optionalSche);
+                
             } else {
                 /*****************
                  * return that student is not registeres for the owing session term
