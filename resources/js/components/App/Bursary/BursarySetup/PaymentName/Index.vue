@@ -239,7 +239,7 @@
                         <div
                           v-if="userHasPermission('bursary.paymentname.status')"
                         >
-                          <div>
+                          <div v-if="$page.auth.user.is_admin == 1">
                             <button
                               type="button"
                               tabindex="0"
