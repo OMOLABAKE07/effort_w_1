@@ -529,6 +529,9 @@ export default {
         .catch((err) => {
           this.Loading = false;
           this.$swal("Error", err.response.data.message, "error");
+        })
+        .finally((er) => {
+          this.Loading = false;
         });
     },
     payNowCard(sche, payChannel) {
@@ -555,7 +558,6 @@ export default {
       formData
         .post("/bursary/pending/payment")
         .then(({ data }) => {
-          return console.log("single:" + data);
           eventBus.$emit("pendingPayRegistered", {
             data: data.data,
             hash: data.xpress,
@@ -564,6 +566,9 @@ export default {
         .catch((err) => {
           this.Loading = false;
           this.$swal("Error", err.response.data.message, "error");
+        })
+        .finally((er) => {
+          this.Loading = false;
         });
     },
   },
