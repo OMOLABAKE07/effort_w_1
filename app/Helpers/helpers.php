@@ -376,6 +376,7 @@ function getSchedule($subschool_id, $class_id, $owingST, $pay_cat, $pay_option, 
         }
     }
 
+    // dd($scheduleData);
     return $scheduleData;
 }
 

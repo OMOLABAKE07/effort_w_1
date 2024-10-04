@@ -119,7 +119,7 @@ class PayHistoryController extends Controller
      * public function to update payment status
      */
     public function updateStatus(Request $request)
-      {
+    {
         $id = $request->get('id');
         $trans = BursaryPaymentTransaction::where('id', $id)->first();
         $user = User::where('id', $trans->user_id)->first();
@@ -156,7 +156,7 @@ class PayHistoryController extends Controller
     }
 
     //func to get student pay stats for admin
-   public function getPayStats(Request $request)
+    public function getPayStats(Request $request)
     {
         $subschool_id = Cookie::get('current_sub_school');
         $user_id = $request->input('studentID');
@@ -187,7 +187,8 @@ class PayHistoryController extends Controller
             ->join('bursary_schedules', 'bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
             ->join('bursary_payment_names', 'bursary_payment_names.id', '=', 'bursary_schedules.bursary_payment_name_id')
             ->where([
-                'bursary_schedules.sub_school_id' => $subschool_id, 'bursary_payment_names.pay_option' => 'COMPULSORY',
+                'bursary_schedules.sub_school_id' => $subschool_id,
+                'bursary_payment_names.pay_option' => 'COMPULSORY',
                 'bursary_payment_transactions.session_term_id' => $ses_term
             ])
             ->where(['bursary_payment_transactions.user_id' => $user_id, 'bursary_payment_transactions.status' => 'APPROVED'])
@@ -198,7 +199,8 @@ class PayHistoryController extends Controller
             ->join('bursary_schedules', 'bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
             ->join('bursary_payment_names', 'bursary_payment_names.id', '=', 'bursary_schedules.bursary_payment_name_id')
             ->where([
-                'bursary_schedules.sub_school_id' => $subschool_id, 'bursary_payment_names.pay_option' => 'OPTIONAL',
+                'bursary_schedules.sub_school_id' => $subschool_id,
+                'bursary_payment_names.pay_option' => 'OPTIONAL',
                 'bursary_payment_transactions.session_term_id' => $ses_term
             ])
             ->where(['bursary_payment_transactions.user_id' => $user_id, 'bursary_payment_transactions.status' => 'APPROVED'])
@@ -211,8 +213,12 @@ class PayHistoryController extends Controller
         $Optbalance = $Optionschedule - $Optransaction;
 
         return response()->json([
-            'Compschedule' => $Compschedule, 'Optionschedule' => $Optionschedule, 'Comptransaction' => $Comptransaction,
-            'Optransaction' => $Optransaction, 'Compbalance' => $Compbalance, 'Optbalance' => $Optbalance
+            'Compschedule' => $Compschedule,
+            'Optionschedule' => $Optionschedule,
+            'Comptransaction' => $Comptransaction,
+            'Optransaction' => $Optransaction,
+            'Compbalance' => $Compbalance,
+            'Optbalance' => $Optbalance
         ]);
     }
 

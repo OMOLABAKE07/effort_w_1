@@ -1,29 +1,48 @@
 <template>
   <transition name="fade" mode="out-in">
     <div>
-
-
-      <!-- v-if="userHasPermission('bursary.payhistory.view')" -->
-      <page-title :heading="heading" :subheading="subheading" :icon="icon"></page-title>
+      <!-- v-if="userHasPermission('bursary.payhistory.view.new')" -->
+      <page-title
+        :heading="heading"
+        :subheading="subheading"
+        :icon="icon"
+      ></page-title>
 
       <!-- <tabs :tabs="tabs" class="mt-2" :currentTab="currentTab" :wrapper-class="'body-tabs shadow-tabs'"
         :tab-class="'tab-item'" :tab-active-class="'tab-item-active'" :line-class="'tab-item-line'"
         @onClick="handleClick" /> -->
       <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
-          <li class="breadcrumb-item"><inertia-link :href="$route('home')">Dashboard</inertia-link></li>
-          <li class="breadcrumb-item"><inertia-link :href="$route('bursary')">Bursary</inertia-link></li>
-          <li class="breadcrumb-item active" aria-current="page"> Student Wallet</li>
+          <li class="breadcrumb-item">
+            <inertia-link :href="$route('home')">Dashboard</inertia-link>
+          </li>
+          <li class="breadcrumb-item">
+            <inertia-link :href="$route('bursary')">Bursary</inertia-link>
+          </li>
+          <li class="breadcrumb-item active" aria-current="page">
+            Student Wallet
+          </li>
         </ol>
       </nav>
       <div div class="card-hover-shadow-2x mb-3 card">
         <div class="card-header-tab card-header">
-          <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
-            <i class="header-icon pe-7s-cash icon-gradient bg-plum-plate mr-2 "></i>
+          <div
+            class="card-header-title font-size-lg text-capitalize font-weight-normal"
+          >
+            <i
+              class="header-icon pe-7s-cash icon-gradient bg-plum-plate mr-2"
+            ></i>
             Student wallet &nbsp;
-            <b-badge href="#" variant="info" id="hist" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
-            <b-popover target="hist" :placement="'right'" title="Student Wallet" triggers="hover focus"
-              :content="'Here you can view the student wallet'">
+            <b-badge href="#" variant="info" id="hist" pill
+              ><i class="fa fa-question" aria-hidden="true"></i
+            ></b-badge>
+            <b-popover
+              target="hist"
+              :placement="'right'"
+              title="Student Wallet"
+              triggers="hover focus"
+              :content="'Here you can view the student wallet'"
+            >
             </b-popover>
           </div>
         </div>
@@ -34,12 +53,24 @@
                 <div class="input-group-prepend">
                   <span class="input-group-text">Search</span>
                 </div>
-                <input type="text" class="form-control" placeholder="Name " @keyup="searchData" v-model="search" />
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Name "
+                  @keyup="searchData"
+                  v-model="search"
+                />
               </div>
             </div>
-            <table v-if="result != ''"
-              class="table table-sm table-striped table-bordered table-hover table-responsive-sm">
-              <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
+            <table
+              v-if="result != ''"
+              class="table table-sm table-striped table-bordered table-hover table-responsive-sm"
+            >
+              <VueElementLoading
+                :active="loading"
+                spinner="line-scale"
+                color="var(--primary)"
+              />
               <thead>
                 <th>#</th>
                 <th>Fullname</th>
@@ -48,33 +79,40 @@
                 <th>Credit (NGN)</th>
                 <th>Debit (NGN)</th>
                 <th>Balance (NGN)</th>
-                <th width="8%">Action </th>
+                <th width="8%">Action</th>
               </thead>
               <tbody>
-                <template>
-
-
-                </template>
-                <tr v-for="(paytran, index) in results" :key="index">
+                <template> </template>
+                <tr v-for="(paytran, index) in results.data" :key="index">
                   <td>{{ index + 1 }}</td>
-                  <td>{{ paytran.first_name }} {{ paytran.last_name }}</td>
-                  <td>{{ paytran.email }} </td>
-                  <td>{{ paytran.trans_count }} </td>
-                  <td>{{ paytran.credit }}</td>
-                  <td>{{ paytran.debit }}</td>
-                  <td>
-                    {{ paytran.wallet_balance }}
-                  </td>
-
+                  <td>{{ paytran.user.fname }} {{ paytran.user.lname }}</td>
+                  <td>{{ paytran.user.email }}</td>
+                  <td>{{ paytran.total_transaction }}</td>
+                  <td>{{ paytran.total_credit }}</td>
+                  <td>{{ paytran.total_debit }}</td>
+                  <td>{{ paytran.wallet.available_balance }}</td>
 
                   <td>
-                    <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
-                      <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
+                    <div
+                      class="btn-actions-pane-right text-capitalize actions-icon-btn"
+                    >
+                      <b-dropdown
+                        toggle-class="btn-icon btn-icon-only"
+                        variant="link"
+                        right
+                      >
                         <span slot="button-content">
                           <font-awesome-icon icon="th" />
                         </span>
-                        <button type="button" tabindex="0" class="dropdown-item" @click="loginAs(paytran);">
-                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                        <button
+                          type="button"
+                          tabindex="0"
+                          class="dropdown-item"
+                          @click="loginAs(paytran)"
+                        >
+                          <i
+                            class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
+                          ></i>
                           <span>Login As</span>
                         </button>
                       </b-dropdown>
@@ -83,7 +121,10 @@
                 </tr>
               </tbody>
             </table>
-            <div v-if="result.Customers == ''" class="alert alert-info text-center">
+            <div
+              v-if="result.Customers == ''"
+              class="alert alert-info text-center"
+            >
               <b>No student wallet found</b>
             </div>
           </div>
@@ -113,7 +154,6 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 // import Tabs from 'vue-tabs-with-active-line';
 
-
 library.add(faTrashAlt, faCheck, faAngleDown, faAngleUp, faTh, faCalendarAlt);
 
 // const TABS = [{
@@ -124,11 +164,9 @@ library.add(faTrashAlt, faCheck, faAngleDown, faAngleUp, faTh, faCalendarAlt);
 //   value: 'tab2',
 // }];
 
-
 export default {
-  props: {
-    result: Array,
-  },
+  props: ["result"],
+  // result: Array,
   components: {
     PageTitle,
     VuePerfectScrollbar,
@@ -145,48 +183,58 @@ export default {
       heading: "Wallet",
       subheading: "Manage Wallet",
       icon: "lnr-history text-danger",
-      studentID: '',
+      studentID: "",
       slickOptions2: {
         slidesToShow: 1,
         dots: true,
       },
-      search: '',
+      search: "",
       loading: false,
-      results: this.result,
+      results: this.result.data,
       // tabs: TABS,
-      currentTab: 'tab1',
-
-
-
-    }
+      currentTab: "tab1",
+    };
   },
   methods: {
+    // studentWallet(student_wallet) {
+    //   // location.href = `bursary/wallet`;
+    //   axios
+    //     .get(`/bursary/wallet/${student_wallet}`)
+    //     .then((response) => {
+    //       location.href = `/bursary/wallet/${student_wallet}`;
+    //     })
+    //     .catch((err) => {
+    //       // Handle error
+    //     })
+    //     .finally(() => {
+    //       this.loading = false;
+    //     });
+    // },
 
     handleClick(newTab) {
       this.currentTab = newTab;
     },
 
     handleClick(newTab) {
-
-      var tab = newTab.replace('tab', '')
-      if (tab == '1') {
+      var tab = newTab.replace("tab", "");
+      if (tab == "1") {
         this.currentTab = newTab;
       }
-      if (tab == '2') {
+      if (tab == "2") {
         this.currentTab = newTab;
       }
-
     },
-
 
     searchData() {
       this.results = this.result;
 
-
       this.resultss = this.result;
       this.results = [];
       this.resultss.filter((student) => {
-        if (student.last_name.toLowerCase().match(this.search.toLowerCase()) || student.first_name.toLowerCase().match(this.search.toLowerCase())) {
+        if (
+          student.last_name.toLowerCase().match(this.search.toLowerCase()) ||
+          student.first_name.toLowerCase().match(this.search.toLowerCase())
+        ) {
           this.results.push(student);
         }
       });
@@ -200,9 +248,9 @@ export default {
           location.assign(this.$route("bursary.payment.info"));
         })
         .catch((err) => {
-          swal("Error", 'unable to perform operation', "error");
+          swal("Error", "unable to perform operation", "error");
           this.loading = false;
-        })
+        });
     },
 
     ViewTransactions(id) {
@@ -222,12 +270,11 @@ export default {
           // this.Loading = true;
 
           axios
-            .post("/bursary/generate_invoice/generate",
-              {
-                selectedSessterm: selectedSesTerm,
-                selectedClass: selectedClass,
-                categoryData: this.categoryData
-              })
+            .post("/bursary/generate_invoice/generate", {
+              selectedSessterm: selectedSesTerm,
+              selectedClass: selectedClass,
+              categoryData: this.categoryData,
+            })
 
             .then((data) => {
               toastr["success"](this.getMessage("SuccessMessage"), "Success");
@@ -244,8 +291,6 @@ export default {
     },
   },
   computed: {
-
-
     // filteredCustomersWithBalance() {
     //   if (this.result && this.result.Customers) {
     //     return this.result.Customers.filter(customer => customer.wallet_balance > 0);
@@ -263,9 +308,10 @@ export default {
   },
 
   mounted() {
-  }
-
-}
+    // this.studentWallet()
+    console.log(this.result.data, 435465);
+  },
+};
 </script>
 
 <style scoped></style>
