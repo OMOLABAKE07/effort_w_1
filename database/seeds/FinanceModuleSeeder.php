@@ -1,5 +1,7 @@
 <?php
 
+namespace Database\Seeds;
+
 use App\Module;
 use App\Package;
 use App\Permission;
