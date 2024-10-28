@@ -36,8 +36,9 @@
 
       <div v-if="form.div_id != ''">
         <div class="row mt-3">
-          <div class="col-sm-6 col-xl-4"
-            v-if="subscription.my_plans.plan_id != 19 && subscription.my_plans.plan_id != 20 && subscription.my_plans.plan_id != 21">
+          <!-- v-if="subscription.my_plans.plan_id != 19 && subscription.my_plans.plan_id != 20 &&
+          subscription.my_plans.plan_id != 21" -->
+          <div class="col-sm-6 col-xl-4">
             <h6>Sample 1</h6>
             <button class="btn-icon-vertical mb-3 btn-transition btn-block btn btn-outline-primary"
               @click="preview('sample1')" v-if="template.result_sample == 'Sample 1'">
@@ -53,8 +54,13 @@
               <button class="btn btn-primary" @click="setTemplate('Sample 1')">Select</button>
             </center>
           </div>
-          <div class="col-sm-6 col-xl-4"
-            v-if="subscription.my_plans.plan_id != 19 && subscription.my_plans.plan_id != 20 && subscription.my_plans.plan_id != 21 && subscription.my_plans.plan_id != 4 && subscription.my_plans.plan_id != 5 && subscription.my_plans.plan_id != 6 && subscription.my_plans.plan_id != 23 && subscription.my_plans.plan_id != 24 && subscription.my_plans.plan_id != 25 && subscription.my_plans.plan_id != 53 && subscription.my_plans.plan_id != 51">
+          <!-- v-if="subscription.my_plans.plan_id != 19 && subscription.my_plans.plan_id != 20 &&
+          subscription.my_plans.plan_id != 21 && subscription.my_plans.plan_id != 4 &&
+          subscription.my_plans.plan_id != 5 && subscription.my_plans.plan_id != 6 &&
+          subscription.my_plans.plan_id != 23 && subscription.my_plans.plan_id != 24 &&
+          subscription.my_plans.plan_id != 25 && subscription.my_plans.plan_id != 53 &&
+          subscription.my_plans.plan_id != 51" -->
+          <div class="col-sm-6 col-xl-4">
             <h6>Sample 2</h6>
             <button class="btn-icon-vertical mb-3 btn-transition btn-block btn btn-outline-primary"
               @click="preview('sample2')" v-if="template.result_sample == 'Sample 2'">
@@ -71,8 +77,11 @@
               <button class="btn btn-primary" @click="setTemplate('Sample 2')">Select</button>
             </center>
           </div>
-          <div class="col-sm-6 col-xl-4"
-            v-if="subscription.my_plans.plan_id != 4 && subscription.my_plans.plan_id != 5 && subscription.my_plans.plan_id != 6 && subscription.my_plans.plan_id != 23 && subscription.my_plans.plan_id != 24 && subscription.my_plans.plan_id != 25 && subscription.my_plans.plan_id != 53 && subscription.my_plans.plan_id != 51">
+          <!-- v-if="subscription.my_plans.plan_id != 4 && subscription.my_plans.plan_id != 5 &&
+          subscription.my_plans.plan_id != 6 && subscription.my_plans.plan_id != 23 &&
+          subscription.my_plans.plan_id != 24 && subscription.my_plans.plan_id != 25
+          && subscription.my_plans.plan_id != 53 && subscription.my_plans.plan_id != 51" -->
+          <div class="col-sm-6 col-xl-4">
             <h6>Sample 3</h6>
             <button class="btn-icon-vertical mb-3 btn-transition btn-block btn btn-outline-primary"
               @click="preview('sample3')" v-if="template.result_sample == 'Sample 3'">
@@ -106,8 +115,13 @@
               <button class="btn btn-primary" @click="setTemplate('Sample 4')">Select</button>
             </center>
           </div>
-          <div class="col-sm-6 col-xl-4"
-            v-if="subscription.my_plans.plan_id != 19 && subscription.my_plans.plan_id != 20 && subscription.my_plans.plan_id != 21 && subscription.my_plans.plan_id != 4 && subscription.my_plans.plan_id != 5 && subscription.my_plans.plan_id != 6 && subscription.my_plans.plan_id != 23 && subscription.my_plans.plan_id != 24 && subscription.my_plans.plan_id != 25 && subscription.my_plans.plan_id != 53 && subscription.my_plans.plan_id != 51">
+          <!-- v-if="subscription.my_plans.plan_id != 19 && subscription.my_plans.plan_id != 20
+          && subscription.my_plans.plan_id != 21 && subscription.my_plans.plan_id != 4 &&
+          subscription.my_plans.plan_id != 5 && subscription.my_plans.plan_id != 6 &&
+          subscription.my_plans.plan_id != 23 && subscription.my_plans.plan_id != 24
+          && subscription.my_plans.plan_id != 25 && subscription.my_plans.plan_id != 53
+          && subscription.my_plans.plan_id != 51" -->
+          <div class="col-sm-6 col-xl-4">
             <h6>Sample 5</h6>
             <button class="btn-icon-vertical mb-3 btn-transition btn-block btn btn-outline-primary"
               @click="preview('sample5')" v-if="template.result_sample == 'Sample 5'">
@@ -124,8 +138,13 @@
               <button class="btn btn-primary" @click="setTemplate('Sample 5')">Select</button>
             </center>
           </div>
-          <div class="col-sm-6 col-xl-4"
-            v-if="subscription.my_plans.plan_id != 19 && subscription.my_plans.plan_id != 20 && subscription.my_plans.plan_id != 21 && subscription.my_plans.plan_id != 4 && subscription.my_plans.plan_id != 5 && subscription.my_plans.plan_id != 6 && subscription.my_plans.plan_id != 23 && subscription.my_plans.plan_id != 24 && subscription.my_plans.plan_id != 25 && subscription.my_plans.plan_id != 53 && subscription.my_plans.plan_id != 51">
+          <!-- v-if="subscription.my_plans.plan_id != 19 && subscription.my_plans.plan_id != 20 &&
+          subscription.my_plans.plan_id != 21 && subscription.my_plans.plan_id != 4 &&
+          subscription.my_plans.plan_id != 5 && subscription.my_plans.plan_id != 6 &&
+          subscription.my_plans.plan_id != 23 && subscription.my_plans.plan_id != 24 &&
+          subscription.my_plans.plan_id != 25 && subscription.my_plans.plan_id != 53 &&
+          subscription.my_plans.plan_id != 51" -->
+          <div class="col-sm-6 col-xl-4">
             <h6>Sample 6</h6>
             <button class="btn-icon-vertical mb-3 btn-transition btn-block btn btn-outline-primary"
               @click="preview('sample6')" v-if="template.result_sample == 'Sample 6'">
@@ -142,8 +161,9 @@
               <button class="btn btn-primary" @click="setTemplate('Sample 6')">Select</button>
             </center>
           </div>
-          <div class="col-sm-6 col-xl-4"
-            v-if="subscription.my_plans.plan_id != 19 && subscription.my_plans.plan_id != 20 && subscription.my_plans.plan_id != 21">
+          <!-- v-if="subscription.my_plans.plan_id != 19 && subscription.my_plans.plan_id != 20
+          && subscription.my_plans.plan_id != 21" -->
+          <div class="col-sm-6 col-xl-4">
             <h6>Sample 7</h6>
             <button class="btn-icon-vertical mb-3 btn-transition btn-block btn btn-outline-primary"
               @click="preview('sample7')" v-if="template.result_sample == 'Sample 7'">
@@ -159,8 +179,13 @@
               <button class="btn btn-primary" @click="setTemplate('Sample 7')">Select</button>
             </center>
           </div>
-          <div class="col-sm-6 col-xl-4"
-            v-if="subscription.my_plans.plan_id != 19 && subscription.my_plans.plan_id != 20 && subscription.my_plans.plan_id != 21 && subscription.my_plans.plan_id != 4 && subscription.my_plans.plan_id != 5 && subscription.my_plans.plan_id != 6 && subscription.my_plans.plan_id != 23 && subscription.my_plans.plan_id != 23 && subscription.my_plans.plan_id != 24 && subscription.my_plans.plan_id != 25 && subscription.my_plans.plan_id != 53 && subscription.my_plans.plan_id != 51">
+          <!-- v-if="subscription.my_plans.plan_id != 19 && subscription.my_plans.plan_id != 20 &&
+          subscription.my_plans.plan_id != 21 && subscription.my_plans.plan_id != 4 &&
+          subscription.my_plans.plan_id != 5 && subscription.my_plans.plan_id != 6 &&
+          subscription.my_plans.plan_id != 23 && subscription.my_plans.plan_id != 23 &&
+          subscription.my_plans.plan_id != 24 && subscription.my_plans.plan_id != 25 &&
+          subscription.my_plans.plan_id != 53 && subscription.my_plans.plan_id != 51" -->
+          <div class="col-sm-6 col-xl-4">
             <h6>Sample 8</h6>
             <button class="btn-icon-vertical mb-3 btn-transition btn-block btn btn-outline-primary"
               @click="preview('sample8')" v-if="template.result_sample == 'Sample 8'">
@@ -177,8 +202,9 @@
               <button class="btn btn-primary" @click="setTemplate('Sample 8')">Select</button>
             </center>
           </div>
-          <div class="col-sm-6 col-xl-4"
-            v-if="subscription.my_plans.plan_id != 19 && subscription.my_plans.plan_id != 20 && subscription.my_plans.plan_id != 21">
+          <!-- v-if="subscription.my_plans.plan_id != 19 && subscription.my_plans.plan_id != 20 &&
+          subscription.my_plans.plan_id != 21" -->
+          <div class="col-sm-6 col-xl-4">
             <h6>Sample 9</h6>
             <button class="btn-icon-vertical mb-3 btn-transition btn-block btn btn-outline-primary"
               @click="preview('sample9')" v-if="template.result_sample == 'Sample 9'">
@@ -195,8 +221,9 @@
               <button class="btn btn-primary" @click="setTemplate('Sample 9')">Select</button>
             </center>
           </div>
-          <div class="col-sm-6 col-xl-4"
-            v-if="subscription.my_plans.plan_id != 19 && subscription.my_plans.plan_id != 20 && subscription.my_plans.plan_id != 21">
+          <!-- v-if="subscription.my_plans.plan_id != 19 && subscription.my_plans.plan_id != 20 &&
+          subscription.my_plans.plan_id != 21" -->
+          <div class="col-sm-6 col-xl-4">
             <h6>Sample 10</h6>
             <button class="btn-icon-vertical mb-3 btn-transition btn-block btn btn-outline-primary"
               @click="preview('sample10')" v-if="template.result_sample == 'Sample 10'">
@@ -247,8 +274,9 @@
               <button class="btn btn-primary" @click="setTemplate('Sample 12')">Select</button>
             </center>
           </div>
-          <div class="col-sm-6 col-xl-4"
-            v-if="subscription.my_plans.plan_id != 19 && subscription.my_plans.plan_id != 20 && subscription.my_plans.plan_id != 21">
+          <!-- v-if="subscription.my_plans.plan_id != 19 && subscription.my_plans.plan_id != 20
+          && subscription.my_plans.plan_id != 21" -->
+          <div class="col-sm-6 col-xl-4">
             <h6>Sample 13</h6>
             <button class="btn-icon-vertical mb-3 btn-transition btn-block btn btn-outline-primary"
               @click="preview('sample13')" v-if="template.result_sample == 'Sample 13'">

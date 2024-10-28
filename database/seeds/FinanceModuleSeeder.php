@@ -19,14 +19,15 @@ class FinanceModuleSeeder extends Seeder
     {
         $this->seedData();
     }
-    
-    private function seedData(){
+
+    private function seedData()
+    {
 
         /***************************
-        * create list of modules and its permission
-        */
-        $modules = [                      
-             
+         * create list of modules and its permission
+         */
+        $modules = [
+
             [
                 'mod_name' => 'Vendors',
                 'permissions' => [
@@ -38,7 +39,7 @@ class FinanceModuleSeeder extends Seeder
                 'mod_links' => json_encode(['link' => 'vendor', 'permission' => 'finance.vendor.view']),
                 'mod_description' => 'Manage all Vendors',
                 'is_sidebar' => 'YES',
-                'mod_icon' => 'pe-7s-user-female',       
+                'mod_icon' => 'pe-7s-user-female',
                 'children' => [],
             ],
             [
@@ -52,9 +53,9 @@ class FinanceModuleSeeder extends Seeder
                 'mod_links' => json_encode(['link' => 'finance.chart-of-account', 'permission' => 'finance.accountchart.view']),
                 'mod_description' => 'Manage all Account Heads',
                 'is_sidebar' => 'YES',
-                'mod_icon' => 'pe-7s-bookmarks',       
+                'mod_icon' => 'pe-7s-bookmarks',
                 'children' => [],
-            ],      
+            ],
             [
                 'mod_name' => 'Payment Vouchers',
                 'permissions' => [
@@ -67,7 +68,7 @@ class FinanceModuleSeeder extends Seeder
                 'mod_links' => json_encode(['link' => 'finance.transactions', 'permission' => 'finance.voucher.view']),
                 'mod_description' => 'Manage all Payment Vouchers',
                 'is_sidebar' => 'YES',
-                'mod_icon' => 'pe-7s-note2',       
+                'mod_icon' => 'pe-7s-note2',
                 'children' => [],
             ],
             [
@@ -79,7 +80,7 @@ class FinanceModuleSeeder extends Seeder
                 'mod_links' => json_encode(['link' => 'finance.transactions.approval', 'permission' => 'finance.voucher.transaction.view']),
                 'mod_description' => 'Manage Transactions for Payment Vouchers',
                 'is_sidebar' => 'YES',
-                'mod_icon' => 'pe-7s-albums',       
+                'mod_icon' => 'pe-7s-albums',
                 'children' => [],
             ],
             [
@@ -90,31 +91,31 @@ class FinanceModuleSeeder extends Seeder
                 'mod_links' => json_encode(['link' => 'finance.account_statement', 'permission' => 'finance.accountstatement.view']),
                 'mod_description' => 'Manage Statement of Account',
                 'is_sidebar' => 'YES',
-                'mod_icon' => 'pe-7s-news-paper',       
+                'mod_icon' => 'pe-7s-news-paper',
                 'children' => [],
             ]
         ];
         /*********************
-        * Insert into package and module database
-        */
+         * Insert into package and module database
+         */
 
         $package = Package::updateOrCreate([
             'pac_name' => 'Finance',
             'pac_code' => 'finance',
             'pac_icon' => 'pe-7s-credit',
             'pac_description' => 'my school finances package',
-            'pac_status' => 'active',            
+            'pac_status' => 'active',
         ]);
 
         foreach ($modules as $modkey => $module) {
             $moduleCreated = Module::updateOrCreate([
-                 'mod_name' => $module['mod_name'],
-                 'mod_links' => $module['mod_links'],
-                 'mod_description' => $module['mod_description'],
-                 'is_sidebar' => $module['is_sidebar'],
-                 'mod_icon' => $module['mod_icon']
-             ]);
- 
+                'mod_name' => $module['mod_name'],
+                'mod_links' => $module['mod_links'],
+                'mod_description' => $module['mod_description'],
+                'is_sidebar' => $module['is_sidebar'],
+                'mod_icon' => $module['mod_icon']
+            ]);
+
             if (count($module['children']) > 0) {
                 foreach ($module['children'] as $childkey => $modchild) {
                     $moduleChildCreated = Module::updateOrCreate([
@@ -124,7 +125,7 @@ class FinanceModuleSeeder extends Seeder
                         'mod_links' => $modchild['mod_links'],
                         'is_sidebar' => $modchild['is_sidebar'],
                         'mod_icon' => $modchild['mod_icon']
-                        ]);
+                    ]);
 
                     ///////add data to package_module table
                     $package->modules()->syncWithoutDetaching([$moduleChildCreated->id]);
@@ -132,7 +133,7 @@ class FinanceModuleSeeder extends Seeder
                     $plan = Plan::find(5);
                     $plan->modules()->syncWithoutDetaching([$moduleChildCreated->id]);
                 }
-            } 
+            }
 
             ///////add data to package_module table
             $package->modules()->syncWithoutDetaching([$moduleCreated->id]);
@@ -142,7 +143,7 @@ class FinanceModuleSeeder extends Seeder
 
             /*********************
              * Insert into permission database
-            */
+             */
 
             foreach ($module['permissions'] as $key => $perm) {
                 $permission = Permission::firstOrNew([
@@ -151,9 +152,8 @@ class FinanceModuleSeeder extends Seeder
                 ]);
                 $permission->description = $perm['description'];
                 $permission->roles = json_encode($perm['roles']);
-                $permission->save();                
+                $permission->save();
             }
-
-        } 
+        }
     }
 }
