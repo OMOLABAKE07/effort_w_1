@@ -2,11 +2,7 @@
   <transition name="fade" mode="out-in">
     <div>
       <!-- v-if="userHasPermission('bursary.payhistory.view.new')" -->
-      <page-title
-        :heading="heading"
-        :subheading="subheading"
-        :icon="icon"
-      ></page-title>
+      <page-title :heading="heading" :subheading="subheading" :icon="icon"></page-title>
 
       <!-- <tabs :tabs="tabs" class="mt-2" :currentTab="currentTab" :wrapper-class="'body-tabs shadow-tabs'"
         :tab-class="'tab-item'" :tab-active-class="'tab-item-active'" :line-class="'tab-item-line'"
@@ -26,23 +22,12 @@
       </nav>
       <div div class="card-hover-shadow-2x mb-3 card">
         <div class="card-header-tab card-header">
-          <div
-            class="card-header-title font-size-lg text-capitalize font-weight-normal"
-          >
-            <i
-              class="header-icon pe-7s-cash icon-gradient bg-plum-plate mr-2"
-            ></i>
+          <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
+            <i class="header-icon pe-7s-cash icon-gradient bg-plum-plate mr-2"></i>
             Student wallet &nbsp;
-            <b-badge href="#" variant="info" id="hist" pill
-              ><i class="fa fa-question" aria-hidden="true"></i
-            ></b-badge>
-            <b-popover
-              target="hist"
-              :placement="'right'"
-              title="Student Wallet"
-              triggers="hover focus"
-              :content="'Here you can view the student wallet'"
-            >
+            <b-badge href="#" variant="info" id="hist" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
+            <b-popover target="hist" :placement="'right'" title="Student Wallet" triggers="hover focus"
+              :content="'Here you can view the student wallet'">
             </b-popover>
           </div>
         </div>
@@ -53,24 +38,12 @@
                 <div class="input-group-prepend">
                   <span class="input-group-text">Search</span>
                 </div>
-                <input
-                  type="text"
-                  class="form-control"
-                  placeholder="Name "
-                  @keyup="searchData"
-                  v-model="search"
-                />
+                <input type="text" class="form-control" placeholder="Name " @keyup="searchData" v-model="search" />
               </div>
             </div>
-            <table
-              v-if="result != ''"
-              class="table table-sm table-striped table-bordered table-hover table-responsive-sm"
-            >
-              <VueElementLoading
-                :active="loading"
-                spinner="line-scale"
-                color="var(--primary)"
-              />
+            <table v-if="result != ''"
+              class="table table-sm table-striped table-bordered table-hover table-responsive-sm">
+              <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
               <thead>
                 <th>#</th>
                 <th>Fullname</th>
@@ -83,7 +56,7 @@
               </thead>
               <tbody>
                 <template> </template>
-                <tr v-for="(paytran, index) in results.data" :key="index">
+                <tr v-for="(paytran, index) in result.data" :key="index">
                   <td>{{ index + 1 }}</td>
                   <td>{{ paytran.user.fname }} {{ paytran.user.lname }}</td>
                   <td>{{ paytran.user.email }}</td>
@@ -93,26 +66,13 @@
                   <td>{{ paytran.wallet.available_balance }}</td>
 
                   <td>
-                    <div
-                      class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                    >
-                      <b-dropdown
-                        toggle-class="btn-icon btn-icon-only"
-                        variant="link"
-                        right
-                      >
+                    <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
+                      <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
                         <span slot="button-content">
                           <font-awesome-icon icon="th" />
                         </span>
-                        <button
-                          type="button"
-                          tabindex="0"
-                          class="dropdown-item"
-                          @click="loginAs(paytran)"
-                        >
-                          <i
-                            class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                          ></i>
+                        <button type="button" tabindex="0" class="dropdown-item" @click="loginAs(paytran)">
+                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                           <span>Login As</span>
                         </button>
                       </b-dropdown>
@@ -121,11 +81,11 @@
                 </tr>
               </tbody>
             </table>
-            <div
-              v-if="result.Customers == ''"
-              class="alert alert-info text-center"
-            >
+            <!-- <div v-if="result.Customers == ''" class="alert alert-info text-center">
               <b>No student wallet found</b>
+            </div> -->
+            <div class="card-footer table-responsive">
+              <pagination :links="result.links" v-on:fetchDataFrom="getNextPage($event)"></pagination>
             </div>
           </div>
         </div>
@@ -152,6 +112,8 @@ import {
   faTh,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
+import Pagination from "@/AppLayouts/Components/Pagination";
+
 // import Tabs from 'vue-tabs-with-active-line';
 
 library.add(faTrashAlt, faCheck, faAngleDown, faAngleUp, faTh, faCalendarAlt);
@@ -165,7 +127,7 @@ library.add(faTrashAlt, faCheck, faAngleDown, faAngleUp, faTh, faCalendarAlt);
 // }];
 
 export default {
-  props: ["result"],
+  // props: ["result"],
   // result: Array,
   components: {
     PageTitle,
@@ -175,6 +137,7 @@ export default {
     "font-awesome-icon": FontAwesomeIcon,
     trend: Trend,
     Spinner,
+    Pagination,
     // Tabs,
   },
   layout: (h, page) => h(Main, [page]),
@@ -190,26 +153,28 @@ export default {
       },
       search: "",
       loading: false,
-      results: this.result.data,
+      result: "",
       // tabs: TABS,
       currentTab: "tab1",
     };
   },
   methods: {
-    // studentWallet(student_wallet) {
-    //   // location.href = `bursary/wallet`;
-    //   axios
-    //     .get(`/bursary/wallet/${student_wallet}`)
-    //     .then((response) => {
-    //       location.href = `/bursary/wallet/${student_wallet}`;
-    //     })
-    //     .catch((err) => {
-    //       // Handle error
-    //     })
-    //     .finally(() => {
-    //       this.loading = false;
-    //     });
-    // },
+
+    studentWallet(filters = null, url = false) {
+      this.loading = true;
+      let uri = url ? url : this.$route("bursary.fetch_wallet");
+      axios
+        .get(uri, { filters: filters })
+        .then((res) => {
+          this.result = res.data.results.data;
+          console.log(this.result, 898989);
+
+        })
+        .catch((err) => { })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
 
     handleClick(newTab) {
       this.currentTab = newTab;
@@ -226,19 +191,23 @@ export default {
     },
 
     searchData() {
-      this.results = this.result;
+      // Ensure resultss is assigned correctly and is always an array
+      let resultss = Array.isArray(this.result) ? this.result : [];
 
-      this.resultss = this.result;
-      this.results = [];
-      this.resultss.filter((student) => {
-        if (
-          student.last_name.toLowerCase().match(this.search.toLowerCase()) ||
-          student.first_name.toLowerCase().match(this.search.toLowerCase())
-        ) {
-          this.results.push(student);
-        }
-      });
+      // Reset results if search input is empty
+      if (!this.search) {
+        this.results = resultss;
+        return;
+      }
+
+      // Filter the students based on search input
+      this.results = resultss.filter((student) =>
+        student.last_name.toLowerCase().includes(this.search.toLowerCase()) ||
+        student.first_name.toLowerCase().includes(this.search.toLowerCase())
+      );
     },
+
+
     loginAs(data) {
       this.loading = true;
       axios
@@ -289,6 +258,9 @@ export default {
         }
       });
     },
+    getNextPage(k) {
+      this.studentWallet(this.filters, k)
+    },
   },
   computed: {
     // filteredCustomersWithBalance() {
@@ -308,8 +280,8 @@ export default {
   },
 
   mounted() {
-    // this.studentWallet()
-    console.log(this.result.data, 435465);
+    this.studentWallet();
+
   },
 };
 </script>
