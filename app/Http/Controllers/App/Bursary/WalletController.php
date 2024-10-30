@@ -69,24 +69,58 @@ class WalletController extends Controller
         return Inertia::render('App/Bursary/Wallet/Index', ['result' => $filtered_result, 'payment_email' => $individual_id]);
     }
 
+    // public function index(Request $request)
+    // {
+    //     $individual_id = $request->query('payment_email');
+
+    //     // dd($individual_id);
+    //     $tenant_id = tenant('id');
+    //     $tenant = TenantGateway::where('tenant_id', $tenant_id)->firstOrFail();
+    //     $merchantId = $tenant->gateway_merchant_id;
+
+    //     $tenantGatewayData = TenantGateway::where('tenant_id', $tenant_id)
+    //         ->select('gateway_merchant_id', 'gateway_public_key', 'gateway_private_key')
+    //         ->first();
+
+    //     $result = Http::withHeaders([
+    //         "access-control-allow-credentials" => "false",
+    //         "access-control-allow-headers" => "status,content-type,server,x-powered-by,access-control-allow-origin,date",
+    //         "access-control-allow-methods" => "GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE, PATCH",
+    //         "access-control-allow-origin" => "*",
+    //         "accept" => 'application/json',
+    //         'publicKey' => $tenantGatewayData->gateway_public_key,
+    //         // 'privateKey' => $tenantGatewayData->gateway_private_key, // Include privateKey in headers
+    //     ])
+
+    //         ->post('https://live.skoolpay.ng/api/school_wallets/' . $merchantId, [
+
+    //             'publicKey' => $tenantGatewayData->gateway_public_key,
+
+    //         ]);
+
+    //     $api_response = $result->json();
+
+    //     return Inertia::render('App/Bursary/Wallet/Index', ['result' => $api_response]);
+    // }
+
     public function index(Request $request)
     {
-        
+
         return Inertia::render('App/Bursary/Wallet/Index');
     }
-    
+
     public function fetchWallet(Request $request)
     {
+
         $individual_id = $request->query('payment_email');
 
-        // dd($individual_id);
-        $tenant_id = tenant('id');
-        $tenant = TenantGateway::where('tenant_id', $tenant_id)->firstOrFail();
-        $merchantId = $tenant->gateway_merchant_id;
+        // $tenant_id = tenant('id');
+        // $tenant = TenantGateway::where('tenant_id', $tenant_id)->firstOrFail();
+        // $merchantId = $tenant->gateway_merchant_id;
 
-        $tenantGatewayData = TenantGateway::where('tenant_id', $tenant_id)
-            ->select('gateway_merchant_id', 'gateway_public_key', 'gateway_private_key')
-            ->first();
+        // $tenantGatewayData = TenantGateway::where('tenant_id', $tenant_id)
+        //     ->select('gateway_merchant_id', 'gateway_public_key', 'gateway_private_key')
+        //     ->first();
 
         $result = Http::withHeaders([
             "access-control-allow-credentials" => "false",
@@ -94,22 +128,28 @@ class WalletController extends Controller
             "access-control-allow-methods" => "GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE, PATCH",
             "access-control-allow-origin" => "*",
             "accept" => 'application/json',
-            'publicKey' => $tenantGatewayData->gateway_public_key,
+            'publicKey' => "NDZkNjQ5MmNkNWVlMzFiMmExOTE4YTJj",
             // 'privateKey' => $tenantGatewayData->gateway_private_key, // Include privateKey in headers
         ])
 
-            ->post('https://live.skoolpay.ng/api/school_wallets/' . $merchantId, [
+            ->post('https://live.skoolpay.ng/api/school_wallets/' . "SP57643081", [
 
-                'publicKey' => $tenantGatewayData->gateway_public_key,
+                'publicKey' => "NDZkNjQ5MmNkNWVlMzFiMmExOTE4YTJj",
 
             ]);
 
         $api_response = $result->json();
-        
-        dd($api_response);
 
-        return Inertia::render('App/Bursary/Wallet/Index', ['result' => $api_response]);
+        // dd($api_response);
+
+        return response()->json(
+            [
+                'results' => $api_response,
+            ]
+        );
     }
+
+
     public function loginAs(Request $request)
     {
         $explode = explode('@', $request->email);
