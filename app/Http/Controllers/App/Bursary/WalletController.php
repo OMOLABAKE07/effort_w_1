@@ -71,6 +71,12 @@ class WalletController extends Controller
 
     public function index(Request $request)
     {
+        
+        return Inertia::render('App/Bursary/Wallet/Index');
+    }
+    
+    public function fetchWallet(Request $request)
+    {
         $individual_id = $request->query('payment_email');
 
         // dd($individual_id);
@@ -99,6 +105,8 @@ class WalletController extends Controller
             ]);
 
         $api_response = $result->json();
+        
+        dd($api_response);
 
         return Inertia::render('App/Bursary/Wallet/Index', ['result' => $api_response]);
     }

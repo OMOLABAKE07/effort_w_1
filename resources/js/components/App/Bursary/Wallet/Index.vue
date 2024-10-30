@@ -121,12 +121,15 @@
                 </tr>
               </tbody>
             </table>
-            <div
-              v-if="result.Customers == ''"
-              class="alert alert-info text-center"
-            >
-              <b>No student wallet found</b>
-            </div>
+            <!--<div-->
+            <!--  v-if="result.Customers == ''"-->
+            <!--  class="alert alert-info text-center">-->
+            <!--  <b>No student wallet found</b>-->
+            <!--</div>-->
+          </div>
+          
+          <div class="card-footer table-responsive">
+            <pagination :links="results.links" v-on:fetchDataFrom="getNextPage($event)"></pagination>
           </div>
         </div>
       </div>
@@ -152,6 +155,9 @@ import {
   faTh,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
+import Pagination from "@/AgentLayouts/Components/Pagination.vue";
+
+
 // import Tabs from 'vue-tabs-with-active-line';
 
 library.add(faTrashAlt, faCheck, faAngleDown, faAngleUp, faTh, faCalendarAlt);
@@ -165,7 +171,7 @@ library.add(faTrashAlt, faCheck, faAngleDown, faAngleUp, faTh, faCalendarAlt);
 // }];
 
 export default {
-  props: ["result"],
+//   props: ["result"],
   // result: Array,
   components: {
     PageTitle,
@@ -175,6 +181,8 @@ export default {
     "font-awesome-icon": FontAwesomeIcon,
     trend: Trend,
     Spinner,
+    Pagination,
+
     // Tabs,
   },
   layout: (h, page) => h(Main, [page]),
@@ -190,128 +198,150 @@ export default {
       },
       search: "",
       loading: false,
-      results: this.result.data,
+      results: "",
       // tabs: TABS,
       currentTab: "tab1",
+       
     };
   },
   methods: {
-    // studentWallet(student_wallet) {
-    //   // location.href = `bursary/wallet`;
-    //   axios
-    //     .get(`/bursary/wallet/${student_wallet}`)
-    //     .then((response) => {
-    //       location.href = `/bursary/wallet/${student_wallet}`;
-    //     })
-    //     .catch((err) => {
-    //       // Handle error
-    //     })
-    //     .finally(() => {
-    //       this.loading = false;
-    //     });
-    // },
-
-    handleClick(newTab) {
-      this.currentTab = newTab;
-    },
-
-    handleClick(newTab) {
-      var tab = newTab.replace("tab", "");
-      if (tab == "1") {
-        this.currentTab = newTab;
-      }
-      if (tab == "2") {
-        this.currentTab = newTab;
-      }
-    },
-
-    searchData() {
-      this.results = this.result;
-
-      this.resultss = this.result;
-      this.results = [];
-      this.resultss.filter((student) => {
-        if (
-          student.last_name.toLowerCase().match(this.search.toLowerCase()) ||
-          student.first_name.toLowerCase().match(this.search.toLowerCase())
-        ) {
-          this.results.push(student);
-        }
-      });
-    },
-    loginAs(data) {
+        // studentWallet(student_wallet) {
+        //   // location.href = `bursary/wallet`;
+        //   axios
+        //     .get(`/bursary/wallet/${student_wallet}`)
+        //     .then((response) => {
+        //       location.href = `/bursary/wallet/${student_wallet}`;
+        //     })
+        //     .catch((err) => {
+        //       // Handle error
+        //     })
+        //     .finally(() => {
+        //       this.loading = false;
+        //     });
+        // },
+        
+    
+    studentWallet(filters = null, url = false) {
       this.loading = true;
+      let uri = url
+        ? url
+        : this.$route("bursary.fetch_wallet");
       axios
-        .post(this.$route("bursary.wallet.login-as", data))
+        .post(uri, { filters: filters })
         .then((res) => {
-          this.loading = false;
-          location.assign(this.$route("bursary.payment.info"));
+          this.results = res.data.data;
         })
-        .catch((err) => {
-          swal("Error", "unable to perform operation", "error");
+        .catch((err) => { })
+        .finally(() => {
           this.loading = false;
         });
     },
 
-    ViewTransactions(id) {
-      this.$swal({
-        icon: "warning",
-        title: "View Transactions",
-        text: "Are you sure you want to proceed?",
-        type: "warning",
-        showCancelButton: true,
-        confirmButtonText: "Yes Continue!",
-        cancelButtonText: "No, Exit!",
-        cancelButtonColor: "#d92550",
-        showCloseButton: true,
-        showLoaderOnConfirm: true,
-      }).then((result) => {
-        if (result.value) {
-          // this.Loading = true;
+        handleClick(newTab) {
+      this.currentTab = newTab;
+        },
 
+        handleClick(newTab) {
+          var tab = newTab.replace("tab", "");
+          if (tab == "1") {
+            this.currentTab = newTab;
+          }
+          if (tab == "2") {
+            this.currentTab = newTab;
+          }
+        },
+
+        searchData() {
+          this.results = this.result;
+    
+          this.resultss = this.result;
+          this.results = [];
+          this.resultss.filter((student) => {
+            if (
+              student.last_name.toLowerCase().match(this.search.toLowerCase()) ||
+              student.first_name.toLowerCase().match(this.search.toLowerCase())
+            ) {
+              this.results.push(student);
+            }
+          });
+        },
+        loginAs(data) {
+          this.loading = true;
           axios
-            .post("/bursary/generate_invoice/generate", {
-              selectedSessterm: selectedSesTerm,
-              selectedClass: selectedClass,
-              categoryData: this.categoryData,
+            .post(this.$route("bursary.wallet.login-as", data))
+            .then((res) => {
+              this.loading = false;
+              location.assign(this.$route("bursary.payment.info"));
             })
-
-            .then((data) => {
-              toastr["success"](this.getMessage("SuccessMessage"), "Success");
-              this.getLesson();
-            })
-            .catch((error) => {
-              // this.$swal("Error", this.getMessage("failedMessage"), "error");
-              // this.Loading = false;
+            .catch((err) => {
+              swal("Error", "unable to perform operation", "error");
+              this.loading = false;
             });
-        } else {
-          this.$swal("Cancelled", "Operation Cancelled", "info");
-        }
-      });
-    },
-  },
-  computed: {
-    // filteredCustomersWithBalance() {
-    //   if (this.result && this.result.Customers) {
-    //     return this.result.Customers.filter(customer => customer.wallet_balance > 0);
-    //   } else {
-    //     return [];
-    //   }
-    // },
-    // filteredCustomersWithZeroBalance() {
-    //   if (this.result && this.result.Customers) {
-    //     return this.result.Customers.filter(customer => customer.wallet_balance === 0);
-    //   } else {
-    //     return [];
-    //   }
-    // },
-  },
+        },
+    
+        ViewTransactions(id) {
+          this.$swal({
+            icon: "warning",
+            title: "View Transactions",
+            text: "Are you sure you want to proceed?",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonText: "Yes Continue!",
+            cancelButtonText: "No, Exit!",
+            cancelButtonColor: "#d92550",
+            showCloseButton: true,
+            showLoaderOnConfirm: true,
+          }).then((result) => {
+            if (result.value) {
+              // this.Loading = true;
+    
+              axios
+                .post("/bursary/generate_invoice/generate", {
+                  selectedSessterm: selectedSesTerm,
+                  selectedClass: selectedClass,
+                  categoryData: this.categoryData,
+                })
+    
+                .then((data) => {
+                  toastr["success"](this.getMessage("SuccessMessage"), "Success");
+                  this.getLesson();
+                })
+                .catch((error) => {
+                  // this.$swal("Error", this.getMessage("failedMessage"), "error");
+                  // this.Loading = false;
+                });
+            } else {
+              this.$swal("Cancelled", "Operation Cancelled", "info");
+            }
+          });
+        },
+           getNextPage(k) {
+              this.studentWallet(this.filters, k);
+            },
+        },
+          computed: {
+            // filteredCustomersWithBalance() {
+            //   if (this.result && this.result.Customers) {
+            //     return this.result.Customers.filter(customer => customer.wallet_balance > 0);
+            //   } else {
+            //     return [];
+            //   }
+            // },
+            // filteredCustomersWithZeroBalance() {
+            //   if (this.result && this.result.Customers) {
+            //     return this.result.Customers.filter(customer => customer.wallet_balance === 0);
+            //   } else {
+            //     return [];
+            //   }
+            // },
+          },
 
-  mounted() {
-    // this.studentWallet()
-    console.log(this.result.data, 435465);
-  },
-};
+      mounted() {
+        this.studentWallet()
+        
+        console.log(this.result.data, 435465);
+      },
+    };
 </script>
 
 <style scoped></style>
