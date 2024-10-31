@@ -204,7 +204,7 @@ export default {
     },
 
     getNextPage(k) {
-      console.log('page: ' + k)
+      // console.log('page: ' + k)
       this.getAPIdata(this.filter, k);
     },
 
