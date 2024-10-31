@@ -20,7 +20,6 @@
           </li>
         </ol>
       </nav>
-      <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
 
       <div div class="card-hover-shadow-2x mb-3 card">
         <div class="card-header-tab card-header">
@@ -33,6 +32,9 @@
             </b-popover>
           </div>
         </div>
+
+        <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
+
         <div>
           <div class="card-body">
             <div class="col-md-3 col-12 mb-3" v-if="result != ''">
@@ -155,8 +157,10 @@ export default {
       search: "",
       loading: false,
       result: "",
+      result_links: "",
       // tabs: TABS,
       currentTab: "tab1",
+      filter: {}
     };
   },
   methods: {
@@ -176,6 +180,34 @@ export default {
           this.loading = false;
         });
     },
+
+    getAPIdata(filters = null, url = false) {
+      this.loading = true;
+
+      let uri = url ? url : this.$route("bursary.fetch_wallet");
+      axios.post(uri)
+        .then((res) => {
+          this.result = res.data.results.data;
+          this.result.links.forEach(link => {
+            if (link.url) {
+              link.url = this.$route("bursary.fetch_wallet", { page: link.label })
+            }
+          });
+
+
+        })
+        .catch((err) => {
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
+
+    getNextPage(k) {
+      console.log('page: ' + k)
+      this.getAPIdata(this.filter, k);
+    },
+
 
     handleClick(newTab) {
       this.currentTab = newTab;
@@ -260,7 +292,7 @@ export default {
       });
     },
     getNextPage(k) {
-      this.studentWallet(this.filters, k)
+      this.getAPIdata(this.filters, k)
     },
   },
   computed: {
@@ -281,7 +313,7 @@ export default {
   },
 
   mounted() {
-    this.studentWallet();
+    this.getAPIdata();
 
   },
 };
