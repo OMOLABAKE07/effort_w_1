@@ -1231,7 +1231,7 @@ Route::middleware([
                 Route::get('/wallet/{studentId?}', 'App\Bursary\WalletController@index')->name('bursary.student.wallet');
                 Route::get('/school/wallet', 'App\Bursary\WalletController@school_index')->name('bursary.school.wallet');
                 Route::post('/myward/login_as/{id}', 'App\Bursary\WalletController@loginAs')->name('bursary.wallet.login-as');
-                Route::get('/fetchWallet', 'App\Bursary\WalletController@fetchWallet')->name('bursary.fetch_wallet');
+                Route::post('/fetchWallet', 'App\Bursary\WalletController@fetchWallet')->name('bursary.fetch_wallet');
 
 
                 Route::group(['prefix' => '/generate_invoice'], function () {
