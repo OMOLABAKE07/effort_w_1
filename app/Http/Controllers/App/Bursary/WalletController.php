@@ -111,16 +111,12 @@ class WalletController extends Controller
 
     public function fetchWallet(Request $request)
     {
-
+        // dd(23434);
+        // dd($request->all());
         $individual_id = $request->query('payment_email');
 
-        $tenant_id = tenant('id');
-        $tenant = TenantGateway::where('tenant_id', $tenant_id)->firstOrFail();
-        $merchantId = $tenant->gateway_merchant_id;
 
-        $tenantGatewayData = TenantGateway::where('tenant_id', $tenant_id)
-            ->select('gateway_merchant_id', 'gateway_public_key', 'gateway_private_key')
-            ->first();
+        $page = request()->page;
 
         $result = Http::withHeaders([
             "access-control-allow-credentials" => "false",
@@ -128,15 +124,11 @@ class WalletController extends Controller
             "access-control-allow-methods" => "GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE, PATCH",
             "access-control-allow-origin" => "*",
             "accept" => 'application/json',
-            'publicKey' => $tenantGatewayData->gateway_public_key,
+            'publicKey' => "NDZkNjQ5MmNkNWVlMzFiMmExOTE4YTJj",
             // 'privateKey' => $tenantGatewayData->gateway_private_key, // Include privateKey in headers
         ])
 
-            ->post('https://live.skoolpay.ng/api/school_wallets/' . $merchantId, [
-
-                'publicKey' => $tenantGatewayData->gateway_public_key,
-
-            ]);
+            ->post('https://live.skoolpay.ng/api/school_wallets/' . "SP57643081" . "?page=" . $page);
 
         $api_response = $result->json();
 
