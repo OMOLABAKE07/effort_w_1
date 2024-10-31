@@ -20,6 +20,8 @@
           </li>
         </ol>
       </nav>
+      <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
+
       <div div class="card-hover-shadow-2x mb-3 card">
         <div class="card-header-tab card-header">
           <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
@@ -43,7 +45,6 @@
             </div>
             <table v-if="result != ''"
               class="table table-sm table-striped table-bordered table-hover table-responsive-sm">
-              <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
               <thead>
                 <th>#</th>
                 <th>Fullname</th>
