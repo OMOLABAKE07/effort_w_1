@@ -132,7 +132,6 @@ class WalletController extends Controller
 
         $api_response = $result->json();
 
-        // dd($api_response);
 
         return response()->json(
             [
