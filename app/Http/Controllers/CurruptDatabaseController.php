@@ -33,7 +33,7 @@ class CurruptDatabaseController extends Controller
                     //     RENAME TABLE `student_registrations_new` TO `student_registrations`;
                     // COMMIT;
                     // ");
-                    
+
                     DB::statement("
                     START TRANSACTION;
                         ALTER TABLE `subject_group_results` DROP FOREIGN KEY `subject_group_results_student_reg_id_foreign`;
@@ -110,23 +110,25 @@ class CurruptDatabaseController extends Controller
 
                     //     INSERT IGNORE INTO student_registrations_new (SELECT * FROM student_registrations_old);
                     // COMMIT;");
-                    $tot +=1;
+                    $tot += 1;
                 });
             }
         });
 
-        return response()->json(['success'=>"Student Registrations Table Renamed Successfully=={$tot}"]);
+        return response()->json(['success' => "Student Registrations Table Renamed Successfully=={$tot}"]);
     }
 
-    public function get_tenant_login_email($url) {
+    public function get_tenant_login_email($url)
+    {
         $tenant = Tenant::where('id', $url)->first();
         $tenant->run(function () {
             $users = User::without(['lgas', 'staff', 'student', 'guardian'])->where('is_admin', 2)->get()->toArray();
             dd($users);
         });
     }
-    
-    public function reset_tenant_login_password($url) {
+
+    public function reset_tenant_login_password($url)
+    {
         $tenant = Tenant::where('id', $url)->first();
         $tenant->run(function () {
             $user = User::without(['lgas', 'staff', 'student', 'guardian'])->where('is_admin', 2)->first();
@@ -134,23 +136,24 @@ class CurruptDatabaseController extends Controller
                 'password' => bcrypt(12345)
             ]);
 
-            dd('Password reset to 12345 successfully. Email is '.$user->email);
+            dd('Password reset to 12345 successfully. Email is ' . $user->email);
         });
     }
-    
-    public function resolve_school_structure($url, $type = null) {
+
+    public function resolve_school_structure($url, $type = null)
+    {
         $tenant = Tenant::where('id', $url)->first();
         $session_id = Session::where(['status' => 'active', 'is_current' => 'yes'])->first()->id;
         $subscription = Subscription::where(['tenant_id' => $url, 'session_id' => $session_id])->update([
             'status' => 'pending'
         ]);
-        
-        if($type) {
+
+        if ($type) {
             $tenant->update([
                 'school_type' => $type
             ]);
         }
-        
+
         $tenant->run(function () {
             $resolve = Stage::select('*')->update([
                 "stage1" => "0",
@@ -164,27 +167,26 @@ class CurruptDatabaseController extends Controller
             ]);
         });
         return "School structure resolved successfully";
-        
     }
 
     public function import_grade_from_previous_terms($url = null)
     {
         $tenant = Tenant::select('*')->where('is_imported', 'no');
 
-        if($url) {
+        if ($url) {
             $tenant->where('id', $url);
         }
 
         $tenants = $tenant->get();
-        if(count($tenants) > 0) {
+        if (count($tenants) > 0) {
             try {
                 DB::beginTransaction();
-                foreach($tenants as $t) {
+                foreach ($tenants as $t) {
                     tenancy()->initialize($t->id);
                     $sub_schools = SubSchool::join('schools as sch', 'sch.id', 'sub_schools.school_id')
-                                    ->select('sub_schools.id')
-                                    ->where('sch.sch_title', $t->id)->get();
-                    foreach($sub_schools as $sub_sch) {
+                        ->select('sub_schools.id')
+                        ->where('sch.sch_title', $t->id)->get();
+                    foreach ($sub_schools as $sub_sch) {
                         $active_sess_term = getActiveTerm($sub_sch->id)->id;
                         $prev_ses_term = getPreviousSessionTerm($active_sess_term, $sub_sch->id);
                         if ($prev_ses_term != null) {
@@ -212,7 +214,6 @@ class CurruptDatabaseController extends Controller
                     Tenant::where('id', $t->id)->update([
                         'is_imported' => 'yes'
                     ]);
-                    
                 }
                 DB::commit();
                 return response()->json([
@@ -225,7 +226,6 @@ class CurruptDatabaseController extends Controller
                     'message' => $th->getMessage()
                 ]);
             }
-            
         }
     }
 
@@ -233,53 +233,68 @@ class CurruptDatabaseController extends Controller
     {
         try {
             $tenant = Tenant::where('id', $tenant_id)->first();
-            if(!$tenant) {
-                dd("School with the id ". $tenant_id ." not found");
+            if (!$tenant) {
+                dd("School with the id " . $tenant_id . " not found");
             }
 
             tenancy()->initialize($tenant_id);
             DB::beginTransaction();
-            
+
 
             StudentRegistration::join('class_descriptions as cd', 'cd.id', 'student_registrations.class_description_id')
                 ->join('program_class as pc', 'pc.id', 'cd.program_class_id')
-                ->select('user_id', 'programme_id', 'class_description_id', 
-                'session_term_id', 'bursary_payment_category_id', 'pc.class_id')
+                ->select(
+                    'user_id',
+                    'programme_id',
+                    'class_description_id',
+                    'session_term_id',
+                    'bursary_payment_category_id',
+                    'pc.class_id'
+                )
                 ->where('invoice_generated', 'no')
-                ->chunk(100, function($students) {
-                    foreach($students as $student) {
+                ->chunk(100, function ($students) {
+                    foreach ($students as $student) {
                         $randomInvoiceNumber = rand(10000000, 99999999);
-                        $compulsory_schedules = BursarySchedule::where(['session_term_id' => $student->session_term_id, 
-                                                'class_id' => $student->class_id, 'bursary_payment_category_id' => $student->bursary_payment_category_id,
-                                                'status' => 'active'])
-                                                ->whereHas('paymentname', function ($q) {
-                                                    $q->where('pay_option' , 'COMPULSORY');
-                                                })
-                                                ->withCount(['paytransactions' => function ($transaction) use ($student) {
-                                                    $transaction->where([
-                                                        'session_term_id' => $student->session_term_id, 'user_id' => $student->user_id,
-                                                        'status' =>  'APPROVED'
-                                                    ])->select(DB::raw('sum(amount_paid)'));
-                                                }])->get()->toArray();
+                        $compulsory_schedules = BursarySchedule::where([
+                            'session_term_id' => $student->session_term_id,
+                            'class_id' => $student->class_id,
+                            'bursary_payment_category_id' => $student->bursary_payment_category_id,
+                            'status' => 'active'
+                        ])
+                            ->whereHas('paymentname', function ($q) {
+                                $q->where('pay_option', 'COMPULSORY');
+                            })
+                            ->withCount(['paytransactions' => function ($transaction) use ($student) {
+                                $transaction->where([
+                                    'session_term_id' => $student->session_term_id,
+                                    'user_id' => $student->user_id,
+                                    'status' =>  'APPROVED'
+                                ])->select(DB::raw('sum(amount_paid)'));
+                            }])->get()->toArray();
 
-                        $optional_schedules = BursarySchedule::where(['session_term_id' => $student->session_term_id, 
-                                                'class_id' => $student->class_id, 'bursary_payment_category_id' => $student->bursary_payment_category_id,
-                                                'status' => 'active'])
-                                                ->whereHas('paymentname', function ($q) {
-                                                    $q->where('pay_option' , 'OPTIONAL');
-                                                })
-                                                ->whereHas('paytransactions',function ($transaction) use ($student) {
-                                                    $transaction->where([
-                                                        'session_term_id' => $student->session_term_id, 'user_id' => $student->user_id,
-                                                        // 'status' =>  'APPROVED'
-                                                    ]);
-                                                })
-                                            ->withCount(['paytransactions' => function ($transaction) use ($student) {
-                                                $transaction->where([
-                                                    'session_term_id' => $student->session_term_id, 'user_id' => $student->user_id,
-                                                    'status' =>  'APPROVED'
-                                                ])->select(DB::raw('sum(amount_paid)'));
-                                            }])->get()->toArray();
+                        $optional_schedules = BursarySchedule::where([
+                            'session_term_id' => $student->session_term_id,
+                            'class_id' => $student->class_id,
+                            'bursary_payment_category_id' => $student->bursary_payment_category_id,
+                            'status' => 'active'
+                        ])
+                            ->whereHas('paymentname', function ($q) {
+                                $q->where('pay_option', 'OPTIONAL');
+                            })
+                            ->whereHas('paytransactions', function ($transaction) use ($student) {
+                                $transaction->where([
+                                    'session_term_id' => $student->session_term_id,
+                                    'user_id' => $student->user_id,
+                                    // 'status' =>  'APPROVED'
+                                ]);
+                            })
+                            ->withCount(['paytransactions' => function ($transaction) use ($student) {
+                                $transaction->where([
+                                    'session_term_id' => $student->session_term_id,
+                                    'user_id' => $student->user_id,
+                                    'status' =>  'APPROVED'
+                                ])->select(DB::raw('sum(amount_paid)'));
+                            }])->get()->toArray();
                         $schedules = array_merge($compulsory_schedules,  $optional_schedules);
 
                         foreach ($schedules as $schedule) {
@@ -318,15 +333,43 @@ class CurruptDatabaseController extends Controller
 
         $all_sub_school = SubSchool::all();
 
-        foreach($all_sub_school as $subsch) {
+        foreach ($all_sub_school as $subsch) {
             $all_sess_term = SessionTerm::where('sub_school_id', $subsch->id)->get();
-            foreach($all_sess_term as $sess_term) {
+            foreach ($all_sess_term as $sess_term) {
                 studentAnalyticsReport($sess_term, $subsch->id);
                 teacherAnalyticsReport($sess_term, $subsch->id);
-                parentAnalyticsreport ($sess_term, $subsch->id);
+                parentAnalyticsreport($sess_term, $subsch->id);
             }
         }
 
         return response()->json(['message' => 'Analytics published successfully']);
+    }
+
+    public function updateBursaryPayment(Request $request, $bulk_order_id)
+    {
+
+        $school_url = $request->getHost();
+        $school_abbrv = explode('.', $school_url)[0];
+        $tenant = tenant::find($school_abbrv);
+        tenancy()->initialize($tenant);
+        $data = $request->getContent();
+
+
+        $transaction = BursaryPaymentTransaction::where('bulk_orderid', $bulk_order_id)->get();
+
+        // return;
+        foreach ($transaction as $key => $transaction) {
+
+            $transaction->status = "APPROVED";
+
+            UpdateInvoicePayment($transaction->user_id, $transaction->bursary_schedule_id, $transaction->amount_paid);
+
+            $transaction->save();
+
+            activity()
+                ->withProperties($transaction)->log($transaction->status . ' transaction created for ' . $transaction->description);
+        }
+
+        return response()->json(['message' => 'Transaction Updated Successfully']);
     }
 }

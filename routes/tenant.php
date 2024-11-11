@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Http\Controllers\App\BursaryController;
 use App\Http\Controllers\App\SchemeOfWorkController;
 use App\Http\Controllers\App\SessionTermController;
+use App\Http\Controllers\CurruptDatabaseController;
 use App\Http\Controllers\LessonNoteController;
 use App\Http\Controllers\StudentLessonNoteController;
 use App\Http\Controllers\TeacherLessonNoteController;
@@ -57,6 +58,7 @@ Route::get('/user/allocation/preview', 'previewSetupController@userAlot')->name(
 Route::get('/states', 'StateLgaController@states')->name('app.fetch.states');
 Route::get('/lgas/state/{id}', 'StateLgaController@lgas')->name('app.fetch.lgas');
 
+Route::get('/update_bursary_payment/{bulk_order_id}', [CurruptDatabaseController::class, 'updateBursaryPayment'])->name('update_bursary_schedule_payment');
 
 Route::middleware([
     'web',
