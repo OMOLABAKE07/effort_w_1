@@ -192,7 +192,8 @@ function getActiveSubscription($sub_school_id)
     $sesterm = getActiveterm($sub_school_id);
     $activeweek = getActiveWeek($sub_school_id);
     $activeweek_id = $activeweek == null ? 1 : $activeweek['week_id'];
-    $free_sub_ids = [10];
+    $free_sub_ids = [10, 11];
+
 
 
     $active_subscription = Subscription::where([
@@ -204,6 +205,8 @@ function getActiveSubscription($sub_school_id)
     ])
         ->with(['plans', 'sessions', 'terms'])
         ->first();
+        
+        // dd($active_subscription->my_plans->plan_id);
 
     $new_amount = 0;
     $trans_amount = 0;
