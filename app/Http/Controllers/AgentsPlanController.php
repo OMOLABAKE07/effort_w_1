@@ -14,9 +14,10 @@ class AgentsPlanController extends Controller
     public function get_agent_plans(Request $request)
     {
         $data = $request->data;
+        
          
         $plans = MyPlan::where('agent_id', tenant('agent_id'))
-        ->where('plan_id', '!=', 11)
+        // ->where('plan_id', '!=', 11)
         ->where('status', 'active')
         ->whereHas('plan', function ($q) use ($data) {
             $q->where('data', 'LIKE', '%' . $data . '%');
