@@ -62,7 +62,6 @@ class MyWardController extends Controller
 
     function fixBursaryInvoice(Request $request)
     {
-        // dd(333);
         BursaryInvoice::whereNull('balance')
             ->update(['balance' => DB::raw('schedule_amount')]);
 
