@@ -319,7 +319,7 @@ class MenuController extends Controller
     }
     public function fixInvoice()
     {
-        
+
         $subschid = Cookie::get('current_sub_school');
         $active_term = getActiveTerm($subschid);
 

@@ -122,6 +122,13 @@ class WalletController extends Controller
 
         $merchant_id = $get_merchant_id->gateway_merchant_id;
 
+        $get_merchant_id = TenantGateway::where(
+            'tenant_id',
+            $tenant_id
+        )->first();
+
+        $merchant_id = $get_merchant_id->gateway_merchant_id;
+
         $result = Http::withHeaders([
             "access-control-allow-credentials" => "false",
             "access-control-allow-headers" => "status,content-type,server,x-powered-by,access-control-allow-origin,date",

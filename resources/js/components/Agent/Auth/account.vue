@@ -10,21 +10,19 @@
             </div>
             <select class="form-control custom-select" v-model="agent.bank_code">
               <option value>-- Choose Bank --</option>
-              <option
-                v-for="bank in banks.data"
-                :key="bank.id"
-                :value="bank.code + ', ' + bank.name "
-              >{{bank.name}}</option>
+              <option v-for="(bank, index) in banks" :key="index" :value="bank.bankCode + ', ' + bank.bankName">{{
+                bank.bankName }}
+              </option>
             </select>
           </div>
-          {{validationError('bank_code')}}
+          {{ validationError('bank_code') }}
           <div class="input-group mb-3">
             <div class="input-group-prepend">
               <span class="input-group-text">Account Number</span>
             </div>
             <input type="number" class="form-control" v-model="agent.account_number" required />
           </div>
-          {{validationError('account_number')}}
+          {{ validationError('account_number') }}
         </div>
       </div>
       <div class="d-block text-right card-footer">
@@ -116,10 +114,10 @@ export default {
               ///////////if the user clicks on continue
               if (result.value) {
                 let save_data = new FormData();
-                save_data.append("account_number",response.data.data.account_number);
+                save_data.append("account_number", response.data.data.account_number);
                 save_data.append("bank_code", bank_details[0]);
                 save_data.append("bank_name", bank_details[1]);
-                save_data.append("account_name",response.data.data.account_name);
+                save_data.append("account_name", response.data.data.account_name);
                 save_data.append("id", this.agent.id);
                 axios({
                   method: "post",
@@ -161,13 +159,13 @@ export default {
     },
     closeMe() {
       this.my_modal.hide("account-details");
-    },  
+    },
     getAllBankNames() {
       this.AccountDetailsLoading = true;
       axios
         .get(this.$route("agent.banks"))
         .then(res => {
-          this.banks = res.data;
+          this.banks = res.data.result;
         })
         .catch(err => {
           swal("Error", "Unable to fetch Bank Data ", "error");
@@ -178,11 +176,10 @@ export default {
     }
   },
 
-  mounted: function() {
+  mounted: function () {
     this.getAllBankNames();
   }
 };
 </script>
 
-<style scoped>
-</style>
+<style scoped></style>

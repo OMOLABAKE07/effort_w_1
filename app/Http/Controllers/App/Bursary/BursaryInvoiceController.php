@@ -75,7 +75,8 @@ class BursaryInvoiceController extends Controller
             ->first();
 
         return Inertia::render('App/Bursary/InvoiceGeneral/Index', [
-            'tenantId' => $tenant_id, 'student' => $student_info
+            'tenantId' => $tenant_id,
+            'student' => $student_info
         ]);
     }
 
@@ -156,9 +157,9 @@ class BursaryInvoiceController extends Controller
         $invoice_data = $this->fetch_schedule($request);
 
         foreach ($invoice_data['payment_names'] as $pay_name) {
-            if($pay_name['pay_option'] === "COMPULSORY") {
+            if ($pay_name['pay_option'] === "COMPULSORY") {
                 foreach ($pay_name['category'] as $category) {
-                    if(isset($category['schedule_id'])) {
+                    if (isset($category['schedule_id'])) {
                         $categoryData[] = [
                             "paymentId" => $pay_name['id'],
                             "categoryId" => $category['category_id'],
