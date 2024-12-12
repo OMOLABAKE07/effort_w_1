@@ -117,6 +117,10 @@ class WalletController extends Controller
 
         $tenant_id = tenant('id');
         $page = request()->page;
+        
+         $get_merchant_id = TenantGateway::where('tenant_id', $tenant_id)->first();
+
+        $merchant_id = $get_merchant_id->gateway_merchant_id;
 
         $get_merchant_id = TenantGateway::where(
             'tenant_id',
