@@ -17,10 +17,23 @@ class BankController extends Controller
      */
     public function banks()
     {
+        // $response = Http::withHeaders([
+        //     'Authorization' => 'Bearer sk_test_8c79b469204551198efe58e4415de66b72eca378',
+        //     'Cache-Control' => 'no-cache'
+        // ])->get("https://api.paystack.co/bank");
+
+
+        $wema_subscription_key = config('walletservice.wema.subscription_key');
+        $x_api_key = config('walletservice.wema.x_api_key');
+        $base_url = config('walletservice.wema.base_url');
+        $url = $base_url . "/debit-wallet/api/Shared/GetAllBanks";
+
         $response = Http::withHeaders([
-            'Authorization' => 'Bearer sk_test_8c79b469204551198efe58e4415de66b72eca378',
-            'Cache-Control' => 'no-cache'
-        ])->get("https://api.paystack.co/bank");
+            'x-api-key' => $x_api_key,
+            'Content-Type' => 'application/json',
+            'Cache-Control' => 'no-cache',
+            'Ocp-Apim-Subscription-Key' => $wema_subscription_key
+        ])->get($url);
 
         return $response;
     }

@@ -32,39 +32,29 @@ class PaymentNameController extends Controller
 
         $accountName =  '';
 
-        if ($agent->org_name == 'WEMA BANK') {
-            $url = "http://wema-alatdev-apimgt.azure-api.net/alat-faith-tems/api/v1/Customer/TamsCustomerDetails/" . $request->input('account_number');
-            $curl = curl_init($url);
+        /////////////connecting to paystack API to validate account number
+        $wema_subscription_key = config('walletservice.wema.subscription_key');
+        $x_api_key = config('walletservice.wema.x_api_key');
+        $base_url = config('walletservice.wema.base_url');
 
-            curl_setopt($curl, CURLOPT_CUSTOMREQUEST, "GET");
-            curl_setopt($curl, CURLOPT_URL, $url);
-            curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+        /////////////connecting to API to validate account number
+        $url = $base_url . "/debit-wallet/api/Shared/AccountNameEnquiry/" . $bankDetail[0] . "/" . $request->account_number;
 
-            # Request headers
-            $headers = array(
-                'Cache-Control: no-cache',
-                'Ocp-Apim-Subscription-Key: eb21d081eb024bfbb85b82d483993ee7',
-            );
-            curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
+        $response = Http::withHeaders([
+            'x-api-key' => $x_api_key,
+            'Content-Type' => 'application/json',
+            'Cache-Control' => 'no-cache',
+            'Ocp-Apim-Subscription-Key' => $wema_subscription_key
+        ])->get($url);
 
-            $resp = curl_exec($curl);
-            curl_close($curl);
+        $response = $response->json();
 
-            $res = json_decode($resp);
-            $accountName = $res->response->name;
+        if ($response && !is_null($response['result']['accountName'])) {
+            $accountName = $response['result']['accountName'];
         } else {
-            /////////////connecting to paystack API to validate account number
-            $response = Http::withHeaders([
-                'Authorization' => 'Bearer sk_test_0d6f9bd91b2f78af2f23d1198ab8dbcd2fc6a9a9',
-                'Cache-Control' => 'no-cache'
-            ])->get("https://api.paystack.co/bank/resolve?account_number=" . $request->input('account_number') . "&bank_code=" . $bankDetail[0]);
-
-            if ($response['status'] == false) {
-                return response()->json(['message' => $response['message']], 422);
-            }
-
-            $accountName = $response['data']['account_name'];
+            return response()->json(['message' => 'Could not validate account'], 422);
         }
+
 
         // $response = Http::post('https://www.autocredit.cc/api/revhead', [
         //     'api_token' =>  env('AUTO_CREDIT_API_TOKEN'),
@@ -81,7 +71,7 @@ class PaymentNameController extends Controller
 
         if ($gateway->gateway_merchant_id && $gateway->gateway->code == 'skoolpay') {
             $merchantId = $gateway->gateway_merchant_id;
-            
+
             $response = Http::withHeaders([
                 "access-control-allow-credentials" => "false",
                 "access-control-allow-headers" => "status,content-type,server,x-powered-by,access-control-allow-origin,date",
@@ -92,17 +82,17 @@ class PaymentNameController extends Controller
                 'privateKey' => $gateway->gateway_private_key, // Include privateKey in headers
             ])
 
-            ->post('https://live.skoolpay.ng/api/update_revenue/' . $merchantId, [
+                ->post('https://live.skoolpay.ng/api/update_revenue/' . $merchantId, [
 
-                'revenue_name' => $request->input('name'),
-                'bank_name' => $bankDetail[1],
-                'bank_code' => $bankDetail[0],
-                'bank_account_number' => $request->input('account_number'),
-                'bank_account_name' => $accountName,
-                'publicKey' => $gateway->gateway_public_key,
-                'privateKey' => $gateway->gateway_private_key,
+                    'revenue_name' => $request->input('name'),
+                    'bank_name' => $bankDetail[1],
+                    'bank_code' => $bankDetail[0],
+                    'bank_account_number' => $request->input('account_number'),
+                    'bank_account_name' => $accountName,
+                    'publicKey' => $gateway->gateway_public_key,
+                    'privateKey' => $gateway->gateway_private_key,
 
-            ]);
+                ]);
 
 
             $revHead = $response->json();
@@ -295,40 +285,63 @@ class PaymentNameController extends Controller
 
         $accountName =  '';
 
-        if ($agent->org_name == 'WEMA BANK') {
-            $url = "http://wema-alatdev-apimgt.azure-api.net/alat-faith-tems/api/v1/Customer/TamsCustomerDetails/" . $request->input('account_number');
-            $curl = curl_init($url);
+        // if ($agent->org_name == 'WEMA BANK') {
+        //     $url = "http://wema-alatdev-apimgt.azure-api.net/alat-faith-tems/api/v1/Customer/TamsCustomerDetails/" . $request->input('account_number');
+        //     $curl = curl_init($url);
 
-            curl_setopt($curl, CURLOPT_CUSTOMREQUEST, "GET");
-            curl_setopt($curl, CURLOPT_URL, $url);
-            curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+        //     curl_setopt($curl, CURLOPT_CUSTOMREQUEST, "GET");
+        //     curl_setopt($curl, CURLOPT_URL, $url);
+        //     curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
 
-            # Request headers
-            $headers = array(
-                'Cache-Control: no-cache',
-                'Ocp-Apim-Subscription-Key: eb21d081eb024bfbb85b82d483993ee7',
-            );
-            curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
+        //     # Request headers
+        //     $headers = array(
+        //         'Cache-Control: no-cache',
+        //         'Ocp-Apim-Subscription-Key: eb21d081eb024bfbb85b82d483993ee7',
+        //     );
+        //     curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
 
-            $resp = curl_exec($curl);
-            curl_close($curl);
+        //     $resp = curl_exec($curl);
+        //     curl_close($curl);
 
-            $res = json_decode($resp);
-            $accountName = $res->response->name;
+        //     $res = json_decode($resp);
+        //     $accountName = $res->response->name;
+        // } 
+
+        // else {
+        //     /////////////connecting to paystack API to validate account number
+        //     $response = Http::withHeaders([
+        //         'Authorization' => 'Bearer sk_test_0d6f9bd91b2f78af2f23d1198ab8dbcd2fc6a9a9',
+        //         'Cache-Control' => 'no-cache'
+        //     ])->get("https://api.paystack.co/bank/resolve?account_number=" . $request->input('account_number') . "&bank_code=" . $bankDetail[0]);
+
+        //     if ($response['status'] == false) {
+        //         return response()->json(['message' => $response['message']], 422);
+        //     }
+
+        //     $accountName = $response['data']['account_name'];
+        // }
+
+        $wema_subscription_key = config('walletservice.wema.subscription_key');
+        $x_api_key = config('walletservice.wema.x_api_key');
+        $base_url = config('walletservice.wema.base_url');
+
+        /////////////connecting to API to validate account number
+        $url = $base_url . "/debit-wallet/api/Shared/AccountNameEnquiry/" . $bankDetail[0] . "/" . $request->account_number;
+
+        $response = Http::withHeaders([
+            'x-api-key' => $x_api_key,
+            'Content-Type' => 'application/json',
+            'Cache-Control' => 'no-cache',
+            'Ocp-Apim-Subscription-Key' => $wema_subscription_key
+        ])->get($url);
+
+        $response = $response->json();
+
+        if ($response && !is_null($response['result']['accountName'])) {
+            $accountName = $response['result']['accountName'];
         } else {
-            /////////////connecting to paystack API to validate account number
-            $response = Http::withHeaders([
-                'Authorization' => 'Bearer sk_test_0d6f9bd91b2f78af2f23d1198ab8dbcd2fc6a9a9',
-                'Cache-Control' => 'no-cache'
-            ])->get("https://api.paystack.co/bank/resolve?account_number=" . $request->input('account_number') . "&bank_code=" . $bankDetail[0]);
-
-            if ($response['status'] == false) {
-                return response()->json(['message' => $response['message']], 422);
-            }
-
-            $accountName = $response['data']['account_name'];
+            return response()->json(['message' => 'Could not validate account'], 422);
         }
-
 
 
         $rev_code =  strtoupper(mb_substr($bankDetail[1], 0, 2)) . substr(str_shuffle("0123456789"), 0, 5);
