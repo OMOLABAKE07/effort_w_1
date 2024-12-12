@@ -79,24 +79,33 @@ class PaymentNameController extends Controller
             return response()->json(['message' => 'Payment gateway not set yet, contact agent.'], 422);
         }
 
-        if ($gateway->gateway_merchant_id && $gateway->gateway->code == 'auto_credit') {
-            $curl = curl_init();
+        if ($gateway->gateway_merchant_id && $gateway->gateway->code == 'skoolpay') {
+            $merchantId = $gateway->gateway_merchant_id;
+            
+            $response = Http::withHeaders([
+                "access-control-allow-credentials" => "false",
+                "access-control-allow-headers" => "status,content-type,server,x-powered-by,access-control-allow-origin,date",
+                "access-control-allow-methods" => "GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE, PATCH",
+                "access-control-allow-origin" => "*",
+                "accept" => 'application/json',
+                'publicKey' => $gateway->gateway_public_key, // Include publicKey in headers
+                'privateKey' => $gateway->gateway_private_key, // Include privateKey in headers
+            ])
 
-            curl_setopt_array($curl, array(
-                CURLOPT_URL => env('AUTO_CREDIT_URL2', 'https://live.autocredit.cc') . "/api/v1/revhead",
-                CURLOPT_RETURNTRANSFER => true,
-                CURLOPT_ENCODING => "",
-                CURLOPT_MAXREDIRS => 10,
-                CURLOPT_TIMEOUT => 0,
-                CURLOPT_FOLLOWLOCATION => true,
-                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-                CURLOPT_CUSTOMREQUEST => "POST",
-                CURLOPT_POSTFIELDS => array('api_token' =>  env('AUTO_CREDIT_API_TOKEN'), 'revname' => $request->input('name'), 'account_no' => $request->input('account_number'), 'bank_code' => $bankDetail[0], 'private_key' => $gateway->gateway_private_key),
-            ));
+            ->post('https://live.skoolpay.ng/api/update_revenue/' . $merchantId, [
 
-            $revHead = curl_exec($curl);
-            $revHead = json_decode($revHead, true);
-            curl_close($curl);
+                'revenue_name' => $request->input('name'),
+                'bank_name' => $bankDetail[1],
+                'bank_code' => $bankDetail[0],
+                'bank_account_number' => $request->input('account_number'),
+                'bank_account_name' => $accountName,
+                'publicKey' => $gateway->gateway_public_key,
+                'privateKey' => $gateway->gateway_private_key,
+
+            ]);
+
+
+            $revHead = $response->json();
         } else {
             $rev_code =  strtoupper(mb_substr($bankDetail[1], 0, 2)) . substr(str_shuffle("0123456789"), 0, 5);
             $revHead = [
@@ -105,7 +114,7 @@ class PaymentNameController extends Controller
             ];
         }
 
-        if ($revHead['success'] == true) {
+        if ($revHead['status'] === "success") {
 
             BursaryPaymentName::create([
                 'name' => $request->input('name'),
@@ -117,7 +126,7 @@ class PaymentNameController extends Controller
                 'account_name' => $accountName,
                 'modules' => json_encode($request->input('modules')),
                 'status' => $request->input('status'),
-                'rev_code' => $revHead['revhead'],
+                'rev_code' => $revHead['data']['revenue_code'],
             ]);
 
             $tenant = Tenant::where('id', tenant('id'))->first();
@@ -133,7 +142,7 @@ class PaymentNameController extends Controller
                     'Pay Option' => $request->input('pay_option'),
                     'Account Number' => $request->input('account_number'),
                     'Bank Name' => $bankDetail[1],
-                    'Revenue Code' => $revHead['revhead'],
+                    'Revenue Code' => $revHead['data']['revenue_code'],
                     'Fee Bearer' => $request->input('fee_bearer'),
                     'Account Name' => $accountName,
                     'Modules dependent on this payment' => json_encode($request->input('modules')),

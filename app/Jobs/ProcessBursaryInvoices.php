@@ -57,7 +57,7 @@ class ProcessBursaryInvoices implements ShouldQueue
                     }
 
                     // Assign other values to the bursary invoice attributes
-                    $bursaryInvoice->bursary_schedule_id = $category['schedule_id'];
+                    // $bursaryInvoice->bursary_schedule_id = $category['schedule_id'];
                     $bursaryInvoice->schedule_amount = $category['scheduleAmount'];
                     $bursaryInvoice->paid_amount = $TransAmount;
                     $bursaryInvoice->balance = intval($category['scheduleAmount']) - intval($TransAmount);

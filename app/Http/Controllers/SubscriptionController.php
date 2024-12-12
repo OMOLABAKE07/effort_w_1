@@ -587,7 +587,7 @@ class SubscriptionController extends Controller
             $crownbirth_commission = $amt - $expected_agent_two_commission;
             $expected_crownbirth_commission_percentage = $this->calculate_agent_commission_percentage($amt, $crownbirth_commission);
 
-            $receiver[0]['subAccountCode'] = env('AUTO_CREDIT_REVENUE_ID');
+            $receiver[0]['subAccountCode'] = env('SKOOLPAY_SUBSCRIPTION_REVENUE_ID', 'RV_6523801749');
             $receiver[0]['feePercentage'] = $expected_crownbirth_commission_percentage;
             $receiver[1]['subAccountCode'] = $agent_two_rev_code;
             $receiver[1]['feePercentage'] = $expected_agent_two_commission_percentage;
@@ -619,7 +619,7 @@ class SubscriptionController extends Controller
                 }
             }
         }
-        if ($referer->access_level == 3) {
+    if ($referer->access_level == 3) {
             $amt = $request->mode == 'per_session' ? $per_session_base_amount : $amount;
             //  get commission
             $agent_two = Agent::without('tenants')->where('id', $referer->referer)->first();
@@ -636,7 +636,7 @@ class SubscriptionController extends Controller
             $expected_agent_two_commission_percentage = $this->calculate_agent_commission_percentage($amt, $commission_balance);
 
 
-            $receiver[0]['subAccountCode'] = env('AUTO_CREDIT_REVENUE_ID');
+            $receiver[0]['subAccountCode'] = env('SKOOLPAY_SUBSCRIPTION_REVENUE_ID', 'RV_6523801749');
             $receiver[0]['feePercentage'] = $expected_crownbirth_commission_percentage;
             $receiver[1]['subAccountCode'] = $agent_two_rev_code;
             $receiver[1]['feePercentage'] = $expected_agent_two_commission_percentage;
@@ -675,7 +675,7 @@ class SubscriptionController extends Controller
         }
 
         //get the current subschool details to get ecesaary data for payment
-        $subSchoolId = Cookie::get('current_sub_school');
+         $subSchoolId = Cookie::get('current_sub_school');
         $subsch = SubSchool::where('id', $subSchoolId)->first();
 
         $user_id = Auth::user()->id;
@@ -694,7 +694,7 @@ class SubscriptionController extends Controller
         ];
 
 
-        $options = [
+         $options = [
             'firstName' => $subsch->sub_sch_title,
             'lastName' => tenant('tenant_short_name'),
             'email' => tenant('admin_email'),
@@ -709,6 +709,7 @@ class SubscriptionController extends Controller
         ksort($options);
 
 
+    
         $hashedPayload = '';
 
         foreach ($options as $key => $value) {
@@ -721,7 +722,9 @@ class SubscriptionController extends Controller
         $gateway = TenantGateway::where('tenant_id', tenant('id'))->with('gateway')->first()->gateway->code;
         // activity()->log('New payment transaction created');
 
-        if ($gateway == 'credit_pay') {
+        if ($gateway == 'auto_credit') {
+            return response()->json(['data' => $data]);
+        } elseif ($gateway == 'skoolpay') {
             return response()->json(['data' => $data]);
         } elseif ($gateway == 'xpress_pay') {
             return response()->json(['data' => $options, 'hash' => $hash]);
