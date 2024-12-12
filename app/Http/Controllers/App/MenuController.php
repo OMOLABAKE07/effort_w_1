@@ -319,16 +319,19 @@ class MenuController extends Controller
     }
     public function fixInvoice()
     {
-        $invoice = StudentRegistration::where('session_term_id', 2)->get();
+
+        $subschid = Cookie::get('current_sub_school');
+        $active_term = getActiveTerm($subschid);
+
+        $invoice = StudentRegistration::where('session_term_id', $active_term->id)->get();
 
         foreach ($invoice as $inv) {
             $student_schedule = DB::table('bursary_schedules as bs')
                 ->join('program_class as pc', 'pc.class_id', 'bs.class_id')
                 ->join('class_descriptions as cd', 'cd.program_class_id', 'pc.id')
                 ->join('student_registrations as sr', 'sr.class_description_id', 'cd.id')
-                ->where(['sr.user_id' => $inv->user_id, 'sr.session_term_id' => 2])
+                ->where(['sr.user_id' => $inv->user_id, 'sr.session_term_id' => $active_term->id])
                 ->pluck('bs.id')->toArray();
-            // dd($student_schedule);
             $inv_c = BursaryInvoice::where('user_id', $inv->user_id)->whereNotIn('bursary_schedule_id', $student_schedule)->delete();
         }
 
