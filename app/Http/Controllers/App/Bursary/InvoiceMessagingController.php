@@ -49,7 +49,7 @@ class InvoiceMessagingController extends Controller
         $sess_term = getActiveTerm($this->subschid);
         $active_session_term_id = $sess_term->id;
 
-        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])) {
+        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2']) || $user->hasRole('bursar')) {
             $programme = Programme::join('divisions as d', 'programmes.division_id', '=', 'd.id')
                 ->select('programmes.*')
                 ->where('d.sub_school_id', $this->subschid)->get();
@@ -79,7 +79,7 @@ class InvoiceMessagingController extends Controller
         $prog_id = $request->progId;
 
 
-        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])) {
+        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2']) || $user->hasRole('bursar')) {
             $classes = DB::table('program_class as pc')
                 ->join('class_descriptions as cd', 'cd.program_class_id', '=', 'pc.id')
                 ->join('classes as c', 'c.id', '=', 'pc.class_id')
