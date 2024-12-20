@@ -434,7 +434,7 @@ class InvoiceMessagingController extends Controller
             $school_details['sch_title'] = $sub_school->sub_sch_title;
             $school_details['sub_sch_email'] = $sub_school->sub_sch_email;
 
-            $school_details['url'] = "https://" . tenant('id') . ".edutams.net";
+            $school_details['url'] = "https://" . tenant('id') . ".wedu.ng";
 
             foreach ($parent_details as $key => $value) {
                 if (!is_null($value['res_email'])) {
@@ -663,7 +663,7 @@ class InvoiceMessagingController extends Controller
             $school_info['sch_title'] = $sub_school->sub_sch_title;
             $school_info['sub_sch_phone'] = $sub_school->sub_sch_phone;
 
-            $school_info['url'] = "https://" . tenant('id') . ".edutams.net";
+            $school_info['url'] = "https://" . tenant('id') . ".wedu.ng";
 
             foreach ($parentWhatsapp as $key => $value) {
                 if (!is_null($value['res_whatsapp_phone_number'])) {
