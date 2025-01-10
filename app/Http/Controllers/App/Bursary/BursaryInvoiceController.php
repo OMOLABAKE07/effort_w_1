@@ -311,6 +311,12 @@ class BursaryInvoiceController extends Controller
     public function bursaryTransDetails(Request $request)
     {
         // dd($request->payment_id);
+
+        $from_date = $request->input('filters.from');
+        $to_date = $request->input('filters.to');
+        $search = $request->input('filters.search');
+
+
         $subschid = Cookie::get('current_sub_school');
         $revenue_amount = DB::table('bursary_payment_transactions as bpt')
             ->join('bursary_schedules as bs', 'bpt.bursary_schedule_id', 'bs.id')
@@ -339,10 +345,165 @@ class BursaryInvoiceController extends Controller
                 'bs.sub_school_id' => $subschid,
                 'bpn.id' => $request->payment_id
             ])
-            ->groupBy('bpt.orderid')
-            ->paginate(40);
+            ->groupBy('bpt.orderid');
 
-        return $revenue_amount;
+
+        if ($request->has('filters')) {
+            if (!is_null($from_date) && !is_null($to_date)) {
+                $revenue_amount->whereBetween('bpt.trans_date', [$from_date, $to_date]);
+            }
+
+            if (!is_null($search)) {
+                $revenue_amount->where('bpn.name', 'LIKE', "%{$search}%")
+                    ->orWhere('bpn.rev_code', 'LIKE', "%{$search}%");
+            }
+        }
+
+        $revenue_amount_data = $revenue_amount->paginate(20);
+
+        return $revenue_amount_data;
+    }
+
+
+    public function generate_reveneue_csv(Request $request)
+    {
+        // dd($request->payment_id);
+
+        $from_date = $request->input('filters.from');
+        $to_date = $request->input('filters.to');
+        $search = $request->input('filters.search');
+
+        $subschool_id = Cookie::get('current_sub_school');
+        $subschool_details = SubSchool::where('id', $subschool_id)->first()->sub_sch_name;
+
+        $revenue_name = $request->input('revenue_name');
+
+
+        $subschid = Cookie::get('current_sub_school');
+        $revenue_amount = DB::table('bursary_payment_transactions as bpt')
+            ->join('bursary_schedules as bs', 'bpt.bursary_schedule_id', 'bs.id')
+            ->join('bursary_payment_names as bpn', 'bs.bursary_payment_name_id', 'bpn.id')
+            ->join('program_class as pc', 'pc.class_id', 'bs.class_id')
+            ->join('classes as cls', 'cls.id', 'pc.class_id')
+            ->join('class_descriptions as cd', 'cd.program_class_id', 'pc.id')
+            ->join('users as u', 'u.id', 'bpt.user_id')
+            ->select(
+                'bpt.bulk_orderid',
+                'bpt.description',
+                'bpt.amount_paid',
+                'bpt.trans_date',
+                'bpn.name',
+                'bpt.id',
+                'bpt.orderid',
+                'u.lname',
+                'u.fname',
+                'u.mname',
+                'cls.class_name',
+                'cd.arm_name',
+                'bs.id as schedule_id'
+            )
+            ->where([
+                'bpt.status' => 'APPROVED',
+                'bs.sub_school_id' => $subschid,
+                'bpn.id' => $request->payment_id
+            ])
+            ->groupBy('bpt.orderid');
+
+        if ($request->has('filters')) {
+            if (!is_null($from_date) && !is_null($to_date)) {
+                $revenue_amount->whereBetween('bpt.trans_date', [$from_date, $to_date]);
+            }
+
+            if (!is_null($search)) {
+                $revenue_amount->where('bpn.name', 'LIKE', "%{$search}%")
+                    ->orWhere('bpn.rev_code', 'LIKE', "%{$search}%");
+            }
+        }
+
+        $revenue_amount_data = $revenue_amount->get();
+
+        // dd($revenue_amount_data);
+
+        $spreadsheet = new Spreadsheet();
+        $security = $spreadsheet->getSecurity();
+
+
+        // Set workbook security
+        $security->setLockWindows(true);
+        $security->setLockStructure(true);
+        $security->setWorkbookPassword($subschool_details);
+
+
+        $spreadsheet->getProperties()
+            ->setCreator($subschool_details)
+            ->setTitle($subschool_details)
+            ->setSubject("Revenue Transaction")
+            ->setManager("8ukkjkii")
+            ->setDescription("Revenue Transaction")
+            ->setKeywords("office 2007 openxml Result ")
+            ->setCategory("Revenue Transaction");
+
+        $sheet = $spreadsheet->getActiveSheet();
+
+        // Set protection for cells
+        $sheet->protectCells('A1:G6', $subschool_details);
+        $sheet->getProtection()->setSheet(true);
+
+
+        // Merge cells and set styles
+        $sheet->mergeCells('A1:G1');
+        $sheet->getStyle('A1:G1')->getFont()->getColor()->setARGB(Color::COLOR_WHITE);
+        $sheet->getStyle('A1:G1')->getFill()->setFillType(Fill::FILL_SOLID);
+        $sheet->getStyle('A1:G1')->getFill()->getStartColor()->setARGB('FF0000');
+        $sheet->getStyle('A1:G4')->getAlignment()->setWrapText(true);
+        $sheet->getRowDimension('1')->setRowHeight(20);
+
+        $sheet->setCellValue('A1', 'Revenue Transaction For ' . $subschool_details);
+        $sheet->mergeCells('A2:G2');
+        // $sheet->setCellValue('A2', 'Payment Name');
+        $sheet->mergeCells('A3:G3');
+        $sheet->setCellValue('A3', 'Revenue Transaction Name: ' . $revenue_name);
+        // $sheet->mergeCells('A4:G4');
+        // $sheet->setCellValue('A4', 'Class:- ' . $classes->class_name);
+        $sheet->getColumnDimension('A')->setWidth(4);
+
+
+        // Loop through data and add it to the sheet
+        $row = 7; // Start adding data from row 7
+        $counter = 1;
+        foreach ($revenue_amount_data as $data) {
+            // Access properties correctly, e.g. $data->bulk_orderid
+            $sheet->setCellValue('A' . $row, $counter); // Transaction ID
+            $sheet->setCellValue('B' . $row, $data->bulk_orderid); // Transaction ID
+            $sheet->setCellValue('C' . $row, $data->lname . ' ' . $data->fname . ' ' . $data->mname); // Paid By
+            $sheet->setCellValue('D' . $row, $data->description); // Payment Description
+            $sheet->setCellValue('E' . $row, $data->amount_paid); // Amount Paid
+            $sheet->setCellValue('F' . $row, $data->trans_date); // Transaction Date
+
+            $counter++;
+
+            $row++;
+        }
+
+        // Set headers and column widths
+        $sheet->setCellValue('A6', '#');
+        $sheet->getColumnDimension('A')->setWidth(7);
+        $sheet->setCellValue('B6', 'Transaction ID');
+        $sheet->getColumnDimension('B')->setWidth(60);
+        $sheet->setCellValue('C6', 'Paid By');
+        $sheet->getColumnDimension('C')->setWidth(40);
+        $sheet->setCellValue('D6', 'Payment Description');
+        $sheet->getColumnDimension('D')->setWidth(40);
+        $sheet->setCellValue('E6', 'Amount Paid');
+        $sheet->getColumnDimension('E')->setWidth(15);
+        $sheet->setCellValue('F6', 'Transaction Date');
+        $sheet->getColumnDimension('F')->setWidth(30);
+
+
+        // return $revenue_amount;
+
+        $writer = new Xlsx($spreadsheet);
+        return $writer->save('php://output');
     }
 
     public function fetch_settlement_excel(Request $request)

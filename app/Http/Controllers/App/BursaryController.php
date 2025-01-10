@@ -932,6 +932,7 @@ class BursaryController extends Controller
         $to_date = $request->input('filters.to');
         $search = $request->input('filters.search');
         $user_id = $request->input('filters.userId');
+        $status = $request->input('filters.status');
 
         $onlineTransactionAnalytics = DB::table('bursary_payment_transactions as bpt')
             ->join('bursary_schedules as bs', 'bpt.bursary_schedule_id', '=', 'bs.id')
@@ -970,6 +971,10 @@ class BursaryController extends Controller
             if (!is_null($search)) {
                 $onlineTransactionAnalytics->where('bpn.name', 'LIKE', "%{$search}%")
                     ->orWhere('bpt.bulk_orderid', 'LIKE', "%{$search}%");
+            }
+
+            if (!is_null($status)) {
+                $onlineTransactionAnalytics->where('bpt.status', $status);
             }
         }
 
@@ -1375,8 +1380,8 @@ class BursaryController extends Controller
             $tenant_id = tenant('id');
 
             $tenantGatewayData = TenantGateway::where('tenant_id', $tenant_id)
-            ->select('gateway_merchant_id', 'gateway_public_key', 'gateway_private_key')
-            ->first();
+                ->select('gateway_merchant_id', 'gateway_public_key', 'gateway_private_key')
+                ->first();
 
             $merchantId = $tenantGatewayData->gateway_merchant_id;
 
@@ -1389,7 +1394,7 @@ class BursaryController extends Controller
                 'publicKey' => $tenantGatewayData->gateway_public_key, // Include publicKey in headers
                 'privateKey' => $tenantGatewayData->gateway_private_key, // Include privateKey in headers
             ])
-                ->post(config('skoolpay.url') . '/api/school_settlement_transactions/'. $merchantId,  [
+                ->post(config('skoolpay.url') . '/api/school_settlement_transactions/' . $merchantId,  [
                     'settlement_id' => $settlementId
                 ]);
 
