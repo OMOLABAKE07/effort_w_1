@@ -144,6 +144,7 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Status</span>
               </div>
+
               <select class="form-control custom-select" v-model="filter.status"
                 @change="searchAnalytics(filter.status)">
                 <option value="">--Select Status--</option>
@@ -365,6 +366,7 @@ export default {
           this.transactionValueLoading = false;
         });
     },
+
 
     updateStatus(id) {
       this.loading = true;
