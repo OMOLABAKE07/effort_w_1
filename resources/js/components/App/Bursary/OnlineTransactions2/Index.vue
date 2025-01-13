@@ -126,9 +126,7 @@
                   </button>
                 </div>
 
-                <!-- <div class="col-md-2">
-                  <input type="text" class="form-control" placeholder="Name or ID">
-                </div> -->
+            
                 <div class="col-md-2 col-sm-12 btn-large mb-3 justify-content-center">
                   <button class="btn btn-large btn-primary btn-block" @click="searchAnalytics(filter.from, filter.to)"
                     style="font-size: 18px">
