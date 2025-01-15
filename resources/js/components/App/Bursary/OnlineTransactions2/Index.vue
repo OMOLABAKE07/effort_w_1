@@ -217,7 +217,7 @@
                 </tr>
               </thead>
               <tbody>
-                <!-- Add your table rows here -->
+               
               </tbody>
             </table>
             <div class="card-footer">
