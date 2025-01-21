@@ -137,7 +137,7 @@
             </div>
           </div>
 
-          <div class="col-12 col-md-3 mt-2 mb-0 btn-actions-pane-right mr-0 pr-0">
+          <div v-if="onlineTransactionData.data != ''"  class="col-12 col-md-3 mt-2 mb-0 btn-actions-pane-right mr-0 pr-0">
             <div class="input-group">
               <div class="input-group-prepend">
                 <span class="input-group-text">Status</span>
@@ -153,7 +153,7 @@
             </div>
           </div>
 
-          <div class="mt-5 settlement" v-if="onlineTransactionData.data != ''">
+          <div class="mt-3 settlement" v-if="onlineTransactionData.data != ''">
             <table class="table table-striped table-bordered table-hover table-responsive-sm">
               <thead>
                 <tr class="sticky-top bg-white">
