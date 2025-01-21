@@ -743,7 +743,7 @@ class DownloadCsvSampleController extends Controller
     }
 
     //  function to export spreadsheet for download
-    public function export_parents(Request $request)
+        public function export_parents(Request $request)
     {
         //  declare a new spreadsheet class
         $spreadsheet = new Spreadsheet();
@@ -775,18 +775,22 @@ class DownloadCsvSampleController extends Controller
         $sheet->protectCells('A1:F4', 'James');     //  protect cell A1 to F4 with password to avoid editing
         $sheet->getProtection()->setSheet(true);    //  prevent all other cells from being editable
 
-        $sheet->getStyle('B5:F104')->getProtection()->setLocked(Protection::PROTECTION_UNPROTECTED);    //  make cell B8 to F107 (100) editable
+        $sheet->getStyle('B5:G104')->getProtection()->setLocked(Protection::PROTECTION_UNPROTECTED);    //  make cell B8 to F107 (100) editable
 
         $sheet->getColumnDimension('H')->setVisible(false);    // Hide column H (this holds the values of school title and file type)
 
         // loop to set validation on phone input in cells E5 to E104 and make sure it only contain numbers specifications
         for ($cell = 5; $cell <= 104; $cell++) {
-            $sheet->setCellValueExplicit('E' . $cell, '', DataType::TYPE_STRING);
+            $sheet->setCellValueExplicit(
+                'E' . $cell,
+                '',
+                DataType::TYPE_STRING
+            );
         }
 
         // loop to set validation on sex input in cells F5 to F104 and make sure it only contains male or female sex specifications
         for ($cell = 5; $cell <= 104; $cell++) {
-            $validation = $sheet->getCell('F' . $cell)->getDataValidation();
+            $validation = $sheet->getCell('G' . $cell)->getDataValidation();
             $validation->setType(DataValidation::TYPE_LIST);
             $validation->setErrorStyle(DataValidation::STYLE_STOP);
             $validation->setAllowBlank(false);
@@ -808,7 +812,7 @@ class DownloadCsvSampleController extends Controller
                 'bold' => true,
             ]
         ];
-        $sheet->getStyle('A2:F4')->applyFromArray($styleArray);     // set cells A2 to F4 to be bold by picking formatting from the style array
+        $sheet->getStyle('A2:G4')->applyFromArray($styleArray);     // set cells A2 to F4 to be bold by picking formatting from the style array
 
         $sheet->mergeCells('A1:F1');
 
@@ -842,8 +846,10 @@ class DownloadCsvSampleController extends Controller
         $sheet->getColumnDimension('D')->setWidth(20);      //  set column width for column E
         $sheet->setCellValue('E4', 'Phone');                //  set cell E4 to non editable header (Phone Number)
         $sheet->getColumnDimension('E')->setWidth(15);      //  set column width for column E
-        $sheet->setCellValue('F4', 'Sex');                  //  set cell F4 to non editable header (Sex)
-        $sheet->getColumnDimension('F')->setWidth(8);       //  set column width for column F
+        $sheet->setCellValue('F4', 'Email Address');                //  set cell E4 to non editable header (Phone Number)
+        $sheet->getColumnDimension('F')->setWidth(33);      //  set column width for column E
+        $sheet->setCellValue('G4', 'Sex');                  //  set cell F4 to non editable header (Sex)
+        $sheet->getColumnDimension('G')->setWidth(8);       //  set column width for column F
 
         $sheet->setCellValue('H1', $school_title);          //  set hidden cell H1 to non editable value (school title)
         $sheet->setCellValue('H2', 'parent');                //  set hidden cell H2 to non editable value (parent)
@@ -861,7 +867,7 @@ class DownloadCsvSampleController extends Controller
 
 
     //  function to read uploaded spreadsheet, decode it and store data into database
-    public function upload_parents(Request $request)
+     public function upload_parents(Request $request)
     {
         $inputFileType = 'Xls';                                 //  specify the filetype of the file to be read
         $reader = IOFactory::createReader($inputFileType);      //  read file type to make sure it corresponds to uploaded file type
@@ -890,7 +896,8 @@ class DownloadCsvSampleController extends Controller
                 $lname = (string)$sheet->getCellByColumnAndRow(3, $row)->getValue();
                 $mname = (string)$sheet->getCellByColumnAndRow(4, $row)->getValue();
                 $phone = (string)$sheet->getCellByColumnAndRow(5, $row)->getValue();
-                $sex = (string)$sheet->getCellByColumnAndRow(6, $row)->getValue();
+                $email = (string)$sheet->getCellByColumnAndRow(6, $row)->getValue();
+                $sex = (string)$sheet->getCellByColumnAndRow(7, $row)->getValue();
 
                 $full_details =  'Phone Number: ' . $phone . ' already exists for ' . $lname . ' ' . $fname . ' ' . $mname;
 
@@ -904,13 +911,16 @@ class DownloadCsvSampleController extends Controller
                         // Storage::delete('public/multiple_upload/files/'.$filename);
                     } else {
                         //  check to ensure empty rows returns a message that it's empty and also not store empty rows in DB
-                        if ($fname != '' && $lname != '' && $phone != '' && $sex != '') {
+                        if (
+                            $fname != '' && $lname != '' && $phone != '' && $email != '' && $sex != ''
+                        ) {
                             // store newly created student record into Users table in database
                             $created_user = User::create([
                                 'fname' => $fname,
                                 'lname' => $lname,
                                 'mname' => $mname,
                                 'phone' => $phone,
+                                'email' => $email,
                                 'sex' => $sex,
                                 'image' => 'https://ik.imagekit.io/edx82gwzy/istockphoto-1332100919-612x612.jpg?updatedAt=1710424155848',
                                 'password' => bcrypt('12345'),
