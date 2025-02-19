@@ -730,7 +730,9 @@ class ResultBroadsheetController extends Controller
             $sess_term = getActiveTerm($this->subschid);
             $active_session_term_id = $sess_term->id;
         }
-        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])){
+
+        // $user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])
+        if ($user->hasPermissionTo('broadsheet.view.admin.features')){
             $programme = Programme::join('divisions as d', 'programmes.division_id', '=', 'd.id')
                                     ->select('programmes.*')
                                     ->where('d.sub_school_id', $this->subschid)->get();
@@ -760,7 +762,8 @@ class ResultBroadsheetController extends Controller
         }
         $prog_id = $request->progId;
 
-        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])){
+        // $user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])
+        if ($user->hasPermissionTo('broadsheet.view.admin.features')){
             $classes = DB::table('program_class as pc')
                             // ->join('class_descriptions as cd', 'cd.class_id', '=', 'pc.class_id')
                             ->join('classes as c', 'c.id', '=', 'pc.class_id')
@@ -1049,7 +1052,7 @@ class ResultBroadsheetController extends Controller
             if(count($comments)==0){
                 return response()->json(['message'=>'You have no comments in the bank']);
             }
-        
+
         foreach($request['reg'] as $regs ){
             $student_score = $regs['student_average'];
             $student_average_psychomotor = $regs['aff_psy_domain'];
@@ -1069,19 +1072,19 @@ class ResultBroadsheetController extends Controller
                 $selected_comment = array_values(array_filter($comments, function($k) use ($student_score) {
                     return $student_score > $k['comment_grade']['min_score'] && $student_score < $k['comment_grade']['max_score'];
                 }));
-                
+
                 if ($student_average_psychomotor > 0 && $student_average_psychomotor <= 2) {
                     $student_comment = $selected_comment[0]['0-2'];
                 }
-                
+
                 if ($student_average_psychomotor >= 3 && $student_average_psychomotor <= 4) {
                     $student_comment = $selected_comment[0]['3-4'];
                 }
-                
+
                 if ($student_average_psychomotor == 5) {
                     $student_comment = $selected_comment[0]['=5'];
                 }
-                
+
                 $student_comment = getSentences($student_gender, $student_comment);
                 if($request->type == 'class_teacher') {
                     StudentRegistration::where('id', $regs['id'])->update(['class_teachers_comment' => $student_comment]);
@@ -1109,7 +1112,7 @@ class ResultBroadsheetController extends Controller
                                         ->join('classes as cls', 'cls.id', 'program_class.class_id')
                                         ->join('divisions as div', 'div.id', 'cls.division_id')
                                         ->select('cd.id')
-                                        ->where(['div.sub_school_id' => $this->subschid, 
+                                        ->where(['div.sub_school_id' => $this->subschid,
                                                     'cls.order'=> $nextclassorder, 'program_class.program_id' => $prog_id,
                                                     'cd.arm_name' => $currentclass->arm_name])
                                         ->first();
