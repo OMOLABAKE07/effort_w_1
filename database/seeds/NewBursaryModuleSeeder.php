@@ -125,6 +125,7 @@ class NewBursaryModuleSeeder extends Seeder
                     ['name' => 'bursary.payfees.client.new', 'description' => 'this allows a client to pay fees', 'roles' => ['bursar', 'admin', 'student']],
                     ['name' => 'bursary.paycash.admin.new', 'description' => 'this allows an admin to pay cash', 'roles' => ['admin', 'bursar']],
                     ['name' => 'bursary.report.view.new', 'description' => 'view bursary report page', 'roles' => ['admin', 'bursar']],
+                    ['name' => 'invoice-messaging.view.admin.features', 'description' => 'View Admin related features such as all classes, all programmes and all subjects for bursary', 'roles' => ['admin']],
                 ],
                 'mod_links' => NULL,
                 'mod_description' => 'Student Account',

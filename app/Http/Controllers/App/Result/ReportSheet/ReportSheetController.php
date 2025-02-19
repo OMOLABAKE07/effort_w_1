@@ -52,7 +52,9 @@ class ReportSheetController extends Controller
     public function reportsheet_landing_page()
     {
       $user = Auth::user();
-      if($user->hasRole('admin') || in_array($user->is_admin, ['1', '2']) || $user->hasRole('classteacher')){
+
+    //   $user->hasRole('admin') || in_array($user->is_admin, ['1', '2']) || $user->hasRole('classteacher')
+      if($user->hasPermissionTo('report-sheet.view.admin.features')){
         return Inertia::render('App/Result/Sheet/Admin/Index');
       }
     }
@@ -181,11 +183,11 @@ class ReportSheetController extends Controller
         //====== get the value of the current marks configuration ====/
             $marks = ResultMarksConfiguration::where(['division_id' => $registrations->division_id, 'session_term_id' => $registrations->session_term_id])->first();
         //====== End of  current marks configuration selection ====/
-        
+
         /***************************************** TOTAL NUMBER OF DAYS EACH STUDENT IS PRESENT*********************************************/
         $days_present = StudentRegistration::where('id',$reg_id)->first()->total_attendance ?? 0;
       /***************************************** TOTAL NUMBER OF DAYS EACH STUDENT IS PRESENT*********************************************/
-        
+
       /***************************************** TOTAL NUMBER OF DAYS SCHOOL OPENED*********************************************/
         $total_days_school=ResumptionClosingDate::where(['session_term_id' => $registrations->session_term_id])->first();
         $days_opened =  $total_days_school? $total_days_school->days_school_open : 0;
@@ -195,7 +197,7 @@ class ReportSheetController extends Controller
         }
         $days_absent = $days_opened - $days_present;
       /**************************************************************************************/
-      
+
       //====== get the value of the current grade ====/
           $get_grade = ResultGrade::where(['division_id' => $registrations->division_id, 'session_term_id' => $registrations->session_term_id])->get();
       //====== End of the current grade ====/
@@ -231,7 +233,7 @@ class ReportSheetController extends Controller
 
       //======== get Nomenclature ============
       $nomenclature = ResultCommentNomenclature::where('sub_school_id', $this->subschool_id)->get();
-     
+
       //======== end of get Nomenclature ========
 
       // return $registrations;
@@ -239,7 +241,7 @@ class ReportSheetController extends Controller
           'reportsheet' => $registrations , 'configuration' => $marks, 'grouped_subject_result' => $grp_subj['sample_array'],
           'grade' => $get_grade , 'class_population' => $class_population, 'affectives' => $affective_result , 'status' => true,
           'psychomotors' => $psychomotor_result , 'set_resumption' => $set, 'class_populationInDivision' => $class_div_population,
-          'weighted_average' => '', 'bmi_params' => $bmi, 'days_present'=>$days_present, 'days_opened' => $days_opened, 
+          'weighted_average' => '', 'bmi_params' => $bmi, 'days_present'=>$days_present, 'days_opened' => $days_opened,
           'nomenclature' => $nomenclature, 'days_absent' => $days_absent
       ]);
     }

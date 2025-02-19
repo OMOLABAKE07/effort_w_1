@@ -97,7 +97,8 @@ class StudentRegistrationController extends Controller
         $user = Auth::user();
 
         // if($user->can('setup.registration.student_registration.create')){
-        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2']) || $user->hasRole('bursar')) {
+        // $user->hasRole('admin') || in_array($user->is_admin, ['1', '2']) || $user->hasRole('bursar')
+        if ($user->hasPermissionTo('registration.view.admin.features')) {
             $programmes = DB::table('programmes as p')
                 ->join('divisions as d', 'p.division_id', '=', 'd.id')
                 ->select('p.*')
@@ -129,7 +130,8 @@ class StudentRegistrationController extends Controller
         $user = Auth::user();
         $classes = [];
         if (!is_null($request->progId)) {
-            if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2']) || $user->hasRole('bursar')) {
+            // $user->hasRole('admin') || in_array($user->is_admin, ['1', '2']) || $user->hasRole('bursar')
+            if ($user->hasPermissionTo('registration.view.admin.features')) {
                 // if($user->can('core.setup') || $user->can('setup.registration.student_registration.delete') || in_array($user->is_admin, ['1', '2'])){
                 $classes = DB::table('class_descriptions as cd')
                     ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
@@ -171,7 +173,8 @@ class StudentRegistrationController extends Controller
         $user = Auth::user();
         //$class_distribution = [];
         //$user = User::where('id', Auth::user()->id)->get();
-        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2']) || $user->hasRole('bursar')) {
+        // $user->hasRole('admin') || in_array($user->is_admin, ['1', '2']) || $user->hasRole('bursar')
+        if ($user->hasPermissionTo('registration.view.admin.features')) {
             // if ($user->can('setup.registration.student_registration.delete') || in_array($user->is_admin, ['1', '2'])){
             $reg_students = StudentRegistration::with('subjects')
                 // DB::table('student_registrations as sr')
@@ -786,8 +789,8 @@ class StudentRegistrationController extends Controller
                 })->with('myClass')->orderBy('class_id', 'asc')
                 ->get();
         }
-
-        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2']) || $user->hasRole('bursar')) {
+        // $user->hasRole('admin') || in_array($user->is_admin, ['1', '2']) || $user->hasRole('bursar')
+        if ($user->hasPermissionTo('registration.view.admin.features')){
             // if($user->can('setup.registration.student_registration.view') || in_array($user->is_admin, ['1', '2'])){
             $classes = ClassDescription::whereHas('myClass.division', function (Builder $query) use ($subschid) {
                 $query->where('sub_school_id', $subschid);
@@ -855,8 +858,8 @@ class StudentRegistrationController extends Controller
         $user = Auth::user();
         $bursary_pay_category = BursaryPaymentCategory::select('*')->get();
         $data = [];
-
-        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2']) || $user->hasRole('bursar')) {
+        // $user->hasRole('admin') || in_array($user->is_admin, ['1', '2']) || $user->hasRole('bursar')
+        if ($user->hasPermissionTo('registration.view.admin.features')) {
             // if($user->can('setup.registration.student_registration.delete') || in_array($user->is_admin, ['1', '2'])){
             $total_reg_students = DB::table('student_registrations as sr')
                 ->join('session_terms as st', 'st.id', 'sr.session_term_id')
@@ -956,7 +959,8 @@ class StudentRegistrationController extends Controller
         $ses_term = getActiveTerm($subschid)->id;
         $user = Auth::user();
 
-        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])) {
+        // $user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])
+        if ($user->hasPermissionTo('registration.view.admin.features')) {
             // if ($user->can('setup.registration.student_registration.delete') || in_array($user->is_admin, ['1', '2'])){
             $division = Division::where('sub_school_id', $subschid)->get();
 
@@ -1122,7 +1126,9 @@ class StudentRegistrationController extends Controller
         $user = Auth::user();
         //$class_distribution = [];
         //$user = User::where('id', Auth::user()->id)->get();
-        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2']) || $user->hasRole('bursar')) {
+
+        // $user->hasRole('admin') || in_array($user->is_admin, ['1', '2']) || $user->hasRole('bursar')
+        if ($user->hasPermissionTo('registration.view.admin.features')) {
             // if ($user->can('setup.registration.student_registration.delete') || in_array($user->is_admin, ['1', '2'])){
             $reg_students = StudentRegistration::with('subjects')
                 // DB::table('student_registrations as sr')

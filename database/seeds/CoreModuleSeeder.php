@@ -1,5 +1,7 @@
 <?php
 
+namespace Database\Seeders;
+
 use App\Module;
 use App\ModuleChild;
 use App\Package;
@@ -280,6 +282,7 @@ class CoreModuleSeeder extends Seeder
                     ['name' => 'setup.registration.student_registration.delete', 'description' => 'remove student from a class', 'roles' => ['admin', 'bursar']],
                     ['name' => 'setup.registration.student_registration.register_course', 'description' => 'register appropriate subjects for a student', 'roles' => ['admin', 'classteacher']],
                     ['name' => 'setup.registration.student_registration.picture.upload', 'description' => 'update students profile picture', 'roles' => ['admin']],
+                    ['name' => 'registration.view.admin.features', 'description' => 'View Admin related features such as all classes, all programmes and all subjects for registration', 'roles' => ['admin']],
                 ],
                 'mod_description' => 'student registration',
                 'mod_links' => json_encode(['link' => 'registration.student_registration', 'permission' => 'setup.registration.student_registration.view']),
@@ -347,7 +350,7 @@ class CoreModuleSeeder extends Seeder
                 //     'description' => $perm['description'],
                 //     'roles' => json_encode($perm['roles']),
                 //     'module_id' => $moduleCreated->id,
-                // ]); 
+                // ]);
 
                 $permission = Permission::firstOrNew([
                     'name' => $perm['name'],

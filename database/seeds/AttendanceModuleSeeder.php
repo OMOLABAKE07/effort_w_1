@@ -1,5 +1,7 @@
 <?php
 
+namespace Database\Seeders;
+
 use App\Module;
 use App\ModuleChild;
 use App\Package;
@@ -31,6 +33,7 @@ class AttendanceModuleSeeder extends Seeder
                 'permissions' => [
                     ['name' => 'attendance.takeattendance', 'description' => 'Take attendance of students in selected class', 'roles' => ['admin','classteacher']],
                     ['name' => 'attendance.config', 'description' => 'Configure Attendance', 'roles' => ['admin']],
+                    ['name' => 'attendance.view.admin.features', 'description' => 'View Admin related features such as all classes, all programmes and all subjects for attendance', 'roles' => ['admin']],
                 ],
                 'mod_links' => json_encode(['link' => 'app.attendance.take-attendance', 'permission' => 'attendance.takeattendance']),
                 'mod_description' => 'Take attendance of students in selected class',
@@ -114,12 +117,13 @@ class AttendanceModuleSeeder extends Seeder
             */
 
             foreach ($module['permissions'] as $key => $perm) {
-                Permission::firstOrCreate([
+                $permission = Permission::firstOrNew([
                     'name' => $perm['name'],
-                    'description' => $perm['description'],
-                    'roles' => json_encode($perm['roles']),
                     'module_id' => $moduleCreated->id,
                 ]);
+                $permission->description = $perm['description'];
+                $permission->roles = json_encode($perm['roles']);
+                $permission->save();
             }
 
         }

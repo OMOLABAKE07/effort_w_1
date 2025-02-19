@@ -11,7 +11,7 @@
               </li>
             </ol>
           </nav>
-  
+
           <div class="main-card mb-3 card shadow">
             <div class="card-body">
               <div class="row">
@@ -41,13 +41,13 @@
                               border-radius: 4px;" @click="downloadNote">
                           <!-- <inertia-link href="/digital_class/student_lesson_note/subject_assessment" class="text-dark"
                             style="text-decoration: none"> -->
-  
+
                           <i class="fa fa-download mr-2"></i>Download Note
                           <!-- </inertia-link> -->
                         </button>
                       </div>
                       <inertia-link class="ml-auto"
-                      :href="`/digital_class/teacher_lesson_note/assessment/?weekId=${lesson_note.week_id}&sessTermId=${lesson_note.term_id}&class_prog_id=${lesson_note.class_prog_id}&subjectId=${lesson_note.subject_id}&topic_reference_id=${lesson_note.topic}`"
+                      :href="`/digital_class/teacher_lesson_note/assessment/?weekId=${lesson_note.week_id}&sessTermId=${lesson_note.term_id}&classDescId=${lesson_note.class_description_id}&progId=${lesson_note.prog_ig}&subjectId=${lesson_note.subject_id}&topic=${lesson_note.topic}`"
                         style="text-decoration: none;">
                         <div class="ml-auto">
                           <div class="">
@@ -203,7 +203,7 @@
                                     </p>
                                   </div>
                                 </div>
-  
+
                                 <div class="col-md-6 mb-2">
                                   <div class="px-3 p-1" style="
                                       background-color: #eff5e9 !important;
@@ -242,13 +242,13 @@
                                         font-weight: 400 !important;
                                       ">
                                       {{ lesson_note.instructional_resources }}
-  
+
                                     </p>
                                     <!-- <p class="text-dark" style="
                                         font-size: 15px !important;
                                         font-weight: 400 !important;
                                       ">
-  
+
                                       https://www.dictionary.com
                                     </p> -->
                                   </div>
@@ -271,13 +271,13 @@
                                         font-weight: 400 !important;
                                       ">
                                       {{ lesson_note.resource_links }}
-  
+
                                     </p>
                                     <!-- <p class="text-dark" style="
                                         font-size: 15px !important;
                                         font-weight: 400 !important;
                                       ">
-  
+
                                       https://www.dictionary.com
                                     </p> -->
                                   </div>
@@ -307,7 +307,7 @@
                                         {{ lesson_note.topic }}
                                       </div>
                                     </div>
-  
+
                                     <div class="input-group" style="background-color: #cae0b7">
                                       <div class="input-group-prepend mr-1" style="border-right: 4px solid white">
                                         <span class="btn px-5" style="
@@ -358,11 +358,11 @@
                               </div>
                             </div>
                           </div> -->
-  
+
                           <div class="">
                             <Forum :modelID="lesson_note.id" :model="'lessonNote'" :sendChat="false"></Forum>
                           </div>
-  
+
                         </div>
                       </div>
                     </div>
@@ -381,7 +381,7 @@
       </transition>
     </div>
   </template>
-  
+
   <script>
   import Main from "@/AppLayouts/Wrappers/baseLayout";
   import PageTitle from "@/AppLayouts/Components/PageTitle";
@@ -394,11 +394,11 @@
   // import Note from "./Note";
   // import Forum from "./StudentForum/Index.vue";
   import Forum from "../StudentForum/Index.vue";
-  
+
   import Trend from "vuetrend";
   import Tabs from "vue-tabs-with-active-line";
   import vSelect from "vue-select";
-  
+
   import { library } from "@fortawesome/fontawesome-svg-core";
   import {
     faTrashAlt,
@@ -409,7 +409,7 @@
     faTh,
   } from "@fortawesome/free-solid-svg-icons";
   import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
-  
+
   const TABS = [
     {
       title: "Note.",
@@ -423,7 +423,7 @@
     },
   ];
   library.add(faTrashAlt, faCheck, faAngleDown, faAngleUp, faTh, faCalendarAlt);
-  
+
   export default {
     props: {
       // lesson: Object,
@@ -447,7 +447,7 @@
     layout: (h, page) => h(Main, [page]),
     data() {
       return {
-  
+
         heading: "View Lesson Note content",
         // this.lesson.staff_subject.scheme_of_work.subject.subject_name,
         subheading: "",
@@ -497,20 +497,20 @@
       goBack() {
         window.history.back();
       },
-  
+
       downloadNote() {
         const noteUrl = this.content[0];
-  
+
         // Open a new window or tab to trigger the download
         window.open(noteUrl, '_blank');
       },
-  
+
       getSchool(filters = null) {
         this.filters.school_id = {};
         this.schools = [];
         this.form.school_id = "";
         let uri = this.route("core.structure.school.get");
-  
+
         if (this.filters.lga) {
           this.schoolLoading = true;
           axios
@@ -525,7 +525,7 @@
             });
         }
       },
-  
+
       showSchoolInfo(data) {
         this.sch_n = data.school_id.school_name;
         this.form.school_id = data.school_id.id;
@@ -533,7 +533,7 @@
       fetchData() {
         eventBus.$emit("fetchMessages", this.form);
       },
-  
+
     },
     mounted: function () {
     },
@@ -547,7 +547,7 @@
     font-size: 14px !important;
     border-radius: 35px !important;
   }
-  
+
   @media (max-width: 768px) {
     .border-bottom-sm {
       border-bottom: 1px solid rgb(0, 0, 0, 0.2);
