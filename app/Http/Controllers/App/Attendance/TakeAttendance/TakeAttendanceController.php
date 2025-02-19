@@ -36,7 +36,8 @@ class TakeAttendanceController extends Controller
         // dd($ses_term);
         $user = User::where('id', Auth::user()->id)->first();
 
-        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])) {
+        // $user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])
+        if ($user->hasPermissionTo('attendance.view.admin.features')) {
             $classes = DB::table('class_descriptions as cd')
                 ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
                 ->join('classes as c', 'c.id', '=', 'pc.class_id')
@@ -245,7 +246,7 @@ class TakeAttendanceController extends Controller
     {
         $mark = Attendance::where('id', $request->input('id'))->first();
 
-        // $student = StudentRegistration::with('user','class_description')->where('id', $mark->student_id)->first(); 
+        // $student = StudentRegistration::with('user','class_description')->where('id', $mark->student_id)->first();
 
         $student = DB::table('student_registrations as sr')
             ->join('users as u', 'u.id', '=', 'sr.user_id')

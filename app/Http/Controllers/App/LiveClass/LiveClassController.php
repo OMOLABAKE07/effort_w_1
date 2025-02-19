@@ -27,7 +27,7 @@ class LiveClassController extends Controller
     public function CreateMeetingLink(Request $request)
     {
         $meetingLink = User::where('id', $request->input('id'));
-        $validatedData = $request->validate([ 
+        $validatedData = $request->validate([
             'link' => 'required',
         ]);
         $meetingLink->update([
@@ -38,16 +38,18 @@ class LiveClassController extends Controller
                 // ->performedOn($meetingLink)
                 ->withProperties(['Meeting Link' => $request->input('link')])
                 ->log('added a meeting link for Live Class' );
-        
+
         return true;
     }
 
     // function to get classes based on the subject the teacher is taking
     public function GetClasses()
-    {   
+    {
         $subschid = Cookie::get('current_sub_school');
         $user = Auth::user();
-        if ($user->hasRole('admin') || $user->is_admin == 1 || $user->is_admin == 2){
+
+        // $user->hasRole('admin') || $user->is_admin == 1 || $user->is_admin == 2
+        if ($user->hasPermissionTo('live-class.view.admin.features')){
             $classes = DB::table('class_descriptions as cd')
                         ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
                         ->join('classes as c', 'c.id', '=', 'pc.class_id')
@@ -75,7 +77,8 @@ class LiveClassController extends Controller
         $subschid = Cookie::get('current_sub_school');
         $ses_term = getActiveTerm($subschid);
         $user =Auth::user();
-        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])){
+        // $user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])
+        if ($user->hasPermissionTo('live-class.view.admin.features')){
             $subjects = DB::table('staff_subject as ss')
                         ->join('class_descriptions as cd', 'cd.id', '=', 'ss.class_description_id')
                         ->join('subjects as s', 's.id', '=', 'ss.subject_id')
@@ -142,7 +145,7 @@ class LiveClassController extends Controller
                 if ($ratingCat == 0) {
                     $ratingCat = 1;
                 };
-                $data->totalRate = $totalRate / $ratingCat; 
+                $data->totalRate = $totalRate / $ratingCat;
 
                 //student monitor
                 $totalJoined = UserMonitor::where('monitorable_id', $data->id)
@@ -157,7 +160,7 @@ class LiveClassController extends Controller
                                     ->where('monitorable_type','App\Tenant\LiveClass')
                                     ->get();
                 $data->student = $studentJoined;
-            }  
+            }
 
         return $getClass;
     }
@@ -173,13 +176,13 @@ class LiveClassController extends Controller
                     ->select('w.week_name','w.id')
                     ->where(['st.sub_school_id'=> $subschid, 'wt.session_term_id'=> $ses_term->id])
                     ->get();
-                
-        return $getweeks;     
+
+        return $getweeks;
     }
 
     //function to schedule classes
     public function createLiveClass(Request $request)
-    {   
+    {
         $subschid = Cookie::get('current_sub_school');
         $ses_term = getActiveTerm($subschid);
         $url = Auth::user()->meeting_url;
@@ -231,7 +234,7 @@ class LiveClassController extends Controller
 
         $statusScheduled = LiveClass::where('date','>' , $date)
                         ->update(['status' => '2']);
-       
+
     }
 
     //edit live class schedule
@@ -239,7 +242,7 @@ class LiveClassController extends Controller
     {
         $liveClassEdit = LiveClass::where('id', $request->input('id'));
 
-         // get the old request and store it in a variable to use to log activity 
+         // get the old request and store it in a variable to use to log activity
          $logEdit = LiveClass::where('id', $request->input('id'))->first();
 
         $validatedData = $request->validate([
@@ -363,7 +366,7 @@ class LiveClassController extends Controller
                             $getClassCount->where('lc.subject_id' , $request->input('filters.selectedSubj'));
                         }
                     }
-        
+
         $getOngoingClasses = DB::table('live_class as lc')
                         ->join('student_registrations as sr', 'sr.class_description_id', '=', 'lc.class_description_id')
                         ->join('subjects as s', 's.id', '=', 'lc.subject_id')
@@ -399,12 +402,12 @@ class LiveClassController extends Controller
                         ->where('user_id', Auth::user()->id)
                         ->where('monitorable_type','App\Tenant\LiveClass')->count();
 
-        return response()->json(['classCount' => $getClassCount->count(), 
+        return response()->json(['classCount' => $getClassCount->count(),
                                 'ongoingClass' => $getOngoingClasses->count(),
                                 'totalJoined' => $totalJoined,
                                 'scheduledClass' => $getScheduledClasses->count()]);
     }
-    
+
     //func to get rating categories
     public function GetRatingCat()
     {
@@ -453,13 +456,13 @@ class LiveClassController extends Controller
             $ratingCat = 1;
         };
 
-        $totalRate = $totalRate / $ratingCat; 
+        $totalRate = $totalRate / $ratingCat;
 
         //student monitor
         $totalJoined = UserMonitor::whereIn('monitorable_id', $ClassRating)
                         ->where('monitorable_type','App\Tenant\LiveClass')->count();
-        
-        return response()->json(['averageRate' => $averageRate, 
+
+        return response()->json(['averageRate' => $averageRate,
                                 'totalRate' => $totalRate, 'totalJoined' => $totalJoined, ]);
     }
 
@@ -473,7 +476,7 @@ class LiveClassController extends Controller
                     ]);
                     $joined->parameters = 1;
             $joined->save();
-        
+
     }
 
     ///sync liveclass  settings
@@ -484,10 +487,10 @@ class LiveClassController extends Controller
 
         //insert liveclass rating category record to ratings table
         $liveclass_rating_category = [
-            ['name' => 'Teaching Technique','package_code' => 'digital_class'],          
-            ['name' => 'Communication/Class Interaction','package_code' => 'digital_class'],   
+            ['name' => 'Teaching Technique','package_code' => 'digital_class'],
+            ['name' => 'Communication/Class Interaction','package_code' => 'digital_class'],
         ];
-        
+
             foreach($liveclass_rating_category as $value){
                 Rating::firstOrCreate([
                     'name' => $value['name'],

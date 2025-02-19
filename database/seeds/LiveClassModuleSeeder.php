@@ -1,5 +1,7 @@
 <?php
 
+namespace Database\Seeders;
+
 use App\Module;
 use App\ModuleChild;
 use App\Package;
@@ -17,15 +19,15 @@ class LiveClassModuleSeeder extends Seeder
     public function run()
     {
         $this->seedData();
-    }        
+    }
 
     private function seedData(){
 
         /***************************
          * create list of modules and its permission
          */
-        $modules = [                      
-             
+        $modules = [
+
             [
                 'mod_name' => 'Live Class',
                 'permissions' => [
@@ -36,11 +38,12 @@ class LiveClassModuleSeeder extends Seeder
                     ['name' => 'liveclass.edit_class', 'description' => 'edit live class', 'roles' => ['subject_teacher']],
                     ['name' => 'liveclass.join_class', 'description' => 'join live class', 'roles' => ['student']],
                     ['name' => 'liveclass.rate_class', 'description' => 'rate live class', 'roles' => ['student']],
+                    ['name' => 'live-class.view.admin.features', 'description' => 'View Admin related features such as all classes, all programmes and all subjects for live class', 'roles' => ['admin']],
                 ],
                 'mod_links' => json_encode(['link' => 'liveclass', 'permission' => 'liveclass.view']),
                 'mod_description' => 'Manage, schedule, join and rate live classes',
                 'is_sidebar' => 'YES',
-                'mod_icon' => 'pe-7s-video',       
+                'mod_icon' => 'pe-7s-video',
                 'children' => [],
             ],
             [
@@ -57,9 +60,9 @@ class LiveClassModuleSeeder extends Seeder
                 'mod_links' => json_encode(['link' => 'recorded.index', 'permission' => 'recorded.view']),
                 'mod_description' => 'Manage Classroom',
                 'is_sidebar' => 'YES',
-                'mod_icon' => 'pe-7s-display1',       
+                'mod_icon' => 'pe-7s-display1',
                 'children' => [],
-            ],      
+            ],
             [
                 'mod_name' => 'Lesson Note',
                 'permissions' => [
@@ -74,10 +77,10 @@ class LiveClassModuleSeeder extends Seeder
                 'mod_links' => json_encode(['link' => 'learning.index', 'permission' => 'elearning.view']),
                 'mod_description' => 'Manage Classroom',
                 'is_sidebar' => 'YES',
-                'mod_icon' => 'pe-7s-display1',       
+                'mod_icon' => 'pe-7s-display1',
                 'children' => [],
             ],
-            
+
         ];
 
             /*********************
@@ -89,7 +92,7 @@ class LiveClassModuleSeeder extends Seeder
             'pac_code' => 'digital_class',
             'pac_icon' => 'pe-7s-display1',
             'pac_description' => 'digital class package',
-            'pac_status' => 'active',            
+            'pac_status' => 'active',
         ]);
 
         foreach ($modules as $modkey => $module) {
@@ -100,7 +103,7 @@ class LiveClassModuleSeeder extends Seeder
                  'is_sidebar' => $module['is_sidebar'],
                  'mod_icon' => $module['mod_icon']
              ]);
- 
+
             if (count($module['children']) > 0) {
                 foreach ($module['children'] as $childkey => $modchild) {
                     $moduleChildCreated = Module::updateOrCreate([
@@ -118,7 +121,7 @@ class LiveClassModuleSeeder extends Seeder
                     $plan = Plan::find(5);
                     $plan->modules()->syncWithoutDetaching([$moduleChildCreated->id]);
                 }
-            } 
+            }
 
             ///////add data to package_module table
             $package->modules()->syncWithoutDetaching([$moduleCreated->id]);
@@ -137,11 +140,11 @@ class LiveClassModuleSeeder extends Seeder
                 ]);
                 $permission->description = $perm['description'];
                 $permission->roles = json_encode($perm['roles']);
-                $permission->save();                
+                $permission->save();
             }
 
-        } 
-  
+        }
+
 
 
     }

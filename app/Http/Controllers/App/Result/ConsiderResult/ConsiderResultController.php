@@ -82,7 +82,9 @@ class ConsiderResultController extends Controller
     {
         $subschid = Cookie::get('current_sub_school');
         $user = Auth::user();
-        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])) {
+
+        // $user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])
+        if ($user->hasPermissionTo('consider-result.view.admin.features')) {
             $subjects = DB::table('staff_subject as ss')
                 ->join('class_descriptions as cd', 'cd.id', '=', 'ss.class_description_id')
                 ->join('subjects as s', 's.id', '=', 'ss.subject_id')

@@ -1,5 +1,7 @@
 <?php
 
+namespace Database\Seeders;
+
 use App\Module;
 use App\Package;
 use App\Plan;
@@ -43,6 +45,8 @@ class QuizModuleSeeder extends Seeder
                     ['name' => 'quiz.admin.view.library', 'description' => 'View quiz Library page', 'roles' => ['admin', 'subject_teacher', 'classteacher']],
                     ['name' => 'quiz.admin.create.library', 'description' => 'Create quiz page', 'roles' => ['admin', 'subject_teacher', 'classteacher']],
                     ['name' => 'quiz.admin.update.library', 'description' => 'Update quiz page', 'roles' => ['admin', 'subject_teacher', 'classteacher']],
+                    ['name' => 'quiz.view.admin.features', 'description' => 'View Admin related features such as all classes, all programmes and all subjects for quiz', 'roles' => ['admin']],
+
                 ],
                 'mod_links' => json_encode(['link' => 'quiz.admin.library', 'permission' => 'quiz.admin.view.library']),
                 'mod_description' => 'Manage quiz Library',
@@ -132,7 +136,7 @@ class QuizModuleSeeder extends Seeder
             //         'description' => $perm['description'],
             //         'roles' => json_encode($perm['roles']),
             //         'module_id' => $moduleCreated->id,
-            //     ]);              
+            //     ]);
             // }
 
             foreach ($module['permissions'] as $key => $perm) {

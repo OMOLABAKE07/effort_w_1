@@ -326,7 +326,7 @@ class DownloadCsvSampleController extends Controller
 
         // loop to set validation on sex input in cells G5 to G104 and make sure it only contains male or female sex specifications
         for ($cell = 5; $cell <= 104; $cell++) {
-            $validation = $sheet->getCell('G' . $cell)->getDataValidation();
+            $validation = $sheet->getCell('H' . $cell)->getDataValidation();
             $validation->setType(DataValidation::TYPE_LIST);
             $validation->setErrorStyle(DataValidation::STYLE_STOP);
             $validation->setAllowBlank(false);
@@ -342,7 +342,7 @@ class DownloadCsvSampleController extends Controller
 
         // loop to set validation on sex input in cells H5 to H104 and make sure it only contains teaching or non teaching staff type specifications
         for ($cell = 5; $cell <= 104; $cell++) {
-            $validation = $sheet->getCell('H' . $cell)->getDataValidation();
+            $validation = $sheet->getCell('I' . $cell)->getDataValidation();
             $validation->setType(DataValidation::TYPE_LIST);
             $validation->setErrorStyle(DataValidation::STYLE_STOP);
             $validation->setAllowBlank(false);
@@ -353,8 +353,9 @@ class DownloadCsvSampleController extends Controller
             $validation->setError('Value is not in list.');
             $validation->setPromptTitle('Pick from list');
             $validation->setPrompt('Please pick a value from the drop-down list.');
-            $validation->setFormula1('"teaching,non-teaching"');
+            $validation->setFormula1('"male,female"');
         }
+
 
         $school = School::select('*')->get();
         $school_name = $school[0]->sch_name;
