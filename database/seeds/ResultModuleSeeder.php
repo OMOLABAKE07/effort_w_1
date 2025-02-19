@@ -1,5 +1,7 @@
 <?php
 
+namespace Database\Seeders;
+
 use App\Module;
 use App\Package;
 use App\Permission as AppPermission;
@@ -43,7 +45,7 @@ class ResultModuleSeeder extends Seeder
                     ['name' => 'result.admin.score.download', 'description' => 'Download score template for upload', 'roles' => ['admin', 'subject_teacher']],
                     ['name' => 'result.admin.upload.score', 'description' => 'Upload score for downloaded template', 'roles' => ['admin', 'subject_teacher']],
                     ['name' => 'result.admin.view.score', 'description' => 'View uploaded score', 'roles' => ['admin', 'subject_teacher']],
-
+                    ['name' => 'result.view.admin.features', 'description' => 'View Admin related features such as all classes, all programmes and all subjects for result upload', 'roles' => ['admin']],
                 ],
                 'mod_links' => json_encode(['link' => 'result.admin.upload', 'permission' => 'result.admin.upload.score']),
                 'mod_description' => 'Manage Result Uploads',
@@ -55,6 +57,7 @@ class ResultModuleSeeder extends Seeder
                 'mod_name' => 'Result Consideration',
                 'permissions' => [
                     ['name' => 'result.admin.consideration', 'description' => 'View result consideration page', 'roles' => ['admin']],
+                    ['name' => 'consider-result.view.admin.features', 'description' => 'View Admin related features such as all classes, all programmes and all subjects for result consideration', 'roles' => ['admin']],
                 ],
                 'mod_links' => json_encode(['link' => 'result.admin.consideration', 'permission' => 'result.admin.consideration']),
                 'mod_description' => 'Manage Result Consideration',
@@ -89,6 +92,7 @@ class ResultModuleSeeder extends Seeder
                 'mod_name' => 'Broadsheet',
                 'permissions' => [
                     ['name' => 'result.admin.view.broadsheet', 'description' => 'view broadsheet for assigned classes', 'roles' => ['admin', 'classteacher']],
+                    ['name' => 'broadsheet.view.admin.features', 'description' => 'View Admin related features such as all classes, all programmes and all subjects for result broadsheet', 'roles' => ['admin']],
                 ],
                 'mod_links' => json_encode(['link' => 'result.broadsheet', 'permission' => 'result.admin.view.broadsheet']),
                 'mod_description' => 'View class Broadsheet',
@@ -133,6 +137,7 @@ class ResultModuleSeeder extends Seeder
                 'mod_name' => 'Report Sheet',
                 'permissions' => [
                     ['name' => 'result.admin.reportsheet.classlist.view', 'description' => 'view assigned class students and their results', 'roles' => ['admin', 'classteacher']],
+                    ['name' => 'report-sheet.view.admin.features', 'description' => 'View Admin related features such as all classes, all programmes and all subjects for reportsheet', 'roles' => ['admin']],
                 ],
                 'mod_links' => json_encode(['link' => 'result.admin.reportsheet.landingPage', 'permission' => 'result.admin.reportsheet.classlist.view']),
                 'mod_description' => 'View Class List and Result',
@@ -157,7 +162,8 @@ class ResultModuleSeeder extends Seeder
                     ['name' => 'result.admin.messaging', 'description' => 'Send results to students via Email, whatsapp, sms', 'roles' => ['admin', 'classteacher']],
                     ['name' => 'result.admin.messaging.sms.send', 'description' => 'Send results to students by sms', 'roles' => ['admin', 'classteacher']],
                     ['name' => 'result.admin.messaging.whatsapp.send', 'description' => 'Send results to students by whatsapp', 'roles' => ['admin', 'classteacher']],
-                    ['name' => 'result.admin.messaging.email.send', 'description' => 'Send results to students by email', 'roles' => ['admin', 'classteacher']]
+                    ['name' => 'result.admin.messaging.email.send', 'description' => 'Send results to students by email', 'roles' => ['admin', 'classteacher']],
+                    ['name' => 'result-messaging.view.admin.features', 'description' => 'View Admin related features such as all classes, all programmes and all subjects for result messaging', 'roles' => ['admin']],
                 ],
                 'mod_links' => json_encode(['link' => 'result.admin.messaging', 'permission' => 'result.admin.messaging']),
                 'mod_description' => 'Manage Result Messages',
@@ -235,7 +241,7 @@ class ResultModuleSeeder extends Seeder
                 //     'description' => $perm['description'],
                 //     'roles' => json_encode($perm['roles']),
                 //     'module_id' => $moduleCreated->id,
-                // ]);              
+                // ]);
             }
         }
     }

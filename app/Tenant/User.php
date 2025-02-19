@@ -11,12 +11,14 @@ use Illuminate\Notifications\Notifiable;
 
 use Illuminate\Support\Facades\Cookie;
 use Ramsey\Uuid\Uuid;
+use Spatie\Permission\Traits\HasPermissions;
 use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable implements MustVerifyEmail
 {
     use Notifiable;
     use HasRoles;
+    use HasPermissions;
 
     protected $keyType = 'string';
 

@@ -332,7 +332,7 @@ class ELearningController extends Controller
             $contentData = json_decode($lesson->content, true);
 
             array_push($contentData['word'], $contArr['word'][0]);
-            // $request->input('videoData') != "" ? array_push($contentData['video'], $contArr['video'][0]) : '';            
+            // $request->input('videoData') != "" ? array_push($contentData['video'], $contArr['video'][0]) : '';
 
             $lesson->content = json_encode($contentData);
         }
@@ -464,7 +464,7 @@ class ELearningController extends Controller
     }
 
     /*********************
-     * 
+     *
      * function to store studentjoined class
      */
     public function studentJoined(Request $request)
@@ -544,21 +544,22 @@ class ELearningController extends Controller
         //             ->join('programmes as prog', 'prog.id', '=', 'stf_subj.programme_id')
         //             ->join('divisions as d', 'prog.division_id', '=', 'd.id')
         //             ->select('prog.*')
-        //             ->where(['stf_subj.user_id' => $teacher_id,  
+        //             ->where(['stf_subj.user_id' => $teacher_id,
         //                     'stf_subj.session_term_id' => $active_session_term_id,
         //                     'd.sub_school_id' => $this->subschid])->distinct()->get();
         // }
         return $programme;
     }
 
-    //  function to get classes 
+    //  function to get classes
     public function get_classes(Request $request)
     {
         $subschid = Cookie::get('current_sub_school');
         $ses_term = getActiveTerm($subschid);
 
         $user = Auth::user();
-        if ($user->hasRole('admin') || $user->is_admin == 1 || $user->is_admin == 2) {
+        // $user->hasRole('admin') || $user->is_admin == 1 || $user->is_admin == 2
+        if ($user->hasPermissionTo('elearning.view.admin.features')) {
             $classes = DB::table('class_descriptions as cd')
                 ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
                 ->join('classes as c', 'c.id', '=', 'pc.class_id')
@@ -595,7 +596,8 @@ class ELearningController extends Controller
         $user = Auth::user();
         $ses_id = getActiveTerm($subschid)->id;
         $subjects = [];
-        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])) {
+        // $user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])
+        if ($user->hasPermissionTo('elearning.view.admin.features')) {
             $subjects = DB::table('staff_subject as ss')
                 ->join('class_descriptions as cd', 'cd.id', '=', 'ss.class_description_id')
                 ->join('subjects as s', 's.id', '=', 'ss.subject_id')

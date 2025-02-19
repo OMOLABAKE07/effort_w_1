@@ -76,7 +76,8 @@ class CreateQuizController extends Controller
                 ->get();
         }
 
-        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])) {
+        // $user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])
+        if ($user->hasPermissionTo('quiz.view.admin.features')) {
             $classes = Classes::whereHas('division', function (Builder $query) use ($subschid) {
                 $query->where('sub_school_id', $subschid);
             })->with('programClassNew.myClassDescription.myClass.myProgramme')->orderBy('id', 'asc')->get();

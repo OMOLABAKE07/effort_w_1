@@ -50,7 +50,9 @@ class ResultMessagingController extends Controller
         $sess_term = getActiveTerm($this->subschid);
         $active_session_term_id = $sess_term->id;
 
-        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])) {
+
+        // $user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])
+        if ($user->hasPermissionTo('result-messaging.view.admin.features')) {
             $programme = Programme::join('divisions as d', 'programmes.division_id', '=', 'd.id')
                 ->select('programmes.*')
                 ->where('d.sub_school_id', $this->subschid)->get();
@@ -80,7 +82,8 @@ class ResultMessagingController extends Controller
         $prog_id = $request->progId;
 
 
-        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])) {
+        // $user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])
+        if ($user->hasPermissionTo('result-messaging.view.admin.features')) {
             $classes = DB::table('program_class as pc')
                 ->join('class_descriptions as cd', 'cd.program_class_id', '=', 'pc.id')
                 ->join('classes as c', 'c.id', '=', 'pc.class_id')
@@ -610,7 +613,7 @@ class ResultMessagingController extends Controller
         ]);
         return $update;
     }
-    
+
     public function fetch_whatsapp_analytic(Request $request)
     {
 

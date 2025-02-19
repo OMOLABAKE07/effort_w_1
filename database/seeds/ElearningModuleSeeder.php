@@ -1,5 +1,7 @@
 <?php
 
+namespace Database\Seeders;
+
 use App\Module;
 use App\Package;
 use App\Permission;
@@ -16,7 +18,7 @@ class ElearningModuleSeeder extends Seeder
     public function run()
     {
         $this->seedData();
-        
+
     }
 
     private function seedData(){
@@ -24,8 +26,8 @@ class ElearningModuleSeeder extends Seeder
         /***************************
          * create list of modules and its permission
          */
-        $modules = [                      
-             
+        $modules = [
+
             [
                 'mod_name' => 'Lesson Note',
                 'permissions' => [
@@ -36,11 +38,12 @@ class ElearningModuleSeeder extends Seeder
                     ['name' => 'elearning.rate', 'description' => 'rate classroom', 'roles' => ['student']],
                     ['name' => 'elearning.approve', 'description' => 'approve lesson note', 'roles' => ['admin']],
                     ['name' => 'elearning.settings', 'description' => 'e-learning settings', 'roles' => ['admin']],
+                    ['name' => 'elearning.view.admin.features', 'description' => 'View Admin related features such as all classes, all programmes and all subjects for e-learning', 'roles' => ['admin']],
                 ],
                 'mod_links' => json_encode(['link' => 'learning.index', 'permission' => 'elearning.view']),
                 'mod_description' => 'Manage Classroom',
                 'is_sidebar' => 'YES',
-                'mod_icon' => 'pe-7s-display1',       
+                'mod_icon' => 'pe-7s-display1',
                 'children' => [],
             ],
         ];
@@ -54,7 +57,7 @@ class ElearningModuleSeeder extends Seeder
             'pac_code' => 'elearning',
             'pac_icon' => 'pe-7s-display1',
             'pac_description' => 'E-learning package',
-            'pac_status' => 'active',            
+            'pac_status' => 'active',
         ]);
 
         foreach ($modules as $modkey => $module) {
@@ -65,7 +68,7 @@ class ElearningModuleSeeder extends Seeder
                  'is_sidebar' => $module['is_sidebar'],
                  'mod_icon' => $module['mod_icon']
              ]);
- 
+
             if (count($module['children']) > 0) {
                 foreach ($module['children'] as $childkey => $modchild) {
                     $moduleChildCreated = Module::updateOrCreate([
@@ -83,7 +86,7 @@ class ElearningModuleSeeder extends Seeder
                     $plan = Plan::find(5);
                     $plan->modules()->syncWithoutDetaching([$moduleChildCreated->id]);
                 }
-            } 
+            }
 
             ///////add data to package_module table
             $package->modules()->syncWithoutDetaching([$moduleCreated->id]);
@@ -101,10 +104,10 @@ class ElearningModuleSeeder extends Seeder
                     'description' => $perm['description'],
                     'roles' => json_encode($perm['roles']),
                     'module_id' => $moduleCreated->id,
-                ]);              
+                ]);
             }
 
-        } 
-  
+        }
+
     }
 }

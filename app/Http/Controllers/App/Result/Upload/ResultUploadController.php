@@ -108,7 +108,9 @@ class ResultUploadController extends Controller
                     'stf_subj.programme_id' => $request->input('filters.progId')
                 ]);
 
-            if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])) {
+
+                // $user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])
+            if ($user->hasPermissionTo('result.view.admin.features')) {
             } else if (($user->is_admin == null) && $user->hasRole('subject_teacher')) {
                 $allocation->where(['stf_subj.user_id' => $user->id]);
             }
@@ -286,7 +288,9 @@ class ResultUploadController extends Controller
         $sess_term = getActiveTerm($this->subschid);
         $active_session_term_id = $sess_term->id;
 
-        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])) {
+
+        // $user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])
+        if ($user->hasPermissionTo('result.view.admin.features')) {
             $programme = Programme::join('divisions as d', 'programmes.division_id', '=', 'd.id')
                 ->select('programmes.*')
                 ->where('d.sub_school_id', $this->subschid)->get();
@@ -318,7 +322,8 @@ class ResultUploadController extends Controller
             ->where('d.sub_school_id', $this->subschid)->get();
 
 
-        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])) {
+            // $user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])
+        if ($user->hasPermissionTo('result.view.admin.features')) {
             $classes = DB::table('class_descriptions as cd')
                 // ->join('classes as c', 'c.id', '=', 'cd.class_id')
                 ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
@@ -369,7 +374,8 @@ class ResultUploadController extends Controller
         $prog_id = $request->progId;
 
 
-        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])) {
+        // $user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])
+        if ($user->hasPermissionTo('result.view.admin.features')) {
             $classes = DB::table('program_class as pc')
                 ->join('class_descriptions as cd', 'cd.program_class_id', '=', 'pc.id')
                 ->join('classes as c', 'c.id', '=', 'pc.class_id')
@@ -405,7 +411,8 @@ class ResultUploadController extends Controller
         $prog_id = $request->progId;
 
 
-        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])) {
+        // $user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])
+        if ($user->hasPermissionTo('result.view.admin.features')) {
             $classes = DB::table('program_class as pc')
                 // ->join('class_descriptions as cd', 'cd.class_id', '=', 'pc.class_id')
                 ->join('classes as c', 'c.id', '=', 'pc.class_id')
@@ -457,7 +464,8 @@ class ResultUploadController extends Controller
         $active_session_term_id = $sess_term->id;
 
 
-        if ($user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])) {
+        // $user->hasRole('admin') || in_array($user->is_admin, ['1', '2'])
+        if ($user->hasPermissionTo('result.view.admin.features')) {
             $subjects = DB::table('class_descriptions as cd')
                 // ->join('program_class as pc', 'pc.class_id', '=', 'cd.class_id')
                 ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
