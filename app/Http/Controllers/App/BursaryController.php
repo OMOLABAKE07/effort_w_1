@@ -328,6 +328,8 @@ class BursaryController extends Controller
 
         $student_registration = $student_registration->get(); // Execute the query and retrieve results
 
+        // dd($student_registration);
+
         foreach ($student_registration as $key => $stu_reg) {
             $compulsory_invoice = BursaryInvoice::whereHas('scheduleInfo.paymentname', function ($q) {
                 $q->where('pay_option', 'COMPULSORY');
