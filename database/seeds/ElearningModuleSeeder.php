@@ -99,12 +99,13 @@ class ElearningModuleSeeder extends Seeder
             */
 
             foreach ($module['permissions'] as $key => $perm) {
-                Permission::updateOrCreate([
+                $permission = Permission::firstOrNew([
                     'name' => $perm['name'],
-                    'description' => $perm['description'],
-                    'roles' => json_encode($perm['roles']),
                     'module_id' => $moduleCreated->id,
                 ]);
+                $permission->description = $perm['description'];
+                $permission->roles = json_encode($perm['roles']);
+                $permission->save();
             }
 
         }

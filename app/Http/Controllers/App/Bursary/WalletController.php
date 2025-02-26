@@ -128,6 +128,10 @@ class WalletController extends Controller
         )->first();
 
         $merchant_id = $get_merchant_id->gateway_merchant_id;
+        
+        $tenantGatewayData = TenantGateway::where('tenant_id', $tenant_id)
+            ->select('gateway_merchant_id', 'gateway_public_key', 'gateway_private_key')
+            ->first();
 
         $result = Http::withHeaders([
             "access-control-allow-credentials" => "false",
@@ -135,8 +139,8 @@ class WalletController extends Controller
             "access-control-allow-methods" => "GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE, PATCH",
             "access-control-allow-origin" => "*",
             "accept" => 'application/json',
-            'publicKey' => "NDZkNjQ5MmNkNWVlMzFiMmExOTE4YTJj",
-            // 'privateKey' => $tenantGatewayData->gateway_private_key, // Include privateKey in headers
+            // 'publicKey' => "NDZkNjQ5MmNkNWVlMzFiMmExOTE4YTJj",
+            'publicKey' => $tenantGatewayData->gateway_public_key,  // Include privateKey in headers
         ])
 
             ->post('https://live.skoolpay.ng/api/school_wallets/' . $merchant_id . "?page=" . $page);
