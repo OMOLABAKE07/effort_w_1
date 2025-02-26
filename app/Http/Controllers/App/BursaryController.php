@@ -289,25 +289,29 @@ class BursaryController extends Controller
     public function generateExcel(Request $request)
     {
         $subschool_id = Cookie::get('current_sub_school');
-        $activesessionTermID = $request['filters']['activesessionTermID'];
         $burActiveSesTerm = getActiveBursarySesTerm($subschool_id)->value;
-        $activeseesTerm = getActiveTerm($subschool_id, $activesessionTermID);
+        $activeseesTerm = getActiveTerm($subschool_id)->id;
         $classDescID = $request->filters['classDescId'];
         $progId = $request->filters['progId'];
+        $subschool_details = $request->get('sub_sch_name');
         $searchData = $request->input('filters.searchData');
+        $paymentStatus = $request->input('filters.paymentStatus');
+        $activesessionTermID = $request['filters']['activesessionTermID'];
+
 
         $classes = DB::table('class_descriptions as cd')
             ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
             ->join('classes as c', 'c.id', '=', 'pc.class_id')
             ->join('divisions as d', 'c.division_id', '=', 'd.id')
             ->select('cd.id as class_description_id', 'c.class_name', 'cd.arm_name')
-            ->where(['d.sub_school_id' => $subschool_id, 'cd.id' => $classDescID])
-            ->orderBy('c.class_name')
-            ->first();
+            ->where(['d.sub_school_id' => $subschool_id, 'cd.id' => $classDescID])->orderBy('c.class_name')->first();
 
-        $student_registration = StudentRegistration::with('user')
+
+
+        $student_registration =
+            StudentRegistration::with('user')
             ->join('users', 'users.id', 'student_registrations.user_id')
-            ->select('student_registrations.*') // Select all fields from student_registrations table
+            ->select('student_registrations.user_id', 'users.fname', 'users.lname', 'users.mname')
             ->groupBy('student_registrations.user_id')
             ->where('programme_id', $progId)
             ->where('class_description_id', $classDescID)
@@ -329,6 +333,7 @@ class BursaryController extends Controller
         $student_registration = $student_registration->get(); // Execute the query and retrieve results
 
         // dd($student_registration);
+
 
         foreach ($student_registration as $key => $stu_reg) {
             $compulsory_invoice = BursaryInvoice::whereHas('scheduleInfo.paymentname', function ($q) {
@@ -413,8 +418,10 @@ class BursaryController extends Controller
         }
 
         // Auto fill student details
+
+        // dd($student_registration);
         foreach ($student_registration as $key => $stu_reg) {
-            $fullName = $stu_reg->user_id . ' ' . $stu_reg->fname . ' ' . $stu_reg->lname . ' ' . $stu_reg->mname;
+            $fullName =  $stu_reg->fname . ' ' . $stu_reg->lname . ' ' . $stu_reg->mname;
             $sheet->setCellValue('B' . ($key + 7), $fullName);
             $sheet->setCellValue('C' . ($key + 7), number_format($stu_reg->total_compulsory));
             $sheet->setCellValue('D' . ($key + 7), number_format($stu_reg->total_optional));
