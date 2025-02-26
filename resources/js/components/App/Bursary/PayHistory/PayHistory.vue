@@ -125,19 +125,13 @@
                       <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                       <span>View Reciept</span>
                     </inertia-link>
-                    <!-- <button
-                      type="button"
-                      tabindex="0"
-                      class="dropdown-item"
-                      @click="updateStatus(paytran.id)"
-                    >
-                      v-if="paytran.status != 'APPROVED'"
-                      userHasPermission('bursary.payhistory.status') && 
-                      <i
-                        class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                      ></i>
+                    <button v-if="paytran.status != 'APPROVED'" type="button" tabindex="0" class="dropdown-item"
+                      @click="updateStatus(paytran.id)">
+
+                      <!-- userHasPermission('bursary.payhistory.status') &&  -->
+                      <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                       <span>Update Status</span>
-                    </button> -->
+                    </button>
 
                     <button type="button" tabindex="0" class="dropdown-item" @click="
                       setCurrent(paytran);
@@ -344,20 +338,20 @@ export default {
         });
     },
 
-    // updateStatus(id) {
-    //   this.loading = true;
-    //   axios
-    //     .get("/bursary/check/status?id=" + id)
-    //     .then((res) => {
-    //       this.getPayTransaction(this.filter);
-    //     })
-    //     .catch((err) => {
-    //       swal("Error", err.response.data.message, "error");
-    //     })
-    //     .finally(() => {
-    //       this.loading = false;
-    //     });
-    // },
+    updateStatus(id) {
+      this.loading = true;
+      axios
+        .get("/bursary/check/status?id=" + id)
+        .then((res) => {
+          this.getPayTransaction(this.filter);
+        })
+        .catch((err) => {
+          swal("Error", err.response.data.message, "error");
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
 
     deleteTransaction(id) {
       this.$swal({

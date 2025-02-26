@@ -48,7 +48,7 @@
                           <div class="">
                             <span class="widget-numbers text-warning">{{
                               compulsoryTotal | toCurrency
-                              }}</span>
+                            }}</span>
                           </div>
                         </div>
                       </div>
@@ -61,7 +61,7 @@
                       <span><b>Total Paid:</b></span> <br />
                       <span style="color: #6dfcb2" class="widget-numbers">{{
                         totalPaid | toCurrency
-                        }}</span>
+                      }}</span>
                     </div>
                   </div>
                   <div class="right">
@@ -69,7 +69,7 @@
                       <span><b>Balance:</b></span> <br />
                       <span class="widget-numbers" style="color: #6dfcb2">{{
                         totalBalance | toCurrency
-                        }}</span>
+                      }}</span>
                     </div>
                   </div>
                 </div>
@@ -90,7 +90,7 @@
                           <h6>Total Expected</h6>
                           <span class="widget-numbers text-warning">{{
                             optionalTotal | toCurrency
-                            }}</span>
+                          }}</span>
                         </div>
                       </div>
                     </div>
@@ -102,7 +102,7 @@
                       <span><b>Total Paid:</b></span> <br />
                       <span class="widget-numbers" style="color: #6dfcb2">{{
                         optionalTotalPaid | toCurrency
-                        }}</span>
+                      }}</span>
                     </div>
                   </div>
                   <div class="right">
@@ -110,7 +110,7 @@
                       <span><b>Balance:</b></span> <br />
                       <span class="widget-numbers" style="color: #6dfcb2">{{
                         optionalTotalBalance | toCurrency
-                        }}</span>
+                      }}</span>
                     </div>
                   </div>
                 </div>
@@ -129,7 +129,7 @@
                     <div class="">
                       <span class="widget-numbers2 text-warning">{{
                         outstandingBalance | toCurrency
-                        }}</span>
+                      }}</span>
                     </div>
                   </div>
                 </div>
@@ -153,7 +153,7 @@
                   </select>
                 </div>
               </div>
-              <div class="col-md-3 mb-3">
+              <div class="col-md-2 mb-3">
                 <div class="input-group">
                   <div class="input-group-prepend">
                     <span class="input-group-text" v-if="getClassesLoading == true">
