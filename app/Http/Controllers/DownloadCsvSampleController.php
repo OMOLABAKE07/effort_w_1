@@ -744,7 +744,7 @@ class DownloadCsvSampleController extends Controller
     }
 
     //  function to export spreadsheet for download
-    public function export_parents(Request $request)
+        public function export_parents(Request $request)
     {
         //  declare a new spreadsheet class
         $spreadsheet = new Spreadsheet();
@@ -868,7 +868,7 @@ class DownloadCsvSampleController extends Controller
 
 
     //  function to read uploaded spreadsheet, decode it and store data into database
-    public function upload_parents(Request $request)
+     public function upload_parents(Request $request)
     {
         $inputFileType = 'Xls';                                 //  specify the filetype of the file to be read
         $reader = IOFactory::createReader($inputFileType);      //  read file type to make sure it corresponds to uploaded file type

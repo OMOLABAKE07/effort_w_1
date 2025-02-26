@@ -128,6 +128,10 @@ class WalletController extends Controller
         )->first();
 
         $merchant_id = $get_merchant_id->gateway_merchant_id;
+        
+        $tenantGatewayData = TenantGateway::where('tenant_id', $tenant_id)
+            ->select('gateway_merchant_id', 'gateway_public_key', 'gateway_private_key')
+            ->first();
 
         $tenantGatewayData = TenantGateway::where('tenant_id', $tenant_id)
             ->select('gateway_merchant_id', 'gateway_public_key', 'gateway_private_key')
