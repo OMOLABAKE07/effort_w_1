@@ -11,11 +11,7 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Session</span>
               </div>
-              <select
-                class="form-control custom-select"
-                v-model="filter.sessTermId"
-                @change="filterTransactions"
-              >
+              <select class="form-control custom-select" v-model="filter.sessTermId" @change="filterTransactions">
                 <option value="">-- Select Session --</option>
                 <option v-for="st in sesterm" :key="st.id" :value="st.id">
                   {{ st.session.sesname }} - {{ st.term.term_name }}
@@ -28,17 +24,9 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Pay Name</span>
               </div>
-              <select
-                class="form-control custom-select"
-                v-model="filter.payNameId"
-                @change="filterTransactions"
-              >
+              <select class="form-control custom-select" v-model="filter.payNameId" @change="filterTransactions">
                 <option value="">-- Select Pay Name --</option>
-                <option
-                  :value="payname.id"
-                  v-for="(payname, index) in payNames"
-                  :key="index"
-                >
+                <option :value="payname.id" v-for="(payname, index) in payNames" :key="index">
                   {{ payname.name }}
                 </option>
               </select>
@@ -49,11 +37,7 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Status</span>
               </div>
-              <select
-                class="form-control custom-select"
-                v-model="filter.statusID"
-                @change="filterTransactions"
-              >
+              <select class="form-control custom-select" v-model="filter.statusID" @change="filterTransactions">
                 <option value="">-- Select Status --</option>
                 <option value="APPROVED">Approved</option>
                 <option value="PENDING">Pending</option>
@@ -62,41 +46,25 @@
             </div>
             <br /><br />
             <center>
-              <inertia-link
-                :href="
-                  '/bursary/print/bulk/receipt?stid=' +
-                  filter.sessTermId +
-                  '&user_id=' +
-                  this.student_id
-                "
-                v-if="filter.sessTermId != '' && payTransactions.data != ''"
-                class="btn btn-lg btn-success px-lg-5 btn-shadow"
-                ><span class="fa fa-print"></span> View Bulk
-                Receipt</inertia-link
-              >
+              <inertia-link :href="'/bursary/print/bulk/receipt?stid=' +
+                filter.sessTermId +
+                '&user_id=' +
+                this.student_id
+                " v-if="filter.sessTermId != '' && payTransactions.data != ''"
+                class="btn btn-lg btn-success px-lg-5 btn-shadow"><span class="fa fa-print"></span> View Bulk
+                Receipt</inertia-link>
             </center>
           </div>
         </div>
         <br />
-        <div
-          v-if="payTransactions.data != ''"
-          class="alert alert-warning text-center"
-        >
-          <b
-            >Notice: Click on update status in the action menu to resolve
-            payment dispute.</b
-          >
+        <div v-if="payTransactions.data != ''" class="alert alert-warning text-center">
+          <b>Notice: Click on update status in the action menu to resolve
+            payment dispute.</b>
         </div>
         <br />
-        <table
-          v-if="payTransactions.data != ''"
-          class="table table-sm table-striped table-bordered table-hover table-responsive-sm"
-        >
-          <VueElementLoading
-            :active="loading"
-            spinner="line-scale"
-            color="var(--primary)"
-          />
+        <table v-if="payTransactions.data != ''"
+          class="table table-sm table-striped table-bordered table-hover table-responsive-sm">
+          <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
           <thead>
             <th>#</th>
             <th>Transaction Bulk Id</th>
@@ -125,106 +93,67 @@
                 {{ paytran.payment_type }}
               </td>
               <td>
-                <div
-                  class="ml-1 badge badge-pill badge-success badge-success"
-                  :class="{
-                    'badge-success': paytran.status == 'APPROVED',
-                    'badge-danger': paytran.status == 'DECLINED',
-                    'badge-info': paytran.status == 'PENDING',
-                  }"
-                >
+                <div class="ml-1 badge badge-pill badge-success badge-success" :class="{
+                  'badge-success': paytran.status == 'APPROVED',
+                  'badge-danger': paytran.status == 'DECLINED',
+                  'badge-info': paytran.status == 'PENDING',
+                }">
                   {{ paytran.status }}
                 </div>
               </td>
               <td>
-                <div
-                  class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                >
-                  <b-dropdown
-                    toggle-class="btn-icon btn-icon-only"
-                    variant="link"
-                    right
-                  >
+                <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
+                  <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
                     <span slot="button-content">
                       <font-awesome-icon icon="th" />
                     </span>
-                    <button
-                      type="button"
-                      tabindex="0"
-                      class="dropdown-item"
-                      @click="
-                        setCurrent(paytran);
-                        $bvModal.show('pay-details');
-                      "
-                    >
+                    <button type="button" tabindex="0" class="dropdown-item" @click="
+                      setCurrent(paytran);
+                    $bvModal.show('pay-details');
+                    ">
                       <!-- v-if="userHasPermission('bursary.payhistory.details')" -->
-                      <i
-                        class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                      ></i>
+                      <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                       <span>View Details</span>
                     </button>
-                    <inertia-link
-                      :href="
-                        '/bursary/print/receipt?id=' +
-                        paytran.orderid +
-                        '&user_id=' +
-                        paytran.user_id +
-                        '&stid=' +
-                        paytran.session_term_id
-                      "
-                      tabindex="0"
-                      class="dropdown-item"
-                      v-if="paytran.status == 'APPROVED'"
-                    >
-                      <i
-                        class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                      ></i>
+                    <inertia-link :href="'/bursary/print/receipt?id=' +
+                      paytran.orderid +
+                      '&user_id=' +
+                      paytran.user_id +
+                      '&stid=' +
+                      paytran.session_term_id
+                      " tabindex="0" class="dropdown-item" v-if="paytran.status == 'APPROVED'">
+                      <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                       <span>View Reciept</span>
                     </inertia-link>
-                    <button
+                    <!-- <button
                       type="button"
                       tabindex="0"
                       class="dropdown-item"
                       @click="updateStatus(paytran.id)"
                     >
-                      <!-- v-if="paytran.status != 'APPROVED'" -->
-                      <!-- userHasPermission('bursary.payhistory.status') &&  -->
+                      v-if="paytran.status != 'APPROVED'"
+                      userHasPermission('bursary.payhistory.status') && 
                       <i
                         class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
                       ></i>
                       <span>Update Status</span>
-                    </button>
+                    </button> -->
 
-                    <button
-                      type="button"
-                      tabindex="0"
-                      class="dropdown-item"
-                      @click="
-                        setCurrent(paytran);
-                        $bvModal.show('pay-schedule');
-                      "
-                      v-if="userHasPermission('bursary.report.view.new')"
-                    >
+                    <button type="button" tabindex="0" class="dropdown-item" @click="
+                      setCurrent(paytran);
+                    $bvModal.show('pay-schedule');
+                    " v-if="userHasPermission('bursary.report.view.new')">
                       <!-- v-if="userHasPermission('bursary.payhistory.details')" -->
-                      <i
-                        class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                      ></i>
+                      <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                       <span>Change Schedule</span>
                     </button>
 
-                    <button
-                      type="button"
-                      tabindex="0"
-                      class="dropdown-item"
-                      @click="deleteTransaction(paytran.id)"
+                    <button type="button" tabindex="0" class="dropdown-item" @click="deleteTransaction(paytran.id)"
                       v-if="
                         userHasPermission('bursary.report.view.new') &&
                         paytran.payment_type === 'CASH'
-                      "
-                    >
-                      <i
-                        class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                      ></i>
+                      ">
+                      <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                       <span>Delete</span>
                     </button>
                   </b-dropdown>
@@ -233,69 +162,36 @@
             </tr>
           </tbody>
         </table>
-        <div
-          v-if="payTransactions.data == ''"
-          class="alert alert-info text-center"
-        >
+        <div v-if="payTransactions.data == ''" class="alert alert-info text-center">
           <b>No Payment History Found</b>
         </div>
         <div v-if="payTransactions.data != ''" class="card-footer">
-          <pagination
-            :links="payTransactions.links"
-            v-on:fetchDataFrom="getNextPage($event)"
-          ></pagination>
+          <pagination :links="payTransactions.links" v-on:fetchDataFrom="getNextPage($event)"></pagination>
         </div>
       </div>
     </div>
     <!-- pay history details modal  -->
-    <b-modal
-      id="pay-details"
-      size="lg"
-      hide-footer
-      title="Payment Transaction Details"
-    >
+    <b-modal id="pay-details" size="lg" hide-footer title="Payment Transaction Details">
       <!-- v-if="userHasPermission('bursary.payhistory.details')" -->
       <paydetails :my_modal="this.$bvModal" :transaction="current_trans" />
     </b-modal>
     <!-- edit history details modal  -->
-    <b-modal
-      id="pay-edit"
-      size="lg"
-      hide-footer
-      title="Payment Transaction Details"
-    >
+    <b-modal id="pay-edit" size="lg" hide-footer title="Payment Transaction Details">
       <!-- v-if="userHasPermission('bursary.payhistory.details')" -->
-      <editpay
-        :my_modal="this.$bvModal"
-        :transaction="current_trans"
-        :paynames="payNames"
-        @transact-Edited="getPayTransaction"
-      />
+      <editpay :my_modal="this.$bvModal" :transaction="current_trans" :paynames="payNames"
+        @transact-Edited="getPayTransaction" />
     </b-modal>
     <!-- resolve dispute modal  -->
     <b-modal id="resolve-dispute" hide-footer title="Resolve Dispute">
       <!-- v-if="userHasPermission('bursary.payhistory.status')" -->
-      <resolvedispute
-        :my_modal="this.$bvModal"
-        :transaction="current_trans"
-        :paynames="payNames"
-        @transact-Edited="getPayTransaction"
-      />
+      <resolvedispute :my_modal="this.$bvModal" :transaction="current_trans" :paynames="payNames"
+        @transact-Edited="getPayTransaction" />
     </b-modal>
 
     <!-- change pay schedule modal  -->
-    <b-modal
-      id="pay-schedule"
-      size="md"
-      hide-footer
-      title="Change Payment schedule"
-    >
+    <b-modal id="pay-schedule" size="md" hide-footer title="Change Payment schedule">
       <!-- v-if="userHasPermission('bursary.payhistory.schedule')" -->
-      <changepayschedule
-        :my_modal="this.$bvModal"
-        :transaction="current_trans"
-        @schedule-changed="getPayTransaction"
-      />
+      <changepayschedule :my_modal="this.$bvModal" :transaction="current_trans" @schedule-changed="getPayTransaction" />
     </b-modal>
   </div>
 </template>
@@ -448,20 +344,20 @@ export default {
         });
     },
 
-    updateStatus(id) {
-      this.loading = true;
-      axios
-        .get("/bursary/check/status?id=" + id)
-        .then((res) => {
-          this.getPayTransaction(this.filter);
-        })
-        .catch((err) => {
-          swal("Error", err.response.data.message, "error");
-        })
-        .finally(() => {
-          this.loading = false;
-        });
-    },
+    // updateStatus(id) {
+    //   this.loading = true;
+    //   axios
+    //     .get("/bursary/check/status?id=" + id)
+    //     .then((res) => {
+    //       this.getPayTransaction(this.filter);
+    //     })
+    //     .catch((err) => {
+    //       swal("Error", err.response.data.message, "error");
+    //     })
+    //     .finally(() => {
+    //       this.loading = false;
+    //     });
+    // },
 
     deleteTransaction(id) {
       this.$swal({
@@ -508,5 +404,4 @@ export default {
 };
 </script>
 
-<style scoped>
-</style>
+<style scoped></style>

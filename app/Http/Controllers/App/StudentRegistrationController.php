@@ -149,8 +149,10 @@ class StudentRegistrationController extends Controller
                     ->join('divisions', 'c.division_id', '=', 'divisions.id')
                     ->select('class_teachers.class_description_id', 'c.class_name', 'cd.arm_name')
                     ->where([
-                        'class_teachers.user_id' => $user->id, 'divisions.sub_school_id' => $subschid,
-                        'pc.program_id' => $request->progId, 'class_teachers.session_term_id' => $request->sessTermId
+                        'class_teachers.user_id' => $user->id,
+                        'divisions.sub_school_id' => $subschid,
+                        'pc.program_id' => $request->progId,
+                        'class_teachers.session_term_id' => $request->sessTermId
                     ])->distinct()->get();
                 return $classes;
             } else {
@@ -790,7 +792,7 @@ class StudentRegistrationController extends Controller
                 ->get();
         }
         // $user->hasRole('admin') || in_array($user->is_admin, ['1', '2']) || $user->hasRole('bursar')
-        if ($user->hasPermissionTo('registration.view.admin.features')){
+        if ($user->hasPermissionTo('registration.view.admin.features')) {
             // if($user->can('setup.registration.student_registration.view') || in_array($user->is_admin, ['1', '2'])){
             $classes = ClassDescription::whereHas('myClass.division', function (Builder $query) use ($subschid) {
                 $query->where('sub_school_id', $subschid);
@@ -889,7 +891,8 @@ class StudentRegistrationController extends Controller
                 ->join('student_registrations as sr', 'sr.class_description_id', '=', 'cd.id')
                 ->join('session_terms as st', 'st.id', 'sr.session_term_id')
                 ->where([
-                    'ct.user_id' => $user->id, 'st.sub_school_id' => $subschid,
+                    'ct.user_id' => $user->id,
+                    'st.sub_school_id' => $subschid,
                     'ct.session_term_id' => $request->input('filters.sessTermId')
                 ]);
 
@@ -1067,13 +1070,18 @@ class StudentRegistrationController extends Controller
                         ->first();
                     if ($class_descriptions) {
                         $post_data = array(
-                            'image' => $reg['user']['image'], 'address' => $reg['user']['address'],
-                            'lga_id' => $reg['user']['lga_id'], 'password' => bcrypt('12345')
+                            'image' => $reg['user']['image'],
+                            'address' => $reg['user']['address'],
+                            'lga_id' => $reg['user']['lga_id'],
+                            'password' => bcrypt('12345')
                         );
 
                         $check_data = array(
-                            'fname' => $reg['user']['fname'], 'mname' => $reg['user']['mname'],
-                            'lname' => $reg['user']['lname'], 'sex' => $reg['user']['sex'], 'dob' => $reg['user']['dob']
+                            'fname' => $reg['user']['fname'],
+                            'mname' => $reg['user']['mname'],
+                            'lname' => $reg['user']['lname'],
+                            'sex' => $reg['user']['sex'],
+                            'dob' => $reg['user']['dob']
                         );
 
                         DB::transaction(function () use ($check_data, $post_data, $reg, $sess_term, $class_descriptions, $bursary_pay_cat, $curriculum) {

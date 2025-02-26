@@ -18,10 +18,10 @@ class ElearningModuleSeeder extends Seeder
     public function run()
     {
         $this->seedData();
-
     }
 
-    private function seedData(){
+    private function seedData()
+    {
 
         /***************************
          * create list of modules and its permission
@@ -31,10 +31,10 @@ class ElearningModuleSeeder extends Seeder
             [
                 'mod_name' => 'Lesson Note',
                 'permissions' => [
-                    ['name' => 'elearning.view', 'description' => 'view e-learning class page', 'roles' => ['admin','student','subject_teacher']],
+                    ['name' => 'elearning.view', 'description' => 'view e-learning class page', 'roles' => ['admin', 'student', 'subject_teacher']],
                     ['name' => 'elearning.add.content', 'description' => 'add content to e-learning', 'roles' => ['subject_teacher']],
                     ['name' => 'elearning.manage.content', 'description' => 'manage e-learning content', 'roles' => ['subject_teacher']],
-                    ['name' => 'elearning.join.class', 'description' => 'join classroom', 'roles' => ['admin','student','subject_teacher']],
+                    ['name' => 'elearning.join.class', 'description' => 'join classroom', 'roles' => ['admin', 'student', 'subject_teacher']],
                     ['name' => 'elearning.rate', 'description' => 'rate classroom', 'roles' => ['student']],
                     ['name' => 'elearning.approve', 'description' => 'approve lesson note', 'roles' => ['admin']],
                     ['name' => 'elearning.settings', 'description' => 'e-learning settings', 'roles' => ['admin']],
@@ -48,7 +48,7 @@ class ElearningModuleSeeder extends Seeder
             ],
         ];
 
-            /*********************
+        /*********************
          * Insert into package and module database
          */
 
@@ -62,12 +62,12 @@ class ElearningModuleSeeder extends Seeder
 
         foreach ($modules as $modkey => $module) {
             $moduleCreated = Module::updateOrCreate([
-                 'mod_name' => $module['mod_name'],
-                 'mod_links' => $module['mod_links'],
-                 'mod_description' => $module['mod_description'],
-                 'is_sidebar' => $module['is_sidebar'],
-                 'mod_icon' => $module['mod_icon']
-             ]);
+                'mod_name' => $module['mod_name'],
+                'mod_links' => $module['mod_links'],
+                'mod_description' => $module['mod_description'],
+                'is_sidebar' => $module['is_sidebar'],
+                'mod_icon' => $module['mod_icon']
+            ]);
 
             if (count($module['children']) > 0) {
                 foreach ($module['children'] as $childkey => $modchild) {
@@ -78,7 +78,7 @@ class ElearningModuleSeeder extends Seeder
                         'mod_links' => $modchild['mod_links'],
                         'is_sidebar' => $modchild['is_sidebar'],
                         'mod_icon' => $modchild['mod_icon']
-                        ]);
+                    ]);
 
                     ///////add data to package_module table
                     $package->modules()->syncWithoutDetaching([$moduleChildCreated->id]);
@@ -96,7 +96,7 @@ class ElearningModuleSeeder extends Seeder
 
             /*********************
              * Insert into permission database
-            */
+             */
 
             foreach ($module['permissions'] as $key => $perm) {
                 $permission = Permission::firstOrNew([
@@ -107,8 +107,6 @@ class ElearningModuleSeeder extends Seeder
                 $permission->roles = json_encode($perm['roles']);
                 $permission->save();
             }
-
         }
-
     }
 }
