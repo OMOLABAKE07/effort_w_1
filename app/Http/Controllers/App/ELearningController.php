@@ -77,8 +77,11 @@ class ELearningController extends Controller
         $lesson = LessonNote::where([['staff_subject_id', $st], ['scheme_of_work_id', $sow]])
             ->with(['staffSubject.user', 'staffSubject.schemeOfWork' => function ($query) use ($request, $subschool_id, $term_id) {
                 $query->where([
-                    ['subject_id', $request->get('sid')], ['sub_school_id', $subschool_id],
-                    ['classes_id', $request->get('cid')], ['term_id', $term_id], ['id', $request->get('sow')]
+                    ['subject_id', $request->get('sid')],
+                    ['sub_school_id', $subschool_id],
+                    ['classes_id', $request->get('cid')],
+                    ['term_id', $term_id],
+                    ['id', $request->get('sow')]
                 ])->with('subject')->first();
             }])->first();
         return Inertia::render('App/E-Learning/Classroom/view', ['lesson' => $lesson]);
@@ -158,7 +161,8 @@ class ELearningController extends Controller
         $prev_sess_term = SessionTerm::where(['session_id' => $prev_sess_id, 'term_id' => $term_id])->first();
         if ($prev_sess_term) {
             $prev_subject_teacher_id = StaffSubject::where([
-                'class_description_id' => $classDescId, 'subject_id' => $subject_id,
+                'class_description_id' => $classDescId,
+                'subject_id' => $subject_id,
                 'session_term_id' => $prev_sess_term->id
             ])->first();
 
@@ -615,7 +619,9 @@ class ELearningController extends Controller
                 ->join('divisions as d', 'c.division_id', '=', 'd.id')
                 ->select('s.id as subject_id', 's.subject_name', 's.subject_code')
                 ->where([
-                    'ss.user_id' => $user->id, 'd.sub_school_id' => $subschid, 'ss.session_term_id' => $ses_id,
+                    'ss.user_id' => $user->id,
+                    'd.sub_school_id' => $subschid,
+                    'ss.session_term_id' => $ses_id,
                     'ss.class_description_id' => $id
                 ])->distinct()->get();
         } else {
@@ -628,8 +634,10 @@ class ELearningController extends Controller
                 ->join('divisions as d', 'c.division_id', '=', 'd.id')
                 ->select('s.id as subject_id', 's.subject_name', 's.subject_code')
                 ->where([
-                    'sr.user_id' => $user->id, 'd.sub_school_id' => $subschid,
-                    'sr.session_term_id' => $ses_id, 'cd.id' => $id
+                    'sr.user_id' => $user->id,
+                    'd.sub_school_id' => $subschid,
+                    'sr.session_term_id' => $ses_id,
+                    'cd.id' => $id
                 ])->distinct()->get();
         }
 
