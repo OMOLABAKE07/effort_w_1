@@ -182,7 +182,7 @@
                   </select>
                 </div>
               </div>
-              <div class="col-md-4 mb-2">
+              <div class="col-md-2 mb-2">
                 <div class="input-group">
                   <div class="input-group-prepend"></div>
                   <input type="text" v-model="filter.searchData" class="form-control" @keyup="search_input"
