@@ -291,6 +291,7 @@ class BursaryController extends Controller
         $subschool_id = Cookie::get('current_sub_school');
         $burActiveSesTerm = getActiveBursarySesTerm($subschool_id)->value;
         $activeseesTerm = getActiveTerm($subschool_id)->id;
+        $sessTerm = getActiveTerm($subschool_id)->term_name;
         $classDescID = $request->filters['classDescId'];
         $progId = $request->filters['progId'];
         $subschool_details = $request->get('sub_sch_name');
@@ -406,7 +407,7 @@ class BursaryController extends Controller
         $sheet->mergeCells('A2:G2');
         $sheet->setCellValue('A2', 'Payment Name');
         $sheet->mergeCells('A3:G3');
-        $sheet->setCellValue('A3', 'Session Term  :- ' . $activeseesTerm);
+        $sheet->setCellValue('A3', 'Session Term  :- ' . $sessTerm);
         $sheet->mergeCells('A4:G4');
         $sheet->setCellValue('A4', 'Class:- ' . $classes->class_name);
         $sheet->getColumnDimension('A')->setWidth(4);
