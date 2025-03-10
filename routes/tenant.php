@@ -1250,6 +1250,7 @@ Route::middleware([
                         Route::get('/revenue_summary', 'App\Bursary\BursaryInvoiceController@revenue_summary')->name('bursary.generate.revenue_summary');
                         Route::post('/chart_data', 'App\Bursary\BursaryInvoiceController@RevenueChartData')->name('bursary.generate.renevue.chart_data');
                         Route::post('/outstanding_transaction_details', 'App\Bursary\BursaryInvoiceController@outstanding_transaction_details')->name('bursary.revenue.revenue.outstanding_transaction_details');
+                        Route::post('/generate_reveneue_csv', 'App\Bursary\BursaryInvoiceController@generate_reveneue_csv')->name('bursarygenerate_reveneue_csv');
                     });
 
                     Route::group(['prefix' => '/schedule'], function () {
