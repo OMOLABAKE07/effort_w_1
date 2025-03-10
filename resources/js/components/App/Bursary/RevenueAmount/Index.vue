@@ -51,9 +51,9 @@
                                     <div style="font-weight: 700; font-size: 21px" class="text-primary">
                                         &#8358;
                                         {{
-                revenue_result &&
-                Number(revenue_result.today_total).toLocaleString()
-            }}
+                                            revenue_result &&
+                                            Number(revenue_result.today_total).toLocaleString()
+                                        }}
                                     </div>
                                 </div>
                                 <div class="col-md-12 shadow-md mb-4 p-4"
@@ -64,9 +64,9 @@
                                     <div style="font-weight: 700; font-size: 21px" class="text-primary">
                                         &#8358;
                                         {{
-                    revenue_result &&
-                    Number(revenue_result.this_week_total).toLocaleString()
-                }}
+                                            revenue_result &&
+                                            Number(revenue_result.this_week_total).toLocaleString()
+                                        }}
                                     </div>
                                 </div>
                                 <div class="col-md-12 shadow-md mb-4 p-4"
@@ -77,9 +77,9 @@
                                     <div style="font-weight: 700; font-size: 21px" class="text-primary">
                                         &#8358;
                                         {{
-                    revenue_result &&
-                    Number(revenue_result.this_month_total).toLocaleString()
-                }}
+                                            revenue_result &&
+                                            Number(revenue_result.this_month_total).toLocaleString()
+                                        }}
                                     </div>
                                 </div>
                                 <div class="col-md-12 shadow-md p-4"
@@ -90,9 +90,9 @@
                                     <div style="font-weight: 700; font-size: 21px" class="text-primary">
                                         &#8358;
                                         {{
-                    revenue_result &&
-                    Number(revenue_result.this_year_total).toLocaleString()
-                }}
+                                            revenue_result &&
+                                            Number(revenue_result.this_year_total).toLocaleString()
+                                        }}
                                     </div>
                                 </div>
                             </div>
@@ -189,9 +189,9 @@
                                                 </span>
                                                 <div>
                                                     <button type="button" tabindex="0" class="dropdown-item" @click="
-            setCurrent(revenue);
-                $bvModal.show('revenue_list');
-            ">
+                                                        setCurrent(revenue);
+                                                    $bvModal.show('revenue_list');
+                                                    ">
                                                         <i class="pe-7s-look icon-gradient bg-primary mr-2"></i>
                                                         <span>View Transactions</span>
                                                     </button>
