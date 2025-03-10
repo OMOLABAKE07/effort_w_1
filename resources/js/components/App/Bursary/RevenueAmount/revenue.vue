@@ -95,6 +95,11 @@ export default {
     return {
       regLoading: false,
       revenueDetails: {},
+      filter: {
+        from: "",
+        to: "",
+        search: "",
+      },
     };
   },
   methods: {
