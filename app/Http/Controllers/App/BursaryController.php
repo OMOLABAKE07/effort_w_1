@@ -944,12 +944,12 @@ class BursaryController extends Controller
         $user_id = $request->input('filters.userId');
         $status = $request->input('filters.status');
 
-        $onlineTransactionAnalytics = DB::table('bursary_payment_transactions as bpt')
+         $onlineTransactionAnalytics = DB::table('bursary_payment_transactions as bpt')
             ->join('bursary_schedules as bs', 'bpt.bursary_schedule_id', '=', 'bs.id')
             ->join('bursary_payment_names as bpn', 'bs.bursary_payment_name_id', '=', 'bpn.id')
             ->join('classes as cls', 'cls.id', 'bs.class_id')
             ->join('program_class as pc', 'pc.class_id', 'cls.id')
-            ->join('class_descriptions as cd', 'cd.program_class_id', 'pc.id')
+            // ->join('class_descriptions as cd', 'cd.program_class_id', 'pc.id')
             ->join('users as u', 'u.id', 'bpt.user_id')
             ->select(
                 'bpt.bulk_orderid',
@@ -965,10 +965,11 @@ class BursaryController extends Controller
                 'u.fname',
                 'u.mname',
                 'cls.class_name',
-                'cd.arm_name'
+                // 'cd.arm_name'
             )
-            ->where('bpt.payment_type', 'CARD');
-
+            ->where('bpt.payment_type', 'CARD')
+            ->groupBy('bpt.orderid', 'bpt.bursary_schedule_id');
+            
         if ($request->has('filters')) {
             if (!is_null($from_date) && !is_null($to_date)) {
                 $onlineTransactionAnalytics->whereBetween('bpt.trans_date', [$from_date, $to_date]);
