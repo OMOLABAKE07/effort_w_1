@@ -949,7 +949,7 @@ class BursaryController extends Controller
             ->join('bursary_payment_names as bpn', 'bs.bursary_payment_name_id', '=', 'bpn.id')
             ->join('classes as cls', 'cls.id', 'bs.class_id')
             ->join('program_class as pc', 'pc.class_id', 'cls.id')
-            ->join('class_descriptions as cd', 'cd.program_class_id', 'pc.id')
+            // ->join('class_descriptions as cd', 'cd.program_class_id', 'pc.id')
             ->join('users as u', 'u.id', 'bpt.user_id')
             ->select(
                 'bpt.bulk_orderid',
@@ -965,9 +965,10 @@ class BursaryController extends Controller
                 'u.fname',
                 'u.mname',
                 'cls.class_name',
-                'cd.arm_name'
+                // 'cd.arm_name'
             )
-            ->where('bpt.payment_type', 'CARD');
+            ->where('bpt.payment_type', 'CARD')
+            ->groupBy('bpt.orderid', 'bpt.bursary_schedule_id');
 
         if ($request->has('filters')) {
             if (!is_null($from_date) && !is_null($to_date)) {
