@@ -286,7 +286,7 @@ class BursaryController extends Controller
     // ----------------------------------------------------------
     // Funtion to generate Class Ledger Excel.              //
     //-----------------------------------------------------------
-     public function generateExcel(Request $request)
+    public function generateExcel(Request $request)
     {
         $subschool_id = Cookie::get('current_sub_school');
         $burActiveSesTerm = getActiveBursarySesTerm($subschool_id)->value;
@@ -944,7 +944,7 @@ class BursaryController extends Controller
         $user_id = $request->input('filters.userId');
         $status = $request->input('filters.status');
 
-         $onlineTransactionAnalytics = DB::table('bursary_payment_transactions as bpt')
+        $onlineTransactionAnalytics = DB::table('bursary_payment_transactions as bpt')
             ->join('bursary_schedules as bs', 'bpt.bursary_schedule_id', '=', 'bs.id')
             ->join('bursary_payment_names as bpn', 'bs.bursary_payment_name_id', '=', 'bpn.id')
             ->join('classes as cls', 'cls.id', 'bs.class_id')
@@ -969,7 +969,7 @@ class BursaryController extends Controller
             )
             ->where('bpt.payment_type', 'CARD')
             ->groupBy('bpt.orderid', 'bpt.bursary_schedule_id');
-            
+
         if ($request->has('filters')) {
             if (!is_null($from_date) && !is_null($to_date)) {
                 $onlineTransactionAnalytics->whereBetween('bpt.trans_date', [$from_date, $to_date]);
