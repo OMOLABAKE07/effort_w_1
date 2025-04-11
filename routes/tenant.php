@@ -458,7 +458,7 @@ Route::middleware([
                     Route::post('/program/delete/{id}', 'App\ProgramController@deleteProgram')->name('academics.subschool.program.delete')->middleware(['can:setup.academics.programme.delete']);
                     Route::get('/program/classes/{id}', 'App\ProgramController@getClassesWithProg')->name('academics.subschool.program.classes');
                     Route::post('/program/class/update/{id}', 'App\ProgramController@updateClasses')->name('academics.subschool.program.class.update')->middleware(['can:setup.academics.programme.manage']);
-                    Route::post('/program/class/remove/{id}', 'App\ProgramController@removeClasses')->name('academics.subschool.program.classNaNpxove')->middleware(['can:setup.academics.programme.manage']);
+                    Route::post('/program/class/remove/{id}', 'App\ProgramController@removeClasses')->name('academics.subschool.program.classremove')->middleware(['can:setup.academics.programme.manage']);
 
                     Route::get('/classes/program/without/{id}', 'App\ProgramController@getClassesWithoutProg')->name('academics.subschool.classes.without.program');
                     Route::post('/create/setup', 'App\SubSchoolController@setupCreate')->name('academics.sub-school.create.setup')->middleware(['can:setup.academics.school']); /////for setup
@@ -847,7 +847,7 @@ Route::middleware([
                 Route::post('/comment/edit', 'App\Result\ResultCommentController@editComment')->name('result.edit.comment.bank');
 
                 // New Comment
-                Route::get('/index_comment', 'App\Result\NewBankCommentController@Index')->name('comment_bank.index');
+                Route::get('/index_comment', 'App\Result\NewBankCommentController@Index')->name('result.comment_bank.index');
                 Route::get('/bank_comment', 'App\Result\NewBankCommentController@CommentBank')->name('bank_comment');
                 Route::post('/save_bank_comment', 'App\Result\NewBankCommentController@saveCommentBank')->name('save_bank_comment');
 
@@ -1431,7 +1431,7 @@ Route::middleware([
 
             Route::post('/users/staff/update', 'App\StaffController@update_staff')->name('users.staff.update')->middleware(['can:setup.user_management.staff.edit']);
             Route::post('/users/staff/make_parent', 'App\StaffController@make_staff_parent')->name('users.staff.make_parent');
-            Route::post('/users/staff/remove_parent', 'App\StaffController@remove_staff_as_parent')->name('users.staffNaNpxove_parent');
+            Route::post('/users/staff/remove_parent', 'App\StaffController@remove_staff_as_parent')->name('users.staffremove_parent');
 
             Route::post('/users/parent/create_parent', 'App\GuardianController@create_parent')->name('users.create_parent')->middleware(['can:setup.user_management.parents.create']);
             Route::match(['get', 'post'], '/users/parent', 'App\GuardianController@get_parents')->name('users.parent');

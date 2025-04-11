@@ -9,19 +9,19 @@
         <div class="container-fluid card bodyColor">
           <div class="container">
             <div class="row">
-              <div class="col-md-2 col-sm-3 mt-3">
-                <img :src="student.school_image" alt="image" width="75%" style="border-radius: 10px" />
+              <div class="col-md-12 col-sm-12 mt-3 text-center">
+                <img :src="student.school_image" alt="image" width="20%" style="border-radius: 10px" />
               </div>
-              <div class="col-md-10 col-sm-9 media">
+              <div class="col-md-12 col-sm-12">
                 <div>
                   <b>
-                    <p class="potter text-center">
+                    <h1 class="potter text-center" style="font-size:36px;">
                       {{ student.sub_sch_name }}
-                    </p>
+                    </h1>
                     <p class="plot text-center">
                       {{ student.sub_sch_address }}
                     </p>
-                    <p class="plot">
+                    <p class="plot text-center">
                       <i class="lnr-envelope text-dark opacity-8 small-icon"></i>
                       <span class="mr-4"> {{ student.sub_sch_email }}</span>
                       <i class="lnr-phone text-dark opacity-8 small-icon"></i>
@@ -100,10 +100,10 @@
               </th>
               <th scope="col" style="width: 16%">
                 {{
-          outstanding_balance !== 0
-            ? " ₦" + Number(outstanding_balance).toLocaleString()
-            : "-"
-        }}
+                  outstanding_balance !== 0
+                    ? " ₦" + Number(outstanding_balance).toLocaleString()
+                    : "-"
+                }}
               </th>
             </tr>
           </thead>
@@ -125,10 +125,10 @@
 
             <template v-for="(compulsory, i) in compulsory_invoice">
               <tr v-if="i == 0 ||
-          compulsory.schedule_info.paymentname.pay_option !==
-          compulsory_invoice[i - 1].schedule_info.paymentname
-            .pay_option
-          " :key="compulsory.id">
+                compulsory.schedule_info.paymentname.pay_option !==
+                compulsory_invoice[i - 1].schedule_info.paymentname
+                  .pay_option
+              " :key="compulsory.id">
                 <th scope="row" class="sideWord" :rowspan="compulsory_invoice.length">
                   COMPULSORY
                 </th>
@@ -154,13 +154,13 @@
               <td><b>₦(TOTAL)</b></td>
               <td>
                 <b>{{
-          Number(compulsory_total.schedule_amount).toLocaleString()
-        }}</b>
+                  Number(compulsory_total.schedule_amount).toLocaleString()
+                }}</b>
               </td>
               <td>
                 <b>{{
-            Number(compulsory_total.paid_amount).toLocaleString()
-          }}</b>
+                  Number(compulsory_total.paid_amount).toLocaleString()
+                }}</b>
               </td>
               <td>
                 <b>{{ Number(compulsory_total.balance).toLocaleString() }}</b>
@@ -169,9 +169,9 @@
             <!--  -->
             <template v-for="(optional, i) in optional_invoice">
               <tr v-if="i == 0 ||
-          optional.schedule_info.paymentname.pay_option !==
-          optional_invoice[i - 1].schedule_info.paymentname.pay_option
-          " :key="optional.id">
+                optional.schedule_info.paymentname.pay_option !==
+                optional_invoice[i - 1].schedule_info.paymentname.pay_option
+              " :key="optional.id">
                 <th scope="row" class="sideWord" :rowspan="optional_invoice.length">
                   OPTIONAL
                 </th>
@@ -198,8 +198,8 @@
               <td>
                 <b>
                   {{
-          Number(optional_total.schedule_amount).toLocaleString()
-        }}</b>
+                    Number(optional_total.schedule_amount).toLocaleString()
+                  }}</b>
               </td>
               <td>
                 <b>{{ Number(optional_total.paid_amount).toLocaleString() }}</b>
