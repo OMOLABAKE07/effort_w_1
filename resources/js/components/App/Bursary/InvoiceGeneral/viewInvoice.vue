@@ -155,12 +155,12 @@
               <td>
                 <b>{{
                   Number(compulsory_total.schedule_amount).toLocaleString()
-                }}</b>
+                  }}</b>
               </td>
               <td>
                 <b>{{
                   Number(compulsory_total.paid_amount).toLocaleString()
-                }}</b>
+                  }}</b>
               </td>
               <td>
                 <b>{{ Number(compulsory_total.balance).toLocaleString() }}</b>
