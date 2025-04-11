@@ -847,7 +847,7 @@ Route::middleware([
                 Route::post('/comment/edit', 'App\Result\ResultCommentController@editComment')->name('result.edit.comment.bank');
 
                 // New Comment
-                Route::get('/index_comment', 'App\Result\NewBankCommentController@Index')->name('comment_bank.index');
+                Route::get('/index_comment', 'App\Result\NewBankCommentController@Index')->name('result.comment_bank.index');
                 Route::get('/bank_comment', 'App\Result\NewBankCommentController@CommentBank')->name('bank_comment');
                 Route::post('/save_bank_comment', 'App\Result\NewBankCommentController@saveCommentBank')->name('save_bank_comment');
 
