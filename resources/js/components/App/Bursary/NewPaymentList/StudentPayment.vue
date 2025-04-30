@@ -93,12 +93,13 @@
                                         <th width="15%">Amount Paid (NGN)</th>
                                         <th width="15%">Balance</th>
                                         <th width="14%">Cumulative</th>
+                                        <th width="5%">Action</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <template v-for="(student, index) in  class_ledger">
+                                    <template v-for="(student, index) in class_ledger">
                                         <tr v-if="index == 0 ||
-                student.session_term_id !== class_ledger[index - 1].session_term_id"
+                                            student.session_term_id !== class_ledger[index - 1].session_term_id"
                                             class="text-left font-weight-bolder" :key="index">
                                             <td>{{ student.session_name + '/' + student.term_name }}</td>
                                             <td>{{ student.payment_item }}</td>
@@ -106,6 +107,13 @@
                                             <td>{{ Number(student.amount_paid).toLocaleString() }}</td>
                                             <td>{{ Number(student.balance_amount).toLocaleString() }}</td>
                                             <td>{{ getCumulative(index) }}</td>
+                                            <td class="text-center">
+                                                <button v-if="Number(student.amount_paid) === 0"
+                                                    class="btn btn-sm btn-danger"
+                                                    @click="deleteInvoice(student.invoice_id)">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                            </td>
                                             <!-- <td>{{ }}</td> -->
                                         </tr>
                                         <tr v-else class="text-left font-weight-bolder" :key="`data-${index}`">
@@ -116,6 +124,13 @@
                                             <td>{{ Number(student.balance_amount).toLocaleString() }}</td>
                                             <td>{{ getCumulative(index) }}</td>
                                             <!-- <td>{{ }}</td> -->
+                                            <td class="text-center">
+                                                <button v-if="Number(student.amount_paid) === 0"
+                                                    class="btn btn-sm btn-danger"
+                                                    @click="deleteInvoice(student.invoice_id)">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                            </td>
                                         </tr>
                                     </template>
                                     <!-- Total Row -->
@@ -230,6 +245,47 @@ export default {
                     this.loading = false;
                 });
         },
+
+        deleteInvoice(invoiceId) {
+            this.$swal({
+                icon: "warning",
+                title: "Delete Student Invoice",
+                text: "Are you sure you want to Perform this operation ?",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonText: "Yes Continue!",
+                cancelButtonText: "No, Exit!",
+                cancelButtonColor: "#d92550",
+                showCloseButton: true,
+                showLoaderOnConfirm: true,
+            }).then((result) => {
+                if (result.value) {
+                    this.loading = true;
+                    let url = "/bursary/delete-invoice";
+                    axios
+                        .post(url, {
+                            invoice_id: invoiceId
+                        })
+                        .then((res) => {
+                            toastr.success("Invoice Deleted Successfully");
+                            this.fetchClassLedger();
+                        })
+
+
+                        .catch((err) => {
+
+                        })
+                        .finally(() => {
+                            this.loading = false;
+                        });
+                } else {
+                    this.$swal("Cancelled", "Operation Cancelled", "info");
+                    this.loading = false;
+                }
+            });
+        },
+
+
         printDemo() {
             const btn = document.querySelectorAll('.hide-on-print');
             btn.forEach((btn) => {
