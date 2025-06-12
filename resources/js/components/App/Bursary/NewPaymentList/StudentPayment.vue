@@ -66,7 +66,7 @@
 
                             <div class="col-sm-6 pt-3 ">
                                 <h4>{{ (current && current.users && current.users.fname + ' ' + current.users.lname)
-                                    }}'s &nbsp;&nbsp;
+                                }}'s &nbsp;&nbsp;
                                     Payment
                                     Ledger</h4>
                             </div>
