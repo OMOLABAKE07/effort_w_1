@@ -87,10 +87,10 @@ class BursaryInvoiceController extends Controller
         $subschid = Cookie::get('current_sub_school');
 
         $fetchPaymentName = BursaryPaymentName::whereHas('payschedules', function ($query) use ($subschid, $request) {
-            $query->where([['sub_school_id', $subschid], ['session_term_id', $request->input('selectedSessterm')], ['class_id', $request->input('selectedClass')]]);
+            $query->where([['sub_school_id', $subschid], ['session_term_id', $request->input('selectedSessterm')], ['class_id', $request->input('selectedClass')], ['status', 'active']]);
         })
             ->with(['payschedules' => function ($query) use ($subschid, $request) {
-                $query->where([['sub_school_id', $subschid], ['session_term_id', $request->input('selectedSessterm')], ['class_id', $request->input('selectedClass')]]);
+                $query->where([['sub_school_id', $subschid], ['session_term_id', $request->input('selectedSessterm')], ['class_id', $request->input('selectedClass')], ['status', 'active']]);
             }])->where('applicable_to_prospective', 'NO')->where('status', 'active')
             ->orderBy('name', 'ASC')
             ->get();
