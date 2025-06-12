@@ -503,6 +503,7 @@ class BursaryController extends Controller
             ->join('sessions as sess', 'sess.id', 'sest.session_id')
             ->join('terms', 'terms.id', 'sest.term_id')
             ->select(
+                'bur.id as invoice_id',
                 'bpn.name as payment_item',
                 'bur.schedule_amount as sched_amount',
                 'bur.paid_amount as amount_paid',
