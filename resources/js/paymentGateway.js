@@ -13,7 +13,7 @@ function skoolpay(data) {
 		transaction_id: data[0]['bulk_orderid'], // Replace with your unique request ID
 		public_key: data[0]["pub_key"], //MzA2MTlhMTlmNjNmNTQ5NGVhMjkyY2Vk Replace with your OlevelVerify public key
 		merchant_code: data[0]["merchant_id"], //SP13760254 Replace with your SkoolPay app code (optional)
-        fee_bearer: data[0]['nfee_bearer'],
+        fee_bearer: data[0]['fee_bearer'],
 		customer: {
 			unique_id: data[0]['admin_email'],
 			first_name: data[0]['fname'],
