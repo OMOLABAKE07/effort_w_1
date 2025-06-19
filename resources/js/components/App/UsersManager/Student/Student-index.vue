@@ -27,11 +27,11 @@
                 <i class="pe-7s-plus icon-gradient bg-primary mr-2"></i>
                 <span>Add Multiple Students</span>
               </button>
-              <button v-if="userHasPermission('setup.users_management.students.create') &&
+              <!-- <button v-if="userHasPermission('setup.users_management.students.create') &&
     $page.tenant.state == 27" type="button" tabindex="0" class="dropdown-item" @click="importStudents">
                 <i class="pe-7s-plus icon-gradient bg-primary mr-2"></i>
                 <span>Import Students from OGSERA</span>
-              </button>
+              </button> -->
             </div>
           </b-dropdown>
         </div>
@@ -90,8 +90,8 @@
                 <td>{{ student.email == null ? '-' : student.email }}</td>
                 <td>
                   <div :class="`badge ${student.status == 'student' ? 'badge-success' :
-    student.status == 'graduated' ? 'badge-info' :
-      'badge-secondary'}`">{{ student.status }}</div>
+                    student.status == 'graduated' ? 'badge-info' :
+                      'badge-secondary'}`">{{ student.status }}</div>
                 </td>
                 <td>
                   <div class="img float-left mr-3" v-if="student.parent_pic != null">
@@ -138,7 +138,7 @@
                         </button>
                       </div>
                       <div v-if="(userHasPermission('setup.users_management.students.edit')) &&
-    (student.parent_lname == null)">
+                        (student.parent_lname == null)">
                         <button type="button" tabindex="0" class="dropdown-item"
                           @click="setCurrentStudent(student); $bvModal.show('attach-parent')">
                           <i class="pe-7s-note icon-gradient bg-primary mr-2"></i>
@@ -146,7 +146,7 @@
                         </button>
                       </div>
                       <div v-if="(userHasPermission('setup.users_management.students.edit')) &&
-    (student.parent_lname != null)">
+                        (student.parent_lname != null)">
                         <button type="button" tabindex="0" class="dropdown-item"
                           @click="removeParent(student.id, student.parent_id)">
                           <i class="pe-7s-note icon-gradient bg-primary mr-2"></i>
