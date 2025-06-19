@@ -168,8 +168,11 @@ class QuizController extends Controller
         $question_count = QuizQuestion::where('quiz_id', $id)->count();
         $total_mark = QuizQuestion::where('quiz_id', $id)->sum('mark');
         return Inertia::render('App/Quiz/Report/Index', [
-            'quizData' => $quiz, 'examinedData' => $examined, 'progId' => $prog_id,
-            'questionCount' => $question_count, 'divId' => $div_id,
+            'quizData' => $quiz,
+            'examinedData' => $examined,
+            'progId' => $prog_id,
+            'questionCount' => $question_count,
+            'divId' => $div_id,
             'totalMark' => round($total_mark)
         ]);
     }
@@ -729,7 +732,8 @@ class QuizController extends Controller
         $term = Term::where('id', $sessionterm->term_id)->first()->term_name;
 
         $course_reg_id = CourseRegistration::where([
-            'subject_id' => $subject_id, 'session_term_id' => $sess_term_id,
+            'subject_id' => $subject_id,
+            'session_term_id' => $sess_term_id,
             'user_id' => $user_id
         ])->pluck('id')->first();
 
