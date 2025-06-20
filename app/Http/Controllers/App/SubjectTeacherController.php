@@ -27,7 +27,7 @@ class SubjectTeacherController extends Controller
     }
 
 
-    
+
 
     public function subj_tch(Request $request)
     {
@@ -80,11 +80,11 @@ class SubjectTeacherController extends Controller
         //     ->select('class_descriptions.id', 'class_name', 'arm_name', 'prog_name', 'classes.id as class_id')
         //     ->where('programmes.id', DB::raw($id))->get();
 
-            $classes =    DB::table('class_descriptions as cd')
-                        ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
-                        ->join('classes as c', 'c.id', '=', 'pc.class_id')
-                        ->where('pc.program_id', DB::raw($id))
-                        ->select('cd.id','c.class_name','cd.arm_name','c.id as class_id')->distinct()->get();
+        $classes =    DB::table('class_descriptions as cd')
+            ->join('program_class as pc', 'pc.id', '=', 'cd.program_class_id')
+            ->join('classes as c', 'c.id', '=', 'pc.class_id')
+            ->where('pc.program_id', DB::raw($id))
+            ->select('cd.id', 'c.class_name', 'cd.arm_name', 'c.id as class_id')->distinct()->get();
         return $classes;
     }
 
@@ -130,10 +130,11 @@ class SubjectTeacherController extends Controller
                             'session-term' => $ses_term_name
                         ])
                         ->log('Assigned a Teacher to ' . $subject_name . ' for ' . $ses_term_name . ' at ' . $subschoolname);
+
+                    // only fires when a valid $subject_teacher is created(defined and saved).
+                    event(new SubjectTeacherCreated($subject_teacher));
                 }
             }
-
-            event(new SubjectTeacherCreated($subject_teacher));
         }
         return $subject_teacher;
     }
@@ -154,8 +155,13 @@ class SubjectTeacherController extends Controller
 
         $user = User::where('id', $user_id)->first();
 
-        $allocation = StaffSubject::where(['user_id' => $user_id, 'subject_id' => $subject_id, 'programme_id' => $prog_id,
-                                            'class_description_id' => $class_desc_id, 'session_term_id' => $sess_term_id ])->first();
+        $allocation = StaffSubject::where([
+            'user_id' => $user_id,
+            'subject_id' => $subject_id,
+            'programme_id' => $prog_id,
+            'class_description_id' => $class_desc_id,
+            'session_term_id' => $sess_term_id
+        ])->first();
 
         DB::transaction(function () use ($user, $allocation, $subject_name, $class_name, $ses_term_name, $subschoolname) {
             LessonNote::where('staff_subject_id', $allocation->id)->delete();
