@@ -40,6 +40,7 @@
               <th width="1%">#</th>
               <th>Transaction ID</th>
               <th>Paid By</th>
+              <th>Payment Type</th>
               <th>Payment Description</th>
               <th>Amount &#8358;</th>
               <th>Transaction Date</th>
@@ -55,6 +56,7 @@
                 </p>
                 <p class="mb-0">{{ data.class_name }} {{ data.arm_name }}</p>
               </td>
+              <td>{{ data.payment_type }}</td>
               <td>{{ data.description }}</td>
               <td>{{ Number(data.amount_paid).toLocaleString() }}</td>
               <td>{{ data.trans_date }}</td>

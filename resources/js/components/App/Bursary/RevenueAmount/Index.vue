@@ -251,7 +251,7 @@ export default {
         return {
             loading: false,
             heading: "Revenue",
-            subheading: "Manage Online Revenue",
+            subheading: "Manage Revenue",
             icon: "vsm-icon pe-7s-cash icon-gradient bg-primary",
             slickOptions2: {
                 slidesToShow: 1,
