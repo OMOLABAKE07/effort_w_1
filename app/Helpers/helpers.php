@@ -364,7 +364,7 @@ function getSchedule($subschool_id, $class_id, $owingST, $pay_cat, $pay_option, 
         $query->where('pay_option', $pay_option)->where('status', 'active')->whereNotNull(['account_number', 'rev_code', 'bank_name']);
     })->with(['paymentname', 'payinstalment'])->get()->toArray();
 
-    // dd($schedules);
+
     foreach ($schedules as $key => $Sche) {
         $scheTransAmount = checkPaid($user_id, $Sche['id']);
 
