@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\GuardianWard;
 use App\Tenant\Bursary\BursaryPaymentCategory;
 use App\Tenant\Curriculum;
 use App\Tenant\Guardian;
@@ -14,6 +15,7 @@ use App\Tenant\SubSchool;
 use App\Tenant\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use PhpOffice\PhpSpreadsheet\Cell\DataType;
@@ -650,6 +652,10 @@ class DownloadCsvSampleController extends Controller
     //  function to read uploaded spreadsheet, decode it and store data into database
     public function upload_staff(Request $request)
     {
+        $subschid = Cookie::get('current_sub_school');                                         //  get current subschool ID
+        $subschoolname = SubSchool::where('id', $subschid)->first()->sub_sch_name;            //  get subschool title
+        $subschoolTitle = SubSchool::where('id', $subschid)->first()->sub_sch_title;         //  get subschool title
+
         $inputFileType = 'Xls';                                 //  specify the filetype of the file to be read
         $reader = IOFactory::createReader($inputFileType);      //  read file type to make sure it corresponds to uploaded file type
         $reader->setReadDataOnly(true);                         //  read cell data only and ignore any cell formatting
@@ -661,90 +667,172 @@ class DownloadCsvSampleController extends Controller
         //  get active sheed from the uploaded and read spreadsheet
         $sheet = $spreadsheet->getActiveSheet();
 
-        $highestRow = $sheet->getHighestRow();      //get the highest row earlier defined during upload (i.e. 100);
+        // $highestRow = $sheet->getHighestRow();      //get the highest row earlier defined during upload (i.e. 100);
 
-        $fileSchoolTitle = $sheet->getCell('I1')->getValue();     // read and get the hidden school title from the excel file
-        $fileType = $sheet->getCell('I2')->getValue();            //  read the hidden file type (i.e staff)
-        $school = School::select('*')->get();
-        $school_title = $school[0]->sch_title;                    //  get school title
-        $school_name = $school[0]->sch_name;                    //  get school name
+        $startRow = 8;
+        $lastRowWithData = $startRow;
 
-        if ($fileSchoolTitle != '' && $fileSchoolTitle == $school_title && $fileType == 'staff') {
+        for ($row = $startRow; $row <= $sheet->getHighestRow(); $row++) {
+            $studentId = trim($sheet->getCell('B' . $row)->getValue());
+
+            if (!empty($studentId)) {
+                $lastRowWithData = $row; // update last row with actual data
+            }
+        }
+
+        for ($row = $startRow; $row <= $lastRowWithData; $row++)
+            // dd($lastRowWithData);
+
+            $fileSubschoolTitle = $sheet->getCell('H1')->getValue();     // read and get the hidden subschool title from the excel file
+        $fileType = $sheet->getCell('H2')->getValue();              //  read the hidden file type (i.e student)
+
+        if ($fileSubschoolTitle != '' && $fileSubschoolTitle == $subschoolTitle && $fileType == 'student') {
             $response = [];       //   Array to hold duplicate student name
             //  loop through cells to get corresponding data and store in variables to be used for storing into database, starting from Row 8 cell 2
-            for ($row = 5; $row <= $highestRow; $row++) {
+            for ($row = $startRow; $row <= $lastRowWithData; $row++) {
 
-                $staff_id = (string)$sheet->getCellByColumnAndRow(2, $row)->getValue();
+                $student_id = (string)$sheet->getCellByColumnAndRow(2, $row)->getValue();
                 $fname = (string)$sheet->getCellByColumnAndRow(3, $row)->getValue();
                 $lname = (string)$sheet->getCellByColumnAndRow(4, $row)->getValue();
                 $mname = (string)$sheet->getCellByColumnAndRow(5, $row)->getValue();
-                $phone = (string)$sheet->getCellByColumnAndRow(6, $row)->getValue();
-                $sex = (string)$sheet->getCellByColumnAndRow(7, $row)->getValue();
-                $staff_type = (string)$sheet->getCellByColumnAndRow(8, $row)->getValue();
+                $sex = (string)$sheet->getCellByColumnAndRow(6, $row)->getValue();
+                $dob = $sheet->getCellByColumnAndRow(9, $row)->getFormattedValue();
+                $parentfname = (string)$sheet->getCellByColumnAndRow(10, $row)->getValue();
+                $parentlname = (string)$sheet->getCellByColumnAndRow(11, $row)->getValue();
+                $parentphone = (string)$sheet->getCellByColumnAndRow(12, $row)->getValue();
+                $parentemail = (string)$sheet->getCellByColumnAndRow(13, $row)->getValue();
 
-                $full_details = '(' . $staff_id . ')' . ' - ' . $lname . ' ' . $fname . ' ' . $mname . ' with phone Number: ' . $phone;
+                $date = date_create(str_replace('/', '-', $dob));
+                $dob = '2021-02-20';
+                // $dob  = date_format($date, "Y-m-d");
 
-                //  check if staff details exists in the DB already
-                if ($phone != '') {
-                    $existing_staff = User::where(['user_id' => $staff_id])->orWhere('phone', $phone)->get();
+                $full_details = 'Student ID: ' . $student_id . ' already exists for ' . $lname . ' ' . $fname . ' ' . $mname;
 
-                    //  if Yes, return error, push error to $response array
-                    if (intVal(count($existing_staff) > 0)) {
-                        // $subschool_id = Cookie::get('current_sub_school');
+                //  check if student exists in the DB already
+                $existing_student = User::where('user_id', $student_id)->count();
 
-                        // $roles = Role::where('sub_school_id', $subschool_id)
-                        //             ->whereIn('name', ['user', 'staff'])->get();
+                //  if Yes, return error, push error to $response array
+                if ($existing_student > 0) {
+                    array_push($response, ['duplicate' => $full_details]);
+                    //Storage::delete('public/multiple_upload/files/'.$filename);
+                } else {
+                    //  check to ensure empty rows returns a message that it's empty and also not store empty rows in DB
+                    if ($student_id != '' && $fname != '' && $lname != '' && $sex != '' && $dob != '') {
+                        // store newly created student record into Users table in database
 
-                        // $existing_staff->syncRoles($roles);
-                        array_push($response, ['duplicate' => $full_details]);
-                        //Storage::delete('public/multiple_upload/files/'.$filename);
-                    } else {
-                        //  check to ensure empty rows returns a message that it's empty and also not store empty rows in DB
-                        if ($staff_id != '' && $fname != '' && $lname != '' && $phone != '' && $sex != '') {
-                            // store newly created student record into Users table in database
-                            $created_user = User::create([
-                                'user_id' => $staff_id,
-                                'fname' => $fname,
-                                'lname' => $lname,
-                                'mname' => $mname,
-                                'phone' => $phone,
-                                'sex' => $sex,
-                                'image' => 'https://ik.imagekit.io/edx82gwzy/istockphoto-1332100919-612x612.jpg?updatedAt=1710424155848',
-                                'password' => bcrypt('12345'),
-                                'lga_id' => 565,
+                        DB::beginTransaction();
+                        $created_user = User::create([
+                            'user_id' => $student_id,
+                            'fname' => $fname,
+                            'lname' => $lname,
+                            'mname' => $mname,
+                            'sex' => $sex,
+                            'dob' => $dob,
+                            'image' => 'https://ik.imagekit.io/edx82gwzy/istockphoto-1332100919-612x612.jpg?updatedAt=1710424155848',
+                            'password' => bcrypt('12345'),
+                            'lga_id' => 565,
+                        ]);
+
+                        //  if record successfully enters users table, store User Id in Students table and student registration table with additional info
+                        if ($created_user) {
+                            Student::create([
+                                'user_id' => $created_user->id,
                             ]);
 
-                            //  if record successfully enters users table, store User Id in Staff table and student registration table with additional info
-                            if ($created_user) {
-                                $staff_upload = Staff::create([
-                                    'user_id' => $created_user->id,
-                                    'staff_type' => $staff_type
+
+                            $programme_id = $sheet->getCellByColumnAndRow(7, 3)->getValue();             // get programme id from hidden column F
+                            $sess_term_id = $sheet->getCellByColumnAndRow(7, 4)->getValue();;            // get session term id from hidden column F
+                            $class_description_id  = $sheet->getCellByColumnAndRow(7, 5)->getValue();;   // get class description id from hidden column F
+                            $study_mod_id = $sheet->getCellByColumnAndRow(7, 6)->getValue();             // get study mode id from hidden column F
+
+                            // get current sub-school Id
+                            $subschid = Cookie::get('current_sub_school');
+
+                            // get active curriculum
+                            $active_curr = Curriculum::select('id')->where(['status' => 'active', 'sub_school_id' => $subschid])->get();
+
+                            // get curriculum Id
+                            $curriculum_id = $active_curr[0]->id;
+
+                            // get pay category for returning students
+                            $paycategory = BursaryPaymentCategory::where('code', 'returning')->first();
+                            // store created user additional details into student registration table
+                            $student_reg = StudentRegistration::create([
+                                'user_id' => $created_user->id,
+                                'study_mod_id' => $study_mod_id,
+                                'session_term_id' => $sess_term_id,
+                                'curriculum_id' => $curriculum_id,
+                                'programme_id' => $programme_id,
+                                'class_description_id' => $class_description_id,
+                                'bursary_payment_category_id' => $paycategory->id,
+                            ]);
+                            array_push($response, ['student' => $created_user]);  //  push uploaded student detail to $response array
+                        }
+
+                        if ($created_user) {
+                            // Check if the guardian already exists by email
+                            $existing_guardian_user = User::where('email', $parentemail)->first();
+
+                            if (!$existing_guardian_user) {
+                                // Create a new guardian user if not already existing
+                                $create_parent = User::create([
+                                    // 'user_id' => NULL,
+                                    'fname' => $parentfname,
+                                    'lname' => $parentlname,
+                                    'phone' => $parentphone,
+                                    'email' => $parentemail,
+                                    'image' => 'https://ik.imagekit.io/edx82gwzy/istockphoto-1332100919-612x612.jpg?updatedAt=1710424155848',
+                                    'password' => bcrypt('12345'),
+                                    'lga_id' => 565,
                                 ]);
 
-                                array_push($response, ['staff' => $created_user]);  //  push uploaded student detail to $response array
+                                // Assign 'parent' role to the user
+                                // $roles = Role::where('name', 'parent')->first();
+                                // $create_parent->assignRole($roles);
+
+                                // Create a guardian linked to the user
+                                $parent_upload = Guardian::create([
+                                    'user_id' => $create_parent->id,
+                                ]);
+
+                                $guardian_user_id = $create_parent->id;
+                            } else {
+                                // Use the existing guardian's user_id
+                                $guardian_user_id = $existing_guardian_user->id;
+
+                                // Ensure the guardian exists in the 'guardians' table
+                                Guardian::firstOrCreate([
+                                    'user_id' => $guardian_user_id,
+                                ]);
                             }
-                        } else {
-                            //  push empty data error message to $response array
-                            array_push($response, ['emptyData' => 'Check uploaded excel file to make sure one of the staff details is not left empty!']);
+
+                            GuardianWard::updateOrCreate([
+                                'guardian_user_id' => $guardian_user_id,
+                                'ward_user_id' => $created_user->id,
+                            ]);
                         }
+                        DB::commit();
+                    } else {
+                        //  push empty data error message to $response array
+                        array_push($response, ['emptyData' => 'Check uploaded excel file to make sure one of the student details is not left empty!']);
                     }
                 }
             }
             return response()->json($response, 280);
         } else {
             $file_error = [];
-            if ($fileSchoolTitle != $school_title) {
-                array_push($file_error, ['error' => 'This file does not belong to ' . $school_name . '. Try downloading the correct file for this school']);
+            if ($fileSubschoolTitle != $subschoolTitle) {
+                array_push($file_error, ['error' => 'This file does not belong to ' . $subschoolname . '. Try downloading the correct file for this school']);
             }
-            if ($fileType != 'staff') {
-                array_push($file_error, ['error' => 'The file you are trying to upload is not a Staff list file. Download the appropriate file to upload Staff']);
+            if ($fileType != 'student') {
+                array_push($file_error, ['error' => 'The file you are trying to upload is not a Student List file. Download the appropriate file to upload students']);
             }
             return response()->json($file_error, 250);
         }
     }
 
     //  function to export spreadsheet for download
-        public function export_parents(Request $request)
+    public function export_parents(Request $request)
     {
         //  declare a new spreadsheet class
         $spreadsheet = new Spreadsheet();
@@ -868,7 +956,7 @@ class DownloadCsvSampleController extends Controller
 
 
     //  function to read uploaded spreadsheet, decode it and store data into database
-     public function upload_parents(Request $request)
+    public function upload_parents(Request $request)
     {
         $inputFileType = 'Xls';                                 //  specify the filetype of the file to be read
         $reader = IOFactory::createReader($inputFileType);      //  read file type to make sure it corresponds to uploaded file type
