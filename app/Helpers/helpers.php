@@ -205,8 +205,8 @@ function getActiveSubscription($sub_school_id)
     ])
         ->with(['plans', 'sessions', 'terms'])
         ->first();
-        
-        // dd($active_subscription->my_plans->plan_id);
+
+    // dd($active_subscription->my_plans->plan_id);
 
     $new_amount = 0;
     $trans_amount = 0;
@@ -364,13 +364,13 @@ function getSchedule($subschool_id, $class_id, $owingST, $pay_cat, $pay_option, 
         $query->where('pay_option', $pay_option)->where('status', 'active')->whereNotNull(['account_number', 'rev_code', 'bank_name']);
     })->with(['paymentname', 'payinstalment'])->get()->toArray();
 
-    // dd($schedules);
+
     foreach ($schedules as $key => $Sche) {
         $scheTransAmount = checkPaid($user_id, $Sche['id']);
 
         $Sche['payable'] = $Sche['amount'] - $scheTransAmount;
 
-        $Sche['bulk_fee_bearer'] = $fee_bearer;
+        $Sche['fee_bearer'] = $fee_bearer;
 
         if ($scheTransAmount < $Sche['amount']) {
             $Sche['paid'] = $scheTransAmount;

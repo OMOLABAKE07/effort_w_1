@@ -1,26 +1,16 @@
 <template>
   <div>
-    <VueElementLoading
-      :active="loading"
-      spinner="line-scale"
-      color="var(--primary)"
-    />
+    <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
     <div class="card-hover-shadow-2x mb-3 card">
       <div class="card-header-tab card-header">
-        <div
-          v-if="filter.classDescId != ''"
-          class="card-header-title font-size-lg text-capitalize font-weight-normal"
-          style="width: 100% !important;"
-        >
+        <div v-if="filter.classDescId != ''" class="card-header-title font-size-lg text-capitalize font-weight-normal"
+          style="width: 100% !important;">
           <i class="header-icon lnr-list icon-gradient bg-amy-crisp"></i>
-          All Registered Students for {{classDescName}}
+          All Registered Students for {{ classDescName }}
         </div>
 
-        <div
-          v-else
-          class="card-header-title font-size-lg text-capitalize font-weight-normal"
-          style="width: 100% !important;"
-        >
+        <div v-else class="card-header-title font-size-lg text-capitalize font-weight-normal"
+          style="width: 100% !important;">
           <i class="header-icon lnr-list icon-gradient bg-amy-crisp"></i>
           All Registered Students
           <!-- <div class="position-absolute" style="right:10px;">
@@ -29,14 +19,11 @@
           </div> -->
         </div>
 
-        <div
-            class="btn-actions-pane-right text-capitalize"
-            v-if="regStudents.data.length && filter.classDescId"
-        >
-            <a class="btn btn-alternate btn-md" target="_blank"
-                :href="`/result/admin/dossier/view_all_class_dossier/${filter.classDescId}/${filter.sessTermId}`">
-                <i class="fa fa-print mr-2"></i> View / Print Class Dossier
-            </a>
+        <div class="btn-actions-pane-right text-capitalize" v-if="regStudents.data.length && filter.classDescId">
+          <a class="btn btn-alternate btn-md" target="_blank"
+            :href="`/result/admin/dossier/view_all_class_dossier/${filter.classDescId}/${filter.sessTermId}`">
+            <i class="fa fa-print mr-2"></i> View / Print Class Dossier
+          </a>
         </div>
       </div>
 
@@ -47,16 +34,9 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Session-Term</span>
               </div>
-              <select
-                class="form-control custom-select"
-                v-model="filter.sessTermId"
-              >
+              <select class="form-control custom-select" v-model="filter.sessTermId">
                 <option value="">-- Select Term --</option>
-                <option
-                  v-for="ses_term in sesTermAll"
-                  :key="ses_term.id"
-                  :value="ses_term.id"
-                >
+                <option v-for="ses_term in sesTermAll" :key="ses_term.id" :value="ses_term.id">
                   {{
                     ses_term.session.sesname + " - " + ses_term.term.term_name
                   }}
@@ -66,34 +46,28 @@
           </div>
           <div class="col-md-3 mb-3">
             <div class="input-group">
-                <div class="input-group-prepend">
-                    <span class="input-group-text">Programme</span>
-                </div>
-                <select class="form-control custom-select" v-model="filter.progId" @change="getClasses(); searchRegistered()">
-                    <option value="">-- Select Programme -- </option>
-                    <option v-for="program in programmes" :key="program.id" :value="program.id">
-                        {{program.prog_name}}
-                    </option>
-                </select>
+              <div class="input-group-prepend">
+                <span class="input-group-text">Programme</span>
               </div>
+              <select class="form-control custom-select" v-model="filter.progId"
+                @change="getClasses(); searchRegistered()">
+                <option value="">-- Select Programme -- </option>
+                <option v-for="program in programmes" :key="program.id" :value="program.id">
+                  {{ program.prog_name }}
+                </option>
+              </select>
+            </div>
           </div>
           <div class="col-md-3 mb-3">
             <div class="input-group">
               <div class="input-group-prepend">
                 <span class="input-group-text">Class</span>
               </div>
-              <select
-                class="form-control custom-select"
-                v-model="filter.classDescId"
-                @change="searchRegistered(); setClassName(filter.classDescId); getStudentCount()"
-                ref="sess"
-              >
+              <select class="form-control custom-select" v-model="filter.classDescId"
+                @change="searchRegistered(); setClassName(filter.classDescId); getStudentCount()" ref="sess">
                 <option value="">-- Select Class --</option>
-                <option
-                  v-for="class_desc in class_descriptions"
-                  :key="class_desc.class_description_id"
-                  :value="class_desc.class_description_id"
-                >
+                <option v-for="class_desc in class_descriptions" :key="class_desc.class_description_id"
+                  :value="class_desc.class_description_id">
                   {{ class_desc.className }}
                 </option>
               </select>
@@ -104,19 +78,13 @@
               <div class="input-group-prepend">
                 <span class="input-group-text">Search</span>
               </div>
-              <input
-                type="text"
-                @keyup.enter="searchRegistered"
-                v-model="filter.search"
-                class="form-control" placeholder="Name or User ID"
-              />
+              <input type="text" @keyup.enter="searchRegistered" v-model="filter.search" class="form-control"
+                placeholder="Name or User ID" />
             </div>
           </div>
         </div>
         <div>
-          <table
-            class="table table-sm table-striped table-bordered table-hover table-responsive-sm"
-          >
+          <table class="table table-sm table-striped table-bordered table-hover table-responsive-sm">
             <thead>
               <tr>
                 <th width="3%">#</th>
@@ -129,10 +97,7 @@
               </tr>
             </thead>
             <tbody>
-              <tr
-                v-for="(reg_std, index) in regStudents.data"
-                :key="reg_std.reg_id"
-              >
+              <tr v-for="(reg_std, index) in regStudents.data" :key="reg_std.reg_id">
                 <td>
                   {{ index + 1 }}
                 </td>
@@ -141,12 +106,8 @@
                 </td>
                 <td>
                   <div class="img float-left mr-3">
-                    <a href="" target="_blank"
-                      ><img
-                        class="img-fluid rounded-circle"
-                        :src="reg_std.image"
-                        alt="Student Image"
-                    /></a>
+                    <a href="" target="_blank"><img class="img-fluid rounded-circle" :src="reg_std.image"
+                        alt="Student Image" /></a>
                   </div>
                   <div class="float-left details">
                     <p>{{ reg_std.fullname }}</p>
@@ -165,27 +126,25 @@
                   {{ reg_std.sex }}
                 </td>
                 <td>
-                  <div
-                    class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                  >
-                    <b-dropdown
-                      toggle-class="btn-icon btn-icon-only"
-                      variant="link"
-                      right
-                    >
+                  <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
+                    <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
                       <span slot="button-content">
                         <font-awesome-icon icon="th" />
                       </span>
                       <div>
-                        <button
-                          type="button"
-                          tabindex="0"
-                          class="dropdown-item"
-                        >
+                        <button type="button" tabindex="0" class="dropdown-item">
                           <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                           <inertia-link style="width: 100% !important"
-                            :href="'/result/client/reportsheet/' + reg_std.uuid + '/' + filter.sessTermId" class="profile"
-                          >View Result</inertia-link>
+                            :href="'/result/client/cabreakdown/' + reg_std.uuid + '/' + filter.sessTermId"
+                            class="profile">View
+                            C.A Report</inertia-link>
+                        </button>
+
+                        <button type="button" tabindex="0" class="dropdown-item">
+                          <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                          <inertia-link style="width: 100% !important"
+                            :href="'/result/client/reportsheet/' + reg_std.uuid + '/' + filter.sessTermId"
+                            class="profile">View Result</inertia-link>
                         </button>
                       </div>
                     </b-dropdown>
@@ -200,10 +159,7 @@
         </div>
       </div>
       <div v-if="regStudents.data != ''" class="text-right card-footer">
-        <pagination
-          :links="regStudents.links"
-          v-on:fetchDataFrom="getNextPage($event)"
-        ></pagination>
+        <pagination :links="regStudents.links" v-on:fetchDataFrom="getNextPage($event)"></pagination>
       </div>
     </div>
     <!-- </div> -->
@@ -306,7 +262,7 @@ export default {
           });
         })
         .catch((err) => {
-        //   swal("Error", this.getMessage("failedMessage"), "error");
+          //   swal("Error", this.getMessage("failedMessage"), "error");
         })
         .finally(() => {
           this.loading = false;
@@ -324,7 +280,7 @@ export default {
           this.sesTermAll = res.data.data;
         })
         .catch((err) => {
-        //   swal("Error", this.getMessage("failedMessage"), "error");
+          //   swal("Error", this.getMessage("failedMessage"), "error");
         })
         .finally(() => {
           this.loading = false;
@@ -347,40 +303,40 @@ export default {
           });
         })
         .catch((err) => {
-        //   swal("Error", this.getMessage("failedMessage"), "error");
+          //   swal("Error", this.getMessage("failedMessage"), "error");
         })
         .finally(() => {
           this.loading = false;
         });
     },
-    getStudentCount(){
+    getStudentCount() {
       axios
-          .post("/count/student", this.filter)
-          .then((res) => {
-              this.studentCount = res.data.class_population;
-              this.published = res.data.published;
-          })
-          .catch((err) => {
-            //   swal("Error", this.getMessage('failedMessage'), "error");
-          })
-          .finally(() => {
-              this.loading = false;
-          });
+        .post("/count/student", this.filter)
+        .then((res) => {
+          this.studentCount = res.data.class_population;
+          this.published = res.data.published;
+        })
+        .catch((err) => {
+          //   swal("Error", this.getMessage('failedMessage'), "error");
+        })
+        .finally(() => {
+          this.loading = false;
+        });
 
     },
-    getAllProgrammes(){
+    getAllProgrammes() {
       this.loading = true;
       axios
-          .get("/registration/programme")
-          .then((res) => {
-              this.programmes = res.data;
-          })
-          .catch((err) => {
-            //   swal("Error", this.getMessage('failedMessage'), "error");
-          })
-          .finally(() => {
-              this.loading = false;
-          });
+        .get("/registration/programme")
+        .then((res) => {
+          this.programmes = res.data;
+        })
+        .catch((err) => {
+          //   swal("Error", this.getMessage('failedMessage'), "error");
+        })
+        .finally(() => {
+          this.loading = false;
+        });
     },
     setClassName(id) {
       this.class_descriptions.forEach((class_desc) => {
@@ -413,34 +369,34 @@ export default {
     closeMe(param) {
       this.$bvModal.hide(param);
     },
-    publishResult(){
+    publishResult() {
       this.loading = true;
       axios
-      .post("/publish", this.filter)
-      .then((res) => {
-        this.getStudentCount();
-        toastr["success"](this.getMessage("SuccessMessage"),"Success");
-      })
-      .catch((err) => {
-        swal("Error", "Operation failed", "error");
-      })
-      .finally(() => {
-        this.loading = false;
-      });
+        .post("/publish", this.filter)
+        .then((res) => {
+          this.getStudentCount();
+          toastr["success"](this.getMessage("SuccessMessage"), "Success");
+        })
+        .catch((err) => {
+          swal("Error", "Operation failed", "error");
+        })
+        .finally(() => {
+          this.loading = false;
+        });
     },
-    republishResult(){
+    republishResult() {
       this.loading = true;
       axios
-      .post("/republish", this.filter)
-      .then((res) => {
-        this.getStudentCount();
-      })
-      .catch((err) => {
-        swal("Error", "Operation failed", "error");
-      })
-      .finally(() => {
-        this.loading = false;
-      });
+        .post("/republish", this.filter)
+        .then((res) => {
+          this.getStudentCount();
+        })
+        .catch((err) => {
+          swal("Error", "Operation failed", "error");
+        })
+        .finally(() => {
+          this.loading = false;
+        });
     },
   },
   beforeCreate() {
@@ -462,7 +418,7 @@ export default {
 
   },
   watch: {
-    'filter.sessTermId':function(){
+    'filter.sessTermId': function () {
       this.showRegStudents(this.filter);
     }
   }
@@ -472,18 +428,21 @@ export default {
 .profile {
   color: #16181b !important;
 }
+
 .profile:hover {
   text-decoration: none !important;
 }
+
 .img {
   width: 40px;
   height: 40px;
 }
+
 .details p {
   margin-bottom: 0.3rem !important;
 }
 
-.b-dropdown .dropdown-menu{
+.b-dropdown .dropdown-menu {
   min-width: 18rem !important;
 }
 </style>

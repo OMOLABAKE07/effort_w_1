@@ -80,7 +80,7 @@ class PayInfo extends Controller
                         $scheTransAmount = checkPaid($user_id, $Sche['id']);
 
                         $Sche['payable'] = $Sche['amount'] - $scheTransAmount;
-                        $Sche['bulk_fee_bearer'] = $fee_bearer;
+                        $Sche['fee_bearer'] = $fee_bearer;
 
                         if ($scheTransAmount < $Sche['amount']) {
                             $Sche['paid'] = $scheTransAmount;
