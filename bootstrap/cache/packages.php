@@ -1,24 +1,24 @@
 <?php return array (
   'carlos-meneses/laravel-mpdf' => 
   array (
-    'providers' => 
-    array (
-      0 => 'Mccarlosen\\LaravelMpdf\\LaravelMpdfServiceProvider',
-    ),
     'aliases' => 
     array (
       'PDF' => 'Mccarlosen\\LaravelMpdf\\Facades\\LaravelMpdf',
     ),
+    'providers' => 
+    array (
+      0 => 'Mccarlosen\\LaravelMpdf\\LaravelMpdfServiceProvider',
+    ),
   ),
   'facade/ignition' => 
   array (
-    'providers' => 
-    array (
-      0 => 'Facade\\Ignition\\IgnitionServiceProvider',
-    ),
     'aliases' => 
     array (
       'Flare' => 'Facade\\Ignition\\Facades\\Flare',
+    ),
+    'providers' => 
+    array (
+      0 => 'Facade\\Ignition\\IgnitionServiceProvider',
     ),
   ),
   'felixkiss/uniquewith-validator' => 
@@ -51,24 +51,24 @@
   ),
   'inspector-apm/inspector-laravel' => 
   array (
-    'providers' => 
-    array (
-      0 => 'Inspector\\Laravel\\InspectorServiceProvider',
-    ),
     'aliases' => 
     array (
       'Inspector' => 'Inspector\\Laravel\\Facades\\Inspector',
     ),
+    'providers' => 
+    array (
+      0 => 'Inspector\\Laravel\\InspectorServiceProvider',
+    ),
   ),
   'intervention/image' => 
   array (
-    'providers' => 
-    array (
-      0 => 'Intervention\\Image\\ImageServiceProvider',
-    ),
     'aliases' => 
     array (
       'Image' => 'Intervention\\Image\\Facades\\Image',
+    ),
+    'providers' => 
+    array (
+      0 => 'Intervention\\Image\\ImageServiceProvider',
     ),
   ),
   'laravel/tinker' => 
@@ -101,13 +101,13 @@
   ),
   'pragmarx/google2fa-laravel' => 
   array (
-    'providers' => 
-    array (
-      0 => 'PragmaRX\\Google2FALaravel\\ServiceProvider',
-    ),
     'aliases' => 
     array (
       'Google2FA' => 'PragmaRX\\Google2FALaravel\\Facade',
+    ),
+    'providers' => 
+    array (
+      0 => 'PragmaRX\\Google2FALaravel\\ServiceProvider',
     ),
   ),
   'spatie/laravel-activitylog' => 
@@ -126,25 +126,25 @@
   ),
   'stancl/tenancy' => 
   array (
-    'providers' => 
-    array (
-      0 => 'Stancl\\Tenancy\\TenancyServiceProvider',
-    ),
     'aliases' => 
     array (
       'Tenancy' => 'Stancl\\Tenancy\\Facades\\Tenancy',
       'GlobalCache' => 'Stancl\\Tenancy\\Facades\\GlobalCache',
     ),
+    'providers' => 
+    array (
+      0 => 'Stancl\\Tenancy\\TenancyServiceProvider',
+    ),
   ),
   'stevebauman/purify' => 
   array (
-    'providers' => 
-    array (
-      0 => 'Stevebauman\\Purify\\PurifyServiceProvider',
-    ),
     'aliases' => 
     array (
       'Purify' => 'Stevebauman\\Purify\\Facades\\Purify',
+    ),
+    'providers' => 
+    array (
+      0 => 'Stevebauman\\Purify\\PurifyServiceProvider',
     ),
   ),
   'tightenco/ziggy' => 
@@ -156,13 +156,13 @@
   ),
   'uxweb/sweet-alert' => 
   array (
-    'providers' => 
-    array (
-      0 => 'UxWeb\\SweetAlert\\SweetAlertServiceProvider',
-    ),
     'aliases' => 
     array (
       'Alert' => 'UxWeb\\SweetAlert\\SweetAlert',
+    ),
+    'providers' => 
+    array (
+      0 => 'UxWeb\\SweetAlert\\SweetAlertServiceProvider',
     ),
   ),
 );
