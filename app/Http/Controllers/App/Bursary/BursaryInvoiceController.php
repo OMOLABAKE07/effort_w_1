@@ -330,6 +330,7 @@ class BursaryInvoiceController extends Controller
                 'bpt.description',
                 'bpt.amount_paid',
                 'bpt.trans_date',
+                'bpt.payment_type',
                 'bpn.name',
                 'bpt.id',
                 'bpt.orderid',
@@ -367,8 +368,6 @@ class BursaryInvoiceController extends Controller
 
     public function generate_reveneue_csv(Request $request)
     {
-        // dd($request->payment_id);
-
         $from_date = $request->input('filters.from');
         $to_date = $request->input('filters.to');
         $search = $request->input('filters.search');
@@ -392,6 +391,7 @@ class BursaryInvoiceController extends Controller
                 'bpt.description',
                 'bpt.amount_paid',
                 'bpt.trans_date',
+                'bpt.payment_type',
                 'bpn.name',
                 'bpt.id',
                 'bpt.orderid',
@@ -452,13 +452,13 @@ class BursaryInvoiceController extends Controller
 
         // Merge cells and set styles
         $sheet->mergeCells('A1:G1');
-        $sheet->getStyle('A1:G1')->getFont()->getColor()->setARGB(Color::COLOR_WHITE);
+        // $sheet->getStyle('A1:G1')->getFont()->getColor()->setARGB(Color::COLOR_WHITE);
         $sheet->getStyle('A1:G1')->getFill()->setFillType(Fill::FILL_SOLID);
-        $sheet->getStyle('A1:G1')->getFill()->getStartColor()->setARGB('FF0000');
+        // $sheet->getStyle('A1:G1')->getFill()->getStartColor()->setARGB('FF0000');
         $sheet->getStyle('A1:G4')->getAlignment()->setWrapText(true);
         $sheet->getRowDimension('1')->setRowHeight(20);
 
-        $sheet->setCellValue('A1', 'Revenue Transaction For ' . $subschool_details);
+        $sheet->setCellValue('A1', 'Revenue Transaction For '. '-'. ' ' . $subschool_details);
         $sheet->mergeCells('A2:G2');
         // $sheet->setCellValue('A2', 'Payment Name');
         $sheet->mergeCells('A3:G3');
@@ -466,6 +466,33 @@ class BursaryInvoiceController extends Controller
         // $sheet->mergeCells('A4:G4');
         // $sheet->setCellValue('A4', 'Class:- ' . $classes->class_name);
         $sheet->getColumnDimension('A')->setWidth(4);
+
+        // Style title
+        $styleArray = [
+            'font' => [
+                'bold' => true,
+                'size' => 18,
+            ],
+            'alignment' => [
+                'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+                'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
+            ],
+        ];
+        $sheet->getStyle('A1:G1')->applyFromArray($styleArray);
+        $sheet->getRowDimension('1')->setRowHeight(40);
+
+        $styleNameArray = [
+            'font' => [
+                'bold' => true,
+                'size' => 16,
+            ],
+            'alignment' => [
+                'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+                'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
+            ],
+        ];
+        $sheet->getStyle('A3:G3')->applyFromArray($styleNameArray);
+        $sheet->getRowDimension('1')->setRowHeight(20);
 
 
         // Loop through data and add it to the sheet
@@ -479,6 +506,7 @@ class BursaryInvoiceController extends Controller
             $sheet->setCellValue('D' . $row, $data->description); // Payment Description
             $sheet->setCellValue('E' . $row, $data->amount_paid); // Amount Paid
             $sheet->setCellValue('F' . $row, $data->trans_date); // Transaction Date
+            $sheet->setCellValue('G' . $row, $data->payment_type); // Transaction Date
 
             $counter++;
 
@@ -498,6 +526,20 @@ class BursaryInvoiceController extends Controller
         $sheet->getColumnDimension('E')->setWidth(15);
         $sheet->setCellValue('F6', 'Transaction Date');
         $sheet->getColumnDimension('F')->setWidth(30);
+        $sheet->setCellValue('G6', 'Payment Type');
+        $sheet->getColumnDimension('G')->setWidth(15);
+
+        $styleArrayHeader = [
+            'font' => [
+                'bold' => true,
+                'size' => 14,
+            ],
+            'alignment' => [
+                'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+            ],
+        ];
+
+        $sheet->getStyle('A6:G6')->applyFromArray($styleArrayHeader);
 
 
         // return $revenue_amount;
