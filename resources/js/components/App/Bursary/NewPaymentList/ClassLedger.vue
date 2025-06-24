@@ -151,7 +151,7 @@
                     <div class="d-flex mt-5">
                       <h6>Total</h6>
 
-                   
+
                     </div>
                     <div class="mt-3">
                       <span class="widget-numbers2 text-warning">{{
@@ -169,7 +169,7 @@
                 </div>
 
               </div>
-             
+
             </div>
           </div>
         </div>
@@ -420,7 +420,7 @@
       </div>
 
       <b-modal id="view-total-expected" size="xl" title="Compulsary" hide-footer>
-        <CompulsaryAnalyticsModal :my_modal="$bvModal" />
+        <CompulsaryAnalyticsModal :my_modal="$bvModal" :filter="filter"/>
       </b-modal>
       <b-modal id="view-optional" size="xl" title="Optional" hide-footer>
         <OptionalAnalyticsModal :my_modal="$bvModal" />
