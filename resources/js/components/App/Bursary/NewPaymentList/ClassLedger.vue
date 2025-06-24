@@ -21,10 +21,9 @@
       <div class="card-hover-shadow-2x mb-3 card">
         <div class="card-header-tab card-header">
           <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
-            <i class="header-icon pe-7s-cash icon-gradient bg-primary mr-2"></i>
-            View Class Ledger &nbsp;
-            <b-badge href="#" variant="primary" id="sche" pill><i class="fa fa-question"
-                aria-hidden="true"></i></b-badge>
+            <i class="header-icon pe-7s-cash icon-gradient bg-plum-plate mr-2"></i>
+            View Class Ledger for 2023/2024 &nbsp;
+            <b-badge href="#" variant="info" id="sche" pill><i class="fa fa-question" aria-hidden="true"></i></b-badge>
             <b-popover target="sche" :placement="'right'" title="Class Ledger" triggers="hover focus"
               :content="'Here allows you to view amount paid by each student for each payment name.'">
             </b-popover>
@@ -36,7 +35,7 @@
             <div class="col-md-4 col-sm-12">
               <div class="title text-center d-flex align-items-left justify-content-center">
                 <i class="lnr-laptop-phone oneOpt1 text-info big-icon"></i>
-                <h3 class="text-dark title-txt">Compulsory Fees</h3>
+                <h4 class="text-dark title-txt">Compulsory Fees</h4>
               </div>
               <div class="layout">
                 <div class="top">
@@ -44,8 +43,10 @@
                     <div class="widget-chart-content text-white">
                       <div class="widget-chart-flex justify-content-center">
                         <div class="widget-title">
-                          <h6>Total Expected</h6>
-                          <div class="">
+                          <div class="d-flex gap-2">
+                            <h6>Total</h6>
+                          </div>
+                          <div class="mt-3">
                             <span class="widget-numbers text-warning">{{
                               compulsoryTotal | toCurrency
                             }}</span>
@@ -64,6 +65,13 @@
                       }}</span>
                     </div>
                   </div>
+                  <div class="center ledger mt-3">
+                      <button type="button" class="btn btn-sm btn-outline-light text-success"
+                              @click="$bvModal.show('view-total-expected')"
+                              style="border-color: green; padding: 2px 6px;">
+                              <i class="fa fa-signal"></i>
+                            </button>
+                  </div>
                   <div class="right">
                     <div class="widget-title text-center text-white">
                       <span><b>Balance:</b></span> <br />
@@ -75,11 +83,12 @@
                 </div>
               </div>
             </div>
+
             <!-- Display Optional Fees -->
             <div class="col-md-4 col-sm-12">
               <div class="title text-center d-flex align-items-center justify-content-center">
                 <i class="lnr-graduation-hat oneOpt text-danger big-icon"></i>
-                <h3 class="text-dark title-txt">Optional Fees</h3>
+                <h4 class="text-dark title-txt">Optional Fees</h4>
               </div>
               <div class="layout">
                 <div class="top">
@@ -87,10 +96,16 @@
                     <div class="widget-chart-content text-white">
                       <div class="widget-chart-flex justify-content-center">
                         <div class="widget-title text-bold">
-                          <h6>Total Expected</h6>
-                          <span class="widget-numbers text-warning">{{
-                            optionalTotal | toCurrency
-                          }}</span>
+                          <div class="d-flex gap-2">
+                            <h6>Total</h6>
+
+                          </div>
+                          <div class="mt-3">
+
+                            <span class="widget-numbers text-warning">{{
+                              optionalTotal | toCurrency
+                            }}</span>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -105,8 +120,15 @@
                       }}</span>
                     </div>
                   </div>
+                          <div class="center ledger mt-3">
+                              <button type="button" class="btn btn-sm btn-outline-light text-success"
+                              @click="$bvModal.show('view-optional')"
+                              style="border-color: green; padding: 2px 6px;">
+                              <i class="fa fa-signal"></i>
+                            </button>
+                          </div>
                   <div class="right">
-                    <div class="widget-title text-center text-white">
+                    <div class="widget-title text-center text-white ">
                       <span><b>Balance:</b></span> <br />
                       <span class="widget-numbers" style="color: #6dfcb2">{{
                         optionalTotalBalance | toCurrency
@@ -116,24 +138,38 @@
                 </div>
               </div>
             </div>
+
             <!-- Display Outstanding Fees -->
             <div class="col-md-4 col-sm-12">
               <div class="title text-center d-flex align-items-center justify-content-center">
                 <i class="lnr-apartment one text-warning big-icon"></i>
-                <h3 class="text-dark title-txt2">Outstanding Fees</h3>
+                <h4 class="text-dark title-txt2">Outstanding Fees</h4>
               </div>
               <div class="widget-chart2 bg-vicious-stance custom-widget">
                 <div class="widget-chart-content justify-content-center text-white widget-chart-flex">
                   <div class="widget-title">
-                    <h6>Total Expected</h6>
-                    <div class="">
+                    <div class="d-flex mt-5">
+                      <h6>Total</h6>
+
+                   
+                    </div>
+                    <div class="mt-3">
                       <span class="widget-numbers2 text-warning">{{
                         outstandingBalance | toCurrency
                       }}</span>
                     </div>
+                     <div class="center ledger mt-3">
+                   <button type="button" class="btn btn-sm btn-outline-light text-success"
+                        @click="$bvModal.show('view-outstanding')"
+                        style="border-color: green; padding: 2px 6px; ">
+                        <i class="fa fa-signal"></i>
+                      </button>
+              </div>
                   </div>
                 </div>
+
               </div>
+             
             </div>
           </div>
         </div>
@@ -198,8 +234,10 @@
                     <ul class="list-group" style="max-height: 200px; overflow-y: auto">
                       <li v-for="student in searchPaymentList &&
                         searchPaymentList.students &&
-                        searchPaymentList.students.data" :key="student.user_id" class="list-group-item" id="hover"
-                        cursor="pointer" @click="newClassPaymentFetch(student.users.student.user_id)">
+                        searchPaymentList.students.data" :key="student.user_id"
+                        class="list-group-item" id="hover" cursor="pointer" @click="
+                          newClassPaymentFetch(student.users.student.user_id)
+                          ">
                         {{ student.users.lname }} {{ student.users.fname }}
                         {{ student.users.mname }}
                       </li>
@@ -216,7 +254,8 @@
           </div>
           <div class="card-body">
             <vue-easy-print tableShow ref="easyPrint">
-              <div v-if="paymentList &&
+              <div v-if="
+                paymentList &&
                 paymentList.students &&
                 paymentList.students.data &&
                 paymentList.students.data.length > 0
@@ -238,12 +277,13 @@
                 </div>
               </div>
               <div class="btn-actions-pane-left text-capitalize print-hide my-4">
-                <b>View Ledger for current term</b>
+                <b>Show Cumulative Ledgers</b>
                 <toggle-button :color="'var(--info)'" :labels="{ checked: 'YES', unchecked: 'NO' }"
                   @change="toggleSession($event)" />
               </div>
 
-              <div class="school_name text-center print-only mb-5" v-if="paymentList &&
+              <div class="school_name text-center print-only mb-5" v-if="
+                paymentList &&
                 paymentList.students &&
                 paymentList.students.data &&
                 paymentList.students.data.length > 0
@@ -256,7 +296,8 @@
                     {{ paymentList.class_name + " " + paymentList.arm_name }}</b>
                 </h4>
               </div>
-              <table v-if="paymentList &&
+              <table v-if="
+                paymentList &&
                 paymentList.students &&
                 paymentList.students.data &&
                 paymentList.students.data.length > 0
@@ -339,10 +380,17 @@
                             <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                             <b>Update Invoice</b>
                           </a>
-                          <a :href="`/bursary/wallet`" target="_blank" type="button" tabindex="0" class="dropdown-item">
+
+                          <a :href="`/bursary/wallet?payment_email=${student.users.payment_email}`" target="_blank"
+                            type="button" tabindex="0" class="dropdown-item">
                             <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                             <b>Wallet</b>
                           </a>
+                          <!-- <a target="_blank" @click="studentWallet(student.users.payment_email)" type="button"
+                            tabindex="0" class="dropdown-item">
+                            <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                            <b>Wallet</b>
+                          </a> -->
 
                           <a :href="`/bursary/generate_invoice/onlineTransaction2/${student.user_id}`" target="_blank"
                             type="button" tabindex="0" class="dropdown-item">
@@ -371,10 +419,20 @@
         </div>
       </div>
 
+      <b-modal id="view-total-expected" size="xl" title="Compulsary" hide-footer>
+        <CompulsaryAnalyticsModal :my_modal="$bvModal" />
+      </b-modal>
+      <b-modal id="view-optional" size="xl" title="Optional" hide-footer>
+        <OptionalAnalyticsModal :my_modal="$bvModal" />
+      </b-modal>
+      <b-modal id="view-outstanding" size="xl" title="Outstanding" hide-footer>
+        <OutstandingAnalyticsModal :my_modal="$bvModal" />
+      </b-modal>
+
       <!-- change pay schedule modal  -->
       <b-modal id="setCurrent" size="xl" hide-footer title="Payment Transactions Ledger">
         <!-- v-if="userHasPermission('bursary.payhistory.schedule')" -->
-        <StudentPay :my_modal="this.$bvModal" :current="current" />
+        <StudentPay :my_modal="this.$bvModal" :current="current" :filter="filter" />
       </b-modal>
     </div>
   </transition>
@@ -394,7 +452,7 @@ import Trend from "vuetrend";
 import { library } from "@fortawesome/fontawesome-svg-core";
 import Pagination from "@/AgentLayouts/Components/Pagination.vue";
 import StudentPay from "./StudentPayment.vue";
-import InvoiceGeneral from "../InvoiceGeneral/Index.vue";
+import InvoiceGeneral from "../InvoiceGeneral/Index.vue"
 
 import {
   faTrashAlt,
@@ -405,7 +463,9 @@ import {
   faTh,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
-import Student from "../../UsersManager/Student.vue";
+import CompulsaryAnalyticsModal from "./CompulsaryAnalyticsModal.vue";
+import OptionalAnalyticsModal from "./OptionalAnalyticsModal.vue";
+import OutstandingAnalyticsModal from "./OutstandingAnalyticsModal.vue";
 
 library.add(faTrashAlt, faCheck, faAngleDown, faAngleUp, faTh, faCalendarAlt);
 export default {
@@ -424,6 +484,9 @@ export default {
     StudentPay,
     ToggleButton,
     InvoiceGeneral,
+    OptionalAnalyticsModal,
+    CompulsaryAnalyticsModal,
+    OutstandingAnalyticsModal
   },
   layout: (h, page) => h(Main, [page]),
   data() {
@@ -435,7 +498,8 @@ export default {
         progId: "",
         paymentType: "",
         status: "COMPULSORY",
-        activesessionTermID: "",
+        activesessionTermID: "active", // Default to current session
+        paymentStatus: "",
       },
       form: {},
       pagination: {},
@@ -451,7 +515,7 @@ export default {
       Loading: false,
       heading: "Class Ledger",
       subheading: "Manage Class Ledger",
-      icon: "header-icon pe-7s-piggy icon-gradient bg-primary",
+      icon: "header-icon pe-7s-piggy icon-gradient bg-tempting-azure",
       slickOptions2: {
         slidesToShow: 1,
         dots: true,
@@ -477,6 +541,7 @@ export default {
       schoolName: "Tai Solanrin University of Education Secondary School",
       selectedClass: "Selected Class",
       searchPaymentList: "",
+      classPaymentListStatus: "",
     };
   },
   filters: {
@@ -501,16 +566,44 @@ export default {
     },
   },
   methods: {
+    fixBursaryInvoiceBalanceNull() {
+      axios
+        .get("/fixBursaryInvoice")
+        .then((res) => {
+          //   console.log("Fixed");
+        })
+        .catch((err) => {
+          //   console.log("Not Fixed");
+        });
+    },
     toggleSession(value) {
       if (value.value == true) {
         // Fetch data by session term
-        this.filter.activesessionTermID = "active"; // Set your session term ID
+        this.filter.activesessionTermID = ""; // Reset session term ID for cumulative data
+        this.filter.sessionTermID = "";
         this.newClassPayment();
+        this.fetchAnalytics(); // Update analytics for cumulative data
         this.showOutstanding = value;
       } else {
+        // Fetch current session data
+        this.filter.activesessionTermID = "active"; // Filter by active session
+        // Restore active session ID
+        axios
+          .get(this.$route("sessionterm.active"))
+          .then((res) => {
+            this.filter.sessionTermID = res.data.data.id;
+            this.st_active = res.data.data.id;
+            this.newClassPayment();
+            this.fetchAnalytics();
+          })
+          .catch((err) => {
+            console.error("Error fetching active session-term:", err);
+          });
+        this.showOutstanding = value.value;
         // Fetch data normally
-        this.filter.activesessionTermID = ""; // Reset session term ID
-        this.newClassPayment();
+        //this.filter.activesessionTermID = "active"; // Set to active session term
+        // this.newClassPayment();
+        // this.fetchAnalytics(); // Update analytics for current session
       }
     },
     setCurrent(trans, student_id) {
@@ -557,7 +650,7 @@ export default {
         .post("/registration/classes", this.filter)
         .then((res) => {
           this.class_descriptions = res.data;
-          console.log(this.class_descriptions);
+          //   console.log(this.class_descriptions);
           this.class_descriptions.forEach((class_description) => {
             Object.assign(class_description, {
               className:
@@ -599,7 +692,6 @@ export default {
         });
     },
     newClassPayment(filters = null, url = false) {
-
       let uri = url ? url : "/bursary/newClassPayment";
       this.loading = true;
       axios
@@ -609,6 +701,7 @@ export default {
         })
         .catch((err) => {
           // Handle error
+          console.error("Error fetching payment list:", err);
         })
         .finally(() => {
           this.loading = false;
@@ -616,7 +709,6 @@ export default {
     },
 
     newClassPaymentFetch(user_id, filters = null, url = false) {
-
       let uri = url ? url : "/bursary/newClassPayment";
       this.loading = true;
       axios
@@ -626,10 +718,44 @@ export default {
         })
         .catch((err) => {
           // Handle error
+          console.error("Error fetching payment list for user:", err);
         })
         .finally(() => {
           this.loading = false;
         });
+    },
+
+    async studentWallet(student_wallet) {
+      try {
+        // Send the payment email without waiting for the response
+        this.send_payment_email(student_wallet);
+
+        // Add a delay of 2 seconds before opening the new tab
+        await new Promise((resolve) => setTimeout(resolve, 2000));
+
+        const url = `wallet/`;
+        window.open(url, "_blank");
+      } catch (error) {
+        console.error("Error in studentWallet:", error);
+      }
+    },
+
+    async send_payment_email(student_wallet) {
+      try {
+        // Perform the GET request
+        const response = await axios.get(
+          `/bursary/wallet?payment_email=${student_wallet}`
+        );
+
+        // Handle successful response if needed
+        return response;
+      } catch (err) {
+        // Handle error
+        console.error("Error in send_payment_email:", err);
+        throw err;
+      } finally {
+        this.loading = false;
+      }
     },
 
     searchClassPayment(filters = null, url = false) {
@@ -705,8 +831,16 @@ export default {
 
       // Show the hidden button after printing
       setTimeout(() => {
+        //     btn.forEach((btn) => {
+        //       btn.style.display = "block";
+        //     });
+        //   }, 1000);
         btn.forEach((btn) => {
-          btn.style.display = "block";
+          if (btn.classList.contains("btn-actions-pane-left")) {
+            btn.style.display = "flex"; // Restore flex for toggle button container
+          } else {
+            btn.style.display = "block"; // Restore block for other elements
+          }
         });
       }, 1000);
     },
@@ -747,6 +881,7 @@ export default {
       .then((res) => {
         this.st_active = res.data.data.id;
         this.filter.sessionTermID = res.data.data.id;
+        this.filter.activesessionTermID = "active";
         //this.session_term = res.data.session + ' - ' + res.data.term;
       })
       .catch((err) => {
@@ -769,26 +904,42 @@ export default {
   //         })
   //   },
   mounted() {
+    this.fixBursaryInvoiceBalanceNull();
+
     this.getProgramme();
+
     // this.fetchAnalytics();
   },
   watch: {
     "filter.progId": function () {
       this.getClasses();
+      this.fetchAnalytics();
     },
-    "filter.progId": function () {
-      this.fetchAnalytics(this.filter.progId);
-    },
-
     "filter.sessionTermID": function () {
-      this.fetchAnalytics(this.filter.sessionTermID);
+      this.fetchAnalytics();
     },
     "filter.classDescId": function () {
-      this.fetchAnalytics(this.filter.classDescId);
+      this.fetchAnalytics();
     },
     "filter.paymentStatus": function () {
-      this.newClassPayment();
+      this.newClassPayment(); // Already correct
     },
+    // "filter.progId": function () {
+    //     this.getClasses();
+    // },
+    // "filter.progId": function () {
+    //     this.fetchAnalytics(this.filter.progId);
+    // },
+
+    // "filter.sessionTermID": function () {
+    //     this.fetchAnalytics(this.filter.sessionTermID);
+    // },
+    // "filter.classDescId": function () {
+    //     this.fetchAnalytics(this.filter.classDescId);
+    // },
+    // "filter.paymentStatus": function () {
+    //     this.newClassPayment();
+    // },
   },
 };
 </script>
@@ -927,7 +1078,7 @@ export default {
 }
 
 .custom-widget {
-  height: 130px;
+  height: 140px;
   /* Set your desired height */
 }
 
@@ -938,6 +1089,11 @@ export default {
   align-items: center;
   padding-top: 20px;
 }
+.ledger .btn:hover {
+    background-color: #465e52;
+    color: black;
+}
+
 
 .custom-widget .widget-title {
   text-align: center;
@@ -959,6 +1115,27 @@ export default {
   .print-only {
     display: block !important;
   }
+
+  .print-hide {
+    display: none !important;
+    /* Ensure no space is reserved */
+    visibility: hidden !important;
+    /* Additional safeguard */
+    height: 0 !important;
+    /* Collapse height */
+    width: 0 !important;
+    /* Collapse width */
+    margin: 0 !important;
+    /* Remove margins */
+    padding: 0 !important;
+    /* Remove padding */
+  }
+
+  table th:last-child,
+  table td:last-child {
+    display: none !important;
+    /* Hide the Action column header and cells */
+  }
 }
 
 .print-only {
@@ -971,7 +1148,7 @@ export default {
   margin: 0;
 
   /* Use flexbox to align items */
-  display: flex;
+  display: flex !important;
   justify-content: flex-end;
   /* Align items to the right */
 }
