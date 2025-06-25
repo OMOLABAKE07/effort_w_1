@@ -1,23 +1,15 @@
 <template>
     <transition name="fade" mode="out-in">
         <div>
-            <page-title
-                :heading="heading"
-                :subheading="subheading"
-                :icon="icon"
-            >
+            <page-title :heading="heading" :subheading="subheading" :icon="icon">
             </page-title>
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb">
                     <li class="breadcrumb-item">
-                        <inertia-link :href="$route('home')"
-                            >Dashboard</inertia-link
-                        >
+                        <inertia-link :href="$route('home')">Dashboard</inertia-link>
                     </li>
                     <li class="breadcrumb-item">
-                        <inertia-link :href="$route('bursary')"
-                            >Bursary</inertia-link
-                        >
+                        <inertia-link :href="$route('bursary')">Bursary</inertia-link>
                     </li>
                     <li class="breadcrumb-item active" aria-current="page">
                         Class Ledger
@@ -25,30 +17,16 @@
                 </ol>
             </nav>
 
-            <VueElementLoading
-                :active="loading"
-                spinner="line-scale"
-                color="var(--primary)"
-            />
+            <VueElementLoading :active="loading" spinner="line-scale" color="var(--primary)" />
             <div class="card-hover-shadow-2x mb-3 card">
                 <div class="card-header-tab card-header">
-                    <div
-                        class="card-header-title font-size-lg text-capitalize font-weight-normal"
-                    >
-                        <i
-                            class="header-icon pe-7s-cash icon-gradient bg-plum-plate mr-2"
-                        ></i>
+                    <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
+                        <i class="header-icon pe-7s-cash icon-gradient bg-plum-plate mr-2"></i>
                         View Class Ledger for 2023/2024 &nbsp;
-                        <b-badge href="#" variant="info" id="sche" pill
-                            ><i class="fa fa-question" aria-hidden="true"></i
-                        ></b-badge>
-                        <b-popover
-                            target="sche"
-                            :placement="'right'"
-                            title="Class Ledger"
-                            triggers="hover focus"
-                            :content="'Here allows you to view amount paid by each student for each payment name.'"
-                        >
+                        <b-badge href="#" variant="info" id="sche" pill><i class="fa fa-question"
+                                aria-hidden="true"></i></b-badge>
+                        <b-popover target="sche" :placement="'right'" title="Class Ledger" triggers="hover focus"
+                            :content="'Here allows you to view amount paid by each student for each payment name.'">
                         </b-popover>
                     </div>
                 </div>
@@ -56,39 +34,26 @@
                     <div class="row justify-content-center">
                         <!-- Display Compulsory Fees -->
                         <div class="col-md-4 col-sm-12">
-                            <div
-                                class="title text-center d-flex align-items-left justify-content-center"
-                            >
-                                <i
-                                    class="lnr-laptop-phone oneOpt1 text-info big-icon"
-                                ></i>
+                            <div class="title text-center d-flex align-items-left justify-content-center">
+                                <i class="lnr-laptop-phone oneOpt1 text-info big-icon"></i>
                                 <h4 class="text-dark title-txt">
                                     Compulsory Fees
                                 </h4>
                             </div>
                             <div class="layout">
                                 <div class="top">
-                                    <div
-                                        class="card widget-chart widget-chart2 bg-vicious-stance"
-                                    >
-                                        <div
-                                            class="widget-chart-content text-white"
-                                        >
-                                            <div
-                                                class="widget-chart-flex justify-content-center"
-                                            >
+                                    <div class="card widget-chart widget-chart2 bg-vicious-stance">
+                                        <div class="widget-chart-content text-white">
+                                            <div class="widget-chart-flex justify-content-center">
                                                 <div class="widget-title">
                                                     <div class="d-flex gap-2">
                                                         <h6>Total</h6>
                                                     </div>
                                                     <div class="mt-3">
-                                                        <span
-                                                            class="widget-numbers text-warning"
-                                                            >{{
-                                                                compulsoryTotal
-                                                                    | toCurrency
-                                                            }}</span
-                                                        >
+                                                        <span class="widget-numbers text-warning">{{
+                                                            compulsoryTotal
+                                                            | toCurrency
+                                                        }}</span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -97,49 +62,32 @@
                                 </div>
                                 <div class="bottom bg-vicious-stance">
                                     <div class="left">
-                                        <div
-                                            class="widget-title text-center text-white"
-                                        >
+                                        <div class="widget-title text-center text-white">
                                             <span><b>Total Paid:</b></span>
                                             <br />
-                                            <span
-                                                style="color: #6dfcb2"
-                                                class="widget-numbers"
-                                                >{{
-                                                    totalPaid | toCurrency
-                                                }}</span
-                                            >
+                                            <span style="color: #6dfcb2" class="widget-numbers">{{
+                                                totalPaid | toCurrency
+                                            }}</span>
                                         </div>
                                     </div>
                                     <div class="center ledger mt-3">
-                                        <button
-                                            type="button"
-                                            class="btn btn-sm btn-outline-light text-success"
-                                            @click="
-                                                $bvModal.show(
-                                                    'view-total-expected'
-                                                )
-                                            "
-                                            style="
+                                        <button type="button" class="btn btn-sm btn-outline-light text-success" @click="
+                                            $bvModal.show(
+                                                'view-total-expected'
+                                            )
+                                            " style="
                                                 border-color: green;
                                                 padding: 2px 6px;
-                                            "
-                                        >
+                                            ">
                                             <i class="fa fa-signal"></i>
                                         </button>
                                     </div>
                                     <div class="right">
-                                        <div
-                                            class="widget-title text-center text-white"
-                                        >
+                                        <div class="widget-title text-center text-white">
                                             <span><b>Balance:</b></span> <br />
-                                            <span
-                                                class="widget-numbers"
-                                                style="color: #6dfcb2"
-                                                >{{
-                                                    totalBalance | toCurrency
-                                                }}</span
-                                            >
+                                            <span class="widget-numbers" style="color: #6dfcb2">{{
+                                                totalBalance | toCurrency
+                                            }}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -148,41 +96,26 @@
 
                         <!-- Display Optional Fees -->
                         <div class="col-md-4 col-sm-12">
-                            <div
-                                class="title text-center d-flex align-items-center justify-content-center"
-                            >
-                                <i
-                                    class="lnr-graduation-hat oneOpt text-danger big-icon"
-                                ></i>
+                            <div class="title text-center d-flex align-items-center justify-content-center">
+                                <i class="lnr-graduation-hat oneOpt text-danger big-icon"></i>
                                 <h4 class="text-dark title-txt">
                                     Optional Fees
                                 </h4>
                             </div>
                             <div class="layout">
                                 <div class="top">
-                                    <div
-                                        class="card widget-chart widget-chart2 bg-vicious-stance"
-                                    >
-                                        <div
-                                            class="widget-chart-content text-white"
-                                        >
-                                            <div
-                                                class="widget-chart-flex justify-content-center"
-                                            >
-                                                <div
-                                                    class="widget-title text-bold"
-                                                >
+                                    <div class="card widget-chart widget-chart2 bg-vicious-stance">
+                                        <div class="widget-chart-content text-white">
+                                            <div class="widget-chart-flex justify-content-center">
+                                                <div class="widget-title text-bold">
                                                     <div class="d-flex gap-2">
                                                         <h6>Total</h6>
                                                     </div>
                                                     <div class="mt-3">
-                                                        <span
-                                                            class="widget-numbers text-warning"
-                                                            >{{
-                                                                optionalTotal
-                                                                    | toCurrency
-                                                            }}</span
-                                                        >
+                                                        <span class="widget-numbers text-warning">{{
+                                                            optionalTotal
+                                                            | toCurrency
+                                                        }}</span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -191,49 +124,32 @@
                                 </div>
                                 <div class="bottom bg-vicious-stance">
                                     <div class="left">
-                                        <div
-                                            class="widget-title text-center text-white"
-                                        >
+                                        <div class="widget-title text-center text-white">
                                             <span><b>Total Paid:</b></span>
                                             <br />
-                                            <span
-                                                class="widget-numbers"
-                                                style="color: #6dfcb2"
-                                                >{{
-                                                    optionalTotalPaid
-                                                        | toCurrency
-                                                }}</span
-                                            >
+                                            <span class="widget-numbers" style="color: #6dfcb2">{{
+                                                optionalTotalPaid
+                                                | toCurrency
+                                            }}</span>
                                         </div>
                                     </div>
                                     <div class="center ledger mt-3">
-                                        <button
-                                            type="button"
-                                            class="btn btn-sm btn-outline-light text-success"
-                                            @click="
-                                                $bvModal.show('view-optional')
-                                            "
-                                            style="
+                                        <button type="button" class="btn btn-sm btn-outline-light text-success" @click="
+                                            $bvModal.show('view-optional')
+                                            " style="
                                                 border-color: green;
                                                 padding: 2px 6px;
-                                            "
-                                        >
+                                            ">
                                             <i class="fa fa-signal"></i>
                                         </button>
                                     </div>
                                     <div class="right">
-                                        <div
-                                            class="widget-title text-center text-white"
-                                        >
+                                        <div class="widget-title text-center text-white">
                                             <span><b>Balance:</b></span> <br />
-                                            <span
-                                                class="widget-numbers"
-                                                style="color: #6dfcb2"
-                                                >{{
-                                                    optionalTotalBalance
-                                                        | toCurrency
-                                                }}</span
-                                            >
+                                            <span class="widget-numbers" style="color: #6dfcb2">{{
+                                                optionalTotalBalance
+                                                | toCurrency
+                                            }}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -242,49 +158,34 @@
 
                         <!-- Display Outstanding Fees -->
                         <div class="col-md-4 col-sm-12">
-                            <div
-                                class="title text-center d-flex align-items-center justify-content-center"
-                            >
-                                <i
-                                    class="lnr-apartment one text-warning big-icon"
-                                ></i>
+                            <div class="title text-center d-flex align-items-center justify-content-center">
+                                <i class="lnr-apartment one text-warning big-icon"></i>
                                 <h4 class="text-dark title-txt2">
                                     Outstanding Fees
                                 </h4>
                             </div>
-                            <div
-                                class="widget-chart2 bg-vicious-stance custom-widget"
-                            >
-                                <div
-                                    class="widget-chart-content justify-content-center text-white widget-chart-flex"
-                                >
+                            <div class="widget-chart2 bg-vicious-stance custom-widget">
+                                <div class="widget-chart-content justify-content-center text-white widget-chart-flex">
                                     <div class="widget-title">
                                         <div class="d-flex mt-5">
                                             <h6>Total</h6>
                                         </div>
                                         <div class="mt-3">
-                                            <span
-                                                class="widget-numbers2 text-warning"
-                                                >{{
-                                                    outstandingBalance
-                                                        | toCurrency
-                                                }}</span
-                                            >
+                                            <span class="widget-numbers2 text-warning">{{
+                                                outstandingBalance
+                                                | toCurrency
+                                            }}</span>
                                         </div>
                                         <div class="center ledger mt-3">
-                                            <button
-                                                type="button"
-                                                class="btn btn-sm btn-outline-light text-success"
+                                            <button type="button" class="btn btn-sm btn-outline-light text-success"
                                                 @click="
                                                     $bvModal.show(
                                                         'view-outstanding'
                                                     )
-                                                "
-                                                style="
+                                                    " style="
                                                     border-color: green;
                                                     padding: 2px 6px;
-                                                "
-                                            >
+                                                ">
                                                 <i class="fa fa-signal"></i>
                                             </button>
                                         </div>
@@ -300,23 +201,14 @@
                             <div class="col-md-3 mb-3">
                                 <div class="input-group">
                                     <div class="input-group-prepend">
-                                        <span class="input-group-text"
-                                            >Programme</span
-                                        >
+                                        <span class="input-group-text">Programme</span>
                                     </div>
-                                    <select
-                                        class="form-control custom-select"
-                                        v-model="filter.progId"
-                                        @change="getClasses()"
-                                    >
+                                    <select class="form-control custom-select" v-model="filter.progId"
+                                        @change="getClasses()">
                                         <option value="">
                                             -- Select Programme --
                                         </option>
-                                        <option
-                                            v-for="prog in programmes"
-                                            :key="prog.id"
-                                            :value="prog.id"
-                                        >
+                                        <option v-for="prog in programmes" :key="prog.id" :value="prog.id">
                                             {{ prog.prog_name }}
                                         </option>
                                     </select>
@@ -325,34 +217,18 @@
                             <div class="col-md-2 mb-3">
                                 <div class="input-group">
                                     <div class="input-group-prepend">
-                                        <span
-                                            class="input-group-text"
-                                            v-if="getClassesLoading == true"
-                                        >
-                                            <i
-                                                class="fa fa-spinner fa-pulse fa-1x"
-                                            ></i>
+                                        <span class="input-group-text" v-if="getClassesLoading == true">
+                                            <i class="fa fa-spinner fa-pulse fa-1x"></i>
                                         </span>
-                                        <span class="input-group-text" v-else
-                                            >Class</span
-                                        >
+                                        <span class="input-group-text" v-else>Class</span>
                                     </div>
-                                    <select
-                                        class="form-control custom-select"
-                                        v-model="filter.classDescId"
-                                    >
+                                    <select class="form-control custom-select" v-model="filter.classDescId">
                                         <option value="">
                                             -- Select Classes --
                                         </option>
-                                        <option
-                                            v-for="class_desc in class_descriptions"
-                                            :key="
-                                                class_desc.class_description_id
-                                            "
-                                            :value="
-                                                class_desc.class_description_id
-                                            "
-                                        >
+                                        <option v-for="class_desc in class_descriptions" :key="class_desc.class_description_id
+                                            " :value="class_desc.class_description_id
+                                                ">
                                             {{ class_desc.className }}
                                         </option>
                                     </select>
@@ -361,14 +237,9 @@
                             <div class="col-md-3 mb-3">
                                 <div class="input-group">
                                     <div class="input-group-prepend">
-                                        <span class="input-group-text"
-                                            >Payment Option</span
-                                        >
+                                        <span class="input-group-text">Payment Option</span>
                                     </div>
-                                    <select
-                                        class="form-control custom-select"
-                                        v-model="filter.paymentStatus"
-                                    >
+                                    <select class="form-control custom-select" v-model="filter.paymentStatus">
                                         <option value="">
                                             -- Select Payment Option --
                                         </option>
@@ -384,46 +255,29 @@
                             <div class="col-md-2 mb-2">
                                 <div class="input-group">
                                     <div class="input-group-prepend"></div>
-                                    <input
-                                        type="text"
-                                        v-model="filter.searchData"
-                                        class="form-control"
-                                        @keyup="search_input"
-                                        placeholder="Name, Student ID, email or Phone Number"
-                                    />
+                                    <input type="text" v-model="filter.searchData" class="form-control"
+                                        @keyup="search_input" placeholder="Name, Student ID, email or Phone Number" />
 
-                                    <div
-                                        class="panel-footer bg-light"
-                                        style="
+                                    <div class="panel-footer bg-light" style="
                                             position: absolute;
                                             top: 100%;
                                             left: 0;
                                             right: 0;
                                             z-index: 9999;
-                                        "
-                                    >
-                                        <ul
-                                            class="list-group"
-                                            style="
+                                        ">
+                                        <ul class="list-group" style="
                                                 max-height: 200px;
                                                 overflow-y: auto;
-                                            "
-                                        >
-                                            <li
-                                                v-for="student in searchPaymentList &&
+                                            ">
+                                            <li v-for="student in searchPaymentList &&
                                                 searchPaymentList.students &&
-                                                searchPaymentList.students.data"
-                                                :key="student.user_id"
-                                                class="list-group-item"
-                                                id="hover"
-                                                cursor="pointer"
-                                                @click="
+                                                searchPaymentList.students.data" :key="student.user_id"
+                                                class="list-group-item" id="hover" cursor="pointer" @click="
                                                     newClassPaymentFetch(
                                                         student.users.student
                                                             .user_id
                                                     )
-                                                "
-                                            >
+                                                    ">
                                                 {{ student.users.lname }}
                                                 {{ student.users.fname }}
                                                 {{ student.users.mname }}
@@ -432,14 +286,8 @@
                                     </div>
                                 </div>
                             </div>
-                            <div
-                                class="col-md-2"
-                                v-if="filter.classDescId && filter.progId"
-                            >
-                                <button
-                                    class="btn btn-alternate btn-sm"
-                                    @click="newClassPayment(), fetchAnalytics()"
-                                >
+                            <div class="col-md-2" v-if="filter.classDescId && filter.progId">
+                                <button class="btn btn-alternate btn-sm" @click="newClassPayment(), fetchAnalytics()">
                                     <i class="fa fa-sync-alt"></i> Fetch Payment
                                     List
                                 </button>
@@ -448,102 +296,64 @@
                     </div>
                     <div class="card-body">
                         <vue-easy-print tableShow ref="easyPrint">
-                            <div
-                                v-if="
-                                    paymentList &&
-                                    paymentList.students &&
-                                    paymentList.students.data &&
-                                    paymentList.students.data.length > 0
-                                "
-                                role="alert"
-                                aria-live="polite"
-                                aria-atomic="true"
-                                class="print-alert alert alert-info"
-                            >
+                            <div v-if="
+                                paymentList &&
+                                paymentList.students &&
+                                paymentList.students.data &&
+                                paymentList.students.data.length > 0
+                            " role="alert" aria-live="polite" aria-atomic="true"
+                                class="print-alert alert alert-info">
                                 <div class="col-sm-12">
-                                    <div
-                                        class="text-center bg-body-light py-2 mb-2"
-                                    >
+                                    <div class="text-center bg-body-light py-2 mb-2">
                                         <div class="dt-buttons">
-                                            <button
-                                                class="btn btn-md btn-focus"
-                                                type="button"
-                                                @click="generateExcel()"
-                                            >
-                                                <i
-                                                    class="fa fa-file-excel-o mr-2"
-                                                    aria-hidden="true"
-                                                />
+                                            <button class="btn btn-md btn-focus" type="button" @click="generateExcel()">
+                                                <i class="fa fa-file-excel-o mr-2" aria-hidden="true" />
                                                 <span>View In CSV Format</span>
-                                                <i
-                                                    class="fa fa-spinner fa-pulse fa-fw"
-                                                    v-if="
-                                                        showPrintExcelLoading ==
-                                                        true
-                                                    "
-                                                ></i>
+                                                <i class="fa fa-spinner fa-pulse fa-fw" v-if="
+                                                    showPrintExcelLoading ==
+                                                    true
+                                                "></i>
                                             </button>
-                                            <button
-                                                class="btn btn-md btn-focus ml-3"
-                                                type="button"
-                                                @click="printDemo"
-                                            >
-                                                <i
-                                                    class="fa fa-print mr-2"
-                                                    aria-hidden="true"
-                                                />
+                                            <button class="btn btn-md btn-focus ml-3" type="button" @click="printDemo">
+                                                <i class="fa fa-print mr-2" aria-hidden="true" />
                                                 <span>Print Payment List</span>
                                             </button>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div
-                                class="btn-actions-pane-left text-capitalize print-hide my-4"
-                            >
+                            <div class="btn-actions-pane-left text-capitalize print-hide my-4">
                                 <b>Show Cumulative Ledgers</b>
-                                <toggle-button
-                                    :color="'var(--info)'"
-                                    :labels="{
-                                        checked: 'YES',
-                                        unchecked: 'NO',
-                                    }"
-                                    @change="toggleSession($event)"
-                                />
+                                <toggle-button :color="'var(--info)'" :labels="{
+                                    checked: 'YES',
+                                    unchecked: 'NO',
+                                }" @change="toggleSession($event)" />
                             </div>
 
-                            <div
-                                class="school_name text-center print-only mb-5"
-                                v-if="
-                                    paymentList &&
-                                    paymentList.students &&
-                                    paymentList.students.data &&
-                                    paymentList.students.data.length > 0
-                                "
-                            >
+                            <div class="school_name text-center print-only mb-5" v-if="
+                                paymentList &&
+                                paymentList.students &&
+                                paymentList.students.data &&
+                                paymentList.students.data.length > 0
+                            ">
                                 <h3>
                                     <b>{{ paymentList.subschool_details }} </b>
                                 </h3>
                                 <h4>
-                                    <b
-                                        >Class Ledger for:
+                                    <b>Class Ledger for:
                                         {{
                                             paymentList.class_name +
                                             " " +
                                             paymentList.arm_name
-                                        }}</b
-                                    >
+                                        }}</b>
                                 </h4>
                             </div>
-                            <table
-                                v-if="
-                                    paymentList &&
-                                    paymentList.students &&
-                                    paymentList.students.data &&
-                                    paymentList.students.data.length > 0
-                                "
-                                class="table table-sm table-striped table-bordered table-hover table-responsive-sm"
-                            >
+                            <table v-if="
+                                paymentList &&
+                                paymentList.students &&
+                                paymentList.students.data &&
+                                paymentList.students.data.length > 0
+                            " class="table table-sm table-striped table-bordered table-hover table-responsive-sm">
                                 <thead>
                                     <th>#</th>
                                     <th width="7%">Student Image</th>
@@ -558,25 +368,16 @@
                                     <th width="8%">Action</th>
                                 </thead>
                                 <tbody>
-                                    <tr
-                                        v-for="(
-                                            student, index
+                                    <tr v-for="(
+student, index
                                         ) in paymentList &&
-                                        paymentList.students &&
-                                        paymentList.students.data"
-                                        :key="student.user_id"
-                                    >
+                                                    paymentList.students &&
+                                                    paymentList.students.data" :key="student.user_id">
                                         <td>{{ index + 1 }}</td>
                                         <td>
                                             <div class="img float-left mr-3">
-                                                <a
-                                                    :href="student.users.image"
-                                                    target="_blank"
-                                                >
-                                                    <img
-                                                        class="img-fluid rounded-circle"
-                                                        :src="student.image"
-                                                    />
+                                                <a :href="student.users.image" target="_blank">
+                                                    <img class="img-fluid rounded-circle" :src="student.image" />
                                                 </a>
                                             </div>
                                         </td>
@@ -586,7 +387,7 @@
                                             {{ student.users.mname }} <br />
                                             <b class="text-muted">{{
                                                 student.users.user_id
-                                            }}</b>
+                                                }}</b>
                                         </td>
                                         <!-- <td>{{ student.total_schedule_amount_expected - student.total_transaction_amount }} </td> -->
                                         <td>
@@ -621,7 +422,7 @@
                                             {{
                                                 Number(
                                                     student.total_payable -
-                                                        student.total_paid
+                                                    student.total_paid
                                                 ).toLocaleString()
                                             }}
                                         </td>
@@ -633,85 +434,45 @@
                                             }}
                                         </td>
                                         <td>
-                                            <div
-                                                class="btn-actions-pane-right text-capitalize actions-icon-btn"
-                                            >
-                                                <b-dropdown
-                                                    toggle-class="btn-icon btn-icon-only"
-                                                    variant="link"
-                                                    right
-                                                >
+                                            <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
+                                                <b-dropdown toggle-class="btn-icon btn-icon-only" variant="link" right>
                                                     <span slot="button-content">
-                                                        <font-awesome-icon
-                                                            icon="th"
-                                                        />
+                                                        <font-awesome-icon icon="th" />
                                                     </span>
-                                                    <button
-                                                        type="button"
-                                                        tabindex="0"
-                                                        class="dropdown-item"
-                                                        @click="
-                                                            $bvModal.show(
-                                                                'setCurrent'
-                                                            );
-                                                            setCurrent(student);
-                                                        "
-                                                    >
-                                                        <i
-                                                            class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                                                        ></i>
+                                                    <button type="button" tabindex="0" class="dropdown-item" @click="
+                                                        $bvModal.show(
+                                                            'setCurrent'
+                                                        );
+                                                    setCurrent(student);
+                                                    ">
+                                                        <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                                                         <b>Student Ledger</b>
                                                     </button>
-                                                    <button
-                                                        type="button"
-                                                        tabindex="0"
-                                                        class="dropdown-item"
-                                                        @click="
-                                                            busarPayForStudent(
-                                                                student
-                                                            )
-                                                        "
-                                                    >
-                                                        <i
-                                                            class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                                                        ></i>
+                                                    <button type="button" tabindex="0" class="dropdown-item" @click="
+                                                        busarPayForStudent(
+                                                            student
+                                                        )
+                                                        ">
+                                                        <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                                                         <b>Pay for Student</b>
                                                     </button>
-                                                    <a
-                                                        :href="`${$page.app.web_url}/bursary/invoice/${$page.tenant.id}/${student.user_id}/${st_active}`"
-                                                        target="_blank"
-                                                        type="button"
-                                                        tabindex="0"
-                                                        class="dropdown-item"
-                                                    >
-                                                        <i
-                                                            class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                                                        ></i>
+                                                    <a :href="`${$page.app.web_url}/bursary/invoice/${$page.tenant.id}/${student.user_id}/${st_active}`"
+                                                        target="_blank" type="button" tabindex="0"
+                                                        class="dropdown-item">
+                                                        <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                                                         <b>Invoice</b>
                                                     </a>
-                                                    <a
-                                                        :href="`/bursary/payment/cash/${student.user_id}`"
-                                                        target="_blank"
-                                                        type="button"
-                                                        tabindex="0"
-                                                        class="dropdown-item"
-                                                    >
-                                                        <i
-                                                            class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                                                        ></i>
+                                                    <a :href="`/bursary/payment/cash/${student.user_id}`"
+                                                        target="_blank" type="button" tabindex="0"
+                                                        class="dropdown-item">
+                                                        <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                                                         <b>Update Invoice</b>
                                                     </a>
 
-                                                    <a
-                                                        :href="`/bursary/wallet?payment_email=${student.users.payment_email}`"
-                                                        target="_blank"
-                                                        type="button"
-                                                        tabindex="0"
-                                                        class="dropdown-item"
-                                                    >
-                                                        <i
-                                                            class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                                                        ></i>
+                                                    <a :href="`/bursary/wallet?payment_email=${student.users.payment_email}`"
+                                                        target="_blank" type="button" tabindex="0"
+                                                        class="dropdown-item">
+                                                        <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                                                         <b>Wallet</b>
                                                     </a>
                                                     <!-- <a target="_blank" @click="studentWallet(student.users.payment_email)" type="button"
@@ -720,20 +481,12 @@
                             <b>Wallet</b>
                           </a> -->
 
-                                                    <a
-                                                        :href="`/bursary/generate_invoice/onlineTransaction2/${student.user_id}`"
-                                                        target="_blank"
-                                                        type="button"
-                                                        tabindex="0"
-                                                        class="dropdown-item"
-                                                    >
-                                                        <i
-                                                            class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"
-                                                        ></i>
-                                                        <b
-                                                            >Online
-                                                            Transaction</b
-                                                        >
+                                                    <a :href="`/bursary/generate_invoice/onlineTransaction2/${student.user_id}`"
+                                                        target="_blank" type="button" tabindex="0"
+                                                        class="dropdown-item">
+                                                        <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
+                                                        <b>Online
+                                                            Transaction</b>
                                                     </a>
                                                 </b-dropdown>
                                             </div>
@@ -749,54 +502,28 @@
                     </div>
                 </div>
                 <div class="d-block text-right card-footer">
-                    <pagination
-                        :links="
-                            paymentList &&
-                            paymentList.students &&
-                            paymentList.students.data &&
-                            paymentList.students.links
-                        "
-                        v-on:fetchDataFrom="getNextPage($event)"
-                    ></pagination>
+                    <pagination :links="paymentList &&
+                        paymentList.students &&
+                        paymentList.students.data &&
+                        paymentList.students.links
+                        " v-on:fetchDataFrom="getNextPage($event)"></pagination>
                 </div>
             </div>
 
-            <b-modal
-                id="view-total-expected"
-                size="xl"
-                title="Compulsary"
-                hide-footer
-            >
-                <CompulsaryAnalyticsModal
-                    :my_modal="$bvModal"
-                    :filter="filter"
-                />
+            <b-modal id="view-total-expected" size="xl" title="Compulsary" hide-footer>
+                <CompulsaryAnalyticsModal :my_modal="$bvModal" :filter="filter" />
             </b-modal>
             <b-modal id="view-optional" size="xl" title="Optional" hide-footer>
                 <OptionalAnalyticsModal :my_modal="$bvModal" :filter="filter" />
             </b-modal>
-            <b-modal
-                id="view-outstanding"
-                size="xl"
-                title="Outstanding"
-                hide-footer
-            >
+            <b-modal id="view-outstanding" size="xl" title="Outstanding" hide-footer>
                 <OutstandingAnalyticsModal :my_modal="$bvModal" />
             </b-modal>
 
             <!-- change pay schedule modal  -->
-            <b-modal
-                id="setCurrent"
-                size="xl"
-                hide-footer
-                title="Payment Transactions Ledger"
-            >
+            <b-modal id="setCurrent" size="xl" hide-footer title="Payment Transactions Ledger">
                 <!-- v-if="userHasPermission('bursary.payhistory.schedule')" -->
-                <StudentPay
-                    :my_modal="this.$bvModal"
-                    :current="current"
-                    :filter="filter"
-                />
+                <StudentPay :my_modal="this.$bvModal" :current="current" :filter="filter" />
             </b-modal>
         </div>
     </transition>
@@ -968,9 +695,7 @@ export default {
                     });
                 this.showOutstanding = value.value;
                 // Fetch data normally
-                //this.filter.activesessionTermID = "active"; // Set to active session term
-                // this.newClassPayment();
-                // this.fetchAnalytics(); // Update analytics for current session
+
             }
         },
         setCurrent(trans, student_id) {
@@ -1458,6 +1183,7 @@ export default {
     align-items: center;
     padding-top: 20px;
 }
+
 .ledger .btn:hover {
     background-color: #465e52;
     color: black;
