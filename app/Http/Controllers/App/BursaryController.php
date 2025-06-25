@@ -1433,4 +1433,75 @@ class BursaryController extends Controller
             return response()->json(['message' => 'Failed to delete invoice'], 500);
         }
     }
+
+    public function compulsoryAnalytics(Request $request)
+    {
+        $ses_term = $request->filters['sessionTermID'] ?? null;
+        $classDescID = $request->filters['classDescId'] ?? null;
+        $prog_id = $request->filters['progId'] ?? null;
+        $subschool_id = Cookie::get('current_sub_school');
+
+        $filters = $request->filters ?? [];
+
+        // Query for total expected (schedule amount) grouped by class and arm
+        $totalCompschedule = BursaryInvoice::join('bursary_schedules', 'bursary_invoices.bursary_schedule_id', '=', 'bursary_schedules.id')
+            ->join('bursary_payment_names', 'bursary_schedules.bursary_payment_name_id', '=', 'bursary_payment_names.id')
+            ->join('class_descriptions', 'bursary_schedules.class_id', '=', 'class_descriptions.id')
+            ->join('classes', 'class_descriptions.class_id', '=', 'classes.id')
+            ->join('programmes', 'programmes.division_id', '=', 'classes.division_id')
+            ->where('bursary_payment_names.pay_option', 'COMPULSORY')
+            ->where('bursary_schedules.sub_school_id', $subschool_id)
+            ->when(!empty($filters['sessionTermID']), function ($query) use ($ses_term) {
+                $query->where('bursary_invoices.session_term_id', $ses_term);
+            })
+            ->when(!empty($filters['classDescId']), function ($query) use ($classDescID) {
+                $query->where('bursary_schedules.class_id', $classDescID);
+            })
+            ->when(!empty($filters['progId']), function ($query) use ($prog_id) {
+                $query->where('programmes.id', $prog_id);
+            })
+            ->selectRaw('classes.class_name, class_descriptions.arm_name, SUM(bursary_invoices.schedule_amount) as total_expected')
+            ->groupBy('classes.class_name', 'class_descriptions.arm_name')
+            ->get();
+
+        // Query for total paid (transaction amount) grouped by class and arm
+        $totalComptransaction = BursaryInvoice::join('bursary_schedules', 'bursary_invoices.bursary_schedule_id', '=', 'bursary_schedules.id')
+            ->join('bursary_payment_names', 'bursary_schedules.bursary_payment_name_id', '=', 'bursary_payment_names.id')
+            ->join('class_descriptions', 'bursary_schedules.class_id', '=', 'class_descriptions.id')
+            ->join('classes', 'class_descriptions.class_id', '=', 'classes.id')
+            ->join('programmes', 'programmes.division_id', '=', 'classes.division_id')
+            ->where('bursary_payment_names.pay_option', 'COMPULSORY')
+            ->where('bursary_schedules.sub_school_id', $subschool_id)
+            ->where('bursary_invoices.status', 'complete')
+            ->when(!empty($filters['sessionTermID']), function ($query) use ($ses_term) {
+                $query->where('bursary_invoices.session_term_id', $ses_term);
+            })
+            ->when(!empty($filters['classDescId']), function ($query) use ($classDescID) {
+                $query->where('bursary_schedules.class_id', $classDescID);
+            })
+            ->when(!empty($filters['progId']), function ($query) use ($prog_id) {
+                $query->where('programmes.id', $prog_id);
+            })
+            ->selectRaw('classes.class_name, class_descriptions.arm_name, SUM(bursary_invoices.paid_amount) as total_paid')
+            ->groupBy('classes.class_name', 'class_descriptions.arm_name')
+            ->get();
+        // Merge the data and calculate balance
+        $analytics = [];
+        foreach ($totalCompschedule as $schedule) {
+            $class_identifier = $schedule->class_name . ' ' . strtoupper($schedule->arm_name);
+            $paid = $totalComptransaction->first(function ($item) use ($schedule) {
+                return $item->class_name === $schedule->class_name && $item->arm_name === $schedule->arm_name;
+            });
+            $analytics[] = [
+                'class_name' => $class_identifier, // e.g., JSS1 Red
+                'total_expected' => $schedule->total_expected,
+                'total_paid' => $paid ? $paid->total_paid : 0,
+                'balance' => $schedule->total_expected - ($paid ? $paid->total_paid : 0),
+            ];
+        }
+
+        return response()->json([
+            'analytics' => $analytics,
+        ]);
+    }
 }

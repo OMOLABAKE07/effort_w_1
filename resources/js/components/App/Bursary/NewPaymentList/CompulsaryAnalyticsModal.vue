@@ -5,8 +5,15 @@
                 <div class="col-md-7">
                     <div class="card chart-card d-flex flex-column mb-5">
                         <div class="chart-container flex-fill ml-1">
-
-                            <BarChart :chartdata="chartData" :options="chartOptions" />
+                            <BarChart
+                                v-if="chartData.labels.length > 0"
+                                :chartdata="chartData"
+                                :options="chartOptions"
+                                ref="barChart"
+                            />
+                            <div v-else class="alert alert-warning text-center p-3">
+                                No data available for chart
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -21,78 +28,25 @@
                                     <th scope="col">Balance</th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                <tr>
-                                    <td>JSS 1</td>
-                                    <td>65,000</td> 
-                                     <td>15,800</td>
-                                    <td>65,000</td>
+                            <tbody >
+                                <tr v-for="item in analyticsData" :key="item.class_name">
+                                    <td>{{ item.class_name }}</td>
+                                    <td>{{ formatNumber(item.total_expected) }}</td>
+                                    <td>{{ formatNumber(item.total_paid) }}</td>
+                                    <td>{{ formatNumber(item.balance) }}</td>
                                 </tr>
-                                <tr>
-                                      <td>JSS 2</td>
-                                    <td>65,000</td>
-                                    <td>45,678</td>
-                                    <td>5,678</td>
+                                <tr v-if="analyticsData.length > 0"  class="total-row">
+                                    <td><strong>Total</strong></td>
+                                    <td><strong>{{ formatNumber(totals.total_expected) }}</strong></td>
+                                    <td><strong>{{ formatNumber(totals.total_paid) }}</strong></td>
+                                    <td><strong>{{ formatNumber(totals.balance) }}</strong></td>
                                 </tr>
-                                 <tr>
-                                      <td>JSS 3</td>
-                                    <td>65,000</td>
-                                    <td>56,000</td>
-                                    <td>36,900</td>
-                                </tr>
-                                <tr>
-                                      <td>SSS 1</td>
-                                    <td>65,000</td>
-                                    <td>50,787</td>
-                                    <td>55</td>
-                                </tr>
-                                <tr>
-                                      <td>SSS 2</td>
-                                    <td>65,000</td>
-                                    <td>45,678</td>
-                                    <td>9,854</td>
-                                </tr>
-                                <tr>
-                                      <td>SSS 3</td>
-                                    <td>65,000</td>
-                                    <td>35,678</td>
-                                    <td>23,456</td>
-                                </tr>
-                                <!-- <tr>
-                                    <td>45,750</td>
-                                    <td>23,000</td>
-                                </tr>
-                                <tr>
-                                    <td>67,800</td>
-                                    <td>28,200</td>
-                                </tr>
-                                <tr>
-                                    <td>65,756</td>
-                                    <td>18,000</td>
-                                </tr>
-                                <tr>
-                                    <td>56,000</td>
-                                    <td>36,900</td>
-                                </tr>
-                                <tr>
-                                    <td>67,000</td>
-                                    <td>60,000</td>
-                                </tr>
-                                <tr>
-                                    <td>34,545</td>
-                                    <td>18,200</td>
-                                </tr>
-                                <tr>
-                                    <td>54,200</td>
-                                    <td>36,500</td>
-                                </tr>
-                                  <tr>
-                                    <td>56,000</td>
-                                    <td>36,900</td>
-                                </tr> -->
-
+                            <tr v-else class="alert alert-warning text-center p-3">
+                                <td colspan="4">No data available for chart</td>
+                            </tr>
 
                             </tbody>
+
                         </table>
                     </div>
                 </div>
@@ -104,61 +58,144 @@
 <script>
 import BarChart from '../../Bursary/NewPaymentList/ChartAnalytics.js';
 
-
 export default {
     components: {
         BarChart,
     },
+    props: {
+        filter: Object,
+    },
     data() {
         return {
+            analyticsData: [],
             chartData: {
-                labels: [
-                    "Jss 1",
-                    "Jss 2",
-                    "Jss 3",
-                    "SSS 1",
-                    "SSS 2",
-                    "SSS 3",
-                ],
+                labels: [],
                 datasets: [
                     {
-                        label: "Total Expected",
-                        backgroundColor: "#b6b5e7",
-                        borderColor: "#404d67",
+                        label: 'Total Expected',
+                        backgroundColor: '#b6b5e7',
+                        borderColor: '#404d67',
                         borderWidth: 1,
-                        hoverBackgroundColor: "#4dc750",
-                        hoverBorderColor: "#b6b5e7",
-                        data: [7, 15, 20, 12, 6],
+                        hoverBackgroundColor: '#4dc750',
+                        hoverBorderColor: '#b6b5e7',
+                        data: [],
                     },
                     {
-                        label: "Total Paid",
-                        backgroundColor: "#d3fdc5",
-                        borderColor: "#99fa7b",
+                        label: 'Total Paid',
+                        backgroundColor: '#d3fdc5',
+                        borderColor: '#99fa7b',
                         borderWidth: 1,
-                        hoverBackgroundColor: "#99fa7b",
-                        hoverBorderColor: "#d3fdc5",
-                        data: [13, 10, 35, 28, 28],
+                        hoverBackgroundColor: '#99fa7b',
+                        hoverBorderColor: '#d3fdc5',
+                        data: [],
+                    },
+                    {
+                        label: 'Balance',
+                        backgroundColor: '#f8b7b7',
+                        borderColor: '#f44336',
+                        borderWidth: 1,
+                        hoverBackgroundColor: '#f44336',
+                        hoverBorderColor: '#f8b7b7',
+                        data: [],
                     },
                 ],
             },
             chartOptions: {
                 responsive: true,
+                maintainAspectRatio: false,
                 scales: {
-                    xAxes: [{
+                    x: {
                         ticks: {
                             maxRotation: 45,
                             minRotation: 45,
                         },
-                    }],
-                    yAxes: [{
+                    },
+                    y: {
                         ticks: {
                             beginAtZero: true,
+                            callback: function (value) {
+                                return value.toLocaleString();
+                            },
                         },
-                    }],
+                    },
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function (context) {
+                                return `${context.dataset.label}: ${context.raw.toLocaleString()}`;
+                            },
+                        },
+                    },
                 },
             },
-
         };
+    },
+    computed: {
+        totals() {
+            return this.analyticsData.reduce(
+                (acc, item) => ({
+                    total_expected: acc.total_expected + (item.total_expected || 0),
+                    total_paid: acc.total_paid + (item.total_paid || 0),
+                    balance: acc.balance + (item.balance || 0),
+                }),
+                { total_expected: 0, total_paid: 0, balance: 0 }
+            );
+        },
+    },
+    methods: {
+        fetchCompulsoryAnalytics() {
+            console.log('Sending filters:', this.filter);
+            axios
+                .post(this.$route('bursary.compulsory_analytics'), { filters: this.filter })
+                .then((response) => {
+                    console.log('Analytics response:', response.data);
+                    this.analyticsData = response.data.analytics || [];
+
+                    // Update chart data
+                    this.chartData = {
+                        ...this.chartData,
+                        labels: this.analyticsData.map((item) => item.class_name),
+                        datasets: [
+                            {
+                                ...this.chartData.datasets[0],
+                                data: this.analyticsData.map((item) => item.total_expected),
+                            },
+                            {
+                                ...this.chartData.datasets[1],
+                                data: this.analyticsData.map((item) => item.total_paid),
+                            },
+                            {
+                                ...this.chartData.datasets[2],
+                                data: this.analyticsData.map((item) => item.balance),
+                            },
+                        ],
+                    };
+
+                    // Force chart update
+                    this.$nextTick(() => {
+                        if (this.$refs.barChart) {
+                            console.log('Updating chart with data:', this.chartData);
+                            this.$refs.barChart.renderChart(this.chartData, this.chartOptions);
+                        } else {
+                            console.error('BarChart ref not found');
+                        }
+                    });
+                })
+                .catch((error) => {
+                    console.error('Error fetching analytics:', error.response ? error.response.data : error.message);
+                });
+        },
+        formatNumber(value) {
+            return value ? value.toLocaleString() : '0';
+        },
+    },
+    mounted() {
+        console.log('Component mounted');
+        this.fetchCompulsoryAnalytics();
     },
 };
 </script>
@@ -172,6 +209,22 @@ export default {
 .table-card {
     display: flex;
     flex-direction: column;
+}
+
+.chart-card {
+    min-height: 400px;
+}
+
+.chart-container {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    min-height: 300px;
+}
+
+.total-row {
+    font-weight: bold;
+    background-color: #f0f0f0;
 }
 
 a.text-primary {
