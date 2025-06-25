@@ -11,6 +11,7 @@ use App\Tenant\Bursary\BursaySettlement;
 use App\Tenant\BursaryInvoice;
 use App\Tenant\Classes;
 use App\Tenant\Programme;
+use App\Tenant\SessionTerm;
 use App\Tenant\StudentRegistration;
 use App\Tenant\SubSchool;
 use App\Tenant\User;
@@ -1619,6 +1620,148 @@ class BursaryController extends Controller
         } catch (\Exception $e) {
             return response()->json(['message' => 'Failed to delete invoice'], 500);
         }
+    }
+
+    /**
+     * Fetch outstanding analytics data for chart and table.
+     *
+     * @param Request $request
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function outstandingAnalytics(Request $request)
+    {
+        $subschool_id = Cookie::get('current_sub_school');
+        $filters = $request->input('filters', []);
+        $progId = $filters['progId'] ?? null;
+        $classDescId = $filters['classDescId'] ?? null;
+        $sessionTermID = $filters['sessionTermID'] ?? null;
+        $activeSessionTermID = $filters['activesessionTermID'] ?? null;
+
+        $query = BursaryInvoice::query()
+            ->join('bursary_schedules', 'bursary_invoices.bursary_schedule_id', '=', 'bursary_schedules.id')
+            ->join('classes', 'bursary_schedules.class_id', '=', 'classes.id')
+            ->join('program_class', 'program_class.class_id', '=', 'classes.id')
+            ->join('class_descriptions', 'class_descriptions.program_class_id', '=', 'program_class.id')
+            ->join('session_terms', 'bursary_invoices.session_term_id', '=', 'session_terms.id')
+            ->join('sessions', 'session_terms.session_id', '=', 'sessions.id')
+            ->select(
+                'sessions.sesname as session',
+                DB::raw('SUM(bursary_invoices.balance) as total_expected'),
+                DB::raw('CONCAT(classes.class_name, " ", class_descriptions.arm_name) as class')
+            )
+            ->where('bursary_schedules.sub_school_id', $subschool_id)
+            ->where('bursary_invoices.balance', '>', 0)
+            ->groupBy('sessions.sesname', 'classes.class_name', 'class_descriptions.id', 'class_descriptions.arm_name');
+
+        if ($progId) {
+            $query->join('programmes', 'programmes.division_id', '=', 'classes.division_id')
+                ->where('programmes.id', $progId);
+        }
+
+        if ($classDescId) {
+            $query->where('class_descriptions.id', $classDescId);
+        }
+
+        if ($activeSessionTermID === 'active' && empty($sessionTermID)) {
+            $activeSessionTerm = getActiveBursarySesTerm($subschool_id);
+            if ($activeSessionTerm) {
+                $query->where('bursary_invoices.session_term_id', $activeSessionTerm->id);
+            }
+        } elseif ($sessionTermID) {
+            $query->where('bursary_invoices.session_term_id', $sessionTermID);
+        }
+
+        $data = $query->get();
+
+        return response()->json([
+            'data' => $data
+        ]);
+    }
+
+    /**
+     * Fetch breakdown of outstanding balances for a specific session.
+     *
+     * @param Request $request
+     * @param string $session
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function outstandingBreakdown(Request $request, $session)
+    {
+        $session = urldecode($session);
+        $subschool_id = Cookie::get('current_sub_school');
+        $filters = $request->input('filters', []);
+        $progId = $filters['progId'] ?? null;
+        $classDescId = $filters['classDescId'] ?? null;
+        $sessionTermID = $filters['sessionTermID'] ?? null;
+        $activeSessionTermID = $filters['activesessionTermID'] ?? null;
+
+        $sessionQuery = SessionTerm::whereHas('session', function ($query) use ($session) {
+            $query->where('sesname', $session);
+        });
+
+        if ($activeSessionTermID === 'active' && empty($sessionTermID)) {
+            $activeSessionTerm = getActiveBursarySesTerm($subschool_id);
+            if ($activeSessionTerm) {
+                $sessionQuery->where('session_terms.id', $activeSessionTerm->id);
+            }
+        }
+
+        $sessionTerms = $sessionQuery->pluck('id');
+
+        if ($sessionTerms->isEmpty()) {
+            return response()->json(['data' => []], 200);
+        }
+
+        $query = BursaryInvoice::query()
+            ->join('bursary_schedules', 'bursary_invoices.bursary_schedule_id', '=', 'bursary_schedules.id')
+            ->join('student_registrations', 'bursary_invoices.user_id', '=', 'student_registrations.user_id')
+            ->join('class_descriptions', 'student_registrations.class_description_id', '=', 'class_descriptions.id')
+            ->join('program_class', 'class_descriptions.program_class_id', '=', 'program_class.id')
+            ->join('classes', 'program_class.class_id', '=', 'classes.id')
+            ->join('session_terms', 'bursary_invoices.session_term_id', '=', 'session_terms.id')
+            ->join('terms', 'session_terms.term_id', '=', 'terms.id')
+            ->join('users', 'bursary_invoices.user_id', '=', 'users.id')
+            ->select(
+                'terms.term_name as term',
+                'class_descriptions.id as class_description_id',
+                DB::raw('CONCAT(users.fname, " ", users.lname, " ", COALESCE(users.mname, "")) as name'),
+                DB::raw('SUM(bursary_invoices.balance) as amount_owed')
+            )
+            ->where('bursary_schedules.sub_school_id', $subschool_id)
+            ->whereIn('bursary_invoices.session_term_id', $sessionTerms)
+            ->where('bursary_invoices.balance', '>', 0)
+            ->groupBy('terms.term_name', 'users.id', 'users.fname', 'users.lname', 'users.mname', 'class_descriptions.id');
+
+        if ($progId) {
+            $query->join('programmes', 'programmes.id', '=', 'student_registrations.programme_id')
+                ->where('programmes.id', $progId);
+        }
+
+        if ($classDescId) {
+            $query->where('class_descriptions.id', $classDescId);
+        }
+
+        if ($sessionTermID) {
+            $query->where('bursary_invoices.session_term_id', $sessionTermID);
+        }
+
+        $data = $query->get();
+
+        $data = $data->groupBy('term')->map(function ($group, $term) {
+            return [
+                'term' => $term,
+                'students' => $group->map(function ($item) {
+                    return [
+                        'name' => $item->name,
+                        'amount_owed' => $item->amount_owed,
+                    ];
+                })->values()->all()
+            ];
+        })->values()->all();
+
+        return response()->json([
+            'data' => $data
+        ]);
     }
 
     public function compulsoryAnalytics(Request $request)
