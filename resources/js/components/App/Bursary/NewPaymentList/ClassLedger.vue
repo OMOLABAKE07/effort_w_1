@@ -419,6 +419,7 @@
         </div>
       </div>
 
+      
       <b-modal id="view-total-expected" size="xl" title="Compulsary" hide-footer>
         <CompulsaryAnalyticsModal :my_modal="$bvModal" />
       </b-modal>
