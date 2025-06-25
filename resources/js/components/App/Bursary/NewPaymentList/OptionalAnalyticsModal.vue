@@ -5,8 +5,16 @@
                 <div class="col-md-7">
                     <div class="card chart-card d-flex flex-column mb-5">
                         <div class="chart-container flex-fill ml-1">
-
-                            <BarChart :chartdata="chartData" :options="chartOptions" />
+                            <BarChart
+                                v-if="optionalAnalytics.length > 0"
+                                :chartdata="chartData"
+                                :options="chartOptions"
+                            />
+                            <div v-else>
+                                <p class="text-center alert alert-info mt-3">
+                                    No Data Available
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -23,98 +31,34 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td>Jss 1</td>
-                                    <td>15,800</td>
-                                    <td>65,000</td>
-                                    <td>65,000</td>
+                                <tr
+                                    v-for="item in optionalAnalytics"
+                                    :key="item.class_name"
+                                >
+                                    <td>{{ item.class_name }}</td>
+                                    <td>
+                                        {{ item.total_expected | toCurrency }}
+                                    </td>
+                                    <td>{{ item.total_paid | toCurrency }}</td>
+                                    <td>{{ item.balance | toCurrency }}</td>
                                 </tr>
-                                <tr>
-                                   
-                                      <td>Jss 2</td>
-                                   <td>45,678</td>
-                                    <td>5,678</td>
-                                    <td>10,000</td>
-                                </tr>
-                                <tr>
-                                    <td>Jss 3</td>
-                                    <td>50,600</td>
-                                    <td>50,600</td>
-                                    <td>50,000</td>
-                                </tr>
-                                <tr>
-                                     <td>SSS 1</td>
-                                    <td>50,600</td>
-                                    <td>45,678</td>
-                                    <td>9,854</td>
-                                </tr>
-                                <tr>
-                                     <td>SSS 2</td>
-                                    <td>50,600</td>
-                                    <td>35,678</td>
-                                    <td>23,456</td>
-                                </tr>
-                                <tr>
-                                     <td>SSS 3</td>
-                                    <td>50,600</td>
-                                    <td>65,758</td>
-                                    <td>23,869</td>
-                                </tr>
-                                <tr>
-                                     <td>Jss 3</td>
-                                    <td>50,600</td>
-                                    <td>65,575</td>
-                                    <td>28,869</td>
-                                </tr>
-                                <tr>
-                                     <td>Jss 3</td>
-                                    <td>50,600</td>
-                                    <td>98,096</td>
-                                    <td>18,960</td>
-                                </tr>
-                                <tr>
-                                     <td>Jss 3</td>
-                                    <td>50,600</td>
-                                    <td>76,578</td>
-                                    <td>36,578</td>
-                                </tr>
-                                <tr>
-                                     <td>Jss 3</td>
-                                    <td>50,600</td>
-                                    <td>76,768</td>
-                                    <td>25,768</td>
-                                </tr>
-                                <tr>
-                                    <td>Jss 3</td>
-                                    <td>50,600</td>
-                                    <td>66,786</td>
-                                    <td>70,000</td>
-                                </tr>
-                                <tr>
-                                    <td>Jss 3</td>
-                                    <td>50,600</td>
-                                    <td>150,000</td>
-                                    <td>98,787</td>
-                                </tr>
-                                <tr>
-                                    <td>Jss 3</td>
-                                    <td>50,600</td>
-                                    <td>45,678</td>
-                                    <td>30,567</td>
-                                </tr>
-                                <tr>
-                                    <td>Jss 3</td>
-                                    <td>50,600</td>
-                                    <td>98,789</td>
-                                    <td>29,678</td>
-                                </tr>
-                                <tr>
-                                    <td>Jss 3</td>
-                                    <td>50,600</td>
-                                    <td>45,678</td>
-                                    <td>23</td>
+                                <tr v-if="optionalAnalytics.length === 0">
+                                    <td
+                                        colspan="4"
+                                        class="text-center alert alert-info"
+                                    >
+                                        No data available
+                                    </td>
                                 </tr>
                             </tbody>
+                            <tfoot v-if="optionalAnalytics.length > 0">
+                                <tr class="font-weight-bold">
+                                    <td>Total</td>
+                                    <td>{{ totalExpected | toCurrency }}</td>
+                                    <td>{{ totalPaid | toCurrency }}</td>
+                                    <td>{{ totalBalance | toCurrency }}</td>
+                                </tr>
+                            </tfoot>
                         </table>
                     </div>
                 </div>
@@ -124,24 +68,22 @@
 </template>
 
 <script>
-import BarChart from '../../Bursary/NewPaymentList/ChartAnalytics.js';
-
+import BarChart from "../../Bursary/NewPaymentList/ChartAnalytics.js";
 
 export default {
+    props: {
+        my_modal: Object,
+        filter: {
+            type: Object,
+        },
+    },
     components: {
         BarChart,
     },
-    data() {
-        return {
-           chartData: {
-                labels: [
-                    "JSS 1 ", 
-                    "JSS 2",
-                    "JSS 3",
-                    "SSS 1",
-                    "SSS 2",
-                    "SSS 3",
-                ],
+    computed: {
+        chartData() {
+            return {
+                labels: this.optionalAnalytics.map((item) => item.class_name),
                 datasets: [
                     {
                         label: "Total Expected",
@@ -150,7 +92,9 @@ export default {
                         borderWidth: 1,
                         hoverBackgroundColor: "#4dc750",
                         hoverBorderColor: "#b6b5e7",
-                        data: [7, 15, 20, 12, 6],
+                        data: this.optionalAnalytics.map(
+                            (item) => item.total_expected
+                        ),
                     },
                     {
                         label: "Total Paid",
@@ -159,28 +103,124 @@ export default {
                         borderWidth: 1,
                         hoverBackgroundColor: "#99fa7b",
                         hoverBorderColor: "#d3fdc5",
-                        data: [13, 10, 35, 28, 28],
+                        data: this.optionalAnalytics.map(
+                            (item) => item.total_paid
+                        ),
+                    },
+                    {
+                        label: "Balance",
+                        backgroundColor: "#f8b7b7",
+                        borderColor: "#f44336",
+                        borderWidth: 1,
+                        hoverBackgroundColor: "#f44336",
+                        hoverBorderColor: "#f8b7b7",
+                        data: this.optionalAnalytics.map(
+                            (item) => item.balance
+                        ),
                     },
                 ],
-            },
+            };
+        },
+        totalExpected() {
+            return this.optionalAnalytics.reduce(
+                (sum, item) => sum + parseFloat(item.total_expected || 0),
+                0
+            );
+        },
+        totalPaid() {
+            return this.optionalAnalytics.reduce(
+                (sum, item) => sum + parseFloat(item.total_paid || 0),
+                0
+            );
+        },
+        totalBalance() {
+            return this.optionalAnalytics.reduce(
+                (sum, item) => sum + parseFloat(item.balance || 0),
+                0
+            );
+        },
+    },
+    data() {
+        return {
+            optionalAnalytics: [],
             chartOptions: {
                 responsive: true,
                 scales: {
-                    xAxes: [{
-                        ticks: {
-                            maxRotation: 45,
-                            minRotation: 45,
+                    xAxes: [
+                        {
+                            ticks: {
+                                maxRotation: 45,
+                                minRotation: 45,
+                            },
                         },
-                    }],
-                    yAxes: [{
-                        ticks: {
-                            beginAtZero: true,
+                    ],
+                    yAxes: [
+                        {
+                            ticks: {
+                                beginAtZero: true,
+                                callback: function (value) {
+                                    return "₦" + value.toLocaleString("en-NG");
+                                },
+                            },
                         },
-                    }],
+                    ],
+                },
+                tooltips: {
+                    callbacks: {
+                        label: function (tooltipItem, data) {
+                            let label =
+                                data.datasets[tooltipItem.datasetIndex].label ||
+                                "";
+                            let value = tooltipItem.yLabel;
+                            return `${label}: ₦${value.toLocaleString(
+                                "en-NG"
+                            )}`;
+                        },
+                    },
                 },
             },
-
         };
+    },
+    filters: {
+        toCurrency(value) {
+            const num = parseFloat(value);
+            if (!isNaN(num)) {
+                return new Intl.NumberFormat("en-NG", {
+                    style: "currency",
+                    currency: "NGN",
+                    minimumFractionDigits: 2,
+                }).format(num);
+            }
+            return value;
+        },
+    },
+    methods: {
+        close() {
+            this.$emit("close");
+        },
+        fetchOptionalAnalytics() {
+            this.loading = true;
+            axios
+                .post("/bursary/fetch-optional-analytics", {
+                    filters: this.filter,
+                })
+                .then((response) => {
+                    this.optionalAnalytics = response.data.analytics;
+                })
+                .catch((error) => {
+                    console.error(
+                        "Error fetching optional analytics classes:",
+                        error
+                    );
+                    this.optionalAnalytics = [];
+                })
+                .finally(() => {
+                    this.loading = false;
+                });
+        },
+    },
+    mounted() {
+        this.fetchOptionalAnalytics();
     },
 };
 </script>

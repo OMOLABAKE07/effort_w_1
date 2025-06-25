@@ -38,6 +38,14 @@ class Handler extends ExceptionHandler
      */
     public function report(Throwable $exception)
     {
+        // Workaround for Inspector crash: cast string code to int
+        if (!is_int($exception->getCode())) {
+            $exception = new \Exception(
+                $exception->getMessage(),
+                (int) $exception->getCode() ?: 0,
+                $exception
+            );
+        }
         parent::report($exception);
     }
 
