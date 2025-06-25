@@ -567,6 +567,9 @@ Route::middleware([
                 Route::post('/generate_excel', 'App\BursaryController@generateExcel')->name('bursary.generate_excel');
                 Route::get('/getClassesForClassLedger', 'App\BursaryController@getClassesForClassLedger')->name('bursary.getClassesForClassLedger');
                 Route::post('/delete-invoice', 'App\BursaryController@deleteInvoice')->name('bursary.delete_invoice');
+                Route::post('/compulsory-analytics', 'App\BursaryController@compulsoryAnalytics')->name('bursary.compulsory_analytics');
+                Route::post('/fetch-optional-analytics', 'App\BursaryController@fetchOptionalAnalytics')->name('bursary.fetch_optional_analytics');
+
 
 
                 Route::post('/newClassPayment', 'App\BursaryController@newClassPayment')->name('bursary.new_class_payment');
