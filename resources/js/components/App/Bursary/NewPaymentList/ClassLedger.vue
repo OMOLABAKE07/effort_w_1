@@ -147,8 +147,10 @@
                             <div class="widget-chart2 bg-vicious-stance custom-widget">
                                 <div class="widget-chart-content justify-content-center text-white widget-chart-flex">
                                     <div class="widget-title">
-                                        <h6>Total</h6>
-                                        <div class="">
+                                        <div class="d-flex gap-2 mt-5">
+                                            <h6>Total</h6>
+                                        </div>
+                                        <div class="mt-3">
                                             <span class="widget-numbers2 text-warning">{{
                                                 outstandingBalance | toCurrency
                                                 }}</span>
@@ -345,9 +347,9 @@
                                         <td>{{ Number(student.total_paid).toLocaleString() }}</td>
                                         <td v-if="showOutstanding">
                                             {{
-                                                Number(
-                                                    student.total_payable - student.total_paid
-                                                ).toLocaleString()
+                                            Number(
+                                            student.total_payable - student.total_paid
+                                            ).toLocaleString()
                                             }}
                                         </td>
                                         <td>
@@ -568,13 +570,25 @@ export default {
         },
     },
     methods: {
+        fixBursaryInvoiceBalanceNull() {
+            axios
+                .get("/fixBursaryInvoice")
+                .then((res) => {
+                    //   console.log("Fixed");
+                })
+                .catch((err) => {
+                    //   console.log("Not Fixed");
+                });
+        },
         toggleSession(value) {
             if (value.value == true) {
                 // Fetch data by session term
-                this.filter.activesessionTermID = "active"; // Set your session term ID
+                this.filter.activesessionTermID = ""; // Set your session term ID
+                this.filter.sessionTermID = "";
                 this.session = "Cumulative";
                 this.term = "Ledger";
                 this.newClassPayment();
+                this.fetchAnalytics(); // Update analytics for cumulative data
                 this.showOutstanding = value;
             } else {
                 // Fetch data normally
@@ -845,20 +859,9 @@ export default {
                 this.loading = false;
             });
     },
-    //     beforeCreate(){
-    //         axios
-    //         .get(this.$route("app.activeterm"))
-    //         .then(res => {
-    //             if (res.data.session) {
-    //                 this.show = true
-
-    //                 this.session = res.data.session
-    //                 this.term = res.data.term
-    //             }
-    //         })
-    //   },
     mounted() {
         this.getProgramme();
+        this.fixBursaryInvoiceBalanceNull();
         // this.fetchAnalytics();
     },
     watch: {
