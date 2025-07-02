@@ -1,6 +1,13 @@
 <template>
     <div>
         <div class="p-3" style="background-color: #f9f9f9">
+            <div class="header-section d-flex justify-content-end align-items-center mb-3">
+                <button class="btn btn-md btn-focus btn-custom" type="button" @click="generateOustandingAnalyticsExcel">
+                    <i class="fa fa-file-excel-o mr-2" aria-hidden="true" />
+                    <span>View In CSV Format</span>
+                    <i class="fa fa-spinner fa-pulse fa-fw" v-if="showPrintExcelLoading"></i>
+                </button>
+            </div>
             <div class="row mt-4">
                 <div class="col-md-7">
                     <div class="card chart-card d-flex flex-column mb-5">
@@ -44,6 +51,20 @@
             </div>
         </div>
         <b-modal id="breakdown-modal" size="xl" :title="'Outstanding Breakdown for ' + selectedSession" hide-footer>
+            <template #modal-header="{ close }">
+                <h5 class="modal-title">{{ 'Outstanding Breakdown for ' + selectedSession }}</h5>
+                <div class="header-button">
+                    <button class="btn btn-md btn-focus btn-custom" type="button"
+                        @click="generateOutstandingBreakdownExcel">
+                        <i class="fa fa-file-excel-o mr-2" aria-hidden="true" />
+                        <span>View In CSV Format</span>
+                        <i class="fa fa-spinner fa-pulse fa-fw" v-if="showPrintExcelLoading"></i>
+                    </button>
+                    <button class="btn btn-link" @click="close">
+                        <i class="fa fa-times"></i>
+                    </button>
+                </div>
+            </template>
             <div class="p-3">
                 <VueElementLoading :active="breakdownLoading" spinner="line-scale" color="var(--primary)" />
                 <div v-for="term in breakdownData" :key="term.term" class="mb-4">
@@ -96,6 +117,7 @@ export default {
             outstandingData: [],
             breakdownData: [],
             selectedSession: null,
+            showPrintExcelLoading: false,
             chartData: {
                 labels: [],
                 datasets: [
@@ -159,6 +181,34 @@ export default {
         },
     },
     methods: {
+        generateOutstandingBreakdownExcel() {
+            this.showPrintExcelLoading = true;
+            const encodedSession = encodeURIComponent(this.selectedSession); // Encode session (e.g., 2022/2023 -> 2022%2F2023)
+            console.log('Session:', this.selectedSession, 'Encoded:', encodedSession, 838);
+            axios
+                .post(`/bursary/outstanding-breakdown-excel/${encodedSession}`, { filters: this.filter }, { responseType: 'blob' })
+                .then((response) => {
+                    const fileURL = window.URL.createObjectURL(new Blob([response.data]));
+                    const fileLink = document.createElement('a');
+                    fileLink.href = fileURL;
+                    fileLink.setAttribute('download', `Outstanding_Breakdown_${this.selectedSession.replace('/', '_')}.csv`);
+                    document.body.appendChild(fileLink);
+                    fileLink.click();
+                    document.body.removeChild(fileLink);
+                    window.URL.revokeObjectURL(fileURL);
+                })
+                .catch((error) => {
+                    console.error('Error generating CSV:', error);
+                    this.$bvToast.toast('Failed to generate CSV file', {
+                        title: 'Error',
+                        variant: 'danger',
+                        solid: true,
+                    });
+                })
+                .finally(() => {
+                    this.showPrintExcelLoading = false;
+                });
+        },
         fetchOutstandingAnalytics() {
             this.loading = true;
             axios
@@ -227,6 +277,32 @@ export default {
                 datasets
             };
         },
+        generateOustandingAnalyticsExcel() {
+            this.showPrintExcelLoading = true;
+            axios
+                .post('/bursary/generate-outstanding-analytics-excel', { filters: this.filter }, { responseType: 'blob' })
+                .then((response) => {
+                    const fileURL = window.URL.createObjectURL(new Blob([response.data]));
+                    const fileLink = document.createElement('a');
+                    fileLink.href = fileURL;
+                    fileLink.setAttribute('download', 'Outstanding_Analytics.csv');
+                    document.body.appendChild(fileLink);
+                    fileLink.click();
+                    document.body.removeChild(fileLink);
+                    window.URL.revokeObjectURL(fileURL);
+                })
+                .catch((error) => {
+                    console.error('Error generating CSV:', error);
+                    this.$bvToast.toast('Failed to generate CSV file', {
+                        title: 'Error',
+                        variant: 'danger',
+                        solid: true,
+                    });
+                })
+                .finally(() => {
+                    this.showPrintExcelLoading = false;
+                });
+        },
     },
     mounted() {
         this.fetchOutstandingAnalytics();
@@ -259,5 +335,45 @@ a.text-primary {
 a.text-primary:hover {
     text-decoration: underline;
     color: #0056b3 !important;
+}
+
+.header-section {
+    height: 50px;
+    padding: 0 15px;
+}
+
+/* Style the button to prevent it from stretching */
+.btn-custom {
+    min-width: 180px;
+    /* Prevent button from shrinking too much */
+    max-width: 220px;
+    /* Prevent button from stretching too wide */
+    white-space: nowrap;
+    /* Keep button text on one line */
+}
+
+/* Style for the modal header button */
+.header-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    /* Space between the CSV button and close button */
+}
+
+/* Ensure the modal header aligns buttons correctly */
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+}
+
+/* Override any BootstrapVue styles causing the button to stretch */
+.d-flex.justify-content-end {
+    display: flex;
+    justify-content: flex-end;
+    width: auto;
+    /* Prevent stretching */
+    margin-bottom: 1rem;
 }
 </style>

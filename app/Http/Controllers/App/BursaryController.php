@@ -1678,6 +1678,101 @@ class BursaryController extends Controller
         ]);
     }
 
+    public function generateOutstandingAnalyticsExcel(Request $request)
+    {
+        $subschool_id = Cookie::get('current_sub_school');
+        $filters = $request->input('filters', []);
+        $progId = $filters['progId'] ?? null;
+        $classDescId = $filters['classDescId'] ?? null;
+        $sessionTermID = $filters['sessionTermID'] ?? null;
+        $activeSessionTermID = $filters['activesessionTermID'] ?? null;
+        $subschool_details = SubSchool::where('id', $subschool_id)->first()->sub_sch_name;
+
+        // Validate classDescId
+        if ($classDescId && !DB::table('class_descriptions')->where('id', $classDescId)->exists()) {
+            return response()->json(['error' => 'Invalid class description ID'], 400);
+        }
+
+        // Base query for calculating compulsory and optional balances
+        $baseQuery = function ($pay_option = null) use ($subschool_id, $progId, $classDescId, $sessionTermID, $activeSessionTermID) {
+            $query = BursaryInvoice::query()
+                ->join('bursary_schedules', 'bursary_invoices.bursary_schedule_id', '=', 'bursary_schedules.id')
+                ->join('bursary_payment_names', 'bursary_schedules.bursary_payment_name_id', '=', 'bursary_payment_names.id')
+                ->join('student_registrations', 'bursary_invoices.user_id', '=', 'student_registrations.user_id')
+                ->join('class_descriptions', 'student_registrations.class_description_id', '=', 'class_descriptions.id')
+                ->join('program_class', 'class_descriptions.program_class_id', '=', 'program_class.id')
+                ->join('classes', 'program_class.class_id', '=', 'classes.id')
+                ->join('session_terms', 'bursary_invoices.session_term_id', '=', 'session_terms.id')
+                ->join('sessions', 'session_terms.session_id', '=', 'sessions.id')
+                ->where('bursary_schedules.sub_school_id', $subschool_id);
+
+            if ($pay_option) {
+                $query->where('bursary_payment_names.pay_option', $pay_option);
+            }
+
+            if ($progId) {
+                $query->join('programmes', 'programmes.id', '=', 'student_registrations.programme_id')
+                    ->where('programmes.id', $progId);
+            }
+
+            if ($classDescId) {
+                $query->where('class_descriptions.id', $classDescId);
+            }
+
+            if ($activeSessionTermID === 'active' && empty($sessionTermID)) {
+                $activeSessionTerm = getActiveBursarySesTerm($subschool_id);
+                if ($activeSessionTerm) {
+                    $query->where('bursary_invoices.session_term_id', $activeSessionTerm->id);
+                }
+            } elseif ($sessionTermID) {
+                $query->where('bursary_invoices.session_term_id', $sessionTermID);
+            }
+
+            return $query;
+        };
+
+        // Combined query for compulsory and optional balances
+        $query = $baseQuery()
+            ->select(
+                'sessions.sesname as session',
+                DB::raw('SUM(bursary_schedules.amount) - SUM(CASE WHEN bursary_invoices.status = "complete" THEN bursary_invoices.paid_amount ELSE 0 END) as total_expected'),
+                DB::raw('CONCAT(classes.class_name, " ", class_descriptions.arm_name) as class'),
+                'class_descriptions.id as class_description_id'
+            )
+            ->groupBy('sessions.sesname', 'classes.class_name', 'class_descriptions.id', 'class_descriptions.arm_name');
+
+        $data = $query->get();
+
+        // Generate CSV
+        $filename = 'Outstanding_Analytics_' . date('Ymd_His') . '.csv';
+        $headers = [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => "attachment; filename=\"$filename\"",
+            'Cache-Control' => 'max-age=0',
+        ];
+
+        $callback = function () use ($data, $subschool_details) {
+            $file = fopen('php://output', 'w');
+
+            // Add CSV headers
+            fputcsv($file, ['Outstanding Analytics for ' . $subschool_details]);
+            fputcsv($file, ['Session', 'Total Expected (NGN)', 'Class']);
+
+            // Add data rows
+            foreach ($data as $row) {
+                fputcsv($file, [
+                    $row->session,
+                    number_format($row->total_expected, 2),
+                    $row->class,
+                ]);
+            }
+
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, $headers);
+    }
+
     /**
      * Fetch breakdown of outstanding balances for a specific session.
      *
@@ -1762,6 +1857,139 @@ class BursaryController extends Controller
         return response()->json([
             'data' => $data
         ]);
+    }
+
+    /**
+     * Generate Excel (CSV) for outstanding breakdown by session.
+     *
+     * @param Request $request
+     * @param string $session
+     * @return \Illuminate\Http\StreamedResponse
+     */
+    public function generateOutstandingBreakdownExcel(Request $request, $session)
+    {
+        $session = urldecode($session);
+        $subschool_id = Cookie::get('current_sub_school');
+        $filters = $request->input('filters', []);
+        $progId = $filters['progId'] ?? null;
+        $classDescId = $filters['classDescId'] ?? null;
+        $sessionTermID = $filters['sessionTermID'] ?? null;
+        $activeSessionTermID = $filters['activesessionTermID'] ?? null;
+        $subschool_details = SubSchool::where('id', $subschool_id)->first()->sub_sch_name;
+
+        // Validate classDescId
+        if ($classDescId && !DB::table('class_descriptions')->where('id', $classDescId)->exists()) {
+            return response()->json(['error' => 'Invalid class description ID'], 400);
+        }
+
+        // Fetch session terms for the given session
+        $sessionQuery = SessionTerm::whereHas('session', fn($query) => $query->where('sesname', $session));
+
+        if ($activeSessionTermID === 'active' && empty($sessionTermID)) {
+            $activeSessionTerm = getActiveBursarySesTerm($subschool_id);
+            if ($activeSessionTerm) {
+                $sessionQuery->where('session_terms.id', $activeSessionTerm->id);
+            }
+        }
+
+        $sessionTerms = $sessionQuery->pluck('id');
+
+        if ($sessionTerms->isEmpty()) {
+            return response()->json(['error' => 'No session terms found'], 404);
+        }
+
+        // Base query for calculating compulsory and optional balances
+        $baseQuery = function ($pay_option = null) use ($subschool_id, $progId, $classDescId, $sessionTermID, $sessionTerms) {
+            $query = BursaryInvoice::query()
+                ->join('bursary_schedules', 'bursary_invoices.bursary_schedule_id', '=', 'bursary_schedules.id')
+                ->join('bursary_payment_names', 'bursary_schedules.bursary_payment_name_id', '=', 'bursary_payment_names.id')
+                ->join('student_registrations', 'bursary_invoices.user_id', '=', 'student_registrations.user_id')
+                ->join('class_descriptions', 'student_registrations.class_description_id', '=', 'class_descriptions.id')
+                ->join('program_class', 'class_descriptions.program_class_id', '=', 'program_class.id')
+                ->join('classes', 'program_class.class_id', '=', 'classes.id')
+                ->join('session_terms', 'bursary_invoices.session_term_id', '=', 'session_terms.id')
+                ->join('terms', 'session_terms.term_id', '=', 'terms.id')
+                ->join('users', 'bursary_invoices.user_id', '=', 'users.id')
+                ->where('bursary_schedules.sub_school_id', $subschool_id)
+                ->whereIn('bursary_invoices.session_term_id', $sessionTerms);
+
+            if ($pay_option) {
+                $query->where('bursary_payment_names.pay_option', $pay_option);
+            }
+
+            if ($progId) {
+                $query->join('programmes', 'programmes.id', '=', 'student_registrations.programme_id')
+                    ->where('programmes.id', $progId);
+            }
+
+            if ($classDescId) {
+                $query->where('class_descriptions.id', $classDescId);
+            }
+
+            if ($sessionTermID) {
+                $query->where('bursary_invoices.session_term_id', $sessionTermID);
+            }
+
+            return $query;
+        };
+
+        // Calculate compulsory and optional balances per student
+        $query = $baseQuery()
+            ->select(
+                'terms.term_name as term',
+                'class_descriptions.id as class_description_id',
+                DB::raw('CONCAT(users.fname, " ", users.lname, " ", COALESCE(users.mname, "")) as name'),
+                DB::raw('SUM(bursary_schedules.amount) - SUM(CASE WHEN bursary_invoices.status = "complete" THEN bursary_invoices.paid_amount ELSE 0 END) as amount_owed')
+            )
+            ->groupBy('terms.term_name', 'users.id', 'users.fname', 'users.lname', 'users.mname', 'class_descriptions.id');
+
+        $data = $query->get();
+
+        // Group data by term
+        $groupedData = $data->groupBy('term')->map(function ($group, $term) {
+            return [
+                'term' => $term,
+                'students' => $group->map(function ($item) {
+                    return [
+                        'name' => $item->name,
+                        'amount_owed' => $item->amount_owed,
+                    ];
+                })->values()->all()
+            ];
+        })->values()->all();
+
+        // Generate CSV
+        $filename = 'Outstanding_Breakdown_' . str_replace('/', '_', $session) . '_' . date('Ymd_His') . '.csv';
+        $headers = [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => "attachment; filename=\"$filename\"",
+            'Cache-Control' => 'max-age=0',
+        ];
+
+        $callback = function () use ($groupedData, $subschool_details, $session) {
+            $file = fopen('php://output', 'w');
+
+            // Add CSV headers
+            fputcsv($file, ['Outstanding Breakdown for ' . $subschool_details . ' - Session: ' . $session]);
+            fputcsv($file, []); // Empty row for spacing
+
+            foreach ($groupedData as $termData) {
+                fputcsv($file, ['Term: ' . $termData['term']]);
+                fputcsv($file, ['S/N', 'Student Name', 'Amount Owed (NGN)']);
+                foreach ($termData['students'] as $index => $student) {
+                    fputcsv($file, [
+                        $index + 1,
+                        $student['name'],
+                        number_format($student['amount_owed'], 2),
+                    ]);
+                }
+                fputcsv($file, []); // Empty row for spacing
+            }
+
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, $headers);
     }
 
     public function compulsoryAnalytics(Request $request)
