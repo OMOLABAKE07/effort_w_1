@@ -1,6 +1,22 @@
 <template>
     <div>
         <div class="p-3" style="background-color: #f9f9f9">
+            <div
+                class="header-section d-flex justify-content-end align-items-center mb-3"
+            >
+                <button
+                    class="btn btn-md btn-focus btn-custom"
+                    type="button"
+                    @click="generateOptionalAnalyticsExcel"
+                >
+                    <i class="fa fa-file-excel-o mr-2" aria-hidden="true" />
+                    <span>View In CSV Format</span>
+                    <i
+                        class="fa fa-spinner fa-pulse fa-fw"
+                        v-if="showPrintExcelLoading"
+                    ></i>
+                </button>
+            </div>
             <div class="row mt-4">
                 <div class="col-md-7">
                     <div class="card chart-card d-flex flex-column mb-5">
@@ -33,14 +49,42 @@
                             <tbody>
                                 <tr
                                     v-for="item in optionalAnalytics"
-                                    :key="item.class_name"
+                                    :key="item.session + item.class_name"
                                 >
                                     <td>{{ item.class_name }}</td>
                                     <td>
                                         {{ item.total_expected | toCurrency }}
                                     </td>
-                                    <td>{{ item.total_paid | toCurrency }}</td>
-                                    <td>{{ item.balance | toCurrency }}</td>
+                                    <td>
+                                        <a
+                                            href="#"
+                                            class="text-primary"
+                                            @click.prevent="
+                                                showBreakdown(
+                                                    item.session,
+                                                    'paid',
+                                                    item.class_name
+                                                )
+                                            "
+                                        >
+                                            {{ item.total_paid | toCurrency }}
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <a
+                                            href="#"
+                                            class="text-primary"
+                                            @click.prevent="
+                                                showBreakdown(
+                                                    item.session,
+                                                    'owed',
+                                                    item.class_name
+                                                )
+                                            "
+                                        >
+                                            {{ item.balance | toCurrency }}
+                                        </a>
+                                    </td>
                                 </tr>
                                 <tr v-if="optionalAnalytics.length === 0">
                                     <td
@@ -64,11 +108,104 @@
                 </div>
             </div>
         </div>
+        <b-modal
+            id="breakdown-modal"
+            size="xl"
+            :title="
+                'Optional ' +
+                (breakdownMetric === 'paid' ? 'Paid' : 'Owed') +
+                ' Breakdown for ' +
+                selectedSession
+            "
+            hide-footer
+        >
+            <template #modal-header="{ close }">
+                <h5 class="modal-title">
+                    {{
+                        "Optional " +
+                        (breakdownMetric === "paid" ? "Paid" : "Owed") +
+                        " Breakdown for " +
+                        selectedSession
+                    }}
+                </h5>
+                <div class="header-button">
+                    <button
+                        class="btn btn-md btn-focus btn-custom"
+                        type="button"
+                        @click="generateOptionalBreakdownExcel"
+                    >
+                        <i class="fa fa-file-excel-o mr-2" aria-hidden="true" />
+                        <span>View In CSV Format</span>
+                        <i
+                            class="fa fa-spinner fa-pulse fa-fw"
+                            v-if="showPrintExcelLoading"
+                        ></i>
+                    </button>
+                    <button class="btn btn-link" @click="close">
+                        <i class="fa fa-times"></i>
+                    </button>
+                </div>
+            </template>
+            <div class="p-3">
+                <VueElementLoading
+                    :active="breakdownLoading"
+                    spinner="line-scale"
+                    color="var(--primary)"
+                />
+                <div
+                    v-for="term in breakdownData"
+                    :key="term.term"
+                    class="mb-4"
+                >
+                    <h5>{{ term.term }}</h5>
+                    <table class="table table-sm table-striped">
+                        <thead>
+                            <tr>
+                                <th>S/N</th>
+                                <th>Student Name</th>
+                                <th>
+                                    {{
+                                        breakdownMetric === "paid"
+                                            ? "Amount Paid"
+                                            : "Amount Owed"
+                                    }}
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr
+                                v-for="(student, index) in term.students"
+                                :key="index"
+                            >
+                                <td>{{ index + 1 }}</td>
+                                <td>{{ student.name }}</td>
+                                <td>
+                                    {{
+                                        (breakdownMetric === "paid"
+                                            ? student.amount_paid
+                                            : student.amount_owed) | toCurrency
+                                    }}
+                                </td>
+                            </tr>
+                            <tr v-if="!term.students.length">
+                                <td colspan="2" class="text-center">
+                                    No students owe for this term
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div v-if="!breakdownData.length" class="text-center">
+                    No breakdown data available
+                </div>
+            </div>
+        </b-modal>
     </div>
 </template>
 
 <script>
 import BarChart from "../../Bursary/NewPaymentList/ChartAnalytics.js";
+import VueElementLoading from "vue-element-loading";
 
 export default {
     props: {
@@ -78,6 +215,7 @@ export default {
         },
     },
     components: {
+        VueElementLoading,
         BarChart,
     },
     computed: {
@@ -142,7 +280,16 @@ export default {
     },
     data() {
         return {
+            loading: false,
+            selectedSession: null,
+            selectedClassName: null,
             optionalAnalytics: [],
+            paidStudents: [], // Store paid_students from response
+            owingStudents: [],
+            breakdownData: [],
+            breakdownLoading: false,
+            breakdownMetric: "owed",
+            showPrintExcelLoading: false,
             chartOptions: {
                 responsive: true,
                 scales: {
@@ -198,6 +345,7 @@ export default {
         close() {
             this.$emit("close");
         },
+
         fetchOptionalAnalytics() {
             this.loading = true;
             axios
@@ -206,6 +354,8 @@ export default {
                 })
                 .then((response) => {
                     this.optionalAnalytics = response.data.analytics;
+                    this.paidStudents = response.data.paid_students;
+                    this.owingStudents = response.data.owing_students;
                 })
                 .catch((error) => {
                     console.error(
@@ -213,9 +363,149 @@ export default {
                         error
                     );
                     this.optionalAnalytics = [];
+                    this.paidStudents = [];
+                    this.owingStudents = [];
                 })
                 .finally(() => {
                     this.loading = false;
+                });
+        },
+
+        showBreakdown(session, metric, class_name) {
+            this.selectedSession = this.paidStudents[0]?.session_name || null;
+            this.breakdownMetric = metric;
+            this.selectedClassName = class_name;
+            this.breakdownData = this.getBreakdownData(metric);
+            this.$bvModal.show("breakdown-modal");
+        },
+
+        getBreakdownData(metric) {
+            const dataSource =
+                metric === "paid" ? this.paidStudents : this.owingStudents;
+            const sessionData = dataSource.find(
+                (item) => item.session_name === this.selectedSession
+            );
+
+            if (!sessionData) {
+                return [];
+            }
+
+            return sessionData.term
+                .map((term) => {
+                    const filteredClasses = term.classes.filter((cls) =>
+                        cls.arms.some((arm) => {
+                            const fullClassName = `${
+                                cls.class_name
+                            } ${arm.arm_name.toUpperCase()}`;
+                            return fullClassName === this.selectedClassName;
+                        })
+                    );
+
+                    return {
+                        term: term.term,
+                        students: filteredClasses.flatMap((cls) =>
+                            cls.arms
+                                .filter((arm) => {
+                                    const fullClassName = `${
+                                        cls.class_name
+                                    } ${arm.arm_name.toUpperCase()}`;
+                                    return (
+                                        fullClassName === this.selectedClassName
+                                    );
+                                })
+                                .flatMap((arm) =>
+                                    arm.students.map((student) => ({
+                                        name: student.student_name,
+                                        amount_paid: student.paid_amount || 0,
+                                        amount_owed: student.balance || 0,
+                                    }))
+                                )
+                        ),
+                    };
+                })
+                .filter((term) => term.students.length > 0);
+        },
+
+        generateOptionalBreakdownExcel() {
+            this.showPrintExcelLoading = true;
+            const data = this.getBreakdownData(this.breakdownMetric);
+            axios
+                .post(
+                    "/bursary/generate-optional-breakdown-excel",
+                    {
+                        filters: this.filter,
+                        session: this.selectedSession,
+                        metric: this.breakdownMetric,
+                        data: data,
+                    },
+                    { responseType: "blob" }
+                )
+                .then((response) => {
+                    const fileURL = window.URL.createObjectURL(
+                        new Blob([response.data])
+                    );
+                    const fileLink = document.createElement("a");
+                    fileLink.href = fileURL;
+                    fileLink.setAttribute(
+                        "download",
+                        `Optional_${this.breakdownMetric}_Breakdown.csv`
+                    );
+                    document.body.appendChild(fileLink);
+                    fileLink.click();
+                    document.body.removeChild(fileLink);
+                    window.URL.revokeObjectURL(fileURL);
+                })
+                .catch((error) => {
+                    console.error("Error generating breakdown CSV:", error);
+                    this.$bvToast.toast(
+                        "Failed to generate breakdown CSV file",
+                        {
+                            title: "Error",
+                            variant: "danger",
+                            solid: true,
+                        }
+                    );
+                })
+                .finally(() => {
+                    this.showPrintExcelLoading = false;
+                });
+        },
+
+        generateOptionalAnalyticsExcel() {
+            this.showPrintExcelLoading = true;
+            axios
+                .post(
+                    "/bursary/generate-optional-analytics-excel",
+                    {
+                        filters: this.filter,
+                        analytics: this.optionalAnalytics,
+                        paid_students: this.paidStudents,
+                        owing_students: this.owingStudents,
+                    },
+                    { responseType: "blob" }
+                )
+                .then((response) => {
+                    const fileURL = window.URL.createObjectURL(
+                        new Blob([response.data])
+                    );
+                    const fileLink = document.createElement("a");
+                    fileLink.href = fileURL;
+                    fileLink.setAttribute("download", "Optional_Analytics.csv");
+                    document.body.appendChild(fileLink);
+                    fileLink.click();
+                    document.body.removeChild(fileLink);
+                    window.URL.revokeObjectURL(fileURL);
+                })
+                .catch((error) => {
+                    console.error("Error generating CSV:", error);
+                    this.$bvToast.toast("Failed to generate CSV file", {
+                        title: "Error",
+                        variant: "danger",
+                        solid: true,
+                    });
+                })
+                .finally(() => {
+                    this.showPrintExcelLoading = false;
                 });
         },
     },
@@ -244,5 +534,36 @@ a.text-primary {
 a.text-primary:hover {
     text-decoration: underline;
     color: #0056b3 !important;
+}
+
+.header-section {
+    height: 50px;
+    padding: 0 15px;
+}
+
+.btn-custom {
+    min-width: 180px;
+    max-width: 220px;
+    white-space: nowrap;
+}
+
+.header-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+}
+
+.d-flex.justify-content-end {
+    display: flex;
+    justify-content: flex-end;
+    width: auto;
+    margin-bottom: 1rem;
 }
 </style>

@@ -571,6 +571,8 @@ Route::middleware([
                 Route::post('/outstanding-breakdown/{session}', 'App\BursaryController@outstandingBreakdown')->name('bursary.outstanding_breakdown')->where('session', '.*');
                 Route::post('/compulsory-analytics', 'App\BursaryController@compulsoryAnalytics')->name('bursary.compulsory_analytics');
                 Route::post('/fetch-optional-analytics', 'App\BursaryController@fetchOptionalAnalytics')->name('bursary.fetch_optional_analytics');
+                Route::post('/generate-optional-analytics-excel', 'App\BursaryController@generateOptionalAnalyticsExcel')->name('bursary.generate_optional_analytics_excel');
+                Route::post('/generate-optional-breakdown-excel', 'App\BursaryController@generateOptionalBreakdownExcel')->name('bursary.generate_optional_breakdown_excel');
                 Route::post('/generate-outstanding-analytics-excel', 'App\BursaryController@generateOutstandingAnalyticsExcel')->name('bursary.generate_outstanding_analytics_excel');
                 Route::post('/outstanding-breakdown-excel/{session}', 'App\BursaryController@generateOutstandingBreakdownExcel')->name('bursary.generate_outstanding_breakdown_excel')->where('session', '.*');
 
