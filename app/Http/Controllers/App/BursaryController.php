@@ -814,178 +814,149 @@ class BursaryController extends Controller
         ]);
     }
 
+    // public function fetchAnalytics(Request $request)
+    // {
+    //     $ses_term = $request->filters['sessionTermID'];
+    //     $classDescID = $request->filters['classDescId'];
+    //     $prog_id = $request->filters['progId'];
+    //     $subschool_id = Cookie::get('current_sub_school');
+
+    //     $class_details = DB::table('class_descriptions as cd')
+    //         ->join('program_class as pc', 'pc.id', 'cd.program_class_id')
+    //         ->where('cd.id', $classDescID)->first();
+    //     $filters = $request->filters ?? [];
+
+    //     $totalCompschedule = BursaryInvoice::join('bursary_schedules', 'bursary_invoices.bursary_schedule_id', '=', 'bursary_schedules.id')
+    //         ->join('bursary_payment_names', 'bursary_schedules.bursary_payment_name_id', '=', 'bursary_payment_names.id')
+    //         ->join('classes', 'bursary_schedules.class_id', '=', 'classes.id')
+    //         ->join('programmes', 'programmes.division_id', '=', 'classes.division_id')
+    //         ->where('bursary_payment_names.pay_option', 'COMPULSORY')
+    //         ->where('bursary_schedules.sub_school_id', $subschool_id)
+
+
+    //         ->when(!empty($filters['sessionTermID']), function ($query) use ($ses_term) {
+    //             $query->where('bursary_invoices.session_term_id', $ses_term);
+    //         })
+    //         ->when(!empty($filters['classDescId']), function ($query) use ($classDescID) {
+    //             $query->where('bursary_schedules.class_id', $classDescID);
+    //         })
+    //         ->when(!empty($filters['progId']), function ($query) use ($prog_id) {
+    //             $query->where('programmes.id', $prog_id);
+    //         })
+
+    //         ->sum('schedule_amount');
+
+    //     $totalComptransaction = BursaryInvoice::join('bursary_schedules', 'bursary_invoices.bursary_schedule_id', 'bursary_schedules.id')
+
+    //         ->join('bursary_payment_names', 'bursary_schedules.bursary_payment_name_id', '=', 'bursary_payment_names.id')
+    //         ->join('classes', 'bursary_schedules.class_id', '=', 'classes.id')
+    //         ->join('programmes', 'programmes.division_id', '=', 'classes.division_id')
+    //         ->where('bursary_payment_names.pay_option', 'COMPULSORY')
+    //         ->where('bursary_schedules.sub_school_id', $subschool_id)
+    //         ->where('bursary_invoices.status', 'complete')
+
+
+
+    //         ->when(!empty($filters['sessionTermID']), function ($query) use ($ses_term) {
+    //             $query->where('bursary_invoices.session_term_id', $ses_term);
+    //         })
+    //         ->when(!empty($filters['classDescId']), function ($query) use ($classDescID) {
+    //             $query->where('bursary_schedules.class_id', $classDescID);
+    //         })
+    //         ->when(!empty($filters['progId']), function ($query) use ($prog_id) {
+    //             $query->where('programmes.id', $prog_id);
+    //         })
+
+    //         ->sum('bursary_invoices.paid_amount');
+
+
+    //     $totalCompbalance = $totalCompschedule - $totalComptransaction;
+
+
+    //     $totalOptionschedule = BursaryInvoice::join('bursary_schedules', 'bursary_invoices.bursary_schedule_id', 'bursary_schedules.id')
+    //         ->join('bursary_payment_names', 'bursary_schedules.bursary_payment_name_id', 'bursary_payment_names.id')
+    //         ->join('classes', 'bursary_schedules.class_id', '=', 'classes.id')
+    //         ->join('programmes', 'programmes.division_id', '=', 'classes.division_id')
+    //         ->where('bursary_payment_names.pay_option', 'OPTIONAL')
+    //         ->where('bursary_schedules.sub_school_id', $subschool_id)
+
+
+    //         ->when(!empty($filters['sessionTermID']), function ($query) use ($ses_term) {
+    //             $query->where('bursary_invoices.session_term_id', $ses_term);
+    //         })
+    //         ->when(!empty($filters['classDescId']), function ($query) use ($classDescID) {
+    //             $query->where('bursary_schedules.class_id', $classDescID);
+    //         })
+    //         ->when(!empty($filters['progId']), function ($query) use ($prog_id) {
+    //             $query->where('programmes.id', $prog_id);
+    //         })
+
+    //         ->sum('schedule_amount');
+
+
+    //     $totalOptransaction = BursaryInvoice::join('bursary_schedules', 'bursary_invoices.bursary_schedule_id', 'bursary_schedules.id')
+    //         ->join('bursary_payment_names', 'bursary_schedules.bursary_payment_name_id', 'bursary_payment_names.id')
+    //         ->join('classes', 'bursary_schedules.class_id', '=', 'classes.id')
+    //         ->join('programmes', 'programmes.division_id', '=', 'classes.division_id')
+    //         ->where('bursary_payment_names.pay_option', 'OPTIONAL')
+    //         ->where('bursary_schedules.sub_school_id', $subschool_id)
+
+
+
+    //         ->when(!empty($filters['sessionTermID']), function ($query) use ($ses_term) {
+    //             $query->where('bursary_invoices.session_term_id', $ses_term);
+    //         })
+    //         ->when(!empty($filters['classDescId']), function ($query) use ($classDescID) {
+    //             $query->where('bursary_schedules.class_id', $classDescID);
+    //         })
+    //         ->when(!empty($filters['progId']), function ($query) use ($prog_id) {
+    //             $query->where('programmes.id', $prog_id);
+    //         })
+
+    //         ->sum('bursary_invoices.paid_amount');
+
+
+    //     $totalOptbalance = $totalOptionschedule - $totalOptransaction;
+
+
+
+    //     $outstandingBalance = $totalCompbalance + $totalOptbalance;
+    //     return response()->json([
+    //         'totalCompschedule' => $totalCompschedule,
+    //         'totalOptionschedule' => $totalOptionschedule,
+    //         'totalComptransaction' => $totalComptransaction,
+    //         'totalOptransaction' => $totalOptransaction,
+    //         'totalCompbalance' => $totalCompbalance,
+    //         'totalOptbalance' => $totalOptbalance,
+    //         'outstandingBalance' => $outstandingBalance,
+    //         'subschool_id' => $subschool_id,
+    //         'class_id' => $class_details->class_id,
+    //         'ses_term' => $ses_term
+    //     ]);
+    // }
+
+
     public function fetchAnalytics(Request $request)
     {
-        $ses_term = $request->filters['sessionTermID'];
-        $classDescID = $request->filters['classDescId'];
-        $prog_id = $request->filters['progId'];
+        $filters = $request->filters ?? [];
+        $ses_term = $filters['sessionTermID'] ?? null;
+        $classDescID = $filters['classDescId'] ?? null;
+        $prog_id = $filters['progId'] ?? null;
         $subschool_id = Cookie::get('current_sub_school');
 
         $class_details = DB::table('class_descriptions as cd')
             ->join('program_class as pc', 'pc.id', 'cd.program_class_id')
             ->where('cd.id', $classDescID)->first();
-        $filters = $request->filters ?? [];
 
-        $totalCompschedule = BursaryInvoice::join('bursary_schedules', 'bursary_invoices.bursary_schedule_id', '=', 'bursary_schedules.id')
-            ->join('bursary_payment_names', 'bursary_schedules.bursary_payment_name_id', '=', 'bursary_payment_names.id')
-            ->join('classes', 'bursary_schedules.class_id', '=', 'classes.id')
-            ->join('programmes', 'programmes.division_id', '=', 'classes.division_id')
-            ->where('bursary_payment_names.pay_option', 'COMPULSORY')
-            ->where('bursary_schedules.sub_school_id', $subschool_id)
-
-
-            ->when(!empty($filters['sessionTermID']), function ($query) use ($ses_term) {
-                $query->where('bursary_invoices.session_term_id', $ses_term);
-            })
-            ->when(!empty($filters['classDescId']), function ($query) use ($classDescID) {
-                $query->where('bursary_schedules.class_id', $classDescID);
-            })
-            ->when(!empty($filters['progId']), function ($query) use ($prog_id) {
-                $query->where('programmes.id', $prog_id);
-            })
-
-            ->sum('schedule_amount');
-
-        $totalComptransaction = BursaryInvoice::join('bursary_schedules', 'bursary_invoices.bursary_schedule_id', 'bursary_schedules.id')
-
-            ->join('bursary_payment_names', 'bursary_schedules.bursary_payment_name_id', '=', 'bursary_payment_names.id')
-            ->join('classes', 'bursary_schedules.class_id', '=', 'classes.id')
-            ->join('programmes', 'programmes.division_id', '=', 'classes.division_id')
-            ->where('bursary_payment_names.pay_option', 'COMPULSORY')
-            ->where('bursary_schedules.sub_school_id', $subschool_id)
-            ->where('bursary_invoices.status', 'complete')
-
-
-
-            ->when(!empty($filters['sessionTermID']), function ($query) use ($ses_term) {
-                $query->where('bursary_invoices.session_term_id', $ses_term);
-            })
-            ->when(!empty($filters['classDescId']), function ($query) use ($classDescID) {
-                $query->where('bursary_schedules.class_id', $classDescID);
-            })
-            ->when(!empty($filters['progId']), function ($query) use ($prog_id) {
-                $query->where('programmes.id', $prog_id);
-            })
-
-            ->sum('bursary_invoices.paid_amount');
-
+        $totalCompschedule = calculateScheduleOrTransaction('COMPULSORY', 'schedule_amount', false, $filters, $subschool_id);
+        $totalComptransaction = calculateScheduleOrTransaction('COMPULSORY', 'paid_amount', true, $filters, $subschool_id);
+        $totalOptionschedule = calculateScheduleOrTransaction('OPTIONAL', 'schedule_amount', false, $filters, $subschool_id);
+        $totalOptransaction = calculateScheduleOrTransaction('OPTIONAL', 'paid_amount', true, $filters, $subschool_id);
 
         $totalCompbalance = $totalCompschedule - $totalComptransaction;
-
-
-        $totalOptionschedule = BursaryInvoice::join('bursary_schedules', 'bursary_invoices.bursary_schedule_id', 'bursary_schedules.id')
-            ->join('bursary_payment_names', 'bursary_schedules.bursary_payment_name_id', 'bursary_payment_names.id')
-            ->join('classes', 'bursary_schedules.class_id', '=', 'classes.id')
-            ->join('programmes', 'programmes.division_id', '=', 'classes.division_id')
-            ->where('bursary_payment_names.pay_option', 'OPTIONAL')
-            ->where('bursary_schedules.sub_school_id', $subschool_id)
-
-
-            ->when(!empty($filters['sessionTermID']), function ($query) use ($ses_term) {
-                $query->where('bursary_invoices.session_term_id', $ses_term);
-            })
-            ->when(!empty($filters['classDescId']), function ($query) use ($classDescID) {
-                $query->where('bursary_schedules.class_id', $classDescID);
-            })
-            ->when(!empty($filters['progId']), function ($query) use ($prog_id) {
-                $query->where('programmes.id', $prog_id);
-            })
-
-            ->sum('schedule_amount');
-
-
-        $totalOptransaction = BursaryInvoice::join('bursary_schedules', 'bursary_invoices.bursary_schedule_id', 'bursary_schedules.id')
-            ->join('bursary_payment_names', 'bursary_schedules.bursary_payment_name_id', 'bursary_payment_names.id')
-            ->join('classes', 'bursary_schedules.class_id', '=', 'classes.id')
-            ->join('programmes', 'programmes.division_id', '=', 'classes.division_id')
-            ->where('bursary_payment_names.pay_option', 'OPTIONAL')
-            ->where('bursary_schedules.sub_school_id', $subschool_id)
-
-
-
-            ->when(!empty($filters['sessionTermID']), function ($query) use ($ses_term) {
-                $query->where('bursary_invoices.session_term_id', $ses_term);
-            })
-            ->when(!empty($filters['classDescId']), function ($query) use ($classDescID) {
-                $query->where('bursary_schedules.class_id', $classDescID);
-            })
-            ->when(!empty($filters['progId']), function ($query) use ($prog_id) {
-                $query->where('programmes.id', $prog_id);
-            })
-
-            ->sum('bursary_invoices.paid_amount');
-
-
         $totalOptbalance = $totalOptionschedule - $totalOptransaction;
-
-
-        // $totalOptbalance = BursaryInvoice::join('bursary_schedules','bursary_invoices.bursary_schedule_id','bursary_schedules.id')->join('bursary_payment_names','bursary_schedules.bursary_payment_name_id','bursary_payment_names.id')
-        // ->where('bursary_payment_names.pay_option','OPTIONAL')
-        // ->where('bursary_schedules.sub_school_id',$subschool_id)->sum('balance');
-
-
-
-        // return [ $totalCompscheduleTrans,$totalOptionscheduleTrans,$totalCompschedule,$totalOptionschedule];
-
-
-
-
-        // Fetching payments for compulsory schedule
-        // $totalCompschedule = BursarySchedule::where([
-        //     ['sub_school_id', $subschool_id],
-        //     ['session_term_id', $ses_term],
-        //     ['class_id', $class_details->class_id],
-        //     ['status', 'active']
-        // ])->whereHas('paymentname', function ($query) {
-        //     $query->where(['pay_option' => 'COMPULSORY', 'status' => 'active']);
-        // })->sum('amount');
-
-        // Fetching payments for optional schedule
-        // $totalOptionschedule = BursarySchedule::where([
-        //     ['sub_school_id', $subschool_id],
-        //     ['session_term_id', $ses_term],
-        //     ['class_id', $class_details->class_id],
-        //     ['status', 'active']
-        // ])->whereHas('paymentname', function ($query) {
-        //     $query->where(['pay_option' => 'OPTIONAL', 'status' => 'active']);
-        // })->sum('amount');
-
-        // // Fetching compulsory transactions
-        // $totalComptransaction = BursaryPaymentTransaction::join('bursary_schedules', function($query) {
-        //         $query->on('bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
-        //                 ->where('bursary_schedules.status', 'active');
-        //     })
-        //     ->join('bursary_payment_names', function ($q) {
-        //         $q->on('bursary_payment_names.id', '=', 'bursary_schedules.bursary_payment_name_id')
-        //             ->where('bursary_payment_names.status', 'active');
-        //     })
-        //     ->where('bursary_schedules.sub_school_id', $subschool_id)
-        //     ->where('bursary_schedules.class_id', $class_details->class_id)
-        //     ->where('bursary_payment_names.pay_option', 'COMPULSORY')
-        //     ->where('bursary_payment_transactions.session_term_id', $ses_term)
-        //     ->where('bursary_payment_transactions.status', 'APPROVED')
-        //     ->sum('amount_paid');
-
-        // // Fetching optional transactions
-        // $totalOptransaction = BursaryPaymentTransaction::join('bursary_schedules', function($query) {
-        //     $query->on('bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
-        //             ->where('bursary_schedules.status', 'active');
-        // })
-        // ->join('bursary_payment_names', function ($q) {
-        //     $q->on('bursary_payment_names.id', '=', 'bursary_schedules.bursary_payment_name_id')
-        //         ->where('bursary_payment_names.status', 'active');
-        // })
-        // ->where('bursary_schedules.sub_school_id', $subschool_id)
-        // ->where('bursary_schedules.class_id', $class_details->class_id)
-        // ->where('bursary_payment_names.pay_option', 'OPTIONAL')
-        // ->where('bursary_payment_transactions.session_term_id', $ses_term)
-        // ->where('bursary_payment_transactions.status', 'APPROVED')
-        // ->sum('amount_paid');
-
-        // Calculate totals
-        // $totalCompbalance = $totalCompschedule - $totalComptransaction;
-        // $totalOptbalance = $totalOptionschedule - $totalOptransaction;
         $outstandingBalance = $totalCompbalance + $totalOptbalance;
+
         return response()->json([
             'totalCompschedule' => $totalCompschedule,
             'totalOptionschedule' => $totalOptionschedule,
@@ -995,11 +966,10 @@ class BursaryController extends Controller
             'totalOptbalance' => $totalOptbalance,
             'outstandingBalance' => $outstandingBalance,
             'subschool_id' => $subschool_id,
-            'class_id' => $class_details->class_id,
+            'class_id' => $class_details->class_id ?? null,
             'ses_term' => $ses_term
         ]);
     }
-
 
     ///function to print receipt
     public function printReceipt(Request $request)
