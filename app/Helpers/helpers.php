@@ -1273,3 +1273,47 @@ function getBase64ImageAttribute($imageUrl)
     // Return the base64 representation of the image
     return "data:image/jpeg;base64," . $base64Image;
 }
+
+function calculateScheduleOrTransaction($payOption, $sumColumn, $isTransaction, $filters, $subschool_id)
+{
+
+    $ses_term = $filters['sessionTermID'] ?? null;
+    // dd($ses_term);
+    $classDescID = $filters['classDescId'] ?? null;
+    $prog_id = $filters['progId'] ?? null;
+
+    $query = BursaryInvoice::join('bursary_schedules', 'bursary_invoices.bursary_schedule_id', '=', 'bursary_schedules.id')
+        ->join('bursary_payment_names', 'bursary_schedules.bursary_payment_name_id', '=', 'bursary_payment_names.id')
+        ->join('classes', 'bursary_schedules.class_id', '=', 'classes.id')
+        ->join('program_class', 'program_class.class_id', '=', 'classes.id')
+        ->join('programmes', 'programmes.id', '=', 'program_class.program_id')
+        ->join('student_registrations', 'student_registrations.user_id', '=', 'bursary_invoices.user_id')
+        ->where('bursary_payment_names.pay_option', $payOption)
+        ->where('bursary_schedules.sub_school_id', $subschool_id);
+
+    if ($isTransaction) {
+        $query->where('bursary_invoices.status', 'complete');
+    }
+
+    if (!empty($ses_term)) {
+        $query->where('bursary_invoices.session_term_id', $ses_term)
+            ->where('student_registrations.session_term_id', $ses_term);
+    }
+
+    if (!empty($classDescID)) {
+        // $query->whereIn('bursary_schedules.class_id', function ($subQuery) use ($classDescID) {
+        //     $subQuery->select('program_class.class_id')
+        //         ->from('class_descriptions')
+        //         ->join('program_class', 'class_descriptions.program_class_id', '=', 'program_class.id')
+        //         ->where('class_descriptions.id', $classDescID);
+        // });
+
+        $query->where('student_registrations.class_description_id', $classDescID);
+    }
+
+    if (!empty($prog_id)) {
+        $query->where('programmes.id', $prog_id);
+    }
+
+    return $query->sum("bursary_invoices.$sumColumn");
+}
