@@ -814,178 +814,149 @@ class BursaryController extends Controller
         ]);
     }
 
+    // public function fetchAnalytics(Request $request)
+    // {
+    //     $ses_term = $request->filters['sessionTermID'];
+    //     $classDescID = $request->filters['classDescId'];
+    //     $prog_id = $request->filters['progId'];
+    //     $subschool_id = Cookie::get('current_sub_school');
+
+    //     $class_details = DB::table('class_descriptions as cd')
+    //         ->join('program_class as pc', 'pc.id', 'cd.program_class_id')
+    //         ->where('cd.id', $classDescID)->first();
+    //     $filters = $request->filters ?? [];
+
+    //     $totalCompschedule = BursaryInvoice::join('bursary_schedules', 'bursary_invoices.bursary_schedule_id', '=', 'bursary_schedules.id')
+    //         ->join('bursary_payment_names', 'bursary_schedules.bursary_payment_name_id', '=', 'bursary_payment_names.id')
+    //         ->join('classes', 'bursary_schedules.class_id', '=', 'classes.id')
+    //         ->join('programmes', 'programmes.division_id', '=', 'classes.division_id')
+    //         ->where('bursary_payment_names.pay_option', 'COMPULSORY')
+    //         ->where('bursary_schedules.sub_school_id', $subschool_id)
+
+
+    //         ->when(!empty($filters['sessionTermID']), function ($query) use ($ses_term) {
+    //             $query->where('bursary_invoices.session_term_id', $ses_term);
+    //         })
+    //         ->when(!empty($filters['classDescId']), function ($query) use ($classDescID) {
+    //             $query->where('bursary_schedules.class_id', $classDescID);
+    //         })
+    //         ->when(!empty($filters['progId']), function ($query) use ($prog_id) {
+    //             $query->where('programmes.id', $prog_id);
+    //         })
+
+    //         ->sum('schedule_amount');
+
+    //     $totalComptransaction = BursaryInvoice::join('bursary_schedules', 'bursary_invoices.bursary_schedule_id', 'bursary_schedules.id')
+
+    //         ->join('bursary_payment_names', 'bursary_schedules.bursary_payment_name_id', '=', 'bursary_payment_names.id')
+    //         ->join('classes', 'bursary_schedules.class_id', '=', 'classes.id')
+    //         ->join('programmes', 'programmes.division_id', '=', 'classes.division_id')
+    //         ->where('bursary_payment_names.pay_option', 'COMPULSORY')
+    //         ->where('bursary_schedules.sub_school_id', $subschool_id)
+    //         ->where('bursary_invoices.status', 'complete')
+
+
+
+    //         ->when(!empty($filters['sessionTermID']), function ($query) use ($ses_term) {
+    //             $query->where('bursary_invoices.session_term_id', $ses_term);
+    //         })
+    //         ->when(!empty($filters['classDescId']), function ($query) use ($classDescID) {
+    //             $query->where('bursary_schedules.class_id', $classDescID);
+    //         })
+    //         ->when(!empty($filters['progId']), function ($query) use ($prog_id) {
+    //             $query->where('programmes.id', $prog_id);
+    //         })
+
+    //         ->sum('bursary_invoices.paid_amount');
+
+
+    //     $totalCompbalance = $totalCompschedule - $totalComptransaction;
+
+
+    //     $totalOptionschedule = BursaryInvoice::join('bursary_schedules', 'bursary_invoices.bursary_schedule_id', 'bursary_schedules.id')
+    //         ->join('bursary_payment_names', 'bursary_schedules.bursary_payment_name_id', 'bursary_payment_names.id')
+    //         ->join('classes', 'bursary_schedules.class_id', '=', 'classes.id')
+    //         ->join('programmes', 'programmes.division_id', '=', 'classes.division_id')
+    //         ->where('bursary_payment_names.pay_option', 'OPTIONAL')
+    //         ->where('bursary_schedules.sub_school_id', $subschool_id)
+
+
+    //         ->when(!empty($filters['sessionTermID']), function ($query) use ($ses_term) {
+    //             $query->where('bursary_invoices.session_term_id', $ses_term);
+    //         })
+    //         ->when(!empty($filters['classDescId']), function ($query) use ($classDescID) {
+    //             $query->where('bursary_schedules.class_id', $classDescID);
+    //         })
+    //         ->when(!empty($filters['progId']), function ($query) use ($prog_id) {
+    //             $query->where('programmes.id', $prog_id);
+    //         })
+
+    //         ->sum('schedule_amount');
+
+
+    //     $totalOptransaction = BursaryInvoice::join('bursary_schedules', 'bursary_invoices.bursary_schedule_id', 'bursary_schedules.id')
+    //         ->join('bursary_payment_names', 'bursary_schedules.bursary_payment_name_id', 'bursary_payment_names.id')
+    //         ->join('classes', 'bursary_schedules.class_id', '=', 'classes.id')
+    //         ->join('programmes', 'programmes.division_id', '=', 'classes.division_id')
+    //         ->where('bursary_payment_names.pay_option', 'OPTIONAL')
+    //         ->where('bursary_schedules.sub_school_id', $subschool_id)
+
+
+
+    //         ->when(!empty($filters['sessionTermID']), function ($query) use ($ses_term) {
+    //             $query->where('bursary_invoices.session_term_id', $ses_term);
+    //         })
+    //         ->when(!empty($filters['classDescId']), function ($query) use ($classDescID) {
+    //             $query->where('bursary_schedules.class_id', $classDescID);
+    //         })
+    //         ->when(!empty($filters['progId']), function ($query) use ($prog_id) {
+    //             $query->where('programmes.id', $prog_id);
+    //         })
+
+    //         ->sum('bursary_invoices.paid_amount');
+
+
+    //     $totalOptbalance = $totalOptionschedule - $totalOptransaction;
+
+
+
+    //     $outstandingBalance = $totalCompbalance + $totalOptbalance;
+    //     return response()->json([
+    //         'totalCompschedule' => $totalCompschedule,
+    //         'totalOptionschedule' => $totalOptionschedule,
+    //         'totalComptransaction' => $totalComptransaction,
+    //         'totalOptransaction' => $totalOptransaction,
+    //         'totalCompbalance' => $totalCompbalance,
+    //         'totalOptbalance' => $totalOptbalance,
+    //         'outstandingBalance' => $outstandingBalance,
+    //         'subschool_id' => $subschool_id,
+    //         'class_id' => $class_details->class_id,
+    //         'ses_term' => $ses_term
+    //     ]);
+    // }
+
+
     public function fetchAnalytics(Request $request)
     {
-        $ses_term = $request->filters['sessionTermID'];
-        $classDescID = $request->filters['classDescId'];
-        $prog_id = $request->filters['progId'];
+        $filters = $request->filters ?? [];
+        $ses_term = $filters['sessionTermID'] ?? null;
+        $classDescID = $filters['classDescId'] ?? null;
+        $prog_id = $filters['progId'] ?? null;
         $subschool_id = Cookie::get('current_sub_school');
 
         $class_details = DB::table('class_descriptions as cd')
             ->join('program_class as pc', 'pc.id', 'cd.program_class_id')
             ->where('cd.id', $classDescID)->first();
-        $filters = $request->filters ?? [];
 
-        $totalCompschedule = BursaryInvoice::join('bursary_schedules', 'bursary_invoices.bursary_schedule_id', '=', 'bursary_schedules.id')
-            ->join('bursary_payment_names', 'bursary_schedules.bursary_payment_name_id', '=', 'bursary_payment_names.id')
-            ->join('classes', 'bursary_schedules.class_id', '=', 'classes.id')
-            ->join('programmes', 'programmes.division_id', '=', 'classes.division_id')
-            ->where('bursary_payment_names.pay_option', 'COMPULSORY')
-            ->where('bursary_schedules.sub_school_id', $subschool_id)
-
-
-            ->when(!empty($filters['sessionTermID']), function ($query) use ($ses_term) {
-                $query->where('bursary_invoices.session_term_id', $ses_term);
-            })
-            ->when(!empty($filters['classDescId']), function ($query) use ($classDescID) {
-                $query->where('bursary_schedules.class_id', $classDescID);
-            })
-            ->when(!empty($filters['progId']), function ($query) use ($prog_id) {
-                $query->where('programmes.id', $prog_id);
-            })
-
-            ->sum('schedule_amount');
-
-        $totalComptransaction = BursaryInvoice::join('bursary_schedules', 'bursary_invoices.bursary_schedule_id', 'bursary_schedules.id')
-
-            ->join('bursary_payment_names', 'bursary_schedules.bursary_payment_name_id', '=', 'bursary_payment_names.id')
-            ->join('classes', 'bursary_schedules.class_id', '=', 'classes.id')
-            ->join('programmes', 'programmes.division_id', '=', 'classes.division_id')
-            ->where('bursary_payment_names.pay_option', 'COMPULSORY')
-            ->where('bursary_schedules.sub_school_id', $subschool_id)
-            ->where('bursary_invoices.status', 'complete')
-
-
-
-            ->when(!empty($filters['sessionTermID']), function ($query) use ($ses_term) {
-                $query->where('bursary_invoices.session_term_id', $ses_term);
-            })
-            ->when(!empty($filters['classDescId']), function ($query) use ($classDescID) {
-                $query->where('bursary_schedules.class_id', $classDescID);
-            })
-            ->when(!empty($filters['progId']), function ($query) use ($prog_id) {
-                $query->where('programmes.id', $prog_id);
-            })
-
-            ->sum('bursary_invoices.paid_amount');
-
+        $totalCompschedule = calculateScheduleOrTransaction('COMPULSORY', 'schedule_amount', false, $filters, $subschool_id);
+        $totalComptransaction = calculateScheduleOrTransaction('COMPULSORY', 'paid_amount', true, $filters, $subschool_id);
+        $totalOptionschedule = calculateScheduleOrTransaction('OPTIONAL', 'schedule_amount', false, $filters, $subschool_id);
+        $totalOptransaction = calculateScheduleOrTransaction('OPTIONAL', 'paid_amount', true, $filters, $subschool_id);
 
         $totalCompbalance = $totalCompschedule - $totalComptransaction;
-
-
-        $totalOptionschedule = BursaryInvoice::join('bursary_schedules', 'bursary_invoices.bursary_schedule_id', 'bursary_schedules.id')
-            ->join('bursary_payment_names', 'bursary_schedules.bursary_payment_name_id', 'bursary_payment_names.id')
-            ->join('classes', 'bursary_schedules.class_id', '=', 'classes.id')
-            ->join('programmes', 'programmes.division_id', '=', 'classes.division_id')
-            ->where('bursary_payment_names.pay_option', 'OPTIONAL')
-            ->where('bursary_schedules.sub_school_id', $subschool_id)
-
-
-            ->when(!empty($filters['sessionTermID']), function ($query) use ($ses_term) {
-                $query->where('bursary_invoices.session_term_id', $ses_term);
-            })
-            ->when(!empty($filters['classDescId']), function ($query) use ($classDescID) {
-                $query->where('bursary_schedules.class_id', $classDescID);
-            })
-            ->when(!empty($filters['progId']), function ($query) use ($prog_id) {
-                $query->where('programmes.id', $prog_id);
-            })
-
-            ->sum('schedule_amount');
-
-
-        $totalOptransaction = BursaryInvoice::join('bursary_schedules', 'bursary_invoices.bursary_schedule_id', 'bursary_schedules.id')
-            ->join('bursary_payment_names', 'bursary_schedules.bursary_payment_name_id', 'bursary_payment_names.id')
-            ->join('classes', 'bursary_schedules.class_id', '=', 'classes.id')
-            ->join('programmes', 'programmes.division_id', '=', 'classes.division_id')
-            ->where('bursary_payment_names.pay_option', 'OPTIONAL')
-            ->where('bursary_schedules.sub_school_id', $subschool_id)
-
-
-
-            ->when(!empty($filters['sessionTermID']), function ($query) use ($ses_term) {
-                $query->where('bursary_invoices.session_term_id', $ses_term);
-            })
-            ->when(!empty($filters['classDescId']), function ($query) use ($classDescID) {
-                $query->where('bursary_schedules.class_id', $classDescID);
-            })
-            ->when(!empty($filters['progId']), function ($query) use ($prog_id) {
-                $query->where('programmes.id', $prog_id);
-            })
-
-            ->sum('bursary_invoices.paid_amount');
-
-
         $totalOptbalance = $totalOptionschedule - $totalOptransaction;
-
-
-        // $totalOptbalance = BursaryInvoice::join('bursary_schedules','bursary_invoices.bursary_schedule_id','bursary_schedules.id')->join('bursary_payment_names','bursary_schedules.bursary_payment_name_id','bursary_payment_names.id')
-        // ->where('bursary_payment_names.pay_option','OPTIONAL')
-        // ->where('bursary_schedules.sub_school_id',$subschool_id)->sum('balance');
-
-
-
-        // return [ $totalCompscheduleTrans,$totalOptionscheduleTrans,$totalCompschedule,$totalOptionschedule];
-
-
-
-
-        // Fetching payments for compulsory schedule
-        // $totalCompschedule = BursarySchedule::where([
-        //     ['sub_school_id', $subschool_id],
-        //     ['session_term_id', $ses_term],
-        //     ['class_id', $class_details->class_id],
-        //     ['status', 'active']
-        // ])->whereHas('paymentname', function ($query) {
-        //     $query->where(['pay_option' => 'COMPULSORY', 'status' => 'active']);
-        // })->sum('amount');
-
-        // Fetching payments for optional schedule
-        // $totalOptionschedule = BursarySchedule::where([
-        //     ['sub_school_id', $subschool_id],
-        //     ['session_term_id', $ses_term],
-        //     ['class_id', $class_details->class_id],
-        //     ['status', 'active']
-        // ])->whereHas('paymentname', function ($query) {
-        //     $query->where(['pay_option' => 'OPTIONAL', 'status' => 'active']);
-        // })->sum('amount');
-
-        // // Fetching compulsory transactions
-        // $totalComptransaction = BursaryPaymentTransaction::join('bursary_schedules', function($query) {
-        //         $query->on('bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
-        //                 ->where('bursary_schedules.status', 'active');
-        //     })
-        //     ->join('bursary_payment_names', function ($q) {
-        //         $q->on('bursary_payment_names.id', '=', 'bursary_schedules.bursary_payment_name_id')
-        //             ->where('bursary_payment_names.status', 'active');
-        //     })
-        //     ->where('bursary_schedules.sub_school_id', $subschool_id)
-        //     ->where('bursary_schedules.class_id', $class_details->class_id)
-        //     ->where('bursary_payment_names.pay_option', 'COMPULSORY')
-        //     ->where('bursary_payment_transactions.session_term_id', $ses_term)
-        //     ->where('bursary_payment_transactions.status', 'APPROVED')
-        //     ->sum('amount_paid');
-
-        // // Fetching optional transactions
-        // $totalOptransaction = BursaryPaymentTransaction::join('bursary_schedules', function($query) {
-        //     $query->on('bursary_schedules.id', '=', 'bursary_payment_transactions.bursary_schedule_id')
-        //             ->where('bursary_schedules.status', 'active');
-        // })
-        // ->join('bursary_payment_names', function ($q) {
-        //     $q->on('bursary_payment_names.id', '=', 'bursary_schedules.bursary_payment_name_id')
-        //         ->where('bursary_payment_names.status', 'active');
-        // })
-        // ->where('bursary_schedules.sub_school_id', $subschool_id)
-        // ->where('bursary_schedules.class_id', $class_details->class_id)
-        // ->where('bursary_payment_names.pay_option', 'OPTIONAL')
-        // ->where('bursary_payment_transactions.session_term_id', $ses_term)
-        // ->where('bursary_payment_transactions.status', 'APPROVED')
-        // ->sum('amount_paid');
-
-        // Calculate totals
-        // $totalCompbalance = $totalCompschedule - $totalComptransaction;
-        // $totalOptbalance = $totalOptionschedule - $totalOptransaction;
         $outstandingBalance = $totalCompbalance + $totalOptbalance;
+
         return response()->json([
             'totalCompschedule' => $totalCompschedule,
             'totalOptionschedule' => $totalOptionschedule,
@@ -995,11 +966,10 @@ class BursaryController extends Controller
             'totalOptbalance' => $totalOptbalance,
             'outstandingBalance' => $outstandingBalance,
             'subschool_id' => $subschool_id,
-            'class_id' => $class_details->class_id,
+            'class_id' => $class_details->class_id ?? null,
             'ses_term' => $ses_term
         ]);
     }
-
 
     ///function to print receipt
     public function printReceipt(Request $request)
@@ -1632,54 +1602,268 @@ class BursaryController extends Controller
     {
         $subschool_id = Cookie::get('current_sub_school');
         $filters = $request->input('filters', []);
+        $ses_term = $filters['sessionTermID'] ?? null;
+        $classDescId = $filters['classDescId'] ?? null;
+        $progId = $filters['progId'] ?? null;
+        $activeSessionTermID = $filters['activesessionTermID'] ?? null;
+
+        // Use active session term if activesessionTermID is 'active' and no sessionTermID is provided
+        if (empty($ses_term) && $activeSessionTermID === 'active') {
+            $activeSessionTerm = getActiveBursarySesTerm($subschool_id);
+            if (!$activeSessionTerm || !isset($activeSessionTerm->id)) {
+                return response()->json(['error' => 'No active session term found'], 404);
+            }
+            $ses_term = $activeSessionTerm->id;
+        }
+
+        // Validate inputs
+        if ($classDescId && !DB::table('class_descriptions')->where('id', $classDescId)->exists()) {
+            return response()->json(['error' => 'Invalid class description ID'], 400);
+        }
+
+        // Base query for analytics
+        $baseQuery = function () use ($subschool_id, $progId, $classDescId, $ses_term) {
+            return BursaryInvoice::query()
+                ->join('bursary_schedules', 'bursary_invoices.bursary_schedule_id', '=', 'bursary_schedules.id')
+                ->join('bursary_payment_names', 'bursary_schedules.bursary_payment_name_id', '=', 'bursary_payment_names.id')
+                ->join('class_descriptions', 'bursary_schedules.class_id', '=', 'class_descriptions.id')
+                ->join('program_class', 'class_descriptions.program_class_id', '=', 'program_class.id')
+                ->join('classes', 'program_class.class_id', '=', 'classes.id')
+                ->join('programmes', 'programmes.division_id', '=', 'classes.division_id')
+                ->join('student_registrations', function ($join) use ($ses_term) {
+                    $join->on('student_registrations.user_id', '=', 'bursary_invoices.user_id')
+                        ->when($ses_term, function ($query) use ($ses_term) {
+                            $query->where('student_registrations.session_term_id', '=', $ses_term);
+                        });
+                })
+                ->join('session_terms', 'bursary_invoices.session_term_id', '=', 'session_terms.id')
+                ->join('sessions', 'session_terms.session_id', '=', 'sessions.id')
+                ->where('bursary_schedules.sub_school_id', $subschool_id)
+                ->where('student_registrations.class_description_id', $classDescId)
+                ->when($progId, fn($query) => $query->where('programmes.id', $progId))
+                ->when($ses_term, fn($query) => $query->where('bursary_invoices.session_term_id', $ses_term));
+        };
+
+        // Total expected and paid
+        $analyticsQuery = $baseQuery()
+            ->selectRaw('
+                sessions.sesname as session,
+                SUM(bursary_invoices.schedule_amount) as total_expected,
+                SUM(CASE WHEN bursary_invoices.status = "complete" THEN bursary_invoices.paid_amount ELSE 0 END) as total_paid
+            ')
+            ->groupBy('sessions.sesname');
+
+        $analytics = $analyticsQuery->get()->map(function ($item) {
+            return [
+                'session' => $item->session,
+                'total_expected' => $item->total_expected,
+                'total_paid' => $item->total_paid,
+                'balance' => $item->total_expected - $item->total_paid
+            ];
+        })->filter(fn($item) => $item['balance'] > 0)->values();
+
+        // Paid students
+        $paidStudentsQuery = DB::table('student_registrations')
+            ->join('users', 'users.id', '=', 'student_registrations.user_id')
+            ->leftJoin('bursary_invoices', function ($join) use ($ses_term) {
+                $join->on('student_registrations.user_id', '=', 'bursary_invoices.user_id')
+                    ->when($ses_term, function ($query) use ($ses_term) {
+                        $query->where('bursary_invoices.session_term_id', '=', $ses_term);
+                    })
+                    ->where('bursary_invoices.status', 'complete');
+            })
+            ->leftJoin('bursary_schedules', 'bursary_invoices.bursary_schedule_id', '=', 'bursary_schedules.id')
+            ->leftJoin('bursary_payment_names', 'bursary_schedules.bursary_payment_name_id', '=', 'bursary_payment_names.id')
+            ->leftJoin('class_descriptions', 'student_registrations.class_description_id', '=', 'class_descriptions.id')
+            ->leftJoin('program_class', 'class_descriptions.program_class_id', '=', 'program_class.id')
+            ->leftJoin('classes', 'program_class.class_id', '=', 'classes.id')
+            ->leftJoin('programmes', 'programmes.division_id', '=', 'classes.division_id')
+            ->leftJoin('session_terms', 'bursary_invoices.session_term_id', '=', 'session_terms.id')
+            ->leftJoin('sessions', 'session_terms.session_id', '=', 'sessions.id')
+            ->where('student_registrations.class_description_id', $classDescId)
+            ->where('bursary_schedules.sub_school_id', $subschool_id)
+            ->when($ses_term, fn($query) => $query->where('student_registrations.session_term_id', $ses_term))
+            ->when($progId, fn($query) => $query->where('programmes.id', $progId))
+            ->selectRaw('
+                student_registrations.user_id,
+                sessions.sesname as session,
+                users.fname,
+                users.lname,
+                SUM(COALESCE(bursary_invoices.paid_amount, 0)) as paid_amount
+            ')
+            ->groupBy('student_registrations.user_id', 'sessions.sesname', 'users.fname', 'users.lname')
+            ->havingRaw('SUM(COALESCE(bursary_invoices.paid_amount, 0)) > 0');
+
+        $paidStudents = $paidStudentsQuery->get()
+            ->groupBy('session')
+            ->map(function ($group, $session) {
+                return [
+                    'session' => $session,
+                    'students' => $group->map(fn($student) => [
+                        'student_name' => $student->fname . ' ' . $student->lname,
+                        'paid_amount' => $student->paid_amount
+                    ])->values()->toArray()
+                ];
+            })->values()->toArray();
+
+        // Owing students
+        $owingStudentsQuery = DB::table('student_registrations')
+            ->join('users', 'users.id', '=', 'student_registrations.user_id')
+            ->leftJoin('bursary_invoices', function ($join) use ($ses_term) {
+                $join->on('student_registrations.user_id', '=', 'bursary_invoices.user_id')
+                    ->when($ses_term, function ($query) use ($ses_term) {
+                        $query->where('bursary_invoices.session_term_id', '=', $ses_term);
+                    });
+            })
+            ->leftJoin('bursary_schedules', 'bursary_invoices.bursary_schedule_id', '=', 'bursary_schedules.id')
+            ->leftJoin('bursary_payment_names', 'bursary_schedules.bursary_payment_name_id', '=', 'bursary_payment_names.id')
+            ->leftJoin('class_descriptions', 'student_registrations.class_description_id', '=', 'class_descriptions.id')
+            ->leftJoin('program_class', 'class_descriptions.program_class_id', '=', 'program_class.id')
+            ->leftJoin('classes', 'program_class.class_id', '=', 'classes.id')
+            ->leftJoin('programmes', 'programmes.division_id', '=', 'classes.division_id')
+            ->leftJoin('session_terms', 'bursary_invoices.session_term_id', '=', 'session_terms.id')
+            ->leftJoin('sessions', 'session_terms.session_id', '=', 'sessions.id')
+            ->where('student_registrations.class_description_id', $classDescId)
+            ->where('bursary_schedules.sub_school_id', $subschool_id)
+            ->when($ses_term, fn($query) => $query->where('student_registrations.session_term_id', $ses_term))
+            ->when($progId, fn($query) => $query->where('programmes.id', $progId))
+            ->selectRaw('
+                student_registrations.user_id,
+                sessions.sesname as session,
+                users.fname,
+                users.lname,
+                SUM(COALESCE(bursary_invoices.schedule_amount, 0)) as schedule_amount,
+                SUM(COALESCE(bursary_invoices.paid_amount, 0)) as paid_amount
+            ')
+            ->groupBy('student_registrations.user_id', 'sessions.sesname', 'users.fname', 'users.lname')
+            ->havingRaw('SUM(COALESCE(bursary_invoices.schedule_amount, 0)) > SUM(COALESCE(bursary_invoices.paid_amount, 0))');
+
+        $owingStudents = $owingStudentsQuery->get()
+            ->groupBy('session')
+            ->map(function ($group, $session) {
+                return [
+                    'session' => $session,
+                    'students' => $group->map(fn($student) => [
+                        'student_name' => $student->fname . ' ' . $student->lname,
+                        'balance' => $student->schedule_amount - $student->paid_amount
+                    ])->values()->toArray()
+                ];
+            })->values()->toArray();
+
+        return response()->json([
+            'analytics' => $analytics,
+            'paid_students' => $paidStudents,
+            'owing_students' => $owingStudents
+        ]);
+    }
+    public function generateOutstandingAnalyticsExcel(Request $request)
+    {
+        $subschool_id = Cookie::get('current_sub_school');
+        $filters = $request->input('filters', []);
         $progId = $filters['progId'] ?? null;
         $classDescId = $filters['classDescId'] ?? null;
         $sessionTermID = $filters['sessionTermID'] ?? null;
         $activeSessionTermID = $filters['activesessionTermID'] ?? null;
+        $subschool_details = SubSchool::where('id', $subschool_id)->first()->sub_sch_name;
 
-        $query = BursaryInvoice::query()
-            ->join('bursary_schedules', 'bursary_invoices.bursary_schedule_id', '=', 'bursary_schedules.id')
-            ->join('classes', 'bursary_schedules.class_id', '=', 'classes.id')
-            ->join('program_class', 'program_class.class_id', '=', 'classes.id')
-            ->join('class_descriptions', 'class_descriptions.program_class_id', '=', 'program_class.id')
-            ->join('session_terms', 'bursary_invoices.session_term_id', '=', 'session_terms.id')
-            ->join('sessions', 'session_terms.session_id', '=', 'sessions.id')
-            ->select(
-                'sessions.sesname as session',
-                DB::raw('SUM(bursary_invoices.balance) as total_expected'),
-                DB::raw('CONCAT(classes.class_name, " ", class_descriptions.arm_name) as class')
-            )
-            ->where('bursary_schedules.sub_school_id', $subschool_id)
-            ->where('bursary_invoices.balance', '>', 0)
-            ->groupBy('sessions.sesname', 'classes.class_name', 'class_descriptions.id', 'class_descriptions.arm_name');
-
-        if ($progId) {
-            $query->join('programmes', 'programmes.division_id', '=', 'classes.division_id')
-                ->where('programmes.id', $progId);
+        // Validate classDescId
+        if ($classDescId && !DB::table('class_descriptions')->where('id', $classDescId)->exists()) {
+            return response()->json(['error' => 'Invalid class description ID'], 400);
         }
 
-        if ($classDescId) {
-            $query->where('class_descriptions.id', $classDescId);
-        }
+        // Base query for analytics
+        $baseQuery = function () use ($subschool_id, $progId, $classDescId, $sessionTermID, $activeSessionTermID) {
+            $query = BursaryInvoice::query()
+                ->join('bursary_schedules', 'bursary_invoices.bursary_schedule_id', '=', 'bursary_schedules.id')
+                ->join('bursary_payment_names', 'bursary_schedules.bursary_payment_name_id', '=', 'bursary_payment_names.id')
+                ->join('class_descriptions', 'bursary_schedules.class_id', '=', 'class_descriptions.id')
+                ->join('program_class', 'class_descriptions.program_class_id', '=', 'program_class.id')
+                ->join('classes', 'program_class.class_id', '=', 'classes.id')
+                ->join('programmes', 'programmes.division_id', '=', 'classes.division_id')
+                ->join('student_registrations', function ($join) use ($sessionTermID, $activeSessionTermID, $subschool_id) {
+                    $join->on('student_registrations.user_id', '=', 'bursary_invoices.user_id')
+                        ->when($sessionTermID, function ($query) use ($sessionTermID) {
+                            $query->where('student_registrations.session_term_id', '=', $sessionTermID);
+                        })
+                        ->when($activeSessionTermID === 'active' && empty($sessionTermID), function ($query) use ($subschool_id) {
+                            $activeSessionTerm = getActiveBursarySesTerm($subschool_id);
+                            if ($activeSessionTerm) {
+                                $query->where('student_registrations.session_term_id', $activeSessionTerm->id);
+                            }
+                        });
+                })
+                ->join('session_terms', 'bursary_invoices.session_term_id', '=', 'session_terms.id')
+                ->join('sessions', 'session_terms.session_id', '=', 'sessions.id')
+                ->where('bursary_schedules.sub_school_id', $subschool_id)
+                ->where('student_registrations.class_description_id', $classDescId)
+                ->when($progId, fn($query) => $query->where('programmes.id', $progId))
+                ->when($sessionTermID, fn($query) => $query->where('bursary_invoices.session_term_id', $sessionTermID))
+                ->when($activeSessionTermID === 'active' && empty($sessionTermID), function ($query) use ($subschool_id) {
+                    $activeSessionTerm = getActiveBursarySesTerm($subschool_id);
+                    if ($activeSessionTerm) {
+                        $query->where('bursary_invoices.session_term_id', $activeSessionTerm->id);
+                    }
+                });
 
-        if ($activeSessionTermID === 'active' && empty($sessionTermID)) {
-            $activeSessionTerm = getActiveBursarySesTerm($subschool_id);
-            if ($activeSessionTerm) {
-                $query->where('bursary_invoices.session_term_id', $activeSessionTerm->id);
+            return $query;
+        };
+
+        // Total expected and paid
+        $analyticsQuery = $baseQuery()
+            ->selectRaw('
+                sessions.sesname as session,
+                SUM(bursary_invoices.schedule_amount) as total_expected,
+                SUM(CASE WHEN bursary_invoices.status = "complete" THEN bursary_invoices.paid_amount ELSE 0 END) as total_paid
+            ')
+            ->groupBy('sessions.sesname');
+
+        $analytics = $analyticsQuery->get()->map(function ($item) {
+            return [
+                'session' => $item->session,
+                'total_expected' => $item->total_expected,
+                'total_paid' => $item->total_paid,
+                'balance' => $item->total_expected - $item->total_paid
+            ];
+        })->filter(fn($item) => $item['balance'] > 0)->values();
+
+        // Generate CSV
+        $filename = 'Outstanding_Analytics_' . date('Ymd_His') . '.csv';
+        $headers = [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => "attachment; filename=\"$filename\"",
+            'Cache-Control' => 'max-age=0',
+        ];
+
+        $callback = function () use ($analytics, $subschool_details) {
+            $file = fopen('php://output', 'w');
+
+            // Add CSV headers
+            fputcsv($file, ['Outstanding Analytics for ' . $subschool_details]);
+            fputcsv($file, ['Session', 'Total Expected (NGN)', 'Total Paid (NGN)', 'Total Balance (NGN)']);
+
+            if ($analytics->isEmpty()) {
+                fputcsv($file, ['No data available']);
+                fclose($file);
+                return;
             }
-        } elseif ($sessionTermID) {
-            $query->where('bursary_invoices.session_term_id', $sessionTermID);
-        }
 
-        $data = $query->get();
+            foreach ($analytics as $row) {
+                fputcsv($file, [
+                    $row['session'],
+                    number_format($row['total_expected'], 2),
+                    number_format($row['total_paid'], 2),
+                    number_format($row['balance'], 2)
+                ]);
+            }
 
-        return response()->json([
-            'data' => $data
-        ]);
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, $headers);
     }
 
     /**
-     * Fetch breakdown of outstanding balances for a specific session.
+     * Fetch breakdown of outstanding balances for a specific session and class description.
      *
      * @param Request $request
      * @param string $session
@@ -1695,73 +1879,229 @@ class BursaryController extends Controller
         $sessionTermID = $filters['sessionTermID'] ?? null;
         $activeSessionTermID = $filters['activesessionTermID'] ?? null;
 
-        $sessionQuery = SessionTerm::whereHas('session', function ($query) use ($session) {
-            $query->where('sesname', $session);
-        });
-
-        if ($activeSessionTermID === 'active' && empty($sessionTermID)) {
-            $activeSessionTerm = getActiveBursarySesTerm($subschool_id);
-            if ($activeSessionTerm) {
-                $sessionQuery->where('session_terms.id', $activeSessionTerm->id);
-            }
-        }
-
-        $sessionTerms = $sessionQuery->pluck('id');
+        // Get session terms for the specified session
+        $sessionTerms = SessionTerm::whereHas('session', fn($query) => $query->where('sesname', $session))
+            ->pluck('id');
 
         if ($sessionTerms->isEmpty()) {
             return response()->json(['data' => []], 200);
         }
 
-        $query = BursaryInvoice::query()
-            ->join('bursary_schedules', 'bursary_invoices.bursary_schedule_id', '=', 'bursary_schedules.id')
-            ->join('student_registrations', 'bursary_invoices.user_id', '=', 'student_registrations.user_id')
-            ->join('class_descriptions', 'student_registrations.class_description_id', '=', 'class_descriptions.id')
-            ->join('program_class', 'class_descriptions.program_class_id', '=', 'program_class.id')
-            ->join('classes', 'program_class.class_id', '=', 'classes.id')
-            ->join('session_terms', 'bursary_invoices.session_term_id', '=', 'session_terms.id')
-            ->join('terms', 'session_terms.term_id', '=', 'terms.id')
-            ->join('users', 'bursary_invoices.user_id', '=', 'users.id')
-            ->select(
-                'terms.term_name as term',
-                'class_descriptions.id as class_description_id',
-                DB::raw('CONCAT(users.fname, " ", users.lname, " ", COALESCE(users.mname, "")) as name'),
-                DB::raw('SUM(bursary_invoices.balance) as amount_owed')
-            )
+        // Use active session term if activesessionTermID is 'active' and no sessionTermID is provided
+        if (empty($sessionTermID) && $activeSessionTermID === 'active') {
+            $activeSessionTerm = getActiveBursarySesTerm($subschool_id);
+            if (!$activeSessionTerm || !isset($activeSessionTerm->id)) {
+                return response()->json(['error' => 'No active session term found'], 404);
+            }
+            $sessionTerms = [$activeSessionTerm->id];
+        } elseif (!empty($sessionTermID)) {
+            $sessionTerms = [$sessionTermID];
+        }
+
+        // Validate inputs
+        if ($classDescId && !DB::table('class_descriptions')->where('id', $classDescId)->exists()) {
+            return response()->json(['error' => 'Invalid class description ID'], 400);
+        }
+
+        // Base query for owing students
+        $owingStudentsQuery = DB::table('student_registrations')
+            ->join('users', 'users.id', '=', 'student_registrations.user_id')
+            ->leftJoin('bursary_invoices', fn($join) => $join->on('student_registrations.user_id', '=', 'bursary_invoices.user_id')
+                ->whereIn('bursary_invoices.session_term_id', $sessionTerms))
+            ->leftJoin('bursary_schedules', 'bursary_invoices.bursary_schedule_id', '=', 'bursary_schedules.id')
+            ->leftJoin('bursary_payment_names', 'bursary_schedules.bursary_payment_name_id', '=', 'bursary_payment_names.id')
+            ->leftJoin('class_descriptions', 'student_registrations.class_description_id', '=', 'class_descriptions.id')
+            ->leftJoin('program_class', 'class_descriptions.program_class_id', '=', 'program_class.id')
+            ->leftJoin('classes', 'program_class.class_id', '=', 'classes.id')
+            ->leftJoin('programmes', 'programmes.division_id', '=', 'classes.division_id')
+            ->leftJoin('session_terms', 'bursary_invoices.session_term_id', '=', 'session_terms.id')
+            ->leftJoin('terms', 'session_terms.term_id', '=', 'terms.id')
+            ->whereIn('student_registrations.session_term_id', $sessionTerms)
+            ->where('student_registrations.class_description_id', $classDescId)
             ->where('bursary_schedules.sub_school_id', $subschool_id)
-            ->whereIn('bursary_invoices.session_term_id', $sessionTerms)
-            ->where('bursary_invoices.balance', '>', 0)
-            ->groupBy('terms.term_name', 'users.id', 'users.fname', 'users.lname', 'users.mname', 'class_descriptions.id');
+            ->when($progId, fn($query) => $query->where('programmes.id', $progId))
+            ->when($sessionTermID, fn($query) => $query->where('bursary_invoices.session_term_id', $sessionTermID))
+            ->selectRaw('
+                terms.term_name,
+                classes.class_name,
+                class_descriptions.arm_name,
+                student_registrations.user_id,
+                users.fname,
+                users.lname,
+                SUM(COALESCE(bursary_invoices.schedule_amount, 0)) as schedule_amount,
+                SUM(COALESCE(bursary_invoices.paid_amount, 0)) as paid_amount
+            ')
+            ->groupBy('terms.term_name', 'classes.class_name', 'class_descriptions.arm_name', 'student_registrations.user_id', 'users.fname', 'users.lname')
+            ->havingRaw('SUM(COALESCE(bursary_invoices.schedule_amount, 0)) > SUM(COALESCE(bursary_invoices.paid_amount, 0))');
 
-        if ($progId) {
-            $query->join('programmes', 'programmes.id', '=', 'student_registrations.programme_id')
-                ->where('programmes.id', $progId);
+        $owingStudents = $owingStudentsQuery->get()
+            ->groupBy('term_name')
+            ->map(function ($termGroup, $term_name) use ($classDescId) {
+                return [
+                    'term' => $term_name,
+                    'classes' => $termGroup->groupBy('class_name')->map(function ($classGroup, $class_name) use ($classDescId) {
+                        return [
+                            'class_name' => $class_name,
+                            'arms' => $classGroup->groupBy('arm_name')->map(function ($armGroup, $arm_name) use ($classDescId) {
+                                return [
+                                    'arm_name' => $arm_name,
+                                    'students' => $armGroup->map(function ($student) use ($classDescId) {
+                                        return [
+                                            'name' => $student->fname . ' ' . $student->lname,
+                                            'amount_owed' => $student->schedule_amount - $student->paid_amount
+                                        ];
+                                    })->values()->toArray()
+                                ];
+                            })->values()->toArray()
+                        ];
+                    })->values()->toArray()
+                ];
+            })->filter(fn($term) => !empty($term['classes']))->values()->toArray();
+
+        return response()->json(['data' => $owingStudents]);
+    }
+
+
+    /**
+     * Generate Excel (CSV) for outstanding breakdown by session.
+     *
+     * @param Request $request
+     * @param string $session
+     * @return \Illuminate\Http\StreamedResponse
+     */
+    public function generateOutstandingBreakdownExcel(Request $request, $session)
+    {
+        $session = urldecode($session);
+        $subschool_id = Cookie::get('current_sub_school');
+        $filters = $request->input('filters', []);
+        $progId = $filters['progId'] ?? null;
+        $classDescId = $filters['classDescId'] ?? null;
+        $sessionTermID = $filters['sessionTermID'] ?? null;
+        $activeSessionTermID = $filters['activesessionTermID'] ?? null;
+        $subschool_details = SubSchool::where('id', $subschool_id)->first()->sub_sch_name;
+
+        // Validate classDescId
+        if ($classDescId && !DB::table('class_descriptions')->where('id', $classDescId)->exists()) {
+            return response()->json(['error' => 'Invalid class description ID'], 400);
         }
 
-        if ($classDescId) {
-            $query->where('class_descriptions.id', $classDescId);
+        // Fetch session terms for the given session
+        $sessionTerms = SessionTerm::whereHas('session', fn($query) => $query->where('sesname', $session))
+            ->pluck('id');
+
+        if ($sessionTerms->isEmpty()) {
+            return response()->json(['data' => []], 200);
         }
 
-        if ($sessionTermID) {
-            $query->where('bursary_invoices.session_term_id', $sessionTermID);
+        if (empty($sessionTermID) && $activeSessionTermID === 'active') {
+            $activeSessionTerm = getActiveBursarySesTerm($subschool_id);
+            if (!$activeSessionTerm || !isset($activeSessionTerm->id)) {
+                return response()->json(['error' => 'No active session term found'], 404);
+            }
+            $sessionTerms = [$activeSessionTerm->id];
+        } elseif (!empty($sessionTermID)) {
+            $sessionTerms = [$sessionTermID];
         }
 
-        $data = $query->get();
+        // Query for owing students
+        $owingStudentsQuery = DB::table('student_registrations')
+            ->join('users', 'users.id', '=', 'student_registrations.user_id')
+            ->leftJoin('bursary_invoices', fn($join) => $join->on('student_registrations.user_id', '=', 'bursary_invoices.user_id')
+                ->whereIn('bursary_invoices.session_term_id', $sessionTerms))
+            ->leftJoin('bursary_schedules', 'bursary_invoices.bursary_schedule_id', '=', 'bursary_schedules.id')
+            ->leftJoin('bursary_payment_names', 'bursary_schedules.bursary_payment_name_id', '=', 'bursary_payment_names.id')
+            ->leftJoin('class_descriptions', 'student_registrations.class_description_id', '=', 'class_descriptions.id')
+            ->leftJoin('program_class', 'class_descriptions.program_class_id', '=', 'program_class.id')
+            ->leftJoin('classes', 'program_class.class_id', '=', 'classes.id')
+            ->leftJoin('programmes', 'programmes.division_id', '=', 'classes.division_id')
+            ->leftJoin('session_terms', 'bursary_invoices.session_term_id', '=', 'session_terms.id')
+            ->leftJoin('terms', 'session_terms.term_id', '=', 'terms.id')
+            ->whereIn('student_registrations.session_term_id', $sessionTerms)
+            ->where('student_registrations.class_description_id', $classDescId)
+            ->where('bursary_schedules.sub_school_id', $subschool_id)
+            ->when($progId, fn($query) => $query->where('programmes.id', $progId))
+            ->when($sessionTermID, fn($query) => $query->where('bursary_invoices.session_term_id', $sessionTermID))
+            ->selectRaw('
+                terms.term_name,
+                classes.class_name,
+                class_descriptions.arm_name,
+                student_registrations.user_id,
+                CONCAT(users.fname, " ", users.lname, " ", COALESCE(users.mname, "")) as name,
+                SUM(COALESCE(bursary_invoices.schedule_amount, 0)) as schedule_amount,
+                SUM(COALESCE(bursary_invoices.paid_amount, 0)) as paid_amount
+            ')
+            ->groupBy('terms.term_name', 'classes.class_name', 'class_descriptions.arm_name', 'student_registrations.user_id', 'users.fname', 'users.lname', 'users.mname')
+            ->havingRaw('SUM(COALESCE(bursary_invoices.schedule_amount, 0)) > SUM(COALESCE(bursary_invoices.paid_amount, 0))');
 
-        $data = $data->groupBy('term')->map(function ($group, $term) {
-            return [
-                'term' => $term,
-                'students' => $group->map(function ($item) {
-                    return [
-                        'name' => $item->name,
-                        'amount_owed' => $item->amount_owed,
-                    ];
-                })->values()->all()
-            ];
-        })->values()->all();
+        $owingStudents = $owingStudentsQuery->get()
+            ->groupBy('term_name')
+            ->map(function ($termGroup, $term_name) use ($classDescId) {
+                return [
+                    'term' => $term_name,
+                    'classes' => $termGroup->groupBy('class_name')->map(function ($classGroup, $class_name) use ($classDescId) {
+                        return [
+                            'class_name' => $class_name,
+                            'arms' => $classGroup->groupBy('arm_name')->map(function ($armGroup, $arm_name) use ($classDescId) {
+                                return [
+                                    'arm_name' => $arm_name,
+                                    'students' => $armGroup->map(function ($student) use ($classDescId) {
+                                        return [
+                                            'name' => $student->name,
+                                            'amount_owed' => $student->schedule_amount - $student->paid_amount
+                                        ];
+                                    })->values()->toArray()
+                                ];
+                            })->values()->toArray()
+                        ];
+                    })->values()->toArray()
+                ];
+            })->filter(fn($term) => !empty($term['classes']))->values()->toArray();
 
-        return response()->json([
-            'data' => $data
-        ]);
+        // Generate CSV
+        $filename = 'Outstanding_Breakdown_' . str_replace('/', '_', $session) . '_' . date('Ymd_His') . '.csv';
+        $headers = [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => "attachment; filename=\"$filename\"",
+            'Cache-Control' => 'max-age=0',
+        ];
+
+        $callback = function () use ($owingStudents, $subschool_details, $session) {
+            $file = fopen('php://output', 'w');
+
+            // Add CSV headers
+            fputcsv($file, ['Outstanding Breakdown for ' . $subschool_details . ' - Session: ' . $session]);
+            fputcsv($file, []); // Empty row for spacing
+
+            if (empty($owingStudents)) {
+                fputcsv($file, ['No data available']);
+                fclose($file);
+                return;
+            }
+
+            foreach ($owingStudents as $termData) {
+                fputcsv($file, ['Term: ' . $termData['term']]);
+                foreach ($termData['classes'] as $classData) {
+                    fputcsv($file, ['Class: ' . $classData['class_name']]);
+                    foreach ($classData['arms'] as $armData) {
+                        fputcsv($file, ['Arm: ' . $armData['arm_name']]);
+                        fputcsv($file, ['S/N', 'Student Name', 'Total Amount Owed (NGN)']);
+                        foreach ($armData['students'] as $index => $student) {
+                            fputcsv($file, [
+                                $index + 1,
+                                $student['name'],
+                                number_format($student['amount_owed'], 2)
+                            ]);
+                        }
+                        fputcsv($file, []); // Empty row for spacing
+                    }
+                }
+                fputcsv($file, []); // Empty row for spacing
+            }
+
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, $headers);
     }
 
     public function compulsoryAnalytics(Request $request)
@@ -1837,78 +2177,350 @@ class BursaryController extends Controller
 
     public function fetchOptionalAnalytics(Request $request)
     {
-        $ses_term = $request->filters['sessionTermID'] ?? null;
-        $classDescID = $request->filters['classDescId'] ?? null;
-        $prog_id = $request->filters['progId'] ?? null;
+        $filters = $request->filters ?? [];
+        $ses_term = $filters['sessionTermID'] ?? null;
+        $classDescID = $filters['classDescId'] ?? null;
+        $prog_id = $filters['progId'] ?? null;
         $subschool_id = Cookie::get('current_sub_school');
 
-        $filters = $request->filters ?? [];
+        if (!$classDescID || !DB::table('class_descriptions')->where('id', $classDescID)->exists()) {
+            return response()->json(['error' => 'Invalid class description ID'], 400);
+        }
 
-        // Query for total expected (schedule amount) grouped by class and arm
-        $totalOptionschedule = BursaryInvoice::join('bursary_schedules', 'bursary_invoices.bursary_schedule_id', '=', 'bursary_schedules.id')
-            ->join('bursary_payment_names', 'bursary_schedules.bursary_payment_name_id', '=', 'bursary_payment_names.id')
-            ->join('class_descriptions', 'bursary_schedules.class_id', '=', 'class_descriptions.id')
+        // Fetch class name and arm
+        $class = DB::table('class_descriptions')
             ->join('program_class', 'class_descriptions.program_class_id', '=', 'program_class.id')
             ->join('classes', 'program_class.class_id', '=', 'classes.id')
-            ->join('programmes', 'programmes.division_id', '=', 'classes.division_id')
+            ->where('class_descriptions.id', $classDescID)
+            ->select('classes.class_name', 'class_descriptions.arm_name')
+            ->first();
+
+        $className = $class ? $class->class_name . ' ' . strtoupper($class->arm_name) : 'Unknown';
+
+        // Total expected
+        $totalExpected = BursaryInvoice::join('bursary_schedules', 'bursary_invoices.bursary_schedule_id', '=', 'bursary_schedules.id')
+            ->join('bursary_payment_names', 'bursary_schedules.bursary_payment_name_id', '=', 'bursary_payment_names.id')
+            ->join('student_registrations', function ($join) use ($ses_term) {
+                $join->on('student_registrations.user_id', '=', 'bursary_invoices.user_id')
+                    ->where('student_registrations.session_term_id', '=', $ses_term);
+            })
+            ->where('student_registrations.class_description_id', $classDescID)
             ->where('bursary_payment_names.pay_option', 'OPTIONAL')
             ->where('bursary_schedules.sub_school_id', $subschool_id)
-            ->when(!empty($filters['sessionTermID']), function ($query) use ($ses_term) {
-                $query->where('bursary_invoices.session_term_id', $ses_term);
-            })
-            ->when(!empty($filters['classDescId']), function ($query) use ($classDescID) {
-                $query->where('bursary_schedules.class_id', $classDescID);
-            })
-            ->when(!empty($filters['progId']), function ($query) use ($prog_id) {
-                $query->where('programmes.id', $prog_id);
-            })
-            ->selectRaw('classes.class_name, class_descriptions.arm_name, SUM(bursary_invoices.schedule_amount) as total_expected')
-            ->groupBy('classes.class_name', 'class_descriptions.arm_name')
-            ->get();
+            ->when($prog_id, fn($query) => $query->where('student_registrations.programme_id', $prog_id))
+            ->when($ses_term, fn($query) => $query->where('bursary_invoices.session_term_id', $ses_term))
+            ->sum('bursary_invoices.schedule_amount');
 
-        // Query for total paid (transaction amount) grouped by class and arm
-        $totalOptransaction = BursaryInvoice::join('bursary_schedules', 'bursary_invoices.bursary_schedule_id', '=', 'bursary_schedules.id')
+        // Total paid
+        $totalPaid = BursaryInvoice::join('bursary_schedules', 'bursary_invoices.bursary_schedule_id', '=', 'bursary_schedules.id')
             ->join('bursary_payment_names', 'bursary_schedules.bursary_payment_name_id', '=', 'bursary_payment_names.id')
-            ->join('class_descriptions', 'bursary_schedules.class_id', '=', 'class_descriptions.id')
-            ->join('program_class', 'class_descriptions.program_class_id', '=', 'program_class.id')
-            ->join('classes', 'program_class.class_id', '=', 'classes.id')
-            ->join('programmes', 'programmes.division_id', '=', 'classes.division_id')
+            ->join('student_registrations', function ($join) use ($ses_term) {
+                $join->on('student_registrations.user_id', '=', 'bursary_invoices.user_id')
+                    ->where('student_registrations.session_term_id', '=', $ses_term);
+            })
+            ->where('student_registrations.class_description_id', $classDescID)
             ->where('bursary_payment_names.pay_option', 'OPTIONAL')
             ->where('bursary_schedules.sub_school_id', $subschool_id)
             ->where('bursary_invoices.status', 'complete')
-            ->when(!empty($filters['sessionTermID']), function ($query) use ($ses_term) {
-                $query->where('bursary_invoices.session_term_id', $ses_term);
-            })
-            ->when(!empty($filters['classDescId']), function ($query) use ($classDescID) {
-                $query->where('bursary_schedules.class_id', $classDescID);
-            })
-            ->when(!empty($filters['progId']), function ($query) use ($prog_id) {
-                $query->where('programmes.id', $prog_id);
-            })
-            ->selectRaw('classes.class_name, class_descriptions.arm_name, SUM(bursary_invoices.paid_amount) as total_paid')
-            ->groupBy('classes.class_name', 'class_descriptions.arm_name')
-            ->get();
+            ->when($prog_id, fn($query) => $query->where('student_registrations.programme_id', $prog_id))
+            ->when($ses_term, fn($query) => $query->where('bursary_invoices.session_term_id', $ses_term))
+            ->sum('bursary_invoices.paid_amount');
 
-        // Merge the data and calculate balance
-        $analytics = [];
-        foreach ($totalOptionschedule as $schedule) {
-            $class_identifier = $schedule->class_name . ' ' . strtoupper($schedule->arm_name);
-            $paid = $totalOptransaction->first(function ($item) use ($schedule) {
-                return $item->class_name === $schedule->class_name && $item->arm_name === $schedule->arm_name;
-            });
-            $analytics[] = [
-                'class_name' => $class_identifier,
-                'total_expected' => $schedule->total_expected,
-                'total_paid' => $paid ? $paid->total_paid : 0,
-                'balance' => $schedule->total_expected - ($paid ? $paid->total_paid : 0),
-            ];
-        }
+        $paidStudents = $this->getPaidOptionalStudents($ses_term, $classDescID, $prog_id, $subschool_id);
 
+        $owingStudents = $this->getOwingOptionalStudents($ses_term, $classDescID, $prog_id, $subschool_id);
+
+        // Final JSON response
         return response()->json([
-            'analytics' => $analytics,
-            'subschool_id' => $subschool_id,
-            'prog_id' => $prog_id,
-            'ses_term' => $ses_term,
+            'analytics' => [
+                [
+                    'class_name' => $className,
+                    'total_expected' => $totalExpected,
+                    'total_paid' => $totalPaid,
+                    'balance' => $totalExpected - $totalPaid
+                ]
+            ],
+            'paid_students' => $paidStudents,
+            'owing_students' => $owingStudents,
         ]);
+    }
+    private function getPaidOptionalStudents($ses_term, $classDescID, $prog_id, $subschool_id)
+    {
+        return DB::table('student_registrations')
+            ->join('users', 'users.id', '=', 'student_registrations.user_id')
+            ->leftJoin('bursary_invoices', function ($join) use ($ses_term) {
+                $join->on('student_registrations.user_id', '=', 'bursary_invoices.user_id')
+                    ->where('bursary_invoices.session_term_id', '=', $ses_term)
+                    ->where('bursary_invoices.status', 'complete');
+            })
+            ->leftJoin('bursary_schedules', 'bursary_invoices.bursary_schedule_id', '=', 'bursary_schedules.id')
+            ->leftJoin('bursary_payment_names', 'bursary_schedules.bursary_payment_name_id', '=', 'bursary_payment_names.id')
+            ->leftJoin('class_descriptions', 'student_registrations.class_description_id', '=', 'class_descriptions.id')
+            ->leftJoin('program_class', 'class_descriptions.program_class_id', '=', 'program_class.id')
+            ->leftJoin('classes', 'program_class.class_id', '=', 'classes.id')
+            ->leftJoin('programmes', 'programmes.division_id', '=', 'classes.division_id')
+            ->leftJoin('session_terms', 'bursary_invoices.session_term_id', '=', 'session_terms.id')
+            ->leftJoin('terms', 'session_terms.term_id', '=', 'terms.id')
+            ->leftJoin('sessions', 'session_terms.session_id', '=', 'sessions.id')
+            ->where('student_registrations.session_term_id', $ses_term)
+            ->where('student_registrations.class_description_id', $classDescID)
+            ->where('bursary_payment_names.pay_option', 'OPTIONAL')
+            ->where('bursary_schedules.sub_school_id', $subschool_id)
+            ->when($prog_id, fn($q) => $q->where('programmes.id', $prog_id))
+            ->selectRaw('
+            student_registrations.user_id,
+            classes.class_name,
+            class_descriptions.arm_name,
+            terms.term_name,
+            sessions.sesname as session_name,
+            users.fname,
+            users.lname,
+            SUM(COALESCE(bursary_invoices.paid_amount, 0)) as paid_amount
+        ')
+            ->groupBy(
+                'student_registrations.user_id',
+                'classes.class_name',
+                'class_descriptions.arm_name',
+                'terms.term_name',
+                'sessions.sesname',
+                'users.fname',
+                'users.lname'
+            )
+            ->havingRaw('SUM(COALESCE(bursary_invoices.paid_amount, 0)) > 0')
+            ->get()
+            ->groupBy('session_name')
+            ->map(function ($termGroup, $session_name) {
+                return [
+                    'session_name' => $session_name,
+                    'term' => $termGroup->groupBy('term_name')->map(function ($group, $term_name) {
+                        return [
+                            'term' => $term_name,
+                            'classes' => $group->groupBy('class_name')->map(function ($classGroup, $class_name) {
+                                return [
+                                    'class_name' => $class_name,
+                                    'arms' => $classGroup->groupBy('arm_name')->map(function ($armGroup, $arm_name) {
+                                        return [
+                                            'arm_name' => $arm_name,
+                                            'students' => $armGroup->map(function ($student) {
+                                                return [
+                                                    'student_name' => $student->fname . ' ' . $student->lname,
+                                                    'paid_amount' => $student->paid_amount,
+                                                ];
+                                            })->values()->toArray(),
+                                        ];
+                                    })->values()->toArray(),
+                                ];
+                            })->values()->toArray(),
+                        ];
+                    })->values()->toArray(),
+                ];
+            })->values()->toArray();
+    }
+    private function getOwingOptionalStudents($ses_term, $classDescID, $prog_id, $subschool_id)
+    {
+        return DB::table('student_registrations')
+            ->join('users', 'users.id', '=', 'student_registrations.user_id')
+            ->leftJoin('bursary_invoices', function ($join) use ($ses_term) {
+                $join->on('student_registrations.user_id', '=', 'bursary_invoices.user_id')
+                    ->where('bursary_invoices.session_term_id', '=', $ses_term);
+            })
+            ->leftJoin('bursary_schedules', 'bursary_invoices.bursary_schedule_id', '=', 'bursary_schedules.id')
+            ->leftJoin('bursary_payment_names', 'bursary_schedules.bursary_payment_name_id', '=', 'bursary_payment_names.id')
+            ->leftJoin('class_descriptions', 'student_registrations.class_description_id', '=', 'class_descriptions.id')
+            ->leftJoin('program_class', 'class_descriptions.program_class_id', '=', 'program_class.id')
+            ->leftJoin('classes', 'program_class.class_id', '=', 'classes.id')
+            ->leftJoin('programmes', 'programmes.division_id', '=', 'classes.division_id')
+            ->leftJoin('session_terms', 'bursary_invoices.session_term_id', '=', 'session_terms.id')
+            ->leftJoin('terms', 'session_terms.term_id', '=', 'terms.id')
+            ->leftJoin('sessions', 'session_terms.session_id', '=', 'sessions.id')
+            ->where('student_registrations.session_term_id', $ses_term)
+            ->where('student_registrations.class_description_id', $classDescID)
+            ->where('bursary_payment_names.pay_option', 'OPTIONAL')
+            ->where('bursary_schedules.sub_school_id', $subschool_id)
+            ->when($prog_id, fn($q) => $q->where('programmes.id', $prog_id))
+            ->selectRaw('
+            student_registrations.user_id,
+            classes.class_name,
+            class_descriptions.arm_name,
+            terms.term_name,
+            sessions.sesname as session_name,
+            users.fname,
+            users.lname,
+            SUM(COALESCE(bursary_invoices.schedule_amount, 0)) as schedule_amount,
+            SUM(COALESCE(bursary_invoices.paid_amount, 0)) as paid_amount
+        ')
+            ->groupBy(
+                'student_registrations.user_id',
+                'classes.class_name',
+                'class_descriptions.arm_name',
+                'terms.term_name',
+                'sessions.sesname',
+                'users.fname',
+                'users.lname'
+            )
+            ->havingRaw('SUM(COALESCE(bursary_invoices.schedule_amount, 0)) > SUM(COALESCE(bursary_invoices.paid_amount, 0))')
+            ->get()
+            ->groupBy('session_name')
+            ->map(function ($termGroup, $session_name) {
+                return [
+                    'session_name' => $session_name,
+                    'term' => $termGroup->groupBy('term_name')->map(function ($group, $term_name) {
+                        return [
+                            'term' => $term_name,
+                            'classes' => $group->groupBy('class_name')->map(function ($classGroup, $class_name) {
+                                return [
+                                    'class_name' => $class_name,
+                                    'arms' => $classGroup->groupBy('arm_name')->map(function ($armGroup, $arm_name) {
+                                        return [
+                                            'arm_name' => $arm_name,
+                                            'students' => $armGroup->map(function ($student) {
+                                                return [
+                                                    'student_name' => $student->fname . ' ' . $student->lname,
+                                                    'balance' => $student->schedule_amount - $student->paid_amount,
+                                                ];
+                                            })->values()->toArray(),
+                                        ];
+                                    })->values()->toArray(),
+                                ];
+                            })->values()->toArray(),
+                        ];
+                    })->values()->toArray(),
+                ];
+            })->values()->toArray();
+    }
+
+    public function generateOptionalAnalyticsExcel(Request $request)
+    {
+        $subschool_id = Cookie::get('current_sub_school');
+        $subschool_details = SubSchool::where('id', $subschool_id)->first()->sub_sch_name;
+
+        // Get data from request
+        $analytics = $request->input('analytics', []);
+        $paid_students = $request->input('paid_students', []);
+        $owing_students = $request->input('owing_students', []);
+
+        // Generate CSV
+        $filename = 'Optional_Analytics_' . date('Ymd_His') . '.csv';
+        $headers = [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => "attachment; filename=\"$filename\"",
+            'Cache-Control' => 'max-age=0',
+        ];
+
+        $callback = function () use ($analytics, $paid_students, $owing_students, $subschool_details) {
+            $file = fopen('php://output', 'w');
+
+            // CSV headers and analytics section
+            fputcsv($file, ['Optional Analytics for ' . $subschool_details]);
+            fputcsv($file, ['Session', 'Class', 'Total Expected (NGN)', 'Total Paid (NGN)', 'Balance (NGN)']);
+
+            foreach ($analytics as $row) {
+                preg_match('/^([^-\s]+)\s*-\s*(.+)$/', $row['class_name'], $matches);
+                $session = $matches[1] ?? 'N/A';
+                $class = $matches[2] ?? $row['class_name'];
+                fputcsv($file, [
+                    $session,
+                    $class,
+                    number_format($row['total_expected'], 2),
+                    number_format($row['total_paid'], 2),
+                    number_format($row['balance'], 2),
+                ]);
+            }
+
+            // paid students section
+            if (!empty($paid_students)) {
+                fputcsv($file, ['']);
+                fputcsv($file, ['Paid Students']);
+                fputcsv($file, ['Session', 'Term', 'Class', 'Arm', 'Student Name', 'Amount Paid (NGN)']);
+                foreach ($paid_students as $paid) {
+                    foreach ($paid['term'] as $term) {
+                        foreach ($term['classes'] as $class) {
+                            foreach ($class['arms'] as $arm) {
+                                foreach ($arm['students'] as $student) {
+                                    fputcsv($file, [
+                                        $paid['session_name'],
+                                        $term['term'],
+                                        $class['class_name'],
+                                        $arm['arm_name'],
+                                        $student['student_name'],
+                                        number_format($student['paid_amount'], 2),
+                                    ]);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // owing students section
+            if (!empty($owing_students)) {
+                fputcsv($file, ['']);
+                fputcsv($file, ['Owing Students']);
+                fputcsv($file, ['Session', 'Term', 'Class', 'Arm', 'Student Name', 'Amount Owed (NGN)']);
+                foreach ($owing_students as $owing) {
+                    foreach ($owing['term'] as $term) {
+                        foreach ($term['classes'] as $class) {
+                            foreach ($class['arms'] as $arm) {
+                                foreach ($arm['students'] as $student) {
+                                    fputcsv($file, [
+                                        $owing['session_name'],
+                                        $term['term'],
+                                        $class['class_name'],
+                                        $arm['arm_name'],
+                                        $student['student_name'],
+                                        number_format($student['balance'], 2),
+                                    ]);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, $headers);
+    }
+
+    public function generateOptionalBreakdownExcel(Request $request)
+    {
+        $subschool_id = Cookie::get('current_sub_school');
+        $subschool_details = SubSchool::where('id', $subschool_id)->first()->sub_sch_name ?? 'Unknown Subschool';
+        $session = $request->input('session');
+        $metric = $request->input('metric');
+        $data = $request->input('data', []);
+
+        // Generate CSV
+        $filename = "Optional_{$metric}_Breakdown_" . date('Ymd_His') . '.csv';
+        $headers = [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => "attachment; filename=\"$filename\"",
+            'Cache-Control' => 'max-age=0',
+        ];
+
+        $callback = function () use ($data, $subschool_details, $metric, $session) {
+            $file = fopen('php://output', 'w');
+
+            // Add CSV headers
+            fputcsv($file, ["Optional {$metric} Breakdown for {$subschool_details} - Session: {$session}"]);
+            fputcsv($file, ['Term', 'Student Name', ($metric === 'paid' ? 'Amount Paid (NGN)' : 'Amount Owed (NGN)')]);
+
+            // Add data rows
+            foreach ($data as $termData) {
+                fputcsv($file, [$termData['term'], '', '']); // Term header
+                foreach ($termData['students'] as $index => $student) {
+                    fputcsv($file, [
+                        '',
+                        $student['name'],
+                        number_format($metric === 'paid' ? $student['amount_paid'] : $student['amount_owed'], 2),
+                    ]);
+                }
+            }
+
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, $headers);
     }
 }
