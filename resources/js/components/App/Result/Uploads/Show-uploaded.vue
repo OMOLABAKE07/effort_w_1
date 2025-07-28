@@ -431,6 +431,8 @@ export default {
         };
     },
     filters: {
+
+        // entity fix
         ca1Count(caCount, index) {
             let scoreCount = 0;
             if (caCount && caCount.length > 0) {
