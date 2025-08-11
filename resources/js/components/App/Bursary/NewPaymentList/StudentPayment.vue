@@ -168,6 +168,7 @@ import vueEasyPrint from "vue-easy-print";
 import Slick from "vue-slick";
 import Spinner from "vue-spinkit";
 import Trend from "vuetrend";
+import toastr from "toastr";
 import { library } from "@fortawesome/fontawesome-svg-core";
 import {
     faTrashAlt,
