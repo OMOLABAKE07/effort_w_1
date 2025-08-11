@@ -1585,7 +1585,7 @@ Route::middleware([
 
 
             /*******
-             ******* my ward route
+              my ward route
              */
             Route::get('/myward/get', 'App\MyWard\MyWardController@getMyWard')->name('myward.get');
             Route::post('/myward/login_as/{id}', 'App\MyWard\MyWardController@loginAs')->name('myward.login.as');
