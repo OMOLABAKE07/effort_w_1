@@ -22,7 +22,7 @@
                 <div class="card-header-tab card-header">
                     <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
                         <i class="header-icon pe-7s-cash icon-gradient bg-primary mr-2"></i>
-                        View Class Ledger {{ session + ' ' + term }} &nbsp;
+                        View Class Ledger {{ session + " " + term }} &nbsp;
                         <b-badge href="#" variant="primary" id="sche" pill><i class="fa fa-question"
                                 aria-hidden="true"></i></b-badge>
                         <b-popover target="sche" :placement="'right'" title="Class Ledger" triggers="hover focus"
@@ -36,7 +36,9 @@
                         <div class="col-md-4 col-sm-12">
                             <div class="title text-center d-flex align-items-left justify-content-center">
                                 <i class="lnr-laptop-phone oneOpt1 text-info big-icon"></i>
-                                <h3 class="text-dark title-txt">Compulsory Fees</h3>
+                                <h3 class="text-dark title-txt">
+                                    Compulsory Fees
+                                </h3>
                             </div>
                             <div class="layout">
                                 <div class="top">
@@ -47,8 +49,9 @@
                                                     <h6>Total Expected</h6>
                                                     <div class="">
                                                         <span class="widget-numbers text-warning">{{
-                                                            compulsoryTotal | toCurrency
-                                                            }}</span>
+                                                            compulsoryTotal
+                                                            | toCurrency
+                                                        }}</span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -58,10 +61,11 @@
                                 <div class="bottom bg-vicious-stance">
                                     <div class="left">
                                         <div class="widget-title text-center text-white">
-                                            <span><b>Total Paid:</b></span> <br />
+                                            <span><b>Total Paid:</b></span>
+                                            <br />
                                             <span style="color: #6dfcb2" class="widget-numbers">{{
                                                 totalPaid | toCurrency
-                                                }}</span>
+                                            }}</span>
                                         </div>
                                     </div>
                                     <div class="center ledger mt-3">
@@ -81,7 +85,7 @@
                                             <span><b>Balance:</b></span> <br />
                                             <span class="widget-numbers" style="color: #6dfcb2">{{
                                                 totalBalance | toCurrency
-                                                }}</span>
+                                            }}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -91,7 +95,9 @@
                         <div class="col-md-4 col-sm-12">
                             <div class="title text-center d-flex align-items-center justify-content-center">
                                 <i class="lnr-graduation-hat oneOpt text-danger big-icon"></i>
-                                <h3 class="text-dark title-txt">Optional Fees</h3>
+                                <h3 class="text-dark title-txt">
+                                    Optional Fees
+                                </h3>
                             </div>
                             <div class="layout">
                                 <div class="top">
@@ -101,8 +107,9 @@
                                                 <div class="widget-title text-bold">
                                                     <h6>Total Expected</h6>
                                                     <span class="widget-numbers text-warning">{{
-                                                        optionalTotal | toCurrency
-                                                        }}</span>
+                                                        optionalTotal
+                                                        | toCurrency
+                                                    }}</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -111,10 +118,12 @@
                                 <div class="bottom bg-vicious-stance">
                                     <div class="left">
                                         <div class="widget-title text-center text-white">
-                                            <span><b>Total Paid:</b></span> <br />
+                                            <span><b>Total Paid:</b></span>
+                                            <br />
                                             <span class="widget-numbers" style="color: #6dfcb2">{{
-                                                optionalTotalPaid | toCurrency
-                                                }}</span>
+                                                optionalTotalPaid
+                                                | toCurrency
+                                            }}</span>
                                         </div>
                                     </div>
                                     <div class="center ledger mt-3">
@@ -131,8 +140,9 @@
                                         <div class="widget-title text-center text-white">
                                             <span><b>Balance:</b></span> <br />
                                             <span class="widget-numbers" style="color: #6dfcb2">{{
-                                                optionalTotalBalance | toCurrency
-                                                }}</span>
+                                                optionalTotalBalance
+                                                | toCurrency
+                                            }}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -142,7 +152,9 @@
                         <div class="col-md-4 col-sm-12">
                             <div class="title text-center d-flex align-items-center justify-content-center">
                                 <i class="lnr-apartment one text-warning big-icon"></i>
-                                <h3 class="text-dark title-txt2">Outstanding Fees</h3>
+                                <h3 class="text-dark title-txt2">
+                                    Outstanding Fees
+                                </h3>
                             </div>
                             <div class="widget-chart2 bg-vicious-stance custom-widget">
                                 <div class="widget-chart-content justify-content-center text-white widget-chart-flex">
@@ -152,8 +164,9 @@
                                         </div>
                                         <div class="mt-3">
                                             <span class="widget-numbers2 text-warning">{{
-                                                outstandingBalance | toCurrency
-                                                }}</span>
+                                                outstandingBalance
+                                                | toCurrency
+                                            }}</span>
                                         </div>
                                         <div class="center ledger mt-3">
                                             <button type="button" class="btn btn-sm btn-outline-light text-success"
@@ -184,7 +197,9 @@
                                     </div>
                                     <select class="form-control custom-select" v-model="filter.progId"
                                         @change="getClasses()">
-                                        <option value="">-- Select Programme --</option>
+                                        <option value="">
+                                            -- Select Programme --
+                                        </option>
                                         <option v-for="prog in programmes" :key="prog.id" :value="prog.id">
                                             {{ prog.prog_name }}
                                         </option>
@@ -200,10 +215,12 @@
                                         <span class="input-group-text" v-else>Class</span>
                                     </div>
                                     <select class="form-control custom-select" v-model="filter.classDescId">
-                                        <option value="">-- Select Classes --</option>
-                                        <option v-for="class_desc in class_descriptions"
-                                            :key="class_desc.class_description_id"
-                                            :value="class_desc.class_description_id">
+                                        <option value="">
+                                            -- Select Classes --
+                                        </option>
+                                        <option v-for="class_desc in class_descriptions" :key="class_desc.class_description_id
+                                            " :value="class_desc.class_description_id
+                                                ">
                                             {{ class_desc.className }}
                                         </option>
                                     </select>
@@ -215,9 +232,15 @@
                                         <span class="input-group-text">Payment Option</span>
                                     </div>
                                     <select class="form-control custom-select" v-model="filter.paymentStatus">
-                                        <option value="">-- Select Payment Option --</option>
-                                        <option value="cleared">Payment List</option>
-                                        <option value="owing">Debtor's List</option>
+                                        <option value="">
+                                            -- Select Payment Option --
+                                        </option>
+                                        <option value="cleared">
+                                            Payment List
+                                        </option>
+                                        <option value="owing">
+                                            Debtor's List
+                                        </option>
                                     </select>
                                 </div>
                             </div>
@@ -228,19 +251,27 @@
                                         @keyup="search_input" placeholder="Name, Student ID, email or Phone Number" />
 
                                     <div class="panel-footer bg-light" style="
-                      position: absolute;
-                      top: 100%;
-                      left: 0;
-                      right: 0;
-                      z-index: 9999;
-                    ">
-                                        <ul class="list-group" style="max-height: 200px; overflow-y: auto">
+                                            position: absolute;
+                                            top: 100%;
+                                            left: 0;
+                                            right: 0;
+                                            z-index: 9999;
+                                        ">
+                                        <ul class="list-group" style="
+                                                max-height: 200px;
+                                                overflow-y: auto;
+                                            ">
                                             <li v-for="student in searchPaymentList &&
                                                 searchPaymentList.students &&
                                                 searchPaymentList.students.data" :key="student.user_id"
-                                                class="list-group-item" id="hover" cursor="pointer"
-                                                @click="newClassPaymentFetch(student.users.student.user_id)">
-                                                {{ student.users.lname }} {{ student.users.fname }}
+                                                class="list-group-item" id="hover" cursor="pointer" @click="
+                                                    newClassPaymentFetch(
+                                                        student.users.student
+                                                            .user_id
+                                                    )
+                                                    ">
+                                                {{ student.users.lname }}
+                                                {{ student.users.fname }}
                                                 {{ student.users.mname }}
                                             </li>
                                         </ul>
@@ -249,26 +280,31 @@
                             </div>
                             <div class="col-md-2" v-if="filter.classDescId && filter.progId">
                                 <button class="btn btn-alternate btn-sm" @click="newClassPayment(), fetchAnalytics()">
-                                    <i class="fa fa-sync-alt"></i> Fetch Payment List
+                                    <i class="fa fa-sync-alt"></i> Fetch Payment
+                                    List
                                 </button>
                             </div>
                         </div>
                     </div>
                     <div class="card-body">
                         <vue-easy-print tableShow ref="easyPrint">
-                            <div v-if="paymentList &&
+                            <div v-if="
+                                paymentList &&
                                 paymentList.students &&
                                 paymentList.students.data &&
                                 paymentList.students.data.length > 0
-                            " role="alert" aria-live="polite" aria-atomic="true" class="print-alert alert alert-info">
+                            " role="alert" aria-live="polite" aria-atomic="true"
+                                class="print-alert alert alert-info">
                                 <div class="col-sm-12">
                                     <div class="text-center bg-body-light py-2 mb-2">
                                         <div class="dt-buttons">
                                             <button class="btn btn-md btn-focus" type="button" @click="generateExcel()">
                                                 <i class="fa fa-file-excel-o mr-2" aria-hidden="true" />
                                                 <span>View In CSV Format</span>
-                                                <i class="fa fa-spinner fa-pulse fa-fw"
-                                                    v-if="showPrintExcelLoading == true"></i>
+                                                <i class="fa fa-spinner fa-pulse fa-fw" v-if="
+                                                    showPrintExcelLoading ==
+                                                    true
+                                                "></i>
                                             </button>
                                             <button class="btn btn-md btn-focus ml-3" type="button" @click="printDemo">
                                                 <i class="fa fa-print mr-2" aria-hidden="true" />
@@ -286,7 +322,8 @@
                                 }" @change="toggleSession($event)" />
                             </div>
 
-                            <div class="school_name text-center print-only mb-5" v-if="paymentList &&
+                            <div class="school_name text-center print-only mb-5" v-if="
+                                paymentList &&
                                 paymentList.students &&
                                 paymentList.students.data &&
                                 paymentList.students.data.length > 0
@@ -296,10 +333,15 @@
                                 </h3>
                                 <h4>
                                     <b>Class Ledger for:
-                                        {{ paymentList.class_name + " " + paymentList.arm_name }}</b>
+                                        {{
+                                            paymentList.class_name +
+                                            " " +
+                                            paymentList.arm_name
+                                        }}</b>
                                 </h4>
                             </div>
-                            <table v-if="paymentList &&
+                            <table v-if="
+                                paymentList &&
                                 paymentList.students &&
                                 paymentList.students.data &&
                                 paymentList.students.data.length > 0
@@ -318,9 +360,11 @@
                                     <th width="8%">Action</th>
                                 </thead>
                                 <tbody>
-                                    <tr v-for="(student, index) in paymentList &&
-                                        paymentList.students &&
-                                        paymentList.students.data" :key="student.user_id">
+                                    <tr v-for="(
+student, index
+                                        ) in paymentList &&
+                                                    paymentList.students &&
+                                                    paymentList.students.data" :key="student.user_id">
                                         <td>{{ index + 1 }}</td>
                                         <td>
                                             <div class="img float-left mr-3">
@@ -330,30 +374,56 @@
                                             </div>
                                         </td>
                                         <td>
-                                            {{ student.users.lname }} {{ student.users.fname }}
+                                            {{ student.users.lname }}
+                                            {{ student.users.fname }}
                                             {{ student.users.mname }} <br />
-                                            <b class="text-muted">{{ student.users.user_id }}</b>
+                                            <b class="text-muted">{{
+                                                student.users.user_id
+                                                }}</b>
                                         </td>
                                         <!-- <td>{{ student.total_schedule_amount_expected - student.total_transaction_amount }} </td> -->
                                         <td>
-                                            {{ Number(student.total_compulsory).toLocaleString() }}
-                                        </td>
-                                        <td>
-                                            {{ Number(student.total_optional).toLocaleString() }}
-                                        </td>
-                                        <td>
-                                            {{ Number(student.total_payable).toLocaleString() }}
-                                        </td>
-                                        <td>{{ Number(student.total_paid).toLocaleString() }}</td>
-                                        <td v-if="showOutstanding">
                                             {{
-                                            Number(
-                                            student.total_payable - student.total_paid
-                                            ).toLocaleString()
+                                                Number(
+                                                    student.total_compulsory
+                                                ).toLocaleString()
                                             }}
                                         </td>
                                         <td>
-                                            {{ Number(student.total_balance).toLocaleString() }}
+                                            {{
+                                                Number(
+                                                    student.total_optional
+                                                ).toLocaleString()
+                                            }}
+                                        </td>
+                                        <td>
+                                            {{
+                                                Number(
+                                                    student.total_payable
+                                                ).toLocaleString()
+                                            }}
+                                        </td>
+                                        <td>
+                                            {{
+                                                Number(
+                                                    student.total_paid
+                                                ).toLocaleString()
+                                            }}
+                                        </td>
+                                        <td v-if="showOutstanding">
+                                            {{
+                                                Number(
+                                                    student.total_payable -
+                                                    student.total_paid
+                                                ).toLocaleString()
+                                            }}
+                                        </td>
+                                        <td>
+                                            {{
+                                                Number(
+                                                    student.total_balance
+                                                ).toLocaleString()
+                                            }}
                                         </td>
                                         <td>
                                             <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
@@ -362,14 +432,19 @@
                                                         <font-awesome-icon icon="th" />
                                                     </span>
                                                     <button type="button" tabindex="0" class="dropdown-item" @click="
-                                                        $bvModal.show('setCurrent');
+                                                        $bvModal.show(
+                                                            'setCurrent'
+                                                        );
                                                     setCurrent(student);
                                                     ">
                                                         <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                                                         <b>Student Ledger</b>
                                                     </button>
-                                                    <button type="button" tabindex="0" class="dropdown-item"
-                                                        @click="busarPayForStudent(student)">
+                                                    <button type="button" tabindex="0" class="dropdown-item" @click="
+                                                        busarPayForStudent(
+                                                            student
+                                                        )
+                                                        ">
                                                         <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
                                                         <b>Pay for Student</b>
                                                     </button>
@@ -395,7 +470,8 @@
                                                         target="_blank" type="button" tabindex="0"
                                                         class="dropdown-item">
                                                         <i class="pe-7s-note icon-gradient bg-happy-itmeo mr-2"></i>
-                                                        <b>Online Transaction</b>
+                                                        <b>Online
+                                                            Transaction</b>
                                                     </a>
                                                 </b-dropdown>
                                             </div>
@@ -428,7 +504,6 @@
             <b-modal id="view-outstanding" size="xl" title="Outstanding" hide-footer>
                 <OutstandingAnalyticsModal :my_modal="$bvModal" :filter="filter" />
             </b-modal>
-
 
             <!-- change pay schedule modal  -->
             <b-modal id="setCurrent" size="xl" hide-footer title="Payment Transactions Ledger">
@@ -544,8 +619,8 @@ export default {
             schoolName: "Tai Solanrin University of Education Secondary School",
             selectedClass: "Selected Class",
             searchPaymentList: "",
-            session: '',
-            term: '',
+            session: "",
+            term: "",
         };
     },
     filters: {
@@ -604,7 +679,10 @@ export default {
                         this.fetchAnalytics();
                     })
                     .catch((err) => {
-                        console.error("Error fetching active session-term:", err);
+                        console.error(
+                            "Error fetching active session-term:",
+                            err
+                        );
                     });
                 this.showOutstanding = value.value;
             }
@@ -695,7 +773,6 @@ export default {
                 });
         },
         newClassPayment(filters = null, url = false) {
-
             let uri = url ? url : "/bursary/newClassPayment";
             this.loading = true;
             axios
@@ -712,7 +789,6 @@ export default {
         },
 
         newClassPaymentFetch(user_id, filters = null, url = false) {
-
             let uri = url ? url : "/bursary/newClassPayment";
             this.loading = true;
             axios
@@ -737,7 +813,7 @@ export default {
                     this.searchPaymentList = response.data;
                 })
                 .catch((err) => {
-                    // Handle error
+
                 })
                 .finally(() => {
                     this.loading = false;
@@ -818,7 +894,9 @@ export default {
             axios
                 .post(uri, { filters: this.filter }, { responseType: "blob" }) // Added missing object for config
                 .then((response) => {
-                    var fileURL = window.URL.createObjectURL(new Blob([response.data]));
+                    var fileURL = window.URL.createObjectURL(
+                        new Blob([response.data])
+                    );
                     var fileLink = document.createElement("a");
 
                     fileLink.href = fileURL;
@@ -848,8 +926,8 @@ export default {
                 this.st_active = res.data.data.id;
                 this.filter.sessionTermID = res.data.data.id;
                 this.filter.activesessionTermID = "active";
-                this.session = res.data.session
-                this.term = res.data.term
+                this.session = res.data.session;
+                this.term = res.data.term;
                 //this.session_term = res.data.session + ' - ' + res.data.term;
             })
             .catch((err) => {
