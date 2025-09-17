@@ -517,6 +517,9 @@ export default {
           if (this.$page.gateway.gateway.code == 'auto_credit') {
             this.payWithAutocredit();
           }
+          else if (this.$page.gateway.gateway.code == "skoolpay") {
+              this.payWithSkoolPay();
+          }
           else if (this.$page.gateway.gateway.code == 'xpress_pay') {
 
             this.payWithXpress(res.data.hash);
