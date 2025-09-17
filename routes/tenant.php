@@ -1649,12 +1649,18 @@ Route::middleware([
                 Route::get('/admin/all/classes', 'App\Quiz\CreateQuizController@getAllClassTeacherClasses')->name('quiz.admin.get.classes');
                 Route::get('/admin/all/admissions', 'App\Quiz\CreateQuizController@getAllAdmissions')->name('quiz.admin.get.admissions');
                 Route::get('/admin/all/categories', 'App\Quiz\CreateQuizController@getAllCategories')->name('quiz.admin.get.categories');
+                Route::post('/admin/all/getSubject', 'App\Quiz\CreateQuizController@getSubject')->name('quiz.admin.get.subject');
                 Route::get('/admin/all/roles', 'App\Quiz\CreateQuizController@getRoles')->name('quiz.admin.get.roles');
                 Route::get('admin/get/import_quiz/quiz_id/appl_to', 'App\Quiz\CreateQuizController@importQuiz')->name('quiz.admin.import.quiz');
                 Route::get('admin/get/import_questions/quiz_id/appl_to', 'App\Quiz\CreateQuizController@getQuestions')->name('quiz.admin.import.questions');
                 Route::get('admin/get/import_all_questions/quiz_id/appl_to', 'App\Quiz\CreateQuizController@getAllQuestions')->name('quiz.admin.import.all.questions');
                 Route::get('admin/get/get_imported_questions/quiz_id/appl_to', 'App\Quiz\CreateQuizController@getImportedQuestions')->name('quiz.admin.get.import.questions');
                 Route::post('/admin/importQuizQuestion', 'App\Quiz\CreateQuizController@importQuizQuestion')->name('quiz.admin.importQuizQuestion.post');
+
+                Route::get('/admin/quiz-styles', 'App\Quiz\CreateQuizController@getQuizStyles')->name('quiz.admin.quiz_styles');
+                Route::get('/admin/download-template', 'App\Quiz\CreateQuizController@downloadQuizQuestionsInExcelFormat')->name('quiz.admin.download_template');
+                Route::post('/admin/upload-questions', 'App\Quiz\CreateQuizController@uploadQuizQuestionsInExcelFormat')->name('quiz.admin.upload_questions');
+
 
                 //quiz settings route
                 Route::get('/admin/settings', 'App\Quiz\QuizSettingsController@QuizSettingsIndex')->name('quiz.admin.settings')->middleware('is_school_subscribed');
