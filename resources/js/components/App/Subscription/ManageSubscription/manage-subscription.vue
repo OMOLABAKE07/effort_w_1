@@ -512,12 +512,9 @@ export default {
         .post("/subscription_transaction/create")
         .then((res) => {
 
-          this.my_data = res.data.data;
+            this.my_data = res.data.data;
           this.subLoading = false;
-          if (this.$page.gateway.gateway.code == 'auto_credit') {
-            this.payWithAutocredit();
-          }
-          else if (this.$page.gateway.gateway.code == "skoolpay") {
+         if (this.$page.gateway.gateway.code == "skoolpay") {
               this.payWithSkoolPay();
           }
           else if (this.$page.gateway.gateway.code == 'xpress_pay') {
@@ -526,7 +523,7 @@ export default {
           }
 
         })
-        .catch((err) => {
+          .catch((err) => {
           //  console.log(err)
           this.subLoading = false;
           this.$swal(
@@ -625,7 +622,60 @@ export default {
         "callbackUrl": this.my_data["callbackUrl"]
       };
       xpressPayonlineSetup(body);
-    },
+      },
+
+      payWithSkoolPay() {
+          const myOptions = {
+              transaction_id: this.my_data["trans_bulk_id"], // Replace with your unique request ID
+              public_key: this.$page.app.skoolpay_pub_key, //MzA2MTlhMTlmNjNmNTQ5NGVhMjkyY2Vk Replace with your OlevelVerify public key
+              merchant_code: this.$page.app.skoolpay_merchant_code, //SP13760254 Replace with your SkoolPay app code (optional)
+              customer: {
+                  unique_id: this.my_data["email"],
+                  first_name: this.my_data["fname"],
+                  last_name: this.my_data["lname"],
+                  middle_name: ".",
+                  email: this.my_data["email"],
+                  phone: this.my_data["phone_no"],
+              },
+              split_items: [
+                  {
+                      item_description: "Subscription Payment",
+                      item_amount: this.my_data["amount"],
+                      item_revenue_code: this.$page.app.cb_revhead,
+                  },
+              ],
+              commission_split: this.my_data["receivers"],
+              callback_url: "https://my_callback_url.test",
+              hash_type: "sha256",
+              hash: "bec7cf8e7b43efe53ff87ea42ad52f6262e7639a8ee003cf32d3623c391add5e",
+              onSuccess: (response) => {
+                  console.log("Payment successful! Reference:", response);
+                  axios
+                      .get(
+                          "/subscription_transaction/response?transref=" +
+                          response.data.transactionReference
+                      )
+                      .then((response) => {
+                          eventBus.$emit("subscriptionSuccessful");
+                      })
+                      .catch((error) => {
+                          this.errored = true;
+                      });
+              },
+              onClose: () => {
+                  console.log("SkoolPay closed");
+              },
+              onReady: () => {
+                  console.log("Edutams Pay Initiated");
+              },
+              onError: (error) => {
+                  console.log("Edutams Pay has Error", error);
+              },
+          };
+
+          const skoolPay = new SkoolPay(myOptions);
+          skoolPay.init();
+      },
     revertPlan(sub) {
       this.subLoading = true;
       axios
