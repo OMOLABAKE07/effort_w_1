@@ -1581,15 +1581,20 @@ class BursaryController extends Controller
             'invoice_id' => 'required|integer|exists:bursary_invoices,id',
         ]);
 
-        try {
+<<<<<<< HEAD
             DB::table('bursary_invoices')
                 ->where('id', $request->invoice_id)
                 ->delete();
 
             return response()->json(['message' => 'Invoice deleted successfully'], 200);
-        } catch (\Exception $e) {
-            return response()->json(['message' => 'Failed to delete invoice'], 500);
-        }
+      
+=======
+        DB::table('bursary_invoices')
+            ->where('id', $request->invoice_id)
+            ->delete();
+
+        return response()->json(['message' => 'Invoice deleted successfully'], 200);
+>>>>>>> b4f8ce6d29826b5e5019ea01148e15865705c771
     }
 
     /**

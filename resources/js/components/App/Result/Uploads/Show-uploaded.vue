@@ -431,19 +431,29 @@ export default {
         };
     },
     filters: {
+
+        // entity fix
         ca1Count(caCount, index) {
-            var scoreCount = 0;
-            if (caCount.length > 0) {
-                caCount.forEach((ca) => {
-                    var ca = JSON.parse(ca.ca);
-                    if (ca[index].entities.entity1.score != undefined) {
-                        scoreCount++;
+            let scoreCount = 0;
+            if (caCount && caCount.length > 0) {
+                caCount.forEach((caItem) => {
+                    try {
+                        let ca = JSON.parse(caItem.ca);
+                        if (
+                            Array.isArray(ca) &&
+                            ca[index] &&
+                            ca[index].entities &&
+                            ca[index].entities.entity1 &&
+                            ca[index].entities.entity1.score !== undefined
+                        ) {
+                            scoreCount++;
+                        }
+                    } catch (e) {
+                        console.warn('Invalid JSON or malformed CA:', caItem.ca);
                     }
                 });
-                return scoreCount;
-            } else {
-                return 0;
             }
+            return scoreCount;
         },
     },
     methods: {
