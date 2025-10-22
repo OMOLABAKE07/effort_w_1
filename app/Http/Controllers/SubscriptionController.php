@@ -709,7 +709,7 @@ class SubscriptionController extends Controller
         ksort($options);
 
 
-    
+
         $hashedPayload = '';
 
         foreach ($options as $key => $value) {
@@ -748,6 +748,7 @@ class SubscriptionController extends Controller
     public function transaction_response(Request $request)
     {
         $autocredit_pri_key = env('AUTO_CREDIT_PRI_KEY', 'PRI_Key731629282358');
+        $skoolpay_pri_key = env('SKOOLPAY_PRI_KEY', 'YTZlMzI2ZGQyNGVkZDkxZWE0ZWMxMWQw');
 
         $gatewayname = TenantGateway::where('tenant_id', tenant('id'))->with('gateway')->first()->gateway->code;
         switch ($gatewayname) {
@@ -757,24 +758,62 @@ class SubscriptionController extends Controller
             case 'xpress_pay':
                 $gatewayResponse = $this->xpress_get_payment_status($request->get('transref'));
                 break;
+                // default:
+                //     $gatewayResponse = $this->autocredit_get_payment_status($request->get('transref'), $autocredit_pri_key);
+            case 'skoolpay':
+                $gatewayResponse = $this->skoolpay_get_payment_status($request->get('transref'));
+                break;
             default:
-                $gatewayResponse = $this->autocredit_get_payment_status($request->get('transref'), $autocredit_pri_key);
+                $gatewayResponse = $this->skoolpay_get_payment_status($request->get('transref'));
         }
 
         return $gatewayResponse;
     }
 
 
+    // public function check_status(Request $request)
+    // {
+
+    //     $id = $request->get('id');
+
+    //     $private_key = env('AUTO_CREDIT_PRI_KEY', 'PRI_Key731629282358');
+
+    //     $url = env('AUTO_CREDIT_URL2', 'https://live.autocredit.cc') . "/api/v1/payment/new/transactions/verify-transaction?private_key=$private_key&transaction_id=$id";
+
+    //     $response = Http::get($url);
+
+    //     if ($response['status'] == 'success') {
+    //         Subscription::join('subscription_transactions as st', 'subscriptions.id', 'st.subscription_id')
+    //             ->where('st.trans_bulk_id', $id)->update([
+    //                 'subscriptions.status' => 'active'
+    //             ]);
+    //         SubscriptionTransaction::where('trans_bulk_id', $id)
+    //             ->update([
+    //                 'trans_status' => $response['status'] == 'approved' ? 'APPROVED' : 'DECLINED'
+    //             ]);
+
+    //         // $trans->trans_status = $response['data']['status'] == 'approved' ? 'APPROVED' : 'DECLINED';
+    //         // $trans->save();
+
+    //         // // update subscription
+    //         // $subscription->status = 'active';
+    //         // $subscription->save();
+    //     } else {
+    //         return response()->json(['message' => 'Transaction not found.'], 422);
+    //     }
+    // }
+
+    // ******************* --- Check Status for SKOOLPAY --- ****************************************
     public function check_status(Request $request)
     {
-
         $id = $request->get('id');
 
-        $private_key = env('AUTO_CREDIT_PRI_KEY', 'PRI_Key731629282358');
+        $public_key = config('skoolpay.public_key'); //TenantGateway::where('tenant_id', tenant('id'))->with('gateway')->first()->gateway_public_key;
 
-        $url = env('AUTO_CREDIT_URL2', 'https://live.autocredit.cc') . "/api/v1/payment/new/transactions/verify-transaction?private_key=$private_key&transaction_id=$id";
+        $url = config('skoolpay.url') . "/api/verify_transaction/" . $id;
 
-        $response = Http::get($url);
+        $res = Http::withHeaders(['publicKey' => $public_key])->get($url);
+        $response = $res->json();
 
         if ($response['status'] == 'success') {
             Subscription::join('subscription_transactions as st', 'subscriptions.id', 'st.subscription_id')
@@ -783,7 +822,7 @@ class SubscriptionController extends Controller
                 ]);
             SubscriptionTransaction::where('trans_bulk_id', $id)
                 ->update([
-                    'trans_status' => $response['status'] == 'approved' ? 'APPROVED' : 'DECLINED'
+                    'trans_status' => $response['data']['transaction_status'] == 'approved' ? 'APPROVED' : 'DECLINED'
                 ]);
 
             // $trans->trans_status = $response['data']['status'] == 'approved' ? 'APPROVED' : 'DECLINED';
@@ -905,6 +944,46 @@ class SubscriptionController extends Controller
         return Redirect::route('app.subscription');
     }
 
+    private function skoolpay_get_payment_status($transref)
+    {
+
+        $public_key = config('skoolpay.public_key'); //TenantGateway::where('tenant_id', tenant('id'))->with('gateway')->first()->gateway_public_key;
+
+        $url = config('skoolpay.url') . "/api/verify_transaction/" . $transref;
+
+        $res = Http::withHeaders(['publicKey' => $public_key])->get($url);
+        $response = $res->json();
+
+        if ($response['status'] == 'success') {
+            // $subscription_trans = SubscriptionTransaction::where('trans_bulk_id', $transref)->first();
+            // $update = Subscription::where('id', $subscription_trans->subscription_id)->update([
+            //     'status' => 'active'
+            // ]);
+            $subscription_trans = Subscription::join('subscription_transactions as st', 'subscriptions.id', 'st.subscription_id')
+                ->where('st.trans_bulk_id', $transref)->update([
+                    'subscriptions.status' => 'active'
+                ]);
+
+            return SubscriptionTransaction::where('trans_bulk_id', $transref)
+                ->update([
+                    'trans_status' => 'approved',
+                    'trans_response' => $response
+                ]);
+        } else {
+            $subscription_trans = Subscription::join('subscription_transactions as st', 'subscriptions.id', 'st.subscription_id')
+                ->where('st.trans_bulk_id', $transref)->update([
+                    'subscriptions.status' => 'pending'
+                ]);
+            return SubscriptionTransaction::where('trans_bulk_id', $transref)
+                ->update([
+                    'trans_status' => 'pending',
+                    'trans_response' => $response
+                ]);
+        }
+
+
+        return true;
+    }
 
     public function process_100_percent_discount(Request $request)
     {
