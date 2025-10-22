@@ -543,7 +543,7 @@ class SubscriptionController extends Controller
             ->where('subscriptions.id', $request->input('sub_id'))->first();
 
         if ($referer->access_level == 1) {
-            $receiver[0]['subAccountCode'] = env('AUTO_CREDIT_REVENUE_ID', 'REV_852755901875');
+            $receiver[0]['subAccountCode'] = env('SKOOLPAY_SUBSCRIPTION_REVENUE_ID', 'REV_852755901875');
             $receiver[0]['feePercentage'] = 100;
 
             if ($request->mode == 'per_term') {
@@ -587,7 +587,7 @@ class SubscriptionController extends Controller
             $crownbirth_commission = $amt - $expected_agent_two_commission;
             $expected_crownbirth_commission_percentage = $this->calculate_agent_commission_percentage($amt, $crownbirth_commission);
 
-            $receiver[0]['subAccountCode'] = env('SKOOLPAY_SUBSCRIPTION_REVENUE_ID', 'RV_6523801749');
+            $receiver[0]['subAccountCode'] = env('SKOOLPAY_SUBSCRIPTION_REVENUE_ID', 'RV_9087524361');
             $receiver[0]['feePercentage'] = $expected_crownbirth_commission_percentage;
             $receiver[1]['subAccountCode'] = $agent_two_rev_code;
             $receiver[1]['feePercentage'] = $expected_agent_two_commission_percentage;
