@@ -137,6 +137,7 @@ class WalletController extends Controller
             ->select('gateway_merchant_id', 'gateway_public_key', 'gateway_private_key')
             ->first();
 
+// dd($tenantGatewayData);
         $result = Http::withHeaders([
             "access-control-allow-credentials" => "false",
             "access-control-allow-headers" => "status,content-type,server,x-powered-by,access-control-allow-origin,date",
